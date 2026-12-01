@@ -1,12 +1,17 @@
 package defpackage;
-public final class wzd {
-    public final kzd a;
-    public final Integer b;
-    public final c0f c;
+public final class wzd implements hv7 {
+    public static final wzd a = new Object();
 
-    public wzd(mxd mxdVar) {
-        this.a = (kzd) mxdVar.b;
-        this.b = (Integer) mxdVar.c;
-        this.c = (c0f) mxdVar.d;
+    static {
+        psb.z(psb.o(shd.class, psb.s(psb.o(shd.class, psb.s(psb.o(shd.class, new pgd(1)), 2)), 3)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            iv7 iv7Var = (iv7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

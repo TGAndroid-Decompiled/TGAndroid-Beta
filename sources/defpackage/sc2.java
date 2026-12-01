@@ -46,7 +46,7 @@ public interface sc2 {
 
     void M0(yc2 yc2Var);
 
-    ri8 M1();
+    si8 M1();
 
     boolean N();
 
@@ -62,7 +62,7 @@ public interface sc2 {
 
     String P0(yc2 yc2Var);
 
-    void P1(yc2 yc2Var, a88 a88Var);
+    void P1(yc2 yc2Var, b88 b88Var);
 
     int Q(yc2 yc2Var);
 
@@ -76,7 +76,7 @@ public interface sc2 {
 
     boolean S0(yc2 yc2Var, TL_iv.PageBlock pageBlock);
 
-    void T(a87 a87Var);
+    void T(z77 z77Var);
 
     void T0();
 
@@ -84,7 +84,7 @@ public interface sc2 {
 
     void U0(yc2 yc2Var);
 
-    boolean U1(a87 a87Var);
+    boolean U1(z77 z77Var);
 
     void V0(yc2 yc2Var, TLRPC.ReactionCount reactionCount, boolean z, float f, float f2);
 
@@ -118,7 +118,7 @@ public interface sc2 {
 
     void d2(yc2 yc2Var, float f, float f2);
 
-    void e0(a87 a87Var);
+    void e0(z77 z77Var);
 
     boolean g();
 
@@ -150,13 +150,13 @@ public interface sc2 {
 
     void m0(yc2 yc2Var, TL_keyboard.KeyboardButtonProto keyboardButtonProto);
 
-    boolean m1(a87 a87Var);
+    boolean m1(z77 z77Var);
 
     boolean m2(int i);
 
     boolean n1(yc2 yc2Var, int i);
 
-    boolean n2(yc2 yc2Var, a87 a87Var);
+    boolean n2(yc2 yc2Var, z77 z77Var);
 
     void o0(yc2 yc2Var, int i, int i2);
 
@@ -166,11 +166,11 @@ public interface sc2 {
 
     boolean p0(yc2 yc2Var, TLRPC.Chat chat);
 
-    frb p2();
+    hrb p2();
 
     void q();
 
-    void q1(x77 x77Var);
+    void q1(w77 w77Var);
 
     void q2(yc2 yc2Var);
 
@@ -190,7 +190,7 @@ public interface sc2 {
 
     void v0(yc2 yc2Var, long j);
 
-    void w1(a87 a87Var, String str, String str2, String str3, String str4, int i, int i2);
+    void w1(z77 z77Var, String str, String str2, String str3, String str4, int i, int i2);
 
     boolean x0(yc2 yc2Var);
 

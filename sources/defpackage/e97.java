@@ -1,378 +1,2159 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.drawable.Drawable;
-import android.graphics.drawable.ShapeDrawable;
-import android.text.Layout;
-import android.text.SpannableStringBuilder;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import java.util.Calendar;
-import java.util.Date;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-public final class e97 extends FrameLayout {
-    public final int E;
-    public boolean F;
-    public float G;
-    public final int a;
-    public final boolean b;
-    public final ysb c;
-    public final LinearLayout d;
-    public final TextView e;
-    public final TextView f;
-    public final TextView h;
-    public final long n;
-    public final int r;
-    public final int s;
-    public final int w;
-    public final int x;
-    public final Runnable y;
+import java.lang.reflect.Field;
+import java.security.AccessController;
+import java.util.Arrays;
+import java.util.List;
+import java.util.Map;
+import sun.misc.Unsafe;
+public final class e97 implements zy9 {
+    public static final int[] n = new int[0];
+    public static final Unsafe o;
+    public final int[] a;
+    public final Object[] b;
+    public final int c;
+    public final int d;
+    public final xw4 e;
+    public final boolean f;
+    public final int[] g;
+    public final int h;
+    public final int i;
+    public final fp7 j;
+    public final la6 k;
+    public final yec l;
+    public final nn6 m;
 
-    public e97(Context context, int i, a87 a87Var, Runnable runnable, ysb ysbVar) {
-        super(context);
-        int i2;
-        int i3;
-        int i4;
-        int i5;
-        TLRPC.MessageFwdHeader messageFwdHeader;
-        this.F = false;
-        this.G = -1.0f;
-        this.b = i;
-        int i6 = a87Var.K1;
-        this.a = i6;
-        this.c = ysbVar;
-        this.y = runnable;
-        int currentTime = ConnectionsManager.getInstance(i6).getCurrentTime();
-        TLRPC.Message message = a87Var.k;
-        this.E = currentTime - message.date;
-        this.n = a87.B0(message);
-        this.r = a87Var.e1();
-        TLRPC.Message message2 = a87Var.k;
-        if (message2 == null) {
-            i2 = 0;
-        } else {
-            i2 = message2.date;
+    static {
+        Unsafe unsafe;
+        try {
+            unsafe = (Unsafe) AccessController.doPrivileged(new r2((byte) 1));
+        } catch (Throwable unused) {
+            unsafe = null;
         }
-        this.s = i2;
-        if (message2 == null) {
-            i3 = 0;
-        } else {
-            i3 = message2.edit_date;
-        }
-        this.w = i3;
-        if (message2 != null && (messageFwdHeader = message2.fwd_from) != null) {
-            i4 = messageFwdHeader.date;
-        } else {
-            i4 = 0;
-        }
-        this.x = i4;
-        ImageView imageView = new ImageView(context);
-        addView(imageView, uxe.d(24, 24.0f, 19, 11.0f, 0.0f, 0.0f, 0.0f));
-        if (i == 1) {
-            if (fg7.s1(i6).l4.f0.f) {
-                i5 = 2131232506;
-            } else {
-                i5 = 2131231799;
-            }
-        } else if (i == 2) {
-            i5 = 2131231833;
-        } else if (a87.Q4(a87Var.k)) {
-            i5 = 2131232306;
-        } else {
-            i5 = 2131232364;
-        }
-        Drawable mutate = context.getDrawable(i5).mutate();
-        aub.x(this, mutate, ctb.F8, ysbVar, PorterDuff.Mode.MULTIPLY);
-        imageView.setImageDrawable(mutate);
-        TextView textView = new TextView(context);
-        this.h = textView;
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("loading text ");
-        spannableStringBuilder.setSpan(new ee6(textView, gl.M(96.0f), gl.M(2.0f), ysbVar), 0, spannableStringBuilder.length() - 1, 17);
-        int i7 = ctb.j5;
-        aub.Y(textView, aub.K(0.7f, i7), ysbVar);
-        textView.setText(spannableStringBuilder);
-        textView.setTextSize(1, 13.0f);
-        addView(textView, uxe.d(96, -2.0f, 19, 40.0f, -1.0f, 8.0f, 0.0f));
-        LinearLayout linearLayout = new LinearLayout(context);
-        this.d = linearLayout;
-        linearLayout.setOrientation(0);
-        linearLayout.setAlpha(0.0f);
-        addView(linearLayout, uxe.d(-1, -2.0f, 19, 38.0f, 0.0f, 8.0f, 0.0f));
-        TextView textView2 = new TextView(context);
-        this.e = textView2;
-        aub.X(textView2, i7, ysbVar);
-        textView2.setTextSize(1, 14.0f);
-        TextView m = yo8.m(linearLayout, textView2, uxe.t(-2, -2, 19, 0, -1, 0, 0), context);
-        this.f = m;
-        int M = gl.M(20.0f);
-        int i8 = ctb.d7;
-        ShapeDrawable b0 = ctb.b0(M, ctb.p1(0.75f, ctb.v0(i8, ysbVar)));
-        wtb K = aub.K(0.75f, i8);
-        m.setBackground(b0);
-        aub.j(m, b0, K, null, ysbVar);
-        aub.X(m, i7, ysbVar);
-        m.setTextSize(1, 11.0f);
-        m.setPadding(gl.M(5.33f), gl.M(2.0f), gl.M(5.33f), gl.M(2.33f));
-        linearLayout.addView(m, uxe.t(-2, -2, 19, 4, 0, 0, 0));
-        a();
+        o = unsafe;
     }
 
-    public static void b(Context context, int i, long j, boolean z, Runnable runnable, Runnable runnable2, ysb ysbVar) {
-        int i2;
-        int i3;
-        String str;
-        int i4;
-        int i5;
-        int i6;
-        int i7;
-        int i8;
-        c71 c71Var = new c71(1, ysbVar, context, false);
-        c71Var.H(ctb.v0(ctb.h5, ysbVar));
-        boolean M3 = fg7.s1(i).M3();
-        LinearLayout i9 = mm9.i(context, 1);
-        i9.setPadding(gl.M(16.0f), 0, gl.M(16.0f), 0);
-        ?? imageView = new ImageView(context);
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        if (z) {
-            i2 = 2131624077;
-        } else {
-            i2 = 2131624079;
-        }
-        imageView.f(i2, 70, 70, null);
-        imageView.d();
-        imageView.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
-        int M = gl.M(80.0f);
-        int i10 = ctb.Fi;
-        ShapeDrawable K = ctb.K(M, ctb.v0(i10, ysbVar));
-        wtb M2 = aub.M(i10);
-        imageView.setBackground(K);
-        aub.j(imageView, K, M2, null, ysbVar);
-        i9.addView((View) imageView, uxe.t(80, 80, 1, 0, 16, 0, 16));
-        TextView textView = new TextView(context);
-        textView.setTypeface(gl.o());
-        textView.setGravity(17);
-        int i11 = ctb.j5;
-        aub.X(textView, i11, ysbVar);
-        textView.setTextSize(1, 20.0f);
-        if (z) {
-            i3 = 2131746766;
-        } else {
-            i3 = 2131746676;
-        }
-        textView.setText(ve6.M0(i3, null));
-        i9.addView(textView, uxe.t(-1, -2, 1, 12, 0, 12, 0));
-        TextView textView2 = new TextView(context);
-        textView2.setGravity(17);
-        aub.X(textView2, i11, ysbVar);
-        textView2.setTextSize(1, 14.0f);
-        if (j > 0) {
-            str = ogc.k(fg7.s1(i).X1(Long.valueOf(j)), true);
-        } else {
-            str = "";
-        }
-        String str2 = str;
-        if (z) {
-            if (M3) {
-                i4 = 2131746762;
-            } else {
-                i4 = 2131746763;
-            }
-        } else if (M3) {
-            i4 = 2131746672;
-        } else {
-            i4 = 2131746673;
-        }
-        mm9.q(null, null, i4, new Object[]{str2}, textView2);
-        i9.addView(textView2, uxe.t(-1, -2, 1, 32, 9, 32, 19));
-        o51 i12 = nsb.i(24, ysbVar, context, true);
-        if (z) {
-            i5 = 2131746768;
-        } else {
-            i5 = 2131746678;
-        }
-        i12.i(ve6.M0(i5, null), false, true);
-        i9.addView(i12, uxe.r(-1, 48, 1));
-        i12.setOnClickListener(new do3(i12, z, i, c71Var, runnable2, context, ysbVar));
-        if (!M3) {
-            d97 d97Var = new d97(context, ysbVar);
-            d97Var.setGravity(17);
-            d97Var.setAlignment(Layout.Alignment.ALIGN_CENTER);
-            aub.W(d97Var, ctb.z6, ysbVar);
-            d97Var.l(" " + ve6.M0(2131746750, null) + " ", false);
-            d97Var.setTextSize(14);
-            i9.addView(d97Var, uxe.t(270, -2, 1, 12, 17, 12, 17));
-            TextView textView3 = new TextView(context);
-            textView3.setTypeface(gl.o());
-            textView3.setGravity(17);
-            aub.X(textView3, i11, ysbVar);
-            textView3.setTextSize(1, 20.0f);
-            if (z) {
-                i6 = 2131746765;
-            } else {
-                i6 = 2131746675;
-            }
-            textView3.setText(ve6.M0(i6, null));
-            i9.addView(textView3, uxe.t(-1, -2, 1, 12, 0, 12, 0));
-            TextView textView4 = new TextView(context);
-            textView4.setGravity(17);
-            aub.X(textView4, i11, ysbVar);
-            textView4.setTextSize(1, 14.0f);
-            if (z) {
-                i7 = 2131746761;
-            } else {
-                i7 = 2131746671;
-            }
-            mm9.q(null, null, i7, new Object[]{str2}, textView4);
-            i9.addView(textView4, uxe.t(-1, -2, 1, 32, 9, 32, 19));
-            ep8 ep8Var = new ep8(ysbVar, context, true);
-            ep8Var.setOnClickListener(new lx2(z, c71Var, runnable, (byte) 1));
-            if (z) {
-                i8 = 2131746767;
-            } else {
-                i8 = 2131746677;
-            }
-            ep8Var.c(ve6.M0(i8, null), false, false);
-            i9.addView(ep8Var, uxe.t(-1, 48, 1, 0, 0, 0, 4));
-        }
-        c71Var.N = i9;
-        c71Var.show();
+    public e97(int[] iArr, Object[] objArr, int i, int i2, xw4 xw4Var, int[] iArr2, int i3, int i4, fp7 fp7Var, la6 la6Var, yec yecVar, c94 c94Var, nn6 nn6Var) {
+        this.a = iArr;
+        this.b = objArr;
+        this.c = i;
+        this.d = i2;
+        this.f = zo8.A(xw4Var);
+        this.g = iArr2;
+        this.h = i3;
+        this.i = i4;
+        this.j = fp7Var;
+        this.k = la6Var;
+        this.l = yecVar;
+        this.e = xw4Var;
+        this.m = nn6Var;
     }
 
-    public final void a() {
-        boolean z = this.b;
-        String str = "LOC_ERR";
+    public static Field F(Class cls, String str) {
+        try {
+            return cls.getDeclaredField(str);
+        } catch (NoSuchFieldException unused) {
+            Field[] declaredFields = cls.getDeclaredFields();
+            for (Field field : declaredFields) {
+                if (str.equals(field.getName())) {
+                    return field;
+                }
+            }
+            StringBuilder p = zo8.p("Field ", str, " for ");
+            p.append(cls.getName());
+            p.append(" not found. Known fields are ");
+            p.append(Arrays.toString(declaredFields));
+            throw new RuntimeException(p.toString());
+        }
+    }
+
+    public static int I(int i) {
+        return (i & 267386880) >>> 20;
+    }
+
+    public static boolean p(Object obj) {
+        if (obj == null) {
+            return false;
+        }
+        if (obj instanceof xw4) {
+            return ((xw4) obj).g();
+        }
+        return true;
+    }
+
+    public static defpackage.e97 w(defpackage.n79 r32, defpackage.fp7 r33, defpackage.la6 r34, defpackage.yec r35, defpackage.c94 r36, defpackage.nn6 r37) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.e97.w(n79, fp7, la6, yec, c94, nn6):e97");
+    }
+
+    public static long x(int i) {
+        return i & 1048575;
+    }
+
+    public static int y(long j, Object obj) {
+        return ((Integer) ifc.h(j, obj)).intValue();
+    }
+
+    public static long z(long j, Object obj) {
+        return ((Long) ifc.h(j, obj)).longValue();
+    }
+
+    public final int A(int i) {
+        if (i >= this.c && i <= this.d) {
+            int[] iArr = this.a;
+            int length = (iArr.length / 3) - 1;
+            int i2 = 0;
+            while (i2 <= length) {
+                int i3 = (length + i2) >>> 1;
+                int i4 = i3 * 3;
+                int i5 = iArr[i4];
+                if (i == i5) {
+                    return i4;
+                }
+                if (i < i5) {
+                    length = i3 - 1;
+                } else {
+                    i2 = i3 + 1;
+                }
+            }
+            return -1;
+        }
+        return -1;
+    }
+
+    public final void B(Object obj, long j, mf0 mf0Var, zy9 zy9Var, b94 b94Var) {
+        int u;
+        this.k.getClass();
+        ou5 a = la6.a(j, obj);
+        yl2 yl2Var = (yl2) mf0Var.d;
+        int i = mf0Var.a;
+        if ((i & 7) == 3) {
+            do {
+                xw4 a2 = zy9Var.a();
+                mf0Var.e(a2, zy9Var, b94Var);
+                zy9Var.c(a2);
+                a.add(a2);
+                if (!yl2Var.c() && mf0Var.c == 0) {
+                    u = yl2Var.u();
+                } else {
+                    return;
+                }
+            } while (u == i);
+            mf0Var.c = u;
+            return;
+        }
+        throw bv5.b();
+    }
+
+    public final void C(Object obj, int i, mf0 mf0Var, zy9 zy9Var, b94 b94Var) {
+        int u;
+        this.k.getClass();
+        ou5 a = la6.a(i & 1048575, obj);
+        yl2 yl2Var = (yl2) mf0Var.d;
+        int i2 = mf0Var.a;
+        if ((i2 & 7) == 2) {
+            do {
+                xw4 a2 = zy9Var.a();
+                mf0Var.f(a2, zy9Var, b94Var);
+                zy9Var.c(a2);
+                a.add(a2);
+                if (!yl2Var.c() && mf0Var.c == 0) {
+                    u = yl2Var.u();
+                } else {
+                    return;
+                }
+            } while (u == i2);
+            mf0Var.c = u;
+            return;
+        }
+        throw bv5.b();
+    }
+
+    public final void D(int i, mf0 mf0Var, Object obj) {
+        yl2 yl2Var = (yl2) mf0Var.d;
+        if ((536870912 & i) != 0) {
+            mf0Var.B(2);
+            ifc.o(i & 1048575, obj, yl2Var.t());
+            return;
+        }
+        int i2 = i & 1048575;
+        if (this.f) {
+            mf0Var.B(2);
+            ifc.o(i2, obj, yl2Var.s());
+            return;
+        }
+        ifc.o(i2, obj, mf0Var.h());
+    }
+
+    public final void E(int i, mf0 mf0Var, Object obj) {
+        boolean z;
+        if ((536870912 & i) != 0) {
+            z = true;
+        } else {
+            z = false;
+        }
+        la6 la6Var = this.k;
+        int i2 = i & 1048575;
         if (z) {
-            this.d.setAlpha(1.0f);
-            this.h.setAlpha(0.0f);
-            this.f.setVisibility(8);
-            TextView textView = this.e;
-            if (fg7.s1(this.a).l4.f0.f) {
-                long j = this.s * 1000;
-                try {
-                    Calendar calendar = Calendar.getInstance();
-                    int i = calendar.get(6);
-                    int i2 = calendar.get(1);
-                    calendar.setTimeInMillis(j);
-                    int i3 = calendar.get(6);
-                    int i4 = calendar.get(1);
-                    if (i3 == i && i2 == i4) {
-                        str = ve6.a0(null, null, 2131746909, ve6.D0().o0().format(new Date(j)));
-                    } else if (i3 + 1 == i && i2 == i4) {
-                        str = ve6.a0(null, null, 2131746908, ve6.D0().o0().format(new Date(j)));
-                    } else if (Math.abs(System.currentTimeMillis() - j) < 31536000000L) {
-                        str = ve6.a0(null, null, 2131746910, ve6.D0().p0().format(new Date(j)), ve6.D0().o0().format(new Date(j)));
-                    } else {
-                        str = ve6.a0(null, null, 2131746910, ve6.D0().B0().format(new Date(j)), ve6.D0().o0().format(new Date(j)));
+            la6Var.getClass();
+            mf0Var.v(la6.a(i2, obj), true);
+            return;
+        }
+        la6Var.getClass();
+        mf0Var.v(la6.a(i2, obj), false);
+    }
+
+    public final void G(int i, Object obj) {
+        int i2 = this.a[i + 2];
+        long j = 1048575 & i2;
+        if (j == 1048575) {
+            return;
+        }
+        ifc.m(j, obj, ifc.f(j, obj) | (1 << (i2 >>> 20)));
+    }
+
+    public final void H(int i, int i2, Object obj) {
+        ifc.m(this.a[i2 + 2] & 1048575, obj, i);
+    }
+
+    public final int J(int i) {
+        return this.a[i + 1];
+    }
+
+    @Override
+    public final xw4 a() {
+        this.j.getClass();
+        return this.e.i();
+    }
+
+    @Override
+    public final void b(Object obj, Object obj2) {
+        Object obj3;
+        if (p(obj)) {
+            obj2.getClass();
+            int i = 0;
+            while (true) {
+                int[] iArr = this.a;
+                if (i < iArr.length) {
+                    int J = J(i);
+                    long j = 1048575 & J;
+                    int i2 = iArr[i];
+                    switch (I(J)) {
+                        case 0:
+                            if (n(i, obj2)) {
+                                hfc hfcVar = ifc.c;
+                                obj3 = obj;
+                                hfcVar.f(obj3, j, hfcVar.b(j, obj2));
+                                G(i, obj3);
+                                continue;
+                                i += 3;
+                                obj = obj3;
+                            }
+                            break;
+                        case 1:
+                            if (n(i, obj2)) {
+                                hfc hfcVar2 = ifc.c;
+                                hfcVar2.g(obj, j, hfcVar2.c(j, obj2));
+                                G(i, obj);
+                                break;
+                            }
+                            break;
+                        case 2:
+                            if (n(i, obj2)) {
+                                ifc.n(obj, j, ifc.g(j, obj2));
+                                G(i, obj);
+                                break;
+                            }
+                            break;
+                        case 3:
+                            if (n(i, obj2)) {
+                                ifc.n(obj, j, ifc.g(j, obj2));
+                                G(i, obj);
+                                break;
+                            }
+                            break;
+                        case 4:
+                            if (n(i, obj2)) {
+                                ifc.m(j, obj, ifc.f(j, obj2));
+                                G(i, obj);
+                                break;
+                            }
+                            break;
+                        case 5:
+                            if (n(i, obj2)) {
+                                ifc.n(obj, j, ifc.g(j, obj2));
+                                G(i, obj);
+                                break;
+                            }
+                            break;
+                        case 6:
+                            if (n(i, obj2)) {
+                                ifc.m(j, obj, ifc.f(j, obj2));
+                                G(i, obj);
+                                break;
+                            }
+                            break;
+                        case 7:
+                            if (n(i, obj2)) {
+                                hfc hfcVar3 = ifc.c;
+                                hfcVar3.d(obj, j, hfcVar3.a(j, obj2));
+                                G(i, obj);
+                                break;
+                            }
+                            break;
+                        case 8:
+                            if (n(i, obj2)) {
+                                ifc.o(j, obj, ifc.h(j, obj2));
+                                G(i, obj);
+                                break;
+                            }
+                            break;
+                        case 9:
+                            s(i, obj, obj2);
+                            break;
+                        case 10:
+                            if (n(i, obj2)) {
+                                ifc.o(j, obj, ifc.h(j, obj2));
+                                G(i, obj);
+                                break;
+                            }
+                            break;
+                        case 11:
+                            if (n(i, obj2)) {
+                                ifc.m(j, obj, ifc.f(j, obj2));
+                                G(i, obj);
+                                break;
+                            }
+                            break;
+                        case 12:
+                            if (n(i, obj2)) {
+                                ifc.m(j, obj, ifc.f(j, obj2));
+                                G(i, obj);
+                                break;
+                            }
+                            break;
+                        case 13:
+                            if (n(i, obj2)) {
+                                ifc.m(j, obj, ifc.f(j, obj2));
+                                G(i, obj);
+                                break;
+                            }
+                            break;
+                        case 14:
+                            if (n(i, obj2)) {
+                                ifc.n(obj, j, ifc.g(j, obj2));
+                                G(i, obj);
+                                break;
+                            }
+                            break;
+                        case 15:
+                            if (n(i, obj2)) {
+                                ifc.m(j, obj, ifc.f(j, obj2));
+                                G(i, obj);
+                                break;
+                            }
+                            break;
+                        case 16:
+                            if (n(i, obj2)) {
+                                ifc.n(obj, j, ifc.g(j, obj2));
+                                G(i, obj);
+                                break;
+                            }
+                            break;
+                        case 17:
+                            s(i, obj, obj2);
+                            break;
+                        case 18:
+                        case 19:
+                        case 20:
+                        case 21:
+                        case 22:
+                        case 23:
+                        case 24:
+                        case 25:
+                        case 26:
+                        case 27:
+                        case 28:
+                        case 29:
+                        case 30:
+                        case 31:
+                        case 32:
+                        case 33:
+                        case 34:
+                        case 35:
+                        case 36:
+                        case 37:
+                        case 38:
+                        case 39:
+                        case 40:
+                        case 41:
+                        case 42:
+                        case 43:
+                        case 44:
+                        case 45:
+                        case 46:
+                        case 47:
+                        case 48:
+                        case 49:
+                            this.k.getClass();
+                            ou5 ou5Var = (ou5) ifc.h(j, obj);
+                            ou5 ou5Var2 = (ou5) ifc.h(j, obj2);
+                            int size = ou5Var.size();
+                            int size2 = ou5Var2.size();
+                            if (size > 0 && size2 > 0) {
+                                if (!((t3) ou5Var).a) {
+                                    ou5Var = ((i19) ou5Var).j(size2 + size);
+                                }
+                                ou5Var.addAll(ou5Var2);
+                            }
+                            if (size > 0) {
+                                ou5Var2 = ou5Var;
+                            }
+                            ifc.o(j, obj, ou5Var2);
+                            break;
+                        case 50:
+                            Class cls = cz9.a;
+                            Object h = ifc.h(j, obj);
+                            Object h2 = ifc.h(j, obj2);
+                            this.m.getClass();
+                            ifc.o(j, obj, nn6.a(h, h2));
+                            break;
+                        case 51:
+                        case 52:
+                        case 53:
+                        case 54:
+                        case 55:
+                        case 56:
+                        case 57:
+                        case 58:
+                        case 59:
+                            if (q(i2, i, obj2)) {
+                                ifc.o(j, obj, ifc.h(j, obj2));
+                                H(i2, i, obj);
+                                break;
+                            }
+                            break;
+                        case 60:
+                            t(i, obj, obj2);
+                            break;
+                        case 61:
+                        case 62:
+                        case 63:
+                        case 64:
+                        case 65:
+                        case 66:
+                        case 67:
+                            if (q(i2, i, obj2)) {
+                                ifc.o(j, obj, ifc.h(j, obj2));
+                                H(i2, i, obj);
+                                break;
+                            }
+                            break;
+                        case 68:
+                            t(i, obj, obj2);
+                            break;
                     }
-                } catch (Exception e) {
-                    ae4.g(e, true);
-                }
-            } else {
-                str = ve6.L(this.w);
-            }
-            textView.setText(str);
-        } else if (z) {
-            this.d.setAlpha(1.0f);
-            this.h.setAlpha(0.0f);
-            this.f.setVisibility(8);
-            TextView textView2 = this.e;
-            long j2 = this.x * 1000;
-            try {
-                Calendar calendar2 = Calendar.getInstance();
-                int i5 = calendar2.get(6);
-                int i6 = calendar2.get(1);
-                calendar2.setTimeInMillis(j2);
-                int i7 = calendar2.get(6);
-                int i8 = calendar2.get(1);
-                if (i7 == i5 && i6 == i8) {
-                    str = ve6.a0(null, null, 2131746918, ve6.D0().o0().format(new Date(j2)));
-                } else if (i7 + 1 == i5 && i6 == i8) {
-                    str = ve6.a0(null, null, 2131746917, ve6.D0().o0().format(new Date(j2)));
-                } else if (Math.abs(System.currentTimeMillis() - j2) < 31536000000L) {
-                    str = ve6.a0(null, null, 2131746919, ve6.D0().p0().format(new Date(j2)), ve6.D0().o0().format(new Date(j2)));
+                    obj3 = obj;
+                    i += 3;
+                    obj = obj3;
                 } else {
-                    str = ve6.a0(null, null, 2131746919, ve6.D0().B0().format(new Date(j2)), ve6.D0().o0().format(new Date(j2)));
+                    cz9.k(this.l, obj, obj2);
+                    return;
                 }
-            } catch (Exception e2) {
-                ae4.g(e2, true);
             }
-            textView2.setText(str);
         } else {
-            setOnClickListener(null);
-            this.d.setAlpha(0.0f);
-            this.h.setAlpha(1.0f);
-            this.f.setVisibility(0);
-            TLRPC.TL_messages_getOutboxReadDate tL_messages_getOutboxReadDate = new TLRPC.TL_messages_getOutboxReadDate();
-            tL_messages_getOutboxReadDate.peer = fg7.s1(this.a).j1(this.n);
-            tL_messages_getOutboxReadDate.msg_id = this.r;
-            ConnectionsManager.getInstance(this.a).sendRequest(tL_messages_getOutboxReadDate, new m45(this, (byte) 10));
+            te6.h(obj, "Mutating immutable message: ");
         }
     }
 
     @Override
-    public final void onDetachedFromWindow() {
-        l21 l21Var;
-        super.onDetachedFromWindow();
-        h31 h31Var = h31.x;
-        if (h31Var != null && (l21Var = h31Var.e) != null && l21Var.getParent() != null && (h31Var.e.getParent().getParent() instanceof z11)) {
-            h31Var.b();
+    public final void c(Object obj) {
+        if (p(obj)) {
+            if (obj instanceof xw4) {
+                xw4 xw4Var = (xw4) obj;
+                xw4Var.k(Integer.MAX_VALUE);
+                xw4Var.memoizedHashCode = 0;
+                xw4Var.h();
+            }
+            int[] iArr = this.a;
+            int length = iArr.length;
+            for (int i = 0; i < length; i += 3) {
+                int J = J(i);
+                long j = 1048575 & J;
+                int I = I(J);
+                Unsafe unsafe = o;
+                if (I != 9) {
+                    if (I != 60 && I != 68) {
+                        switch (I) {
+                            case 18:
+                            case 19:
+                            case 20:
+                            case 21:
+                            case 22:
+                            case 23:
+                            case 24:
+                            case 25:
+                            case 26:
+                            case 27:
+                            case 28:
+                            case 29:
+                            case 30:
+                            case 31:
+                            case 32:
+                            case 33:
+                            case 34:
+                            case 35:
+                            case 36:
+                            case 37:
+                            case 38:
+                            case 39:
+                            case 40:
+                            case 41:
+                            case 42:
+                            case 43:
+                            case 44:
+                            case 45:
+                            case 46:
+                            case 47:
+                            case 48:
+                            case 49:
+                                this.k.getClass();
+                                t3 t3Var = (t3) ((ou5) ifc.h(j, obj));
+                                if (t3Var.a) {
+                                    t3Var.a = false;
+                                    break;
+                                } else {
+                                    break;
+                                }
+                            case 50:
+                                Object object = unsafe.getObject(obj, j);
+                                if (object != null) {
+                                    this.m.getClass();
+                                    ((mn6) object).a = false;
+                                    unsafe.putObject(obj, j, object);
+                                    break;
+                                } else {
+                                    break;
+                                }
+                        }
+                    } else if (q(iArr[i], i, obj)) {
+                        m(i).c(unsafe.getObject(obj, j));
+                    }
+                }
+                if (n(i, obj)) {
+                    m(i).c(unsafe.getObject(obj, j));
+                }
+            }
+            this.l.getClass();
+            xec xecVar = ((xw4) obj).unknownFields;
+            if (xecVar.e) {
+                xecVar.e = false;
+            }
         }
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        float f;
-        View view = (View) getParent();
-        int size = View.MeasureSpec.getSize(i);
-        int mode = View.MeasureSpec.getMode(i);
-        if (this.G < 0.0f) {
-            this.G = 0.0f;
-            boolean z = this.b;
-            TextView textView = this.e;
-            if (!z) {
-                long currentTimeMillis = System.currentTimeMillis();
-                float max = Math.max(this.G, gl.M(144.0f));
-                this.G = max;
-                float max2 = Math.max(max, textView.getPaint().measureText(ve6.M0(2131746912, null)) + gl.M(48.0f));
-                this.G = max2;
-                float max3 = Math.max(max2, textView.getPaint().measureText(ve6.M0(2131746916, null) + this.f.getPaint().measureText(ve6.M0(2131746914, null))) + gl.M(64.0f));
-                this.G = max3;
-                float max4 = Math.max(max3, textView.getPaint().measureText(ve6.a0(null, null, 2131746913, ve6.D0().o0().format(new Date(currentTimeMillis)))) + ((float) gl.M(48.0f)));
-                this.G = max4;
-                int i3 = this.E;
-                if (i3 > 86400) {
-                    f = 48.0f;
-                    max4 = Math.max(max4, textView.getPaint().measureText(ve6.a0(null, null, 2131746911, ve6.D0().o0().format(new Date(currentTimeMillis)))) + gl.M(48.0f));
-                    this.G = max4;
-                } else {
-                    f = 48.0f;
+    public final boolean d(Object obj) {
+        int i;
+        int i2;
+        int i3;
+        int i4 = 1048575;
+        int i5 = 0;
+        int i6 = 0;
+        while (i6 < this.h) {
+            int i7 = this.g[i6];
+            int[] iArr = this.a;
+            int i8 = iArr[i7];
+            int J = J(i7);
+            int i9 = iArr[i7 + 2];
+            int i10 = i9 & 1048575;
+            int i11 = 1 << (i9 >>> 20);
+            if (i10 != i4) {
+                if (i10 != 1048575) {
+                    i5 = o.getInt(obj, i10);
                 }
-                if (i3 > 172800) {
-                    float max5 = Math.max(max4, textView.getPaint().measureText(ve6.a0(null, null, 2131746915, ve6.D0().p0().format(new Date(currentTimeMillis)), ve6.D0().o0().format(new Date(currentTimeMillis)))) + gl.M(f));
-                    this.G = max5;
-                    this.G = Math.max(max5, textView.getPaint().measureText(ve6.a0(null, null, 2131746915, ve6.D0().B0().format(new Date(currentTimeMillis)), ve6.D0().o0().format(new Date(currentTimeMillis)))) + gl.M(f));
-                }
+                i2 = i7;
+                i3 = i5;
+                i = i10;
             } else {
-                this.G = textView.getPaint().measureText(textView.getText().toString()) + gl.M(48.0f);
+                int i12 = i5;
+                i = i4;
+                i2 = i7;
+                i3 = i12;
+            }
+            if ((268435456 & J) == 0 || o(obj, i2, i, i3, i11)) {
+                int I = I(J);
+                if (I != 9 && I != 17) {
+                    if (I != 27) {
+                        if (I != 60 && I != 68) {
+                            if (I != 49) {
+                                if (I == 50) {
+                                    Object h = ifc.h(J & 1048575, obj);
+                                    this.m.getClass();
+                                    mn6 mn6Var = (mn6) h;
+                                    if (mn6Var.isEmpty()) {
+                                        continue;
+                                    } else {
+                                        if (((s8d) ((ln6) this.b[(i2 / 3) << 1]).a.c).a == v8d.r) {
+                                            zy9 zy9Var = null;
+                                            for (Object obj2 : mn6Var.values()) {
+                                                if (zy9Var == null) {
+                                                    zy9Var = h19.c.a(obj2.getClass());
+                                                }
+                                                if (!zy9Var.d(obj2)) {
+                                                }
+                                            }
+                                            continue;
+                                        } else {
+                                            continue;
+                                        }
+                                    }
+                                } else {
+                                    continue;
+                                }
+                                i6++;
+                                i4 = i;
+                                i5 = i3;
+                            }
+                        } else {
+                            if (q(i8, i2, obj) && !m(i2).d(ifc.h(J & 1048575, obj))) {
+                            }
+                            i6++;
+                            i4 = i;
+                            i5 = i3;
+                        }
+                    }
+                    List list = (List) ifc.h(J & 1048575, obj);
+                    if (list.isEmpty()) {
+                        continue;
+                    } else {
+                        zy9 m = m(i2);
+                        for (int i13 = 0; i13 < list.size(); i13++) {
+                            if (m.d(list.get(i13))) {
+                            }
+                        }
+                        continue;
+                    }
+                    i6++;
+                    i4 = i;
+                    i5 = i3;
+                } else {
+                    if (o(obj, i2, i, i3, i11) && !m(i2).d(ifc.h(J & 1048575, obj))) {
+                    }
+                    i6++;
+                    i4 = i;
+                    i5 = i3;
+                }
+            }
+            return false;
+        }
+        return true;
+    }
+
+    @Override
+    public final boolean e(defpackage.xw4 r12, defpackage.xw4 r13) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.e97.e(xw4, xw4):boolean");
+    }
+
+    @Override
+    public final int f(defpackage.xw4 r12) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.e97.f(xw4):int");
+    }
+
+    @Override
+    public final int g(xw4 xw4Var) {
+        int i;
+        int g;
+        int g2;
+        int g3;
+        int i2;
+        int g4;
+        int i3;
+        int g5;
+        int g6;
+        int f;
+        int g7;
+        int a;
+        int g8;
+        int a2;
+        int c;
+        int g9;
+        int size;
+        int i4;
+        int g10;
+        int g11;
+        int g12;
+        int size2;
+        int g13;
+        int i5;
+        int g14;
+        int g15;
+        int i6;
+        int g16;
+        int i7;
+        int f2;
+        e97 e97Var = this;
+        xw4 xw4Var2 = xw4Var;
+        int i8 = 0;
+        int i9 = 0;
+        int i10 = 0;
+        int i11 = 1048575;
+        while (true) {
+            int[] iArr = e97Var.a;
+            if (i8 < iArr.length) {
+                int J = e97Var.J(i8);
+                int I = I(J);
+                int i12 = iArr[i8];
+                int i13 = iArr[i8 + 2];
+                int i14 = i13 & 1048575;
+                Unsafe unsafe = o;
+                if (I <= 17) {
+                    if (i14 != i11) {
+                        if (i14 == 1048575) {
+                            i9 = 0;
+                        } else {
+                            i9 = unsafe.getInt(xw4Var2, i14);
+                        }
+                        i11 = i14;
+                    }
+                    i = 1 << (i13 >>> 20);
+                } else {
+                    i = 0;
+                }
+                long j = J & 1048575;
+                if (I >= rc4.b.a) {
+                    byte b = rc4.c.a;
+                }
+                switch (I) {
+                    case 0:
+                        if (e97Var.o(xw4Var2, i8, i11, i9, i)) {
+                            g = am2.g(i12);
+                            c = g + 8;
+                            i10 += c;
+                            break;
+                        } else {
+                            break;
+                        }
+                    case 1:
+                        if (e97Var.o(xw4Var2, i8, i11, i9, i)) {
+                            g2 = am2.g(i12);
+                            g6 = g2 + 4;
+                            i10 += g6;
+                        }
+                        e97Var = this;
+                        xw4Var2 = xw4Var;
+                        break;
+                    case 2:
+                        if (e97Var.o(xw4Var2, i8, i11, i9, i)) {
+                            long j2 = unsafe.getLong(xw4Var2, j);
+                            g3 = am2.g(i12);
+                            i2 = am2.i(j2);
+                            i10 += i2 + g3;
+                        }
+                        e97Var = this;
+                        break;
+                    case 3:
+                        if (e97Var.o(xw4Var2, i8, i11, i9, i)) {
+                            long j3 = unsafe.getLong(xw4Var2, j);
+                            g3 = am2.g(i12);
+                            i2 = am2.i(j3);
+                            i10 += i2 + g3;
+                        }
+                        e97Var = this;
+                        break;
+                    case 4:
+                        if (e97Var.o(xw4Var2, i8, i11, i9, i)) {
+                            int i15 = unsafe.getInt(xw4Var2, j);
+                            g4 = am2.g(i12);
+                            i3 = am2.i(i15);
+                            i10 += i3 + g4;
+                        }
+                        e97Var = this;
+                        break;
+                    case 5:
+                        if (e97Var.o(xw4Var2, i8, i11, i9, i)) {
+                            g5 = am2.g(i12);
+                            g6 = g5 + 8;
+                            i10 += g6;
+                        }
+                        e97Var = this;
+                        xw4Var2 = xw4Var;
+                        break;
+                    case 6:
+                        if (e97Var.o(xw4Var2, i8, i11, i9, i)) {
+                            g2 = am2.g(i12);
+                            g6 = g2 + 4;
+                            i10 += g6;
+                        }
+                        e97Var = this;
+                        xw4Var2 = xw4Var;
+                        break;
+                    case 7:
+                        if (e97Var.o(xw4Var2, i8, i11, i9, i)) {
+                            g6 = am2.g(i12) + 1;
+                            i10 += g6;
+                        }
+                        e97Var = this;
+                        xw4Var2 = xw4Var;
+                        break;
+                    case 8:
+                        if (e97Var.o(xw4Var2, i8, i11, i9, i)) {
+                            Object object = unsafe.getObject(xw4Var2, j);
+                            if (object instanceof z51) {
+                                int g17 = am2.g(i12);
+                                int size3 = ((z51) object).size();
+                                f = rw6.f(size3, size3, g17, i10);
+                            } else {
+                                f = am2.f((String) object) + am2.g(i12) + i10;
+                            }
+                            i10 = f;
+                        }
+                        e97Var = this;
+                        break;
+                    case 9:
+                        if (e97Var.o(xw4Var2, i8, i11, i9, i)) {
+                            Object object2 = unsafe.getObject(xw4Var2, j);
+                            zy9 m = e97Var.m(i8);
+                            Class cls = cz9.a;
+                            g7 = am2.g(i12);
+                            a = ((p3) object2).a(m);
+                            i10 = rw6.f(a, a, g7, i10);
+                            break;
+                        } else {
+                            break;
+                        }
+                    case 10:
+                        if (e97Var.o(xw4Var2, i8, i11, i9, i)) {
+                            int g18 = am2.g(i12);
+                            int size4 = ((z51) unsafe.getObject(xw4Var2, j)).size();
+                            i10 = rw6.f(size4, size4, g18, i10);
+                        }
+                        e97Var = this;
+                        break;
+                    case 11:
+                        if (e97Var.o(xw4Var2, i8, i11, i9, i)) {
+                            int i16 = unsafe.getInt(xw4Var2, j);
+                            g4 = am2.g(i12);
+                            i3 = am2.h(i16);
+                            i10 += i3 + g4;
+                        }
+                        e97Var = this;
+                        break;
+                    case 12:
+                        if (e97Var.o(xw4Var2, i8, i11, i9, i)) {
+                            int i17 = unsafe.getInt(xw4Var2, j);
+                            g4 = am2.g(i12);
+                            i3 = am2.i(i17);
+                            i10 += i3 + g4;
+                        }
+                        e97Var = this;
+                        break;
+                    case 13:
+                        if (e97Var.o(xw4Var2, i8, i11, i9, i)) {
+                            g2 = am2.g(i12);
+                            g6 = g2 + 4;
+                            i10 += g6;
+                        }
+                        e97Var = this;
+                        xw4Var2 = xw4Var;
+                        break;
+                    case 14:
+                        if (e97Var.o(xw4Var2, i8, i11, i9, i)) {
+                            g5 = am2.g(i12);
+                            g6 = g5 + 8;
+                            i10 += g6;
+                        }
+                        e97Var = this;
+                        xw4Var2 = xw4Var;
+                        break;
+                    case 15:
+                        if (e97Var.o(xw4Var2, i8, i11, i9, i)) {
+                            int i18 = unsafe.getInt(xw4Var2, j);
+                            g4 = am2.g(i12);
+                            i3 = am2.h((i18 << 1) ^ (i18 >> 31));
+                            i10 += i3 + g4;
+                        }
+                        e97Var = this;
+                        break;
+                    case 16:
+                        if (e97Var.o(xw4Var2, i8, i11, i9, i)) {
+                            long j4 = unsafe.getLong(xw4Var2, j);
+                            g3 = am2.g(i12);
+                            i2 = am2.i((j4 << 1) ^ (j4 >> 63));
+                            i10 += i2 + g3;
+                        }
+                        e97Var = this;
+                        break;
+                    case 17:
+                        if (e97Var.o(xw4Var2, i8, i11, i9, i)) {
+                            zy9 m2 = e97Var.m(i8);
+                            g8 = am2.g(i12) << 1;
+                            a2 = ((p3) unsafe.getObject(xw4Var2, j)).a(m2);
+                            c = a2 + g8;
+                            i10 += c;
+                            break;
+                        } else {
+                            break;
+                        }
+                    case 18:
+                        c = cz9.c(i12, (List) unsafe.getObject(xw4Var2, j));
+                        i10 += c;
+                        break;
+                    case 19:
+                        c = cz9.b(i12, (List) unsafe.getObject(xw4Var2, j));
+                        i10 += c;
+                        break;
+                    case 20:
+                        List list = (List) unsafe.getObject(xw4Var2, j);
+                        Class cls2 = cz9.a;
+                        if (list.size() != 0) {
+                            g9 = (am2.g(i12) * list.size()) + cz9.e(list);
+                            i10 += g9;
+                            break;
+                        }
+                        g9 = 0;
+                        i10 += g9;
+                    case 21:
+                        List list2 = (List) unsafe.getObject(xw4Var2, j);
+                        Class cls3 = cz9.a;
+                        size = list2.size();
+                        if (size != 0) {
+                            i4 = cz9.i(list2);
+                            g10 = am2.g(i12);
+                            g9 = (g10 * size) + i4;
+                            i10 += g9;
+                            break;
+                        }
+                        g9 = 0;
+                        i10 += g9;
+                    case 22:
+                        List list3 = (List) unsafe.getObject(xw4Var2, j);
+                        Class cls4 = cz9.a;
+                        size = list3.size();
+                        if (size != 0) {
+                            i4 = cz9.d(list3);
+                            g10 = am2.g(i12);
+                            g9 = (g10 * size) + i4;
+                            i10 += g9;
+                            break;
+                        }
+                        g9 = 0;
+                        i10 += g9;
+                    case 23:
+                        c = cz9.c(i12, (List) unsafe.getObject(xw4Var2, j));
+                        i10 += c;
+                        break;
+                    case 24:
+                        c = cz9.b(i12, (List) unsafe.getObject(xw4Var2, j));
+                        i10 += c;
+                        break;
+                    case 25:
+                        Class cls5 = cz9.a;
+                        int size5 = ((List) unsafe.getObject(xw4Var2, j)).size();
+                        if (size5 == 0) {
+                            g11 = 0;
+                        } else {
+                            g11 = (am2.g(i12) + 1) * size5;
+                        }
+                        i10 += g11;
+                        break;
+                    case 26:
+                        List list4 = (List) unsafe.getObject(xw4Var2, j);
+                        Class cls6 = cz9.a;
+                        int size6 = list4.size();
+                        if (size6 != 0) {
+                            g9 = am2.g(i12) * size6;
+                            if (list4 instanceof n56) {
+                                n56 n56Var = (n56) list4;
+                                for (int i19 = 0; i19 < size6; i19++) {
+                                    Object a3 = n56Var.a();
+                                    if (a3 instanceof z51) {
+                                        int size7 = ((z51) a3).size();
+                                        g9 = am2.h(size7) + size7 + g9;
+                                    } else {
+                                        g9 = am2.f((String) a3) + g9;
+                                    }
+                                }
+                            } else {
+                                for (int i20 = 0; i20 < size6; i20++) {
+                                    Object obj = list4.get(i20);
+                                    if (obj instanceof z51) {
+                                        int size8 = ((z51) obj).size();
+                                        g9 = am2.h(size8) + size8 + g9;
+                                    } else {
+                                        g9 = am2.f((String) obj) + g9;
+                                    }
+                                }
+                            }
+                            i10 += g9;
+                            break;
+                        }
+                        g9 = 0;
+                        i10 += g9;
+                    case 27:
+                        List list5 = (List) unsafe.getObject(xw4Var2, j);
+                        zy9 m3 = e97Var.m(i8);
+                        Class cls7 = cz9.a;
+                        int size9 = list5.size();
+                        if (size9 == 0) {
+                            g12 = 0;
+                        } else {
+                            g12 = am2.g(i12) * size9;
+                            for (int i21 = 0; i21 < size9; i21++) {
+                                int a4 = ((p3) list5.get(i21)).a(m3);
+                                g12 += am2.h(a4) + a4;
+                            }
+                        }
+                        i10 += g12;
+                        break;
+                    case 28:
+                        List list6 = (List) unsafe.getObject(xw4Var2, j);
+                        Class cls8 = cz9.a;
+                        int size10 = list6.size();
+                        if (size10 != 0) {
+                            g9 = am2.g(i12) * size10;
+                            for (int i22 = 0; i22 < list6.size(); i22++) {
+                                int size11 = ((z51) list6.get(i22)).size();
+                                g9 += am2.h(size11) + size11;
+                            }
+                            i10 += g9;
+                            break;
+                        }
+                        g9 = 0;
+                        i10 += g9;
+                    case 29:
+                        List list7 = (List) unsafe.getObject(xw4Var2, j);
+                        Class cls9 = cz9.a;
+                        size = list7.size();
+                        if (size != 0) {
+                            i4 = cz9.h(list7);
+                            g10 = am2.g(i12);
+                            g9 = (g10 * size) + i4;
+                            i10 += g9;
+                            break;
+                        }
+                        g9 = 0;
+                        i10 += g9;
+                    case 30:
+                        List list8 = (List) unsafe.getObject(xw4Var2, j);
+                        Class cls10 = cz9.a;
+                        size = list8.size();
+                        if (size != 0) {
+                            i4 = cz9.a(list8);
+                            g10 = am2.g(i12);
+                            g9 = (g10 * size) + i4;
+                            i10 += g9;
+                            break;
+                        }
+                        g9 = 0;
+                        i10 += g9;
+                    case 31:
+                        c = cz9.b(i12, (List) unsafe.getObject(xw4Var2, j));
+                        i10 += c;
+                        break;
+                    case 32:
+                        c = cz9.c(i12, (List) unsafe.getObject(xw4Var2, j));
+                        i10 += c;
+                        break;
+                    case 33:
+                        List list9 = (List) unsafe.getObject(xw4Var2, j);
+                        Class cls11 = cz9.a;
+                        size = list9.size();
+                        if (size != 0) {
+                            i4 = cz9.f(list9);
+                            g10 = am2.g(i12);
+                            g9 = (g10 * size) + i4;
+                            i10 += g9;
+                            break;
+                        }
+                        g9 = 0;
+                        i10 += g9;
+                    case 34:
+                        List list10 = (List) unsafe.getObject(xw4Var2, j);
+                        Class cls12 = cz9.a;
+                        size = list10.size();
+                        if (size != 0) {
+                            i4 = cz9.g(list10);
+                            g10 = am2.g(i12);
+                            g9 = (g10 * size) + i4;
+                            i10 += g9;
+                            break;
+                        }
+                        g9 = 0;
+                        i10 += g9;
+                    case 35:
+                        Class cls13 = cz9.a;
+                        size2 = ((List) unsafe.getObject(xw4Var2, j)).size() << 3;
+                        if (size2 > 0) {
+                            g13 = am2.g(i12);
+                            i10 = rw6.f(size2, g13, size2, i10);
+                            break;
+                        } else {
+                            break;
+                        }
+                    case 36:
+                        Class cls14 = cz9.a;
+                        size2 = ((List) unsafe.getObject(xw4Var2, j)).size() << 2;
+                        if (size2 > 0) {
+                            g13 = am2.g(i12);
+                            i10 = rw6.f(size2, g13, size2, i10);
+                            break;
+                        } else {
+                            break;
+                        }
+                    case 37:
+                        size2 = cz9.e((List) unsafe.getObject(xw4Var2, j));
+                        if (size2 > 0) {
+                            g13 = am2.g(i12);
+                            i10 = rw6.f(size2, g13, size2, i10);
+                            break;
+                        } else {
+                            break;
+                        }
+                    case 38:
+                        size2 = cz9.i((List) unsafe.getObject(xw4Var2, j));
+                        if (size2 > 0) {
+                            g13 = am2.g(i12);
+                            i10 = rw6.f(size2, g13, size2, i10);
+                            break;
+                        } else {
+                            break;
+                        }
+                    case 39:
+                        size2 = cz9.d((List) unsafe.getObject(xw4Var2, j));
+                        if (size2 > 0) {
+                            g13 = am2.g(i12);
+                            i10 = rw6.f(size2, g13, size2, i10);
+                            break;
+                        } else {
+                            break;
+                        }
+                    case 40:
+                        Class cls15 = cz9.a;
+                        size2 = ((List) unsafe.getObject(xw4Var2, j)).size() << 3;
+                        if (size2 > 0) {
+                            g13 = am2.g(i12);
+                            i10 = rw6.f(size2, g13, size2, i10);
+                            break;
+                        } else {
+                            break;
+                        }
+                    case 41:
+                        Class cls16 = cz9.a;
+                        size2 = ((List) unsafe.getObject(xw4Var2, j)).size() << 2;
+                        if (size2 > 0) {
+                            g13 = am2.g(i12);
+                            i10 = rw6.f(size2, g13, size2, i10);
+                            break;
+                        } else {
+                            break;
+                        }
+                    case 42:
+                        Class cls17 = cz9.a;
+                        size2 = ((List) unsafe.getObject(xw4Var2, j)).size();
+                        if (size2 > 0) {
+                            g13 = am2.g(i12);
+                            i10 = rw6.f(size2, g13, size2, i10);
+                            break;
+                        } else {
+                            break;
+                        }
+                    case 43:
+                        size2 = cz9.h((List) unsafe.getObject(xw4Var2, j));
+                        if (size2 > 0) {
+                            g13 = am2.g(i12);
+                            i10 = rw6.f(size2, g13, size2, i10);
+                            break;
+                        } else {
+                            break;
+                        }
+                    case 44:
+                        size2 = cz9.a((List) unsafe.getObject(xw4Var2, j));
+                        if (size2 > 0) {
+                            g13 = am2.g(i12);
+                            i10 = rw6.f(size2, g13, size2, i10);
+                            break;
+                        } else {
+                            break;
+                        }
+                    case 45:
+                        Class cls18 = cz9.a;
+                        size2 = ((List) unsafe.getObject(xw4Var2, j)).size() << 2;
+                        if (size2 > 0) {
+                            g13 = am2.g(i12);
+                            i10 = rw6.f(size2, g13, size2, i10);
+                            break;
+                        } else {
+                            break;
+                        }
+                    case 46:
+                        Class cls19 = cz9.a;
+                        size2 = ((List) unsafe.getObject(xw4Var2, j)).size() << 3;
+                        if (size2 > 0) {
+                            g13 = am2.g(i12);
+                            i10 = rw6.f(size2, g13, size2, i10);
+                            break;
+                        } else {
+                            break;
+                        }
+                    case 47:
+                        size2 = cz9.f((List) unsafe.getObject(xw4Var2, j));
+                        if (size2 > 0) {
+                            g13 = am2.g(i12);
+                            i10 = rw6.f(size2, g13, size2, i10);
+                            break;
+                        } else {
+                            break;
+                        }
+                    case 48:
+                        size2 = cz9.g((List) unsafe.getObject(xw4Var2, j));
+                        if (size2 > 0) {
+                            g13 = am2.g(i12);
+                            i10 = rw6.f(size2, g13, size2, i10);
+                            break;
+                        } else {
+                            break;
+                        }
+                    case 49:
+                        List list11 = (List) unsafe.getObject(xw4Var2, j);
+                        zy9 m4 = e97Var.m(i8);
+                        Class cls20 = cz9.a;
+                        int size12 = list11.size();
+                        if (size12 == 0) {
+                            i5 = 0;
+                        } else {
+                            i5 = 0;
+                            for (int i23 = 0; i23 < size12; i23++) {
+                                i5 += ((p3) list11.get(i23)).a(m4) + (am2.g(i12) << 1);
+                            }
+                        }
+                        i10 += i5;
+                        break;
+                    case 50:
+                        Object object3 = unsafe.getObject(xw4Var2, j);
+                        Object obj2 = e97Var.b[(i8 / 3) << 1];
+                        e97Var.m.getClass();
+                        mn6 mn6Var = (mn6) object3;
+                        ln6 ln6Var = (ln6) obj2;
+                        if (!mn6Var.isEmpty()) {
+                            g9 = 0;
+                            for (Map.Entry entry : mn6Var.entrySet()) {
+                                Object key = entry.getKey();
+                                Object value = entry.getValue();
+                                ln6Var.getClass();
+                                int g19 = am2.g(i12);
+                                int a5 = ln6.a(ln6Var.a, key, value);
+                                g9 = rw6.f(a5, a5, g19, g9);
+                            }
+                            i10 += g9;
+                            break;
+                        }
+                        g9 = 0;
+                        i10 += g9;
+                    case 51:
+                        if (e97Var.q(i12, i8, xw4Var2)) {
+                            g = am2.g(i12);
+                            c = g + 8;
+                            i10 += c;
+                            break;
+                        } else {
+                            break;
+                        }
+                    case 52:
+                        if (e97Var.q(i12, i8, xw4Var2)) {
+                            g14 = am2.g(i12);
+                            c = g14 + 4;
+                            i10 += c;
+                            break;
+                        } else {
+                            break;
+                        }
+                    case 53:
+                        if (e97Var.q(i12, i8, xw4Var2)) {
+                            long z = z(j, xw4Var2);
+                            g15 = am2.g(i12);
+                            i6 = am2.i(z);
+                            i10 += i6 + g15;
+                            break;
+                        } else {
+                            break;
+                        }
+                    case 54:
+                        if (e97Var.q(i12, i8, xw4Var2)) {
+                            long z2 = z(j, xw4Var2);
+                            g15 = am2.g(i12);
+                            i6 = am2.i(z2);
+                            i10 += i6 + g15;
+                            break;
+                        } else {
+                            break;
+                        }
+                    case 55:
+                        if (e97Var.q(i12, i8, xw4Var2)) {
+                            int y = y(j, xw4Var2);
+                            g16 = am2.g(i12);
+                            i7 = am2.i(y);
+                            c = i7 + g16;
+                            i10 += c;
+                            break;
+                        } else {
+                            break;
+                        }
+                    case 56:
+                        if (e97Var.q(i12, i8, xw4Var2)) {
+                            g = am2.g(i12);
+                            c = g + 8;
+                            i10 += c;
+                            break;
+                        } else {
+                            break;
+                        }
+                    case 57:
+                        if (e97Var.q(i12, i8, xw4Var2)) {
+                            g14 = am2.g(i12);
+                            c = g14 + 4;
+                            i10 += c;
+                            break;
+                        } else {
+                            break;
+                        }
+                    case 58:
+                        if (e97Var.q(i12, i8, xw4Var2)) {
+                            c = am2.g(i12) + 1;
+                            i10 += c;
+                            break;
+                        } else {
+                            break;
+                        }
+                    case 59:
+                        if (e97Var.q(i12, i8, xw4Var2)) {
+                            Object object4 = unsafe.getObject(xw4Var2, j);
+                            if (object4 instanceof z51) {
+                                int g20 = am2.g(i12);
+                                int size13 = ((z51) object4).size();
+                                f2 = rw6.f(size13, size13, g20, i10);
+                            } else {
+                                f2 = am2.f((String) object4) + am2.g(i12) + i10;
+                            }
+                            i10 = f2;
+                            break;
+                        } else {
+                            break;
+                        }
+                    case 60:
+                        if (e97Var.q(i12, i8, xw4Var2)) {
+                            Object object5 = unsafe.getObject(xw4Var2, j);
+                            zy9 m5 = e97Var.m(i8);
+                            Class cls21 = cz9.a;
+                            g7 = am2.g(i12);
+                            a = ((p3) object5).a(m5);
+                            i10 = rw6.f(a, a, g7, i10);
+                            break;
+                        } else {
+                            break;
+                        }
+                    case 61:
+                        if (e97Var.q(i12, i8, xw4Var2)) {
+                            int g21 = am2.g(i12);
+                            int size14 = ((z51) unsafe.getObject(xw4Var2, j)).size();
+                            i10 = rw6.f(size14, size14, g21, i10);
+                            break;
+                        } else {
+                            break;
+                        }
+                    case 62:
+                        if (e97Var.q(i12, i8, xw4Var2)) {
+                            int y2 = y(j, xw4Var2);
+                            g16 = am2.g(i12);
+                            i7 = am2.h(y2);
+                            c = i7 + g16;
+                            i10 += c;
+                            break;
+                        } else {
+                            break;
+                        }
+                    case 63:
+                        if (e97Var.q(i12, i8, xw4Var2)) {
+                            int y3 = y(j, xw4Var2);
+                            g16 = am2.g(i12);
+                            i7 = am2.i(y3);
+                            c = i7 + g16;
+                            i10 += c;
+                            break;
+                        } else {
+                            break;
+                        }
+                    case 64:
+                        if (e97Var.q(i12, i8, xw4Var2)) {
+                            g14 = am2.g(i12);
+                            c = g14 + 4;
+                            i10 += c;
+                            break;
+                        } else {
+                            break;
+                        }
+                    case 65:
+                        if (e97Var.q(i12, i8, xw4Var2)) {
+                            g = am2.g(i12);
+                            c = g + 8;
+                            i10 += c;
+                            break;
+                        } else {
+                            break;
+                        }
+                    case 66:
+                        if (e97Var.q(i12, i8, xw4Var2)) {
+                            int y4 = y(j, xw4Var2);
+                            g16 = am2.g(i12);
+                            i7 = am2.h((y4 << 1) ^ (y4 >> 31));
+                            c = i7 + g16;
+                            i10 += c;
+                            break;
+                        } else {
+                            break;
+                        }
+                    case 67:
+                        if (e97Var.q(i12, i8, xw4Var2)) {
+                            long z3 = z(j, xw4Var2);
+                            g15 = am2.g(i12);
+                            i6 = am2.i((z3 << 1) ^ (z3 >> 63));
+                            i10 += i6 + g15;
+                            break;
+                        } else {
+                            break;
+                        }
+                    case 68:
+                        if (e97Var.q(i12, i8, xw4Var2)) {
+                            zy9 m6 = e97Var.m(i8);
+                            g8 = am2.g(i12) << 1;
+                            a2 = ((p3) unsafe.getObject(xw4Var2, j)).a(m6);
+                            c = a2 + g8;
+                            i10 += c;
+                            break;
+                        } else {
+                            break;
+                        }
+                }
+                i8 += 3;
+            } else {
+                e97Var.l.getClass();
+                return xw4Var2.unknownFields.b() + i10;
             }
         }
-        int i4 = 1073741824;
-        if (view != null && view.getWidth() > 0) {
-            size = view.getWidth();
-            mode = 1073741824;
+    }
+
+    @Override
+    public final void h(java.lang.Object r21, defpackage.mf0 r22, defpackage.b94 r23) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.e97.h(java.lang.Object, mf0, b94):void");
+    }
+
+    @Override
+    public final void i(Object obj, l25 l25Var) {
+        int i;
+        int i2;
+        int i3;
+        e97 e97Var = this;
+        l25Var.getClass();
+        am2 am2Var = (am2) l25Var.a;
+        int[] iArr = e97Var.a;
+        int length = iArr.length;
+        int i4 = 1048575;
+        int i5 = 1048575;
+        int i6 = 0;
+        int i7 = 0;
+        while (i6 < length) {
+            int J = e97Var.J(i6);
+            int i8 = iArr[i6];
+            int I = I(J);
+            Unsafe unsafe = o;
+            if (I <= 17) {
+                int i9 = iArr[i6 + 2];
+                i = 1;
+                int i10 = i9 & i4;
+                if (i10 != i5) {
+                    if (i10 == i4) {
+                        i7 = 0;
+                    } else {
+                        i7 = unsafe.getInt(obj, i10);
+                    }
+                    i5 = i10;
+                }
+                int i11 = 1 << (i9 >>> 20);
+                i2 = J;
+                i3 = i11;
+            } else {
+                i = 1;
+                i2 = J;
+                i3 = 0;
+            }
+            long j = i2 & i4;
+            switch (I) {
+                case 0:
+                    if (e97Var.o(obj, i6, i5, i7, i3)) {
+                        am2Var.s(i8, Double.doubleToRawLongBits(ifc.c.b(j, obj)));
+                        continue;
+                    }
+                    i6 += 3;
+                    i4 = 1048575;
+                case 1:
+                    if (e97Var.o(obj, i6, i5, i7, i3)) {
+                        am2Var.q(i8, Float.floatToRawIntBits(ifc.c.c(j, obj)));
+                        break;
+                    }
+                    break;
+                case 2:
+                    if (e97Var.o(obj, i6, i5, i7, i3)) {
+                        am2Var.D(i8, unsafe.getLong(obj, j));
+                        break;
+                    }
+                    break;
+                case 3:
+                    if (e97Var.o(obj, i6, i5, i7, i3)) {
+                        am2Var.D(i8, unsafe.getLong(obj, j));
+                        break;
+                    }
+                    break;
+                case 4:
+                    if (e97Var.o(obj, i6, i5, i7, i3)) {
+                        am2Var.u(i8, unsafe.getInt(obj, j));
+                        break;
+                    }
+                    break;
+                case 5:
+                    if (e97Var.o(obj, i6, i5, i7, i3)) {
+                        am2Var.s(i8, unsafe.getLong(obj, j));
+                        break;
+                    }
+                    break;
+                case 6:
+                    if (e97Var.o(obj, i6, i5, i7, i3)) {
+                        am2Var.q(i8, unsafe.getInt(obj, j));
+                        break;
+                    }
+                    break;
+                case 7:
+                    if (e97Var.o(obj, i6, i5, i7, i3)) {
+                        am2Var.n(i8, ifc.c.a(j, obj));
+                        break;
+                    }
+                    break;
+                case 8:
+                    if (e97Var.o(obj, i6, i5, i7, i3)) {
+                        Object object = unsafe.getObject(obj, j);
+                        if (object instanceof String) {
+                            am2Var.y(i8, (String) object);
+                            break;
+                        } else {
+                            am2Var.o(i8, (z51) object);
+                            break;
+                        }
+                    }
+                    break;
+                case 9:
+                    if (e97Var.o(obj, i6, i5, i7, i3)) {
+                        am2Var.x(i8, (p3) unsafe.getObject(obj, j), e97Var.m(i6));
+                    } else {
+                        continue;
+                    }
+                    i6 += 3;
+                    i4 = 1048575;
+                case 10:
+                    if (e97Var.o(obj, i6, i5, i7, i3)) {
+                        am2Var.o(i8, (z51) unsafe.getObject(obj, j));
+                        break;
+                    }
+                    break;
+                case 11:
+                    if (e97Var.o(obj, i6, i5, i7, i3)) {
+                        am2Var.B(i8, unsafe.getInt(obj, j));
+                        break;
+                    }
+                    break;
+                case 12:
+                    if (e97Var.o(obj, i6, i5, i7, i3)) {
+                        am2Var.u(i8, unsafe.getInt(obj, j));
+                        break;
+                    }
+                    break;
+                case 13:
+                    if (e97Var.o(obj, i6, i5, i7, i3)) {
+                        am2Var.q(i8, unsafe.getInt(obj, j));
+                        break;
+                    }
+                    break;
+                case 14:
+                    if (e97Var.o(obj, i6, i5, i7, i3)) {
+                        am2Var.s(i8, unsafe.getLong(obj, j));
+                        break;
+                    }
+                    break;
+                case 15:
+                    if (e97Var.o(obj, i6, i5, i7, i3)) {
+                        int i12 = unsafe.getInt(obj, j);
+                        am2Var.B(i8, (i12 << 1) ^ (i12 >> 31));
+                        break;
+                    }
+                    break;
+                case 16:
+                    if (e97Var.o(obj, i6, i5, i7, i3)) {
+                        long j2 = unsafe.getLong(obj, j);
+                        am2Var.D(i8, (j2 << 1) ^ (j2 >> 63));
+                        break;
+                    }
+                    break;
+                case 17:
+                    if (e97Var.o(obj, i6, i5, i7, i3)) {
+                        l25Var.R(i8, unsafe.getObject(obj, j), e97Var.m(i6));
+                    } else {
+                        continue;
+                    }
+                    i6 += 3;
+                    i4 = 1048575;
+                case 18:
+                    cz9.n(iArr[i6], (List) unsafe.getObject(obj, j), l25Var, false);
+                    continue;
+                    i6 += 3;
+                    i4 = 1048575;
+                case 19:
+                    cz9.r(iArr[i6], (List) unsafe.getObject(obj, j), l25Var, false);
+                    continue;
+                    i6 += 3;
+                    i4 = 1048575;
+                case 20:
+                    cz9.t(iArr[i6], (List) unsafe.getObject(obj, j), l25Var, false);
+                    continue;
+                    i6 += 3;
+                    i4 = 1048575;
+                case 21:
+                    cz9.z(iArr[i6], (List) unsafe.getObject(obj, j), l25Var, false);
+                    continue;
+                    i6 += 3;
+                    i4 = 1048575;
+                case 22:
+                    cz9.s(iArr[i6], (List) unsafe.getObject(obj, j), l25Var, false);
+                    continue;
+                    i6 += 3;
+                    i4 = 1048575;
+                case 23:
+                    cz9.q(iArr[i6], (List) unsafe.getObject(obj, j), l25Var, false);
+                    continue;
+                    i6 += 3;
+                    i4 = 1048575;
+                case 24:
+                    cz9.p(iArr[i6], (List) unsafe.getObject(obj, j), l25Var, false);
+                    continue;
+                    i6 += 3;
+                    i4 = 1048575;
+                case 25:
+                    cz9.m(iArr[i6], (List) unsafe.getObject(obj, j), l25Var, false);
+                    continue;
+                    i6 += 3;
+                    i4 = 1048575;
+                case 26:
+                    int i13 = iArr[i6];
+                    List list = (List) unsafe.getObject(obj, j);
+                    Class cls = cz9.a;
+                    if (list == null) {
+                        continue;
+                    } else if (!list.isEmpty()) {
+                        if (list instanceof n56) {
+                            n56 n56Var = (n56) list;
+                            for (int i14 = 0; i14 < list.size(); i14++) {
+                                Object a = n56Var.a();
+                                if (a instanceof String) {
+                                    am2Var.y(i13, (String) a);
+                                } else {
+                                    am2Var.o(i13, (z51) a);
+                                }
+                            }
+                        } else {
+                            for (int i15 = 0; i15 < list.size(); i15++) {
+                                am2Var.y(i13, (String) list.get(i15));
+                            }
+                        }
+                    }
+                    i6 += 3;
+                    i4 = 1048575;
+                case 27:
+                    int i16 = iArr[i6];
+                    List list2 = (List) unsafe.getObject(obj, j);
+                    zy9 m = e97Var.m(i6);
+                    Class cls2 = cz9.a;
+                    if (list2 == null) {
+                        continue;
+                    } else if (!list2.isEmpty()) {
+                        for (int i17 = 0; i17 < list2.size(); i17++) {
+                            am2Var.x(i16, (p3) list2.get(i17), m);
+                        }
+                    }
+                    i6 += 3;
+                    i4 = 1048575;
+                case 28:
+                    int i18 = iArr[i6];
+                    List list3 = (List) unsafe.getObject(obj, j);
+                    Class cls3 = cz9.a;
+                    if (list3 == null) {
+                        continue;
+                    } else if (!list3.isEmpty()) {
+                        for (int i19 = 0; i19 < list3.size(); i19++) {
+                            am2Var.o(i18, (z51) list3.get(i19));
+                        }
+                    }
+                    i6 += 3;
+                    i4 = 1048575;
+                case 29:
+                    cz9.y(iArr[i6], (List) unsafe.getObject(obj, j), l25Var, false);
+                    continue;
+                    i6 += 3;
+                    i4 = 1048575;
+                case 30:
+                    cz9.o(iArr[i6], (List) unsafe.getObject(obj, j), l25Var, false);
+                    continue;
+                    i6 += 3;
+                    i4 = 1048575;
+                case 31:
+                    cz9.u(iArr[i6], (List) unsafe.getObject(obj, j), l25Var, false);
+                    continue;
+                    i6 += 3;
+                    i4 = 1048575;
+                case 32:
+                    cz9.v(iArr[i6], (List) unsafe.getObject(obj, j), l25Var, false);
+                    continue;
+                    i6 += 3;
+                    i4 = 1048575;
+                case 33:
+                    cz9.w(iArr[i6], (List) unsafe.getObject(obj, j), l25Var, false);
+                    continue;
+                    i6 += 3;
+                    i4 = 1048575;
+                case 34:
+                    cz9.x(iArr[i6], (List) unsafe.getObject(obj, j), l25Var, false);
+                    continue;
+                    i6 += 3;
+                    i4 = 1048575;
+                case 35:
+                    cz9.n(iArr[i6], (List) unsafe.getObject(obj, j), l25Var, i == 1 ? 1 : 0);
+                    continue;
+                    i6 += 3;
+                    i4 = 1048575;
+                case 36:
+                    cz9.r(iArr[i6], (List) unsafe.getObject(obj, j), l25Var, i == 1 ? 1 : 0);
+                    continue;
+                    i6 += 3;
+                    i4 = 1048575;
+                case 37:
+                    cz9.t(iArr[i6], (List) unsafe.getObject(obj, j), l25Var, i == 1 ? 1 : 0);
+                    continue;
+                    i6 += 3;
+                    i4 = 1048575;
+                case 38:
+                    cz9.z(iArr[i6], (List) unsafe.getObject(obj, j), l25Var, i == 1 ? 1 : 0);
+                    continue;
+                    i6 += 3;
+                    i4 = 1048575;
+                case 39:
+                    cz9.s(iArr[i6], (List) unsafe.getObject(obj, j), l25Var, i == 1 ? 1 : 0);
+                    continue;
+                    i6 += 3;
+                    i4 = 1048575;
+                case 40:
+                    cz9.q(iArr[i6], (List) unsafe.getObject(obj, j), l25Var, i == 1 ? 1 : 0);
+                    continue;
+                    i6 += 3;
+                    i4 = 1048575;
+                case 41:
+                    cz9.p(iArr[i6], (List) unsafe.getObject(obj, j), l25Var, i == 1 ? 1 : 0);
+                    continue;
+                    i6 += 3;
+                    i4 = 1048575;
+                case 42:
+                    cz9.m(iArr[i6], (List) unsafe.getObject(obj, j), l25Var, i == 1 ? 1 : 0);
+                    continue;
+                    i6 += 3;
+                    i4 = 1048575;
+                case 43:
+                    cz9.y(iArr[i6], (List) unsafe.getObject(obj, j), l25Var, i == 1 ? 1 : 0);
+                    continue;
+                    i6 += 3;
+                    i4 = 1048575;
+                case 44:
+                    cz9.o(iArr[i6], (List) unsafe.getObject(obj, j), l25Var, i == 1 ? 1 : 0);
+                    continue;
+                    i6 += 3;
+                    i4 = 1048575;
+                case 45:
+                    cz9.u(iArr[i6], (List) unsafe.getObject(obj, j), l25Var, i == 1 ? 1 : 0);
+                    continue;
+                    i6 += 3;
+                    i4 = 1048575;
+                case 46:
+                    cz9.v(iArr[i6], (List) unsafe.getObject(obj, j), l25Var, i == 1 ? 1 : 0);
+                    continue;
+                    i6 += 3;
+                    i4 = 1048575;
+                case 47:
+                    cz9.w(iArr[i6], (List) unsafe.getObject(obj, j), l25Var, i == 1 ? 1 : 0);
+                    continue;
+                    i6 += 3;
+                    i4 = 1048575;
+                case 48:
+                    cz9.x(iArr[i6], (List) unsafe.getObject(obj, j), l25Var, true);
+                    continue;
+                    i6 += 3;
+                    i4 = 1048575;
+                case 49:
+                    int i20 = iArr[i6];
+                    List list4 = (List) unsafe.getObject(obj, j);
+                    zy9 m2 = e97Var.m(i6);
+                    Class cls4 = cz9.a;
+                    if (list4 == null) {
+                        continue;
+                    } else if (!list4.isEmpty()) {
+                        for (int i21 = 0; i21 < list4.size(); i21++) {
+                            l25Var.R(i20, list4.get(i21), m2);
+                        }
+                    }
+                    i6 += 3;
+                    i4 = 1048575;
+                case 50:
+                    Object object2 = unsafe.getObject(obj, j);
+                    if (object2 != null) {
+                        Object obj2 = e97Var.b[(i6 / 3) << 1];
+                        e97Var.m.getClass();
+                        un3 un3Var = ((ln6) obj2).a;
+                        for (Map.Entry entry : ((mn6) object2).entrySet()) {
+                            am2Var.A(i8, 2);
+                            am2Var.C(ln6.a(un3Var, entry.getKey(), entry.getValue()));
+                            Object key = entry.getKey();
+                            Object value = entry.getValue();
+                            qc4.b(am2Var, (q8d) un3Var.b, i, key);
+                            qc4.b(am2Var, (s8d) un3Var.c, 2, value);
+                            i = 1;
+                        }
+                    } else {
+                        continue;
+                    }
+                    i6 += 3;
+                    i4 = 1048575;
+                case 51:
+                    if (e97Var.q(i8, i6, obj)) {
+                        am2Var.s(i8, Double.doubleToRawLongBits(((Double) ifc.h(j, obj)).doubleValue()));
+                    } else {
+                        continue;
+                    }
+                    i6 += 3;
+                    i4 = 1048575;
+                case 52:
+                    if (e97Var.q(i8, i6, obj)) {
+                        am2Var.q(i8, Float.floatToRawIntBits(((Float) ifc.h(j, obj)).floatValue()));
+                    } else {
+                        continue;
+                    }
+                    i6 += 3;
+                    i4 = 1048575;
+                case 53:
+                    if (e97Var.q(i8, i6, obj)) {
+                        am2Var.D(i8, z(j, obj));
+                    } else {
+                        continue;
+                    }
+                    i6 += 3;
+                    i4 = 1048575;
+                case 54:
+                    if (e97Var.q(i8, i6, obj)) {
+                        am2Var.D(i8, z(j, obj));
+                    } else {
+                        continue;
+                    }
+                    i6 += 3;
+                    i4 = 1048575;
+                case 55:
+                    if (e97Var.q(i8, i6, obj)) {
+                        am2Var.u(i8, y(j, obj));
+                    } else {
+                        continue;
+                    }
+                    i6 += 3;
+                    i4 = 1048575;
+                case 56:
+                    if (e97Var.q(i8, i6, obj)) {
+                        am2Var.s(i8, z(j, obj));
+                    } else {
+                        continue;
+                    }
+                    i6 += 3;
+                    i4 = 1048575;
+                case 57:
+                    if (e97Var.q(i8, i6, obj)) {
+                        am2Var.q(i8, y(j, obj));
+                    } else {
+                        continue;
+                    }
+                    i6 += 3;
+                    i4 = 1048575;
+                case 58:
+                    if (e97Var.q(i8, i6, obj)) {
+                        am2Var.n(i8, ((Boolean) ifc.h(j, obj)).booleanValue());
+                    } else {
+                        continue;
+                    }
+                    i6 += 3;
+                    i4 = 1048575;
+                case 59:
+                    if (e97Var.q(i8, i6, obj)) {
+                        Object object3 = unsafe.getObject(obj, j);
+                        if (object3 instanceof String) {
+                            am2Var.y(i8, (String) object3);
+                        } else {
+                            am2Var.o(i8, (z51) object3);
+                        }
+                    } else {
+                        continue;
+                    }
+                    i6 += 3;
+                    i4 = 1048575;
+                case 60:
+                    if (e97Var.q(i8, i6, obj)) {
+                        am2Var.x(i8, (p3) unsafe.getObject(obj, j), e97Var.m(i6));
+                    } else {
+                        continue;
+                    }
+                    i6 += 3;
+                    i4 = 1048575;
+                case 61:
+                    if (e97Var.q(i8, i6, obj)) {
+                        am2Var.o(i8, (z51) unsafe.getObject(obj, j));
+                    } else {
+                        continue;
+                    }
+                    i6 += 3;
+                    i4 = 1048575;
+                case 62:
+                    if (e97Var.q(i8, i6, obj)) {
+                        am2Var.B(i8, y(j, obj));
+                    } else {
+                        continue;
+                    }
+                    i6 += 3;
+                    i4 = 1048575;
+                case 63:
+                    if (e97Var.q(i8, i6, obj)) {
+                        am2Var.u(i8, y(j, obj));
+                    } else {
+                        continue;
+                    }
+                    i6 += 3;
+                    i4 = 1048575;
+                case 64:
+                    if (e97Var.q(i8, i6, obj)) {
+                        am2Var.q(i8, y(j, obj));
+                    } else {
+                        continue;
+                    }
+                    i6 += 3;
+                    i4 = 1048575;
+                case 65:
+                    if (e97Var.q(i8, i6, obj)) {
+                        am2Var.s(i8, z(j, obj));
+                    } else {
+                        continue;
+                    }
+                    i6 += 3;
+                    i4 = 1048575;
+                case 66:
+                    if (e97Var.q(i8, i6, obj)) {
+                        int y = y(j, obj);
+                        am2Var.B(i8, (y << 1) ^ (y >> 31));
+                    } else {
+                        continue;
+                    }
+                    i6 += 3;
+                    i4 = 1048575;
+                case 67:
+                    if (e97Var.q(i8, i6, obj)) {
+                        long z = z(j, obj);
+                        am2Var.D(i8, (z << (i == 1 ? 1L : 0L)) ^ (z >> 63));
+                    } else {
+                        continue;
+                    }
+                    i6 += 3;
+                    i4 = 1048575;
+                case 68:
+                    if (e97Var.q(i8, i6, obj)) {
+                        l25Var.R(i8, unsafe.getObject(obj, j), e97Var.m(i6));
+                    } else {
+                        continue;
+                    }
+                    i6 += 3;
+                    i4 = 1048575;
+                default:
+                    i6 += 3;
+                    i4 = 1048575;
+            }
+            e97Var = this;
+            i6 += 3;
+            i4 = 1048575;
         }
-        float f2 = this.G;
-        if (size >= f2 && mode != Integer.MIN_VALUE) {
-            i4 = mode;
-        } else {
-            size = (int) f2;
+        e97Var.l.getClass();
+        ((xw4) obj).unknownFields.d(l25Var);
+    }
+
+    public final boolean j(xw4 xw4Var, xw4 xw4Var2, int i) {
+        if (n(i, xw4Var) == n(i, xw4Var2)) {
+            return true;
         }
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(size, i4), i2);
+        return false;
+    }
+
+    public final void k(int i, Object obj, Object obj2) {
+        int i2 = this.a[i];
+        if (ifc.h(J(i) & 1048575, obj) == null) {
+            return;
+        }
+        l(i);
+    }
+
+    public final void l(int i) {
+        if (this.b[((i / 3) << 1) + 1] == null) {
+            return;
+        }
+        nic.d();
+    }
+
+    public final zy9 m(int i) {
+        int i2 = (i / 3) << 1;
+        Object[] objArr = this.b;
+        zy9 zy9Var = (zy9) objArr[i2];
+        if (zy9Var != null) {
+            return zy9Var;
+        }
+        zy9 a = h19.c.a((Class) objArr[i2 + 1]);
+        objArr[i2] = a;
+        return a;
+    }
+
+    public final boolean n(int r8, java.lang.Object r9) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.e97.n(int, java.lang.Object):boolean");
+    }
+
+    public final boolean o(Object obj, int i, int i2, int i3, int i4) {
+        if (i2 == 1048575) {
+            return n(i, obj);
+        }
+        if ((i3 & i4) != 0) {
+            return true;
+        }
+        return false;
+    }
+
+    public final boolean q(int i, int i2, Object obj) {
+        if (ifc.f(this.a[i2 + 2] & 1048575, obj) == i) {
+            return true;
+        }
+        return false;
+    }
+
+    public final void r(java.lang.Object r8, int r9, java.lang.Object r10, defpackage.b94 r11, defpackage.mf0 r12) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.e97.r(java.lang.Object, int, java.lang.Object, b94, mf0):void");
+    }
+
+    public final void s(int i, Object obj, Object obj2) {
+        if (!n(i, obj2)) {
+            return;
+        }
+        long J = J(i) & 1048575;
+        Unsafe unsafe = o;
+        Object object = unsafe.getObject(obj2, J);
+        if (object != null) {
+            zy9 m = m(i);
+            if (!n(i, obj)) {
+                if (!p(object)) {
+                    unsafe.putObject(obj, J, object);
+                } else {
+                    xw4 a = m.a();
+                    m.b(a, object);
+                    unsafe.putObject(obj, J, a);
+                }
+                G(i, obj);
+                return;
+            }
+            Object object2 = unsafe.getObject(obj, J);
+            if (!p(object2)) {
+                xw4 a2 = m.a();
+                m.b(a2, object2);
+                unsafe.putObject(obj, J, a2);
+                object2 = a2;
+            }
+            m.b(object2, object);
+            return;
+        }
+        throw new IllegalStateException("Source subfield " + this.a[i] + " is present but null: " + obj2);
+    }
+
+    public final void t(int i, Object obj, Object obj2) {
+        int[] iArr = this.a;
+        int i2 = iArr[i];
+        if (!q(i2, i, obj2)) {
+            return;
+        }
+        long J = J(i) & 1048575;
+        Unsafe unsafe = o;
+        Object object = unsafe.getObject(obj2, J);
+        if (object != null) {
+            zy9 m = m(i);
+            if (!q(i2, i, obj)) {
+                if (!p(object)) {
+                    unsafe.putObject(obj, J, object);
+                } else {
+                    xw4 a = m.a();
+                    m.b(a, object);
+                    unsafe.putObject(obj, J, a);
+                }
+                H(i2, i, obj);
+                return;
+            }
+            Object object2 = unsafe.getObject(obj, J);
+            if (!p(object2)) {
+                xw4 a2 = m.a();
+                m.b(a2, object2);
+                unsafe.putObject(obj, J, a2);
+                object2 = a2;
+            }
+            m.b(object2, object);
+            return;
+        }
+        throw new IllegalStateException("Source subfield " + iArr[i] + " is present but null: " + obj2);
+    }
+
+    public final Object u(int i, Object obj) {
+        zy9 m = m(i);
+        long J = J(i) & 1048575;
+        if (!n(i, obj)) {
+            return m.a();
+        }
+        Object object = o.getObject(obj, J);
+        if (p(object)) {
+            return object;
+        }
+        xw4 a = m.a();
+        if (object != null) {
+            m.b(a, object);
+        }
+        return a;
+    }
+
+    public final Object v(int i, int i2, Object obj) {
+        zy9 m = m(i2);
+        if (!q(i, i2, obj)) {
+            return m.a();
+        }
+        Object object = o.getObject(obj, J(i2) & 1048575);
+        if (p(object)) {
+            return object;
+        }
+        xw4 a = m.a();
+        if (object != null) {
+            m.b(a, object);
+        }
+        return a;
     }
 }

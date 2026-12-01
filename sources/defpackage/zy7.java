@@ -1,24 +1,21 @@
 package defpackage;
 
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.view.View;
-public final class zy7 {
-    public Paint a;
-    public Paint b;
-    public View c;
-    public oq1 d;
-    public long e;
-    public RectF f;
-    public float g;
-    public float h;
-    public float i;
-    private Path j;
-    public boolean k;
-    public boolean l;
+import java.util.HashSet;
+public abstract class zy7 {
+    public static final HashSet a;
 
-    public final void a(android.graphics.Canvas r28, int r29) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.zy7.a(android.graphics.Canvas, int):void");
+    static {
+        HashSet hashSet = new HashSet();
+        a = hashSet;
+        hashSet.add("com.google.android.projection.gearhead");
+        hashSet.add("com.google.android.mediasimulator");
+        hashSet.add("com.android.car.media");
+        hashSet.add("com.android.car.carlauncher");
+        hashSet.add("com.google.android.car.kitchensink");
+        hashSet.add("com.google.android.wearable.app");
+        hashSet.add("com.google.android.wearable.media.sessions");
+        hashSet.add("com.google.android.googlequicksearchbox");
+        hashSet.add("com.google.android.apps.gsa.staticplugins");
+        hashSet.add("com.google.android.bluetooth");
     }
 }

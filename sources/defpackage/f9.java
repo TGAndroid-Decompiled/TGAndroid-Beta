@@ -8,7 +8,7 @@ public abstract class f9 {
     public Object b;
 
     public f9(Context context, d73 d73Var, boolean z) {
-        ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = new ActionBarPopupWindow$ActionBarPopupWindowLayout(2131232584, z ? 1 : 0, d73Var, context);
+        ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = new ActionBarPopupWindow$ActionBarPopupWindowLayout(2131232585, z ? 1 : 0, d73Var, context);
         actionBarPopupWindow$ActionBarPopupWindowLayout.setAnimationEnabled(false);
         actionBarPopupWindow$ActionBarPopupWindowLayout.setOnTouchListener(new a7(this, (byte) 4));
         actionBarPopupWindow$ActionBarPopupWindowLayout.setDispatchKeyEventListener(new ku2(this, (byte) 12));
@@ -32,7 +32,7 @@ public abstract class f9 {
     public final void a() {
         m8 m8Var = (m8) this.b;
         if (m8Var != null) {
-            m8Var.dismiss();
+            m8Var.d(true);
         }
     }
 
@@ -40,9 +40,9 @@ public abstract class f9 {
 
     public abstract View c();
 
-    public abstract k57 d();
+    public abstract j57 d();
 
-    public abstract vkb e();
+    public abstract wkb e();
 
     public abstract CharSequence f();
 

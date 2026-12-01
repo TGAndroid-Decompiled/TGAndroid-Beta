@@ -47,13 +47,13 @@ public class EglBase14Impl implements EglBase14 {
         if (this.eglConnection != EGL_NO_CONNECTION) {
             return;
         }
-        kk4.j("This object has been released");
+        kk4.i("This object has been released");
     }
 
     public static EGLContext createEglContext(EGLContext eGLContext, EGLDisplay eGLDisplay, EGLConfig eGLConfig, int i) {
         EGLContext eglCreateContext;
         if (eGLContext != null && eGLContext == EGL14.EGL_NO_CONTEXT) {
-            kk4.j("Invalid sharedContext");
+            kk4.i("Invalid sharedContext");
             return null;
         }
         int[] iArr = {12440, i, 12344};
@@ -73,7 +73,7 @@ public class EglBase14Impl implements EglBase14 {
 
     private void createSurfaceInternal(Object obj) {
         if (!(obj instanceof Surface) && !(obj instanceof SurfaceTexture)) {
-            qmb.g("Input must be either a Surface or SurfaceTexture");
+            rmb.g("Input must be either a Surface or SurfaceTexture");
             return;
         }
         checkIsNotReleased();
@@ -88,7 +88,7 @@ public class EglBase14Impl implements EglBase14 {
             String hexString = Integer.toHexString(EGL14.eglGetError());
             throw new GLException(eglGetError, "Failed to create window surface: 0x" + hexString);
         }
-        kk4.j("Already has an EGLSurface");
+        kk4.i("Already has an EGLSurface");
     }
 
     public static EGLConfig getEglConfig(EGLDisplay eGLDisplay, int[] iArr) {
@@ -100,10 +100,10 @@ public class EglBase14Impl implements EglBase14 {
                 if (eGLConfig != null) {
                     return eGLConfig;
                 }
-                kk4.j("eglChooseConfig returned null");
+                kk4.i("eglChooseConfig returned null");
                 return null;
             }
-            kk4.j("Unable to find any matching EGL config");
+            kk4.i("Unable to find any matching EGL config");
             return null;
         }
         int eglGetError = EGL14.eglGetError();
@@ -147,7 +147,7 @@ public class EglBase14Impl implements EglBase14 {
             o.append(Integer.toHexString(EGL14.eglGetError()));
             throw new GLException(eglGetError, o.toString());
         }
-        kk4.j("Already has an EGLSurface");
+        kk4.i("Already has an EGLSurface");
     }
 
     @Override
@@ -180,7 +180,7 @@ public class EglBase14Impl implements EglBase14 {
         if (eGLSurface != EGL14.EGL_NO_SURFACE) {
             this.eglConnection.makeCurrent(eGLSurface);
         } else {
-            kk4.j("No EGLSurface - can't make current");
+            kk4.i("No EGLSurface - can't make current");
         }
     }
 
@@ -233,7 +233,7 @@ public class EglBase14Impl implements EglBase14 {
             }
             return;
         }
-        kk4.j("No EGLSurface - can't swap buffers");
+        kk4.i("No EGLSurface - can't swap buffers");
     }
 
     @Override
@@ -255,7 +255,7 @@ public class EglBase14Impl implements EglBase14 {
             }
             return;
         }
-        kk4.j("No EGLSurface - can't swap buffers");
+        kk4.i("No EGLSurface - can't swap buffers");
     }
 
     public static class EglConnection implements EglBase14.EglConnection {
@@ -274,7 +274,7 @@ public class EglBase14Impl implements EglBase14 {
             int b = c.b(iArr);
             Logging.d("EglBase14Impl", "Using OpenGL ES version " + b);
             this.eglContext = EglBase14Impl.createEglContext(eGLContext, c, eglConfig, b);
-            this.refCountDelegate = new RefCountDelegate(new ie3(this, (byte) 23));
+            this.refCountDelegate = new RefCountDelegate(new ie3(this, (byte) 25));
         }
 
         public static void a(EglConnection eglConnection) {
@@ -352,7 +352,7 @@ public class EglBase14Impl implements EglBase14 {
             this.eglContext = EGL14.EGL_NO_CONTEXT;
             this.eglDisplay = EGL14.EGL_NO_DISPLAY;
             this.eglConfig = null;
-            this.refCountDelegate = new RefCountDelegate(new pn3((byte) 5));
+            this.refCountDelegate = new RefCountDelegate(new on3((byte) 5));
         }
 
         public static void lambda$new$1() {

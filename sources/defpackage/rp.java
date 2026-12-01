@@ -78,10 +78,10 @@ public final class rp extends ni2 {
         super.z(attributeSet, 2130968924);
         qp qpVar = this.r;
         Context context = qpVar.getContext();
-        int[] iArr = m69.g;
-        gs9 s = gs9.s(context, attributeSet, iArr, 2130968924);
+        int[] iArr = o69.g;
+        is9 s = is9.s(context, attributeSet, iArr, 2130968924);
         TypedArray typedArray = (TypedArray) s.c;
-        lmc.k(qpVar, qpVar.getContext(), iArr, attributeSet, (TypedArray) s.c, 2130968924);
+        pmc.k(qpVar, qpVar.getContext(), iArr, attributeSet, (TypedArray) s.c, 2130968924);
         Drawable l = s.l(0);
         if (l != null) {
             qpVar.setThumb(l);
@@ -102,7 +102,7 @@ public final class rp extends ni2 {
         }
         qpVar.invalidate();
         if (typedArray.hasValue(3)) {
-            this.x = ks3.b(typedArray.getInt(3, -1), this.x);
+            this.x = js3.b(typedArray.getInt(3, -1), this.x);
             this.E = true;
         }
         if (typedArray.hasValue(2)) {

@@ -15,16 +15,16 @@ public final class nb0 extends d6 {
         switch (b) {
             case 0:
                 if (i == -1) {
-                    yb0Var.h0();
+                    yb0Var.i0();
                     return;
                 }
                 return;
             default:
                 if (i == -1) {
-                    yb0Var.h0();
+                    yb0Var.i0();
                 }
                 if (i == 1) {
-                    yb0Var.j0();
+                    yb0Var.k0();
                     return;
                 }
                 return;

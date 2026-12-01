@@ -35,7 +35,7 @@ public final class q01 {
 
     public final void b(String str, Throwable th) {
         if (r11.a) {
-            ae4.e("[BroadcastHwVideo] " + str + " falls back to software", th);
+            zd4.e("[BroadcastHwVideo] " + str + " falls back to software", th);
         }
         this.c.add(str);
         HashSet hashSet = new HashSet(this.d);

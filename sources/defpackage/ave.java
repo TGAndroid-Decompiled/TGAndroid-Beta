@@ -1,25 +1,17 @@
 package defpackage;
-
-import java.util.Collections;
-import java.util.Map;
-public final class ave {
-    public static volatile ave a;
-    public static volatile ave b;
-    public static final ave c;
+public final class ave implements hv7 {
+    public static final ave a = new Object();
 
     static {
-        ?? obj = new Object();
-        Map map = Collections.EMPTY_MAP;
-        c = obj;
+        psb.z(psb.q(rsd.class, psb.u(psb.q(rsd.class, psb.u(psb.q(rsd.class, new lqd(1)), 2)), 3)));
     }
 
-    public static void a() {
-        if (a == null) {
-            synchronized (ave.class) {
-                if (a == null) {
-                    a = c;
-                }
-            }
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            iv7 iv7Var = (iv7) obj2;
+            throw null;
         }
+        throw new ClassCastException();
     }
 }

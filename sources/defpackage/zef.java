@@ -1,47 +1,31 @@
 package defpackage;
-public abstract class zef {
-    public static void a(int i, int i2) {
-        String a;
-        if (i >= 0 && i < i2) {
-            return;
+
+import android.content.Context;
+public final class zef implements gef {
+    public final k56 a;
+    public final qdf b;
+
+    public zef(Context context, qdf qdfVar) {
+        this.b = qdfVar;
+        c61 c61Var = c61.e;
+        nac.b(context);
+        lac c = nac.a().c(c61Var);
+        if (c61.d.contains(new v44("json"))) {
+            new k56(new s8f(c, (byte) 4));
         }
-        if (i >= 0) {
-            if (i2 < 0) {
-                ue6.j(mm9.j(i2, "negative size: "));
-                return;
-            }
-            a = tff.a("%s (%s) must be less than size (%s)", "index", Integer.valueOf(i), Integer.valueOf(i2));
-        } else {
-            a = tff.a("%s (%s) must not be negative", "index", Integer.valueOf(i));
-        }
-        throw new IndexOutOfBoundsException(a);
+        this.a = new k56(new s8f(c, (byte) 5));
     }
 
-    public static void b(int i, int i2, int i3) {
-        String c;
-        if (i >= 0 && i2 >= i && i2 <= i3) {
-            return;
-        }
-        if (i >= 0 && i <= i3) {
-            if (i2 >= 0 && i2 <= i3) {
-                c = tff.a("end index (%s) must not be less than start index (%s)", Integer.valueOf(i2), Integer.valueOf(i));
-            } else {
-                c = c(i2, i3, "end index");
-            }
+    @Override
+    public final void a(px pxVar) {
+        z90 z90Var;
+        this.b.getClass();
+        mac macVar = (mac) this.a.get();
+        if (pxVar.b) {
+            z90Var = z90.a(pxVar.k());
         } else {
-            c = c(i, i3, "start index");
+            z90Var = new z90(null, pxVar.k(), hr8.b, null);
         }
-        throw new IndexOutOfBoundsException(c);
-    }
-
-    public static String c(int i, int i2, String str) {
-        if (i < 0) {
-            return tff.a("%s (%s) must not be negative", str, Integer.valueOf(i));
-        }
-        if (i2 >= 0) {
-            return tff.a("%s (%s) must not be greater than size (%s)", str, Integer.valueOf(i), Integer.valueOf(i2));
-        }
-        ue6.j(mm9.j(i2, "negative size: "));
-        return null;
+        macVar.a(z90Var, new rmb((byte) 21));
     }
 }

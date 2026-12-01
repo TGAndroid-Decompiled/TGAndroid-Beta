@@ -1,13 +1,17 @@
 package defpackage;
-public abstract class svd {
-    public static void a(int i, int i2, int i3) {
-        if (i >= 0 && i2 <= i3) {
-            if (i <= i2) {
-                return;
-            }
-            ue6.j(m00.h(i, i2, "fromIndex: ", " > toIndex: "));
-            return;
+public final class svd implements hv7 {
+    public static final svd a = new Object();
+
+    static {
+        psb.z(psb.o(shd.class, psb.s(psb.o(shd.class, psb.s(psb.o(shd.class, psb.s(psb.o(shd.class, new pgd(1)), 2)), 3)), 4)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            iv7 iv7Var = (iv7) obj2;
+            throw null;
         }
-        ue6.g(i3, et2.o("fromIndex: ", i, ", toIndex: ", i2, ", size: "));
+        throw new ClassCastException();
     }
 }

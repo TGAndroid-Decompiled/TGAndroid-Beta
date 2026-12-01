@@ -22,7 +22,7 @@ public final class to implements OnBackInvokedCallback {
                 ((ap) obj).r();
                 return;
             case 1:
-                ((rt4) obj).invoke();
+                ((qt4) obj).invoke();
                 return;
             case 2:
                 PhotoViewer photoViewer = (PhotoViewer) obj;
@@ -38,23 +38,23 @@ public final class to implements OnBackInvokedCallback {
                     return;
                 }
             case 3:
-                ((ugb) obj).L();
+                ((vgb) obj).L();
                 return;
             case 4:
-                nhb nhbVar = (nhb) obj;
+                ohb ohbVar = (ohb) obj;
                 LaunchActivity launchActivity = LaunchActivity.H1;
                 if (launchActivity != null) {
                     launchActivity.onBackPressed();
                     return;
                 } else {
-                    nhbVar.p();
+                    ohbVar.p();
                     return;
                 }
             case 5:
                 ((Runnable) obj).run();
                 return;
             default:
-                ((cpc) obj).run();
+                ((fpc) obj).run();
                 return;
         }
     }

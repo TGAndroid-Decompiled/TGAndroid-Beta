@@ -1,32 +1,32 @@
 package defpackage;
-public final class qf implements mu7 {
+public final class qf implements nu7 {
     public final byte a;
-    public final ou7 b;
-    public final ou7 c;
-    public final ou7 d;
+    public final pu7 b;
+    public final pu7 c;
+    public final pu7 d;
 
-    public qf(ou7 ou7Var, ou7 ou7Var2, ou7 ou7Var3, byte b) {
+    public qf(pu7 pu7Var, pu7 pu7Var2, pu7 pu7Var3, byte b) {
         this.a = b;
-        this.b = ou7Var;
-        this.c = ou7Var2;
-        this.d = ou7Var3;
+        this.b = pu7Var;
+        this.c = pu7Var2;
+        this.d = pu7Var3;
     }
 
     @Override
-    public final void e(ou7 ou7Var, int i) {
+    public final void e(pu7 pu7Var, int i) {
         byte b = this.a;
-        ou7 ou7Var2 = this.d;
-        ou7 ou7Var3 = this.c;
-        ou7 ou7Var4 = this.b;
+        pu7 pu7Var2 = this.d;
+        pu7 pu7Var3 = this.c;
+        pu7 pu7Var4 = this.b;
         switch (b) {
             case 0:
-                ij.v0(ou7Var4, ou7Var3, ou7Var2);
+                ij.v0(pu7Var4, pu7Var3, pu7Var2);
                 return;
             case 1:
-                ij.v0(ou7Var4, ou7Var3, ou7Var2);
+                ij.v0(pu7Var4, pu7Var3, pu7Var2);
                 return;
             default:
-                ij.b(ou7Var4, ou7Var3, ou7Var2);
+                ij.b(pu7Var4, pu7Var3, pu7Var2);
                 return;
         }
     }

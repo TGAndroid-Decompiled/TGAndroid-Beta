@@ -13,18 +13,18 @@ import android.text.TextPaint;
 import android.text.TextUtils;
 import android.view.View;
 import java.util.HashSet;
-public final class pp0 extends View implements vsb {
+public final class pp0 extends View implements xsb {
     public final rf0 E;
     public boolean F;
     public int G;
-    public r69 H;
+    public t69 H;
     public int I;
     public int J;
     public final RectF a;
     public final Paint b;
     public final TextPaint c;
     public final mp0 d;
-    public final r69 e;
+    public final t69 e;
     public boolean f;
     public float h;
     public String n;
@@ -42,9 +42,9 @@ public final class pp0 extends View implements vsb {
         this.c = textPaint;
         mp0 mp0Var = new mp0(this);
         this.d = mp0Var;
-        r69 r69Var = new r69(2131623945, gl.M(20.0f), gl.M(20.0f));
-        this.e = r69Var;
-        this.n = ve6.M0(2131752864, null);
+        t69 t69Var = new t69(2131623945, gl.M(20.0f), gl.M(20.0f));
+        this.e = t69Var;
+        this.n = ue6.M0(2131752864, null);
         this.F = true;
         updateColors();
         mp0Var.n = true;
@@ -55,21 +55,21 @@ public final class pp0 extends View implements vsb {
         mp0Var.a.setStrokeCap(Paint.Cap.ROUND);
         mp0Var.l = true;
         int M = gl.M(16.0f);
-        int w0 = ctb.w0(null, ctb.Hi, false);
+        int w0 = etb.w0(null, etb.Hi, false);
         this.G = w0;
-        rf0 i0 = ctb.i0(M, M, M, M, 0, w0, w0);
+        rf0 i0 = etb.i0(M, M, M, M, 0, w0, w0);
         this.E = i0;
         i0.setCallback(this);
-        r69Var.setCallback(this);
-        r69Var.M(this);
-        setContentDescription(ve6.M0(2131754913, "AccDescrBotMenu"));
+        t69Var.setCallback(this);
+        t69Var.M(this);
+        setContentDescription(ue6.M0(2131754913, "AccDescrBotMenu"));
     }
 
     @Override
     public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(ctb.Uf));
-        hashSet.add(Integer.valueOf(ctb.Wf));
-        hashSet.add(Integer.valueOf(ctb.Hi));
+        hashSet.add(Integer.valueOf(etb.Uf));
+        hashSet.add(Integer.valueOf(etb.Wf));
+        hashSet.add(Integer.valueOf(etb.Hi));
     }
 
     @Override
@@ -108,13 +108,13 @@ public final class pp0 extends View implements vsb {
                 this.c.setAlpha((int) (255.0f * interpolation));
             }
             if (this.F) {
-                this.a.set(0.0f, 0.0f, mm9.u(this.s, gl.M(4.0f), interpolation, gl.M(40.0f)), getMeasuredHeight());
+                this.a.set(0.0f, 0.0f, nm9.u(this.s, gl.M(4.0f), interpolation, gl.M(40.0f)), getMeasuredHeight());
                 canvas.drawRoundRect(this.a, gl.M(16.0f), gl.M(16.0f), this.b);
-                int w0 = ctb.w0(null, ctb.Hi, false);
+                int w0 = etb.w0(null, etb.Hi, false);
                 if (w0 != this.G) {
                     rf0 rf0Var = this.E;
                     this.G = w0;
-                    ctb.F1(rf0Var, w0, true);
+                    etb.F1(rf0Var, w0, true);
                 }
                 rf0 rf0Var2 = this.E;
                 RectF rectF = this.a;
@@ -124,11 +124,11 @@ public final class pp0 extends View implements vsb {
             if (this.x) {
                 canvas.save();
                 canvas.translate(gl.M(9.5f), gl.M(6.0f));
-                r69 r69Var = this.e;
-                r69Var.setBounds(0, 0, r69Var.b, r69Var.c);
-                r69Var.draw(canvas);
+                t69 t69Var = this.e;
+                t69Var.setBounds(0, 0, t69Var.b, t69Var.c);
+                t69Var.draw(canvas);
                 canvas.restore();
-                if (r69Var.l0) {
+                if (t69Var.l0) {
                     invalidate();
                 }
             } else {
@@ -168,9 +168,9 @@ public final class pp0 extends View implements vsb {
             TextPaint textPaint = this.c;
             textPaint.setTextSize(gl.M(15.0f));
             this.J = size;
-            CharSequence m = zw3.m(this.n, textPaint.getFontMetricsInt(), false, null, 0);
+            CharSequence m = yw3.m(this.n, textPaint.getFontMetricsInt(), false, null, 0);
             int i3 = (int) (gl.q.x * 0.6f);
-            StaticLayout c = m5b.c(m, textPaint, i3, Layout.Alignment.ALIGN_NORMAL, 0.0f, TextUtils.TruncateAt.END, i3, 1, true);
+            StaticLayout c = n5b.c(m, textPaint, i3, Layout.Alignment.ALIGN_NORMAL, 0.0f, TextUtils.TruncateAt.END, i3, 1, true);
             this.r = c;
             if (c.getLineCount() > 0) {
                 f = this.r.getLineWidth(0);
@@ -181,7 +181,7 @@ public final class pp0 extends View implements vsb {
         }
         int M = gl.M(40.0f);
         if (this.f) {
-            M = mm9.v(4.0f, (int) this.s, M);
+            M = nm9.v(4.0f, (int) this.s, M);
         }
         super.onMeasure(View.MeasureSpec.makeMeasureSpec(M, 1073741824), View.MeasureSpec.makeMeasureSpec(gl.M(32.0f), 1073741824));
     }
@@ -199,14 +199,14 @@ public final class pp0 extends View implements vsb {
         int i = 1;
         if (this.x) {
             if (this.y != z) {
-                r69 r69Var = this.e;
-                r69Var.stop();
-                r69Var.h = true;
+                t69 t69Var = this.e;
+                t69Var.stop();
+                t69Var.h = true;
                 if (z) {
-                    i = r69Var.e[0];
+                    i = t69Var.e[0];
                 }
-                r69Var.K(i);
-                r69Var.start();
+                t69Var.K(i);
+                t69Var.start();
                 this.y = z;
                 return;
             }
@@ -229,16 +229,16 @@ public final class pp0 extends View implements vsb {
     public final void updateColors() {
         TextPaint textPaint = this.c;
         try {
-            this.b.setColor(ctb.w0(null, ctb.Uf, false));
-            int w0 = ctb.w0(null, ctb.Wf, false);
+            this.b.setColor(etb.w0(null, etb.Uf, false));
+            int w0 = etb.w0(null, etb.Wf, false);
             mp0 mp0Var = this.d;
             mp0Var.k = w0;
             mp0Var.j = w0;
-            r69 r69Var = this.e;
-            if (r69Var != null && (r69Var != this.H || w0 != this.I)) {
-                this.H = r69Var;
+            t69 t69Var = this.e;
+            if (t69Var != null && (t69Var != this.H || w0 != this.I)) {
+                this.H = t69Var;
                 this.I = w0;
-                r69Var.setColorFilter(new PorterDuffColorFilter(w0, PorterDuff.Mode.SRC_IN));
+                t69Var.setColorFilter(new PorterDuffColorFilter(w0, PorterDuff.Mode.SRC_IN));
             }
             int alpha = textPaint.getAlpha();
             textPaint.setColor(w0);
@@ -247,7 +247,7 @@ public final class pp0 extends View implements vsb {
             }
             invalidate();
         } catch (Exception e) {
-            ae4.g(e, true);
+            zd4.g(e, true);
         }
     }
 

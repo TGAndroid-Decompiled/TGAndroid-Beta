@@ -1,39 +1,16 @@
 package defpackage;
 
-import java.util.ArrayList;
-public final class doc extends goc {
-    public boolean a = false;
-    public int b = 0;
-    public final eoc c;
+import android.graphics.RectF;
+import android.view.ViewGroup;
+public final class doc {
+    public final ViewGroup a;
+    public final coc b;
+    public final RectF c = new RectF();
+    public boolean d;
+    public boolean e;
 
-    public doc(eoc eocVar) {
-        this.c = eocVar;
-    }
-
-    @Override
-    public final void b() {
-        if (!this.a) {
-            this.a = true;
-            goc gocVar = (goc) this.c.e;
-            if (gocVar != null) {
-                gocVar.b();
-            }
-        }
-    }
-
-    @Override
-    public final void c() {
-        int i = this.b + 1;
-        this.b = i;
-        eoc eocVar = this.c;
-        if (i == ((ArrayList) eocVar.c).size()) {
-            goc gocVar = (goc) eocVar.e;
-            if (gocVar != null) {
-                gocVar.c();
-            }
-            this.b = 0;
-            this.a = false;
-            eocVar.b = false;
-        }
+    public doc(ViewGroup viewGroup, coc cocVar) {
+        this.a = viewGroup;
+        this.b = cocVar;
     }
 }

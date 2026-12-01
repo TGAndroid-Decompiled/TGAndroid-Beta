@@ -5,12 +5,12 @@ public final class hm7 extends ey2 {
     public FileOutputStream a;
     public long b;
     public Object c;
-    public final mge d;
+    public final nge d;
     public int e;
 
-    public hm7(mge mgeVar, dy2 dy2Var) {
+    public hm7(nge ngeVar, dy2 dy2Var) {
         super(dy2Var);
-        this.d = mgeVar;
+        this.d = ngeVar;
     }
 
     @Override

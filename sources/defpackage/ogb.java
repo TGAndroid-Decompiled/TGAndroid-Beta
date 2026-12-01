@@ -1,39 +1,62 @@
 package defpackage;
+public final class ogb extends qgb {
+    public final byte g;
+    public final Object h;
 
-import android.graphics.Canvas;
-import org.telegram.ui.LaunchActivity;
-public final class ogb extends pgb {
-    public final th3 g;
-    public final float h;
-
-    public ogb(th3 th3Var, float f) {
-        this.g = th3Var;
-        this.h = f;
-    }
-
-    @Override
-    public final void a(Canvas canvas, float f) {
-        float pow = (float) Math.pow(f, 16.0d);
-        th3 th3Var = this.g;
-        float f2 = this.h;
-        th3Var.c(canvas, f2, f2, pow);
+    public ogb(Object obj, byte b) {
+        this.g = b;
+        this.h = obj;
     }
 
     @Override
     public final void e() {
-        th3 th3Var = this.g;
-        th3Var.post(new sh3(th3Var, (byte) 1));
+        byte b = this.g;
+        Object obj = this.h;
+        switch (b) {
+            case 0:
+                bv8 bv8Var = (bv8) obj;
+                bv8Var.R = false;
+                bv8Var.invalidate();
+                return;
+            case 1:
+                ya8 w = ((ohb) obj).w();
+                if (w != null) {
+                    w.c0(true);
+                    return;
+                }
+                return;
+            default:
+                ne0 ne0Var = (ne0) obj;
+                ne0Var.post(new pbb(ne0Var, (byte) 12));
+                return;
+        }
     }
 
     @Override
     public final void f(boolean z) {
-        th3 th3Var = this.g;
-        th3Var.x = true;
-        th3Var.invalidate();
-        if (z) {
-            int[] iArr = new int[2];
-            th3Var.getLocationInWindow(iArr);
-            LaunchActivity.a0((th3Var.getWidth() / 2.0f) + iArr[0], (th3Var.getHeight() / 2.0f) + iArr[1], 1.0f);
+        byte b = this.g;
+        Object obj = this.h;
+        switch (b) {
+            case 0:
+                bv8 bv8Var = (bv8) obj;
+                bv8Var.R = true;
+                bv8Var.invalidate();
+                return;
+            case 1:
+                ya8 w = ((ohb) obj).w();
+                if (w != null) {
+                    w.c0(false);
+                }
+                da8 da8Var = this.f;
+                if (da8Var != null) {
+                    da8Var.setTranslationX(0.0f);
+                    this.f.setTranslationY(0.0f);
+                    return;
+                }
+                return;
+            default:
+                ((ne0) obj).setVisibility(0);
+                return;
         }
     }
 }

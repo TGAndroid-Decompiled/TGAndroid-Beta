@@ -1,243 +1,182 @@
 package defpackage;
 
-import android.util.Pair;
-public abstract class cxb {
-    public static final ywb a = new Object();
-    public static final String b;
-    public static final String c;
-    public static final String d;
+import j$.util.Objects;
+import java.util.HashMap;
+public final class cxb extends exb {
+    public final de9 e;
+    public final de9 f;
+    public final int[] g;
+    public final int[] h;
+    public final sr5 i;
 
-    static {
-        String str = jhc.a;
-        b = "0";
-        c = "1";
-        d = "2";
+    public cxb(de9 de9Var, de9 de9Var2, int[] iArr) {
+        boolean z;
+        int i;
+        int i2;
+        de9 de9Var3 = de9Var;
+        int i3 = de9Var3.d;
+        int i4 = de9Var3.d;
+        int i5 = 1;
+        if (i3 == iArr.length) {
+            z = true;
+        } else {
+            z = false;
+        }
+        y1f.f(z);
+        this.g = iArr;
+        this.h = new int[iArr.length];
+        for (int i6 = 0; i6 < iArr.length; i6++) {
+            this.h[iArr[i6]] = i6;
+        }
+        lr5 p = or5.p();
+        int i7 = 0;
+        while (i7 < i4) {
+            dxb dxbVar = (dxb) de9Var3.get(i7);
+            if (i4 > i5 && Objects.equals(dxbVar.a, dxb.p)) {
+                dxb dxbVar2 = new dxb();
+                i = i7;
+                i2 = i4;
+                dxbVar2.b(new Object(), dxbVar.b, dxbVar.c, dxbVar.d, dxbVar.e, dxbVar.f, dxbVar.g, dxbVar.h, dxbVar.i, dxbVar.k, dxbVar.l, dxbVar.m, dxbVar.n, dxbVar.o);
+                dxbVar2.j = dxbVar.j;
+                dxbVar = dxbVar2;
+            } else {
+                i = i7;
+                i2 = i4;
+            }
+            p.c(dxbVar);
+            i7 = i + 1;
+            de9Var3 = de9Var;
+            i4 = i2;
+            i5 = 1;
+        }
+        this.e = p.f();
+        lr5 p2 = or5.p();
+        HashMap hashMap = new HashMap(wye.a(de9Var2.d));
+        for (int i8 = 0; i8 < de9Var2.d; i8++) {
+            bxb bxbVar = (bxb) de9Var2.get(i8);
+            if (bxbVar.b == null) {
+                bxb bxbVar2 = new bxb();
+                Object obj = bxbVar.a;
+                Object obj2 = new Object();
+                int i9 = bxbVar.c;
+                long j = bxbVar.d;
+                long j2 = bxbVar.e;
+                da daVar = da.c;
+                bxbVar2.h(obj, obj2, i9, j, j2, bxbVar.f);
+                bxbVar = bxbVar2;
+            }
+            p2.c(bxbVar);
+            Object obj3 = bxbVar.b;
+            obj3.getClass();
+            if (!hashMap.containsKey(obj3)) {
+                hashMap.put(obj3, Integer.valueOf(i8));
+            }
+        }
+        this.f = p2.f();
+        this.i = sr5.b(hashMap);
     }
 
-    public int a(boolean z) {
+    @Override
+    public final int a(boolean z) {
         if (p()) {
             return -1;
         }
-        return 0;
-    }
-
-    public int b(Object obj) {
-        if (obj == qo6.h) {
+        if (!z) {
             return 0;
         }
-        return -1;
+        return this.g[0];
     }
 
-    public int c(boolean z) {
+    @Override
+    public final int b(Object obj) {
+        Integer num = (Integer) this.i.get(obj);
+        if (num == null) {
+            return -1;
+        }
+        return num.intValue();
+    }
+
+    @Override
+    public final int c(boolean z) {
         if (p()) {
             return -1;
         }
-        return o() - 1;
-    }
-
-    public final int d(int i, zwb zwbVar, bxb bxbVar, int i2, boolean z) {
-        int i3 = f(i, zwbVar, false).c;
-        if (m(i3, bxbVar, 0L).n == i) {
-            int e = e(i3, i2, z);
-            if (e == -1) {
-                return -1;
-            }
-            return m(e, bxbVar, 0L).m;
-        }
-        return i + 1;
-    }
-
-    public int e(int i, int i2, boolean z) {
-        if (i2 != 0) {
-            if (i2 != 1) {
-                if (i2 == 2) {
-                    if (i == c(z)) {
-                        return a(z);
-                    }
-                } else {
-                    qmb.c();
-                    return 0;
-                }
-            } else {
-                return i;
-            }
-        } else if (i == c(z)) {
-            return -1;
-        }
-        return i + 1;
-    }
-
-    public final boolean equals(Object obj) {
-        int c2;
-        if (this != obj) {
-            if (obj instanceof cxb) {
-                cxb cxbVar = (cxb) obj;
-                if (cxbVar.o() == o() && cxbVar.h() == h()) {
-                    bxb bxbVar = new bxb();
-                    zwb zwbVar = new zwb();
-                    bxb bxbVar2 = new bxb();
-                    zwb zwbVar2 = new zwb();
-                    int i = 0;
-                    while (true) {
-                        if (i < o()) {
-                            if (!m(i, bxbVar, 0L).equals(cxbVar.m(i, bxbVar2, 0L))) {
-                                break;
-                            }
-                            i++;
-                        } else {
-                            int i2 = 0;
-                            while (true) {
-                                if (i2 < h()) {
-                                    if (!f(i2, zwbVar, true).equals(cxbVar.f(i2, zwbVar2, true))) {
-                                        break;
-                                    }
-                                    i2++;
-                                } else {
-                                    int a2 = a(true);
-                                    if (a2 == cxbVar.a(true) && (c2 = c(true)) == cxbVar.c(true)) {
-                                        while (a2 != c2) {
-                                            int e = e(a2, 0, true);
-                                            if (e == cxbVar.e(a2, 0, true)) {
-                                                a2 = e;
-                                            }
-                                        }
-                                    }
-                                }
-                            }
-                        }
-                    }
-                }
-            }
-            return false;
-        }
-        return true;
-    }
-
-    public zwb f(int i, zwb zwbVar, boolean z) {
-        Integer num;
-        Object obj;
+        de9 de9Var = this.e;
         if (z) {
-            num = 0;
-            obj = qo6.h;
-        } else {
-            num = null;
-            obj = null;
+            return this.g[de9Var.d - 1];
         }
-        da daVar = da.c;
-        zwbVar.h(num, obj, 0, -9223372036854775807L, 0L, true);
-        return zwbVar;
+        return de9Var.d - 1;
     }
 
-    public zwb g(Object obj, zwb zwbVar) {
-        return f(b(obj), zwbVar, true);
-    }
-
-    public int h() {
-        return 1;
-    }
-
-    public final int hashCode() {
-        int i;
-        bxb bxbVar = new bxb();
-        zwb zwbVar = new zwb();
-        int o = o() + 217;
-        int i2 = 0;
-        while (true) {
-            i = o * 31;
-            if (i2 >= o()) {
-                break;
+    @Override
+    public final int e(int i, int i2, boolean z) {
+        if (i2 == 1) {
+            return i;
+        }
+        if (i == c(z)) {
+            if (i2 == 2) {
+                return a(z);
             }
-            o = i + m(i2, bxbVar, 0L).hashCode();
-            i2++;
-        }
-        int h = h() + i;
-        for (int i3 = 0; i3 < h(); i3++) {
-            h = (h * 31) + f(i3, zwbVar, true).hashCode();
-        }
-        int a2 = a(true);
-        while (a2 != -1) {
-            h = (h * 31) + a2;
-            a2 = e(a2, 0, true);
-        }
-        return h;
-    }
-
-    public final Pair i(bxb bxbVar, zwb zwbVar, int i, long j) {
-        Pair j2 = j(bxbVar, zwbVar, i, j, 0L);
-        j2.getClass();
-        return j2;
-    }
-
-    public final Pair j(bxb bxbVar, zwb zwbVar, int i, long j, long j2) {
-        x1f.j(i, o());
-        m(i, bxbVar, j2);
-        if (j == -9223372036854775807L) {
-            j = bxbVar.k;
-            if (j == -9223372036854775807L) {
-                return null;
-            }
-        }
-        int i2 = bxbVar.m;
-        f(i2, zwbVar, false);
-        while (i2 < bxbVar.n && zwbVar.e != j) {
-            int i3 = i2 + 1;
-            if (f(i3, zwbVar, false).e > j) {
-                break;
-            }
-            i2 = i3;
-        }
-        f(i2, zwbVar, true);
-        long j3 = j - zwbVar.e;
-        long j4 = zwbVar.d;
-        if (j4 != -9223372036854775807L) {
-            j3 = Math.min(j3, j4 - 1);
-        }
-        long max = Math.max(0L, j3);
-        Object obj = zwbVar.b;
-        obj.getClass();
-        return Pair.create(obj, Long.valueOf(max));
-    }
-
-    public int k(int i, int i2, boolean z) {
-        if (i2 != 0) {
-            if (i2 != 1) {
-                if (i2 == 2) {
-                    if (i == a(z)) {
-                        return c(z);
-                    }
-                } else {
-                    qmb.c();
-                    return 0;
-                }
-            } else {
-                return i;
-            }
-        } else if (i == a(z)) {
             return -1;
+        } else if (z) {
+            return this.g[this.h[i] + 1];
+        } else {
+            return i + 1;
         }
-        return i - 1;
     }
 
-    public Object l(int i) {
-        return qo6.h;
+    @Override
+    public final bxb f(int i, bxb bxbVar, boolean z) {
+        bxb bxbVar2 = (bxb) this.f.get(i);
+        Object obj = bxbVar2.a;
+        Object obj2 = bxbVar2.b;
+        int i2 = bxbVar2.c;
+        long j = bxbVar2.d;
+        long j2 = bxbVar2.e;
+        da daVar = da.c;
+        bxbVar.h(obj, obj2, i2, j, j2, bxbVar2.f);
+        return bxbVar;
     }
 
-    public bxb m(int i, bxb bxbVar, long j) {
-        throw new IndexOutOfBoundsException();
+    @Override
+    public final int h() {
+        return this.f.d;
     }
 
-    public final void n(int i, bxb bxbVar) {
-        m(i, bxbVar, 0L);
-    }
-
-    public int o() {
-        return 1;
-    }
-
-    public final boolean p() {
-        if (o() == 0) {
-            return true;
+    @Override
+    public final int k(int i, int i2, boolean z) {
+        if (i2 == 1) {
+            return i;
         }
-        return false;
+        if (i == a(z)) {
+            if (i2 == 2) {
+                return c(z);
+            }
+            return -1;
+        } else if (z) {
+            return this.g[this.h[i] - 1];
+        } else {
+            return i - 1;
+        }
+    }
+
+    @Override
+    public final Object l(int i) {
+        Object obj = ((bxb) this.f.get(i)).b;
+        obj.getClass();
+        return obj;
+    }
+
+    @Override
+    public final dxb m(int i, dxb dxbVar, long j) {
+        dxb dxbVar2 = (dxb) this.e.get(i);
+        dxbVar.b(dxbVar2.a, dxbVar2.b, dxbVar2.c, dxbVar2.d, dxbVar2.e, dxbVar2.f, dxbVar2.g, dxbVar2.h, dxbVar2.i, dxbVar2.k, dxbVar2.l, dxbVar2.m, dxbVar2.n, dxbVar2.o);
+        dxbVar.j = dxbVar2.j;
+        return dxbVar;
+    }
+
+    @Override
+    public final int o() {
+        return this.e.d;
     }
 }

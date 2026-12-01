@@ -3,159 +3,150 @@ package defpackage;
 import android.animation.AnimatorSet;
 import android.animation.ObjectAnimator;
 import android.content.Context;
-import android.graphics.Point;
+import android.graphics.Rect;
+import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.ScrollView;
 import java.util.ArrayList;
-public final class ts4 extends ViewGroup {
-    public AnimatorSet a;
-    public boolean b;
+public class ts4 extends ScrollView {
+    public final int a;
+    public final fl6 b;
     public final ArrayList c;
-    public ag5 d;
-    public final ArrayList e;
-    public int f;
-    public int h;
+    public final ss4 d;
+    public int e;
+    public qs4 f;
+    public boolean h;
     public int n;
-    public final us4 r;
 
-    public ts4(us4 us4Var, Context context) {
+    public ts4(Context context, int i) {
         super(context);
-        this.r = us4Var;
+        this.b = new fl6();
         this.c = new ArrayList();
-        this.e = new ArrayList();
-        this.f = -1;
+        this.a = i;
+        ss4 ss4Var = new ss4(this, context);
+        this.d = ss4Var;
+        setVerticalScrollBarEnabled(false);
+        addView(ss4Var, vxe.c(-2.0f, -1));
+    }
+
+    public void a(zf5 zf5Var) {
+        ss4 ss4Var = this.d;
+        ArrayList arrayList = ss4Var.c;
+        ts4 ts4Var = ss4Var.r;
+        ts4Var.c.add(zf5Var);
+        if (!zf5Var.d) {
+            ts4Var.b.k(zf5Var.getUid(), zf5Var);
+        }
+        AnimatorSet animatorSet = ss4Var.a;
+        if (animatorSet != null && animatorSet.isRunning()) {
+            ss4Var.a.setupEndValues();
+            ss4Var.a.cancel();
+        }
+        ss4Var.b = false;
+        AnimatorSet animatorSet2 = new AnimatorSet();
+        ss4Var.a = animatorSet2;
+        animatorSet2.addListener(new rs4(ss4Var, (byte) 1));
+        ss4Var.a.setDuration(150L);
+        ss4Var.d = zf5Var;
+        arrayList.clear();
+        arrayList.add(ObjectAnimator.ofFloat(ss4Var.d, View.SCALE_X, 0.01f, 1.0f));
+        arrayList.add(ObjectAnimator.ofFloat(ss4Var.d, View.SCALE_Y, 0.01f, 1.0f));
+        arrayList.add(ObjectAnimator.ofFloat(ss4Var.d, View.ALPHA, 0.0f, 1.0f));
+        ss4Var.addView(zf5Var);
+    }
+
+    public void b() {
+        ss4 ss4Var = this.d;
+        ArrayList arrayList = ss4Var.c;
+        ts4 ts4Var = ss4Var.r;
+        ts4Var.h = true;
+        ArrayList arrayList2 = ts4Var.c;
+        ArrayList arrayList3 = new ArrayList(arrayList2);
+        arrayList2.clear();
+        ArrayList arrayList4 = ss4Var.e;
+        arrayList4.clear();
+        arrayList4.addAll(arrayList3);
+        for (int i = 0; i < arrayList3.size(); i++) {
+            ((zf5) arrayList3.get(i)).setOnClickListener(null);
+        }
+        AnimatorSet animatorSet = ss4Var.a;
+        if (animatorSet != null && animatorSet.isRunning()) {
+            ss4Var.a.setupEndValues();
+            ss4Var.a.cancel();
+        }
+        ss4Var.b = false;
+        AnimatorSet animatorSet2 = new AnimatorSet();
+        ss4Var.a = animatorSet2;
+        animatorSet2.addListener(new v5(ss4Var, arrayList3, (byte) 23));
+        arrayList.clear();
+        for (int i2 = 0; i2 < arrayList3.size(); i2++) {
+            zf5 zf5Var = (zf5) arrayList3.get(i2);
+            arrayList.add(ObjectAnimator.ofFloat(zf5Var, View.SCALE_X, 1.0f, 0.01f));
+            arrayList.add(ObjectAnimator.ofFloat(zf5Var, View.SCALE_Y, 1.0f, 0.01f));
+            arrayList.add(ObjectAnimator.ofFloat(zf5Var, View.ALPHA, 1.0f, 0.0f));
+        }
+        ss4Var.requestLayout();
+    }
+
+    public void c(zf5 zf5Var) {
+        ss4 ss4Var = this.d;
+        ArrayList arrayList = ss4Var.e;
+        ArrayList arrayList2 = ss4Var.c;
+        ts4 ts4Var = ss4Var.r;
+        ts4Var.h = true;
+        if (!zf5Var.d) {
+            ts4Var.b.l(zf5Var.getUid());
+        }
+        ts4Var.c.remove(zf5Var);
+        zf5Var.setOnClickListener(null);
+        AnimatorSet animatorSet = ss4Var.a;
+        if (animatorSet != null) {
+            animatorSet.setupEndValues();
+            ss4Var.a.cancel();
+        }
+        ss4Var.b = false;
+        AnimatorSet animatorSet2 = new AnimatorSet();
+        ss4Var.a = animatorSet2;
+        animatorSet2.addListener(new v5(ss4Var, zf5Var, (byte) 22));
+        ss4Var.a.setDuration(150L);
+        arrayList.clear();
+        arrayList.add(zf5Var);
+        arrayList2.clear();
+        arrayList2.add(ObjectAnimator.ofFloat(zf5Var, View.SCALE_X, 1.0f, 0.01f));
+        arrayList2.add(ObjectAnimator.ofFloat(zf5Var, View.SCALE_Y, 1.0f, 0.01f));
+        arrayList2.add(ObjectAnimator.ofFloat(zf5Var, View.ALPHA, 1.0f, 0.0f));
+        ss4Var.requestLayout();
     }
 
     @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        int childCount = getChildCount();
-        for (int i5 = 0; i5 < childCount; i5++) {
-            View childAt = getChildAt(i5);
-            childAt.layout(0, 0, childAt.getMeasuredWidth(), childAt.getMeasuredHeight());
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        int action = motionEvent.getAction();
+        float f = this.e;
+        float y = motionEvent.getY();
+        if (action == 0 && y > f) {
+            return false;
         }
+        return super.dispatchTouchEvent(motionEvent);
+    }
+
+    public ViewGroup getSpansContainer() {
+        return this.d;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        ArrayList arrayList;
-        int D;
-        byte b;
-        int i3;
-        byte b2;
-        int childCount = getChildCount();
-        int size = View.MeasureSpec.getSize(i);
-        int M = size - gl.M(26.0f);
-        int M2 = gl.M(10.0f);
-        int M3 = gl.M(10.0f);
-        byte b3 = 0;
-        if (!this.b) {
-            this.n = 0;
+    public final boolean requestChildRectangleOnScreen(View view, Rect rect, boolean z) {
+        if (this.h) {
+            this.h = false;
+            return false;
         }
-        int i4 = 0;
-        int i5 = 0;
-        int i6 = 0;
-        while (true) {
-            arrayList = this.c;
-            if (i4 >= childCount) {
-                break;
-            }
-            View childAt = getChildAt(i4);
-            if (!(childAt instanceof ag5)) {
-                b2 = b3;
-            } else {
-                childAt.measure(View.MeasureSpec.makeMeasureSpec(size, Integer.MIN_VALUE), View.MeasureSpec.makeMeasureSpec(gl.M(32.0f), 1073741824));
-                ArrayList arrayList2 = this.e;
-                boolean contains = arrayList2.contains(childAt);
-                if (!contains) {
-                    b2 = b3;
-                    if (childAt.getMeasuredWidth() + i5 > M) {
-                        M2 = mm9.v(8.0f, childAt.getMeasuredHeight(), M2);
-                        i5 = b2;
-                    }
-                } else {
-                    b2 = b3;
-                }
-                if (childAt.getMeasuredWidth() + i6 > M) {
-                    M3 = mm9.v(8.0f, childAt.getMeasuredHeight(), M3);
-                    i6 = b2;
-                }
-                int M4 = gl.M(13.0f) + i5;
-                if (!this.b) {
-                    if (contains) {
-                        childAt.setTranslationX(gl.M(13.0f) + i6);
-                        childAt.setTranslationY(M3);
-                    } else if (!arrayList2.isEmpty()) {
-                        float f = M4;
-                        if (childAt.getTranslationX() != f) {
-                            float[] fArr = new float[1];
-                            fArr[b2] = f;
-                            arrayList.add(ObjectAnimator.ofFloat(childAt, View.TRANSLATION_X, fArr));
-                        }
-                        float f2 = M2;
-                        if (childAt.getTranslationY() != f2) {
-                            float[] fArr2 = new float[1];
-                            fArr2[b2] = f2;
-                            arrayList.add(ObjectAnimator.ofFloat(childAt, View.TRANSLATION_Y, fArr2));
-                        }
-                        this.n = Math.max(this.n, M2);
-                    } else {
-                        childAt.setTranslationX(M4);
-                        childAt.setTranslationY(M2);
-                        this.n = Math.max(this.n, M2);
-                    }
-                }
-                if (!contains) {
-                    i5 = mm9.v(9.0f, childAt.getMeasuredWidth(), i5);
-                }
-                i6 = mm9.v(9.0f, childAt.getMeasuredWidth(), i6);
-            }
-            i4++;
-            b3 = b2;
-        }
-        byte b4 = b3;
-        if (gl.P1()) {
-            D = gl.M(372.0f) / 3;
-        } else {
-            Point point = gl.q;
-            D = yo8.D(158.0f, Math.min(point.x, point.y), 3);
-        }
-        if (M - i5 < D) {
-            M2 += gl.M(40.0f);
-        }
-        if (M - i6 < D) {
-            M3 += gl.M(40.0f);
-        }
-        boolean z = this.b;
-        us4 us4Var = this.r;
-        if (!z) {
-            int M5 = gl.M(42.0f) + M3;
-            us4Var.n = M2;
-            if (this.a != null) {
-                this.h = gl.M(42.0f) + M2;
-                this.a.playTogether(arrayList);
-                b = b4;
-                this.a.addListener(new ss4(this, b));
-                this.f = nr7.f(us4Var.a).p(null, this.f, true);
-                this.a.start();
-                this.b = true;
-            } else {
-                b = b4;
-                this.h = M5;
-            }
-        } else {
-            b = b4;
-        }
-        int i7 = this.n;
-        if (i7 > 0) {
-            i3 = gl.M(40.0f) + i7;
-        } else {
-            i3 = b;
-        }
-        us4Var.e = i3;
-        setMeasuredDimension(size, this.h);
-        rs4 rs4Var = us4Var.f;
-        if (rs4Var != null) {
-            rs4Var.a(us4Var.e);
-        }
+        rect.offset(view.getLeft() - view.getScrollX(), view.getTop() - view.getScrollY());
+        rect.top = nm9.v(20.0f, this.n, rect.top);
+        rect.bottom = nm9.v(50.0f, this.n, rect.bottom);
+        return super.requestChildRectangleOnScreen(view, rect, z);
+    }
+
+    public void setDelegate(qs4 qs4Var) {
+        this.f = qs4Var;
     }
 }

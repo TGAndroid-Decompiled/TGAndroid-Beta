@@ -23,16 +23,16 @@ public final class af2 implements Runnable {
                 return;
             case 2:
                 ov1 ov1Var = rf2Var.q1;
-                e d0 = v6b.d0(ov1Var.getMessagesController().M0(Long.valueOf(-ov1Var.a())), true);
+                e e0 = w6b.e0(ov1Var.getMessagesController().M0(Long.valueOf(-ov1Var.a())), true);
                 ?? obj = new Object();
                 obj.a = true;
-                d0.setResourceProvider(ov1Var.getResourceProvider());
+                e0.setResourceProvider(ov1Var.getResourceProvider());
                 obj.c = new jc((byte) 23);
                 obj.d = new af2(rf2Var, (byte) 3);
                 obj.b = new af2(rf2Var, (byte) 4);
                 obj.e = true;
-                rf2Var.M1 = d0;
-                ov1Var.showAsSheet(d0, obj);
+                rf2Var.M1 = e0;
+                ov1Var.showAsSheet(e0, obj);
                 return;
             case 3:
                 rf2Var.D0();

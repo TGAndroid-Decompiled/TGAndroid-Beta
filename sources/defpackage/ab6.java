@@ -9,10 +9,10 @@ public final class ab6 implements View.OnTouchListener {
     public static final int H = ViewConfiguration.getTapTimeout();
     public boolean E;
     public boolean F;
-    public final dt3 G;
+    public final ct3 G;
     public final z70 a;
     public final AccelerateInterpolator b;
-    public final dt3 c;
+    public final ct3 c;
     public p1 d;
     public final float[] e;
     public final float[] f;
@@ -24,7 +24,7 @@ public final class ab6 implements View.OnTouchListener {
     public boolean x;
     public boolean y;
 
-    public ab6(dt3 dt3Var) {
+    public ab6(ct3 ct3Var) {
         ?? obj = new Object();
         obj.d = Long.MIN_VALUE;
         obj.f = -1L;
@@ -41,7 +41,7 @@ public final class ab6 implements View.OnTouchListener {
         this.r = fArr4;
         float[] fArr5 = {Float.MAX_VALUE, Float.MAX_VALUE};
         this.s = fArr5;
-        this.c = dt3Var;
+        this.c = ct3Var;
         float f = Resources.getSystem().getDisplayMetrics().density;
         float f2 = ((int) ((1575.0f * f) + 0.5f)) / 1000.0f;
         fArr5[0] = f2;
@@ -58,7 +58,7 @@ public final class ab6 implements View.OnTouchListener {
         this.h = H;
         obj.a = (short) 500;
         obj.b = (short) 500;
-        this.G = dt3Var;
+        this.G = ct3Var;
     }
 
     public static float b(float f, float f2, float f3) {
@@ -108,15 +108,15 @@ public final class ab6 implements View.OnTouchListener {
     }
 
     public final boolean e() {
-        dt3 dt3Var;
+        ct3 ct3Var;
         int count;
         float f = this.a.c;
         int abs = (int) (f / Math.abs(f));
-        if (abs != 0 && (count = (dt3Var = this.G).getCount()) != 0) {
-            int childCount = dt3Var.getChildCount();
-            int firstVisiblePosition = dt3Var.getFirstVisiblePosition();
+        if (abs != 0 && (count = (ct3Var = this.G).getCount()) != 0) {
+            int childCount = ct3Var.getChildCount();
+            int firstVisiblePosition = ct3Var.getFirstVisiblePosition();
             int i = firstVisiblePosition + childCount;
-            if (abs <= 0 ? !(abs >= 0 || (firstVisiblePosition <= 0 && dt3Var.getChildAt(0).getTop() >= 0)) : !(i >= count && dt3Var.getChildAt(childCount - 1).getBottom() <= dt3Var.getHeight())) {
+            if (abs <= 0 ? !(abs >= 0 || (firstVisiblePosition <= 0 && ct3Var.getChildAt(0).getTop() >= 0)) : !(i >= count && ct3Var.getChildAt(childCount - 1).getBottom() <= ct3Var.getHeight())) {
                 return true;
             }
         }

@@ -1,15 +1,13 @@
 package defpackage;
+public final class s6a extends fd3 {
+    public final x6a F;
 
-import android.view.View;
-public final class s6a implements View.OnLayoutChangeListener {
-    public final w6a a;
-
-    public s6a(w6a w6aVar) {
-        this.a = w6aVar;
+    public s6a(x6a x6aVar) {
+        this.F = x6aVar;
     }
 
     @Override
-    public final void onLayoutChange(View view, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8) {
-        this.a.V0();
+    public final void P(zc9 zc9Var) {
+        this.F.V0();
     }
 }

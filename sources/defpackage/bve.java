@@ -1,12 +1,25 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public abstract class bve {
-    public static Object a(Parcel parcel, Parcelable.Creator creator) {
-        if (parcel.readInt() != 0) {
-            return creator.createFromParcel(parcel);
+import java.util.Collections;
+import java.util.Map;
+public final class bve {
+    public static volatile bve a;
+    public static volatile bve b;
+    public static final bve c;
+
+    static {
+        ?? obj = new Object();
+        Map map = Collections.EMPTY_MAP;
+        c = obj;
+    }
+
+    public static void a() {
+        if (a == null) {
+            synchronized (bve.class) {
+                if (a == null) {
+                    a = c;
+                }
+            }
         }
-        return null;
     }
 }

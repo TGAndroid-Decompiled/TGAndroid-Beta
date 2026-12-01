@@ -1,87 +1,91 @@
 package defpackage;
 
-import android.location.Address;
-import android.location.Geocoder;
-import android.text.TextUtils;
-import android.widget.FrameLayout;
-import java.util.HashSet;
-import java.util.Iterator;
-import java.util.List;
-import org.telegram.messenger.a;
-public final class yoa implements Runnable {
-    public final byte a;
-    public final FrameLayout b;
-    public final double c;
-    public final double d;
+import android.util.Log;
+import java.util.Map;
+public final class yoa {
+    public final zfa a;
+    public final xea b;
+    public final wea c;
+    public final wwb d;
+    public final u83 e;
+    public final dt8 f;
+    public final qy2 g;
+    public mea h;
+    public boolean i;
+    public boolean j;
+    public String k;
 
-    public yoa(FrameLayout frameLayout, double d, double d2, byte b) {
-        this.a = b;
-        this.b = frameLayout;
-        this.c = d;
-        this.d = d2;
+    public yoa(zfa zfaVar, xea xeaVar, wea weaVar, wwb wwbVar, u83 u83Var, dt8 dt8Var, qy2 qy2Var) {
+        zfaVar.getClass();
+        xeaVar.getClass();
+        weaVar.getClass();
+        wwbVar.getClass();
+        u83Var.getClass();
+        dt8Var.getClass();
+        qy2Var.getClass();
+        this.a = zfaVar;
+        this.b = xeaVar;
+        this.c = weaVar;
+        this.d = wwbVar;
+        this.e = u83Var;
+        this.f = dt8Var;
+        this.g = qy2Var;
+        this.k = "";
+        k0e.b(jke.a(qy2Var), new uoa(this, null, (byte) 0));
     }
 
-    @Override
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                apa apaVar = (apa) this.b;
-                double d = this.c;
-                double d2 = this.d;
-                try {
-                    List<Address> fromLocation = new Geocoder(a.b, ve6.D0().y).getFromLocation(d, d2, 1);
-                    if (fromLocation.isEmpty()) {
-                        String c = pg6.c(d2, d);
-                        apaVar.L = c;
-                        if (c == null) {
-                            apaVar.L = "";
-                        } else {
-                            apaVar.L = "🌊 " + ((Object) apaVar.L);
-                        }
-                    } else {
-                        Address address = fromLocation.get(0);
-                        StringBuilder sb = new StringBuilder();
-                        HashSet hashSet = new HashSet();
-                        hashSet.add(address.getSubAdminArea());
-                        hashSet.add(address.getAdminArea());
-                        hashSet.add(address.getLocality());
-                        hashSet.add(address.getCountryName());
-                        Iterator it = hashSet.iterator();
-                        while (it.hasNext()) {
-                            String str = (String) it.next();
-                            if (!TextUtils.isEmpty(str)) {
-                                if (sb.length() > 0) {
-                                    sb.append(", ");
-                                }
-                                sb.append(str);
-                            }
-                        }
-                        apaVar.L = sb.toString();
-                        String b = pg6.b(address.getCountryCode());
-                        if (b != null && zw3.g(b) != null) {
-                            apaVar.L = b + " " + ((Object) apaVar.L);
-                        }
-                    }
-                } catch (Exception unused) {
-                }
-                gl.d3(new yoa(apaVar, d, d2, (byte) 1));
-                return;
-            case 1:
-                apa apaVar2 = (apa) this.b;
-                double d3 = this.c;
-                double d4 = this.d;
-                apaVar2.I = d3;
-                apaVar2.J = d4;
-                apaVar2.H = false;
-                CharSequence charSequence = apaVar2.L;
-                dra draVar = apaVar2.d;
-                CharSequence m = zw3.m(charSequence, draVar.getPaint().getFontMetricsInt(), false, null, 0);
-                apaVar2.L = m;
-                draVar.l(m, false);
-                return;
-            default:
-                ((p52) this.b).v0(this.c, this.d);
-                return;
+    public final void a() {
+        this.i = false;
+        if (this.h == null) {
+            Log.d("FirebaseSessions", "App backgrounded, but local SessionData not initialized");
+            return;
         }
+        Log.d("FirebaseSessions", "App backgrounded on " + this.f.a());
+        k0e.b(jke.a(this.g), new uoa(this, null, (byte) 1));
+    }
+
+    public final void b() {
+        this.i = true;
+        mea meaVar = this.h;
+        if (meaVar == null) {
+            this.j = true;
+            Log.d("FirebaseSessions", "App foregrounded, but local SessionData not initialized");
+        } else if (meaVar != null) {
+            Log.d("FirebaseSessions", "App foregrounded on " + this.f.a());
+            if (!d(meaVar) && !c(meaVar)) {
+                return;
+            }
+            k0e.b(jke.a(this.g), new el4(this, meaVar, null, (byte) 1));
+        } else {
+            uu5.e("localSessionData");
+            throw null;
+        }
+    }
+
+    public final boolean c(mea meaVar) {
+        Map map = meaVar.c;
+        boolean z = true;
+        dt8 dt8Var = this.f;
+        if (map != null) {
+            dt8Var.getClass();
+            bt8 bt8Var = (bt8) map.get(dt8Var.a());
+            if (bt8Var != null && bt8Var.a == dt8Var.c && uu5.a(bt8Var.b, (String) dt8Var.d.getValue())) {
+                z = false;
+            }
+            if (z) {
+                Log.d("FirebaseSessions", "Process " + dt8Var.a() + " is stale");
+            }
+            return z;
+        }
+        Log.d("FirebaseSessions", "No process data for " + dt8Var.a());
+        return true;
+    }
+
+    public final boolean d(defpackage.mea r11) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.yoa.d(mea):boolean");
+    }
+
+    public final java.lang.Object e(java.lang.String r6, defpackage.voa r7, defpackage.dy2 r8) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.yoa.e(java.lang.String, voa, dy2):java.lang.Object");
     }
 }

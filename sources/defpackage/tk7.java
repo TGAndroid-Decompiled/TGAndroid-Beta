@@ -28,7 +28,7 @@ public final class tk7 extends Drawable {
     public static final boolean f0;
     public Matrix A;
     public boolean B;
-    public d38 C;
+    public gp6 C;
     public boolean D;
     public boolean E;
     public final Runnable F;
@@ -176,12 +176,12 @@ public final class tk7 extends Drawable {
     public final void a(Canvas canvas, int i, float f, float f2, float f3, float f4) {
         List list = this.R;
         if (list != null && this.y != null && i >= 0 && i < list.size()) {
-            y0d y0dVar = (y0d) this.R.get(i);
+            z0d z0dVar = (z0d) this.R.get(i);
             canvas.save();
             canvas.translate(f, f2);
             canvas.scale(f3, f4);
-            canvas.concat(y0dVar.b);
-            this.y.k0(y0dVar.a);
+            canvas.concat(z0dVar.b);
+            this.y.k0(z0dVar.a);
             this.y.h(canvas, null);
             canvas.restore();
         }
@@ -453,10 +453,10 @@ public final class tk7 extends Drawable {
         if (this.x != null && this.R != null) {
             for (int i2 = 0; i2 < this.R.size(); i2++) {
                 if (i2 != i) {
-                    y0d y0dVar = (y0d) this.R.get(i2);
+                    z0d z0dVar = (z0d) this.R.get(i2);
                     canvas.save();
-                    canvas.concat(y0dVar.b);
-                    canvas.drawBitmap(this.x, (Rect) null, y0dVar.a, paint2);
+                    canvas.concat(z0dVar.b);
+                    canvas.drawBitmap(this.x, (Rect) null, z0dVar.a, paint2);
                     canvas.restore();
                 }
             }
@@ -528,7 +528,7 @@ public final class tk7 extends Drawable {
             ((View) this.c.get()).invalidate();
         }
         if (this.t) {
-            nr7.e().k(nr7.m4, new Object[0]);
+            or7.e().k(or7.m4, new Object[0]);
             x();
             Runnable runnable = this.F;
             gl.r(runnable);
@@ -580,7 +580,7 @@ public final class tk7 extends Drawable {
     }
 
     public final void o() {
-        if (Build.VERSION.SDK_INT >= 28 && this.P == null && !vja.n) {
+        if (Build.VERSION.SDK_INT >= 28 && this.P == null && !wja.n) {
             this.P = new xk7();
         }
     }
@@ -751,9 +751,9 @@ public final class tk7 extends Drawable {
                         } else {
                             c = 3;
                         }
-                        d38 d38Var = this.C;
-                        if (d38Var != null) {
-                            f4 = ((Float) d38Var.i(this)).floatValue();
+                        gp6 gp6Var = this.C;
+                        if (gp6Var != null) {
+                            f4 = ((Float) gp6Var.j(this)).floatValue();
                             this.h = f4;
                         } else {
                             float f7 = this.h;
@@ -818,9 +818,9 @@ public final class tk7 extends Drawable {
                         }
                         z3 = z;
                     } else {
-                        d38 d38Var2 = this.C;
-                        if (d38Var2 != null) {
-                            f2 = ((Float) d38Var2.i(this)).floatValue();
+                        gp6 gp6Var2 = this.C;
+                        if (gp6Var2 != null) {
+                            f2 = ((Float) gp6Var2.j(this)).floatValue();
                             this.h = f2;
                         } else {
                             float f10 = (float) j;

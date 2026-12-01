@@ -1,16 +1,18 @@
 package defpackage;
 
-import android.graphics.RectF;
-import android.view.ViewGroup;
-public final class znc {
-    public final ViewGroup a;
-    public final ync b;
-    public final RectF c = new RectF();
-    public boolean d;
-    public boolean e;
+import java.util.ArrayList;
+public interface znc {
+    boolean B(int i);
 
-    public znc(ViewGroup viewGroup, ync yncVar) {
-        this.a = viewGroup;
-        this.b = yncVar;
-    }
+    void O(ArrayList arrayList);
+
+    void a(float f);
+
+    boolean b();
+
+    void c(int i, boolean z);
+
+    void d();
+
+    void d0();
 }

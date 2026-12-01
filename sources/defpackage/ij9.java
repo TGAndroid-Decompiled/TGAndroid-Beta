@@ -1,9 +1,9 @@
 package defpackage;
-public final class ij9 extends ly5 {
-    public final my5 e;
+public final class ij9 extends ky5 {
+    public final ly5 e;
 
-    public ij9(my5 my5Var) {
-        this.e = my5Var;
+    public ij9(ly5 ly5Var) {
+        this.e = ly5Var;
     }
 
     @Override
@@ -15,11 +15,11 @@ public final class ij9 extends ly5 {
     public final void l(Throwable th) {
         Object v = j().v();
         boolean z = v instanceof br2;
-        my5 my5Var = this.e;
+        ly5 ly5Var = this.e;
         if (z) {
-            my5Var.resumeWith(l3f.a(((br2) v).a));
+            ly5Var.resumeWith(m3f.a(((br2) v).a));
         } else {
-            my5Var.resumeWith(vkd.a(v));
+            ly5Var.resumeWith(wkd.a(v));
         }
     }
 }

@@ -1,94 +1,40 @@
 package defpackage;
-public final class je9 extends bs5 {
-    public static final Object[] r;
-    public static final je9 s;
-    public final transient Object[] d;
-    public final transient int e;
-    public final transient Object[] f;
-    public final transient int h;
-    public final transient int n;
+public final class je9 extends yr5 {
+    public static final je9 n;
+    public final transient ev7 e;
+    public final transient int f;
+    public transient xr5 h;
 
     static {
-        Object[] objArr = new Object[0];
-        r = objArr;
-        s = new je9(0, 0, 0, objArr, objArr);
+        ?? obj = new Object();
+        obj.d(3);
+        n = new je9(obj);
     }
 
-    public je9(int i, int i2, int i3, Object[] objArr, Object[] objArr2) {
-        this.d = objArr;
-        this.e = i;
-        this.f = objArr2;
-        this.h = i2;
-        this.n = i3;
-    }
-
-    @Override
-    public final boolean contains(Object obj) {
-        if (obj != null) {
-            Object[] objArr = this.f;
-            if (objArr.length != 0) {
-                int b = aue.b(obj);
-                while (true) {
-                    int i = b & this.h;
-                    Object obj2 = objArr[i];
-                    if (obj2 == null) {
-                        return false;
-                    }
-                    if (obj2.equals(obj)) {
-                        return true;
-                    }
-                    b = i + 1;
-                }
+    public je9(ev7 ev7Var) {
+        this.e = ev7Var;
+        long j = 0;
+        int i = 0;
+        while (true) {
+            int i2 = ev7Var.c;
+            if (i < i2) {
+                y1f.j(i, i2);
+                j += ev7Var.b[i];
+                i++;
+            } else {
+                this.f = wve.d(j);
+                return;
             }
         }
-        return false;
-    }
-
-    @Override
-    public final int hashCode() {
-        return this.e;
-    }
-
-    @Override
-    public final int i(int i, Object[] objArr) {
-        Object[] objArr2 = this.d;
-        int i2 = this.n;
-        System.arraycopy(objArr2, 0, objArr, i, i2);
-        return i + i2;
-    }
-
-    @Override
-    public final Object[] j() {
-        return this.d;
-    }
-
-    @Override
-    public final int k() {
-        return this.n;
-    }
-
-    @Override
-    public final int l() {
-        return 0;
     }
 
     @Override
     public final boolean m() {
-        return false;
-    }
-
-    @Override
-    public final yec iterator() {
-        return h().listIterator(0);
-    }
-
-    @Override
-    public final pr5 r() {
-        return pr5.o(this.n, this.d);
+        throw null;
     }
 
     @Override
     public final int size() {
-        return this.n;
+        return this.f;
     }
 }

@@ -1,15 +1,4 @@
 package defpackage;
-public final class ojb implements Comparable {
-    public final long a;
-    public final byte[] b;
-
-    public ojb(long j, byte[] bArr) {
-        this.a = j;
-        this.b = bArr;
-    }
-
-    @Override
-    public final int compareTo(Object obj) {
-        return Long.compare(this.a, ((ojb) obj).a);
-    }
+public interface ojb {
+    public static final jc9 A = new jc9((byte) 16);
 }

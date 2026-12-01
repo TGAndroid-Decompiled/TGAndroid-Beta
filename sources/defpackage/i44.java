@@ -1,27 +1,93 @@
 package defpackage;
-public final class i44 implements tx9 {
+
+import java.io.Serializable;
+import java.util.Collection;
+import java.util.Iterator;
+import java.util.Set;
+public final class i44 implements Set, Serializable {
+    public static final i44 a = new Object();
+
     @Override
-    public final int a() {
+    public final boolean add(Object obj) {
+        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
+    }
+
+    @Override
+    public final boolean addAll(Collection collection) {
+        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
+    }
+
+    @Override
+    public final void clear() {
+        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
+    }
+
+    @Override
+    public final boolean contains(Object obj) {
+        return false;
+    }
+
+    @Override
+    public final boolean containsAll(Collection collection) {
+        collection.getClass();
+        return collection.isEmpty();
+    }
+
+    @Override
+    public final boolean equals(Object obj) {
+        if ((obj instanceof Set) && ((Set) obj).isEmpty()) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final int hashCode() {
         return 0;
     }
 
     @Override
-    public final boolean i() {
+    public final boolean isEmpty() {
         return true;
     }
 
     @Override
-    public final int m(long j) {
+    public final Iterator iterator() {
+        return e44.a;
+    }
+
+    @Override
+    public final boolean remove(Object obj) {
+        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
+    }
+
+    @Override
+    public final boolean removeAll(Collection collection) {
+        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
+    }
+
+    @Override
+    public final boolean retainAll(Collection collection) {
+        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
+    }
+
+    @Override
+    public final int size() {
         return 0;
     }
 
     @Override
-    public final int p(jl4 jl4Var, ya3 ya3Var, int i) {
-        ya3Var.setFlags(4);
-        return -4;
+    public final Object[] toArray(Object[] objArr) {
+        objArr.getClass();
+        return ra3.c(this, objArr);
+    }
+
+    public final String toString() {
+        return "[]";
     }
 
     @Override
-    public final void g() {
+    public final Object[] toArray() {
+        return ra3.b(this);
     }
 }

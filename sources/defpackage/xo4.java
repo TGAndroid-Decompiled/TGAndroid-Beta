@@ -1,20 +1,24 @@
 package defpackage;
-public final class xo4 extends ey2 {
-    public yo4 a;
-    public Object b;
-    public Object c;
-    public final yo4 d;
-    public int e;
+public final class xo4 implements mo4 {
+    public final byte a = 0;
+    public final Object b;
+    public final Object c;
+    public final blb d;
 
-    public xo4(yo4 yo4Var, dy2 dy2Var) {
-        super(dy2Var);
-        this.d = yo4Var;
+    public xo4(mo4 mo4Var, qy2 qy2Var) {
+        this.b = qy2Var;
+        this.c = xnd.b(qy2Var);
+        this.d = new wi1(mo4Var, null, (byte) 8);
     }
 
     @Override
-    public final Object invokeSuspend(Object obj) {
-        this.c = obj;
-        this.e |= Integer.MIN_VALUE;
-        return this.d.c(null, this);
+    public final java.lang.Object c(java.lang.Object r12, defpackage.dy2 r13) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.xo4.c(java.lang.Object, dy2):java.lang.Object");
+    }
+
+    public xo4(gd9 gd9Var, mo4 mo4Var, c93 c93Var) {
+        this.b = gd9Var;
+        this.c = mo4Var;
+        this.d = c93Var;
     }
 }

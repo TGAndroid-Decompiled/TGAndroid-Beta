@@ -1,29 +1,39 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import androidx.recyclerview.widget.RecyclerView;
-public final class i3b implements vpa {
+import android.view.View;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+public final class i3b implements View.OnClickListener {
     public final byte a;
-    public final b45 b;
+    public final b4b b;
 
-    public i3b(b45 b45Var, byte b) {
+    public i3b(b4b b4bVar, byte b) {
         this.a = b;
-        this.b = b45Var;
+        this.b = b4bVar;
     }
 
     @Override
-    public final void a(Canvas canvas, RectF rectF, RecyclerView recyclerView) {
+    public final void onClick(View view) {
+        e Q;
+        e Q2;
         byte b = this.a;
-        b45 b45Var = this.b;
+        b4b b4bVar = this.b;
         switch (b) {
             case 0:
-                tb9 tb9Var = (tb9) recyclerView;
-                fl0.a(tb9Var, canvas, rectF, tb9Var, b45Var);
+                if (b4bVar.e > 0 && (Q = LaunchActivity.Q()) != 0) {
+                    ?? obj = new Object();
+                    obj.a = true;
+                    Q.showAsSheet(new m4b(), obj);
+                    return;
+                }
                 return;
             default:
-                tb9 tb9Var2 = (tb9) recyclerView;
-                fl0.a(tb9Var2, canvas, rectF, tb9Var2, b45Var);
+                if (b4bVar.e > 0 && (Q2 = LaunchActivity.Q()) != 0) {
+                    ?? obj2 = new Object();
+                    obj2.a = true;
+                    Q2.showAsSheet(new m4b(), obj2);
+                    return;
+                }
                 return;
         }
     }

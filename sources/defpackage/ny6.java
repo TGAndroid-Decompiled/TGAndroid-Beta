@@ -1,24 +1,76 @@
 package defpackage;
 
+import android.content.Context;
+import android.graphics.drawable.Drawable;
+import android.view.LayoutInflater;
 import android.view.View;
-import android.widget.ImageView;
-import android.widget.ProgressBar;
+import android.view.ViewGroup;
 import android.widget.TextView;
-public final class ny6 extends yc9 {
-    public final View v;
-    public final ImageView w;
-    public final ProgressBar x;
-    public final TextView y;
-    public final oy6 z;
+import java.util.ArrayList;
+public final class ny6 extends cc9 {
+    public final ArrayList c = new ArrayList();
+    public final LayoutInflater d;
+    public final Drawable e;
+    public final Drawable f;
+    public final Drawable h;
+    public final Drawable n;
+    public final oy6 r;
 
-    public ny6(oy6 oy6Var, View view) {
-        super(view);
-        this.z = oy6Var;
-        this.v = view;
-        this.w = (ImageView) view.findViewById(2131296570);
-        ProgressBar progressBar = (ProgressBar) view.findViewById(2131296572);
-        this.x = progressBar;
-        this.y = (TextView) view.findViewById(2131296571);
-        kze.i(oy6Var.r.n, progressBar);
+    public ny6(oy6 oy6Var) {
+        this.r = oy6Var;
+        Context context = oy6Var.n;
+        this.d = LayoutInflater.from(context);
+        this.e = lze.d(context, 2130968868);
+        this.f = lze.d(context, 2130968877);
+        this.h = lze.d(context, 2130968874);
+        this.n = lze.d(context, 2130968873);
+        D();
+    }
+
+    public final void D() {
+        ArrayList arrayList = this.c;
+        arrayList.clear();
+        oy6 oy6Var = this.r;
+        arrayList.add(new ly6(oy6Var.n.getString(2131689641)));
+        ArrayList arrayList2 = oy6Var.s;
+        int size = arrayList2.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList2.get(i);
+            i++;
+            arrayList.add(new ly6((mz6) obj));
+        }
+        f();
+    }
+
+    @Override
+    public final int b() {
+        return this.c.size();
+    }
+
+    @Override
+    public final int d(int i) {
+        return ((ly6) this.c.get(i)).b;
+    }
+
+    @Override
+    public final void t(defpackage.zc9 r8, int r9) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ny6.t(zc9, int):void");
+    }
+
+    @Override
+    public final zc9 x(ViewGroup viewGroup, int i) {
+        LayoutInflater layoutInflater = this.d;
+        if (i != 1) {
+            if (i == 2) {
+                return new my6(this, layoutInflater.inflate(2131492934, viewGroup, false));
+            }
+            rmb.c();
+            return null;
+        }
+        View inflate = layoutInflater.inflate(2131492933, viewGroup, false);
+        ?? zc9Var = new zc9(inflate);
+        zc9Var.v = (TextView) inflate.findViewById(2131296568);
+        return zc9Var;
     }
 }

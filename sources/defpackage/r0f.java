@@ -1,12 +1,17 @@
 package defpackage;
-public abstract class r0f {
-    public static boolean a(Object obj, Object obj2) {
-        if (obj == obj2) {
-            return true;
+public final class r0f implements hv7 {
+    public static final r0f a = new Object();
+
+    static {
+        psb.z(psb.q(rsd.class, psb.u(psb.q(rsd.class, psb.u(psb.q(rsd.class, psb.u(psb.q(rsd.class, psb.u(psb.q(rsd.class, new lqd(1)), 2)), 3)), 4)), 5)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            iv7 iv7Var = (iv7) obj2;
+            throw null;
         }
-        if (obj != null && obj.equals(obj2)) {
-            return true;
-        }
-        return false;
+        throw new ClassCastException();
     }
 }

@@ -1,88 +1,37 @@
 package defpackage;
 
-import android.content.Context;
-import android.os.Bundle;
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Looper;
-import android.os.RemoteException;
-import com.google.android.gms.cast.CastDevice;
-public final class srf extends t25 {
-    public static final ph6 I = new ph6("CastClientImplCxless", null);
-    public final CastDevice F;
-    public final Bundle G;
-    public final String H;
+import java.util.Iterator;
+public final class srf extends bnf {
+    public final transient isf h;
+    public final transient bsf n;
 
-    public srf(Context context, Looper looper, ef4 ef4Var, CastDevice castDevice, Bundle bundle, String str, a35 a35Var, b35 b35Var) {
-        super(10, ef4Var, a35Var, b35Var, context, looper);
-        this.F = castDevice;
-        this.G = bundle;
-        this.H = str;
+    public srf(isf isfVar, bsf bsfVar) {
+        super((byte) 2);
+        this.h = isfVar;
+        this.n = bsfVar;
     }
 
     @Override
-    public final IInterface b(IBinder iBinder) {
-        if (iBinder == null) {
-            return null;
+    public final boolean contains(Object obj) {
+        if (this.h.get(obj) != null) {
+            return true;
         }
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.cast.internal.ICastDeviceController");
-        if (queryLocalInterface instanceof ihd) {
-            return (ihd) queryLocalInterface;
-        }
-        return new ihd(iBinder);
+        return false;
     }
 
     @Override
-    public final void c() {
-        try {
-            try {
-                ((ihd) k()).Z();
-            } finally {
-                super.c();
-            }
-        } catch (RemoteException | IllegalStateException e) {
-            I.a(e, "Error while disconnecting the controller interface", new Object[0]);
-        }
+    public final int h(Object[] objArr) {
+        return this.n.h(objArr);
     }
 
     @Override
-    public final ha4[] f() {
-        return vod.e;
+    public final Iterator iterator() {
+        return this.n.listIterator(0);
     }
 
     @Override
-    public final Bundle h() {
-        Bundle bundle = new Bundle();
-        I.b("getRemoteService()", new Object[0]);
-        CastDevice castDevice = this.F;
-        castDevice.getClass();
-        bundle.putParcelable("com.google.android.gms.cast.EXTRA_CAST_DEVICE", castDevice);
-        bundle.putLong("com.google.android.gms.cast.EXTRA_CAST_FLAGS", 0L);
-        bundle.putString("connectionless_client_record_id", this.H);
-        Bundle bundle2 = this.G;
-        if (bundle2 != null) {
-            bundle.putAll(bundle2);
-        }
-        return bundle;
-    }
-
-    @Override
-    public final int i() {
-        return 19390000;
-    }
-
-    @Override
-    public final String l() {
-        return "com.google.android.gms.cast.internal.ICastDeviceController";
-    }
-
-    @Override
-    public final String n() {
-        return "com.google.android.gms.cast.service.BIND_CAST_DEVICE_CONTROLLER_SERVICE";
-    }
-
-    @Override
-    public final boolean x() {
-        return true;
+    public final int size() {
+        this.h.getClass();
+        return 1;
     }
 }

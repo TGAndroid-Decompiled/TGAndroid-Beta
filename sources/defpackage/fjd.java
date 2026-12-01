@@ -1,133 +1,53 @@
 package defpackage;
 
-import java.util.AbstractSet;
-import java.util.Iterator;
-import java.util.Map;
-public final class fjd extends AbstractSet {
-    public final byte a;
-    public final oq2 b;
+import android.text.TextUtils;
+import java.io.BufferedReader;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.util.ArrayList;
+public abstract class fjd {
+    public static final String[] a = {"bluestacks", "memuhyperv", "virtualbox"};
 
-    public fjd(oq2 oq2Var, byte b) {
-        this.a = b;
-        this.b = oq2Var;
-    }
-
-    @Override
-    public final void clear() {
-        byte b = this.a;
-        oq2 oq2Var = this.b;
-        switch (b) {
-            case 0:
-                oq2Var.clear();
-                return;
-            default:
-                oq2Var.clear();
-                return;
-        }
-    }
-
-    @Override
-    public final boolean contains(Object obj) {
-        byte b = this.a;
-        oq2 oq2Var = this.b;
-        switch (b) {
-            case 0:
-                Map n = oq2Var.n();
-                if (n != null) {
-                    return n.entrySet().contains(obj);
-                }
-                if (obj instanceof Map.Entry) {
-                    Map.Entry entry = (Map.Entry) obj;
-                    int x = oq2Var.x(entry.getKey());
-                    if (x != -1) {
-                        Object[] objArr = oq2Var.e;
-                        objArr.getClass();
-                        if (oef.a(objArr[x], entry.getValue())) {
-                            return true;
+    public static boolean a() {
+        File file = new File("/proc/bus/input/devices");
+        ArrayList arrayList = null;
+        if (file.canRead()) {
+            try {
+                ArrayList arrayList2 = new ArrayList();
+                BufferedReader bufferedReader = new BufferedReader(new InputStreamReader(new FileInputStream(file)));
+                while (true) {
+                    String readLine = bufferedReader.readLine();
+                    if (readLine == null) {
+                        break;
+                    } else if (readLine.startsWith("N: Name=\"")) {
+                        String substring = readLine.substring(9, readLine.length() - 1);
+                        if (!TextUtils.isEmpty(substring)) {
+                            arrayList2.add(substring);
                         }
                     }
                 }
-                return false;
-            default:
-                return oq2Var.containsKey(obj);
+                bufferedReader.close();
+                arrayList = arrayList2;
+            } catch (IOException e) {
+                zd4.g(e, true);
+            }
         }
-    }
-
-    @Override
-    public final Iterator iterator() {
-        byte b = this.a;
-        oq2 oq2Var = this.b;
-        switch (b) {
-            case 0:
-                Map n = oq2Var.n();
-                if (n != null) {
-                    return n.entrySet().iterator();
-                }
-                return new uid(oq2Var, (byte) 1);
-            default:
-                Map n2 = oq2Var.n();
-                if (n2 != null) {
-                    return n2.keySet().iterator();
-                }
-                return new uid(oq2Var, (byte) 0);
-        }
-    }
-
-    @Override
-    public final boolean remove(Object obj) {
-        byte b = this.a;
-        oq2 oq2Var = this.b;
-        switch (b) {
-            case 0:
-                Map n = oq2Var.n();
-                if (n != null) {
-                    return n.entrySet().remove(obj);
-                }
-                if (obj instanceof Map.Entry) {
-                    Map.Entry entry = (Map.Entry) obj;
-                    if (!oq2Var.t()) {
-                        int w = oq2Var.w();
-                        Object key = entry.getKey();
-                        Object value = entry.getValue();
-                        Object obj2 = oq2Var.b;
-                        obj2.getClass();
-                        int[] iArr = oq2Var.c;
-                        iArr.getClass();
-                        Object[] objArr = oq2Var.d;
-                        objArr.getClass();
-                        Object[] objArr2 = oq2Var.e;
-                        objArr2.getClass();
-                        int a = aaf.a(key, value, w, obj2, iArr, objArr, objArr2);
-                        if (a != -1) {
-                            oq2Var.r(a, w);
-                            oq2Var.h--;
-                            oq2Var.f += 32;
-                            return true;
-                        }
+        if (arrayList != null) {
+            int size = arrayList.size();
+            int i = 0;
+            while (i < size) {
+                Object obj = arrayList.get(i);
+                i++;
+                String str = (String) obj;
+                for (int i2 = 0; i2 < 3; i2++) {
+                    if (str.toLowerCase().contains(a[i2])) {
+                        return true;
                     }
                 }
-                return false;
-            default:
-                Map n2 = oq2Var.n();
-                if (n2 != null) {
-                    return n2.keySet().remove(obj);
-                }
-                if (oq2Var.z(obj) != oq2.y) {
-                    return true;
-                }
-                return false;
+            }
         }
-    }
-
-    @Override
-    public final int size() {
-        byte b = this.a;
-        oq2 oq2Var = this.b;
-        switch (b) {
-            case 0:
-                return oq2Var.size();
-            default:
-                return oq2Var.size();
-        }
+        return false;
     }
 }

@@ -1,17 +1,6 @@
 package defpackage;
-public final class y0e implements gv7 {
-    public static final y0e a = new Object();
+public interface y0e {
+    boolean zza(Class cls);
 
-    static {
-        nsb.z(nsb.p(tid.class, nsb.t(nsb.p(tid.class, nsb.t(nsb.p(tid.class, new mhd(1)), 2)), 3)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            hv7 hv7Var = (hv7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
-    }
+    p4e zzb(Class cls);
 }

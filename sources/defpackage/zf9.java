@@ -1,40 +1,41 @@
 package defpackage;
 
 import android.content.Context;
+import org.telegram.ui.ActionBar.e;
 public final class zf9 implements Runnable {
     public final byte a;
-    public final Runnable b;
-    public final p31 c;
-    public final Context d;
-    public final ysb e;
+    public final e b;
+    public final Context c;
+    public final atb d;
+    public final ko9 e;
 
-    public zf9(Runnable runnable, p31 p31Var, Context context, ysb ysbVar, byte b) {
+    public zf9(e eVar, Context context, atb atbVar, ko9 ko9Var, byte b) {
         this.a = b;
-        this.b = runnable;
-        this.c = p31Var;
-        this.d = context;
-        this.e = ysbVar;
+        this.b = eVar;
+        this.c = context;
+        this.d = atbVar;
+        this.e = ko9Var;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        ysb ysbVar = this.e;
-        Context context = this.d;
-        p31 p31Var = this.c;
-        Runnable runnable = this.b;
+        ko9 ko9Var = this.e;
+        atb atbVar = this.d;
+        Context context = this.c;
+        e eVar = this.b;
         switch (b) {
             case 0:
-                runnable.run();
-                p31Var.c(gl.O2(ve6.M0(2131754480, null), -1, 2, new lg1(context, (byte) 10), ysbVar)).j();
+                p31.b0(eVar).c(gl.O2(ue6.M0(2131754480, null), -1, 2, new lg1(context, (byte) 11), atbVar)).j();
+                gl.d3(ko9Var);
                 return;
             case 1:
-                runnable.run();
-                p31Var.c(gl.O2(ve6.M0(2131754480, null), -1, 2, new lg1(context, (byte) 12), ysbVar)).j();
+                p31.b0(eVar).c(gl.O2(ue6.M0(2131754480, null), -1, 2, new lg1(context, (byte) 9), atbVar)).j();
+                gl.d3(ko9Var);
                 return;
             default:
-                runnable.run();
-                p31Var.c(gl.O2(ve6.M0(2131754480, null), -1, 2, new lg1(context, (byte) 13), ysbVar)).j();
+                p31.b0(eVar).c(gl.O2(ue6.M0(2131754480, null), -1, 2, new lg1(context, (byte) 14), atbVar)).j();
+                gl.d3(ko9Var);
                 return;
         }
     }

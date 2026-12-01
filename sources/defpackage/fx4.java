@@ -1,16 +1,79 @@
 package defpackage;
 
+import android.content.Context;
 import android.view.MotionEvent;
-public interface fx4 {
-    void C();
+import android.view.VelocityTracker;
+import android.view.ViewConfiguration;
+import org.telegram.ui.PhotoViewer;
+public final class fx4 {
+    public static final int x;
+    public static final int y;
+    public final int a;
+    public final int b;
+    public final int c;
+    public final int d;
+    public final int e;
+    public final d1 f;
+    public final ex4 g;
+    public dx4 h;
+    public boolean i;
+    public boolean j;
+    public boolean k;
+    public boolean l;
+    public boolean m;
+    public MotionEvent n;
+    public MotionEvent o;
+    public MotionEvent p;
+    public boolean q;
+    public float r;
+    public float s;
+    public float t;
+    public float u;
+    public boolean v;
+    public VelocityTracker w;
 
-    boolean onDown(MotionEvent motionEvent);
+    static {
+        ViewConfiguration.getLongPressTimeout();
+        x = ViewConfiguration.getTapTimeout();
+        y = ViewConfiguration.getDoubleTapTimeout();
+    }
 
-    boolean onFling(MotionEvent motionEvent, MotionEvent motionEvent2, float f, float f2);
+    public fx4(Context context, ex4 ex4Var) {
+        int scaledTouchSlop;
+        int i;
+        int i2;
+        this.f = new d1(this, (byte) 4);
+        this.g = ex4Var;
+        if (ex4Var instanceof dx4) {
+            this.h = (dx4) ex4Var;
+        }
+        this.v = true;
+        if (context == null) {
+            i = ViewConfiguration.getTouchSlop();
+            this.d = ViewConfiguration.getMinimumFlingVelocity();
+            this.e = ViewConfiguration.getMaximumFlingVelocity();
+            i2 = 100;
+            scaledTouchSlop = i;
+        } else {
+            ViewConfiguration viewConfiguration = ViewConfiguration.get(context);
+            int scaledTouchSlop2 = viewConfiguration.getScaledTouchSlop();
+            scaledTouchSlop = viewConfiguration.getScaledTouchSlop();
+            int scaledDoubleTapSlop = viewConfiguration.getScaledDoubleTapSlop();
+            this.d = viewConfiguration.getScaledMinimumFlingVelocity();
+            this.e = viewConfiguration.getScaledMaximumFlingVelocity();
+            i = scaledTouchSlop2;
+            i2 = scaledDoubleTapSlop;
+        }
+        this.a = i * i;
+        this.b = scaledTouchSlop * scaledTouchSlop;
+        this.c = i2 * i2;
+    }
 
-    void onLongPress(MotionEvent motionEvent);
+    public final boolean a(android.view.MotionEvent r29) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.fx4.a(android.view.MotionEvent):boolean");
+    }
 
-    boolean onScroll(MotionEvent motionEvent, MotionEvent motionEvent2, float f, float f2);
-
-    boolean onSingleTapUp(MotionEvent motionEvent);
+    public fx4(Context context, PhotoViewer photoViewer) {
+        this(context, (ex4) photoViewer);
+    }
 }

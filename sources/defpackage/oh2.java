@@ -55,10 +55,10 @@ public final class oh2 extends e {
     public boolean S;
     public boolean T;
     public boolean U;
-    public nqa a;
+    public oqa a;
     public nh2 b;
-    public tec c;
-    public l0a d;
+    public vec c;
+    public m0a d;
     public FrameLayout e;
     public EditTextBoldCursor f;
     public View h;
@@ -82,15 +82,15 @@ public final class oh2 extends e {
         this.S = false;
     }
 
-    public final void Y(int i, boolean z, final Runnable runnable) {
+    public final void Z(int i, boolean z, final Runnable runnable) {
         if (!this.L && i == h0 && z) {
             AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, getResourceProvider(), getParentActivity());
-            String M0 = ve6.M0(2131752760, null);
+            String M0 = ue6.M0(2131752760, null);
             hd hdVar = alertDialog$Builder.a;
             hdVar.S = M0;
-            hdVar.U = gl.T2(ve6.a0(null, null, 2131752761, ogc.p(this.N)));
-            alertDialog$Builder.g(ve6.M0(2131752562, null), null);
-            alertDialog$Builder.j(ve6.M0(2131754269, null), new ed(this) {
+            hdVar.U = gl.T2(ue6.a0(null, null, 2131752761, rgc.p(this.N)));
+            alertDialog$Builder.g(ue6.M0(2131752562, null), null);
+            alertDialog$Builder.j(ue6.M0(2131754269, null), new ed(this) {
                 public final oh2 b;
 
                 {
@@ -118,12 +118,12 @@ public final class oh2 extends e {
             alertDialog$Builder.o();
         } else if (!this.M && z && (i == k0 || i == l0 || i == m0 || i == n0)) {
             AlertDialog$Builder alertDialog$Builder2 = new AlertDialog$Builder(0, getResourceProvider(), getParentActivity());
-            String M02 = ve6.M0(2131752760, null);
+            String M02 = ue6.M0(2131752760, null);
             hd hdVar2 = alertDialog$Builder2.a;
             hdVar2.S = M02;
-            hdVar2.U = gl.T2(ve6.a0(null, null, 2131752774, ogc.p(this.N)));
-            alertDialog$Builder2.g(ve6.M0(2131752562, null), null);
-            alertDialog$Builder2.j(ve6.M0(2131754269, null), new ed(this) {
+            hdVar2.U = gl.T2(ue6.a0(null, null, 2131752774, rgc.p(this.N)));
+            alertDialog$Builder2.g(ue6.M0(2131752562, null), null);
+            alertDialog$Builder2.j(ue6.M0(2131754269, null), new ed(this) {
                 public final oh2 b;
 
                 {
@@ -154,14 +154,14 @@ public final class oh2 extends e {
         }
     }
 
-    public final void Z(boolean z) {
+    public final void a0(boolean z) {
         if (this.a == null) {
             return;
         }
-        this.a.a(a0(), z);
+        this.a.a(b0(), z);
     }
 
-    public final boolean a0() {
+    public final boolean b0() {
         boolean z;
         boolean z2;
         long j;
@@ -197,18 +197,124 @@ public final class oh2 extends e {
         return false;
     }
 
-    public final void b0(TLObject tLObject) {
+    public final void c0(TLObject tLObject) {
         fg7.s1(this.currentAccount).Y3((TLRPC.Updates) tLObject, false);
     }
 
-    public final void c0(TLRPC.TL_error tL_error, TLObject tLObject, int[] iArr, ArrayList arrayList, boolean z, TLRPC.User user) {
+    @Override
+    public final View createView(Context context) {
+        int i;
+        int i2;
+        TL_account.TL_businessBotRecipients tL_businessBotRecipients;
+        setHasOwnBackground(true);
+        this.simpleActionBar.setBackButtonImage(2131231246);
+        this.simpleActionBar.setTitle(ue6.M0(2131752756, null));
+        this.simpleActionBar.setActionBarMenuOnItemClick(new r8(this, (byte) 29));
+        this.a = this.simpleActionBar.C(1, ue6.M0(2131745664, null), null, null);
+        a0(false);
+        FrameLayout frameLayout = new FrameLayout(context);
+        new LinearLayout(getParentActivity()).setOrientation(0);
+        EditTextBoldCursor editTextBoldCursor = new EditTextBoldCursor(getParentActivity());
+        this.f = editTextBoldCursor;
+        editTextBoldCursor.setTextSize(1, 17.0f);
+        cub.D(this.f, etb.H6, null);
+        EditTextBoldCursor editTextBoldCursor2 = this.f;
+        int i3 = etb.G6;
+        cub.X(editTextBoldCursor2, i3, null);
+        this.f.setBackgroundDrawable(null);
+        this.f.setMaxLines(1);
+        this.f.setLines(1);
+        this.f.setPadding(0, 0, 0, 0);
+        this.f.setSingleLine(true);
+        EditTextBoldCursor editTextBoldCursor3 = this.f;
+        if (ue6.a0) {
+            i = 5;
+        } else {
+            i = 3;
+        }
+        editTextBoldCursor3.setGravity(i | 48);
+        this.f.setInputType(180224);
+        this.f.setImeOptions(6);
+        this.f.setHint(ue6.M0(2131752789, null));
+        cub.v(this.f, i3, null);
+        this.f.setCursorSize(gl.M(19.0f));
+        this.f.setCursorWidth(1.5f);
+        this.f.setOnEditorActionListener(new j(this, (byte) 8));
+        this.f.addTextChangedListener(new b7(this, (byte) 13));
+        FrameLayout frameLayout2 = new FrameLayout(context);
+        this.e = frameLayout2;
+        frameLayout2.addView(this.f, vxe.d(-1, -1.0f, 48, 21.0f, 15.0f, 21.0f, 15.0f));
+        FrameLayout frameLayout3 = this.e;
+        int i4 = etb.d6;
+        cub.h(i4, getResourceProvider(), frameLayout3);
+        View view = new View(context);
+        this.h = view;
+        cub.h(etb.d7, getResourceProvider(), view);
+        FrameLayout frameLayout4 = this.e;
+        View view2 = this.h;
+        float f = 1.0f / gl.p;
+        boolean z = ue6.a0;
+        int i5 = 21;
+        if (z) {
+            i2 = 0;
+        } else {
+            i2 = 21;
+        }
+        float f2 = i2;
+        if (!z) {
+            i5 = 0;
+        }
+        frameLayout4.addView(view2, vxe.d(-1, f, 87, f2, 0.0f, i5, 0.0f));
+        b6 b6Var = new b6(context, (byte) 6);
+        this.n = b6Var;
+        cub.h(i4, getResourceProvider(), b6Var);
+        TextView textView = new TextView(context);
+        this.r = textView;
+        textView.setText(ue6.M0(2131752784, null));
+        this.r.setTextSize(1, 14.0f);
+        TextView textView2 = this.r;
+        int i6 = etb.z6;
+        cub.X(textView2, i6, getResourceProvider());
+        this.n.addView(this.r, vxe.e(-2, -2, 17));
+        this.s = new ImageView(context);
+        nh2 nh2Var = new nh2(getThemedColor(i6));
+        this.s.setScaleType(ImageView.ScaleType.CENTER);
+        this.s.setImageDrawable(nh2Var);
+        this.b = nh2Var;
+        this.n.addView(this.s, vxe.e(-2, -2, 17));
+        this.s.setAlpha(0.0f);
+        this.s.setTranslationY(gl.M(8.0f));
+        m0a m0aVar = new m0a(true);
+        this.d = m0aVar;
+        m0aVar.a = new l25(this);
+        g51 g51Var = new g51(this, new ih2(this, (byte) 3));
+        this.w = g51Var;
+        TL_account.TL_connectedBot tL_connectedBot = this.I;
+        if (tL_connectedBot == null) {
+            tL_businessBotRecipients = null;
+        } else {
+            tL_businessBotRecipients = tL_connectedBot.recipients;
+        }
+        g51Var.i(tL_businessBotRecipients);
+        vec vecVar = new vec(this, new o92(this, (byte) 5), new lh2(this, (byte) 3), null);
+        this.c = vecVar;
+        vecVar.x1();
+        this.c.setSectionsDrawBackground(true);
+        vec vecVar2 = this.c;
+        vecVar2.g3.r = false;
+        frameLayout.addView(vecVar2, vxe.c(-1.0f, -1));
+        this.fragmentView = frameLayout;
+        return frameLayout;
+    }
+
+    public final void d0(TLRPC.TL_error tL_error, TLObject tLObject, int[] iArr, ArrayList arrayList, boolean z, TLRPC.User user) {
         e S;
         if (tL_error != null) {
             this.a.b(false);
             p31.e0(tL_error);
         } else if (tLObject instanceof TLRPC.TL_boolFalse) {
             this.a.b(false);
-            nsb.y(null, 2131743526, p31.b0(this), null);
+            psb.y(null, 2131743524, p31.b0(this), null);
         } else {
             if (tLObject instanceof TLRPC.Updates) {
                 Utilities.d.c(new kb2(this, tLObject, (byte) 17));
@@ -224,162 +330,56 @@ public final class oh2 extends e {
                 if (z && user != null) {
                     e S2 = LaunchActivity.S();
                     if (S2 != null) {
-                        p31.b0(S2).Q(2131623990, 36, ve6.a0(null, null, 2131752790, ogc.r(user))).j();
+                        p31.b0(S2).Q(2131623990, 36, ue6.a0(null, null, 2131752790, rgc.r(user))).j();
                     }
                 } else if (user != null && (S = LaunchActivity.S()) != null) {
-                    p31.b0(S).Q(2131623990, 36, ve6.a0(null, null, 2131752757, ogc.r(user))).j();
+                    p31.b0(S).Q(2131623990, 36, ue6.a0(null, null, 2131752757, rgc.r(user))).j();
                 }
             }
         }
     }
 
-    @Override
-    public final View createView(Context context) {
-        int i;
-        int i2;
-        TL_account.TL_businessBotRecipients tL_businessBotRecipients;
-        setHasOwnBackground(true);
-        this.simpleActionBar.setBackButtonImage(2131231246);
-        this.simpleActionBar.setTitle(ve6.M0(2131752756, null));
-        this.simpleActionBar.setActionBarMenuOnItemClick(new r8(this, (byte) 29));
-        this.a = this.simpleActionBar.C(1, ve6.M0(2131745666, null), null, null);
-        Z(false);
-        FrameLayout frameLayout = new FrameLayout(context);
-        new LinearLayout(getParentActivity()).setOrientation(0);
-        EditTextBoldCursor editTextBoldCursor = new EditTextBoldCursor(getParentActivity());
-        this.f = editTextBoldCursor;
-        editTextBoldCursor.setTextSize(1, 17.0f);
-        aub.D(this.f, ctb.H6, null);
-        EditTextBoldCursor editTextBoldCursor2 = this.f;
-        int i3 = ctb.G6;
-        aub.X(editTextBoldCursor2, i3, null);
-        this.f.setBackgroundDrawable(null);
-        this.f.setMaxLines(1);
-        this.f.setLines(1);
-        this.f.setPadding(0, 0, 0, 0);
-        this.f.setSingleLine(true);
-        EditTextBoldCursor editTextBoldCursor3 = this.f;
-        if (ve6.a0) {
-            i = 5;
-        } else {
-            i = 3;
-        }
-        editTextBoldCursor3.setGravity(i | 48);
-        this.f.setInputType(180224);
-        this.f.setImeOptions(6);
-        this.f.setHint(ve6.M0(2131752789, null));
-        aub.v(this.f, i3, null);
-        this.f.setCursorSize(gl.M(19.0f));
-        this.f.setCursorWidth(1.5f);
-        this.f.setOnEditorActionListener(new j(this, (byte) 8));
-        this.f.addTextChangedListener(new b7(this, (byte) 13));
-        FrameLayout frameLayout2 = new FrameLayout(context);
-        this.e = frameLayout2;
-        frameLayout2.addView(this.f, uxe.d(-1, -1.0f, 48, 21.0f, 15.0f, 21.0f, 15.0f));
-        FrameLayout frameLayout3 = this.e;
-        int i4 = ctb.d6;
-        aub.h(i4, getResourceProvider(), frameLayout3);
-        View view = new View(context);
-        this.h = view;
-        aub.h(ctb.d7, getResourceProvider(), view);
-        FrameLayout frameLayout4 = this.e;
-        View view2 = this.h;
-        float f = 1.0f / gl.p;
-        boolean z = ve6.a0;
-        int i5 = 21;
-        if (z) {
-            i2 = 0;
-        } else {
-            i2 = 21;
-        }
-        float f2 = i2;
-        if (!z) {
-            i5 = 0;
-        }
-        frameLayout4.addView(view2, uxe.d(-1, f, 87, f2, 0.0f, i5, 0.0f));
-        b6 b6Var = new b6(context, (byte) 6);
-        this.n = b6Var;
-        aub.h(i4, getResourceProvider(), b6Var);
-        TextView textView = new TextView(context);
-        this.r = textView;
-        textView.setText(ve6.M0(2131752784, null));
-        this.r.setTextSize(1, 14.0f);
-        TextView textView2 = this.r;
-        int i6 = ctb.z6;
-        aub.X(textView2, i6, getResourceProvider());
-        this.n.addView(this.r, uxe.e(-2, -2, 17));
-        this.s = new ImageView(context);
-        nh2 nh2Var = new nh2(getThemedColor(i6));
-        this.s.setScaleType(ImageView.ScaleType.CENTER);
-        this.s.setImageDrawable(nh2Var);
-        this.b = nh2Var;
-        this.n.addView(this.s, uxe.e(-2, -2, 17));
-        this.s.setAlpha(0.0f);
-        this.s.setTranslationY(gl.M(8.0f));
-        l0a l0aVar = new l0a(true);
-        this.d = l0aVar;
-        l0aVar.a = new m25(this);
-        g51 g51Var = new g51(this, new ih2(this, (byte) 3));
-        this.w = g51Var;
-        TL_account.TL_connectedBot tL_connectedBot = this.I;
-        if (tL_connectedBot == null) {
-            tL_businessBotRecipients = null;
-        } else {
-            tL_businessBotRecipients = tL_connectedBot.recipients;
-        }
-        g51Var.i(tL_businessBotRecipients);
-        tec tecVar = new tec(this, new o92(this, (byte) 5), new lh2(this, (byte) 3), null);
-        this.c = tecVar;
-        tecVar.x1();
-        this.c.setSectionsDrawBackground(true);
-        tec tecVar2 = this.c;
-        tecVar2.g3.r = false;
-        frameLayout.addView(tecVar2, uxe.c(-1.0f, -1));
-        this.fragmentView = frameLayout;
-        return frameLayout;
-    }
-
-    public final void d0(fdc fdcVar, final View view) {
-        if (fdcVar.g && !this.w.h(fdcVar)) {
-            int i = fdcVar.d;
+    public final void e0(hdc hdcVar, final View view) {
+        if (hdcVar.g && !this.w.h(hdcVar)) {
+            int i = hdcVar.d;
             if (i == -1) {
                 g51 g51Var = this.w;
                 this.J = true;
                 g51Var.h = true;
                 this.c.g3.O(true);
-                Z(true);
+                a0(true);
             } else if (i == V) {
                 g51 g51Var2 = this.w;
                 this.J = false;
                 g51Var2.h = false;
                 this.c.g3.O(true);
-                Z(true);
+                a0(true);
             } else if (i == W) {
                 this.N = null;
                 this.c.g3.O(true);
-                Z(true);
-            } else if (fdcVar.a == 13) {
-                TLRPC.User user = (TLRPC.User) this.O.get(fdcVar.y);
+                a0(true);
+            } else if (hdcVar.a == 13) {
+                TLRPC.User user = (TLRPC.User) this.O.get(hdcVar.y);
                 if (user != null) {
                     if (!user.bot_business) {
                         AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, this.resourceProvider, getParentActivity());
-                        String M0 = ve6.M0(2131752782, null);
+                        String M0 = ue6.M0(2131752782, null);
                         hd hdVar = alertDialog$Builder.a;
                         hdVar.S = M0;
-                        hdVar.U = gl.T2(ve6.M0(2131752783, null));
-                        alertDialog$Builder.j(ve6.M0(2131747550, null), null);
+                        hdVar.U = gl.T2(ue6.M0(2131752783, null));
+                        alertDialog$Builder.j(ue6.M0(2131747548, null), null);
                         showDialog(hdVar);
                         return;
                     }
                     this.N = user;
                     gl.u1(this.f);
                     this.c.g3.O(true);
-                    Z(true);
+                    a0(true);
                 }
             } else if (i == X) {
                 boolean z = !this.Q;
                 this.Q = z;
-                ((ypb) view).setChecked(z);
+                ((aqb) view).setChecked(z);
                 this.c.g3.O(true);
             } else if (i == Y) {
                 int i2 = -this.P;
@@ -391,32 +391,32 @@ public final class oh2 extends e {
                 tL_businessBotRights.reply = z2;
                 ((vh2) view).c(z2, true);
                 this.c.g3.O(true);
-                Z(true);
+                a0(true);
             } else if (i == a0) {
                 TL_account.TL_businessBotRights tL_businessBotRights2 = this.K;
                 boolean z3 = !tL_businessBotRights2.read_messages;
                 tL_businessBotRights2.read_messages = z3;
                 ((vh2) view).c(z3, true);
                 this.c.g3.O(true);
-                Z(true);
+                a0(true);
             } else if (i == b0) {
                 TL_account.TL_businessBotRights tL_businessBotRights3 = this.K;
                 boolean z4 = !tL_businessBotRights3.delete_sent_messages;
                 tL_businessBotRights3.delete_sent_messages = z4;
                 ((vh2) view).c(z4, true);
                 this.c.g3.O(true);
-                Z(true);
+                a0(true);
             } else if (i == c0) {
                 TL_account.TL_businessBotRights tL_businessBotRights4 = this.K;
                 boolean z5 = !tL_businessBotRights4.delete_received_messages;
                 tL_businessBotRights4.delete_received_messages = z5;
                 ((vh2) view).c(z5, true);
                 this.c.g3.O(true);
-                Z(true);
+                a0(true);
             } else if (i == d0) {
                 boolean z6 = !this.R;
                 this.R = z6;
-                ((ypb) view).setChecked(z6);
+                ((aqb) view).setChecked(z6);
                 this.c.g3.O(true);
             } else if (i == e0) {
                 TL_account.TL_businessBotRights tL_businessBotRights5 = this.K;
@@ -424,23 +424,23 @@ public final class oh2 extends e {
                 tL_businessBotRights5.edit_name = z7;
                 ((vh2) view).c(z7, true);
                 this.c.g3.O(true);
-                Z(true);
+                a0(true);
             } else if (i == f0) {
                 TL_account.TL_businessBotRights tL_businessBotRights6 = this.K;
                 boolean z8 = !tL_businessBotRights6.edit_bio;
                 tL_businessBotRights6.edit_bio = z8;
                 ((vh2) view).c(z8, true);
                 this.c.g3.O(true);
-                Z(true);
+                a0(true);
             } else if (i == g0) {
                 TL_account.TL_businessBotRights tL_businessBotRights7 = this.K;
                 boolean z9 = !tL_businessBotRights7.edit_profile_photo;
                 tL_businessBotRights7.edit_profile_photo = z9;
                 ((vh2) view).c(z9, true);
                 this.c.g3.O(true);
-                Z(true);
+                a0(true);
             } else if (i == h0) {
-                Y(i, !this.K.edit_username, new Runnable(this) {
+                Z(i, !this.K.edit_username, new Runnable(this) {
                     public final oh2 b;
 
                     {
@@ -460,7 +460,7 @@ public final class oh2 extends e {
                                 tL_businessBotRights8.view_gifts = z10;
                                 ((vh2) view2).c(z10, true);
                                 oh2Var.c.g3.O(true);
-                                oh2Var.Z(true);
+                                oh2Var.a0(true);
                                 return;
                             case 1:
                                 TL_account.TL_businessBotRights tL_businessBotRights9 = oh2Var.K;
@@ -468,7 +468,7 @@ public final class oh2 extends e {
                                 tL_businessBotRights9.sell_gifts = z11;
                                 ((vh2) view2).c(z11, true);
                                 oh2Var.c.g3.O(true);
-                                oh2Var.Z(true);
+                                oh2Var.a0(true);
                                 return;
                             case 2:
                                 TL_account.TL_businessBotRights tL_businessBotRights10 = oh2Var.K;
@@ -476,7 +476,7 @@ public final class oh2 extends e {
                                 tL_businessBotRights10.change_gift_settings = z12;
                                 ((vh2) view2).c(z12, true);
                                 oh2Var.c.g3.O(true);
-                                oh2Var.Z(true);
+                                oh2Var.a0(true);
                                 return;
                             case 3:
                                 TL_account.TL_businessBotRights tL_businessBotRights11 = oh2Var.K;
@@ -484,7 +484,7 @@ public final class oh2 extends e {
                                 tL_businessBotRights11.transfer_and_upgrade_gifts = z13;
                                 ((vh2) view2).c(z13, true);
                                 oh2Var.c.g3.O(true);
-                                oh2Var.Z(true);
+                                oh2Var.a0(true);
                                 return;
                             case 4:
                                 TL_account.TL_businessBotRights tL_businessBotRights12 = oh2Var.K;
@@ -492,7 +492,7 @@ public final class oh2 extends e {
                                 tL_businessBotRights12.transfer_stars = z14;
                                 ((vh2) view2).c(z14, true);
                                 oh2Var.c.g3.O(true);
-                                oh2Var.Z(true);
+                                oh2Var.a0(true);
                                 return;
                             default:
                                 TL_account.TL_businessBotRights tL_businessBotRights13 = oh2Var.K;
@@ -500,7 +500,7 @@ public final class oh2 extends e {
                                 tL_businessBotRights13.edit_username = z15;
                                 ((vh2) view2).c(z15, true);
                                 oh2Var.c.g3.O(true);
-                                oh2Var.Z(true);
+                                oh2Var.a0(true);
                                 return;
                         }
                     }
@@ -508,10 +508,10 @@ public final class oh2 extends e {
             } else if (i == i0) {
                 boolean z10 = !this.S;
                 this.S = z10;
-                ((ypb) view).setChecked(z10);
+                ((aqb) view).setChecked(z10);
                 this.c.g3.O(true);
             } else if (i == j0) {
-                Y(i, !this.K.view_gifts, new Runnable(this) {
+                Z(i, !this.K.view_gifts, new Runnable(this) {
                     public final oh2 b;
 
                     {
@@ -531,7 +531,7 @@ public final class oh2 extends e {
                                 tL_businessBotRights8.view_gifts = z102;
                                 ((vh2) view2).c(z102, true);
                                 oh2Var.c.g3.O(true);
-                                oh2Var.Z(true);
+                                oh2Var.a0(true);
                                 return;
                             case 1:
                                 TL_account.TL_businessBotRights tL_businessBotRights9 = oh2Var.K;
@@ -539,7 +539,7 @@ public final class oh2 extends e {
                                 tL_businessBotRights9.sell_gifts = z11;
                                 ((vh2) view2).c(z11, true);
                                 oh2Var.c.g3.O(true);
-                                oh2Var.Z(true);
+                                oh2Var.a0(true);
                                 return;
                             case 2:
                                 TL_account.TL_businessBotRights tL_businessBotRights10 = oh2Var.K;
@@ -547,7 +547,7 @@ public final class oh2 extends e {
                                 tL_businessBotRights10.change_gift_settings = z12;
                                 ((vh2) view2).c(z12, true);
                                 oh2Var.c.g3.O(true);
-                                oh2Var.Z(true);
+                                oh2Var.a0(true);
                                 return;
                             case 3:
                                 TL_account.TL_businessBotRights tL_businessBotRights11 = oh2Var.K;
@@ -555,7 +555,7 @@ public final class oh2 extends e {
                                 tL_businessBotRights11.transfer_and_upgrade_gifts = z13;
                                 ((vh2) view2).c(z13, true);
                                 oh2Var.c.g3.O(true);
-                                oh2Var.Z(true);
+                                oh2Var.a0(true);
                                 return;
                             case 4:
                                 TL_account.TL_businessBotRights tL_businessBotRights12 = oh2Var.K;
@@ -563,7 +563,7 @@ public final class oh2 extends e {
                                 tL_businessBotRights12.transfer_stars = z14;
                                 ((vh2) view2).c(z14, true);
                                 oh2Var.c.g3.O(true);
-                                oh2Var.Z(true);
+                                oh2Var.a0(true);
                                 return;
                             default:
                                 TL_account.TL_businessBotRights tL_businessBotRights13 = oh2Var.K;
@@ -571,13 +571,13 @@ public final class oh2 extends e {
                                 tL_businessBotRights13.edit_username = z15;
                                 ((vh2) view2).c(z15, true);
                                 oh2Var.c.g3.O(true);
-                                oh2Var.Z(true);
+                                oh2Var.a0(true);
                                 return;
                         }
                     }
                 });
             } else if (i == k0) {
-                Y(i, !this.K.sell_gifts, new Runnable(this) {
+                Z(i, !this.K.sell_gifts, new Runnable(this) {
                     public final oh2 b;
 
                     {
@@ -597,7 +597,7 @@ public final class oh2 extends e {
                                 tL_businessBotRights8.view_gifts = z102;
                                 ((vh2) view2).c(z102, true);
                                 oh2Var.c.g3.O(true);
-                                oh2Var.Z(true);
+                                oh2Var.a0(true);
                                 return;
                             case 1:
                                 TL_account.TL_businessBotRights tL_businessBotRights9 = oh2Var.K;
@@ -605,7 +605,7 @@ public final class oh2 extends e {
                                 tL_businessBotRights9.sell_gifts = z11;
                                 ((vh2) view2).c(z11, true);
                                 oh2Var.c.g3.O(true);
-                                oh2Var.Z(true);
+                                oh2Var.a0(true);
                                 return;
                             case 2:
                                 TL_account.TL_businessBotRights tL_businessBotRights10 = oh2Var.K;
@@ -613,7 +613,7 @@ public final class oh2 extends e {
                                 tL_businessBotRights10.change_gift_settings = z12;
                                 ((vh2) view2).c(z12, true);
                                 oh2Var.c.g3.O(true);
-                                oh2Var.Z(true);
+                                oh2Var.a0(true);
                                 return;
                             case 3:
                                 TL_account.TL_businessBotRights tL_businessBotRights11 = oh2Var.K;
@@ -621,7 +621,7 @@ public final class oh2 extends e {
                                 tL_businessBotRights11.transfer_and_upgrade_gifts = z13;
                                 ((vh2) view2).c(z13, true);
                                 oh2Var.c.g3.O(true);
-                                oh2Var.Z(true);
+                                oh2Var.a0(true);
                                 return;
                             case 4:
                                 TL_account.TL_businessBotRights tL_businessBotRights12 = oh2Var.K;
@@ -629,7 +629,7 @@ public final class oh2 extends e {
                                 tL_businessBotRights12.transfer_stars = z14;
                                 ((vh2) view2).c(z14, true);
                                 oh2Var.c.g3.O(true);
-                                oh2Var.Z(true);
+                                oh2Var.a0(true);
                                 return;
                             default:
                                 TL_account.TL_businessBotRights tL_businessBotRights13 = oh2Var.K;
@@ -637,13 +637,13 @@ public final class oh2 extends e {
                                 tL_businessBotRights13.edit_username = z15;
                                 ((vh2) view2).c(z15, true);
                                 oh2Var.c.g3.O(true);
-                                oh2Var.Z(true);
+                                oh2Var.a0(true);
                                 return;
                         }
                     }
                 });
             } else if (i == l0) {
-                Y(i, !this.K.change_gift_settings, new Runnable(this) {
+                Z(i, !this.K.change_gift_settings, new Runnable(this) {
                     public final oh2 b;
 
                     {
@@ -663,7 +663,7 @@ public final class oh2 extends e {
                                 tL_businessBotRights8.view_gifts = z102;
                                 ((vh2) view2).c(z102, true);
                                 oh2Var.c.g3.O(true);
-                                oh2Var.Z(true);
+                                oh2Var.a0(true);
                                 return;
                             case 1:
                                 TL_account.TL_businessBotRights tL_businessBotRights9 = oh2Var.K;
@@ -671,7 +671,7 @@ public final class oh2 extends e {
                                 tL_businessBotRights9.sell_gifts = z11;
                                 ((vh2) view2).c(z11, true);
                                 oh2Var.c.g3.O(true);
-                                oh2Var.Z(true);
+                                oh2Var.a0(true);
                                 return;
                             case 2:
                                 TL_account.TL_businessBotRights tL_businessBotRights10 = oh2Var.K;
@@ -679,7 +679,7 @@ public final class oh2 extends e {
                                 tL_businessBotRights10.change_gift_settings = z12;
                                 ((vh2) view2).c(z12, true);
                                 oh2Var.c.g3.O(true);
-                                oh2Var.Z(true);
+                                oh2Var.a0(true);
                                 return;
                             case 3:
                                 TL_account.TL_businessBotRights tL_businessBotRights11 = oh2Var.K;
@@ -687,7 +687,7 @@ public final class oh2 extends e {
                                 tL_businessBotRights11.transfer_and_upgrade_gifts = z13;
                                 ((vh2) view2).c(z13, true);
                                 oh2Var.c.g3.O(true);
-                                oh2Var.Z(true);
+                                oh2Var.a0(true);
                                 return;
                             case 4:
                                 TL_account.TL_businessBotRights tL_businessBotRights12 = oh2Var.K;
@@ -695,7 +695,7 @@ public final class oh2 extends e {
                                 tL_businessBotRights12.transfer_stars = z14;
                                 ((vh2) view2).c(z14, true);
                                 oh2Var.c.g3.O(true);
-                                oh2Var.Z(true);
+                                oh2Var.a0(true);
                                 return;
                             default:
                                 TL_account.TL_businessBotRights tL_businessBotRights13 = oh2Var.K;
@@ -703,13 +703,13 @@ public final class oh2 extends e {
                                 tL_businessBotRights13.edit_username = z15;
                                 ((vh2) view2).c(z15, true);
                                 oh2Var.c.g3.O(true);
-                                oh2Var.Z(true);
+                                oh2Var.a0(true);
                                 return;
                         }
                     }
                 });
             } else if (i == m0) {
-                Y(i, !this.K.transfer_and_upgrade_gifts, new Runnable(this) {
+                Z(i, !this.K.transfer_and_upgrade_gifts, new Runnable(this) {
                     public final oh2 b;
 
                     {
@@ -729,7 +729,7 @@ public final class oh2 extends e {
                                 tL_businessBotRights8.view_gifts = z102;
                                 ((vh2) view2).c(z102, true);
                                 oh2Var.c.g3.O(true);
-                                oh2Var.Z(true);
+                                oh2Var.a0(true);
                                 return;
                             case 1:
                                 TL_account.TL_businessBotRights tL_businessBotRights9 = oh2Var.K;
@@ -737,7 +737,7 @@ public final class oh2 extends e {
                                 tL_businessBotRights9.sell_gifts = z11;
                                 ((vh2) view2).c(z11, true);
                                 oh2Var.c.g3.O(true);
-                                oh2Var.Z(true);
+                                oh2Var.a0(true);
                                 return;
                             case 2:
                                 TL_account.TL_businessBotRights tL_businessBotRights10 = oh2Var.K;
@@ -745,7 +745,7 @@ public final class oh2 extends e {
                                 tL_businessBotRights10.change_gift_settings = z12;
                                 ((vh2) view2).c(z12, true);
                                 oh2Var.c.g3.O(true);
-                                oh2Var.Z(true);
+                                oh2Var.a0(true);
                                 return;
                             case 3:
                                 TL_account.TL_businessBotRights tL_businessBotRights11 = oh2Var.K;
@@ -753,7 +753,7 @@ public final class oh2 extends e {
                                 tL_businessBotRights11.transfer_and_upgrade_gifts = z13;
                                 ((vh2) view2).c(z13, true);
                                 oh2Var.c.g3.O(true);
-                                oh2Var.Z(true);
+                                oh2Var.a0(true);
                                 return;
                             case 4:
                                 TL_account.TL_businessBotRights tL_businessBotRights12 = oh2Var.K;
@@ -761,7 +761,7 @@ public final class oh2 extends e {
                                 tL_businessBotRights12.transfer_stars = z14;
                                 ((vh2) view2).c(z14, true);
                                 oh2Var.c.g3.O(true);
-                                oh2Var.Z(true);
+                                oh2Var.a0(true);
                                 return;
                             default:
                                 TL_account.TL_businessBotRights tL_businessBotRights13 = oh2Var.K;
@@ -769,13 +769,13 @@ public final class oh2 extends e {
                                 tL_businessBotRights13.edit_username = z15;
                                 ((vh2) view2).c(z15, true);
                                 oh2Var.c.g3.O(true);
-                                oh2Var.Z(true);
+                                oh2Var.a0(true);
                                 return;
                         }
                     }
                 });
             } else if (i == n0) {
-                Y(i, !this.K.transfer_stars, new Runnable(this) {
+                Z(i, !this.K.transfer_stars, new Runnable(this) {
                     public final oh2 b;
 
                     {
@@ -795,7 +795,7 @@ public final class oh2 extends e {
                                 tL_businessBotRights8.view_gifts = z102;
                                 ((vh2) view2).c(z102, true);
                                 oh2Var.c.g3.O(true);
-                                oh2Var.Z(true);
+                                oh2Var.a0(true);
                                 return;
                             case 1:
                                 TL_account.TL_businessBotRights tL_businessBotRights9 = oh2Var.K;
@@ -803,7 +803,7 @@ public final class oh2 extends e {
                                 tL_businessBotRights9.sell_gifts = z11;
                                 ((vh2) view2).c(z11, true);
                                 oh2Var.c.g3.O(true);
-                                oh2Var.Z(true);
+                                oh2Var.a0(true);
                                 return;
                             case 2:
                                 TL_account.TL_businessBotRights tL_businessBotRights10 = oh2Var.K;
@@ -811,7 +811,7 @@ public final class oh2 extends e {
                                 tL_businessBotRights10.change_gift_settings = z12;
                                 ((vh2) view2).c(z12, true);
                                 oh2Var.c.g3.O(true);
-                                oh2Var.Z(true);
+                                oh2Var.a0(true);
                                 return;
                             case 3:
                                 TL_account.TL_businessBotRights tL_businessBotRights11 = oh2Var.K;
@@ -819,7 +819,7 @@ public final class oh2 extends e {
                                 tL_businessBotRights11.transfer_and_upgrade_gifts = z13;
                                 ((vh2) view2).c(z13, true);
                                 oh2Var.c.g3.O(true);
-                                oh2Var.Z(true);
+                                oh2Var.a0(true);
                                 return;
                             case 4:
                                 TL_account.TL_businessBotRights tL_businessBotRights12 = oh2Var.K;
@@ -827,7 +827,7 @@ public final class oh2 extends e {
                                 tL_businessBotRights12.transfer_stars = z14;
                                 ((vh2) view2).c(z14, true);
                                 oh2Var.c.g3.O(true);
-                                oh2Var.Z(true);
+                                oh2Var.a0(true);
                                 return;
                             default:
                                 TL_account.TL_businessBotRights tL_businessBotRights13 = oh2Var.K;
@@ -835,23 +835,23 @@ public final class oh2 extends e {
                                 tL_businessBotRights13.edit_username = z15;
                                 ((vh2) view2).c(z15, true);
                                 oh2Var.c.g3.O(true);
-                                oh2Var.Z(true);
+                                oh2Var.a0(true);
                                 return;
                         }
                     }
                 });
             } else if (i == o0) {
-                Y(i, !this.K.manage_stories, new ih2(this, (byte) 0));
+                Z(i, !this.K.manage_stories, new ih2(this, (byte) 0));
             }
         }
     }
 
-    public final void e0() {
+    public final void f0() {
         boolean z;
         TLRPC.User user;
         TL_account.TL_connectedBot tL_connectedBot;
         if (!this.a.y.f) {
-            if (!a0()) {
+            if (!b0()) {
                 finishFragment();
             } else if (this.w.k(this.c)) {
                 TLRPC.User user2 = this.N;
@@ -895,7 +895,7 @@ public final class oh2 extends e {
         }
     }
 
-    public final void f0() {
+    public final void g0() {
         boolean z;
         float f;
         float f2;
@@ -943,7 +943,7 @@ public final class oh2 extends e {
     }
 
     @Override
-    public final tb9 getListViewForSimpleGlass() {
+    public final ub9 getListViewForSimpleGlass() {
         return this.c;
     }
 
@@ -954,29 +954,29 @@ public final class oh2 extends e {
 
     @Override
     public final boolean onBackPressed(boolean z) {
-        if (a0()) {
+        if (b0()) {
             if (z) {
                 AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getParentActivity());
-                String M0 = ve6.M0(2131743482, null);
+                String M0 = ue6.M0(2131743480, null);
                 hd hdVar = alertDialog$Builder.a;
                 hdVar.S = M0;
-                hdVar.U = ve6.M0(2131752759, null);
-                alertDialog$Builder.j(ve6.M0(2131754201, null), new lh2(this, (byte) 0));
-                alertDialog$Builder.g(ve6.M0(2131747299, null), new lh2(this, (byte) 1));
+                hdVar.U = ue6.M0(2131752759, null);
+                alertDialog$Builder.j(ue6.M0(2131754201, null), new lh2(this, (byte) 0));
+                alertDialog$Builder.g(ue6.M0(2131747297, null), new lh2(this, (byte) 1));
                 showDialog(hdVar);
                 return false;
             }
-        } else if (this.N != null || a0() || (this.d.d.isEmpty() && this.d.e.isEmpty())) {
+        } else if (this.N != null || b0() || (this.d.d.isEmpty() && this.d.e.isEmpty())) {
             return super.onBackPressed(z);
         } else {
             if (z) {
                 AlertDialog$Builder alertDialog$Builder2 = new AlertDialog$Builder(getParentActivity());
-                String M02 = ve6.M0(2131752785, null);
+                String M02 = ue6.M0(2131752785, null);
                 hd hdVar2 = alertDialog$Builder2.a;
                 hdVar2.S = M02;
-                hdVar2.U = ve6.M0(2131752786, null);
-                alertDialog$Builder2.j(ve6.M0(2131752787, null), new lh2(this, (byte) 2));
-                alertDialog$Builder2.g(ve6.M0(2131752562, null), null);
+                hdVar2.U = ue6.M0(2131752786, null);
+                alertDialog$Builder2.j(ue6.M0(2131752787, null), new lh2(this, (byte) 2));
+                alertDialog$Builder2.g(ue6.M0(2131752562, null), null);
                 showDialog(hdVar2);
             }
         }
@@ -997,19 +997,19 @@ public final class oh2 extends e {
         try {
             nh2 nh2Var = this.b;
             if (nh2Var != null) {
-                nh2Var.b(getThemedColor(ctb.z6));
+                nh2Var.b(getThemedColor(etb.z6));
                 ImageView imageView = this.s;
                 if (imageView != null) {
                     imageView.invalidate();
                 }
             }
         } catch (Exception e) {
-            ae4.g(e, true);
+            zd4.g(e, true);
         }
         try {
             super.onThemeColorsChanged();
         } catch (Exception e2) {
-            ae4.g(e2, true);
+            zd4.g(e2, true);
         }
     }
 

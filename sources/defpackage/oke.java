@@ -1,17 +1,30 @@
 package defpackage;
-public final class oke implements gv7 {
-    public static final oke a = new Object();
+public abstract class oke {
+    public static yoa a;
 
-    static {
-        nsb.z(nsb.o(rhd.class, new ogd(1)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            hv7 hv7Var = (hv7) obj2;
+    public static final void a() {
+        try {
+            yoa yoaVar = a;
+            if (yoaVar == null) {
+                yoaVar = (yoa) ((z63) ((il4) ik4.c().b(il4.class))).o.mo14get();
+                yoaVar.getClass();
+                a = yoaVar;
+            }
+            if (yoaVar != null) {
+                if (yoaVar.i) {
+                    if (yoaVar != null) {
+                        yoaVar.a();
+                        return;
+                    } else {
+                        uu5.e("sharedSessionRepository");
+                        throw null;
+                    }
+                }
+                return;
+            }
+            uu5.e("sharedSessionRepository");
             throw null;
+        } catch (Exception unused) {
         }
-        throw new ClassCastException();
     }
 }

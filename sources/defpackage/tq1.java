@@ -10,10 +10,10 @@ public final class tq1 extends AnimatorListenerAdapter {
     public final boolean b;
     public int c;
     public final Object d;
-    public final jr7 e;
+    public final kr7 e;
 
-    public tq1(eoa eoaVar, boolean z, int i, zma zmaVar) {
-        this.e = eoaVar;
+    public tq1(foa foaVar, boolean z, int i, zma zmaVar) {
+        this.e = foaVar;
         this.b = z;
         this.c = i;
         this.d = zmaVar;
@@ -24,14 +24,14 @@ public final class tq1 extends AnimatorListenerAdapter {
         a aVar;
         View m;
         int i;
-        bc9 adapter;
+        cc9 adapter;
         byte b = this.a;
         Object obj = this.d;
         boolean z = this.b;
-        jr7 jr7Var = this.e;
+        kr7 kr7Var = this.e;
         switch (b) {
             case 0:
-                ov1 ov1Var = (ov1) jr7Var;
+                ov1 ov1Var = (ov1) kr7Var;
                 ov1Var.g6 = true;
                 ((e) ov1Var).fragmentBeginToShow = true;
                 ov1Var.ua = null;
@@ -46,25 +46,25 @@ public final class tq1 extends AnimatorListenerAdapter {
                 return;
             default:
                 int i2 = this.c;
-                eoa eoaVar = (eoa) jr7Var;
-                int[] iArr = eoaVar.p1;
-                zma[] zmaVarArr = eoaVar.n0;
-                eoaVar.r1 = false;
+                foa foaVar = (foa) kr7Var;
+                int[] iArr = foaVar.p1;
+                zma[] zmaVarArr = foaVar.n0;
+                foaVar.r1 = false;
                 if (z) {
-                    int i3 = eoaVar.t1;
+                    int i3 = foaVar.t1;
                     iArr[i2] = i3;
                     if (i2 == 0) {
-                        vja.A(i3);
-                    } else if (eoaVar.W(((zma) obj).F) >= 5) {
-                        vja.E(eoaVar.t1);
+                        wja.A(i3);
+                    } else if (foaVar.W(((zma) obj).F) >= 5) {
+                        wja.E(foaVar.t1);
                     }
                 }
                 for (int i4 = 0; i4 < zmaVarArr.length; i4++) {
                     zma zmaVar = zmaVarArr[i4];
-                    if (zmaVar != null && zmaVar.h != null && (((i = zmaVar.F) == 0 || eoa.j0(i)) && (adapter = zmaVarArr[i4].h.getAdapter()) != null)) {
+                    if (zmaVar != null && zmaVar.h != null && (((i = zmaVar.F) == 0 || foa.j0(i)) && (adapter = zmaVarArr[i4].h.getAdapter()) != null)) {
                         int b2 = adapter.b();
                         if (i4 == 0) {
-                            eoaVar.w1[0].g(false);
+                            foaVar.w1[0].g(false);
                         }
                         if (z) {
                             zmaVarArr[i4].x.x1(iArr[i2]);
@@ -78,19 +78,19 @@ public final class tq1 extends AnimatorListenerAdapter {
                         zmaVarArr[i4].n.setVisibility(8);
                     }
                 }
-                if (eoaVar.s >= 0) {
+                if (foaVar.s >= 0) {
                     for (int i5 = 0; i5 < zmaVarArr.length; i5++) {
                         zma zmaVar2 = zmaVarArr[i5];
-                        if (zmaVar2.F == eoaVar.s1) {
-                            if (z && (m = zmaVar2.r.m(eoaVar.s)) != null) {
-                                eoaVar.w = m.getTop();
+                        if (zmaVar2.F == foaVar.s1) {
+                            if (z && (m = zmaVar2.r.m(foaVar.s)) != null) {
+                                foaVar.w = m.getTop();
                             }
                             zma zmaVar3 = zmaVarArr[i5];
-                            zmaVar3.x.g1(eoaVar.s, (-zmaVar3.h.getPaddingTop()) + eoaVar.w);
+                            zmaVar3.x.g1(foaVar.s, (-zmaVar3.h.getPaddingTop()) + foaVar.w);
                         }
                     }
                 } else {
-                    eoaVar.e1();
+                    foaVar.e1();
                 }
                 super.onAnimationEnd(animator);
                 return;
@@ -104,7 +104,7 @@ public final class tq1 extends AnimatorListenerAdapter {
             case 0:
                 super.onAnimationStart(animator);
                 i = ((e) ((ov1) this.e)).currentAccount;
-                this.c = nr7.f(i).p(null, this.c, true);
+                this.c = or7.f(i).p(null, this.c, true);
                 return;
             default:
                 super.onAnimationStart(animator);

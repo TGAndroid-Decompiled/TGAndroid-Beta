@@ -43,9 +43,9 @@ public final class m70 implements Runnable {
         this.d = j;
     }
 
-    public m70(ov6 ov6Var, ArrayList arrayList, int i, int i2, long j) {
+    public m70(nv6 nv6Var, ArrayList arrayList, int i, int i2, long j) {
         this.a = (byte) 3;
-        this.b = ov6Var;
+        this.b = nv6Var;
         this.f = arrayList;
         this.c = i;
         this.e = i2;

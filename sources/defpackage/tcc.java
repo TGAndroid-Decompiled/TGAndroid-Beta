@@ -1,213 +1,126 @@
 package defpackage;
 
-import android.text.SpannableStringBuilder;
-import android.text.style.ForegroundColorSpan;
-import android.text.style.StyleSpan;
-import android.text.style.TypefaceSpan;
-import android.text.style.UnderlineSpan;
-import java.nio.charset.Charset;
-import java.nio.charset.StandardCharsets;
-import java.util.List;
-public final class tcc implements ujb {
-    public final m28 a = new m28();
-    public final boolean b;
-    public final int c;
-    public final int d;
-    public final String e;
-    public final float f;
-    public final int h;
+import android.animation.AnimatorSet;
+import android.animation.ObjectAnimator;
+import android.content.Context;
+import android.graphics.Rect;
+import android.os.Build;
+import android.util.Property;
+import android.view.View;
+import android.widget.ScrollView;
+import android.widget.TextView;
+import org.telegram.ui.ActionBar.a;
+import org.telegram.ui.ActionBar.e;
+public final class tcc extends ScrollView {
+    public final int[] a;
+    public final Rect b;
+    public boolean c;
+    public final ucc d;
 
-    public tcc(List list) {
-        if (list.size() == 1 && (((byte[]) list.get(0)).length == 48 || ((byte[]) list.get(0)).length == 53)) {
-            byte[] bArr = (byte[]) list.get(0);
-            this.c = bArr[24];
-            this.d = ((bArr[26] & 255) << 24) | ((bArr[27] & 255) << 16) | ((bArr[28] & 255) << 8) | (bArr[29] & 255);
-            this.e = "Serif".equals(new String(bArr, 43, bArr.length - 43, StandardCharsets.UTF_8)) ? "serif" : "sans-serif";
-            int i = bArr[25] * 20;
-            this.h = i;
-            boolean z = (bArr[0] & 32) != 0;
-            this.b = z;
-            if (z) {
-                this.f = jhc.h((((bArr[10] & 255) << 8) | (bArr[11] & 255)) / i, 0.0f, 0.95f);
-                return;
-            } else {
-                this.f = 0.85f;
-                return;
-            }
-        }
-        this.c = 0;
-        this.d = -1;
-        this.e = "sans-serif";
-        this.b = false;
-        this.f = 0.85f;
-        this.h = -1;
+    public tcc(ucc uccVar, Context context) {
+        super(context);
+        this.d = uccVar;
+        this.a = new int[2];
+        this.b = new Rect();
+        this.c = true;
     }
 
-    public static void a(SpannableStringBuilder spannableStringBuilder, int i, int i2, int i3, int i4, int i5) {
-        if (i != i2) {
-            spannableStringBuilder.setSpan(new ForegroundColorSpan(((i & 255) << 24) | (i >>> 8)), i3, i4, i5 | 33);
-        }
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        this.c = false;
+        super.onLayout(z, i, i2, i3, i4);
     }
 
-    public static void b(SpannableStringBuilder spannableStringBuilder, int i, int i2, int i3, int i4, int i5) {
+    @Override
+    public final void onScrollChanged(int i, int i2, int i3, int i4) {
+        a aVar;
         boolean z;
         boolean z2;
-        if (i != i2) {
-            int i6 = i5 | 33;
-            if ((i & 1) != 0) {
+        Integer num;
+        float f;
+        a aVar2;
+        super.onScrollChanged(i, i2, i3, i4);
+        ucc uccVar = this.d;
+        TextView textView = uccVar.c;
+        if (textView != null) {
+            int[] iArr = this.a;
+            textView.getLocationOnScreen(iArr);
+            int measuredHeight = uccVar.c.getMeasuredHeight() + iArr[1];
+            aVar = ((e) uccVar).actionBar;
+            if (measuredHeight < aVar.getBottom()) {
                 z = true;
             } else {
                 z = false;
             }
-            if ((i & 2) != 0) {
+            if (uccVar.c.getTag() == null) {
                 z2 = true;
             } else {
                 z2 = false;
             }
-            if (z) {
-                if (z2) {
-                    spannableStringBuilder.setSpan(new StyleSpan(3), i3, i4, i6);
+            if (z != z2) {
+                TextView textView2 = uccVar.c;
+                if (z) {
+                    num = null;
                 } else {
-                    spannableStringBuilder.setSpan(new StyleSpan(1), i3, i4, i6);
+                    num = 1;
                 }
-            } else if (z2) {
-                spannableStringBuilder.setSpan(new StyleSpan(2), i3, i4, i6);
-            }
-            if ((i & 4) != 0) {
-                spannableStringBuilder.setSpan(new UnderlineSpan(), i3, i4, i6);
-            } else if (!z && !z2) {
-                spannableStringBuilder.setSpan(new StyleSpan(0), i3, i4, i6);
-            }
-        }
-    }
-
-    @Override
-    public final void B(byte[] bArr, int i, int i2, tjb tjbVar, ru2 ru2Var) {
-        boolean z;
-        String y;
-        int i3;
-        boolean z2;
-        boolean z3;
-        boolean z4;
-        int i4;
-        m28 m28Var = this.a;
-        m28Var.L(i + i2, bArr);
-        m28Var.N(i);
-        int i5 = 1;
-        int i6 = 0;
-        int i7 = 2;
-        if (m28Var.a() >= 2) {
-            z = true;
-        } else {
-            z = false;
-        }
-        x1f.f(z);
-        int H = m28Var.H();
-        if (H == 0) {
-            y = "";
-        } else {
-            int i8 = m28Var.b;
-            Charset J = m28Var.J();
-            int i9 = H - (m28Var.b - i8);
-            if (J == null) {
-                J = StandardCharsets.UTF_8;
-            }
-            y = m28Var.y(i9, J);
-        }
-        if (y.isEmpty()) {
-            nr5 nr5Var = pr5.b;
-            ru2Var.accept(new v53(-9223372036854775807L, -9223372036854775807L, ce9.e));
-            return;
-        }
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(y);
-        b(spannableStringBuilder, this.c, 0, 0, spannableStringBuilder.length(), 16711680);
-        a(spannableStringBuilder, this.d, -1, 0, spannableStringBuilder.length(), 16711680);
-        int length = spannableStringBuilder.length();
-        String str = this.e;
-        if (str != "sans-serif") {
-            spannableStringBuilder.setSpan(new TypefaceSpan(str), 0, length, 16711713);
-        }
-        float f = this.f;
-        while (m28Var.a() >= 8) {
-            int i10 = m28Var.b;
-            int m = m28Var.m();
-            int m2 = m28Var.m();
-            if (m2 == 1937013100) {
-                if (m28Var.a() >= i7) {
-                    z3 = i5;
+                textView2.setTag(num);
+                AnimatorSet animatorSet = uccVar.L;
+                if (animatorSet != null) {
+                    animatorSet.cancel();
+                    uccVar.L = null;
+                }
+                AnimatorSet animatorSet2 = new AnimatorSet();
+                uccVar.L = animatorSet2;
+                m81 m81Var = uccVar.E;
+                float f2 = 0.0f;
+                if (z) {
+                    f = 1.0f;
                 } else {
-                    z3 = i6;
+                    f = 0.0f;
                 }
-                x1f.f(z3);
-                int H2 = m28Var.H();
-                int i11 = i6;
-                while (i11 < H2) {
-                    if (m28Var.a() >= 12) {
-                        z4 = i5;
-                    } else {
-                        z4 = i6;
-                    }
-                    x1f.f(z4);
-                    int H3 = m28Var.H();
-                    int H4 = m28Var.H();
-                    m28Var.O(i7);
-                    int i12 = i11;
-                    int A = m28Var.A();
-                    m28Var.O(i5);
-                    int m3 = m28Var.m();
-                    if (H4 > spannableStringBuilder.length()) {
-                        StringBuilder l = mm9.l(H4, "Truncating styl end (", ") to cueText.length() (");
-                        l.append(spannableStringBuilder.length());
-                        l.append(").");
-                        ald.f("Tx3gParser", l.toString());
-                        H4 = spannableStringBuilder.length();
-                    }
-                    if (H3 >= H4) {
-                        ald.f("Tx3gParser", "Ignoring styl with start (" + H3 + ") >= end (" + H4 + ").");
-                        i4 = i12;
-                    } else {
-                        i4 = i12;
-                        int i13 = H4;
-                        b(spannableStringBuilder, A, this.c, H3, i13, 0);
-                        a(spannableStringBuilder, m3, this.d, H3, i13, 0);
-                    }
-                    i11 = i4 + 1;
-                    i5 = 1;
-                    i6 = 0;
-                    i7 = 2;
+                float[] fArr = {f};
+                Property property = View.ALPHA;
+                ObjectAnimator ofFloat = ObjectAnimator.ofFloat(m81Var, property, fArr);
+                aVar2 = ((e) uccVar).actionBar;
+                era titleTextView = aVar2.getTitleTextView();
+                if (z) {
+                    f2 = 1.0f;
                 }
-                i3 = i7;
-            } else if (m2 == 1952608120 && this.b) {
-                i3 = 2;
-                if (m28Var.a() >= 2) {
-                    z2 = true;
-                } else {
-                    z2 = false;
-                }
-                x1f.f(z2);
-                f = jhc.h(m28Var.H() / this.h, 0.0f, 0.95f);
-            } else {
-                i3 = 2;
+                animatorSet2.playTogether(ofFloat, ObjectAnimator.ofFloat(titleTextView, property, f2));
+                uccVar.L.setDuration(150L);
+                uccVar.L.addListener(new reb(this, (byte) 12));
+                uccVar.L.start();
             }
-            m28Var.N(i10 + m);
-            i7 = i3;
-            i5 = 1;
-            i6 = 0;
         }
-        ru2Var.accept(new v53(-9223372036854775807L, -9223372036854775807L, pr5.u(new s53(spannableStringBuilder, null, null, null, f, 0, 0, -3.4028235E38f, Integer.MIN_VALUE, Integer.MIN_VALUE, -3.4028235E38f, -3.4028235E38f, -3.4028235E38f, false, -16777216, Integer.MIN_VALUE, 0.0f, 0))));
     }
 
     @Override
-    public final int L() {
-        return 2;
+    public final void requestChildFocus(View view, View view2) {
+        if (Build.VERSION.SDK_INT < 29 && view2 != null && !this.c) {
+            scrollToDescendant(view2);
+        }
+        super.requestChildFocus(view, view2);
     }
 
     @Override
-    public final kjb s(int i, int i2, byte[] bArr) {
-        return mm9.c(this, bArr, i2);
+    public final void requestLayout() {
+        this.c = true;
+        super.requestLayout();
     }
 
     @Override
-    public final void reset() {
+    public final void scrollToDescendant(View view) {
+        Rect rect = this.b;
+        view.getDrawingRect(rect);
+        offsetDescendantRectToMyCoords(view, rect);
+        rect.bottom = gl.M(120.0f) + rect.bottom;
+        int computeScrollDeltaToGetChildRectOnScreen = computeScrollDeltaToGetChildRectOnScreen(rect);
+        if (computeScrollDeltaToGetChildRectOnScreen < 0) {
+            computeScrollDeltaToGetChildRectOnScreen -= (getMeasuredHeight() - view.getMeasuredHeight()) / 2;
+        }
+        if (computeScrollDeltaToGetChildRectOnScreen != 0) {
+            smoothScrollBy(0, computeScrollDeltaToGetChildRectOnScreen);
+        }
     }
 }

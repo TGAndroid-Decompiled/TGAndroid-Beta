@@ -1,52 +1,50 @@
 package defpackage;
-public final class ece extends wxe {
-    private static final ece zzh;
-    private static volatile l6f zzi;
+public final class ece extends xxe {
+    private static final ece zzf;
+    private static volatile m6f zzg;
     private int zzc;
-    private lbe zzd;
+    private int zzd;
     private int zze;
-    private vbe zzf;
-    private kbe zzg;
 
     static {
-        ?? wxeVar = new wxe();
-        zzh = wxeVar;
-        wxe.g(ece.class, wxeVar);
+        ?? xxeVar = new xxe();
+        zzf = xxeVar;
+        xxe.g(ece.class, xxeVar);
     }
 
     @Override
     public final Object d(int i) {
-        l6f l6fVar;
-        switch (uce.a[i - 1]) {
+        m6f m6fVar;
+        switch (vce.a[i - 1]) {
             case 1:
-                return new wxe();
+                return new xxe();
             case 2:
-                return new sxe(zzh);
+                return new txe(zzf);
             case 3:
-                return new a7f(zzh, "\u0001\u0004\u0000\u0001\u0001\u0011\u0004\u0000\u0000\u0000\u0001ဉ\u0000\u0002င\u0001\u0010ဉ\u0002\u0011ဉ\u0003", new Object[]{"zzc", "zzd", "zze", "zzf", "zzg"});
+                return new b7f(zzf, "\u0001\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001င\u0000\u0002င\u0001", new Object[]{"zzc", "zzd", "zze"});
             case 4:
-                return zzh;
+                return zzf;
             case 5:
-                l6f l6fVar2 = zzi;
-                if (l6fVar2 == null) {
+                m6f m6fVar2 = zzg;
+                if (m6fVar2 == null) {
                     synchronized (ece.class) {
-                        l6f l6fVar3 = zzi;
-                        l6fVar = l6fVar3;
-                        if (l6fVar3 == null) {
+                        m6f m6fVar3 = zzg;
+                        m6fVar = m6fVar3;
+                        if (m6fVar3 == null) {
                             ?? obj = new Object();
-                            zzi = obj;
-                            l6fVar = obj;
+                            zzg = obj;
+                            m6fVar = obj;
                         }
                     }
-                    return l6fVar;
+                    return m6fVar;
                 }
-                return l6fVar2;
+                return m6fVar2;
             case 6:
                 return (byte) 1;
             case 7:
                 break;
             default:
-                s5d.b();
+                u5d.b();
                 break;
         }
         return null;

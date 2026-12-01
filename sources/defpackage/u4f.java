@@ -1,19 +1,17 @@
 package defpackage;
+public final class u4f implements hv7 {
+    public static final u4f a = new Object();
 
-import java.nio.ByteBuffer;
-public abstract class u4f {
-    public final gj7 a(ij7 ij7Var) {
-        boolean z;
-        ByteBuffer byteBuffer = ij7Var.c;
-        byteBuffer.getClass();
-        if (byteBuffer.position() == 0 && byteBuffer.hasArray() && byteBuffer.arrayOffset() == 0) {
-            z = true;
-        } else {
-            z = false;
-        }
-        x1f.f(z);
-        return b(ij7Var, byteBuffer);
+    static {
+        psb.z(psb.q(rsd.class, psb.u(psb.q(rsd.class, psb.u(psb.q(rsd.class, psb.u(psb.q(rsd.class, new lqd(1)), 2)), 3)), 4)));
     }
 
-    public abstract gj7 b(ij7 ij7Var, ByteBuffer byteBuffer);
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            iv7 iv7Var = (iv7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
+    }
 }

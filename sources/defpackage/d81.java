@@ -33,7 +33,7 @@ public final class d81 extends v71 {
                 } else {
                     z = false;
                 }
-                arrayList.add(new sr6(0, path, 0, z, 0, 0));
+                arrayList.add(new rr6(0, path, 0, z, 0, 0));
                 i++;
             } else {
                 return;
@@ -42,43 +42,43 @@ public final class d81 extends v71 {
     }
 
     @Override
-    public final void t(yc9 yc9Var, int i) {
+    public final void t(zc9 zc9Var, int i) {
         boolean z;
         if (this.s == null) {
-            co2 co2Var = new co2(new ColorDrawable(ctb.w0(null, ctb.X9, false)), ctb.R4);
+            co2 co2Var = new co2(new ColorDrawable(etb.w0(null, etb.X9, false)), etb.R4);
             this.s = co2Var;
             co2Var.x = true;
         }
-        ioa ioaVar = (ioa) yc9Var.a;
+        joa joaVar = (joa) zc9Var.a;
         o71 o71Var = ((b81) this.e.get(i)).d;
-        Object tag = ioaVar.getTag();
-        ImageReceiver imageReceiver = ioaVar.c;
+        Object tag = joaVar.getTag();
+        ImageReceiver imageReceiver = joaVar.c;
         if (o71Var == tag) {
             z = true;
         } else {
             z = false;
         }
-        ioaVar.setTag(o71Var);
+        joaVar.setTag(o71Var);
         int max = (int) Math.max(100.0f, gl.c1().x / gl.p);
         byte b = o71Var.d;
         File file = o71Var.a;
         if (b == 1) {
-            imageReceiver.d0(jq5.g("vthumb://0:" + file.getAbsolutePath()), of4.n(max, max, "_"), this.s, null, null, 0);
-            ioaVar.m(gl.j0(o71Var.c, false, false), true);
+            imageReceiver.d0(iq5.g("vthumb://0:" + file.getAbsolutePath()), nf4.n(max, max, "_"), this.s, null, null, 0);
+            joaVar.m(gl.j0(o71Var.c, false, false), true);
         } else {
-            imageReceiver.d0(jq5.g("thumb://0:" + file.getAbsolutePath()), of4.n(max, max, "_"), this.s, null, null, 0);
-            ioaVar.m(gl.j0(o71Var.c, false, false), false);
+            imageReceiver.d0(iq5.g("thumb://0:" + file.getAbsolutePath()), nf4.n(max, max, "_"), this.s, null, null, 0);
+            joaVar.m(gl.j0(o71Var.c, false, false), false);
         }
-        ioaVar.i(this.w.h.j.contains(o71Var), z);
+        joaVar.i(this.w.h.j.contains(o71Var), z);
     }
 
     @Override
-    public final yc9 x(ViewGroup viewGroup, int i) {
+    public final zc9 x(ViewGroup viewGroup, int i) {
         if (this.n == null) {
             this.n = new as2(viewGroup.getContext(), null);
         }
         c81 c81Var = new c81(this, viewGroup.getContext(), this.n, this.w.e.getCurrentAccount());
         c81Var.setStyle(1);
-        return new yc9(c81Var);
+        return new zc9(c81Var);
     }
 }

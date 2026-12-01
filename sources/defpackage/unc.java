@@ -1,63 +1,45 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.RectF;
 import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
-public final class unc extends View {
-    public tnc a;
-    public int b;
-    public final RectF c;
-    public CharSequence d;
-    public spb e;
-    public boolean f;
-    public pha h;
-    public final lm n;
-    public final wnc r;
+public final class unc implements jb9, kb9 {
+    public final aoc a;
 
-    public unc(wnc wncVar, Context context) {
-        super(context);
-        this.r = wncVar;
-        this.c = new RectF();
-        this.n = new lm(360L, this, q53.h);
+    public unc(aoc aocVar) {
+        this.a = aocVar;
     }
 
     @Override
-    public int getId() {
-        return this.a.a;
-    }
-
-    @Override
-    public final void onDraw(android.graphics.Canvas r23) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.unc.onDraw(android.graphics.Canvas):void");
-    }
-
-    @Override
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        boolean z;
-        int i;
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        tnc tncVar = this.a;
-        if (tncVar != null && (i = this.r.H) != -1 && tncVar.a == i) {
-            z = true;
-        } else {
-            z = false;
+    public final boolean c(int i, View view) {
+        phc phcVar = this.a.b;
+        if (phcVar == null) {
+            return false;
         }
-        accessibilityNodeInfo.setSelected(z);
+        return ((Boolean) phcVar.g(Integer.valueOf(((ync) view).a.a), view)).booleanValue();
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        tnc tncVar = this.a;
-        wnc wncVar = this.r;
-        setMeasuredDimension(gl.M(wncVar.r << 1) + tncVar.a(wncVar.c) + wncVar.J, View.MeasureSpec.getSize(i2));
+    public final boolean f0(View view) {
+        return false;
     }
 
-    public void setReordering(boolean z) {
-        if (this.f == z) {
-            return;
+    @Override
+    public final void h(float f, float f2, int i, View view) {
+        aoc aocVar = this.a;
+        znc zncVar = aocVar.E;
+        if (zncVar == null || zncVar.b()) {
+            ync yncVar = (ync) view;
+            if (i == aocVar.G && aocVar.E != null) {
+                return;
+            }
+            phc phcVar = aocVar.m0;
+            if (phcVar != null && ((Boolean) phcVar.g(Integer.valueOf(yncVar.a.a), Integer.valueOf(i))).booleanValue()) {
+                return;
+            }
+            aocVar.e(yncVar.a.a, i);
         }
-        this.f = z;
-        invalidate();
+    }
+
+    @Override
+    public final void H(View view, float f, float f2) {
     }
 }

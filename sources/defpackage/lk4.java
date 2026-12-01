@@ -37,6 +37,6 @@ public final class lk4 {
 
     public final void b(String str, String str2) {
         nd1 nd1Var = this.a;
-        ((l13) ((v07) nd1Var.n).b).a(new kw2(nd1Var, str, str2, (byte) 1));
+        ((l13) ((u07) nd1Var.n).b).a(new kw2(nd1Var, str, str2, (byte) 1));
     }
 }

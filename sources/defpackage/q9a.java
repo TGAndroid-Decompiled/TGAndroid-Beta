@@ -2,65 +2,65 @@ package defpackage;
 
 import android.content.Context;
 import android.graphics.Canvas;
-import android.text.Editable;
-import org.telegram.tgnet.TLRPC;
-public final class q9a extends xu3 {
-    public final ul0 F;
-    public final int G;
-    public final v9a H;
+import android.view.View;
+import android.widget.LinearLayout;
+public final class q9a extends wra {
+    public int m0;
+    public final w9a n0;
 
-    public q9a(v9a v9aVar, Context context, vra vraVar, String str, int i, ysb ysbVar, ul0 ul0Var, int i2) {
-        super(context, vraVar, str, true, i, ysbVar);
-        this.H = v9aVar;
-        this.F = ul0Var;
-        this.G = i2;
+    public q9a(w9a w9aVar, Context context) {
+        super(context, null);
+        this.n0 = w9aVar;
+        this.m0 = -1;
     }
 
     @Override
-    public final void b(Editable editable) {
-        TLRPC.TL_textWithEntities tL_textWithEntities;
-        v9a v9aVar = this.H;
-        a87 a87Var = v9aVar.d2;
-        TLRPC.MessageAction messageAction = v9aVar.c2;
-        if (messageAction instanceof TLRPC.TL_messageActionStarGift) {
-            tL_textWithEntities = new TLRPC.TL_textWithEntities();
-            ((TLRPC.TL_messageActionStarGift) messageAction).message = tL_textWithEntities;
-        } else if (messageAction instanceof TLRPC.TL_messageActionGiftCode) {
-            TLRPC.TL_messageActionGiftCode tL_messageActionGiftCode = (TLRPC.TL_messageActionGiftCode) messageAction;
-            tL_messageActionGiftCode.flags |= 16;
-            tL_textWithEntities = new TLRPC.TL_textWithEntities();
-            tL_messageActionGiftCode.message = tL_textWithEntities;
-        } else if (messageAction instanceof TLRPC.TL_messageActionGiftPremium) {
-            TLRPC.TL_messageActionGiftPremium tL_messageActionGiftPremium = (TLRPC.TL_messageActionGiftPremium) messageAction;
-            tL_messageActionGiftPremium.flags |= 16;
-            tL_textWithEntities = new TLRPC.TL_textWithEntities();
-            tL_messageActionGiftPremium.message = tL_textWithEntities;
-        } else {
-            return;
+    public final boolean O() {
+        return false;
+    }
+
+    @Override
+    public final boolean P() {
+        return false;
+    }
+
+    @Override
+    public final void S() {
+        this.n0.j1.invalidate();
+    }
+
+    @Override
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        if (view == this.M) {
+            return true;
         }
-        CharSequence[] charSequenceArr = {v9aVar.k2.getText()};
-        tL_textWithEntities.entities = ov6.d0(this.G).Y(charSequenceArr, true, true);
-        tL_textWithEntities.text = charSequenceArr[0].toString();
-        a87Var.K5();
-        v9aVar.b2.i0(a87Var, true);
-        v9aVar.l2.O(true);
-        v9aVar.W0(true);
+        return super.drawChild(canvas, view, j);
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        int M = gl.M(10.0f);
-        int measuredWidth = getMeasuredWidth() - gl.M(10.0f);
-        int measuredHeight = getMeasuredHeight();
-        ul0 ul0Var = this.F;
-        ul0Var.setBounds(M, 0, measuredWidth, measuredHeight);
-        ul0Var.draw(canvas);
-        super.dispatchDraw(canvas);
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        w9a w9aVar = this.n0;
+        LinearLayout linearLayout = w9aVar.Z1;
+        linearLayout.setTranslationY(((i4 - i2) - linearLayout.getMeasuredHeight()) / 2.0f);
+        rl1 rl1Var = w9aVar.b2;
+        rl1Var.j0(rl1Var.getY() + linearLayout.getY(), getBackgroundSizeY());
     }
 
     @Override
     public final void onMeasure(int i, int i2) {
-        setPadding(gl.M(16.0f), 0, gl.M(12.0f), 0);
+        if (this.m0 != -1) {
+            super.onMeasure(i, i2);
+            int measuredHeight = getMeasuredHeight();
+            int i3 = this.m0;
+            if (measuredHeight < i3) {
+                i2 = View.MeasureSpec.makeMeasureSpec(Math.max(i3, getMeasuredHeight()), Integer.MIN_VALUE);
+            }
+        }
         super.onMeasure(i, i2);
+        int i4 = this.m0;
+        if (i4 == -1) {
+            this.m0 = Math.max(i4, getMeasuredHeight());
+        }
     }
 }

@@ -1,45 +1,208 @@
 package defpackage;
-public final class ew9 implements Runnable {
-    public final byte a;
-    public final lw9 b;
-    public final Runnable c;
 
-    public ew9(lw9 lw9Var, Runnable runnable, byte b) {
-        this.a = b;
-        this.b = lw9Var;
-        this.c = runnable;
+import android.app.ApplicationExitInfo;
+import android.database.Cursor;
+import android.database.sqlite.SQLiteDatabase;
+import android.net.Uri;
+import android.util.Base64;
+import android.util.Log;
+import android.view.View;
+import com.google.android.gms.tasks.Continuation;
+import com.google.android.gms.tasks.Task;
+import java.io.File;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+import org.webrtc.MediaStreamTrack;
+import org.webrtc.NativeLifecycleLock;
+import org.webrtc.RtpParameters;
+import org.webrtc.RtpReceiver;
+import org.webrtc.RtpSender;
+import org.webrtc.RtpTransceiver;
+public final class ew9 implements n94, NativeLifecycleLock.NativePointerCallable, NativeLifecycleLock.NativePointerRunnable, vw9, ru2, ed, ztb, aub, zqa, ara, Continuation, bx4 {
+    public final byte a;
+
+    public static ApplicationExitInfo b(Object obj) {
+        return (ApplicationExitInfo) obj;
+    }
+
+    public static void g(String str, Object obj, Throwable th) {
+        throw new RuntimeException(str + obj, th);
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        Runnable runnable = this.c;
-        lw9 lw9Var = this.b;
-        switch (b) {
-            case 0:
-                if (!lw9Var.h) {
-                    runnable.run();
-                    return;
+    public final void a(int i, View view) {
+        int i2 = g2a.x;
+        ((g2a) view).setTextColor(i);
+    }
+
+    @Override
+    public final void accept(Object obj) {
+        ((qx9) obj).b.release();
+    }
+
+    @Override
+    public final Object apply(Object obj) {
+        byte[] decode;
+        Cursor rawQuery = ((SQLiteDatabase) obj).rawQuery("SELECT distinct t._id, t.backend_name, t.priority, t.extras FROM transport_contexts AS t, events AS e WHERE e.context_id = t._id", new String[0]);
+        try {
+            ArrayList arrayList = new ArrayList();
+            while (rawQuery.moveToNext()) {
+                u07 a = db0.a();
+                a.o0(rawQuery.getString(1));
+                a.d = ir8.b(rawQuery.getInt(2));
+                String string = rawQuery.getString(3);
+                if (string == null) {
+                    decode = null;
+                } else {
+                    decode = Base64.decode(string, 0);
                 }
+                a.c = decode;
+                arrayList.add(a.v());
+            }
+            return arrayList;
+        } finally {
+            rawQuery.close();
+        }
+    }
+
+    @Override
+    public final Object call(long j) {
+        RtpParameters lambda$getParameters$0;
+        String lambda$id$1;
+        String lambda$id$6;
+        RtpParameters lambda$getParameters$5;
+        List lambda$getStreams$3;
+        RtpTransceiver.RtpTransceiverDirection lambda$getCurrentDirection$4;
+        String lambda$getMid$1;
+        Boolean lambda$isStopped$2;
+        RtpTransceiver.RtpTransceiverDirection lambda$getDirection$3;
+        MediaStreamTrack.MediaType lambda$getMediaType$0;
+        switch (this.a) {
+            case 1:
+                lambda$getParameters$0 = RtpReceiver.lambda$getParameters$0(j);
+                return lambda$getParameters$0;
+            case 2:
+                lambda$id$1 = RtpReceiver.lambda$id$1(j);
+                return lambda$id$1;
+            case 3:
+                lambda$id$6 = RtpSender.lambda$id$6(j);
+                return lambda$id$6;
+            case 4:
+                lambda$getParameters$5 = RtpSender.lambda$getParameters$5(j);
+                return lambda$getParameters$5;
+            case 5:
+                lambda$getStreams$3 = RtpSender.lambda$getStreams$3(j);
+                return lambda$getStreams$3;
+            case 6:
+                lambda$getCurrentDirection$4 = RtpTransceiver.lambda$getCurrentDirection$4(j);
+                return lambda$getCurrentDirection$4;
+            case 7:
+            case 10:
+            default:
+                lambda$getMediaType$0 = RtpTransceiver.lambda$getMediaType$0(j);
+                return lambda$getMediaType$0;
+            case 8:
+                lambda$getMid$1 = RtpTransceiver.lambda$getMid$1(j);
+                return lambda$getMid$1;
+            case 9:
+                lambda$isStopped$2 = RtpTransceiver.lambda$isStopped$2(j);
+                return lambda$isStopped$2;
+            case 11:
+                lambda$getDirection$3 = RtpTransceiver.lambda$getDirection$3(j);
+                return lambda$getDirection$3;
+        }
+    }
+
+    @Override
+    public final void d(Object obj, float f) {
+        ada adaVar = (ada) obj;
+        adaVar.n = f;
+        adaVar.invalidate();
+    }
+
+    @Override
+    public final int e(View view) {
+        return ((g2a) view).w;
+    }
+
+    @Override
+    public final k94[] f(Uri uri, Map map) {
+        return new k94[]{new od3()};
+    }
+
+    @Override
+    public final float get(Object obj) {
+        return ((ada) obj).n;
+    }
+
+    @Override
+    public final Object j(Object obj) {
+        Integer num = (Integer) obj;
+        int i = jja.P2;
+        return 0;
+    }
+
+    @Override
+    public final void r(hd hdVar, int i) {
+        switch (this.a) {
+            case 17:
+                hdVar.dismiss();
+                return;
+            case 18:
+                hdVar.dismiss();
+                return;
+            case 27:
+                return;
+            case 28:
+                hdVar.dismiss();
                 return;
             default:
-                if (!lw9Var.h) {
-                    lw9Var.h = true;
-                    lw9Var.e.C();
-                    lw9Var.b.removeCallbacks(lw9Var.n);
-                    z74 z74Var = lw9Var.f;
-                    if (z74Var != null) {
-                        z74Var.g1();
-                        lw9Var.f = null;
-                    }
-                    lw9Var.g = null;
-                    lw9Var.a.quitSafely();
-                }
-                if (runnable != null) {
-                    runnable.run();
-                    return;
-                }
+                hdVar.dismiss();
                 return;
         }
+    }
+
+    @Override
+    public final void run(long j) {
+        switch (this.a) {
+            case 7:
+                RtpTransceiver.lambda$stop$6(j);
+                return;
+            case 10:
+                RtpTransceiver.lambda$stopInternal$8(j);
+                return;
+            default:
+                RtpTransceiver.lambda$stopStandard$9(j);
+                return;
+        }
+    }
+
+    @Override
+    public final Object then(Task task) {
+        boolean z;
+        if (task.isSuccessful()) {
+            n80 n80Var = (n80) task.getResult();
+            nge ngeVar = nge.b;
+            ngeVar.g("Crashlytics report successfully enqueued to DataTransport: " + n80Var.b);
+            File file = n80Var.c;
+            if (file.delete()) {
+                ngeVar.g("Deleted report file: " + file.getPath());
+            } else {
+                ngeVar.l("Crashlytics could not delete report file: " + file.getPath(), null);
+            }
+            z = true;
+        } else {
+            Log.w("FirebaseCrashlytics", "Crashlytics report could not be enqueued to DataTransport", task.getException());
+            z = false;
+        }
+        return Boolean.valueOf(z);
+    }
+
+    public ew9(byte b) {
+        this.a = b;
+    }
+
+    private final void h(hd hdVar, int i) {
     }
 }

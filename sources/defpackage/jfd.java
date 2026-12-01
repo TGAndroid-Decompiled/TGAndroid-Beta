@@ -1,3 +1,6 @@
 package defpackage;
-public final class jfd extends jk4 {
+
+import android.graphics.Bitmap;
+public interface jfd {
+    void c(Bitmap bitmap);
 }

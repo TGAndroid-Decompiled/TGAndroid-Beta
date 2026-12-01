@@ -1,54 +1,83 @@
 package defpackage;
 
-import android.os.IInterface;
-import android.os.Parcel;
-import com.google.android.gms.auth.api.signin.GoogleSignInAccount;
-import com.google.android.gms.common.api.Status;
-public final class led extends m9d implements IInterface {
-    public final byte b;
-    public final oed c;
+import java.util.ListIterator;
+public final class led extends afc implements ListIterator {
+    public final int b;
+    public int c;
+    public final oed d;
 
-    public led(oed oedVar, byte b) {
-        super("com.google.android.gms.auth.api.signin.internal.ISignInCallbacks", (byte) 2);
-        this.b = b;
-        this.c = oedVar;
+    public led(oed oedVar, int i) {
+        super((byte) 2);
+        int size = oedVar.size();
+        if (i >= 0 && i <= size) {
+            this.b = size;
+            this.c = i;
+            this.d = oedVar;
+            return;
+        }
+        dt3.g(n9f.c(i, size, "index"));
+        throw null;
+    }
+
+    public final Object a(int i) {
+        return this.d.get(i);
     }
 
     @Override
-    public final boolean c(int i, Parcel parcel, Parcel parcel2) {
-        oed oedVar = this.c;
-        byte b = this.b;
-        switch (i) {
-            case 101:
-                GoogleSignInAccount googleSignInAccount = (GoogleSignInAccount) fed.a(parcel, GoogleSignInAccount.CREATOR);
-                Status status = (Status) fed.a(parcel, Status.CREATOR);
-                fed.b(parcel);
-                s5d.b();
-                return false;
-            case 102:
-                Status status2 = (Status) fed.a(parcel, Status.CREATOR);
-                fed.b(parcel);
-                switch (b) {
-                    case 0:
-                        oedVar.a(status2);
-                        break;
-                    default:
-                        throw new UnsupportedOperationException();
-                }
-            case 103:
-                Status status3 = (Status) fed.a(parcel, Status.CREATOR);
-                fed.b(parcel);
-                switch (b) {
-                    case 1:
-                        oedVar.a(status3);
-                        break;
-                    default:
-                        throw new UnsupportedOperationException();
-                }
-            default:
-                return false;
+    public final void add(Object obj) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public final boolean hasNext() {
+        if (this.c < this.b) {
+            return true;
         }
-        parcel2.writeNoException();
-        return true;
+        return false;
+    }
+
+    @Override
+    public final boolean hasPrevious() {
+        if (this.c > 0) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final Object next() {
+        if (hasNext()) {
+            int i = this.c;
+            this.c = i + 1;
+            return a(i);
+        }
+        a95.m();
+        return null;
+    }
+
+    @Override
+    public final int nextIndex() {
+        return this.c;
+    }
+
+    @Override
+    public final Object previous() {
+        if (hasPrevious()) {
+            int i = this.c - 1;
+            this.c = i;
+            return a(i);
+        }
+        a95.m();
+        return null;
+    }
+
+    @Override
+    public final int previousIndex() {
+        return this.c - 1;
+    }
+
+    @Override
+    public final void set(Object obj) {
+        throw new UnsupportedOperationException();
     }
 }

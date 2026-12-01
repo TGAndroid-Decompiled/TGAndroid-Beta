@@ -1,15 +1,9 @@
 package defpackage;
+public abstract class xkd {
+    public static final pi5 a = new pi5((byte) 18);
 
-import android.os.SystemClock;
-public final class xkd {
-    public final byte a;
-
-    public final long a() {
-        switch (this.a) {
-            case 0:
-                return SystemClock.elapsedRealtimeNanos();
-            default:
-                return SystemClock.elapsedRealtime() * 1000000;
-        }
+    public static final void a(rz5 rz5Var, mda mdaVar) {
+        mdaVar.getClass();
+        uu5.a(mdaVar.e(), xib.b);
     }
 }

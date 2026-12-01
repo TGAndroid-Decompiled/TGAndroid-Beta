@@ -2,31 +2,41 @@ package defpackage;
 
 import android.animation.Animator;
 import android.animation.AnimatorListenerAdapter;
-import org.telegram.tgnet.tl.TL_stars;
+import android.widget.FrameLayout;
 public final class rza extends AnimatorListenerAdapter {
-    public final sza a;
+    public final byte a;
+    public final tza b;
 
-    public rza(sza szaVar) {
-        this.a = szaVar;
+    public rza(tza tzaVar, byte b) {
+        this.a = b;
+        this.b = tzaVar;
     }
 
     @Override
     public final void onAnimationEnd(Animator animator) {
-        sza szaVar = this.a;
-        hoa hoaVar = szaVar.p0;
-        szaVar.z0 = szaVar.y0;
-        szaVar.d(szaVar.b0);
-        TL_stars.starGiftAttributeModel[] stargiftattributemodelArr = szaVar.e;
-        int i = 2 - szaVar.y0;
-        stargiftattributemodelArr[i] = (TL_stars.starGiftAttributeModel) szaVar.d0.f;
-        l4b.d1(szaVar.d[i].getImageReceiver(), stargiftattributemodelArr[2 - szaVar.y0].document, 160);
-        TL_stars.starGiftAttributePattern stargiftattributepattern = (TL_stars.starGiftAttributePattern) szaVar.e0.f;
-        if (stargiftattributepattern != null) {
-            vl l = vl.l(bgc.t0, 7, stargiftattributepattern.document);
-            l.m = true;
-            l.u();
+        byte b = this.a;
+        tza tzaVar = this.b;
+        switch (b) {
+            case 0:
+                tzaVar.k0 = false;
+                return;
+            case 1:
+                tzaVar.k0 = false;
+                return;
+            case 2:
+                tzaVar.P.setVisibility(4);
+                return;
+            case 3:
+                tzaVar.z0 = tzaVar.y0;
+                tzaVar.d(tzaVar.b0);
+                return;
+            default:
+                tzaVar.A0 = 1.0f;
+                FrameLayout frameLayout = tzaVar.b;
+                frameLayout.setScaleX(1.0f);
+                frameLayout.setScaleY(tzaVar.A0);
+                tzaVar.invalidate();
+                return;
         }
-        gl.r(hoaVar);
-        gl.e3(hoaVar, 2500L);
     }
 }

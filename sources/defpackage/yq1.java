@@ -5,8 +5,8 @@ public final class yq1 extends nl0 {
     public final byte s;
     public final ov1 w;
 
-    public yq1(ov1 ov1Var, ysb ysbVar, int i, byte b) {
-        super(i, ysbVar);
+    public yq1(ov1 ov1Var, atb atbVar, int i, byte b) {
+        super(i, atbVar);
         this.s = b;
         this.w = ov1Var;
     }
@@ -20,8 +20,8 @@ public final class yq1 extends nl0 {
         switch (b) {
             case 0:
                 i = ((e) ov1Var).currentAccount;
-                if (!hzd.d(i, ov1Var.Da)) {
-                    return yn2.o(ov1Var.getThemedColor(ctb.Je), 255);
+                if (!izd.d(i, ov1Var.Da)) {
+                    return yn2.o(ov1Var.getThemedColor(etb.Je), 255);
                 }
                 mv1 mv1Var = ov1Var.Da;
                 if (mv1Var != null && !mv1Var.b()) {
@@ -34,8 +34,8 @@ public final class yq1 extends nl0 {
                 return ov1Var.x.K1();
             default:
                 i2 = ((e) ov1Var).currentAccount;
-                if (!hzd.d(i2, ov1Var.Da)) {
-                    return yn2.o(ov1Var.getThemedColor(ctb.d6), 255);
+                if (!izd.d(i2, ov1Var.Da)) {
+                    return yn2.o(ov1Var.getThemedColor(etb.d6), 255);
                 }
                 mv1 mv1Var2 = ov1Var.Da;
                 if (mv1Var2 != null && !mv1Var2.b()) {

@@ -1,73 +1,121 @@
 package defpackage;
+public final class h9d implements z3a {
+    public final long a;
+    public final int b;
+    public final long c;
+    public final int d;
+    public final long e;
+    public final long f;
+    public final long[] g;
 
-import java.util.Random;
-public final class h9d extends Random {
-    public long a;
-    public long b;
-
-    @Override
-    public final int next(int i) {
-        return ((int) nextLong()) >>> (32 - i);
+    public h9d(long j, int i, long j2, long j3, long[] jArr) {
+        this.a = j;
+        this.b = i;
+        this.c = j2;
+        this.d = b0f.a(j3 - i, j2);
+        this.e = j3;
+        this.g = jArr;
+        this.f = j3 != -1 ? j + j3 : -1L;
     }
 
     @Override
-    public final boolean nextBoolean() {
-        if (nextLong() >= 0) {
+    public final long a() {
+        return this.f;
+    }
+
+    @Override
+    public final long b() {
+        return this.a + this.b;
+    }
+
+    @Override
+    public final boolean c() {
+        if (this.g != null) {
             return true;
         }
         return false;
     }
 
     @Override
-    public final void nextBytes(byte[] bArr) {
-        int length = bArr.length;
-        int i = 0;
-        while (i < length) {
-            long nextLong = (int) nextLong();
-            int min = Math.min(length - i, 8);
-            while (true) {
-                int i2 = min - 1;
-                if (min > 0) {
-                    bArr[i] = (byte) nextLong;
-                    nextLong >>>= 8;
-                    i++;
-                    min = i2;
-                }
+    public final boolean d() {
+        return false;
+    }
+
+    @Override
+    public final t3a e(long j) {
+        double d;
+        double d2;
+        boolean c = c();
+        int i = this.b;
+        long j2 = this.a;
+        if (!c) {
+            w3a w3aVar = new w3a(0L, j2 + i);
+            return new t3a(w3aVar, w3aVar);
+        }
+        long j3 = mhc.j(j, 0L, this.c);
+        double d3 = (j3 * 100.0d) / this.c;
+        double d4 = 0.0d;
+        if (d3 <= 0.0d) {
+            d = 256.0d;
+        } else if (d3 >= 100.0d) {
+            d = 256.0d;
+            d4 = 256.0d;
+        } else {
+            int i2 = (int) d3;
+            long[] jArr = this.g;
+            jArr.getClass();
+            double d5 = jArr[i2];
+            if (i2 == 99) {
+                d = 256.0d;
+                d2 = 256.0d;
+            } else {
+                d = 256.0d;
+                d2 = jArr[i2 + 1];
             }
+            d4 = ((d2 - d5) * (d3 - i2)) + d5;
         }
+        long j4 = this.e;
+        w3a w3aVar2 = new w3a(j3, j2 + mhc.j(Math.round((d4 / d) * j4), i, j4 - 1));
+        return new t3a(w3aVar2, w3aVar2);
     }
 
     @Override
-    public final double nextDouble() {
-        return (nextLong() >>> 11) * 1.1102230246251565E-16d;
-    }
-
-    @Override
-    public final float nextFloat() {
-        return (((int) nextLong()) >>> 8) * 5.9604645E-8f;
-    }
-
-    @Override
-    public final int nextInt() {
-        return (int) nextLong();
-    }
-
-    @Override
-    public final long nextLong() {
-        long j = this.a;
-        long j2 = this.b;
-        long j3 = j + j2;
-        long j4 = j2 ^ j;
-        this.a = (Long.rotateLeft(j, 55) ^ j4) ^ (j4 << 14);
-        this.b = Long.rotateLeft(j4, 36);
-        return j3;
-    }
-
-    @Override
-    public final void setSeed(long j) {
-        if (this.a == 0 && this.b == 0) {
-            return;
+    public final long f(long j) {
+        long j2;
+        double d;
+        long j3 = j - this.a;
+        if (c() && j3 > this.b) {
+            long[] jArr = this.g;
+            jArr.getClass();
+            double d2 = (j3 * 256.0d) / this.e;
+            int f = mhc.f(jArr, (long) d2, true);
+            long j4 = this.c;
+            long j5 = (f * j4) / 100;
+            long j6 = jArr[f];
+            int i = f + 1;
+            long j7 = (j4 * i) / 100;
+            if (f == 99) {
+                j2 = 256;
+            } else {
+                j2 = jArr[i];
+            }
+            if (j6 == j2) {
+                d = 0.0d;
+            } else {
+                d = (d2 - j6) / (j2 - j6);
+            }
+            return Math.round(d * (j7 - j5)) + j5;
         }
-        kk4.j("No seed set");
+        return 0L;
+    }
+
+    @Override
+    public final int g() {
+        return this.d;
+    }
+
+    @Override
+    public final long h() {
+        return this.c;
     }
 }

@@ -1,278 +1,43 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.ValueAnimator;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import java.util.ArrayList;
-public final class br3 extends zf0 {
-    @Override
-    public final void K() {
-        if (zf0.C1) {
-            ArrayList arrayList = this.d;
-            int i = 0;
-            if (((s76) arrayList.get(0)).n) {
-                super.K();
-                return;
-            }
-            int size = arrayList.size();
-            long j = 0;
-            while (i < size) {
-                Object obj = arrayList.get(i);
-                i++;
-                s76 s76Var = (s76) obj;
-                if (s76Var.n) {
-                    long j2 = s76Var.a.e;
-                    if (j2 > j) {
-                        j = j2;
-                    }
-                }
-            }
-            if (arrayList.size() > 1) {
-                j = ((float) j) * ((ar3) this.i0).l[1];
-            }
-            if (j > 0) {
-                float f = (float) j;
-                if (f != this.m0) {
-                    this.m0 = f;
-                    Animator animator = this.e0;
-                    if (animator != null) {
-                        animator.cancel();
-                    }
-                    ValueAnimator e = zf0.e(this.k0, this.m0, new me0(this, (byte) 5));
-                    this.e0 = e;
-                    e.start();
-                }
-            }
-        }
-    }
+import java.math.RoundingMode;
+public abstract class br3 {
+    public static final int[] a;
 
-    @Override
-    public final fl1 f(long j, int i, long j2) {
-        float[] fArr = ((ar3) this.i0).l;
-        float f = 1.0f;
-        if (fArr.length >= 2) {
-            char c = 0;
-            if (fArr[0] == 1.0f) {
-                c = 1;
-            }
-            f = fArr[c];
+    static {
+        int[] iArr = new int[RoundingMode.values().length];
+        a = iArr;
+        try {
+            iArr[RoundingMode.UNNECESSARY.ordinal()] = 1;
+        } catch (NoSuchFieldError unused) {
         }
-        return new fl1(j, j2, this.Q0, f, i, this.O, this.P);
-    }
-
-    @Override
-    public final s76 h(bl1 bl1Var) {
-        return new s76(bl1Var, false, this.X0);
-    }
-
-    @Override
-    public final void n(Canvas canvas) {
-        boolean z;
-        int i;
-        ArrayList arrayList;
-        int i2;
-        int i3;
-        ArrayList arrayList2;
-        int i4;
-        float f;
-        int measuredHeight = getMeasuredHeight();
-        int i5 = zf0.r1;
-        int i6 = measuredHeight - i5;
-        int measuredHeight2 = (getMeasuredHeight() - this.C0) - i5;
-        ArrayList arrayList3 = this.d;
-        int size = arrayList3.size();
-        if (this.i0 != null) {
-            int i7 = 0;
-            while (i7 < size) {
-                s76 s76Var = (s76) arrayList3.get(i7);
-                boolean z2 = s76Var.n;
-                float[] fArr = s76Var.l;
-                Paint paint = s76Var.b;
-                float f2 = 0.0f;
-                if (!z2 && s76Var.o == 0.0f) {
-                    i = i6;
-                    arrayList = arrayList3;
-                    i2 = measuredHeight2;
-                } else {
-                    s76Var.e.reset();
-                    int length = ((ar3) this.i0).b.length;
-                    long[] jArr = s76Var.a.a;
-                    s76Var.f.reset();
-                    int i8 = 0;
-                    int i9 = 0;
-                    while (true) {
-                        z = zf0.B1;
-                        if (i8 >= length) {
-                            break;
-                        }
-                        float f3 = f2;
-                        long[] jArr2 = jArr;
-                        long j = jArr2[i8];
-                        if (j < 0) {
-                            i3 = i6;
-                            arrayList2 = arrayList3;
-                            i4 = measuredHeight2;
-                        } else {
-                            ar3 ar3Var = (ar3) this.i0;
-                            i3 = i6;
-                            float f4 = this.D0 * ar3Var.b[i8];
-                            if (zf0.C1) {
-                                arrayList2 = arrayList3;
-                                f = this.k0;
-                                i4 = measuredHeight2;
-                            } else {
-                                arrayList2 = arrayList3;
-                                i4 = measuredHeight2;
-                                f = (float) ar3Var.e;
-                            }
-                            float f5 = (1.0f - ((((float) j) * ar3Var.l[i7]) / f)) * (i3 - i4);
-                            if (z) {
-                                int i10 = i9 + 1;
-                                if (i9 == 0) {
-                                    fArr[i9] = f4;
-                                    i9 += 2;
-                                    fArr[i10] = f5;
-                                } else {
-                                    fArr[i9] = f4;
-                                    fArr[i10] = f5;
-                                    int i11 = i9 + 3;
-                                    fArr[i9 + 2] = f4;
-                                    i9 += 4;
-                                    fArr[i11] = f5;
-                                }
-                            } else {
-                                Path path = s76Var.e;
-                                if (i8 == 0) {
-                                    path.moveTo(f4, f5);
-                                } else {
-                                    path.lineTo(f4, f5);
-                                }
-                            }
-                        }
-                        i8++;
-                        f2 = f3;
-                        jArr = jArr2;
-                        i6 = i3;
-                        arrayList3 = arrayList2;
-                        measuredHeight2 = i4;
-                    }
-                    i = i6;
-                    arrayList = arrayList3;
-                    i2 = measuredHeight2;
-                    float f6 = f2;
-                    s76Var.j = i9;
-                    if (s76Var.n || s76Var.o != f6) {
-                        paint.setAlpha((int) (s76Var.o * 255.0f));
-                        if (z) {
-                            canvas.drawLines(fArr, 0, s76Var.j, paint);
-                        } else {
-                            canvas.drawPath(s76Var.e, paint);
-                        }
-                    }
-                }
-                i7++;
-                i6 = i;
-                arrayList3 = arrayList;
-                measuredHeight2 = i2;
-            }
+        try {
+            a[RoundingMode.FLOOR.ordinal()] = 2;
+        } catch (NoSuchFieldError unused2) {
         }
-    }
-
-    @Override
-    public final void o(Canvas canvas) {
-        int i = this.t0;
-        if (i >= 0 && this.v0) {
-            float f = this.G0;
-            il1 il1Var = this.h0;
-            float f2 = il1Var.l;
-            float f3 = il1Var.k;
-            float f4 = f / (f2 - f3);
-            float f5 = (((ar3) this.i0).b[i] * f4) - ((f3 * f4) - zf0.l1);
-            Paint paint = this.N;
-            paint.setAlpha((int) (this.r * this.w0));
-            canvas.drawLine(f5, 0.0f, f5, this.I0.bottom, paint);
-            ArrayList arrayList = this.d;
-            this.n0 = arrayList.size();
-            int i2 = 0;
-            while (true) {
-                this.o0 = i2;
-                int i3 = this.o0;
-                if (i3 < this.n0) {
-                    s76 s76Var = (s76) arrayList.get(i3);
-                    boolean z = s76Var.n;
-                    Paint paint2 = s76Var.d;
-                    if (z || s76Var.o != 0.0f) {
-                        float f6 = ((float) s76Var.a.a[this.t0]) * ((ar3) this.i0).l[this.o0];
-                        float f7 = this.x;
-                        float measuredHeight = (getMeasuredHeight() - this.s) - (((f6 - f7) / (this.w - f7)) * ((getMeasuredHeight() - this.s) - zf0.o1));
-                        paint2.setAlpha((int) (s76Var.o * 255.0f * this.w0));
-                        Paint paint3 = this.T;
-                        paint3.setAlpha((int) (s76Var.o * 255.0f * this.w0));
-                        canvas.drawPoint(f5, measuredHeight, paint2);
-                        canvas.drawPoint(f5, measuredHeight, paint3);
-                    }
-                    i2 = this.o0 + 1;
-                } else {
-                    return;
-                }
-            }
+        try {
+            a[RoundingMode.CEILING.ordinal()] = 3;
+        } catch (NoSuchFieldError unused3) {
         }
-    }
-
-    @Override
-    public final void p(android.graphics.Canvas r22, defpackage.fl1 r23) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.br3.p(android.graphics.Canvas, fl1):void");
-    }
-
-    @Override
-    public final long r(int i, int i2) {
-        long j;
-        ArrayList arrayList = this.d;
-        if (arrayList.isEmpty()) {
-            return 0L;
+        try {
+            a[RoundingMode.DOWN.ordinal()] = 4;
+        } catch (NoSuchFieldError unused4) {
         }
-        int size = arrayList.size();
-        long j2 = 0;
-        for (int i3 = 0; i3 < size; i3++) {
-            if (((s76) arrayList.get(i3)).n) {
-                j = ((float) ((bl1) ((ar3) this.i0).d.get(i3)).b.t(i, i2)) * ((ar3) this.i0).l[i3];
-            } else {
-                j = 0;
-            }
-            if (j > j2) {
-                j2 = j;
-            }
+        try {
+            a[RoundingMode.UP.ordinal()] = 5;
+        } catch (NoSuchFieldError unused5) {
         }
-        return j2;
-    }
-
-    @Override
-    public final long s(int i, int i2) {
-        long j;
-        ArrayList arrayList = this.d;
-        if (arrayList.isEmpty()) {
-            return 0L;
+        try {
+            a[RoundingMode.HALF_EVEN.ordinal()] = 6;
+        } catch (NoSuchFieldError unused6) {
         }
-        int size = arrayList.size();
-        long j2 = Long.MAX_VALUE;
-        for (int i3 = 0; i3 < size; i3++) {
-            if (((s76) arrayList.get(i3)).n) {
-                j = (int) (((float) ((bl1) ((ar3) this.i0).d.get(i3)).b.v(i, i2)) * ((ar3) this.i0).l[i3]);
-            } else {
-                j = 2147483647L;
-            }
-            if (j < j2) {
-                j2 = j;
-            }
+        try {
+            a[RoundingMode.HALF_UP.ordinal()] = 7;
+        } catch (NoSuchFieldError unused7) {
         }
-        return j2;
-    }
-
-    @Override
-    public final void t() {
-        this.Q0 = true;
-        super.t();
+        try {
+            a[RoundingMode.HALF_DOWN.ordinal()] = 8;
+        } catch (NoSuchFieldError unused8) {
+        }
     }
 }

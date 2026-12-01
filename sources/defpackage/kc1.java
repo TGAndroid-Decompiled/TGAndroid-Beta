@@ -2,7 +2,7 @@ package defpackage;
 
 import android.content.Context;
 import org.telegram.messenger.camera.CameraController;
-public final class kc1 extends jt9 {
+public final class kc1 extends kt9 {
     public final mc1 G;
 
     public kc1(mc1 mc1Var, Context context) {

@@ -1,8 +1,4 @@
 package defpackage;
-public final class ocb {
-    public long a;
-    public long b;
-    public CharSequence c;
-    public int[] d;
-    public boolean e;
+public interface ocb {
+    long get();
 }

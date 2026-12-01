@@ -1,104 +1,89 @@
 package defpackage;
 
 import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.text.TextPaint;
+import android.util.TypedValue;
 import android.view.View;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLRPC;
 public final class hbb extends View {
-    public final va8 a;
-    public boolean b;
-    public final lm c;
-    public final ImageReceiver d;
-    public final ImageReceiver e;
-    public vl f;
-    public boolean h;
-    public boolean n;
-    public boolean r;
-    public boolean s;
+    public final String a;
+    public final String b;
+    public final t69 c;
+    public final Paint d;
+    public final TextPaint e;
+    public final TextPaint f;
+    public final RectF h;
+    public float n;
+    public final Rect r;
 
-    public hbb(Context context, va8 va8Var) {
+    public hbb(Context context, int i, String str, String str2) {
         super(context);
-        this.c = new lm(this);
-        ImageReceiver imageReceiver = new ImageReceiver(this);
-        this.d = imageReceiver;
-        this.e = new ImageReceiver(this);
-        this.h = true;
-        this.a = va8Var;
-        imageReceiver.A1 = true;
-        imageReceiver.y = true;
+        this.r = new Rect();
+        this.a = str;
+        this.b = str2;
+        t69 t69Var = new t69(i, gl.M(36.0f), gl.M(36.0f), true, null);
+        this.c = t69Var;
+        t69Var.F(1);
+        t69Var.M(this);
+        Paint paint = new Paint(1);
+        this.d = paint;
+        paint.setColor(383310040);
+        TextPaint textPaint = new TextPaint(1);
+        this.e = textPaint;
+        textPaint.setColor(-1);
+        textPaint.setTextSize(TypedValue.applyDimension(1, 16.0f, getResources().getDisplayMetrics()));
+        textPaint.setTypeface(gl.o());
+        TextPaint textPaint2 = new TextPaint(1);
+        this.f = textPaint2;
+        textPaint2.setColor(-1761607681);
+        textPaint2.setTextSize(TypedValue.applyDimension(1, 14.0f, getResources().getDisplayMetrics()));
+        this.h = new RectF();
     }
 
     @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.d.I();
-        this.e.I();
-        this.s = true;
-        vl vlVar = this.f;
-        if (vlVar != null) {
-            vlVar.b(this);
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        int M = gl.M(40.0f);
+        int M2 = (int) ((gl.M(8.0f) * this.n) + gl.M(36.0f));
+        int i = M2 / 2;
+        int i2 = M - i;
+        int measuredHeight = (getMeasuredHeight() / 2) - i;
+        t69 t69Var = this.c;
+        t69Var.setBounds(i2, measuredHeight, i2 + M2, M2 + measuredHeight);
+        t69Var.draw(canvas);
+        if (this.n > 0.0f) {
+            float O = (1.0f - this.n) * gl.O(4.0f);
+            float f = O * 2.0f;
+            float measuredWidth = getMeasuredWidth() - f;
+            float measuredHeight2 = getMeasuredHeight() - f;
+            RectF rectF = this.h;
+            rectF.set(O, O, measuredWidth, measuredHeight2);
+            int i3 = (int) (this.n * 30.0f);
+            Paint paint = this.d;
+            paint.setAlpha(i3);
+            canvas.drawRoundRect(rectF, gl.O(12.0f), gl.O(12.0f), paint);
+            canvas.save();
+            float f2 = this.n;
+            canvas.scale((f2 * 0.05f) + 1.0f, (f2 * 0.05f) + 1.0f, getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f);
+        }
+        canvas.drawText(this.a, gl.O(80.0f), (getMeasuredHeight() / 2.0f) - gl.O(4.0f), this.e);
+        canvas.drawText(this.b, gl.O(80.0f), gl.O(18.0f) + (getMeasuredHeight() / 2.0f), this.f);
+        if (this.n > 0.0f) {
+            canvas.restore();
         }
     }
 
     @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.d.K();
-        this.e.K();
-        this.s = false;
-        vl vlVar = this.f;
-        if (vlVar != null) {
-            vlVar.o(this);
-        }
-    }
-
-    @Override
-    public final void onDraw(android.graphics.Canvas r11) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.hbb.onDraw(android.graphics.Canvas):void");
-    }
-
-    public void setAllowDrawReaction(boolean z) {
-        if (this.h == z) {
-            return;
-        }
-        this.h = z;
-        invalidate();
-    }
-
-    public void setReaction(m99 m99Var) {
-        boolean z;
-        String str;
-        String str2;
-        if (m99Var != null && ((str2 = m99Var.f) == null || !str2.equals("❤"))) {
-            z = false;
-        } else {
-            z = true;
-        }
-        this.n = z;
-        if (m99Var != null && (str = m99Var.f) != null && str.equals("❤")) {
-            this.b = true;
-        } else {
-            this.b = false;
-        }
-        vl vlVar = this.f;
-        if (vlVar != null) {
-            vlVar.o(this);
-        }
-        this.f = null;
-        if (m99Var != null) {
-            if (m99Var.g != 0) {
-                vl vlVar2 = new vl(3, bgc.t0, m99Var.g);
-                this.f = vlVar2;
-                if (this.s) {
-                    vlVar2.b(this);
-                }
-            } else {
-                TLRPC.TL_availableReaction tL_availableReaction = (TLRPC.TL_availableReaction) ov6.d0(bgc.t0).r.get(m99Var.f);
-                if (tL_availableReaction != null) {
-                    this.d.d0(jq5.b(tL_availableReaction.center_icon), "40_40_lastreactframe", sq3.f(tL_availableReaction.static_icon, ctb.a7, 1.0f, null), "webp", tL_availableReaction, 1);
-                }
-            }
-        }
-        invalidate();
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        int M = gl.M(40.0f);
+        int M2 = gl.M(36.0f);
+        int i3 = M2 / 2;
+        int i4 = M - i3;
+        int measuredHeight = (getMeasuredHeight() / 2) - i3;
+        this.c.setBounds(i4, measuredHeight, i4 + M2, M2 + measuredHeight);
     }
 }

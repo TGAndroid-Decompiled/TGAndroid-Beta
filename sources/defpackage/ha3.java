@@ -13,18 +13,18 @@ public abstract class ha3 {
         try {
             sQLiteDatabase.executeFast(str).stepThis().dispose();
         } catch (Exception e) {
-            ae4.g(e, true);
+            zd4.g(e, true);
         }
     }
 
     public static void b(SQLiteDatabase sQLiteDatabase, String str) {
         long currentTimeMillis = System.currentTimeMillis();
         sQLiteDatabase.executeFast(str).stepThis().dispose();
-        ae4.b("db migration: " + (System.currentTimeMillis() - currentTimeMillis) + "ms " + str);
+        zd4.b("db migration: " + (System.currentTimeMillis() - currentTimeMillis) + "ms " + str);
     }
 
     public static boolean c(SQLiteDatabase sQLiteDatabase, String str, String str2) {
-        SQLiteCursor queryFinalized = sQLiteDatabase.queryFinalized(sw6.o("PRAGMA table_info(", str, ")"), new Object[0]);
+        SQLiteCursor queryFinalized = sQLiteDatabase.queryFinalized(rw6.o("PRAGMA table_info(", str, ")"), new Object[0]);
         do {
             try {
                 if (!queryFinalized.next()) {
@@ -51,7 +51,7 @@ public abstract class ha3 {
         SQLiteCursor sQLiteCursor7;
         SQLiteCursor sQLiteCursor8;
         SQLiteDatabase sQLiteDatabase2 = sQLiteDatabase;
-        aq3 aq3Var = vi7Var.a;
+        zp3 zp3Var = vi7Var.a;
         int i4 = 2;
         int i5 = 4;
         int i6 = i;
@@ -61,7 +61,7 @@ public abstract class ha3 {
             et2.A(sQLiteDatabase2, "CREATE TABLE IF NOT EXISTS user_phones_v6(uid INTEGER, phone TEXT, sphone TEXT, deleted INTEGER, PRIMARY KEY (uid, phone))", "CREATE INDEX IF NOT EXISTS sphone_deleted_idx_user_phones ON user_phones_v6(sphone, deleted);", "CREATE INDEX IF NOT EXISTS mid_idx_randoms ON randoms(mid);", "CREATE TABLE IF NOT EXISTS sent_files_v2(uid TEXT, type INTEGER, data BLOB, PRIMARY KEY (uid, type))");
             et2.A(sQLiteDatabase2, "CREATE TABLE IF NOT EXISTS download_queue(uid INTEGER, type INTEGER, date INTEGER, data BLOB, PRIMARY KEY (uid, type));", "CREATE INDEX IF NOT EXISTS type_date_idx_download_queue ON download_queue(type, date);", "CREATE TABLE IF NOT EXISTS dialog_settings(did INTEGER PRIMARY KEY, flags INTEGER);", "CREATE INDEX IF NOT EXISTS unread_count_idx_dialogs ON dialogs(unread_count);");
             sQLiteDatabase2.executeFast("UPDATE messages SET send_state = 2 WHERE mid < 0 AND send_state = 1").stepThis().dispose();
-            aq3Var.c(new sg7(vi7Var, (byte) 2));
+            zp3Var.c(new rg7(vi7Var, (byte) 2));
             sQLiteDatabase2.executeFast("PRAGMA user_version = 4").stepThis().dispose();
             i6 = 4;
         }
@@ -245,7 +245,7 @@ public abstract class ha3 {
             i6 = 40;
         }
         if (i6 == 40) {
-            aq3Var.c(new sg7(vi7Var, (byte) 2));
+            zp3Var.c(new rg7(vi7Var, (byte) 2));
             sQLiteDatabase2.executeFast("PRAGMA user_version = 41").stepThis().dispose();
             i6 = 41;
         }
@@ -438,7 +438,7 @@ public abstract class ha3 {
             try {
                 sQLiteCursor8 = sQLiteDatabase2.queryFinalized("SELECT mid, uid, send_state, date, data, ttl, replydata FROM scheduled_messages_v2 WHERE 1", new Object[0]);
             } catch (Exception e) {
-                ae4.f(e);
+                zd4.f(e);
                 sQLiteCursor8 = null;
             }
             if (sQLiteCursor8 != null) {
@@ -499,7 +499,7 @@ public abstract class ha3 {
             try {
                 sQLiteCursor7 = sQLiteDatabase2.queryFinalized("SELECT mid, uid, date, type, data FROM media_v2 WHERE 1", new Object[0]);
             } catch (Exception e2) {
-                ae4.f(e2);
+                zd4.f(e2);
                 sQLiteCursor7 = null;
             }
             if (sQLiteCursor7 != null) {
@@ -542,7 +542,7 @@ public abstract class ha3 {
             try {
                 sQLiteCursor3 = sQLiteDatabase2.queryFinalized("SELECT r.random_id, r.mid, m.uid FROM randoms as r INNER JOIN messages as m ON r.mid = m.mid WHERE 1", new Object[0]);
             } catch (Exception e3) {
-                ae4.f(e3);
+                zd4.f(e3);
                 sQLiteCursor3 = null;
             }
             if (sQLiteCursor3 != null) {
@@ -566,7 +566,7 @@ public abstract class ha3 {
             try {
                 sQLiteCursor4 = sQLiteDatabase2.queryFinalized("SELECT p.mid, m.uid, p.id FROM polls as p INNER JOIN messages as m ON p.mid = m.mid WHERE 1", new Object[0]);
             } catch (Exception e4) {
-                ae4.f(e4);
+                zd4.f(e4);
                 sQLiteCursor4 = null;
             }
             if (sQLiteCursor4 != null) {
@@ -590,7 +590,7 @@ public abstract class ha3 {
             try {
                 sQLiteCursor5 = sQLiteDatabase2.queryFinalized("SELECT wp.id, wp.mid, m.uid FROM webpage_pending as wp INNER JOIN messages as m ON wp.mid = m.mid WHERE 1", new Object[0]);
             } catch (Exception e5) {
-                ae4.f(e5);
+                zd4.f(e5);
                 sQLiteCursor5 = null;
             }
             if (sQLiteCursor5 != null) {
@@ -614,7 +614,7 @@ public abstract class ha3 {
             try {
                 sQLiteCursor6 = sQLiteDatabase2.queryFinalized("SELECT et.mid, m.uid, et.date, et.media FROM enc_tasks_v3 as et INNER JOIN messages as m ON et.mid = m.mid WHERE 1", new Object[0]);
             } catch (Exception e6) {
-                ae4.f(e6);
+                zd4.f(e6);
                 sQLiteCursor6 = null;
             }
             if (sQLiteCursor6 != null) {
@@ -655,7 +655,7 @@ public abstract class ha3 {
             try {
                 sQLiteCursor2 = sQLiteDatabase2.queryFinalized("SELECT mid, uid, read_state, send_state, date, data, out, ttl, media, replydata, imp, mention, forwards, replies_data, thread_reply_id FROM messages WHERE 1", new Object[0]);
             } catch (Exception e7) {
-                ae4.f(e7);
+                zd4.f(e7);
                 sQLiteCursor2 = null;
             }
             if (sQLiteCursor2 != null) {
@@ -845,7 +845,7 @@ public abstract class ha3 {
             try {
                 sQLiteCursor = sQLiteDatabase2.queryFinalized("SELECT mid, uid, date, type, data FROM media_v3 WHERE 1", new Object[0]);
             } catch (Exception e8) {
-                ae4.f(e8);
+                zd4.f(e8);
                 sQLiteCursor = null;
             }
             if (sQLiteCursor != null) {
@@ -1273,7 +1273,11 @@ public abstract class ha3 {
         if (i6 == 183) {
             b(sQLiteDatabase2, "CREATE INDEX IF NOT EXISTS stickersets2_short_name ON stickersets2(short_name);");
             sQLiteDatabase2.executeFast("PRAGMA user_version = 184").stepThis().dispose();
-            return 184;
+            i6 = 184;
+        }
+        if (i6 == 184) {
+            et2.z(sQLiteDatabase2, "CREATE TABLE IF NOT EXISTS news_feed_messages(feed_type INTEGER, pos INTEGER, uid INTEGER, mid INTEGER, date INTEGER, data BLOB, PRIMARY KEY(feed_type, pos));", "CREATE TABLE IF NOT EXISTS news_feed_state(feed_type INTEGER PRIMARY KEY, offset_pos BLOB, read_pos BLOB, updated_at INTEGER);", "PRAGMA user_version = 185");
+            return 185;
         }
         return i6;
     }

@@ -1,20 +1,18 @@
 package defpackage;
 
-import android.content.Context;
-public final class m8c extends u8c {
-    public final ubb P1;
+import android.app.Activity;
+import org.telegram.tgnet.TLRPC;
+public final class m8c extends w8c {
+    public final Runnable P1;
 
-    public m8c(Context context, String str, String str2, CharSequence charSequence, ubb ubbVar) {
-        super(context, str, str2, charSequence, null, 0, false, null);
-        this.P1 = ubbVar;
+    public m8c(Activity activity, String str, String str2, CharSequence charSequence, TLRPC.InputPeer inputPeer, int i, boolean z, Runnable runnable) {
+        super(activity, str, str2, charSequence, inputPeer, i, z, null);
+        this.P1 = runnable;
     }
 
     @Override
     public final void dismiss() {
         super.dismiss();
-        ubb ubbVar = this.P1;
-        if (ubbVar != null) {
-            ubbVar.run();
-        }
+        this.P1.run();
     }
 }

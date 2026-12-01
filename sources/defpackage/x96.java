@@ -1,15 +1,15 @@
 package defpackage;
 
 import java.util.List;
-public final class x96 implements lda {
-    public final lda a;
-    public final lda b;
+public final class x96 implements mda {
+    public final mda a;
+    public final mda b;
 
-    public x96(lda ldaVar, lda ldaVar2) {
-        ldaVar.getClass();
-        ldaVar2.getClass();
-        this.a = ldaVar;
-        this.b = ldaVar2;
+    public x96(mda mdaVar, mda mdaVar2) {
+        mdaVar.getClass();
+        mdaVar2.getClass();
+        this.a = mdaVar;
+        this.b = mdaVar2;
     }
 
     @Override
@@ -25,24 +25,24 @@ public final class x96 implements lda {
     @Override
     public final int d(String str) {
         str.getClass();
-        Integer b = nib.b(str);
+        Integer b = oib.b(str);
         if (b != null) {
             return b.intValue();
         }
-        ue6.j(str.concat(" is not a valid map index"));
+        te6.i(str.concat(" is not a valid map index"));
         return 0;
     }
 
     @Override
-    public final j4f e() {
-        return wib.d;
+    public final k4f e() {
+        return xib.d;
     }
 
     public final boolean equals(Object obj) {
         if (this != obj) {
             if (obj instanceof x96) {
                 x96 x96Var = (x96) obj;
-                if (!vu5.a(this.a, x96Var.a) || !vu5.a(this.b, x96Var.b)) {
+                if (!uu5.a(this.a, x96Var.a) || !uu5.a(this.b, x96Var.b)) {
                     return false;
                 }
                 return true;
@@ -64,15 +64,15 @@ public final class x96 implements lda {
 
     @Override
     public final List getAnnotations() {
-        return g44.a;
+        return f44.a;
     }
 
     @Override
     public final List h(int i) {
         if (i >= 0) {
-            return g44.a;
+            return f44.a;
         }
-        vka.i(of4.o(i, "Illegal index ", ", kotlin.collections.LinkedHashMap expects only non-negative indices"));
+        wka.h(nf4.o(i, "Illegal index ", ", kotlin.collections.LinkedHashMap expects only non-negative indices"));
         return null;
     }
 
@@ -81,19 +81,19 @@ public final class x96 implements lda {
     }
 
     @Override
-    public final lda i(int i) {
+    public final mda i(int i) {
         if (i >= 0) {
             int i2 = i % 2;
             if (i2 != 0) {
                 if (i2 == 1) {
                     return this.b;
                 }
-                qmb.g("Unreached");
+                rmb.g("Unreached");
                 return null;
             }
             return this.a;
         }
-        vka.i(of4.o(i, "Illegal index ", ", kotlin.collections.LinkedHashMap expects only non-negative indices"));
+        wka.h(nf4.o(i, "Illegal index ", ", kotlin.collections.LinkedHashMap expects only non-negative indices"));
         return null;
     }
 

@@ -1,70 +1,72 @@
 package defpackage;
 
 import android.content.Context;
-import android.text.SpannableStringBuilder;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.FrameLayout;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-public final class dp8 extends FrameLayout {
-    public final byte a = 1;
-    public final ep8 b;
+import android.graphics.Canvas;
+public final class dp8 extends hn {
+    public final byte s;
+    public final fp8 w;
 
-    public dp8(Context context, ysb ysbVar) {
-        super(context);
-        LinearLayout linearLayout = new LinearLayout(context);
-        addView(linearLayout, uxe.e(-1, -2, 80));
-        linearLayout.setOrientation(1);
-        TextView textView = new TextView(context);
-        aub.Y(textView, aub.g(ctb.G6, 100), ysbVar);
-        textView.setTextSize(1, 13.0f);
-        mm9.p(textView, 17, null, 2131743503);
-        linearLayout.addView(textView, uxe.t(-1, -2, 0, 16, 17, 17, 16));
-        ep8 ep8Var = new ep8(ysbVar, context, false);
-        this.b = ep8Var;
-        String M0 = ve6.M0(2131743504, null);
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-        spannableStringBuilder.append((CharSequence) "d ").setSpan(new zn2(0, context.getDrawable(2131232317)), 0, 1, 0);
-        spannableStringBuilder.append((CharSequence) M0);
-        ep8Var.f.setText(spannableStringBuilder);
-        linearLayout.addView(ep8Var, uxe.t(-1, 48, 0, 16, 0, 16, 16));
+    public dp8(fp8 fp8Var, Context context, byte b) {
+        super(context, true, true, true);
+        this.s = b;
+        this.w = fp8Var;
     }
 
     @Override
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        CharSequence charSequence;
-        cp8 cp8Var;
-        cp8 cp8Var2;
-        switch (this.a) {
+    public final void onDraw(Canvas canvas) {
+        byte b = this.s;
+        fp8 fp8Var = this.w;
+        switch (b) {
             case 0:
-                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-                accessibilityNodeInfo.setClassName("android.widget.Button");
-                ep8 ep8Var = this.b;
-                if (ep8Var.r && (cp8Var2 = ep8Var.h) != null) {
-                    charSequence = cp8Var2.getText();
-                } else {
-                    charSequence = null;
+                if (fp8Var.P > 0.0f) {
+                    if (fp8Var.O == null) {
+                        fp8Var.O = new fj2(fp8Var.f.getTextColor());
+                    }
+                    int M = (int) ((1.0f - fp8Var.P) * gl.M(24.0f));
+                    fp8Var.O.setBounds(0, M, getWidth(), getHeight() + M);
+                    fp8Var.O.setAlpha((int) (fp8Var.P * 255.0f));
+                    fp8Var.O.draw(canvas);
+                    invalidate();
                 }
-                if (charSequence == null && (cp8Var = ep8Var.f) != null) {
-                    charSequence = cp8Var.getText();
-                }
-                if (charSequence != null) {
-                    accessibilityNodeInfo.setText(charSequence);
-                    if (getContentDescription() == null) {
-                        accessibilityNodeInfo.setContentDescription(charSequence);
+                float f = fp8Var.P;
+                if (f < 1.0f) {
+                    if (f != 0.0f) {
+                        canvas.save();
+                        canvas.translate(0.0f, (int) (fp8Var.P * gl.M(-24.0f)));
+                        canvas.scale(1.0f, 1.0f - (fp8Var.P * 0.4f));
+                        super.onDraw(canvas);
+                        canvas.restore();
                         return;
                     }
+                    super.onDraw(canvas);
                     return;
                 }
                 return;
             default:
-                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+                if (fp8Var.P > 0.0f) {
+                    if (fp8Var.O == null) {
+                        fp8Var.O = new fj2(fp8Var.f.getTextColor());
+                    }
+                    int M2 = (int) ((1.0f - fp8Var.P) * gl.M(24.0f));
+                    fp8Var.O.setBounds(0, M2, getWidth(), getHeight() + M2);
+                    fp8Var.O.setAlpha((int) (fp8Var.P * 255.0f));
+                    fp8Var.O.draw(canvas);
+                    invalidate();
+                }
+                float f2 = fp8Var.P;
+                if (f2 < 1.0f) {
+                    if (f2 != 0.0f) {
+                        canvas.save();
+                        canvas.translate(0.0f, (int) (fp8Var.P * gl.M(-24.0f)));
+                        canvas.scale(1.0f, 1.0f - (fp8Var.P * 0.4f));
+                        super.onDraw(canvas);
+                        canvas.restore();
+                        return;
+                    }
+                    super.onDraw(canvas);
+                    return;
+                }
                 return;
         }
-    }
-
-    public dp8(ep8 ep8Var, Context context) {
-        super(context);
-        this.b = ep8Var;
     }
 }

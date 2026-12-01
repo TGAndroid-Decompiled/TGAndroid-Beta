@@ -1,13 +1,22 @@
 package defpackage;
 public final class vlf {
-    public final Throwable a;
+    public static final vlf c;
+    public static final vlf d;
+    public final boolean a;
+    public final RuntimeException b;
 
     static {
-        new vlf(new j2("Failure occurred while trying to finish a future.", (byte) 5));
+        if (dmf.d) {
+            d = null;
+            c = null;
+            return;
+        }
+        d = new vlf(false, null);
+        c = new vlf(true, null);
     }
 
-    public vlf(Throwable th) {
-        th.getClass();
-        this.a = th;
+    public vlf(boolean z, RuntimeException runtimeException) {
+        this.a = z;
+        this.b = runtimeException;
     }
 }

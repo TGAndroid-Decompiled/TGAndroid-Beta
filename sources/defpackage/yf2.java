@@ -44,7 +44,7 @@ public final class yf2 implements Runnable {
 
     @Override
     public final void run() {
-        sr3 sr3Var;
+        rr3 rr3Var;
         Object[] objArr;
         int i;
         Exception runtimeException;
@@ -54,7 +54,7 @@ public final class yf2 implements Runnable {
         Object obj2 = this.b;
         switch (b) {
             case 0:
-                nr7 f2 = nr7.f(((dg2) obj2).currentAccount);
+                or7 f2 = or7.f(((dg2) obj2).currentAccount);
                 Boolean bool = Boolean.FALSE;
                 f2.k(31, (TLRPC.ChatFull) obj, 0, bool, bool);
                 return;
@@ -69,85 +69,85 @@ public final class yf2 implements Runnable {
                 edit.commit();
                 return;
             case 2:
-                tr3 tr3Var = (tr3) obj2;
+                sr3 sr3Var = (sr3) obj2;
                 TLObject tLObject = (TLObject) obj;
-                sr3 sr3Var2 = tr3Var.P;
-                sr3 sr3Var3 = tr3Var.O;
-                sr3 sr3Var4 = tr3Var.N;
-                sr3 sr3Var5 = tr3Var.M;
-                sr3 sr3Var6 = tr3Var.L;
-                sr3 sr3Var7 = tr3Var.K;
-                tr3Var.F = false;
-                tr3Var.getUserConfig().b0 = System.currentTimeMillis();
-                tr3Var.getUserConfig().u(false);
+                rr3 rr3Var2 = sr3Var.P;
+                rr3 rr3Var3 = sr3Var.O;
+                rr3 rr3Var4 = sr3Var.N;
+                rr3 rr3Var5 = sr3Var.M;
+                rr3 rr3Var6 = sr3Var.L;
+                rr3 rr3Var7 = sr3Var.K;
+                sr3Var.F = false;
+                sr3Var.getUserConfig().b0 = System.currentTimeMillis();
+                sr3Var.getUserConfig().u(false);
                 if (tLObject != null) {
                     TL_account.autoDownloadSettings autodownloadsettings = (TL_account.autoDownloadSettings) tLObject;
-                    sr3Var7.d(autodownloadsettings.low);
-                    sr3Var7.e = false;
-                    sr3Var6.d(autodownloadsettings.medium);
-                    sr3Var5.d(autodownloadsettings.high);
+                    rr3Var7.d(autodownloadsettings.low);
+                    rr3Var7.e = false;
+                    rr3Var6.d(autodownloadsettings.medium);
+                    rr3Var5.d(autodownloadsettings.high);
                     for (int i2 = 0; i2 < 3; i2++) {
                         if (i2 == 0) {
-                            sr3Var = sr3Var4;
+                            rr3Var = rr3Var4;
                         } else if (i2 == 1) {
-                            sr3Var = sr3Var3;
+                            rr3Var = rr3Var3;
                         } else {
-                            sr3Var = sr3Var2;
+                            rr3Var = rr3Var2;
                         }
-                        if (sr3Var.a(sr3Var7)) {
-                            sr3Var.d(autodownloadsettings.low);
-                            sr3Var.e = false;
-                        } else if (sr3Var.a(sr3Var6)) {
-                            sr3Var.d(autodownloadsettings.medium);
-                        } else if (sr3Var.a(sr3Var5)) {
-                            sr3Var.d(autodownloadsettings.high);
+                        if (rr3Var.a(rr3Var7)) {
+                            rr3Var.d(autodownloadsettings.low);
+                            rr3Var.e = false;
+                        } else if (rr3Var.a(rr3Var6)) {
+                            rr3Var.d(autodownloadsettings.medium);
+                        } else if (rr3Var.a(rr3Var5)) {
+                            rr3Var.d(autodownloadsettings.high);
                         }
                     }
-                    SharedPreferences.Editor edit2 = fg7.s1(tr3Var.currentAccount).Y3.edit();
-                    edit2.putString("mobilePreset", sr3Var4.toString());
-                    edit2.putString("wifiPreset", sr3Var3.toString());
-                    edit2.putString("roamingPreset", sr3Var2.toString());
-                    edit2.putString("preset0", sr3Var7.toString());
-                    edit2.putString("preset1", sr3Var6.toString());
-                    edit2.putString("preset2", sr3Var5.toString());
+                    SharedPreferences.Editor edit2 = fg7.s1(sr3Var.currentAccount).Y3.edit();
+                    edit2.putString("mobilePreset", rr3Var4.toString());
+                    edit2.putString("wifiPreset", rr3Var3.toString());
+                    edit2.putString("roamingPreset", rr3Var2.toString());
+                    edit2.putString("preset0", rr3Var7.toString());
+                    edit2.putString("preset1", rr3Var6.toString());
+                    edit2.putString("preset2", rr3Var5.toString());
                     edit2.commit();
-                    sr3Var7.toString();
-                    sr3Var6.toString();
-                    sr3Var5.toString();
-                    tr3Var.g();
+                    rr3Var7.toString();
+                    rr3Var6.toString();
+                    rr3Var5.toString();
+                    sr3Var.g();
                     return;
                 }
                 return;
             case 3:
-                tr3 tr3Var2 = (tr3) obj2;
+                sr3 sr3Var2 = (sr3) obj2;
                 ArrayList arrayList = (ArrayList) obj;
                 try {
-                    SQLitePreparedStatement executeFast = tr3Var2.getMessagesStorage().b.executeFast("DELETE FROM downloading_documents WHERE hash = ? AND id = ?");
+                    SQLitePreparedStatement executeFast = sr3Var2.getMessagesStorage().b.executeFast("DELETE FROM downloading_documents WHERE hash = ? AND id = ?");
                     for (int i3 = 0; i3 < arrayList.size(); i3++) {
                         executeFast.requery();
-                        executeFast.bindInteger(1, ((a87) arrayList.get(i3)).F0().dc_id);
-                        executeFast.bindLong(2, ((a87) arrayList.get(i3)).F0().id);
+                        executeFast.bindInteger(1, ((z77) arrayList.get(i3)).F0().dc_id);
+                        executeFast.bindLong(2, ((z77) arrayList.get(i3)).F0().id);
                         executeFast.step();
                         try {
-                            vd4.H(tr3Var2.currentAccount);
-                            vd4.O(((a87) arrayList.get(i3)).k, false, true).delete();
+                            ud4.H(sr3Var2.currentAccount);
+                            ud4.O(((z77) arrayList.get(i3)).k, false, true).delete();
                         } catch (Exception e) {
-                            ae4.g(e, true);
+                            zd4.g(e, true);
                         }
                     }
                     executeFast.dispose();
                     return;
                 } catch (Exception e2) {
-                    ae4.g(e2, true);
+                    zd4.g(e2, true);
                     return;
                 }
             case 4:
-                fg7.s1(((dy4) obj2).currentAccount).Y3(((TLRPC.TL_payments_paymentResult) obj).updates, false);
+                fg7.s1(((cy4) obj2).currentAccount).Y3(((TLRPC.TL_payments_paymentResult) obj).updates, false);
                 return;
             case 5:
                 fg7 fg7Var = (fg7) obj2;
                 TLRPC.Message message = (TLRPC.Message) obj;
-                nca sendMessagesHelper = fg7Var.getSendMessagesHelper();
+                oca sendMessagesHelper = fg7Var.getSendMessagesHelper();
                 sendMessagesHelper.getClass();
                 if (message.reply_markup != null) {
                     List<String> list = (List) sendMessagesHelper.s.remove(message.dialog_id + "_" + message.id);
@@ -171,7 +171,7 @@ public final class yf2 implements Runnable {
                 }
                 return;
             case 6:
-                ve6 D0 = ve6.D0();
+                ue6 D0 = ue6.D0();
                 TLRPC.TL_langPackDifference tL_langPackDifference = ((TL_update.TL_updateLangPack) obj).difference;
                 int i4 = ((fg7) obj2).currentAccount;
                 if (D0.B != null) {
@@ -184,7 +184,7 @@ public final class yf2 implements Runnable {
                 }
                 return;
             case 7:
-                ve6.D0().Z0(((fg7) obj2).currentAccount, ((TL_update.TL_updateLangPackTooLong) obj).lang_code, false, null);
+                ue6.D0().Z0(((fg7) obj2).currentAccount, ((TL_update.TL_updateLangPackTooLong) obj).lang_code, false, null);
                 return;
             case 8:
                 fg7 fg7Var2 = (fg7) obj2;
@@ -242,18 +242,18 @@ public final class yf2 implements Runnable {
                     }
                     fg7Var2.t3 = tL_config.suggested_lang_code;
                     if (objArr != null) {
-                        ve6.D0().V0(fg7Var2.currentAccount, true);
+                        ue6.D0().V0(fg7Var2.currentAccount, true);
                     }
                 }
-                ctb.k1(fg7Var2.currentAccount, false);
-                ctb.F(false);
+                etb.k1(fg7Var2.currentAccount, false);
+                etb.F(false);
                 if (tL_config.static_maps_provider == null) {
                     tL_config.static_maps_provider = "telegram";
                 }
                 fg7Var2.i3 = null;
                 fg7Var2.f3 = 2;
                 fg7Var2.g3 = 0;
-                mm9.r(tL_config.static_maps_provider, new StringBuilder("map providers = "));
+                nm9.r(tL_config.static_maps_provider, new StringBuilder("map providers = "));
                 String[] split = tL_config.static_maps_provider.split(",");
                 for (int i5 = 0; i5 < split.length; i5++) {
                     String[] split2 = split[i5].split("\\+");
@@ -328,31 +328,31 @@ public final class yf2 implements Runnable {
                 edit3.putString("autologinToken", str9);
                 edit3.commit();
                 fg7Var2.getConnectionsManager().setForceTryIpV6(z);
-                ve6 D02 = ve6.D0();
+                ue6 D02 = ue6.D0();
                 int i6 = fg7Var2.currentAccount;
                 int i7 = tL_config.lang_pack_version;
                 int i8 = tL_config.base_lang_pack_version;
-                se6 se6Var = D02.B;
-                if (se6Var != null && (se6Var.i() || D02.B.j())) {
+                re6 re6Var = D02.B;
+                if (re6Var != null && (re6Var.i() || D02.B.j())) {
                     if (D02.B.g()) {
                         int i9 = D02.B.i;
                         if (i9 < i8) {
-                            ae4.b("LocaleController checkUpdateForCurrentRemoteLocale base version is out of date, applying (local is " + i9 + ", remote is " + i8 + ")");
+                            zd4.b("LocaleController checkUpdateForCurrentRemoteLocale base version is out of date, applying (local is " + i9 + ", remote is " + i8 + ")");
                             D02.P = true;
-                            se6 se6Var2 = D02.B;
-                            D02.f(se6Var2, se6Var2.e, false, i6, new ke6(D02, i6, (byte) 0));
+                            re6 re6Var2 = D02.B;
+                            D02.f(re6Var2, re6Var2.e, false, i6, new je6(D02, i6, (byte) 0));
                         } else {
-                            ae4.b("LocaleController checkUpdateForCurrentRemoteLocale base version is up to date (local is " + i9 + ", remote is " + i8 + ")");
+                            zd4.b("LocaleController checkUpdateForCurrentRemoteLocale base version is up to date (local is " + i9 + ", remote is " + i8 + ")");
                         }
                     }
                     int i10 = D02.B.h;
                     if (i10 < i7) {
-                        ae4.b("LocaleController checkUpdateForCurrentRemoteLocale version is out of date, applying (local is " + i10 + ", remote is " + i7 + ")");
+                        zd4.b("LocaleController checkUpdateForCurrentRemoteLocale version is out of date, applying (local is " + i10 + ", remote is " + i7 + ")");
                         D02.P = true;
-                        se6 se6Var3 = D02.B;
-                        D02.f(se6Var3, se6Var3.c, false, i6, new ke6(D02, i6, (byte) 1));
+                        re6 re6Var3 = D02.B;
+                        D02.f(re6Var3, re6Var3.c, false, i6, new je6(D02, i6, (byte) 1));
                     } else {
-                        ae4.b("LocaleController checkUpdateForCurrentRemoteLocale version is up to date (local is " + i10 + ", remote is " + i7 + ")");
+                        zd4.b("LocaleController checkUpdateForCurrentRemoteLocale version is up to date (local is " + i10 + ", remote is " + i7 + ")");
                     }
                 }
                 fg7Var2.getNotificationCenter().k(179, new Object[0]);
@@ -372,46 +372,46 @@ public final class yf2 implements Runnable {
                 return;
             case 10:
                 vi7 vi7Var = (vi7) obj2;
-                a87 a87Var = (a87) obj;
+                z77 z77Var = (z77) obj;
                 try {
-                    NativeByteBuffer nativeByteBuffer = new NativeByteBuffer(a87Var.k.getObjectSize());
-                    a87Var.k.serializeToStream(nativeByteBuffer);
-                    if (a87Var.a == 2) {
+                    NativeByteBuffer nativeByteBuffer = new NativeByteBuffer(z77Var.k.getObjectSize());
+                    z77Var.k.serializeToStream(nativeByteBuffer);
+                    if (z77Var.a == 2) {
                         i = 1;
                     } else {
                         i = 0;
                     }
-                    if (a87Var.f) {
+                    if (z77Var.f) {
                         i |= 2;
                     }
                     SQLitePreparedStatement executeFast2 = vi7Var.b.executeFast("REPLACE INTO unread_push_messages VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)");
                     executeFast2.requery();
-                    executeFast2.bindLong(1, a87.B0(a87Var.k));
-                    executeFast2.bindInteger(2, a87Var.e1());
-                    executeFast2.bindLong(3, a87Var.k.random_id);
-                    executeFast2.bindInteger(4, a87Var.k.date);
+                    executeFast2.bindLong(1, z77.B0(z77Var.k));
+                    executeFast2.bindInteger(2, z77Var.e1());
+                    executeFast2.bindLong(3, z77Var.k.random_id);
+                    executeFast2.bindInteger(4, z77Var.k.date);
                     executeFast2.bindByteBuffer(5, nativeByteBuffer);
-                    CharSequence charSequence = a87Var.v;
+                    CharSequence charSequence = z77Var.v;
                     if (charSequence == null) {
                         executeFast2.bindNull(6);
                     } else {
                         executeFast2.bindString(6, charSequence.toString());
                     }
-                    String str10 = a87Var.b;
+                    String str10 = z77Var.b;
                     if (str10 == null) {
                         executeFast2.bindNull(7);
                     } else {
                         executeFast2.bindString(7, str10);
                     }
-                    String str11 = a87Var.c;
+                    String str11 = z77Var.c;
                     if (str11 == null) {
                         executeFast2.bindNull(8);
                     } else {
                         executeFast2.bindString(8, str11);
                     }
                     executeFast2.bindInteger(9, i);
-                    executeFast2.bindLong(10, a87.b2(vi7Var.currentAccount, a87Var.k, false, false));
-                    executeFast2.bindInteger(11, (a87Var.I ? 1 : 0) + (a87Var.J ? 1 : 0));
+                    executeFast2.bindLong(10, z77.b2(vi7Var.currentAccount, z77Var.k, false, false));
+                    executeFast2.bindInteger(11, (z77Var.I ? 1 : 0) + (z77Var.J ? 1 : 0));
                     executeFast2.step();
                     nativeByteBuffer.reuse();
                     executeFast2.dispose();
@@ -421,15 +421,15 @@ public final class yf2 implements Runnable {
                     return;
                 }
             case 11:
-                i2b.v(((nca) obj2).currentAccount, false).e0((ArrayList) obj);
+                j2b.v(((oca) obj2).currentAccount, false).e0((ArrayList) obj);
                 return;
             case 12:
-                v3c v3cVar = (v3c) obj2;
+                x3c x3cVar = (x3c) obj2;
                 HashMap hashMap = (HashMap) obj;
                 HashSet hashSet = new HashSet();
                 for (ui7 ui7Var : hashMap.keySet()) {
                     int intValue = ((Integer) hashMap.get(ui7Var)).intValue();
-                    TLRPC.TL_forumTopic f3 = v3cVar.f(-ui7Var.a, ui7Var.b);
+                    TLRPC.TL_forumTopic f3 = x3cVar.f(-ui7Var.a, ui7Var.b);
                     if (f3 != null) {
                         f3.read_outbox_max_id = Math.max(f3.read_outbox_max_id, intValue);
                         hashSet.add(Long.valueOf(-ui7Var.a));
@@ -441,90 +441,90 @@ public final class yf2 implements Runnable {
                 }
                 Iterator it = hashSet.iterator();
                 while (it.hasNext()) {
-                    nr7.f(v3cVar.currentAccount).k(323, (Long) it.next(), Boolean.TRUE);
+                    or7.f(x3cVar.currentAccount).k(323, (Long) it.next(), Boolean.TRUE);
                 }
                 return;
             case 13:
-                v3c v3cVar2 = (v3c) obj2;
+                x3c x3cVar2 = (x3c) obj2;
                 List list2 = (List) obj;
-                gl6 gl6Var = v3cVar2.e;
+                fl6 fl6Var = x3cVar2.e;
                 HashSet hashSet2 = new HashSet();
-                gl6 gl6Var2 = null;
+                fl6 fl6Var2 = null;
                 for (int i11 = 0; i11 < list2.size(); i11++) {
-                    s3c s3cVar = (s3c) list2.get(i11);
-                    if (s3cVar.i) {
-                        if (gl6Var2 == null) {
-                            gl6Var2 = new gl6();
+                    u3c u3cVar = (u3c) list2.get(i11);
+                    if (u3cVar.i) {
+                        if (fl6Var2 == null) {
+                            fl6Var2 = new fl6();
                         }
-                        ArrayList arrayList3 = (ArrayList) gl6Var2.f(s3cVar.b);
+                        ArrayList arrayList3 = (ArrayList) fl6Var2.f(u3cVar.b);
                         if (arrayList3 == null) {
                             arrayList3 = new ArrayList();
-                            gl6Var2.k(s3cVar.b, arrayList3);
+                            fl6Var2.k(u3cVar.b, arrayList3);
                         }
                         TLRPC.TL_forumTopic tL_forumTopic = new TLRPC.TL_forumTopic();
-                        if (ae2.o0(v3cVar2.currentAccount, s3cVar.b)) {
+                        if (ae2.o0(x3cVar2.currentAccount, u3cVar.b)) {
                             TLRPC.TL_peerUser tL_peerUser = new TLRPC.TL_peerUser();
                             tL_forumTopic.from_id = tL_peerUser;
-                            tL_peerUser.user_id = s3cVar.c;
+                            tL_peerUser.user_id = u3cVar.c;
                         } else {
-                            tL_forumTopic.id = (int) s3cVar.c;
+                            tL_forumTopic.id = (int) u3cVar.c;
                         }
                         arrayList3.add(tL_forumTopic);
                     } else {
-                        TLRPC.TL_forumTopic f4 = v3cVar2.f(-s3cVar.b, s3cVar.c);
+                        TLRPC.TL_forumTopic f4 = x3cVar2.f(-u3cVar.b, u3cVar.c);
                         if (f4 != null) {
-                            if (s3cVar.j) {
-                                int i12 = s3cVar.e;
+                            if (u3cVar.j) {
+                                int i12 = u3cVar.e;
                                 if (i12 >= 0) {
                                     f4.unread_count = i12;
                                 }
-                                int i13 = s3cVar.d;
+                                int i13 = u3cVar.d;
                                 if (i13 >= 0) {
                                     f4.unread_mentions_count = i13;
                                 }
                             } else {
-                                gl6Var.l(v3c.p(f4.top_message, -s3cVar.b));
-                                f4.topMessage = s3cVar.g;
-                                f4.groupedMessages = s3cVar.h;
-                                int i14 = s3cVar.f;
+                                fl6Var.l(x3c.p(f4.top_message, -u3cVar.b));
+                                f4.topMessage = u3cVar.g;
+                                f4.groupedMessages = u3cVar.h;
+                                int i14 = u3cVar.f;
                                 f4.top_message = i14;
-                                f4.unread_count = s3cVar.e;
-                                f4.unread_mentions_count = s3cVar.d;
-                                gl6Var.k(v3c.p(i14, -s3cVar.b), f4);
+                                f4.unread_count = u3cVar.e;
+                                f4.unread_mentions_count = u3cVar.d;
+                                fl6Var.k(x3c.p(i14, -u3cVar.b), f4);
                             }
-                            int i15 = s3cVar.a;
+                            int i15 = u3cVar.a;
                             if (i15 > 0) {
                                 f4.totalMessagesCount = i15;
                             }
-                            hashSet2.add(Long.valueOf(-s3cVar.b));
+                            hashSet2.add(Long.valueOf(-u3cVar.b));
                         }
-                        if (f4 != null && s3cVar.k) {
+                        if (f4 != null && u3cVar.k) {
                             f4.totalMessagesCount = 0;
-                            v3cVar2.k(s3cVar.b, s3cVar.c);
+                            x3cVar2.k(u3cVar.b, u3cVar.c);
                         }
                     }
                 }
                 Iterator it2 = hashSet2.iterator();
                 while (it2.hasNext()) {
-                    v3cVar2.y(((Long) it2.next()).longValue(), true);
+                    x3cVar2.y(((Long) it2.next()).longValue(), true);
                 }
-                if (gl6Var2 != null) {
-                    for (int i16 = 0; i16 < gl6Var2.m(); i16++) {
-                        v3cVar2.v(-gl6Var2.j(i16), (ArrayList) gl6Var2.n(i16), null);
+                if (fl6Var2 != null) {
+                    for (int i16 = 0; i16 < fl6Var2.m(); i16++) {
+                        x3cVar2.v(-fl6Var2.j(i16), (ArrayList) fl6Var2.n(i16), null);
                     }
                     return;
                 }
                 return;
             case 14:
-                v3c v3cVar3 = (v3c) obj2;
+                x3c x3cVar3 = (x3c) obj2;
                 e eVar = (e) obj;
-                v3cVar3.getClass();
+                x3cVar3.getClass();
                 AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(eVar.getContext());
-                String M0 = ve6.M0(2131748724, null);
+                String M0 = ue6.M0(2131748724, null);
                 hd hdVar = alertDialog$Builder.a;
                 hdVar.S = M0;
-                hdVar.U = ve6.a0(null, null, 2131748694, Integer.valueOf(fg7.s1(v3cVar3.currentAccount).l4.y1.f()));
-                alertDialog$Builder.j(ve6.M0(2131747550, null), null);
+                hdVar.U = ue6.a0(null, null, 2131748694, Integer.valueOf(fg7.s1(x3cVar3.currentAccount).l4.y1.f()));
+                alertDialog$Builder.j(ue6.M0(2131747548, null), null);
                 eVar.showDialog(hdVar);
                 return;
             case 15:
@@ -543,7 +543,7 @@ public final class yf2 implements Runnable {
                 TL_aicompose.TL_aiComposeTone tL_aiComposeTone2 = (TL_aicompose.TL_aiComposeTone) obj;
                 e S = LaunchActivity.S();
                 if (S != null) {
-                    S.presentFragment(ProfileActivity.P2(tL_aiComposeTone2.author_id));
+                    S.presentFragment(ProfileActivity.Q2(tL_aiComposeTone2.author_id));
                     f0Var.dismiss();
                     return;
                 }
@@ -553,7 +553,7 @@ public final class yf2 implements Runnable {
                 return;
             case 18:
                 a aVar = (a) obj2;
-                boolean canScrollVertically = ((h3a) obj).canScrollVertically(-1);
+                boolean canScrollVertically = ((i3a) obj).canScrollVertically(-1);
                 boolean z2 = !canScrollVertically;
                 if (aVar.F1 != z2) {
                     ValueAnimator valueAnimator = aVar.H1;
@@ -629,7 +629,7 @@ public final class yf2 implements Runnable {
                     bcVar.b0 = starrefprogram;
                     if (starrefprogram == null) {
                         bcVar.Z = true;
-                        bcVar.b0 = bcVar.D0();
+                        bcVar.b0 = bcVar.E0();
                         bcVar.a0 = null;
                     } else {
                         TL_payments.starRefProgram starrefprogram2 = new TL_payments.starRefProgram();
@@ -639,17 +639,17 @@ public final class yf2 implements Runnable {
                         starrefprogram2.duration_months = starrefprogram3.duration_months;
                     }
                 }
-                bcVar.J0(true);
+                bcVar.K0(true);
                 return;
             case 23:
-                dl8 dl8Var = (dl8) obj;
+                bj8 bj8Var = (bj8) obj;
                 if (((boolean[]) obj2)[0]) {
-                    dl8Var.run();
+                    bj8Var.run();
                     return;
                 }
                 return;
             case 24:
-                ((gs) obj2).b0((TLRPC.TL_messages_archivedStickers) obj);
+                ((gs) obj2).c0((TLRPC.TL_messages_archivedStickers) obj);
                 return;
             case 25:
                 o oVar = (o) obj2;

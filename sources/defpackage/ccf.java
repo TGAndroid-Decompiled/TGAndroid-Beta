@@ -1,54 +1,60 @@
 package defpackage;
-public abstract class ccf {
-    public static void a(int i, int i2) {
-        String a;
-        if (i >= 0 && i < i2) {
-            return;
+
+import android.content.Context;
+import java.io.ByteArrayOutputStream;
+import java.io.IOException;
+import java.io.UnsupportedEncodingException;
+import java.util.HashMap;
+public final class ccf implements xaf {
+    public final k56 a;
+    public final taf b;
+
+    public ccf(Context context, taf tafVar) {
+        this.b = tafVar;
+        c61 c61Var = c61.e;
+        nac.b(context);
+        lac c = nac.a().c(c61Var);
+        if (c61.d.contains(new v44("json"))) {
+            new k56(new s8f(c, (byte) 2));
         }
-        if (i >= 0) {
-            if (i2 < 0) {
-                ue6.j(mm9.j(i2, "negative size: "));
+        this.a = new k56(new s8f(c, (byte) 3));
+    }
+
+    @Override
+    public final void a(qob qobVar) {
+        kid kidVar;
+        hv7 hv7Var;
+        taf tafVar = this.b;
+        tafVar.getClass();
+        mac macVar = (mac) this.a.get();
+        tafVar.getClass();
+        rcf rcfVar = rcf.n;
+        nxd nxdVar = (nxd) qobVar.b;
+        ((z2f) qobVar.c).h = false;
+        z2f z2fVar = (z2f) qobVar.c;
+        z2fVar.f = Boolean.FALSE;
+        nxdVar.b = new y6f(z2fVar);
+        try {
+            rcf.O3();
+            pwe pweVar = new pwe(nxdVar);
+            qob qobVar2 = new qob((byte) 11);
+            rcfVar.j(qobVar2);
+            HashMap hashMap = new HashMap((HashMap) qobVar2.b);
+            HashMap hashMap2 = new HashMap((HashMap) qobVar2.c);
+            ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
+            try {
+                kidVar = new kid(byteArrayOutputStream, hashMap, hashMap2);
+                hv7Var = (hv7) hashMap.get(pwe.class);
+            } catch (IOException unused) {
+            }
+            if (hv7Var != null) {
+                hv7Var.a(pweVar, kidVar);
+                macVar.a(new z90(null, byteArrayOutputStream.toByteArray(), hr8.b, null), new rmb((byte) 21));
                 return;
             }
-            a = fcf.a("%s (%s) must be less than size (%s)", "index", Integer.valueOf(i), Integer.valueOf(i2));
-        } else {
-            a = fcf.a("%s (%s) must not be negative", "index", Integer.valueOf(i));
+            throw new RuntimeException("No encoder for ".concat(String.valueOf(pwe.class)));
+        } catch (UnsupportedEncodingException e) {
+            throw new UnsupportedOperationException("Failed to covert logging to UTF-8 byte array", e);
         }
-        throw new IndexOutOfBoundsException(a);
-    }
-
-    public static void b(int i, int i2) {
-        if (i >= 0 && i <= i2) {
-            return;
-        }
-        et3.g(d(i, i2, "index"));
-    }
-
-    public static void c(int i, int i2, int i3) {
-        String d;
-        if (i >= 0 && i2 >= i && i2 <= i3) {
-            return;
-        }
-        if (i >= 0 && i <= i3) {
-            if (i2 >= 0 && i2 <= i3) {
-                d = fcf.a("end index (%s) must not be less than start index (%s)", Integer.valueOf(i2), Integer.valueOf(i));
-            } else {
-                d = d(i2, i3, "end index");
-            }
-        } else {
-            d = d(i, i3, "start index");
-        }
-        throw new IndexOutOfBoundsException(d);
-    }
-
-    public static String d(int i, int i2, String str) {
-        if (i < 0) {
-            return fcf.a("%s (%s) must not be negative", str, Integer.valueOf(i));
-        }
-        if (i2 >= 0) {
-            return fcf.a("%s (%s) must not be greater than size (%s)", str, Integer.valueOf(i), Integer.valueOf(i2));
-        }
-        ue6.j(mm9.j(i2, "negative size: "));
-        return null;
     }
 }

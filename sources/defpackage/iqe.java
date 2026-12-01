@@ -1,17 +1,21 @@
 package defpackage;
-public final class iqe implements gv7 {
-    public static final iqe a = new Object();
 
-    static {
-        nsb.z(nsb.r(uud.class, nsb.v(nsb.r(uud.class, nsb.v(nsb.r(uud.class, new mtd(1)), 2)), 3)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            hv7 hv7Var = (hv7) obj2;
-            throw null;
+import java.lang.reflect.Method;
+public abstract class iqe {
+    public static void a(Throwable th, Throwable th2) {
+        th.getClass();
+        th2.getClass();
+        if (th != th2) {
+            Integer num = tx5.a;
+            if (num != null && num.intValue() < 19) {
+                Method method = vj8.a;
+                if (method != null) {
+                    method.invoke(th, th2);
+                    return;
+                }
+                return;
+            }
+            th.addSuppressed(th2);
         }
-        throw new ClassCastException();
     }
 }

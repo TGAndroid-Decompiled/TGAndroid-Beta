@@ -1,92 +1,317 @@
 package defpackage;
 
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
+import android.content.Context;
 import android.graphics.Typeface;
 import android.graphics.drawable.Drawable;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import java.util.HashSet;
-public final class lj4 extends FrameLayout implements vsb {
-    public dra a;
-    public ImageView b;
-    public co2 c;
-    public int d;
-    public int e;
+import android.os.CancellationSignal;
+import android.os.SystemClock;
+import android.os.Trace;
+import android.view.ViewGroup;
+import androidx.recyclerview.widget.RecyclerView;
+import java.nio.MappedByteBuffer;
+import java.util.ArrayList;
+import java.util.Iterator;
+import org.telegram.messenger.a;
+import org.telegram.ui.Components.EditTextBoldCursor;
+import org.telegram.ui.FiltersSetupActivity;
+public final class lj4 implements Runnable {
+    public final byte a;
+    public final Object b;
 
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(ctb.N6));
-        hashSet.add(Integer.valueOf(ctb.k7));
+    public lj4(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        int M;
-        int measuredWidth;
-        ImageView imageView = this.b;
-        int i5 = i3 - i;
-        dra draVar = this.a;
-        int textHeight = ((i4 - i2) - draVar.getTextHeight()) / 2;
-        float f = 23.0f;
-        if (ve6.a0) {
-            int measuredWidth2 = getMeasuredWidth() - draVar.getMeasuredWidth();
-            if (imageView.getVisibility() == 0) {
-                f = 64.0f;
+    private final void a() {
+        h55 h55Var = (h55) this.b;
+        synchronized (h55Var) {
+            if (h55Var.a) {
+                return;
             }
-            M = measuredWidth2 - gl.M(f);
-        } else {
-            if (imageView.getVisibility() == 0) {
-                f = 64.0f;
+            h55Var.a = true;
+            Runnable runnable = h55Var.b;
+            if (runnable != null) {
+                runnable.run();
+                h55Var.b = null;
             }
-            M = gl.M(f);
         }
-        draVar.layout(M, textHeight, draVar.getMeasuredWidth() + M, draVar.getMeasuredHeight() + textHeight);
-        if (!ve6.a0) {
-            measuredWidth = gl.M(20.0f);
-        } else {
-            measuredWidth = (i5 - imageView.getMeasuredWidth()) - gl.M(20.0f);
+    }
+
+    private final void b() {
+        j55 j55Var = (j55) this.b;
+        synchronized (j55Var) {
+            if (j55Var.a) {
+                return;
+            }
+            j55Var.a = true;
+            Runnable runnable = j55Var.b;
+            if (runnable != null) {
+                runnable.run();
+                j55Var.b = null;
+            }
         }
-        imageView.layout(measuredWidth, 0, imageView.getMeasuredWidth() + measuredWidth, imageView.getMeasuredHeight());
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        int size = View.MeasureSpec.getSize(i);
-        Typeface typeface = gl.a;
-        this.a.measure(yo8.f(94.0f, size, Integer.MIN_VALUE), View.MeasureSpec.makeMeasureSpec(gl.M(20.0f), 1073741824));
-        this.b.measure(View.MeasureSpec.makeMeasureSpec(size, Integer.MIN_VALUE), View.MeasureSpec.makeMeasureSpec(gl.M(50.0f), 1073741824));
-        setMeasuredDimension(size, gl.M(50.0f));
-    }
-
-    @Override
-    public final void updateColors() {
-        ImageView imageView = this.b;
-        if (imageView != null) {
-            try {
-                if (imageView.getDrawable() instanceof co2) {
-                    co2 co2Var = (co2) imageView.getDrawable();
-                    int w0 = ctb.w0(null, ctb.N6, false);
-                    int w02 = ctb.w0(null, ctb.k7, false);
-                    if (co2Var != this.c || w0 != this.d || w02 != this.e) {
-                        this.c = co2Var;
-                        this.d = w0;
-                        this.e = w02;
-                        Drawable drawable = co2Var.a;
-                        if (drawable != null) {
-                            drawable.setColorFilter(new PorterDuffColorFilter(w0, PorterDuff.Mode.MULTIPLY));
+    public final void run() {
+        long j;
+        switch (this.a) {
+            case 0:
+                FiltersSetupActivity filtersSetupActivity = (FiltersSetupActivity) ((ei4) this.b).g;
+                if (!dgc.h(dgc.t0).p()) {
+                    ArrayList T0 = filtersSetupActivity.getMessagesController().T0();
+                    int i = 0;
+                    while (true) {
+                        if (i < T0.size()) {
+                            if (((lf7) T0.get(i)).d() && i != 0) {
+                                FiltersSetupActivity filtersSetupActivity2 = filtersSetupActivity.b.e;
+                                ArrayList arrayList = filtersSetupActivity2.getMessagesController().G0;
+                                if (i >= 0 && i < arrayList.size()) {
+                                    arrayList.add(0, (lf7) arrayList.remove(i));
+                                    for (int i2 = 0; i2 <= i; i2++) {
+                                        ((lf7) arrayList.get(i2)).f = i2;
+                                    }
+                                    filtersSetupActivity2.e = true;
+                                    filtersSetupActivity2.g0(true);
+                                }
+                                filtersSetupActivity.a.z0(0);
+                                try {
+                                    filtersSetupActivity.fragmentView.performHapticFeedback(3, 1);
+                                } catch (Exception unused) {
+                                }
+                                p31.b0(filtersSetupActivity).J(2131624018, gl.T2(ue6.a0("LimitReachedReorderFolder", null, 2131748690, ue6.M0(2131750764, null))), ue6.M0(2131746752, null), 5000, false, new cj4(filtersSetupActivity, (byte) 2)).j();
+                            } else {
+                                i++;
+                            }
                         }
-                        Drawable drawable2 = co2Var.b;
-                        if (drawable2 != null) {
-                            drawable2.setColorFilter(new PorterDuffColorFilter(w02, PorterDuff.Mode.MULTIPLY));
-                        }
-                        imageView.invalidate();
                     }
                 }
-            } catch (Exception e) {
-                ae4.g(e, true);
-            }
+                filtersSetupActivity.f0(null);
+                return;
+            case 1:
+                ((CancellationSignal) this.b).cancel();
+                return;
+            case 2:
+                rl4 rl4Var = (rl4) this.b;
+                if (!rl4Var.c) {
+                    rl4Var.setLayerType(0, null);
+                    return;
+                }
+                return;
+            case 3:
+                ((nn4) this.b).invalidate();
+                return;
+            case 4:
+                wn4 wn4Var = (wn4) ((s43) this.b).b;
+                wn4Var.j.invalidate();
+                wn4Var.k.requestLayout();
+                return;
+            case 5:
+                ((tn4) this.b).invalidate();
+                return;
+            case 6:
+                io4 io4Var = (io4) ((ld) this.b).b;
+                io4Var.k();
+                io4Var.j();
+                return;
+            case 7:
+                io4 io4Var2 = ((eo4) this.b).b;
+                io4Var2.c.dismiss();
+                io4Var2.f.removeAllViews();
+                return;
+            case 8:
+                ((eo4) this.b).b.c.dismiss();
+                return;
+            case 9:
+                up4 up4Var = (up4) this.b;
+                synchronized (up4Var.c) {
+                    if (up4Var.h != null) {
+                        try {
+                            fq4 d = up4Var.d();
+                            int i3 = d.e;
+                            if (i3 == 2) {
+                                synchronized (up4Var.c) {
+                                }
+                            }
+                            if (i3 == 0) {
+                                int i4 = s6c.a;
+                                Trace.beginSection("EmojiCompat.FontRequestEmojiCompatConfig.buildTypeface");
+                                Context context = up4Var.a;
+                                fq4[] fq4VarArr = {d};
+                                p7f p7fVar = xcc.a;
+                                e7f.a("TypefaceCompat.createFromFontInfo");
+                                try {
+                                    Typeface b = xcc.a.b(context, fq4VarArr, 0);
+                                    Trace.endSection();
+                                    MappedByteBuffer d2 = s7f.d(up4Var.a, d.a);
+                                    if (d2 != null && b != null) {
+                                        try {
+                                            Trace.beginSection("EmojiCompat.MetadataRepo.create");
+                                            sda sdaVar = new sda(b, qze.a(d2));
+                                            Trace.endSection();
+                                            synchronized (up4Var.c) {
+                                                xpe xpeVar = up4Var.h;
+                                                if (xpeVar != null) {
+                                                    xpeVar.b(sdaVar);
+                                                }
+                                            }
+                                            up4Var.a();
+                                            return;
+                                        } catch (Throwable th) {
+                                            int i5 = s6c.a;
+                                            throw th;
+                                        }
+                                    }
+                                    throw new RuntimeException("Unable to open file.");
+                                } finally {
+                                    Trace.endSection();
+                                }
+                            }
+                            throw new RuntimeException("fetchFonts result is not OK. (" + i3 + ")");
+                        } catch (Throwable th2) {
+                            synchronized (up4Var.c) {
+                                xpe xpeVar2 = up4Var.h;
+                                if (xpeVar2 != null) {
+                                    xpeVar2.a(th2);
+                                }
+                                up4Var.a();
+                                return;
+                            }
+                        }
+                    }
+                    return;
+                }
+            case 10:
+                Iterator it = ((is4) this.b).n.iterator();
+                if (!it.hasNext()) {
+                    return;
+                }
+                throw rw6.l(it);
+            case 11:
+                ((uv4) this.b).b(null);
+                return;
+            case 12:
+                ((xv4) this.b).E();
+                return;
+            case 13:
+                nw4 nw4Var = (nw4) this.b;
+                dz0 dz0Var = nw4Var.l;
+                long uptimeMillis = SystemClock.uptimeMillis();
+                dz0Var.a = -1L;
+                dz0Var.b = uptimeMillis;
+                if (a.x) {
+                    nw4Var.i = true;
+                    return;
+                } else {
+                    nw4Var.d(1, 0);
+                    return;
+                }
+            case 14:
+                z53 z53Var = (z53) this.b;
+                long uptimeMillis2 = SystemClock.uptimeMillis();
+                nw4 nw4Var2 = (nw4) z53Var.b;
+                dz0 dz0Var2 = nw4Var2.l;
+                if (!nw4Var2.m) {
+                    dz0Var2.getClass();
+                    j = 2000 + uptimeMillis2;
+                    dz0Var2.a = j;
+                } else {
+                    j = dz0Var2.a;
+                    if (j < 0) {
+                        j = Math.max(300 + uptimeMillis2, dz0Var2.b + 1000);
+                        dz0Var2.a = j;
+                    }
+                }
+                gl.r(((nw4) z53Var.b).k);
+                gl.e3(((nw4) z53Var.b).k, Math.max(0L, j - uptimeMillis2));
+                return;
+            case 15:
+                RecyclerView recyclerView = (RecyclerView) this.b;
+                if (recyclerView.getAdapter() != null) {
+                    recyclerView.getAdapter().f();
+                    return;
+                }
+                return;
+            case 16:
+                hy4 hy4Var = ((gy4) this.b).r;
+                bq8 bq8Var = new bq8(hy4Var.n1, hy4Var.a, null, null, null, hy4Var.H0);
+                bq8Var.A2 = true;
+                bq8Var.T1 = true;
+                hy4Var.n1.showDialog(bq8Var);
+                return;
+            case 17:
+                ny4 ny4Var = (ny4) this.b;
+                Drawable drawable = ny4Var.Q;
+                if (drawable != null && !ny4Var.b0) {
+                    drawable.setAlpha(255);
+                }
+                ny4Var.a.setAlpha(1.0f);
+                if (ny4Var.getParent() instanceof ViewGroup) {
+                    ((ViewGroup) ny4Var.getParent()).removeView(ny4Var);
+                }
+                Runnable runnable = ny4Var.R;
+                if (runnable != null) {
+                    runnable.run();
+                    return;
+                }
+                return;
+            case 18:
+                EditTextBoldCursor editTextBoldCursor = ((cz4) this.b).n1;
+                editTextBoldCursor.requestFocus();
+                gl.F3(editTextBoldCursor);
+                return;
+            case 19:
+                qec qecVar = ((m05) this.b).P1;
+                if (qecVar != null) {
+                    qecVar.O(false);
+                    return;
+                }
+                return;
+            case 20:
+                ((d05) this.b).c();
+                return;
+            case 21:
+                ((j05) this.b).invalidateSelf();
+                return;
+            case 22:
+                l05 l05Var = (l05) this.b;
+                x4b x4bVar = l05Var.e;
+                if (x4bVar != null) {
+                    x4bVar.d();
+                    l05Var.invalidateSelf();
+                    return;
+                }
+                return;
+            case 23:
+                ((p25) this.b).k();
+                return;
+            case 24:
+                a();
+                return;
+            case 25:
+                ((r55) this.b).close();
+                return;
+            case 26:
+                b();
+                return;
+            case 27:
+                n65 n65Var = (n65) this.b;
+                n65Var.c("AUTH_CANCELED");
+                n65Var.e();
+                if (aue.b == n65Var) {
+                    aue.b = null;
+                    return;
+                }
+                return;
+            case 28:
+                ((fo7) this.b).dismiss();
+                return;
+            default:
+                o85 o85Var = (o85) this.b;
+                o85Var.b.g3.O(true);
+                o85Var.Z(true);
+                return;
         }
     }
 }

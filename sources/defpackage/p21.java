@@ -4,12 +4,12 @@ import android.content.Context;
 import android.view.MotionEvent;
 import android.view.WindowManager;
 import org.telegram.ui.ActionBar.e;
-public final class p21 extends y89 {
+public final class p21 extends a99 {
     public final byte n1 = 0;
     public final Object o1;
 
-    public p21(vx2 vx2Var, Context context, int i, ysb ysbVar) {
-        super(4, i, ysbVar, context, null);
+    public p21(vx2 vx2Var, Context context, int i, atb atbVar) {
+        super(4, i, atbVar, context, null);
         this.o1 = vx2Var;
     }
 
@@ -56,7 +56,7 @@ public final class p21 extends y89 {
                     ((WindowManager) vx2Var.w.getSystemService("window")).updateViewLayout(vx2Var.y, vx2Var.x);
                     return;
                 } catch (Exception e) {
-                    ae4.g(e, true);
+                    zd4.g(e, true);
                     return;
                 }
             default:
@@ -80,8 +80,8 @@ public final class p21 extends y89 {
         }
     }
 
-    public p21(s21 s21Var, e eVar, Context context, int i, ysb ysbVar) {
-        super(3, i, ysbVar, context, eVar);
+    public p21(s21 s21Var, e eVar, Context context, int i, atb atbVar) {
+        super(3, i, atbVar, context, eVar);
         this.o1 = s21Var;
     }
 }

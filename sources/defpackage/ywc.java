@@ -1,111 +1,112 @@
 package defpackage;
 
-import android.content.Context;
-import android.opengl.EGL14;
-import android.opengl.EGLConfig;
-import android.opengl.EGLContext;
-import android.opengl.EGLDisplay;
-import android.opengl.EGLSurface;
-import android.os.Handler;
-import android.os.HandlerThread;
-import java.util.ArrayList;
-import java.util.concurrent.atomic.AtomicBoolean;
-public final class ywc {
-    public final Context a;
-    public final Handler b;
+import android.graphics.Bitmap;
+import android.graphics.BlurMaskFilter;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+import org.telegram.messenger.a;
+public final class ywc extends Drawable {
+    public static float[] k;
+    public static Bitmap l;
+    public static Bitmap m;
+    public final int b;
     public final int c;
-    public final byte d;
-    public final ArrayList e = new ArrayList();
-    public volatile axc[] f = new axc[0];
-    public final AtomicBoolean g = new AtomicBoolean();
-    public final int[] h = new int[2];
-    public EGLDisplay i = EGL14.EGL_NO_DISPLAY;
-    public EGLContext j = EGL14.EGL_NO_CONTEXT;
-    public EGLSurface k = EGL14.EGL_NO_SURFACE;
-    public EGLConfig l;
-    public zm3 m;
-    public zm3 n;
-    public zm3 o;
-    public long p;
-    public long q;
-    public int r;
+    public final Drawable d;
+    public float f;
+    public float g;
+    public static final float[] j = {0.2126f, 0.7152f, 0.0722f};
+    public static final int[] n = new int[2];
+    public static final int[] o = new int[2];
+    public final Paint a = new Paint(3);
+    public float e = -1.0f;
+    public int h = 255;
+    public float i = 1.0f;
 
-    public ywc(Context context, int i) {
-        this.a = context;
-        this.d = i;
-        this.c = Math.max(1, Math.min(192, Math.round(context.getResources().getDisplayMetrics().density * 42.0f)));
-        HandlerThread handlerThread = new HandlerThread("WalletDiamondTextures");
-        handlerThread.start();
-        this.b = new Handler(handlerThread.getLooper());
-    }
-
-    public final void a() {
-        EGLDisplay eglGetDisplay = EGL14.eglGetDisplay(0);
-        this.i = eglGetDisplay;
-        int[] iArr = new int[2];
-        if (EGL14.eglInitialize(eglGetDisplay, iArr, 0, iArr, 1)) {
-            EGLConfig[] eGLConfigArr = new EGLConfig[1];
-            int[] iArr2 = new int[1];
-            if (EGL14.eglChooseConfig(this.i, new int[]{12352, 64, 12339, 5, 12324, 8, 12323, 8, 12322, 8, 12321, 8, 12344}, 0, eGLConfigArr, 0, 1, iArr2, 0) && iArr2[0] != 0) {
-                EGLConfig eGLConfig = eGLConfigArr[0];
-                this.l = eGLConfig;
-                this.j = EGL14.eglCreateContext(this.i, eGLConfig, EGL14.EGL_NO_CONTEXT, new int[]{12440, 3, 12344}, 0);
-                EGLSurface eglCreatePbufferSurface = EGL14.eglCreatePbufferSurface(this.i, this.l, new int[]{12375, 1, 12374, 1, 12344}, 0);
-                this.k = eglCreatePbufferSurface;
-                if (EGL14.eglMakeCurrent(this.i, eglCreatePbufferSurface, eglCreatePbufferSurface, this.j)) {
-                    Context context = this.a;
-                    zm3 zm3Var = new zm3(context, 2);
-                    byte b = this.d;
-                    zm3Var.C = b;
-                    this.m = zm3Var;
-                    zm3 zm3Var2 = new zm3(context, 2);
-                    zm3Var2.C = b;
-                    this.n = zm3Var2;
-                    this.q = 0L;
-                    this.p = 0L;
-                    this.r = 0;
-                    return;
-                }
-                qmb.g("Wallet EGL context failed");
-                return;
-            }
-            qmb.g("Wallet EGL config failed");
+    public ywc(int i, int i2) {
+        this.b = i;
+        this.c = i2;
+        Drawable e = m00.e(a.b, 2131232837);
+        this.d = e;
+        if (l != null) {
             return;
         }
-        qmb.g("Wallet EGL initialize failed");
+        Bitmap createBitmap = Bitmap.createBitmap(84, 84, Bitmap.Config.ARGB_8888);
+        e.setBounds(0, 0, 84, 84);
+        e.draw(new Canvas(createBitmap));
+        Paint paint = new Paint();
+        BlurMaskFilter.Blur blur = BlurMaskFilter.Blur.NORMAL;
+        paint.setMaskFilter(new BlurMaskFilter(15.0f, blur));
+        l = createBitmap.extractAlpha(paint, n);
+        paint.setMaskFilter(new BlurMaskFilter(4.5f, blur));
+        m = createBitmap.extractAlpha(paint, o);
+        createBitmap.recycle();
     }
 
-    public final void b() {
-        zm3 zm3Var = this.m;
-        if (zm3Var != null) {
-            zm3Var.b();
+    public static float[] a(float f, float f2, float f3) {
+        float max = Math.max(f, Math.max(f2, f3));
+        float min = max - Math.min(f, Math.min(f2, f3));
+        float f4 = 0.55f * max;
+        if (min > f4) {
+            float f5 = f4 / min;
+            f = nf4.A(f, max, f5, max);
+            f2 = nf4.A(f2, max, f5, max);
+            f3 = nf4.A(f3, max, f5, max);
         }
-        zm3 zm3Var2 = this.n;
-        if (zm3Var2 != null) {
-            zm3Var2.b();
-        }
-        zm3 zm3Var3 = this.o;
-        if (zm3Var3 != null) {
-            zm3Var3.b();
-        }
-        this.o = null;
-        this.n = null;
-        this.m = null;
-        EGLDisplay eGLDisplay = this.i;
-        EGLSurface eGLSurface = EGL14.EGL_NO_SURFACE;
-        EGL14.eglMakeCurrent(eGLDisplay, eGLSurface, eGLSurface, EGL14.EGL_NO_CONTEXT);
-        EGL14.eglDestroySurface(this.i, this.k);
-        EGL14.eglDestroyContext(this.i, this.j);
-        EGL14.eglTerminate(this.i);
-        EGL14.eglReleaseThread();
-        this.i = EGL14.EGL_NO_DISPLAY;
-        this.j = EGL14.EGL_NO_CONTEXT;
-        this.k = EGL14.EGL_NO_SURFACE;
+        return new float[]{f, f2, f3};
     }
 
-    public final void c() {
-        if (this.g.compareAndSet(false, true)) {
-            this.b.post(new kpc(this, (byte) 15));
+    @Override
+    public final void draw(Canvas canvas) {
+        if (this.h > 0 && this.e >= 0.0f) {
+            Rect bounds = getBounds();
+            if (this.i > 0.0f) {
+                float width = bounds.width() / 84.0f;
+                canvas.save();
+                canvas.translate(bounds.left, bounds.top);
+                canvas.scale(width, bounds.height() / 84.0f);
+                Paint paint = this.a;
+                paint.setColor(-16777216);
+                paint.setAlpha((int) (this.h * 0.35f * this.i));
+                Bitmap bitmap = l;
+                int[] iArr = n;
+                canvas.drawBitmap(bitmap, iArr[0], (gl.M(1.0f) / width) + iArr[1], paint);
+                paint.setAlpha((int) (this.h * 0.55f * this.i));
+                Bitmap bitmap2 = m;
+                int[] iArr2 = o;
+                canvas.drawBitmap(bitmap2, iArr2[0], iArr2[1], paint);
+                canvas.restore();
+            }
+            Drawable drawable = this.d;
+            drawable.setBounds(bounds);
+            drawable.setAlpha(this.h);
+            drawable.draw(canvas);
         }
+    }
+
+    @Override
+    public final int getIntrinsicHeight() {
+        return this.c;
+    }
+
+    @Override
+    public final int getIntrinsicWidth() {
+        return this.b;
+    }
+
+    @Override
+    public final int getOpacity() {
+        return -3;
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+        this.h = i;
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

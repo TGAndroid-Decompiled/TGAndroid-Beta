@@ -2,150 +2,219 @@ package defpackage;
 
 import android.os.Parcel;
 import android.os.Parcelable;
-import android.text.TextUtils;
-import j$.util.DesugarCollections;
-import java.util.ArrayList;
+import com.google.android.gms.cast.MediaInfo;
 import java.util.Arrays;
-import java.util.List;
-import java.util.regex.Pattern;
 import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 public final class ix6 extends c4 {
-    public static final Parcelable.Creator<ix6> CREATOR = new rqd((byte) 14);
-    public String a;
-    public String b;
-    public int c;
-    public String d;
-    public hx6 e;
-    public int f;
-    public ArrayList h;
-    public int n;
-    public long r;
-    public boolean s;
+    public static final Parcelable.Creator<ix6> CREATOR = new sqd((byte) 15);
+    public MediaInfo a;
+    public int b;
+    public boolean c;
+    public double d;
+    public double e;
+    public double f;
+    public long[] h;
+    public String n;
+    public JSONObject r;
 
-    public final JSONObject b() {
+    public ix6(MediaInfo mediaInfo, int i, boolean z, double d, double d2, double d3, long[] jArr, String str) {
+        this.a = mediaInfo;
+        this.b = i;
+        this.c = z;
+        this.d = d;
+        this.e = d2;
+        this.f = d3;
+        this.h = jArr;
+        this.n = str;
+        if (str != null) {
+            try {
+                this.r = new JSONObject(this.n);
+                return;
+            } catch (JSONException unused) {
+                this.r = null;
+                this.n = null;
+                return;
+            }
+        }
+        this.r = null;
+    }
+
+    public final boolean b(JSONObject jSONObject) {
+        boolean z;
+        long[] jArr;
+        boolean z2;
+        int i;
+        boolean z3 = false;
+        if (jSONObject.has("media")) {
+            this.a = new MediaInfo(jSONObject.getJSONObject("media"));
+            z = true;
+        } else {
+            z = false;
+        }
+        if (jSONObject.has("itemId") && this.b != (i = jSONObject.getInt("itemId"))) {
+            this.b = i;
+            z = true;
+        }
+        if (jSONObject.has("autoplay") && this.c != (z2 = jSONObject.getBoolean("autoplay"))) {
+            this.c = z2;
+            z = true;
+        }
+        double optDouble = jSONObject.optDouble("startTime");
+        if (Double.isNaN(optDouble) != Double.isNaN(this.d) || (!Double.isNaN(optDouble) && Math.abs(optDouble - this.d) > 1.0E-7d)) {
+            this.d = optDouble;
+            z = true;
+        }
+        if (jSONObject.has("playbackDuration")) {
+            double d = jSONObject.getDouble("playbackDuration");
+            if (Math.abs(d - this.e) > 1.0E-7d) {
+                this.e = d;
+                z = true;
+            }
+        }
+        if (jSONObject.has("preloadTime")) {
+            double d2 = jSONObject.getDouble("preloadTime");
+            if (Math.abs(d2 - this.f) > 1.0E-7d) {
+                this.f = d2;
+                z = true;
+            }
+        }
+        if (jSONObject.has("activeTrackIds")) {
+            JSONArray jSONArray = jSONObject.getJSONArray("activeTrackIds");
+            int length = jSONArray.length();
+            jArr = new long[length];
+            for (int i2 = 0; i2 < length; i2++) {
+                jArr[i2] = jSONArray.getLong(i2);
+            }
+            long[] jArr2 = this.h;
+            if (jArr2 != null && jArr2.length == length) {
+                for (int i3 = 0; i3 < length; i3++) {
+                    if (this.h[i3] == jArr[i3]) {
+                    }
+                }
+            }
+            z3 = true;
+            break;
+        } else {
+            jArr = null;
+        }
+        if (z3) {
+            this.h = jArr;
+            z = true;
+        }
+        if (jSONObject.has("customData")) {
+            this.r = jSONObject.getJSONObject("customData");
+            return true;
+        }
+        return z;
+    }
+
+    public final JSONObject c() {
         JSONObject jSONObject = new JSONObject();
         try {
-            if (!TextUtils.isEmpty(this.a)) {
-                jSONObject.put("id", this.a);
+            MediaInfo mediaInfo = this.a;
+            if (mediaInfo != null) {
+                jSONObject.put("media", mediaInfo.b());
             }
-            if (!TextUtils.isEmpty(this.b)) {
-                jSONObject.put("entity", this.b);
+            int i = this.b;
+            if (i != 0) {
+                jSONObject.put("itemId", i);
             }
-            switch (this.c) {
-                case 1:
-                    jSONObject.put("queueType", "ALBUM");
-                    break;
-                case 2:
-                    jSONObject.put("queueType", "PLAYLIST");
-                    break;
-                case 3:
-                    jSONObject.put("queueType", "AUDIOBOOK");
-                    break;
-                case 4:
-                    jSONObject.put("queueType", "RADIO_STATION");
-                    break;
-                case 5:
-                    jSONObject.put("queueType", "PODCAST_SERIES");
-                    break;
-                case 6:
-                    jSONObject.put("queueType", "TV_SERIES");
-                    break;
-                case 7:
-                    jSONObject.put("queueType", "VIDEO_PLAYLIST");
-                    break;
-                case 8:
-                    jSONObject.put("queueType", "LIVE_TV");
-                    break;
-                case 9:
-                    jSONObject.put("queueType", "MOVIE");
-                    break;
+            jSONObject.put("autoplay", this.c);
+            if (!Double.isNaN(this.d)) {
+                jSONObject.put("startTime", this.d);
             }
-            if (!TextUtils.isEmpty(this.d)) {
-                jSONObject.put("name", this.d);
+            double d = this.e;
+            if (d != Double.POSITIVE_INFINITY) {
+                jSONObject.put("playbackDuration", d);
             }
-            hx6 hx6Var = this.e;
-            if (hx6Var != null) {
-                jSONObject.put("containerMetadata", hx6Var.b());
-            }
-            String b = fze.b(Integer.valueOf(this.f));
-            if (b != null) {
-                jSONObject.put("repeatMode", b);
-            }
-            ArrayList arrayList = this.h;
-            if (arrayList != null && !arrayList.isEmpty()) {
+            jSONObject.put("preloadTime", this.f);
+            if (this.h != null) {
                 JSONArray jSONArray = new JSONArray();
-                ArrayList arrayList2 = this.h;
-                int size = arrayList2.size();
-                int i = 0;
-                while (i < size) {
-                    Object obj = arrayList2.get(i);
-                    i++;
-                    jSONArray.put(((jx6) obj).c());
+                for (long j : this.h) {
+                    jSONArray.put(j);
                 }
-                jSONObject.put("items", jSONArray);
+                jSONObject.put("activeTrackIds", jSONArray);
             }
-            jSONObject.put("startIndex", this.n);
-            long j = this.r;
-            if (j != -1) {
-                Pattern pattern = ee1.a;
-                jSONObject.put("startTime", j / 1000.0d);
+            JSONObject jSONObject2 = this.r;
+            if (jSONObject2 != null) {
+                jSONObject.put("customData", jSONObject2);
             }
-            jSONObject.put("shuffle", this.s);
         } catch (JSONException unused) {
         }
         return jSONObject;
     }
 
     public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj instanceof ix6) {
-                ix6 ix6Var = (ix6) obj;
-                if (TextUtils.equals(this.a, ix6Var.a) && TextUtils.equals(this.b, ix6Var.b) && this.c == ix6Var.c && TextUtils.equals(this.d, ix6Var.d) && r0f.a(this.e, ix6Var.e) && this.f == ix6Var.f && r0f.a(this.h, ix6Var.h) && this.n == ix6Var.n && this.r == ix6Var.r && this.s == ix6Var.s) {
-                    return true;
-                }
-                return false;
-            }
+        boolean z;
+        boolean z2;
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof ix6)) {
             return false;
         }
-        return true;
+        ix6 ix6Var = (ix6) obj;
+        JSONObject jSONObject = this.r;
+        if (jSONObject != null) {
+            z = false;
+        } else {
+            z = true;
+        }
+        JSONObject jSONObject2 = ix6Var.r;
+        if (jSONObject2 != null) {
+            z2 = false;
+        } else {
+            z2 = true;
+        }
+        if (z != z2) {
+            return false;
+        }
+        if ((jSONObject == null || jSONObject2 == null || b06.a(jSONObject, jSONObject2)) && ee1.d(this.a, ix6Var.a) && this.b == ix6Var.b && this.c == ix6Var.c && (((Double.isNaN(this.d) && Double.isNaN(ix6Var.d)) || this.d == ix6Var.d) && this.e == ix6Var.e && this.f == ix6Var.f && Arrays.equals(this.h, ix6Var.h))) {
+            return true;
+        }
+        return false;
     }
 
     public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b, Integer.valueOf(this.c), this.d, this.e, Integer.valueOf(this.f), this.h, Integer.valueOf(this.n), Long.valueOf(this.r), Boolean.valueOf(this.s)});
+        return Arrays.hashCode(new Object[]{this.a, Integer.valueOf(this.b), Boolean.valueOf(this.c), Double.valueOf(this.d), Double.valueOf(this.e), Double.valueOf(this.f), Integer.valueOf(Arrays.hashCode(this.h)), String.valueOf(this.r)});
     }
 
     @Override
     public final void writeToParcel(Parcel parcel, int i) {
-        List unmodifiableList;
-        int r = x3f.r(parcel, 20293);
-        x3f.l(parcel, 2, this.a);
-        x3f.l(parcel, 3, this.b);
-        int i2 = this.c;
-        x3f.q(parcel, 4, 4);
-        parcel.writeInt(i2);
-        x3f.l(parcel, 5, this.d);
-        x3f.k(parcel, 6, this.e, i);
-        int i3 = this.f;
-        x3f.q(parcel, 7, 4);
-        parcel.writeInt(i3);
-        ArrayList arrayList = this.h;
-        if (arrayList == null) {
-            unmodifiableList = null;
+        String jSONObject;
+        JSONObject jSONObject2 = this.r;
+        if (jSONObject2 == null) {
+            jSONObject = null;
         } else {
-            unmodifiableList = DesugarCollections.unmodifiableList(arrayList);
+            jSONObject = jSONObject2.toString();
         }
-        x3f.p(parcel, 8, unmodifiableList);
-        int i4 = this.n;
-        x3f.q(parcel, 9, 4);
-        parcel.writeInt(i4);
-        long j = this.r;
-        x3f.q(parcel, 10, 8);
-        parcel.writeLong(j);
-        boolean z = this.s;
-        x3f.q(parcel, 11, 4);
+        this.n = jSONObject;
+        int r = y3f.r(parcel, 20293);
+        y3f.k(parcel, 2, this.a, i);
+        int i2 = this.b;
+        y3f.q(parcel, 3, 4);
+        parcel.writeInt(i2);
+        boolean z = this.c;
+        y3f.q(parcel, 4, 4);
         parcel.writeInt(z ? 1 : 0);
-        x3f.s(parcel, r);
+        double d = this.d;
+        y3f.q(parcel, 5, 8);
+        parcel.writeDouble(d);
+        double d2 = this.e;
+        y3f.q(parcel, 6, 8);
+        parcel.writeDouble(d2);
+        double d3 = this.f;
+        y3f.q(parcel, 7, 8);
+        parcel.writeDouble(d3);
+        y3f.j(parcel, 8, this.h);
+        y3f.l(parcel, 9, this.n);
+        y3f.s(parcel, r);
+    }
+
+    public ix6(JSONObject jSONObject) {
+        this(null, 0, true, Double.NaN, Double.POSITIVE_INFINITY, 0.0d, null, null);
+        b(jSONObject);
     }
 }

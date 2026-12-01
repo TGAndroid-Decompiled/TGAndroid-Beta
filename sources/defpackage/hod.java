@@ -1,29 +1,14 @@
 package defpackage;
+public abstract class hod {
+    public static final ga4 a;
+    public static final ga4[] b;
 
-import java.util.AbstractMap;
-public final class hod extends lkd {
-    public final mod h;
-
-    public hod(mod modVar) {
-        super((byte) 0);
-        this.h = modVar;
-    }
-
-    @Override
-    public final Object get(int i) {
-        mod modVar = this.h;
-        zcf.a(i, modVar.r ? 1 : 0);
-        Object[] objArr = modVar.n;
-        int i2 = i << 1;
-        Object obj = objArr[i2];
-        obj.getClass();
-        Object obj2 = objArr[i2 + 1];
-        obj2.getClass();
-        return new AbstractMap.SimpleImmutableEntry(obj, obj2);
-    }
-
-    @Override
-    public final int size() {
-        return this.h.r ? 1 : 0;
+    static {
+        ga4 ga4Var = new ga4("fpnv_exchange_credential_response_for_phone_number_api", -1, 1L, true);
+        ga4 ga4Var2 = new ga4("fpnv_get_consent_screen_intent", -1, 1L, true);
+        ga4 ga4Var3 = new ga4("fpnv_get_digital_credential_payload_api", -1, 1L, true);
+        ga4 ga4Var4 = new ga4("fpnv_get_verification_support_info", -1, 1L, true);
+        a = ga4Var4;
+        b = new ga4[]{ga4Var, ga4Var2, ga4Var3, ga4Var4, new ga4("fpnv_test_sessions", -1, 1L, true), new ga4("fpnv_verify_phone_number", -1, 1L, true)};
     }
 }

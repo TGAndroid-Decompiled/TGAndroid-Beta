@@ -1,56 +1,80 @@
 package defpackage;
-public final class bec extends cz9 {
-    public final ThreadLocal f;
-    private volatile boolean threadLocalIsSet;
 
-    public bec(defpackage.dy2 r3, defpackage.qy2 r4) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.bec.<init>(dy2, qy2):void");
+import android.app.Activity;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
+import android.widget.TextView;
+public final class bec extends TextView {
+    public boolean a;
+    public final lm b;
+    public fj2 c;
+
+    public bec(Activity activity) {
+        super(activity);
+        this.b = new lm(this, 0L, 350L, q53.h);
     }
 
-    public final boolean S() {
-        boolean z;
-        if (this.threadLocalIsSet && this.f.get() == null) {
-            z = true;
-        } else {
-            z = false;
+    public final void a(boolean z, boolean z2) {
+        this.a = z;
+        boolean z3 = true;
+        if (!z2) {
+            this.b.f(z, true);
         }
-        this.f.remove();
-        return !z;
-    }
-
-    public final void T(qy2 qy2Var, Object obj) {
-        this.threadLocalIsSet = true;
-        this.f.set(new z18(qy2Var, obj));
+        if (!isPressed() && !z) {
+            z3 = false;
+        }
+        super.setPressed(z3);
+        invalidate();
     }
 
     @Override
-    public final void g(Object obj) {
-        if (this.threadLocalIsSet) {
-            z18 z18Var = (z18) this.f.get();
-            if (z18Var != null) {
-                wnd.a((qy2) z18Var.a, z18Var.b);
+    public final void onDraw(Canvas canvas) {
+        Canvas canvas2;
+        float d = this.b.d(this.a);
+        if (d > 0.0f) {
+            if (d < 1.0f) {
+                canvas2 = canvas;
+                canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), (int) ((1.0f - d) * 255.0f), 31);
+                float f = 1.0f - (0.2f * d);
+                canvas2.scale(f, f, getWidth() / 2.0f, getHeight() / 2.0f);
+                canvas2.translate(0.0f, gl.M(-12.0f) * d);
+                super.onDraw(canvas2);
+                canvas2.restore();
+            } else {
+                canvas2 = canvas;
             }
-            this.f.remove();
-        }
-        Object a = m4e.a(obj);
-        dy2 dy2Var = this.e;
-        qy2 context = dy2Var.getContext();
-        bec becVar = null;
-        Object c = wnd.c(context, null);
-        if (c != wnd.a) {
-            becVar = pje.c(dy2Var, context, c);
-        }
-        try {
-            this.e.resumeWith(a);
-            if (becVar != null && !becVar.S()) {
-                return;
+            if (this.c == null) {
+                fj2 fj2Var = new fj2(gl.M(16.0f), gl.M(2.0f), getCurrentTextColor());
+                this.c = fj2Var;
+                fj2Var.setCallback(this);
             }
-            wnd.a(context, c);
-        } catch (Throwable th) {
-            if (becVar == null || becVar.S()) {
-                wnd.a(context, c);
-            }
-            throw th;
+            this.c.b(getCurrentTextColor());
+            float f2 = 1.0f - d;
+            this.c.setBounds(getWidth() / 2, (getHeight() / 2) + ((int) (gl.M(12.0f) * f2)), getWidth() / 2, (getHeight() / 2) + ((int) (f2 * gl.M(12.0f))));
+            this.c.setAlpha((int) (d * 255.0f));
+            this.c.draw(canvas2);
+            invalidate();
+            return;
         }
+        super.onDraw(canvas);
+    }
+
+    @Override
+    public final void setPressed(boolean z) {
+        boolean z2;
+        if (!z && !this.a) {
+            z2 = false;
+        } else {
+            z2 = true;
+        }
+        super.setPressed(z2);
+    }
+
+    @Override
+    public final boolean verifyDrawable(Drawable drawable) {
+        if (this.c != drawable && !super.verifyDrawable(drawable)) {
+            return false;
+        }
+        return true;
     }
 }

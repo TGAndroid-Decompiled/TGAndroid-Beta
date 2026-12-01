@@ -1,24 +1,17 @@
 package defpackage;
+public final class d5e implements hv7 {
+    public static final d5e a = new Object();
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import com.google.android.gms.wearable.ConnectionConfiguration;
-public final class d5e extends c4 {
-    public static final Parcelable.Creator<d5e> CREATOR = new zzd((byte) 22);
-    public final int a;
-    public final ConnectionConfiguration[] b;
-
-    public d5e(int i, ConnectionConfiguration[] connectionConfigurationArr) {
-        this.a = i;
-        this.b = connectionConfigurationArr;
+    static {
+        psb.z(psb.q(rsd.class, psb.u(psb.q(rsd.class, psb.u(psb.q(rsd.class, new lqd(1)), 2)), 3)));
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = x3f.r(parcel, 20293);
-        x3f.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        x3f.o(parcel, 3, this.b, i);
-        x3f.s(parcel, r);
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            iv7 iv7Var = (iv7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

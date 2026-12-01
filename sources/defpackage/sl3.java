@@ -3,7 +3,7 @@ package defpackage;
 import android.app.Activity;
 import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
-public abstract class sl3 extends oec {
+public abstract class sl3 extends qec {
     public final int Q;
     public final int R;
     public final ArrayList S;
@@ -21,16 +21,16 @@ public abstract class sl3 extends oec {
     public String e0;
     public final ie3 f0;
 
-    public sl3(tb9 tb9Var, Activity activity, int i, int i2) {
-        super(tb9Var, activity, i, 0, false, null, null);
+    public sl3(ub9 ub9Var, Activity activity, int i, int i2) {
+        super(ub9Var, activity, i, 0, false, null, null);
         this.S = new ArrayList();
         this.T = new ArrayList();
         this.U = new ArrayList();
         this.V = new ArrayList();
         this.Y = new ArrayList();
-        d2a d2aVar = (d2a) this;
-        this.f0 = new ie3(d2aVar, (byte) 12);
-        this.w = new o92(d2aVar, (byte) 20);
+        e2a e2aVar = (e2a) this;
+        this.f0 = new ie3(e2aVar, (byte) 12);
+        this.w = new o92(e2aVar, (byte) 20);
         this.Q = i;
         this.R = i2;
         O(false);

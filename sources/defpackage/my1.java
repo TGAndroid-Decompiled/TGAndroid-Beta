@@ -86,13 +86,13 @@ public final class my1 implements TextWatcher {
                 } else {
                     z6 = false;
                 }
-                chatActivityEnterView.d2(z6);
+                chatActivityEnterView.e2(z6);
                 if (chatActivityEnterView.U > 2 && charSequence != null && !TextUtils.isEmpty(charSequence.toString().trim())) {
                     z7 = true;
                 } else {
                     z7 = false;
                 }
-                chatActivityEnterView.k2(z7);
+                chatActivityEnterView.l2(z7);
             } else {
                 this.e = false;
             }
@@ -128,7 +128,7 @@ public final class my1 implements TextWatcher {
                     mz1Var2.j1();
                 }
             }
-            chatActivityEnterView.J2();
+            chatActivityEnterView.K2();
         }
     }
 }

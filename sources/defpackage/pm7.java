@@ -15,8 +15,8 @@ public final class pm7 extends FileObserver {
 
     @Override
     public final void onEvent(int i, String str) {
-        for (tt4 tt4Var : this.a) {
-            tt4Var.invoke(str);
+        for (st4 st4Var : this.a) {
+            st4Var.invoke(str);
         }
     }
 }

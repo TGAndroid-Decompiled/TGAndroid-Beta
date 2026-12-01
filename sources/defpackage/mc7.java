@@ -3,7 +3,7 @@ package defpackage;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_bots;
-public final class mc7 implements shc {
+public final class mc7 implements vhc {
     public final byte a = 1;
     public final fg7 b;
     public final int c;
@@ -12,13 +12,13 @@ public final class mc7 implements shc {
     public final TLObject f;
     public final Runnable g;
 
-    public mc7(fg7 fg7Var, TLRPC.TL_messages_invitedUsers tL_messages_invitedUsers, int[] iArr, int i, TLRPC.Chat chat, pa8 pa8Var) {
+    public mc7(fg7 fg7Var, TLRPC.TL_messages_invitedUsers tL_messages_invitedUsers, int[] iArr, int i, TLRPC.Chat chat, la8 la8Var) {
         this.b = fg7Var;
         this.d = tL_messages_invitedUsers;
         this.e = iArr;
         this.c = i;
         this.f = chat;
-        this.g = pa8Var;
+        this.g = la8Var;
     }
 
     @Override
@@ -60,7 +60,7 @@ public final class mc7 implements shc {
                 TLRPC.TL_messages_invitedUsers tL_messages_invitedUsers = (TLRPC.TL_messages_invitedUsers) obj3;
                 int[] iArr = (int[]) obj2;
                 TLRPC.Chat chat = (TLRPC.Chat) tLObject;
-                pa8 pa8Var = (pa8) runnable;
+                la8 la8Var = (la8) runnable;
                 TLRPC.TL_messages_invitedUsers tL_messages_invitedUsers2 = (TLRPC.TL_messages_invitedUsers) obj;
                 fg7Var.getClass();
                 if (tL_messages_invitedUsers2 != null) {
@@ -70,10 +70,10 @@ public final class mc7 implements shc {
                 iArr[0] = i2;
                 if (i2 >= i) {
                     if (!tL_messages_invitedUsers.missing_invitees.isEmpty()) {
-                        gl.d3(new hv6(fg7Var, chat, tL_messages_invitedUsers, (byte) 2));
+                        gl.d3(new gv6(fg7Var, chat, tL_messages_invitedUsers, (byte) 2));
                     }
-                    if (pa8Var != null) {
-                        pa8Var.run();
+                    if (la8Var != null) {
+                        la8Var.run();
                         return;
                     }
                     return;

@@ -1,20 +1,19 @@
 package defpackage;
+public final class w6f {
+    public static final oh6 k = new oh6("ApplicationAnalyticsSession", null);
+    public static long l = System.currentTimeMillis();
+    public final bhd a;
+    public String b;
+    public String c;
+    public long d = l;
+    public int e = 1;
+    public String f;
+    public int g;
+    public String h;
+    public boolean i;
+    public int j;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class w6f extends c4 {
-    public static final Parcelable.Creator<w6f> CREATOR = new kaf((byte) 3);
-    public final int a;
-
-    public w6f(int i) {
-        this.a = i;
-    }
-
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = x3f.r(parcel, 20293);
-        x3f.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        x3f.s(parcel, r);
+    public w6f(bhd bhdVar) {
+        this.a = bhdVar;
     }
 }

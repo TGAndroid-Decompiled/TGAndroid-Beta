@@ -1,27 +1,27 @@
 package defpackage;
-public final class jha implements Runnable {
-    public final byte a;
-    public final kha b;
 
-    public jha(kha khaVar, byte b) {
-        this.a = b;
-        this.b = khaVar;
+import android.app.Activity;
+import android.content.Context;
+import org.telegram.messenger.a;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+public final class jha extends e {
+    @Override
+    public final Context getContext() {
+        return gl.X(LaunchActivity.H1);
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        kha khaVar = this.b;
-        switch (b) {
-            case 0:
-                if (khaVar.x) {
-                    khaVar.d();
-                    return;
-                }
-                return;
-            default:
-                khaVar.invalidateSelf();
-                return;
+    public final int getCurrentAccount() {
+        return this.currentAccount;
+    }
+
+    @Override
+    public final Activity getParentActivity() {
+        Activity X = gl.X(a.b);
+        if (X == null) {
+            return LaunchActivity.H1;
         }
+        return X;
     }
 }

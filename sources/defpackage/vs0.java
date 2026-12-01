@@ -12,7 +12,7 @@ public final class vs0 extends yk3 {
     }
 
     @Override
-    public final boolean d3() {
+    public final boolean e3() {
         return true;
     }
 

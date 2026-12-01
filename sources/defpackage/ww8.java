@@ -1,56 +1,126 @@
 package defpackage;
 
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.SerializedData;
-public final class ww8 {
-    public final String a;
-    public final Runnable b;
-    public final String c;
-    public final String[] d;
-    public final int e;
-    public final short f;
-    public int g;
-    public String h;
+import java.util.ArrayList;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.DataAutoDownloadActivity;
+import org.telegram.ui.DataSettingsActivity;
+import org.telegram.ui.NotificationsCustomSettingsActivity;
+import org.telegram.ui.PremiumPreviewFragment;
+import org.telegram.ui.ProxyListActivity;
+import org.telegram.ui.ThemeActivity;
+public final class ww8 implements Runnable {
+    public final byte a;
+    public final e b;
 
-    public ww8(int i, String str, String str2, String str3, String str4, int i2, Runnable runnable) {
-        this.f = i;
-        this.a = str;
-        this.c = str2;
-        this.b = runnable;
-        this.e = i2;
-        if (str3 != null) {
-            if (str4 != null) {
-                this.d = new String[]{str3, str4};
-            } else {
-                this.d = new String[]{str3};
-            }
+    public ww8(e eVar, byte b) {
+        this.a = b;
+        this.b = eVar;
+    }
+
+    @Override
+    public final void run() {
+        byte b = this.a;
+        e eVar = this.b;
+        switch (b) {
+            case 0:
+                eVar.presentFragment(new l71());
+                return;
+            case 1:
+                eVar.presentFragment(new l71());
+                return;
+            case 2:
+                eVar.presentFragment(new ga3());
+                return;
+            case 3:
+                eVar.presentFragment(new NotificationsCustomSettingsActivity(1, new ArrayList(), null, true));
+                return;
+            case 4:
+                eVar.presentFragment(new DataSettingsActivity());
+                return;
+            case 5:
+                eVar.presentFragment(new DataAutoDownloadActivity(0));
+                return;
+            case 6:
+                eVar.presentFragment(new DataAutoDownloadActivity(1));
+                return;
+            case 7:
+                eVar.presentFragment(new DataAutoDownloadActivity(2));
+                return;
+            case 8:
+                eVar.presentFragment(new DataSettingsActivity());
+                return;
+            case 9:
+                eVar.presentFragment(new DataSettingsActivity());
+                return;
+            case 10:
+                op8 op8Var = new op8(eVar, 3, false);
+                op8Var.A0();
+                eVar.showDialog(op8Var);
+                return;
+            case 11:
+                eVar.presentFragment(new DataSettingsActivity());
+                return;
+            case 12:
+                eVar.presentFragment(new DataSettingsActivity());
+                return;
+            case 13:
+                eVar.presentFragment(new DataSettingsActivity());
+                return;
+            case 14:
+                eVar.presentFragment(new DataSettingsActivity());
+                return;
+            case 15:
+                eVar.presentFragment(new NotificationsCustomSettingsActivity(0, new ArrayList(), null, true));
+                return;
+            case 16:
+                eVar.presentFragment(new ProxyListActivity());
+                return;
+            case 17:
+                eVar.presentFragment(new DataSettingsActivity());
+                return;
+            case 18:
+                eVar.presentFragment(new DataSettingsActivity());
+                return;
+            case 19:
+                eVar.presentFragment(new DataSettingsActivity());
+                return;
+            case 20:
+                eVar.presentFragment(new DataSettingsActivity());
+                return;
+            case 21:
+                op8 op8Var2 = new op8(eVar, 4, false);
+                op8Var2.A0();
+                eVar.showDialog(op8Var2);
+                return;
+            case 22:
+                eVar.presentFragment(new dwc());
+                return;
+            case 23:
+                dwc.N0(eVar.getContext(), eVar.getResourceProvider());
+                return;
+            case 24:
+                ij.q0(7, null, eVar);
+                return;
+            case 25:
+                ij.q0(8, null, eVar);
+                return;
+            case 26:
+                ThemeActivity themeActivity = new ThemeActivity(0);
+                themeActivity.V0 = true;
+                eVar.presentFragment(themeActivity);
+                return;
+            case 27:
+                nm9.n(1, eVar);
+                return;
+            case 28:
+                eVar.presentFragment(new PremiumPreviewFragment(0, "summarize_limit"));
+                return;
+            default:
+                if (p31.a(eVar)) {
+                    p31.b0(eVar).I(2131623990, ue6.M0(2131742791, null), ue6.M0(2131742790, null)).j();
+                    return;
+                }
+                return;
         }
-    }
-
-    public final boolean equals(Object obj) {
-        if ((obj instanceof ww8) && this.f == ((ww8) obj).f) {
-            return true;
-        }
-        return false;
-    }
-
-    public final String toString() {
-        SerializedData serializedData = new SerializedData();
-        serializedData.writeInt32(this.g);
-        serializedData.writeInt32(1);
-        serializedData.writeInt32(this.f);
-        return Utilities.f(serializedData.toByteArray());
-    }
-
-    public ww8(int i, String str, String str2, int i2, Runnable runnable) {
-        this(i, str, null, str2, null, i2, runnable);
-    }
-
-    public ww8(int i, String str, String str2, String str3, int i2, Runnable runnable) {
-        this(i, str, str2, str3, null, i2, runnable);
-    }
-
-    public ww8(int i, String str, int i2, Runnable runnable) {
-        this(i, str, null, null, null, i2, runnable);
     }
 }

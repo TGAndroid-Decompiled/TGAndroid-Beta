@@ -1,34 +1,17 @@
 package defpackage;
 
-import java.io.InputStream;
-public abstract class dm5 extends r00 {
-    public static String b(int i, int i2, byte[] bArr) {
-        try {
-            String str = new String(bArr, i, i2, "ISO-8859-1");
-            int indexOf = str.indexOf(0);
-            if (indexOf < 0) {
-                return str;
-            }
-            return str.substring(0, indexOf);
-        } catch (Exception unused) {
-            return "";
-        }
-    }
+import java.nio.charset.Charset;
+public enum dm5 {
+    ISO_8859_1(Charset.forName("ISO-8859-1"), 1),
+    UTF_16(Charset.forName("UTF-16"), 2),
+    UTF_16BE(Charset.forName("UTF-16BE"), 2),
+    UTF_8(Charset.forName("UTF-8"), 1);
+    
+    public final Charset a;
+    public final byte b;
 
-    public static boolean c(InputStream inputStream) {
-        boolean z;
-        inputStream.mark(3);
-        try {
-            if (inputStream.read() == 84 && inputStream.read() == 65) {
-                if (inputStream.read() == 71) {
-                    z = true;
-                    return z;
-                }
-            }
-            z = false;
-            return z;
-        } finally {
-            inputStream.reset();
-        }
+    dm5(Charset charset, int i) {
+        this.a = charset;
+        this.b = i;
     }
 }

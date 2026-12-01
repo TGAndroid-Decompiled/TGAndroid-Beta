@@ -1,15 +1,15 @@
 package defpackage;
+public final class g4d implements Runnable {
+    public final byte a;
+    public final Object b;
 
-import java.net.Socket;
-public final class g4d {
-    public final int a;
-    public final Socket b;
-    public long c = 4194304;
-    public long d = 4194304;
-    public boolean e;
+    public g4d(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
+    }
 
-    public g4d(int i, Socket socket) {
-        this.a = i;
-        this.b = socket;
+    @Override
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.g4d.run():void");
     }
 }

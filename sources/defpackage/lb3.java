@@ -18,12 +18,12 @@ public final class lb3 {
         this.a = applicationContext;
     }
 
-    public final v00 a(a00 a00Var, kq4 kq4Var) {
+    public final v00 a(a00 a00Var, jq4 jq4Var) {
         Boolean bool;
         boolean booleanValue;
         boolean z;
-        kq4Var.getClass();
-        int i = kq4Var.P;
+        jq4Var.getClass();
+        int i = jq4Var.P;
         a00Var.getClass();
         int i2 = Build.VERSION.SDK_INT;
         if (i2 >= 29 && i != -1) {
@@ -48,13 +48,13 @@ public final class lb3 {
                 }
                 booleanValue = bool.booleanValue();
             }
-            String str = kq4Var.t;
+            String str = jq4Var.t;
             str.getClass();
-            int c = pj7.c(str, kq4Var.l);
-            if (c != 0 && i2 >= jhc.s(c)) {
-                int i3 = kq4Var.O;
+            int c = pj7.c(str, jq4Var.l);
+            if (c != 0 && i2 >= mhc.s(c)) {
+                int i3 = jq4Var.O;
                 if (i3 == -1) {
-                    i3 = jhc.t(kq4Var.N);
+                    i3 = mhc.t(jq4Var.N);
                 }
                 if (i3 == 0) {
                     return v00.d;

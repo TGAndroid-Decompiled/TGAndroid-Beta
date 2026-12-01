@@ -19,10 +19,10 @@ import org.json.JSONException;
 import org.json.JSONObject;
 public final class cj7 {
     public static final Charset b = Charset.forName("UTF-8");
-    public final ef4 a;
+    public final df4 a;
 
-    public cj7(ef4 ef4Var) {
-        this.a = ef4Var;
+    public cj7(df4 df4Var) {
+        this.a = df4Var;
     }
 
     public static HashMap a(String str) {
@@ -46,7 +46,7 @@ public final class cj7 {
         for (int i = 0; i < jSONArray.length(); i++) {
             String string = jSONArray.getString(i);
             try {
-                arrayList.add(sr9.a(string));
+                arrayList.add(ur9.a(string));
             } catch (Exception e) {
                 Log.w("FirebaseCrashlytics", "Failed de-serializing rollouts state. " + string, e);
             }
@@ -59,7 +59,7 @@ public final class cj7 {
         JSONArray jSONArray = new JSONArray();
         for (int i = 0; i < list.size(); i++) {
             try {
-                jSONArray.put(new JSONObject(sr9.a.N(list.get(i))));
+                jSONArray.put(new JSONObject(ur9.a.N(list.get(i))));
             } catch (JSONException e) {
                 Log.w("FirebaseCrashlytics", "Exception parsing rollout assignment!", e);
             }
@@ -76,7 +76,7 @@ public final class cj7 {
 
     public static void g(File file, String str) {
         if (file.exists() && file.delete()) {
-            Log.i("FirebaseCrashlytics", of4.r("Deleted corrupt file: ", file.getAbsolutePath(), "\nReason: ", str), null);
+            Log.i("FirebaseCrashlytics", nf4.r("Deleted corrupt file: ", file.getAbsolutePath(), "\nReason: ", str), null);
         }
     }
 
@@ -84,11 +84,11 @@ public final class cj7 {
         File b2;
         FileInputStream fileInputStream;
         Exception e;
-        ef4 ef4Var = this.a;
+        df4 df4Var = this.a;
         if (z) {
-            b2 = ef4Var.b(str, "internal-keys");
+            b2 = df4Var.b(str, "internal-keys");
         } else {
-            b2 = ef4Var.b(str, "keys");
+            b2 = df4Var.b(str, "keys");
         }
         if (b2.exists() && b2.length() != 0) {
             FileInputStream fileInputStream2 = null;
@@ -183,11 +183,11 @@ public final class cj7 {
         File b2;
         BufferedWriter bufferedWriter;
         Exception e;
-        ef4 ef4Var = this.a;
+        df4 df4Var = this.a;
         if (z) {
-            b2 = ef4Var.b(str, "internal-keys");
+            b2 = df4Var.b(str, "internal-keys");
         } else {
-            b2 = ef4Var.b(str, "keys");
+            b2 = df4Var.b(str, "keys");
         }
         BufferedWriter bufferedWriter2 = null;
         try {

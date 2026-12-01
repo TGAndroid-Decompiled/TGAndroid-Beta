@@ -2,463 +2,133 @@ package defpackage;
 
 import android.graphics.Canvas;
 import android.graphics.Paint;
-import android.graphics.Point;
-import android.graphics.Rect;
-import android.view.MotionEvent;
+import android.graphics.RectF;
+import android.text.Spanned;
+import android.text.style.ReplacementSpan;
 import android.view.View;
-import java.util.ArrayList;
-import org.telegram.messenger.ImageReceiver;
 import org.telegram.tgnet.tl.TL_iv;
-public final class ap9 extends vo9 {
-    public static Paint e0;
-    public final boolean Z;
-    public final ArrayList a0;
-    public final int[] b0;
-    public final int c0;
-    public po9 d0;
+public final class ap9 extends ReplacementSpan {
+    public final yo9 a;
+    public final TL_iv.textButton b;
+    public final RectF c = new RectF();
+    public float d;
+    public boolean e;
+    public int f;
+    public View h;
 
-    public ap9(zp9 zp9Var, Rect rect, int i, TL_iv.pageBlockCollage pageblockcollage, boolean z) {
-        super(zp9Var, rect, i);
-        float f;
-        int i2;
+    public ap9(defpackage.bq9 r21, int r22, org.telegram.tgnet.tl.TL_iv.textButton r23, java.lang.Boolean r24) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ap9.<init>(bq9, int, org.telegram.tgnet.tl.TL_iv$textButton, java.lang.Boolean):void");
+    }
+
+    @Override
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        int i6;
         float f2;
-        int round;
-        float f3;
-        int round2;
-        int i3;
-        po9 po9Var;
-        this.a0 = new ArrayList();
-        this.Z = z;
-        int i4 = 0;
-        for (int i5 = 0; i5 < pageblockcollage.items.size(); i5++) {
-            TL_iv.PageBlock pageBlock = pageblockcollage.items.get(i5);
-            if (pageBlock instanceof TL_iv.pageBlockPhoto) {
-                po9Var = new po9(zp9Var, (TL_iv.pageBlockPhoto) pageBlock);
-            } else if (pageBlock instanceof TL_iv.pageBlockVideo) {
-                po9Var = new po9(zp9Var, (TL_iv.pageBlockVideo) pageBlock);
-            } else {
-                po9Var = null;
-            }
-            if (po9Var != null) {
-                this.a0.add(po9Var);
-            }
-        }
-        int i6 = this.c;
-        ArrayList arrayList = this.a0;
-        this.b0 = new int[arrayList.size()];
-        if (arrayList.isEmpty()) {
-            this.c0 = 0;
-            return;
-        }
-        int i7 = 1;
-        if (arrayList.size() == 1) {
-            po9 po9Var2 = (po9) arrayList.get(0);
-            float f4 = po9Var2.F;
-            f4 = f4 <= 0.0f ? 1.0f : f4;
-            int i8 = (int) (i6 / f4);
-            Point point = gl.q;
-            int max = (int) (Math.max(point.x, point.y) * 0.55f);
-            if (i8 > max) {
-                i6 = (int) (max * f4);
-                i8 = max;
-            }
-            po9Var2.m(0, 0, i6, i8);
-            this.b0[0] = 15;
-            this.c0 = i8;
-            return;
-        }
-        float[] fArr = new float[arrayList.size()];
-        for (int i9 = 0; i9 < arrayList.size(); i9++) {
-            fArr[i9] = ((po9) arrayList.get(i9)).F;
-        }
-        s77[] e = zp9.e(fArr);
-        int i10 = 0;
-        for (s77 s77Var : e) {
-            i10 = Math.max(i10, (int) s77Var.d);
-        }
-        int i11 = i10 + 1;
-        float[] fArr2 = new float[i11];
-        for (s77 s77Var2 : e) {
-            byte b = s77Var2.c;
-            if (b == s77Var2.d) {
-                fArr2[b] = Math.max(fArr2[b], s77Var2.f);
-            }
-        }
-        int length = e.length;
-        int i12 = 0;
-        while (i12 < length) {
-            s77 s77Var3 = e[i12];
-            int i13 = s77Var3.c;
-            byte b2 = s77Var3.d;
-            if (i13 != b2) {
-                int i14 = (b2 - i13) + i7;
-                float[] fArr3 = s77Var3.m;
-                if (fArr3 != null && fArr3.length == i14) {
-                    int i15 = 0;
-                    while (i15 < i14) {
-                        int i16 = s77Var3.c + i15;
-                        fArr2[i16] = Math.max(fArr2[i16], s77Var3.m[i15]);
-                        i15++;
-                        i7 = i7;
-                    }
-                } else {
-                    i3 = i7;
-                    float f5 = s77Var3.f / i14;
-                    while (i13 <= s77Var3.d) {
-                        fArr2[i13] = Math.max(fArr2[i13], f5);
-                        i13++;
-                    }
-                    i12++;
-                    i7 = i3;
-                }
-            }
-            i3 = i7;
-            i12++;
-            i7 = i3;
-        }
-        Point point2 = gl.q;
-        float max2 = Math.max(point2.x, point2.y) * 0.5f;
-        int[] iArr = new int[i10 + 2];
-        float f6 = 0.0f;
-        for (int i17 = 0; i17 <= i10; i17++) {
-            iArr[i17] = Math.round(f6 * max2);
-            f6 += fArr2[i17];
-        }
-        iArr[i11] = Math.round(f6 * max2);
-        if (this.a.C()) {
-            f = 3.0f;
+        yo9 yo9Var = this.a;
+        int i7 = yo9Var.a.s;
+        int i8 = 0;
+        if (i7 > 0 && this.f > 0) {
+            i6 = 1;
         } else {
-            f = 2.0f;
+            i6 = 0;
         }
-        int M = gl.M(f);
-        int i18 = 0;
-        while (i18 < e.length) {
-            s77 s77Var4 = e[i18];
-            int i19 = iArr[s77Var4.c];
-            int i20 = iArr[s77Var4.d + 1] - i19;
-            float f7 = 1000.0f;
-            if (s77Var4.j > 0) {
-                round = Math.round((i2 * i6) / 1000.0f);
-                f2 = 1000.0f;
-            } else {
-                int i21 = i4;
-                int i22 = i21;
-                while (i21 < e.length) {
-                    if (i21 == i18) {
-                        f3 = f7;
-                    } else {
-                        s77 s77Var5 = e[i21];
-                        f3 = f7;
-                        byte b3 = s77Var5.c;
-                        byte b4 = s77Var4.c;
-                        if (b3 <= b4 && s77Var5.d >= b4 && s77Var5.a < s77Var4.a) {
-                            i22 += s77Var5.e;
-                        }
-                    }
-                    i21++;
-                    f7 = f3;
+        if (i6 == 0 && i7 > 0 && (charSequence instanceof Spanned)) {
+            yp9[] yp9VarArr = (yp9[]) ((Spanned) charSequence).getSpans(i, i2, yp9.class);
+            int length = yp9VarArr.length;
+            int i9 = 0;
+            while (true) {
+                if (i9 >= length) {
+                    break;
+                } else if ((yp9VarArr[i9].b & 15) == 14) {
+                    i6 = 1;
+                    break;
+                } else {
+                    i9++;
                 }
-                f2 = f7;
-                round = Math.round((i22 * i6) / f2);
-            }
-            if ((s77Var4.l & 2) != 0) {
-                round2 = i6 - round;
-            } else {
-                round2 = Math.round((s77Var4.e * i6) / f2) - M;
-            }
-            if ((s77Var4.l & 8) == 0) {
-                i20 -= M;
-            }
-            ((po9) arrayList.get(i18)).m(round, i19, Math.max(0, round2), Math.max(0, i20));
-            this.b0[i18] = s77Var4.l;
-            i18++;
-            i4 = 0;
-        }
-        this.c0 = iArr[i11];
-    }
-
-    @Override
-    public final void C(int i, Rect rect) {
-        if (i >= 0) {
-            ArrayList arrayList = this.a0;
-            if (i < arrayList.size()) {
-                po9 po9Var = (po9) arrayList.get(i);
-                Rect rect2 = this.b;
-                int i2 = rect2.left + po9Var.G;
-                int i3 = ((int) this.P) + rect2.top + po9Var.H;
-                rect.set(i2, i3, po9Var.I + i2, po9Var.J + i3);
             }
         }
-    }
-
-    @Override
-    public final int D() {
-        return this.a0.size();
-    }
-
-    @Override
-    public final CharSequence F(int i) {
-        if (i >= 0) {
-            ArrayList arrayList = this.a0;
-            if (i < arrayList.size()) {
-                return ((po9) arrayList.get(i)).f();
-            }
-            return null;
+        if (i6 != 0) {
+            f2 = (i3 + i5) / 2.0f;
+        } else {
+            Paint.FontMetricsInt fontMetricsInt = paint.getFontMetricsInt();
+            f2 = ((fontMetricsInt.ascent + fontMetricsInt.descent) / 2.0f) + i4;
         }
-        return null;
-    }
-
-    @Override
-    public final int J() {
-        return this.c0;
-    }
-
-    @Override
-    public final int K() {
-        return L();
-    }
-
-    @Override
-    public final int L() {
-        Rect rect = this.b;
-        return rect.left + this.c + rect.right;
-    }
-
-    @Override
-    public final void U() {
-        ArrayList arrayList = this.a0;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            po9 po9Var = (po9) obj;
-            View view = this.Y;
-            po9Var.T = view;
-            ImageReceiver imageReceiver = po9Var.c;
-            imageReceiver.p0(view);
-            imageReceiver.I();
-            ImageReceiver imageReceiver2 = po9Var.d;
-            imageReceiver2.p0(view);
-            imageReceiver2.I();
-            po9Var.d(view);
-            po9Var.n(view, false);
+        canvas.save();
+        if (!yo9Var.s) {
+            i8 = gl.M(1.0f);
         }
+        int round = Math.round(f + i8);
+        int ceil = (int) Math.ceil((f2 - (yo9Var.d() / 2.0f)) + (i6 ^ 1));
+        float f3 = round;
+        float f4 = ceil;
+        this.c.set(f3, f4, round + yo9Var.e, yo9Var.d() + ceil);
+        canvas.translate(f3, f4);
+        yo9Var.b(canvas);
+        canvas.restore();
     }
 
     @Override
-    public final boolean V(int i, View view) {
-        if (i >= 0) {
-            ArrayList arrayList = this.a0;
-            if (i < arrayList.size()) {
-                return ((po9) arrayList.get(i)).j(view);
-            }
-            return false;
-        }
-        return false;
-    }
-
-    @Override
-    public final void W() {
-        ArrayList arrayList = this.a0;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            po9 po9Var = (po9) obj;
-            po9Var.c.K();
-            po9Var.d.K();
-            po9Var.e = null;
-            tr3.q(po9Var.a.a).v(po9Var);
-        }
-    }
-
-    @Override
-    public final void X(Canvas canvas) {
-        int i;
-        int i2;
-        float f;
-        int i3;
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
         boolean z;
-        boolean z2;
-        boolean z3;
-        boolean z4;
-        float f2;
-        int M;
+        int i3;
         int i4;
         int i5;
         int i6;
         int i7;
-        int i8;
-        int i9;
-        int i10;
-        ap9 ap9Var = this;
-        boolean z5 = true;
-        if (e0 == null) {
-            Paint paint = new Paint(1);
-            e0 = paint;
-            paint.setColor(251658240);
-        }
-        boolean S = ap9Var.S();
-        int M2 = gl.M(2.0f);
-        zp9 zp9Var = ap9Var.a;
-        if (!S && !zp9Var.C()) {
-            i = zp9Var.S - M2;
+        int i8 = 0;
+        if (this.e && fontMetricsInt != null) {
+            z = true;
         } else {
-            i = 0;
+            z = false;
         }
-        if (!S && !zp9Var.C()) {
-            i2 = zp9Var.T - M2;
+        if (z) {
+            i3 = fontMetricsInt.top;
+            i4 = fontMetricsInt.ascent;
+            i5 = fontMetricsInt.descent;
+            i6 = fontMetricsInt.bottom;
+            i7 = fontMetricsInt.leading;
         } else {
-            i2 = 0;
+            i3 = 0;
+            i4 = 0;
+            i5 = 0;
+            i6 = 0;
+            i7 = 0;
         }
-        int i11 = ap9Var.c;
-        if (i11 > 0 && (i > 0 || i2 > 0)) {
-            f = ((i11 + i) + i2) / i11;
-        } else {
-            f = 1.0f;
+        int M = gl.M(8.0f);
+        int M2 = gl.M(10.0f);
+        yo9 yo9Var = this.a;
+        if (fontMetricsInt != null && yo9Var.s) {
+            float f = this.d;
+            int i9 = (int) (((-M2) - M) * f);
+            fontMetricsInt.top = i9;
+            int i10 = (int) ((M2 - M) * f);
+            fontMetricsInt.bottom = i10;
+            fontMetricsInt.ascent = i9;
+            fontMetricsInt.descent = i10;
+            fontMetricsInt.leading = 0;
         }
-        int i12 = 0;
-        while (true) {
-            ArrayList arrayList = ap9Var.a0;
-            if (i12 < arrayList.size()) {
-                po9 po9Var = (po9) arrayList.get(i12);
-                int i13 = po9Var.G;
-                ImageReceiver imageReceiver = po9Var.c;
-                int round = Math.round(i13 * f) - i;
-                int round2 = Math.round(po9Var.I * f);
-                int[] iArr = ap9Var.b0;
-                if (iArr != null && i12 < iArr.length) {
-                    i3 = iArr[i12];
-                } else {
-                    i3 = 0;
-                }
-                if ((i3 & 4) != 0) {
-                    z = z5;
-                } else {
-                    z = false;
-                }
-                if ((i3 & 8) != 0) {
-                    z2 = z5;
-                } else {
-                    z2 = false;
-                }
-                if ((i3 & 1) != 0) {
-                    z3 = z5;
-                } else {
-                    z3 = false;
-                }
-                if ((i3 & 2) != 0) {
-                    z4 = z5;
-                } else {
-                    z4 = false;
-                }
-                if (S) {
-                    int M3 = gl.M(8.0f);
-                    if (z && z3) {
-                        i7 = M3;
-                    } else {
-                        i7 = 0;
-                    }
-                    if (z && z4) {
-                        i8 = M3;
-                    } else {
-                        i8 = 0;
-                    }
-                    if (z2 && z4) {
-                        i9 = M3;
-                    } else {
-                        i9 = 0;
-                    }
-                    if (z2 && z3) {
-                        i10 = M3;
-                    } else {
-                        i10 = 0;
-                    }
-                    imageReceiver.r0(i7, i8, i9, i10);
-                    f2 = 1.0f;
-                } else {
-                    int i14 = vja.U0;
-                    f2 = 1.0f;
-                    if (i14 > 2) {
-                        M = gl.M(i14 - 2);
-                    } else {
-                        M = gl.M(i14);
-                    }
-                    int min = Math.min(gl.M(3.0f), M);
-                    if (zp9Var.C()) {
-                        imageReceiver.q0(gl.M(12.0f));
-                    } else {
-                        boolean z6 = ap9Var.Z;
-                        if (z && z3) {
-                            if (z6 && !zp9Var.A() && (zp9Var.D() || !zp9Var.F())) {
-                                i4 = M;
-                            } else {
-                                i4 = min;
-                            }
-                        } else {
-                            i4 = 0;
-                        }
-                        if (z && z4) {
-                            if (!z6 || zp9Var.A() || (zp9Var.D() && zp9Var.F())) {
-                                M = min;
-                            }
-                        } else {
-                            M = 0;
-                        }
-                        if (z2 && z4) {
-                            i5 = min;
-                        } else {
-                            i5 = 0;
-                        }
-                        imageReceiver.r0(i4, M, i5, (z2 && z3) ? 0 : 0);
-                    }
-                }
-                float f3 = round;
-                imageReceiver.i0(f3, po9Var.H, round2, po9Var.J);
-                if (!imageReceiver.B() || imageReceiver.i1 != f2) {
-                    canvas.drawRect(f3, po9Var.H, round + round2, i6 + po9Var.J, e0);
-                }
-                po9Var.c(canvas);
-                i12++;
-                z5 = true;
-                ap9Var = this;
-            } else {
-                return;
+        if (z) {
+            fontMetricsInt.top = i3;
+            fontMetricsInt.ascent = i4;
+            fontMetricsInt.descent = i5;
+            fontMetricsInt.bottom = i6;
+            fontMetricsInt.leading = i7;
+            int i11 = this.f;
+            int i12 = i5 - i4;
+            if (i11 > i12) {
+                int i13 = i11 - i12;
+                int i14 = (i13 + 1) / 2;
+                int i15 = i4 - i14;
+                fontMetricsInt.ascent = i15;
+                fontMetricsInt.descent = i5 + (i13 - i14);
+                fontMetricsInt.top = Math.min(i3, i15);
+                fontMetricsInt.bottom = Math.max(fontMetricsInt.bottom, fontMetricsInt.descent);
             }
         }
-    }
-
-    @Override
-    public final boolean Z(MotionEvent motionEvent) {
-        ArrayList arrayList = this.a0;
-        int actionMasked = motionEvent.getActionMasked();
-        Rect rect = this.b;
-        motionEvent.offsetLocation(-rect.left, -rect.top);
-        try {
-            if (actionMasked == 0) {
-                this.d0 = null;
-                for (int i = 0; i < arrayList.size(); i++) {
-                    po9 po9Var = (po9) arrayList.get(i);
-                    if (po9Var.g(motionEvent.getX(), motionEvent.getY()) && po9Var.k(this.Y, motionEvent)) {
-                        this.d0 = po9Var;
-                        return true;
-                    }
-                }
-            } else {
-                po9 po9Var2 = this.d0;
-                if (po9Var2 != null) {
-                    boolean k = po9Var2.k(this.Y, motionEvent);
-                    if (actionMasked == 1 || actionMasked == 3) {
-                        this.d0 = null;
-                    }
-                    return k;
-                }
-            }
-            return false;
-        } finally {
-            motionEvent.offsetLocation(rect.left, rect.top);
+        int i16 = yo9Var.e;
+        if (!yo9Var.s) {
+            i8 = gl.M(1.0f) << 1;
         }
+        return i16 + i8;
     }
 }

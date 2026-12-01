@@ -14,7 +14,7 @@ public final class tu2 implements Runnable {
         fv2 fv2Var = this.b;
         switch (b) {
             case 0:
-                fv2Var.d0();
+                fv2Var.e0();
                 return;
             case 1:
                 if (fv2Var.K) {
@@ -24,7 +24,7 @@ public final class tu2 implements Runnable {
                 }
                 return;
             default:
-                fv2Var.presentFragment(ov1.fa(fv2Var.I), true);
+                fv2Var.presentFragment(ov1.ga(fv2Var.I), true);
                 return;
         }
     }

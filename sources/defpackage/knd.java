@@ -1,15 +1,98 @@
 package defpackage;
+
+import android.content.Context;
+import android.content.Intent;
+import android.content.pm.ActivityInfo;
+import android.content.pm.ResolveInfo;
+import android.content.res.XmlResourceParser;
+import android.os.Bundle;
+import android.util.Log;
+import java.util.ArrayList;
+import java.util.List;
 public abstract class knd {
-    public static final tm0 a = new tm0("experimental_settings_allowed", true);
-    public static final tm0 b = new tm0("audio_recorder_v2_enabled", true);
-    public static final s54 c = new s54("audio_recorder_noise_suppression", o30.a);
-    public static final s54 d = new s54("round_video_output_resolution", au9.P480);
-    public static final s54 e = new s54("round_video_camera_resolution", wt9.a);
-    public static final s54 f = new s54("round_video_frame_rate", xt9.FPS_30);
-    public static final lu5 g = new Object();
-    public static final tm0 h = new tm0("round_video_composition", true);
-    public static final s54 i = new s54("round_video_last_camera", vt9.a);
-    public static final s54 j = new s54("header_done_button_style", mqa.a);
-    public static final s54 k = new s54("header_done_button_shape", lqa.b);
-    public static final tm0 l = new tm0("mtproto_rust_engine", false);
+    public static volatile ArrayList a;
+    public static final Object b = new Object();
+
+    public static String a(XmlResourceParser xmlResourceParser, String str) {
+        String attributeValue = xmlResourceParser.getAttributeValue("http://schemas.android.com/apk/res/android", str);
+        if (attributeValue == null) {
+            return xmlResourceParser.getAttributeValue(null, str);
+        }
+        return attributeValue;
+    }
+
+    public static pja b(XmlResourceParser xmlResourceParser) {
+        String a2 = a(xmlResourceParser, "targetClass");
+        ArrayList arrayList = new ArrayList();
+        ArrayList arrayList2 = new ArrayList();
+        while (true) {
+            int next = xmlResourceParser.next();
+            if (next != 1) {
+                if (next == 2) {
+                    String name = xmlResourceParser.getName();
+                    name.getClass();
+                    if (!name.equals("data")) {
+                        if (name.equals("category")) {
+                            arrayList2.add(a(xmlResourceParser, "name"));
+                        }
+                    } else {
+                        a(xmlResourceParser, "scheme");
+                        a(xmlResourceParser, "host");
+                        a(xmlResourceParser, "port");
+                        a(xmlResourceParser, "path");
+                        a(xmlResourceParser, "pathPattern");
+                        a(xmlResourceParser, "pathPrefix");
+                        arrayList.add(new oja(a(xmlResourceParser, "mimeType")));
+                    }
+                } else if (next == 3 && xmlResourceParser.getName().equals("share-target")) {
+                    break;
+                }
+            } else {
+                break;
+            }
+        }
+        if (!arrayList.isEmpty() && a2 != null && !arrayList2.isEmpty()) {
+            return new pja((oja[]) arrayList.toArray(new oja[arrayList.size()]), a2, (String[]) arrayList2.toArray(new String[arrayList2.size()]));
+        }
+        return null;
+    }
+
+    public static ArrayList c(Context context) {
+        pja b2;
+        ArrayList arrayList = new ArrayList();
+        Intent intent = new Intent("android.intent.action.MAIN");
+        intent.addCategory("android.intent.category.LAUNCHER");
+        intent.setPackage(context.getPackageName());
+        List<ResolveInfo> queryIntentActivities = context.getPackageManager().queryIntentActivities(intent, 128);
+        if (queryIntentActivities != null) {
+            for (ResolveInfo resolveInfo : queryIntentActivities) {
+                ActivityInfo activityInfo = resolveInfo.activityInfo;
+                Bundle bundle = activityInfo.metaData;
+                if (bundle != null && bundle.containsKey("android.app.shortcuts")) {
+                    ArrayList arrayList2 = new ArrayList();
+                    XmlResourceParser loadXmlMetaData = activityInfo.loadXmlMetaData(context.getPackageManager(), "android.app.shortcuts");
+                    if (loadXmlMetaData != null) {
+                        while (true) {
+                            try {
+                                int next = loadXmlMetaData.next();
+                                if (next == 1) {
+                                    break;
+                                } else if (next == 2 && loadXmlMetaData.getName().equals("share-target") && (b2 = b(loadXmlMetaData)) != null) {
+                                    arrayList2.add(b2);
+                                }
+                            } catch (Exception e) {
+                                Log.e("ShareTargetXmlParser", "Failed to parse the Xml resource: ", e);
+                            }
+                        }
+                        loadXmlMetaData.close();
+                        arrayList.addAll(arrayList2);
+                    } else {
+                        x22.b(activityInfo.name, "Failed to open android.app.shortcuts meta-data resource of ");
+                        return null;
+                    }
+                }
+            }
+        }
+        return arrayList;
+    }
 }

@@ -51,25 +51,25 @@ public final class ze1 implements Runnable {
                 boolean z2 = this.b;
                 TLRPC.TL_username tL_username2 = null;
                 if (z) {
-                    jf1Var.m0(i2, z2, false);
+                    jf1Var.n0(i2, z2, false);
                 } else {
                     boolean z3 = this.c;
                     if (tL_error != null && "USERNAMES_ACTIVE_TOO_MUCH".equals(tL_error.text)) {
                         tL_username.active = z2;
-                        jf1Var.m0(i2, z2, false);
+                        jf1Var.n0(i2, z2, false);
                         AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, jf1Var.getResourceProvider(), jf1Var.getParentActivity());
-                        String M0 = ve6.M0(2131743319, null);
+                        String M0 = ue6.M0(2131743317, null);
                         hd hdVar = alertDialog$Builder.a;
                         hdVar.S = M0;
-                        hdVar.U = ve6.M0(2131743320, null);
-                        alertDialog$Builder.j(ve6.M0(2131747550, null), new ah(af1Var, tL_username, z3, (byte) 4));
+                        hdVar.U = ue6.M0(2131743318, null);
+                        alertDialog$Builder.j(ue6.M0(2131747548, null), new ah(af1Var, tL_username, z3, (byte) 4));
                         alertDialog$Builder.o();
                     } else {
-                        jf1Var.n0(tL_username, z3, true);
+                        jf1Var.o0(tL_username, z3, true);
                     }
                 }
                 i = ((e) jf1Var).currentAccount;
-                TLRPC.User X1 = fg7.s1(i).X1(Long.valueOf(jf1Var.e0()));
+                TLRPC.User X1 = fg7.s1(i).X1(Long.valueOf(jf1Var.f0()));
                 jf1Var.getMessagesController().H5(X1, tL_username.username, tL_username.active);
                 if (jf1Var.y != 0 && arrayList2 != null) {
                     int size = arrayList2.size();
@@ -94,7 +94,7 @@ public final class ze1 implements Runnable {
                         }
                     }
                     if (tL_username2 != null) {
-                        jf1Var.n0(tL_username2, true, false);
+                        jf1Var.o0(tL_username2, true, false);
                         jf1Var.getMessagesController().H5(X1, tL_username2.username, tL_username2.active);
                         return;
                     }
@@ -102,17 +102,17 @@ public final class ze1 implements Runnable {
                 }
                 return;
             default:
-                nca ncaVar = (nca) obj3;
-                vi7 messagesStorage = ncaVar.getMessagesStorage();
+                oca ocaVar = (oca) obj3;
+                vi7 messagesStorage = ocaVar.getMessagesStorage();
                 boolean z4 = this.b;
                 messagesStorage.k1((ArrayList) serializable, true, false, false, 0, false, !z4 ? 1 : 0, 0L);
-                gl.d3(new ot9(ncaVar, this.c, (TLRPC.Message) tLObject, (ArrayList) obj2, z4, (ArrayList) obj, this.d));
+                gl.d3(new pt9(ocaVar, this.c, (TLRPC.Message) tLObject, (ArrayList) obj2, z4, (ArrayList) obj, this.d));
                 return;
         }
     }
 
-    public ze1(nca ncaVar, ArrayList arrayList, boolean z, boolean z2, TLRPC.Message message, ArrayList arrayList2, ArrayList arrayList3, int i) {
-        this.e = ncaVar;
+    public ze1(oca ocaVar, ArrayList arrayList, boolean z, boolean z2, TLRPC.Message message, ArrayList arrayList2, ArrayList arrayList3, int i) {
+        this.e = ocaVar;
         this.f = arrayList;
         this.b = z;
         this.c = z2;

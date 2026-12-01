@@ -22,21 +22,21 @@ public final class vu2 implements Runnable {
             case 0:
                 if (user != null && fv2Var.N == null && fv2Var.O == null) {
                     if (user.phone == null && (str = fv2Var.M) != null) {
-                        user.phone = ob8.h(str, false);
+                        user.phone = pb8.h(str, false);
                     }
                     fv2Var.b.setText(user.first_name);
-                    hv3 hv3Var = fv2Var.b.d;
-                    hv3Var.setSelection(hv3Var.length());
+                    gv3 gv3Var = fv2Var.b.d;
+                    gv3Var.setSelection(gv3Var.length());
                     fv2Var.c.setText(user.last_name);
                 }
                 TLRPC.UserFull Y1 = fv2Var.getMessagesController().Y1(fv2Var.I);
                 if (Y1 != null) {
                     TLRPC.TL_textWithEntities tL_textWithEntities = Y1.note;
-                    iv3 iv3Var = fv2Var.d;
+                    hv3 hv3Var = fv2Var.d;
                     if (tL_textWithEntities != null) {
-                        iv3Var.setText(tL_textWithEntities);
+                        hv3Var.setText(tL_textWithEntities);
                     } else {
-                        iv3Var.setText("");
+                        hv3Var.setText("");
                     }
                 }
                 if (fv2Var.K) {
@@ -46,7 +46,7 @@ public final class vu2 implements Runnable {
                 }
                 return;
             default:
-                fv2Var.c0(user);
+                fv2Var.d0(user);
                 return;
         }
     }

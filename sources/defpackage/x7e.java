@@ -1,17 +1,11 @@
 package defpackage;
-public final class x7e implements gv7 {
-    public static final x7e a = new Object();
+
+import java.util.Collections;
+import java.util.Map;
+public abstract class x7e {
+    public static final int a = 0;
 
     static {
-        nsb.z(nsb.p(tid.class, new mhd(1)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            hv7 hv7Var = (hv7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+        Map map = Collections.EMPTY_MAP;
     }
 }

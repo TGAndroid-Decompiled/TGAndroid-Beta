@@ -1,46 +1,37 @@
 package defpackage;
-public final class ugd extends chd {
-    public final transient int r;
-    public final transient int s;
-    public final chd w;
 
-    public ugd(chd chdVar, int i, int i2) {
-        super((byte) 2);
-        this.w = chdVar;
-        this.r = i;
-        this.s = i2;
+import android.os.IBinder;
+import android.os.IInterface;
+public final class ugd extends s25 {
+    @Override
+    public final IInterface b(IBinder iBinder) {
+        if (iBinder == null) {
+            return null;
+        }
+        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.appdatasearch.internal.ILightweightAppDataSearch");
+        if (queryLocalInterface instanceof tfd) {
+            return (tfd) queryLocalInterface;
+        }
+        return new tfd(iBinder);
     }
 
     @Override
-    public final Object get(int i) {
-        bff.a(i, this.s);
-        return this.w.get(i + this.r);
+    public final int i() {
+        return 12600000;
     }
 
     @Override
-    public final int q() {
-        return this.w.s() + this.r + this.s;
+    public final String l() {
+        return "com.google.android.gms.appdatasearch.internal.ILightweightAppDataSearch";
     }
 
     @Override
-    public final int s() {
-        return this.w.s() + this.r;
+    public final String n() {
+        return "com.google.android.gms.icing.LIGHTWEIGHT_INDEX_SERVICE";
     }
 
     @Override
-    public final int size() {
-        return this.s;
-    }
-
-    @Override
-    public final Object[] v() {
-        return this.w.v();
-    }
-
-    @Override
-    public final chd subList(int i, int i2) {
-        bff.c(i, i2, this.s);
-        int i3 = this.r;
-        return this.w.subList(i + i3, i2 + i3);
+    public final boolean x() {
+        return true;
     }
 }

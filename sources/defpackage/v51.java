@@ -47,7 +47,7 @@ public abstract class v51 {
             } else {
                 i = 2;
             }
-            i2 = vve.d(i2 * i);
+            i2 = wve.d(i2 * i);
         }
         if (inputStream.read() == -1) {
             return a(arrayDeque, 2147483639);

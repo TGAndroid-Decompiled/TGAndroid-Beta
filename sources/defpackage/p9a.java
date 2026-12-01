@@ -1,66 +1,78 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.view.View;
-import android.widget.LinearLayout;
-public final class p9a extends vra {
-    public int m0;
-    public final v9a n0;
-
-    public p9a(v9a v9aVar, Context context) {
-        super(context, null);
-        this.n0 = v9aVar;
-        this.m0 = -1;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+public final class p9a implements ol1 {
+    @Override
+    public final long a() {
+        return 0L;
     }
 
     @Override
-    public final boolean O() {
+    public final long c() {
+        return 0L;
+    }
+
+    @Override
+    public final boolean g() {
+        return true;
+    }
+
+    @Override
+    public final boolean j0(rl1 rl1Var, float f, float f2) {
         return false;
     }
 
     @Override
-    public final boolean P() {
-        return false;
+    public final e w() {
+        return null;
     }
 
     @Override
-    public final void S() {
-        this.n0.j1.invalidate();
+    public final void I(long j) {
     }
 
     @Override
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        if (view == this.M) {
-            return true;
-        }
-        return super.drawChild(canvas, view, j);
+    public final void J(rl1 rl1Var) {
     }
 
     @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        v9a v9aVar = this.n0;
-        LinearLayout linearLayout = v9aVar.Z1;
-        linearLayout.setTranslationY(((i4 - i2) - linearLayout.getMeasuredHeight()) / 2.0f);
-        rl1 rl1Var = v9aVar.b2;
-        rl1Var.j0(rl1Var.getY() + linearLayout.getY(), getBackgroundSizeY());
+    public final void b0(rl1 rl1Var) {
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        if (this.m0 != -1) {
-            super.onMeasure(i, i2);
-            int measuredHeight = getMeasuredHeight();
-            int i3 = this.m0;
-            if (measuredHeight < i3) {
-                i2 = View.MeasureSpec.makeMeasureSpec(Math.max(i3, getMeasuredHeight()), Integer.MIN_VALUE);
-            }
-        }
-        super.onMeasure(i, i2);
-        int i4 = this.m0;
-        if (i4 == -1) {
-            this.m0 = Math.max(i4, getMeasuredHeight());
-        }
+    public final void i(rl1 rl1Var) {
+    }
+
+    @Override
+    public final void o(rl1 rl1Var) {
+    }
+
+    @Override
+    public final void x(TLRPC.TL_chatInviteExported tL_chatInviteExported) {
+    }
+
+    @Override
+    public final void C(rl1 rl1Var, int i) {
+    }
+
+    @Override
+    public final void k(rl1 rl1Var, String str) {
+    }
+
+    @Override
+    public final void g0(rl1 rl1Var, TLRPC.TL_premiumGiftOption tL_premiumGiftOption, String str) {
+    }
+
+    @Override
+    public final void n(rl1 rl1Var, int i, int i2) {
+    }
+
+    @Override
+    public final void r(rl1 rl1Var, TLRPC.Document document, TLRPC.VideoSize videoSize) {
+    }
+
+    @Override
+    public final void y(rl1 rl1Var, TLRPC.ReactionCount reactionCount, boolean z, float f, float f2) {
     }
 }

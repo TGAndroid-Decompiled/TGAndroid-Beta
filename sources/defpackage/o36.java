@@ -1,32 +1,33 @@
 package defpackage;
 
-import android.content.DialogInterface;
 import org.telegram.ui.LaunchActivity;
-public final class o36 implements DialogInterface.OnDismissListener {
+public final class o36 implements vhc {
     public final byte a;
-    public final LaunchActivity b;
+    public final n9a b;
 
-    public o36(LaunchActivity launchActivity, byte b) {
+    public o36(n9a n9aVar, byte b) {
         this.a = b;
-        this.b = launchActivity;
+        this.b = n9aVar;
     }
 
     @Override
-    public final void onDismiss(DialogInterface dialogInterface) {
+    public final void a(Object obj) {
         byte b = this.a;
-        LaunchActivity launchActivity = this.b;
+        n9a n9aVar = this.b;
+        String str = (String) obj;
         switch (b) {
             case 0:
-                String str = LaunchActivity.C1;
-                launchActivity.w1 = false;
-                return;
-            case 1:
                 String str2 = LaunchActivity.C1;
-                gl.e3(new v26(launchActivity, (byte) 10), 30000L);
+                if (n9aVar != null && "paid".equals(str)) {
+                    n9aVar.run();
+                    return;
+                }
                 return;
             default:
-                String str3 = LaunchActivity.C1;
-                gl.e3(new v26(launchActivity, (byte) 0), 30000L);
+                if (n9aVar != null && "paid".equals(str)) {
+                    n9aVar.run();
+                    return;
+                }
                 return;
         }
     }

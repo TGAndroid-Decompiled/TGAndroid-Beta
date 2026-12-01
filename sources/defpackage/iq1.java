@@ -5,8 +5,8 @@ import org.telegram.tgnet.TLRPC;
 public final class iq1 extends ab2 {
     public final ov1 N;
 
-    public iq1(ov1 ov1Var, Activity activity, int i, TLRPC.Document document, ysb ysbVar) {
-        super(activity, i, document, ysbVar);
+    public iq1(ov1 ov1Var, Activity activity, int i, TLRPC.Document document, atb atbVar) {
+        super(activity, i, document, atbVar);
         this.N = ov1Var;
     }
 

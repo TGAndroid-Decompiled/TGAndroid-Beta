@@ -1,4 +1,7 @@
 package defpackage;
-public interface okb {
-    Object get();
+public final class okb extends iy5 {
+    @Override
+    public final boolean m(Throwable th) {
+        return false;
+    }
 }

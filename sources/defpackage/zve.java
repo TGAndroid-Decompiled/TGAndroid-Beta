@@ -1,42 +1,40 @@
 package defpackage;
 
-import java.util.AbstractCollection;
-import java.util.Iterator;
-import java.util.List;
+import java.nio.ByteBuffer;
 public abstract class zve {
-    public static Object a(AbstractCollection abstractCollection, String str) {
-        Iterator it = abstractCollection.iterator();
-        if (it.hasNext()) {
-            return it.next();
-        }
-        return str;
+    public static void a(ByteBuffer byteBuffer, double d) {
+        int i = (int) (d * 1.073741824E9d);
+        byteBuffer.put((byte) (((-16777216) & i) >> 24));
+        byteBuffer.put((byte) ((16711680 & i) >> 16));
+        byteBuffer.put((byte) ((65280 & i) >> 8));
+        byteBuffer.put((byte) (i & 255));
     }
 
-    public static Object b(Iterable iterable) {
-        Object next;
-        if (iterable instanceof List) {
-            List list = (List) iterable;
-            if (!list.isEmpty()) {
-                return pp1.m(1, list);
-            }
-            b95.m();
-            return null;
-        }
-        Iterator it = iterable.iterator();
-        do {
-            next = it.next();
-        } while (it.hasNext());
-        return next;
+    public static void b(ByteBuffer byteBuffer, double d) {
+        int i = (int) (d * 65536.0d);
+        byteBuffer.put((byte) (((-16777216) & i) >> 24));
+        byteBuffer.put((byte) ((16711680 & i) >> 16));
+        byteBuffer.put((byte) ((65280 & i) >> 8));
+        byteBuffer.put((byte) (i & 255));
     }
 
-    public static void c(List list, fo8 fo8Var, int i, int i2) {
-        for (int size = list.size() - 1; size > i2; size--) {
-            if (fo8Var.apply(list.get(size))) {
-                list.remove(size);
-            }
-        }
-        for (int i3 = i2 - 1; i3 >= i; i3--) {
-            list.remove(i3);
-        }
+    public static void c(ByteBuffer byteBuffer, double d) {
+        short s = (short) (d * 256.0d);
+        byteBuffer.put((byte) ((65280 & s) >> 8));
+        byteBuffer.put((byte) (s & 255));
+    }
+
+    public static void d(int i, ByteBuffer byteBuffer) {
+        f((65535 & i) >> 8, byteBuffer);
+        byteBuffer.put((byte) (i & 255));
+    }
+
+    public static void e(int i, ByteBuffer byteBuffer) {
+        d((16777215 & i) >> 8, byteBuffer);
+        byteBuffer.put((byte) (i & 255));
+    }
+
+    public static void f(int i, ByteBuffer byteBuffer) {
+        byteBuffer.put((byte) (i & 255));
     }
 }

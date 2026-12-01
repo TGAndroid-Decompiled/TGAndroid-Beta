@@ -1,27 +1,18 @@
 package defpackage;
+public final class apb {
+    public me9 a;
+    public boolean b;
+    public ga4[] c;
+    public char d;
 
-import com.google.android.gms.tasks.TaskCompletionSource;
-public abstract class apb {
-    public final ha4[] a;
-    public final boolean b;
-    public final char c;
-
-    public apb(ha4[] ha4VarArr, boolean z, int i) {
-        this.a = ha4VarArr;
-        boolean z2 = false;
-        if (ha4VarArr != null && z) {
-            z2 = true;
+    public final tcd a() {
+        boolean z;
+        if (this.a != null) {
+            z = true;
+        } else {
+            z = false;
         }
-        this.b = z2;
-        this.c = i;
+        x1f.a("execute parameter required", z);
+        return new tcd(this, this.c, this.b, this.d);
     }
-
-    public static zob b() {
-        ?? obj = new Object();
-        obj.b = true;
-        obj.d = (char) 0;
-        return obj;
-    }
-
-    public abstract void c(t25 t25Var, TaskCompletionSource taskCompletionSource);
 }

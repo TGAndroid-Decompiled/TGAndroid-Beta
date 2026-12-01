@@ -1,3 +1,6 @@
 package defpackage;
-public final class hdf extends n9d {
+
+import android.database.Cursor;
+public final class hdf {
+    public Cursor a;
 }

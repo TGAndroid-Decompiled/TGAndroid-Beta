@@ -1,28 +1,29 @@
 package defpackage;
-
-import android.view.ViewGroup;
-public final class jx3 extends z2f {
+public final class jx3 extends a3f {
     public final byte a;
-    public final ViewGroup b;
+    public final Object b;
 
-    public jx3(ViewGroup viewGroup, byte b) {
+    public jx3(Object obj, byte b) {
         this.a = b;
-        this.b = viewGroup;
+        this.b = obj;
     }
 
     @Override
     public final void a() {
         byte b = this.a;
-        ViewGroup viewGroup = this.b;
+        Object obj = this.b;
         switch (b) {
             case 0:
-                ((nx3) viewGroup).j3 = false;
+                ((nx3) obj).j3 = false;
                 return;
             case 1:
-                ((h49) viewGroup).w = false;
+                ((hq7) obj).v1();
+                return;
+            case 2:
+                ((j49) obj).w = false;
                 return;
             default:
-                ((h6a) viewGroup).y1 = false;
+                ((i6a) obj).y1 = false;
                 return;
         }
     }
@@ -30,16 +31,15 @@ public final class jx3 extends z2f {
     @Override
     public final void b() {
         byte b = this.a;
-        ViewGroup viewGroup = this.b;
+        Object obj = this.b;
         switch (b) {
             case 0:
-                ((nx3) viewGroup).j3 = true;
+                ((nx3) obj).j3 = true;
                 return;
-            case 1:
+            case 3:
+                ((i6a) obj).y1 = true;
+                return;
             default:
-                return;
-            case 2:
-                ((h6a) viewGroup).y1 = true;
                 return;
         }
     }

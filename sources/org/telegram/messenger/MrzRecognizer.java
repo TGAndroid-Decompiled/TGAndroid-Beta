@@ -373,20 +373,20 @@ public class MrzRecognizer {
     public static rl7 i(Bitmap bitmap) {
         bf0 bf0Var;
         byte b;
-        kf0 kf0Var = new kf0(new uld(a.b, (i2f) new Object()));
+        kf0 kf0Var = new kf0(new vld(a.b, (j2f) new Object()));
         if (bitmap.getWidth() > 1500 || bitmap.getHeight() > 1500) {
             float max = 1500.0f / Math.max(bitmap.getWidth(), bitmap.getHeight());
             bitmap = Bitmap.createScaledBitmap(bitmap, Math.round(bitmap.getWidth() * max), Math.round(bitmap.getHeight() * max), true);
         }
         int i = 4;
-        vn3 vn3Var = new vn3((byte) 4);
+        un3 un3Var = new un3((byte) 4);
         int width = bitmap.getWidth();
         int height = bitmap.getHeight();
-        vn3Var.d = bitmap;
-        bd0 bd0Var = (bd0) vn3Var.b;
+        un3Var.d = bitmap;
+        bd0 bd0Var = (bd0) un3Var.b;
         bd0Var.a = width;
         bd0Var.b = height;
-        SparseArray h = kf0Var.h(vn3Var);
+        SparseArray h = kf0Var.h(un3Var);
         int i2 = 0;
         for (int i3 = 0; i3 < h.size(); i3++) {
             jf0 jf0Var = (jf0) h.valueAt(i3);

@@ -17,7 +17,7 @@ public final class og2 implements qe2 {
 
     @Override
     public final void a(TLRPC.User user) {
-        this.d.v0(user);
+        this.d.w0(user);
     }
 
     @Override

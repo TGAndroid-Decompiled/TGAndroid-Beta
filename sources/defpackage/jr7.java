@@ -1,4 +1,10 @@
 package defpackage;
-public interface jr7 {
-    void didReceivedNotification(int i, int i2, Object... objArr);
+public final class jr7 {
+    public final int a;
+    public final Object[] b;
+
+    public jr7(int i, Object[] objArr) {
+        this.a = i;
+        this.b = objArr;
+    }
 }

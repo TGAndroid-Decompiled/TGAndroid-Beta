@@ -1,6 +1,10 @@
 package defpackage;
-public interface k3a {
-    void g(float f);
+public final class k3a {
+    public final byte[] a;
+    public final byte[] b;
 
-    void i(float f);
+    public k3a(byte[] bArr, byte[] bArr2) {
+        this.a = bArr;
+        this.b = bArr2;
+    }
 }

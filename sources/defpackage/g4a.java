@@ -1,16 +1,27 @@
 package defpackage;
-public final class g4a extends h4a {
-    public final long d;
-    public final long e;
+public final class g4a {
+    public final long a;
+    public final long b;
 
-    public g4a(d79 d79Var, long j, long j2, long j3, long j4) {
-        super(d79Var, j, j2);
-        this.d = j3;
-        this.e = j4;
+    public g4a(long j, long j2) {
+        this.a = j;
+        this.b = j2;
     }
 
-    @Override
-    public final h4a a() {
-        return new g4a(this.a, this.b, 0L, this.d, this.e);
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && g4a.class == obj.getClass()) {
+            g4a g4aVar = (g4a) obj;
+            if (this.a == g4aVar.a && this.b == g4aVar.b) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return (((int) this.a) * 31) + ((int) this.b);
     }
 }

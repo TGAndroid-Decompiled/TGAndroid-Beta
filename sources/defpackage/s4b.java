@@ -1,22 +1,42 @@
 package defpackage;
 
-import android.os.Bundle;
-import org.telegram.ui.ProfileActivity;
-public final class s4b extends ProfileActivity {
-    public final boolean b7;
-    public final c5b c7;
+import android.content.Context;
+public final class s4b extends a5b {
+    public final boolean n0;
+    public final int o0;
+    public final d5b p0;
 
-    public s4b(c5b c5bVar, Bundle bundle, boolean z) {
-        super(bundle, null);
-        this.c7 = c5bVar;
-        this.b7 = z;
+    public s4b(d5b d5bVar, Context context, atb atbVar, boolean z, int i) {
+        super(context, atbVar);
+        this.p0 = d5bVar;
+        this.n0 = z;
+        this.o0 = i;
     }
 
     @Override
-    public final void onFragmentDestroy() {
-        super.onFragmentDestroy();
-        if (!this.b7) {
-            this.c7.show();
+    public final void e(int i) {
+        long j = i;
+        d5b d5bVar = this.p0;
+        d5bVar.D0(j);
+        o51 o51Var = d5bVar.s1;
+        if (o51Var != null) {
+            o51Var.i(m4b.Z0(false, ue6.a0(null, null, 2131744694, ue6.E(j, ',')), d5bVar.I1), true, true);
+        }
+        if (this.n0) {
+            sc6 sc6Var = d5bVar.w1;
+            sc6Var.g = j;
+            d5bVar.x1.set(sc6Var);
+            int i2 = this.o0;
+            f(dj5.b(i2, i, 3), dj5.b(i2, i, 4), true);
+        }
+    }
+
+    @Override
+    public final void setValue(int i) {
+        super.setValue(i);
+        if (this.n0) {
+            int i2 = this.o0;
+            f(dj5.b(i2, i, 3), dj5.b(i2, i, 4), true);
         }
     }
 }

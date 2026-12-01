@@ -1,34 +1,20 @@
 package defpackage;
-public final class agf extends cpf {
-    private static final agf zzb;
-    private int zzd;
-    private int zze;
-    private int zzf;
+public final class agf {
+    public final jnf a;
+    public final yff b;
+    public final eff c;
+    public final glf d;
+    public final ulf e;
+    public final rlf f;
+    public final b3e g;
 
-    static {
-        ?? cpfVar = new cpf();
-        zzb = cpfVar;
-        cpf.e(agf.class, cpfVar);
-    }
-
-    @Override
-    public final Object h(int i, cpf cpfVar) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 != 5) {
-                            return null;
-                        }
-                        return zzb;
-                    }
-                    return new bpf(zzb);
-                }
-                return new cpf();
-            }
-            return new zqf(zzb, "\u0001\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001᠌\u0000\u0002᠌\u0001", new Object[]{"zzd", "zze", qcf.r, "zzf", mge.h});
-        }
-        return (byte) 1;
+    public agf(df4 df4Var) {
+        this.a = (jnf) df4Var.a;
+        this.b = (yff) df4Var.b;
+        this.c = (eff) df4Var.c;
+        this.d = (glf) df4Var.d;
+        this.e = (ulf) df4Var.e;
+        this.f = (rlf) df4Var.f;
+        this.g = (b3e) df4Var.h;
     }
 }

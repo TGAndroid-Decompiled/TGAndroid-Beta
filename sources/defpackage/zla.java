@@ -22,42 +22,42 @@ public final class zla extends xo {
         switch (b) {
             case 0:
                 zma zmaVar = (zma) obj;
-                bc9 adapter = zmaVar.n.getAdapter();
-                eoa eoaVar = (eoa) viewGroup;
-                yna ynaVar = eoaVar.L;
-                if (adapter == ynaVar) {
-                    if (ynaVar.d(i) != 2) {
+                cc9 adapter = zmaVar.n.getAdapter();
+                foa foaVar = (foa) viewGroup;
+                zna znaVar = foaVar.L;
+                if (adapter == znaVar) {
+                    if (znaVar.d(i) != 2) {
                         return 1;
                     }
                     return zmaVar.r.J;
-                } else if (eoaVar.y1(adapter) == -1) {
+                } else if (foaVar.y1(adapter) == -1) {
                     return 1;
                 } else {
-                    ((boa) adapter).getClass();
+                    ((coa) adapter).getClass();
                     return 1;
                 }
             case 1:
-                rec recVar = (rec) obj;
-                oec oecVar = ((tec) viewGroup).g3;
-                if (oecVar == null) {
-                    return recVar.J;
+                tec tecVar = (tec) obj;
+                qec qecVar = ((vec) viewGroup).g3;
+                if (qecVar == null) {
+                    return tecVar.J;
                 }
-                fdc G = oecVar.G(i);
+                hdc G = qecVar.G(i);
                 if (G != null && (i2 = G.v) != -1) {
                     return i2;
                 }
-                return recVar.J;
+                return tecVar.J;
             default:
-                rec recVar2 = (rec) obj;
-                oec oecVar2 = ((tec) viewGroup).g3;
-                if (oecVar2 == null) {
-                    return recVar2.J;
+                tec tecVar2 = (tec) obj;
+                qec qecVar2 = ((vec) viewGroup).g3;
+                if (qecVar2 == null) {
+                    return tecVar2.J;
                 }
-                fdc G2 = oecVar2.G(i);
+                hdc G2 = qecVar2.G(i);
                 if (G2 != null && (i3 = G2.v) != -1) {
                     return i3;
                 }
-                return recVar2.J;
+                return tecVar2.J;
         }
     }
 }

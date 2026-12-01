@@ -28,12 +28,12 @@ public final class km2 implements Runnable {
         switch (b) {
             case 0:
                 mm2 mm2Var = (mm2) ((lm2) obj).b;
-                cdb cdbVar = mm2Var.n;
-                if (cdbVar != null) {
-                    if (cdbVar.k0 != i3 || cdbVar.l0 != i2 || cdbVar.Q != i) {
-                        cdbVar.k0 = i3;
-                        cdbVar.l0 = i2;
-                        cdbVar.Q = i;
+                ddb ddbVar = mm2Var.n;
+                if (ddbVar != null) {
+                    if (ddbVar.k0 != i3 || ddbVar.l0 != i2 || ddbVar.Q != i) {
+                        ddbVar.k0 = i3;
+                        ddbVar.l0 = i2;
+                        ddbVar.Q = i;
                         TextureView textureView = mm2Var.e;
                         if (textureView != null) {
                             textureView.requestLayout();
@@ -70,15 +70,15 @@ public final class km2 implements Runnable {
                     throw th;
                 }
             case 2:
-                hn9 hn9Var = (hn9) obj;
-                View I4 = hn9Var.I4(i3);
-                if (I4 instanceof drb) {
-                    hn9Var.v3.a0(i2, i, (drb) I4);
+                in9 in9Var = (in9) obj;
+                View I4 = in9Var.I4(i3);
+                if (I4 instanceof frb) {
+                    in9Var.v3.a0(i2, i, (frb) I4);
                     return;
                 }
                 return;
             default:
-                ((xm9) obj).b.E4(i3, i2, i);
+                ((ym9) obj).b.E4(i3, i2, i);
                 return;
         }
     }

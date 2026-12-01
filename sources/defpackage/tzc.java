@@ -1,51 +1,36 @@
 package defpackage;
 
-import android.content.Intent;
-import android.net.Uri;
-import java.util.ArrayList;
-import org.telegram.messenger.a;
-import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-public final class tzc implements wm3, ed {
-    public final vzc a;
+public final class tzc implements vhc {
+    public final byte a;
+    public final xzc b;
 
-    public tzc(vzc vzcVar) {
-        this.a = vzcVar;
+    public tzc(xzc xzcVar, byte b) {
+        this.a = b;
+        this.b = xzcVar;
     }
 
     @Override
-    public final void a(gl6 gl6Var, ArrayList arrayList) {
-        vzc vzcVar = this.a;
-        ArrayList arrayList2 = vzcVar.s;
-        if (!vzcVar.r) {
-            arrayList2.clear();
-            int size = arrayList.size();
-            int i = 0;
-            while (i < size) {
-                Object obj = arrayList.get(i);
-                i++;
-                xm3 xm3Var = (xm3) obj;
-                TLObject tLObject = xm3Var.a;
-                if ((tLObject instanceof TLRPC.User) && vzc.d0((TLRPC.User) tLObject)) {
-                    arrayList2.add((TLRPC.User) xm3Var.a);
+    public final void a(Object obj) {
+        l7 l7Var;
+        byte b = this.a;
+        xzc xzcVar = this.b;
+        switch (b) {
+            case 0:
+                xzcVar.f0((String) obj);
+                return;
+            default:
+                TLRPC.User user = (TLRPC.User) obj;
+                if (!xzcVar.isFinished && (l7Var = xzcVar.O) != null) {
+                    if (user == null) {
+                        gl.d3(new uzc(xzcVar, (byte) 1));
+                        return;
+                    }
+                    gl.u1(l7Var);
+                    xzcVar.m0(null, user);
+                    return;
                 }
-            }
-            va vaVar = vzcVar.a;
-            if (vaVar != null) {
-                vaVar.g3.O(true);
-            }
-        }
-    }
-
-    @Override
-    public final void r(hd hdVar, int i) {
-        vzc vzcVar = this.a;
-        try {
-            Intent intent = new Intent("android.settings.APPLICATION_DETAILS_SETTINGS");
-            intent.setData(Uri.parse("package:" + a.b.getPackageName()));
-            vzcVar.getParentActivity().startActivity(intent);
-        } catch (Exception e) {
-            ae4.g(e, true);
+                return;
         }
     }
 }

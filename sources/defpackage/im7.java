@@ -1,7 +1,7 @@
 package defpackage;
 
 import androidx.datastore.core.NativeSharedCounter;
-public final class im7 extends alb implements hu4 {
+public final class im7 extends blb implements gu4 {
     public final byte a;
     public final mm7 b;
 
@@ -26,28 +26,28 @@ public final class im7 extends alb implements hu4 {
     @Override
     public final Object invoke(Object obj, Object obj2) {
         byte b = this.a;
-        jec jecVar = jec.a;
+        lec lecVar = lec.a;
         yy2 yy2Var = (yy2) obj;
         dy2 dy2Var = (dy2) obj2;
         switch (b) {
             case 0:
-                return ((im7) create(yy2Var, dy2Var)).invokeSuspend(jecVar);
+                return ((im7) create(yy2Var, dy2Var)).invokeSuspend(lecVar);
             default:
-                return ((im7) create(yy2Var, dy2Var)).invokeSuspend(jecVar);
+                return ((im7) create(yy2Var, dy2Var)).invokeSuspend(lecVar);
         }
     }
 
     @Override
     public final Object invokeSuspend(Object obj) {
         byte b = this.a;
-        NativeSharedCounter nativeSharedCounter = wja.b;
+        NativeSharedCounter nativeSharedCounter = xja.b;
         mm7 mm7Var = this.b;
-        l3f.b(obj);
+        m3f.b(obj);
         switch (b) {
             case 0:
-                return new Integer(nativeSharedCounter.nativeGetCounterValue(((wja) mm7Var.i.getValue()).a));
+                return new Integer(nativeSharedCounter.nativeGetCounterValue(((xja) mm7Var.i.getValue()).a));
             default:
-                return new Integer(nativeSharedCounter.nativeIncrementAndGetCounterValue(((wja) mm7Var.i.getValue()).a));
+                return new Integer(nativeSharedCounter.nativeIncrementAndGetCounterValue(((xja) mm7Var.i.getValue()).a));
         }
     }
 }

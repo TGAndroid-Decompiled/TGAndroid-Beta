@@ -1,16 +1,21 @@
 package defpackage;
-public final class l5f implements gv7 {
-    public static final l5f a = new Object();
-    public static final qc4 b = new qc4("errorCode", m00.n(nsb.q(qsd.class, new kqd(1))));
-    public static final qc4 c = new qc4("durationMs", m00.n(nsb.q(qsd.class, new kqd(2))));
-    public static final qc4 d = new qc4("subjectSegmenterOptions", m00.n(nsb.q(qsd.class, new kqd(3))));
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        tlf tlfVar = (tlf) obj;
-        hv7 hv7Var = (hv7) obj2;
-        hv7Var.a(b, tlfVar.a);
-        hv7Var.a(c, tlfVar.b);
-        hv7Var.a(d, tlfVar.c);
+import android.content.Context;
+import android.content.Intent;
+import android.content.pm.ActivityInfo;
+import android.content.pm.ApplicationInfo;
+import android.content.pm.ResolveInfo;
+public abstract class l5f {
+    public static boolean a(Context context) {
+        ApplicationInfo applicationInfo;
+        Intent putExtra = new Intent().addFlags(268435456).setAction("com.android.settings.panel.action.MEDIA_OUTPUT").putExtra("com.android.settings.panel.extra.PACKAGE_NAME", context.getPackageName());
+        for (ResolveInfo resolveInfo : context.getPackageManager().queryIntentActivities(putExtra, 0)) {
+            ActivityInfo activityInfo = resolveInfo.activityInfo;
+            if (activityInfo != null && (applicationInfo = activityInfo.applicationInfo) != null && (applicationInfo.flags & 129) != 0) {
+                context.startActivity(putExtra);
+                return true;
+            }
+        }
+        return false;
     }
 }

@@ -1,13 +1,8 @@
 package defpackage;
+public interface f2a {
+    void C(tg3 tg3Var);
 
-import org.telegram.ui.Components.NumberTextView;
-public final class f2a extends NumberTextView {
-    public static final int x = 0;
-    public int w;
+    void finish();
 
-    @Override
-    public final void setTextColor(int i) {
-        super.setTextColor(i);
-        this.w = i;
-    }
+    void k(float f);
 }

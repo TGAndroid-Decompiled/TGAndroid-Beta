@@ -20,7 +20,7 @@ public final class ih2 implements Runnable {
                 TL_account.TL_businessBotRights tL_businessBotRights = oh2Var.K;
                 tL_businessBotRights.manage_stories = !tL_businessBotRights.manage_stories;
                 oh2Var.c.g3.O(true);
-                oh2Var.Z(true);
+                oh2Var.a0(true);
                 return;
             case 1:
                 TL_account.TL_businessBotRights tL_businessBotRights2 = oh2Var.K;
@@ -30,7 +30,7 @@ public final class ih2 implements Runnable {
                 tL_businessBotRights2.sell_gifts = true;
                 tL_businessBotRights2.view_gifts = true;
                 oh2Var.c.g3.O(true);
-                oh2Var.Z(true);
+                oh2Var.a0(true);
                 return;
             case 2:
                 TL_account.TL_businessBotRights tL_businessBotRights3 = oh2Var.K;
@@ -39,11 +39,11 @@ public final class ih2 implements Runnable {
                 tL_businessBotRights3.edit_bio = true;
                 tL_businessBotRights3.edit_name = true;
                 oh2Var.c.g3.O(true);
-                oh2Var.Z(true);
+                oh2Var.a0(true);
                 return;
             case 3:
                 oh2Var.c.g3.O(true);
-                oh2Var.Z(true);
+                oh2Var.a0(true);
                 return;
             default:
                 String obj = oh2Var.f.getText().toString();
@@ -56,11 +56,11 @@ public final class ih2 implements Runnable {
                         oh2Var.c.g3.O(true);
                         return;
                     }
-                    l0a l0aVar = oh2Var.d;
+                    m0a m0aVar = oh2Var.d;
                     oh2Var.E = obj;
                     int i = oh2Var.F;
                     oh2Var.F = i + 1;
-                    l0aVar.h(obj, true, false, true, false, false, 0L, false, 0, i, 0L, null);
+                    m0aVar.h(obj, true, false, true, false, false, 0L, false, 0, i, 0L, null);
                     return;
                 }
                 return;

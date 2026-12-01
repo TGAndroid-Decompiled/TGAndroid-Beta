@@ -1,33 +1,63 @@
 package defpackage;
-public final class rea {
-    public final xea a;
-    public final rr b;
 
-    public rea(xea xeaVar, rr rrVar) {
-        this.a = xeaVar;
-        this.b = rrVar;
+import android.os.Bundle;
+import j$.util.Objects;
+public final class rea {
+    public static final String d;
+    public static final String e;
+    public static final String f;
+    public final int a;
+    public final String b;
+    public final Bundle c;
+
+    static {
+        String str = mhc.a;
+        d = "0";
+        e = "1";
+        f = "2";
+    }
+
+    public rea(String str, int i, Bundle bundle) {
+        boolean z = true;
+        if (i >= 0 && i != 1) {
+            z = false;
+        }
+        y1f.f(z);
+        this.a = i;
+        this.b = str;
+        this.c = bundle;
+    }
+
+    public final Bundle a() {
+        Bundle bundle = new Bundle();
+        bundle.putInt(d, this.a);
+        bundle.putString(e, this.b);
+        Bundle bundle2 = this.c;
+        if (!bundle2.isEmpty()) {
+            bundle.putBundle(f, bundle2);
+        }
+        return bundle;
     }
 
     public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj instanceof rea) {
-                rea reaVar = (rea) obj;
-                if (!this.a.equals(reaVar.a) || !this.b.equals(reaVar.b)) {
-                    return false;
-                }
-                return true;
-            }
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof rea)) {
             return false;
         }
-        return true;
+        rea reaVar = (rea) obj;
+        if (this.a == reaVar.a && Objects.equals(this.b, reaVar.b)) {
+            return true;
+        }
+        return false;
     }
 
     public final int hashCode() {
-        int hashCode = this.a.hashCode();
-        return this.b.hashCode() + ((hashCode + (q64.SESSION_START.hashCode() * 31)) * 31);
+        return Objects.hash(Integer.valueOf(this.a), this.b);
     }
 
-    public final String toString() {
-        return "SessionEvent(eventType=" + q64.SESSION_START + ", sessionData=" + this.a + ", applicationInfo=" + this.b + ')';
+    public rea(int i) {
+        this("no error message provided", i, Bundle.EMPTY);
     }
 }

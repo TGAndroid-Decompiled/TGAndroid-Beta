@@ -1,87 +1,71 @@
 package defpackage;
 
-import android.media.Rating;
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class k79 implements Parcelable {
-    public static final Parcelable.Creator<k79> CREATOR = new q07((byte) 12);
-    public final int a;
-    public final float b;
-    public Rating c;
+import android.os.Bundle;
+public abstract class k79 {
+    public static final String a;
 
-    public k79(int i, float f) {
-        this.a = i;
-        this.b = f;
+    static {
+        String str = mhc.a;
+        a = "0";
     }
 
-    public static k79 c(float f) {
-        if (f >= 0.0f && f <= 100.0f) {
-            return new k79(6, f);
-        }
-        ald.c("Rating", "Invalid percentage-based rating value");
-        return null;
-    }
-
-    public static k79 d(float f, int i) {
-        float f2;
-        if (i != 3) {
-            if (i != 4) {
-                if (i != 5) {
-                    ald.c("Rating", "Invalid rating style (" + i + ") for a star rating");
+    public static k79 a(Bundle bundle) {
+        String str = a;
+        int i = bundle.getInt(str, -1);
+        boolean z = false;
+        boolean z2 = true;
+        if (i != 0) {
+            if (i != 1) {
+                if (i != 2) {
+                    if (i == 3) {
+                        String str2 = owb.d;
+                        if (bundle.getInt(str, -1) != 3) {
+                            z2 = false;
+                        }
+                        y1f.f(z2);
+                        if (bundle.getBoolean(owb.d, false)) {
+                            return new owb(bundle.getBoolean(owb.e, false));
+                        }
+                        return new owb();
+                    }
+                    te6.i(nm9.j(i, "Unknown RatingType: "));
                     return null;
                 }
-                f2 = 5.0f;
-            } else {
-                f2 = 4.0f;
+                String str3 = f0b.d;
+                if (bundle.getInt(str, -1) == 2) {
+                    z = true;
+                }
+                y1f.f(z);
+                int i2 = bundle.getInt(f0b.d, 5);
+                float f = bundle.getFloat(f0b.e, -1.0f);
+                if (f == -1.0f) {
+                    return new f0b(i2);
+                }
+                return new f0b(i2, f);
             }
-        } else {
-            f2 = 3.0f;
+            String str4 = eb8.c;
+            if (bundle.getInt(str, -1) == 1) {
+                z = true;
+            }
+            y1f.f(z);
+            float f2 = bundle.getFloat(eb8.c, -1.0f);
+            if (f2 == -1.0f) {
+                return new eb8();
+            }
+            return new eb8(f2);
         }
-        if (f >= 0.0f && f <= f2) {
-            return new k79(i, f);
+        String str5 = ui5.d;
+        if (bundle.getInt(str, -1) != 0) {
+            z2 = false;
         }
-        ald.c("Rating", "Trying to set out of range star-based rating");
-        return null;
+        y1f.f(z2);
+        if (bundle.getBoolean(ui5.d, false)) {
+            return new ui5(bundle.getBoolean(ui5.e, false));
+        }
+        return new ui5();
     }
 
-    public final float a() {
-        int i = this.a;
-        if ((i == 3 || i == 4 || i == 5) && b()) {
-            return this.b;
-        }
-        return -1.0f;
-    }
+    public abstract boolean b();
 
-    public final boolean b() {
-        if (this.b >= 0.0f) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final int describeContents() {
-        return this.a;
-    }
-
-    public final String toString() {
-        String valueOf;
-        StringBuilder sb = new StringBuilder("Rating:style=");
-        sb.append(this.a);
-        sb.append(" rating=");
-        float f = this.b;
-        if (f < 0.0f) {
-            valueOf = "unrated";
-        } else {
-            valueOf = String.valueOf(f);
-        }
-        sb.append(valueOf);
-        return sb.toString();
-    }
-
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.writeInt(this.a);
-        parcel.writeFloat(this.b);
-    }
+    public abstract Bundle c();
 }

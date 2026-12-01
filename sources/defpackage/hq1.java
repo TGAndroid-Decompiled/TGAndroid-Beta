@@ -1,20 +1,20 @@
 package defpackage;
 public final class hq1 extends m8 {
-    public final y89 o;
+    public final a99 o;
     public final ov1 p;
 
-    public hq1(ov1 ov1Var, vf1 vf1Var, y89 y89Var) {
+    public hq1(ov1 ov1Var, vf1 vf1Var, a99 a99Var) {
         super(vf1Var, -2, -2);
         this.p = ov1Var;
-        this.o = y89Var;
+        this.o = a99Var;
     }
 
     @Override
     public final void d(boolean z) {
         super.d(z);
-        y89 y89Var = this.o;
-        if (y89Var != null) {
-            y89Var.a(z);
+        a99 a99Var = this.o;
+        if (a99Var != null) {
+            a99Var.a(z);
         }
     }
 
@@ -34,7 +34,7 @@ public final class hq1 extends m8 {
             ov1Var.m9 = null;
             ov1Var.C0.R = true;
             if (ov1Var.j9) {
-                ov1Var.x6(false, true, 0.0f);
+                ov1Var.y6(false, true, 0.0f);
             } else {
                 ov1Var.j9 = true;
             }

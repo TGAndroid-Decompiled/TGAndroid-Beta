@@ -1,3 +1,3 @@
 package defpackage;
-public final class dn5 extends fn5 {
+public final class dn5 extends en5 {
 }

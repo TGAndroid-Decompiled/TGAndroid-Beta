@@ -1,7 +1,7 @@
 package defpackage;
 
 import org.json.JSONObject;
-public final class lu0 implements shc {
+public final class lu0 implements vhc {
     public final byte a;
     public final cw0 b;
     public final aw0 c;

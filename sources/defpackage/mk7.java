@@ -47,7 +47,7 @@ public class mk7 extends AbstractExecutorService implements AutoCloseable, Execu
 
     @Override
     public final RunnableFuture newTaskFor(Runnable runnable, Object obj) {
-        return new kbc(Executors.callable(runnable, obj));
+        return new nbc(Executors.callable(runnable, obj));
     }
 
     @Override
@@ -81,6 +81,6 @@ public class mk7 extends AbstractExecutorService implements AutoCloseable, Execu
 
     @Override
     public final RunnableFuture newTaskFor(Callable callable) {
-        return new kbc(callable);
+        return new nbc(callable);
     }
 }

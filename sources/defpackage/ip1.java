@@ -4,7 +4,7 @@ import android.content.Intent;
 import android.net.Uri;
 import android.view.View;
 import org.telegram.messenger.a;
-public final class ip1 implements pi8, uv7, ed {
+public final class ip1 implements qi8, vv7, ed {
     public final byte a;
     public final ov1 b;
 
@@ -21,10 +21,10 @@ public final class ip1 implements pi8, uv7, ed {
     }
 
     @Override
-    public final e8d q0(View view, e8d e8dVar) {
+    public final f8d q0(View view, f8d f8dVar) {
         ov1 ov1Var = this.b;
-        e8d P6 = ov1Var.P6(e8dVar);
-        lt5 I0 = gl.I0(P6, false);
+        f8d Q6 = ov1Var.Q6(f8dVar);
+        kt5 I0 = gl.I0(Q6, false);
         int i = I0.a;
         int i2 = I0.c;
         if (ov1Var.Gb != i || ov1Var.Hb != i2) {
@@ -32,24 +32,24 @@ public final class ip1 implements pi8, uv7, ed {
             ov1Var.Hb = i2;
             ov1Var.m1.requestLayout();
         }
-        ov1Var.w.j(P6);
+        ov1Var.w.j(Q6);
         yc ycVar = ov1Var.Z3;
         if (ycVar != null) {
             ycVar.setPadding(i, 0, i2, 0);
         }
-        ov1Var.y5();
-        ov1Var.C5();
-        ov1Var.N7();
-        boolean p = P6.a.p(8);
+        ov1Var.z5();
+        ov1Var.D5();
+        ov1Var.O7();
+        boolean p = Q6.a.p(8);
         if (ov1Var.Fb != p) {
             ov1Var.Fb = p;
             ov1Var.m1.R();
         }
         vr1 vr1Var = ov1Var.F1;
         if (vr1Var != null) {
-            lmc.b(vr1Var, P6);
+            pmc.b(vr1Var, Q6);
         }
-        return e8d.b;
+        return f8d.b;
     }
 
     @Override
@@ -64,7 +64,7 @@ public final class ip1 implements pi8, uv7, ed {
                     ov1Var.getParentActivity().startActivity(intent);
                     return;
                 } catch (Exception e) {
-                    ae4.g(e, true);
+                    zd4.g(e, true);
                     return;
                 }
             case 3:
@@ -78,7 +78,7 @@ public final class ip1 implements pi8, uv7, ed {
                 ov1Var.finishFragment();
                 return;
             default:
-                ov1Var.presentFragment(new scc(6, null));
+                ov1Var.presentFragment(new ucc(6, null));
                 return;
         }
     }

@@ -1,30 +1,11 @@
 package defpackage;
-public final class qud extends yec {
-    public static final Object c = new Object();
-    public Object b;
+public abstract class qud {
+    public static final ga4 a;
+    public static final ga4[] b;
 
-    public qud(Object obj) {
-        super((byte) 10);
-        this.b = obj;
-    }
-
-    @Override
-    public final boolean hasNext() {
-        if (this.b != c) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final Object next() {
-        Object obj = this.b;
-        Object obj2 = c;
-        if (obj != obj2) {
-            this.b = obj2;
-            return obj;
-        }
-        b95.m();
-        return null;
+    static {
+        ga4 ga4Var = new ga4("register", -1, 1L, true);
+        a = ga4Var;
+        b = new ga4[]{ga4Var, new ga4("unregister", -1, 1L, true)};
     }
 }

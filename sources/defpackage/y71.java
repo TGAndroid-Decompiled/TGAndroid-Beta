@@ -16,7 +16,7 @@ public final class y71 extends u71 {
     }
 
     @Override
-    public final boolean D(yc9 yc9Var) {
+    public final boolean D(zc9 zc9Var) {
         return true;
     }
 
@@ -39,13 +39,13 @@ public final class y71 extends u71 {
     }
 
     @Override
-    public final void t(yc9 yc9Var, int i) {
+    public final void t(zc9 zc9Var, int i) {
         boolean z;
         String G;
         float f;
         boolean z2;
-        if (yc9Var.f == 1) {
-            k71 k71Var = (k71) yc9Var.a;
+        if (zc9Var.f == 1) {
+            k71 k71Var = (k71) zc9Var.a;
             ArrayList arrayList = this.e;
             f71 f71Var = ((b81) arrayList.get(i)).c;
             i81 i81Var = this.h;
@@ -57,7 +57,7 @@ public final class y71 extends u71 {
                 z = false;
             }
             if (f71Var.a == Long.MAX_VALUE) {
-                G = ve6.M0(2131752620, null);
+                G = ue6.M0(2131752620, null);
                 k71Var.getImageView().getAvatarDrawable().f(14);
                 k71Var.getImageView().g(null, k71Var.getImageView().getAvatarDrawable());
             } else {
@@ -83,7 +83,7 @@ public final class y71 extends u71 {
                 z2 = false;
             }
             TextView textView = k71Var.c;
-            textView.setText(zw3.m(G, textView.getPaint().getFontMetricsInt(), false, null, 0));
+            textView.setText(yw3.m(G, textView.getPaint().getFontMetricsInt(), false, null, 0));
             hn hnVar = k71Var.d;
             hnVar.c(j0, false, true);
             hnVar.setVisibility(0);
@@ -97,26 +97,26 @@ public final class y71 extends u71 {
                 }
                 qh2 qh2Var = new qh2(21, k71Var.b, k71Var.getContext());
                 k71Var.n = qh2Var;
-                qh2Var.b(-1, ctb.d6, ctb.k7);
+                qh2Var.b(-1, etb.d6, etb.k7);
                 k71Var.n.setDrawUnchecked(false);
                 int i2 = 3;
                 k71Var.n.setDrawBackgroundAsArc(3);
                 qh2 qh2Var2 = k71Var.n;
-                if (ve6.a0) {
+                if (ue6.a0) {
                     i2 = 5;
                 }
-                k71Var.addView(qh2Var2, uxe.d(24, 24.0f, i2 | 48, 38.0f, 25.0f, 38.0f, 0.0f));
+                k71Var.addView(qh2Var2, vxe.d(24, 24.0f, i2 | 48, 38.0f, 25.0f, 38.0f, 0.0f));
             }
             k71Var.n.a(contains, z);
         }
     }
 
     @Override
-    public final yc9 x(ViewGroup viewGroup, int i) {
+    public final zc9 x(ViewGroup viewGroup, int i) {
         k71 k71Var = null;
         if (i == 1) {
             k71Var = new k71(this.h.getContext(), null);
         }
-        return new yc9(k71Var);
+        return new zc9(k71Var);
     }
 }

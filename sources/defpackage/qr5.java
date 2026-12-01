@@ -1,75 +1,62 @@
 package defpackage;
 
 import java.io.Serializable;
-import java.util.Collection;
-import java.util.Iterator;
-import java.util.Set;
-public class qr5 extends tg0 implements Serializable {
-    public final transient he9 e;
-    public final transient int f;
+public final class qr5 implements Serializable {
+    public static final qr5 c = new qr5(0, new long[0]);
+    public final long[] a;
+    public final int b;
 
-    public qr5(he9 he9Var, int i) {
-        this.e = he9Var;
-        this.f = i;
+    public qr5(int i, long[] jArr) {
+        this.a = jArr;
+        this.b = i;
     }
 
-    @Override
-    public final boolean c(Object obj) {
-        if (obj != null && super.c(obj)) {
-            return true;
+    public final long a(int i) {
+        y1f.j(i, this.b);
+        return this.a[i];
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj != this) {
+            if (obj instanceof qr5) {
+                qr5 qr5Var = (qr5) obj;
+                int i = qr5Var.b;
+                int i2 = this.b;
+                if (i2 == i) {
+                    for (int i3 = 0; i3 < i2; i3++) {
+                        if (a(i3) == qr5Var.a(i3)) {
+                        }
+                    }
+                    return true;
+                }
+            }
+            return false;
         }
-        return false;
+        return true;
     }
 
-    @Override
-    public final Collection e() {
-        return new vr5(this);
-    }
-
-    @Override
-    public final Collection g() {
-        return (jr5) super.g();
-    }
-
-    @Override
-    public final Iterator h() {
-        return new ur5(this);
-    }
-
-    @Override
-    public final Collection i(Object obj) {
-        pr5 pr5Var = (pr5) this.e.get(obj);
-        if (pr5Var == null) {
-            nr5 nr5Var = pr5.b;
-            return ce9.e;
+    public final int hashCode() {
+        int i = 1;
+        for (int i2 = 0; i2 < this.b; i2++) {
+            i = (i * 31) + tye.b(this.a[i2]);
         }
-        return pr5Var;
+        return i;
     }
 
-    @Override
-    public final Set j() {
-        he9 he9Var = this.e;
-        bs5 bs5Var = he9Var.b;
-        if (bs5Var == null) {
-            fe9 d = he9Var.d();
-            he9Var.b = d;
-            return d;
+    public final String toString() {
+        int i = this.b;
+        if (i == 0) {
+            return "[]";
         }
-        return bs5Var;
-    }
-
-    @Override
-    public final boolean k(Object obj, Object obj2) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final int l() {
-        return this.f;
-    }
-
-    @Override
-    public tr5 a() {
-        return this.e;
+        StringBuilder sb = new StringBuilder(i * 5);
+        sb.append('[');
+        long[] jArr = this.a;
+        sb.append(jArr[0]);
+        for (int i2 = 1; i2 < i; i2++) {
+            sb.append(", ");
+            sb.append(jArr[i2]);
+        }
+        sb.append(']');
+        return sb.toString();
     }
 }

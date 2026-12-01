@@ -1,11 +1,28 @@
 package defpackage;
+
+import java.util.Collection;
+import java.util.Iterator;
+import java.util.Set;
 public abstract class cbf {
-    public static void a(int i, Object[] objArr) {
-        for (int i2 = 0; i2 < i; i2++) {
-            if (objArr[i2] == null) {
-                s5d.j(mm9.j(i2, "at index "));
-                return;
-            }
+    public static boolean a(dga dgaVar, Collection collection) {
+        collection.getClass();
+        if (collection instanceof ynd) {
+            collection = ((ynd) collection).zza();
         }
+        boolean z = false;
+        if ((collection instanceof Set) && collection.size() > dgaVar.size()) {
+            Iterator<E> it = dgaVar.iterator();
+            while (it.hasNext()) {
+                if (collection.contains(it.next())) {
+                    it.remove();
+                    z = true;
+                }
+            }
+            return z;
+        }
+        for (Object obj : collection) {
+            z |= dgaVar.remove(obj);
+        }
+        return z;
     }
 }

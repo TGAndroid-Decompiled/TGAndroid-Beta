@@ -1,21 +1,15 @@
 package defpackage;
+public final class og8 implements Runnable {
+    public final byte a;
+    public final z31 b;
 
-import android.media.MediaFormat;
-import org.telegram.ui.PhotoViewer;
-public final class og8 implements wjc {
-    public final PhotoViewer a;
-
-    public og8(PhotoViewer photoViewer) {
-        this.a = photoViewer;
+    public og8(z31 z31Var, byte b) {
+        this.a = b;
+        this.b = z31Var;
     }
 
     @Override
-    public final void b(long j, long j2, kq4 kq4Var, MediaFormat mediaFormat) {
-        okc okcVar;
-        PhotoViewer photoViewer = this.a;
-        if (!photoViewer.I4 || (okcVar = photoViewer.G2) == null) {
-            return;
-        }
-        gl.d3(new l68(this, okcVar, (byte) 13));
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.og8.run():void");
     }
 }

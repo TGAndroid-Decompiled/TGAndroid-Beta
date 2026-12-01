@@ -12,15 +12,15 @@ public class MusicBrowserService extends MediaBrowserService {
     public final void onCreate() {
         super.onCreate();
         a.v();
-        setSessionToken((MediaSession.Token) ((i07) gpb.a(this).b.b).c.b);
+        setSessionToken((MediaSession.Token) ((h07) ipb.a(this).b.b).c.b);
     }
 
     @Override
     public final MediaBrowserService.BrowserRoot onGetRoot(String str, int i, Bundle bundle) {
         if (str != null) {
             if (1000 != i && Process.myUid() != i) {
-                HashSet hashSet = yy7.a;
-                if (i != 1000 && i != Process.myUid() && !yy7.a.contains(str)) {
+                HashSet hashSet = zy7.a;
+                if (i != 1000 && i != Process.myUid() && !zy7.a.contains(str)) {
                     PackageManager packageManager = getPackageManager();
                     try {
                         if (packageManager.checkPermission("android.permission.MEDIA_CONTENT_CONTROL", str) != 0) {
@@ -33,11 +33,11 @@ public class MusicBrowserService extends MediaBrowserService {
                     }
                 }
             }
-            gpb.a(this).getClass();
-            if (gpb.b()) {
+            ipb.a(this).getClass();
+            if (ipb.b()) {
                 return null;
             }
-            gpb.a(this).getClass();
+            ipb.a(this).getClass();
             Bundle bundle2 = new Bundle();
             bundle2.putBoolean("android.media.browse.CONTENT_STYLE_SUPPORTED", true);
             bundle2.putInt("android.media.browse.CONTENT_STYLE_BROWSABLE_HINT", 2);
@@ -49,15 +49,15 @@ public class MusicBrowserService extends MediaBrowserService {
 
     @Override
     public final void onLoadChildren(String str, MediaBrowserService.Result result) {
-        gpb a = gpb.a(this);
+        ipb a = ipb.a(this);
         a.getClass();
-        if (gpb.b()) {
-            Toast.makeText(getApplicationContext(), ve6.M0(2131751067, null), 1).show();
+        if (ipb.b()) {
+            Toast.makeText(getApplicationContext(), ue6.M0(2131751067, null), 1).show();
             stopSelf();
             result.detach();
             return;
         }
         result.detach();
-        a.c(str, new hp6(result, (byte) 16));
+        a.c(str, new gp6(result, (byte) 16));
     }
 }

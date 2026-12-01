@@ -18,12 +18,12 @@ public final class q38 extends Dialog {
         gl.T(getWindow());
         FrameLayout frameLayout = new FrameLayout(launchActivity);
         this.a = frameLayout;
-        at7 at7Var = new at7((byte) 21);
-        WeakHashMap weakHashMap = lmc.a;
-        dmc.i(frameLayout, at7Var);
+        bt7 bt7Var = new bt7((byte) 21);
+        WeakHashMap weakHashMap = pmc.a;
+        hmc.i(frameLayout, bt7Var);
         p38 p38Var = new p38(this, launchActivity);
         this.b = p38Var;
-        frameLayout.addView(p38Var, uxe.e(-1, -1, 119));
+        frameLayout.addView(p38Var, vxe.e(-1, -1, 119));
     }
 
     public static void a(q38 q38Var) {

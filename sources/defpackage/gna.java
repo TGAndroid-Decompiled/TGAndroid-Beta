@@ -37,7 +37,7 @@ public final class gna implements tx2 {
     }
 
     @Override
-    public final ix5 J(ViewGroup viewGroup) {
+    public final hx5 J(ViewGroup viewGroup) {
         return null;
     }
 
@@ -50,7 +50,7 @@ public final class gna implements tx2 {
     public final void N() {
         ArrayList arrayList = new ArrayList(1);
         arrayList.add(this.b);
-        nca.B(this.d.a).v0(this.c.getMessageObject(), arrayList, null);
+        oca.B(this.d.a).v0(this.c.getMessageObject(), arrayList, null);
     }
 
     @Override
@@ -61,11 +61,11 @@ public final class gna implements tx2 {
             TLRPC.TL_inputStickerSetID tL_inputStickerSetID = new TLRPC.TL_inputStickerSetID();
             tL_inputStickerSetID.access_hash = inputStickerSet.access_hash;
             tL_inputStickerSetID.id = inputStickerSet.id;
-            t9b t9bVar = new t9b(nnaVar.s.getContext(), nnaVar.s.y1, tL_inputStickerSetID, null, null, lnaVar.b);
-            t9bVar.g0 = true;
-            t9bVar.h = true;
-            t9bVar.Y1 = z;
-            t9bVar.show();
+            u9b u9bVar = new u9b(nnaVar.s.getContext(), nnaVar.s.y1, tL_inputStickerSetID, null, null, lnaVar.b);
+            u9bVar.g0 = true;
+            u9bVar.h = true;
+            u9bVar.Y1 = z;
+            u9bVar.show();
         }
     }
 
@@ -141,7 +141,7 @@ public final class gna implements tx2 {
 
     @Override
     public final void p() {
-        nca.B(this.d.a).v0(this.c.getMessageObject(), null, null);
+        oca.B(this.d.a).v0(this.c.getMessageObject(), null, null);
     }
 
     @Override
@@ -150,13 +150,21 @@ public final class gna implements tx2 {
     }
 
     @Override
-    public final a87 x() {
+    public final z77 x() {
         return this.c.getMessageObject();
     }
 
     @Override
     public final boolean y() {
         return false;
+    }
+
+    @Override
+    public final void P() {
+    }
+
+    @Override
+    public final void q() {
     }
 
     @Override
@@ -168,11 +176,7 @@ public final class gna implements tx2 {
     }
 
     @Override
-    public final void K(gca gcaVar) {
-    }
-
-    @Override
-    public final void P() {
+    public final void K(hca hcaVar) {
     }
 
     @Override
@@ -189,10 +193,6 @@ public final class gna implements tx2 {
 
     @Override
     public final void o(TLRPC.Document document) {
-    }
-
-    @Override
-    public final void q() {
     }
 
     @Override

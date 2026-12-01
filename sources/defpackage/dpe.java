@@ -1,81 +1,55 @@
 package defpackage;
 
-import java.math.RoundingMode;
-public abstract class dpe {
-    public static boolean a(double d) {
-        if (epe.b(d)) {
-            if (d == 0.0d || 52 - Long.numberOfTrailingZeros(epe.a(d)) <= Math.getExponent(d)) {
-                return true;
-            }
-            return false;
+import java.util.Arrays;
+public final class dpe extends bqe {
+    public final long a;
+
+    public dpe(long j) {
+        this.a = j;
+    }
+
+    @Override
+    public final int compareTo(Object obj) {
+        bqe bqeVar = (bqe) obj;
+        if (zza() != bqeVar.zza()) {
+            return zza() - bqeVar.zza();
+        }
+        int i = (Math.abs(this.a) > Math.abs(((dpe) bqeVar).a) ? 1 : (Math.abs(this.a) == Math.abs(((dpe) bqeVar).a) ? 0 : -1));
+        if (i < 0) {
+            return -1;
+        }
+        if (i > 0) {
+            return 1;
+        }
+        return 0;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && dpe.class == obj.getClass() && this.a == ((dpe) obj).a) {
+            return true;
         }
         return false;
     }
 
-    public static boolean b(double d) {
-        if (d > 0.0d && epe.b(d)) {
-            long a = epe.a(d);
-            if ((a & (a - 1)) == 0) {
-                return true;
-            }
-        }
-        return false;
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Integer.valueOf(zza()), Long.valueOf(this.a)});
     }
 
-    public static int c(double d) {
-        boolean z;
-        boolean b;
-        RoundingMode roundingMode = RoundingMode.CEILING;
-        boolean z2 = false;
-        if (d > 0.0d && epe.b(d)) {
-            z = true;
+    public final String toString() {
+        return Long.toString(this.a);
+    }
+
+    @Override
+    public final int zza() {
+        byte b;
+        if (this.a >= 0) {
+            b = 0;
         } else {
-            z = false;
+            b = 32;
         }
-        x1f.e("x must be positive and finite", z);
-        int exponent = Math.getExponent(d);
-        if (Math.getExponent(d) >= -1022) {
-            switch (cr3.a[roundingMode.ordinal()]) {
-                case 1:
-                    xye.b(b(d));
-                    break;
-                case 2:
-                    break;
-                case 3:
-                    z2 = !b(d);
-                    break;
-                case 4:
-                    if (exponent < 0) {
-                        z2 = true;
-                    }
-                    b = b(d);
-                    z2 &= !b;
-                    break;
-                case 5:
-                    if (exponent >= 0) {
-                        z2 = true;
-                    }
-                    b = b(d);
-                    z2 &= !b;
-                    break;
-                case 6:
-                case 7:
-                case 8:
-                    double longBitsToDouble = Double.longBitsToDouble((Double.doubleToRawLongBits(d) & 4503599627370495L) | 4607182418800017408L);
-                    if (longBitsToDouble * longBitsToDouble > 2.0d) {
-                        z2 = true;
-                        break;
-                    }
-                    break;
-                default:
-                    b95.g();
-                    return 0;
-            }
-            if (z2) {
-                return exponent + 1;
-            }
-            return exponent;
-        }
-        return c(d * 4.503599627370496E15d) - 52;
+        return bqe.c(b);
     }
 }

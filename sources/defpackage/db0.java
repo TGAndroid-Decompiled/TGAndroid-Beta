@@ -5,29 +5,29 @@ import java.util.Arrays;
 public final class db0 {
     public final String a;
     public final byte[] b;
-    public final gr8 c;
+    public final hr8 c;
 
-    public db0(String str, byte[] bArr, gr8 gr8Var) {
+    public db0(String str, byte[] bArr, hr8 hr8Var) {
         this.a = str;
         this.b = bArr;
-        this.c = gr8Var;
+        this.c = hr8Var;
     }
 
-    public static v07 a() {
-        v07 v07Var = new v07((byte) 8);
-        v07Var.d = gr8.a;
-        return v07Var;
+    public static u07 a() {
+        u07 u07Var = new u07((byte) 8);
+        u07Var.d = hr8.a;
+        return u07Var;
     }
 
-    public final db0 b(gr8 gr8Var) {
-        v07 a = a();
+    public final db0 b(hr8 hr8Var) {
+        u07 a = a();
         a.o0(this.a);
-        if (gr8Var != null) {
-            a.d = gr8Var;
+        if (hr8Var != null) {
+            a.d = hr8Var;
             a.c = this.b;
             return a.v();
         }
-        s5d.j("Null priority");
+        u5d.j("Null priority");
         return null;
     }
 

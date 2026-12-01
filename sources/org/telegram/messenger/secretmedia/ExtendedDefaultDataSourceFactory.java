@@ -6,13 +6,13 @@ import android.util.LongSparseArray;
 public final class ExtendedDefaultDataSourceFactory implements l83 {
     private final l83 baseDataSourceFactory;
     private final Context context;
-    private final y7c listener;
+    private final a8c listener;
     private final LongSparseArray<Uri> mtprotoUris;
 
-    public ExtendedDefaultDataSourceFactory(Context context, y7c y7cVar, l83 l83Var) {
+    public ExtendedDefaultDataSourceFactory(Context context, a8c a8cVar, l83 l83Var) {
         this.mtprotoUris = new LongSparseArray<>();
         this.context = context.getApplicationContext();
-        this.listener = y7cVar;
+        this.listener = a8cVar;
         this.baseDataSourceFactory = l83Var;
     }
 
@@ -25,11 +25,11 @@ public final class ExtendedDefaultDataSourceFactory implements l83 {
         this.mtprotoUris.put(j, uri);
     }
 
-    public ExtendedDefaultDataSourceFactory(android.content.Context r3, java.lang.String r4, defpackage.y7c r5) {
-        throw new UnsupportedOperationException("Method not decompiled: org.telegram.messenger.secretmedia.ExtendedDefaultDataSourceFactory.<init>(android.content.Context, java.lang.String, y7c):void");
+    public ExtendedDefaultDataSourceFactory(android.content.Context r3, java.lang.String r4, defpackage.a8c r5) {
+        throw new UnsupportedOperationException("Method not decompiled: org.telegram.messenger.secretmedia.ExtendedDefaultDataSourceFactory.<init>(android.content.Context, java.lang.String, a8c):void");
     }
 
     public ExtendedDefaultDataSourceFactory(Context context, String str) {
-        this(context, str, (y7c) null);
+        this(context, str, (a8c) null);
     }
 }

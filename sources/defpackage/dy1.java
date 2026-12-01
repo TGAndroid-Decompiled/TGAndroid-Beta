@@ -2,12 +2,12 @@ package defpackage;
 
 import android.content.Context;
 import org.telegram.ui.Components.ChatActivityEnterView;
-public final class dy1 extends aa7 {
+public final class dy1 extends z97 {
     public final byte E0;
     public final Object F0;
 
-    public dy1(Object obj, Context context, ysb ysbVar, byte b) {
-        super(context, ysbVar);
+    public dy1(Object obj, Context context, atb atbVar, byte b) {
+        super(context, atbVar);
         this.E0 = b;
         this.F0 = obj;
     }

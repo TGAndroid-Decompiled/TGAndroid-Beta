@@ -1,50 +1,88 @@
 package defpackage;
 
-import android.widget.TextView;
-import org.telegram.tgnet.tl.TL_account;
+import android.app.Dialog;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.ActionBar.e;
-public final class pcc extends d6 {
-    public final scc a;
+public final class pcc implements Runnable {
+    public final byte a;
+    public final ucc b;
+    public final TLRPC.TL_error c;
 
-    public pcc(scc sccVar) {
-        this.a = sccVar;
+    public pcc(ucc uccVar, TLRPC.TL_error tL_error, byte b) {
+        this.a = b;
+        this.b = uccVar;
+        this.c = tL_error;
     }
 
     @Override
-    public final void b(int i) {
-        String M0;
-        xn5 xn5Var;
-        scc sccVar = this.a;
-        if (i == -1) {
-            if (sccVar.H >= 0) {
-                xn5Var = ((e) sccVar).parentLayout;
-                if (xn5Var.getFragmentStack().size() == 1) {
-                    sccVar.M0();
+    public final void run() {
+        String G;
+        String G2;
+        byte b = this.a;
+        TLRPC.TL_error tL_error = this.c;
+        ucc uccVar = this.b;
+        switch (b) {
+            case 0:
+                uccVar.B0();
+                if (tL_error == null) {
+                    uccVar.getMessagesController().v4(0L, "VALIDATE_PASSWORD");
+                    AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(uccVar.getParentActivity());
+                    alertDialog$Builder.j(ue6.M0(2131747548, null), new lcc(uccVar, (byte) 3));
+                    String M0 = ue6.M0(2131747153, null);
+                    hd hdVar = alertDialog$Builder.a;
+                    hdVar.U = M0;
+                    hdVar.S = ue6.M0(2131743576, null);
+                    Dialog showDialog = uccVar.showDialog(hdVar);
+                    if (showDialog != null) {
+                        showDialog.setCanceledOnTouchOutside(false);
+                        showDialog.setCancelable(false);
+                        return;
+                    }
+                    return;
+                } else if (tL_error.text.startsWith("FLOOD_WAIT")) {
+                    int intValue = Utilities.z(tL_error.text).intValue();
+                    if (intValue < 60) {
+                        G = ue6.G(intValue, "Seconds", new Object[0]);
+                    } else {
+                        G = ue6.G(intValue / 60, "Minutes", new Object[0]);
+                    }
+                    uccVar.L0(ue6.M0(2131743576, null), ue6.a0("FloodWaitTime", null, 2131750638, G));
+                    return;
+                } else {
+                    uccVar.L0(ue6.M0(2131743576, null), tL_error.text);
                     return;
                 }
-            }
-            sccVar.finishFragment();
-        } else if (i == 1) {
-            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(sccVar.getParentActivity());
-            TL_account.Password password = sccVar.V;
-            if (password != null && password.has_password) {
-                M0 = ve6.M0(2131752559, null);
-            } else {
-                M0 = ve6.M0(2131752551, null);
-            }
-            String M02 = ve6.M0(2131752558, null);
-            String M03 = ve6.M0(2131754946, null);
-            hd hdVar = alertDialog$Builder.a;
-            hdVar.U = M0;
-            hdVar.S = M02;
-            alertDialog$Builder.j(M03, new yxb(this, (byte) 4));
-            alertDialog$Builder.g(ve6.M0(2131752562, null), null);
-            sccVar.showDialog(hdVar);
-            TextView textView = (TextView) hdVar.c(-1);
-            if (textView != null) {
-                aub.X(textView, ctb.q7, null);
-            }
+            case 1:
+                uccVar.B0();
+                if (tL_error == null) {
+                    if (uccVar.getParentActivity() != null) {
+                        uccVar.l0(new kcc(uccVar, (byte) 5));
+                        return;
+                    }
+                    return;
+                } else if (tL_error.text.startsWith("CODE_INVALID")) {
+                    uccVar.D0();
+                    return;
+                } else if (tL_error.text.startsWith("FLOOD_WAIT")) {
+                    int intValue2 = Utilities.z(tL_error.text).intValue();
+                    if (intValue2 < 60) {
+                        G2 = ue6.G(intValue2, "Seconds", new Object[0]);
+                    } else {
+                        G2 = ue6.G(intValue2 / 60, "Minutes", new Object[0]);
+                    }
+                    uccVar.L0(ue6.M0(2131689472, null), ue6.a0("FloodWaitTime", null, 2131750638, G2));
+                    return;
+                } else {
+                    uccVar.L0(ue6.M0(2131689472, null), tL_error.text);
+                    return;
+                }
+            case 2:
+                uccVar.w0(tL_error);
+                return;
+            default:
+                uccVar.r0(tL_error);
+                return;
         }
     }
 }

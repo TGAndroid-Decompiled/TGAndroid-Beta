@@ -9,7 +9,7 @@ import org.telegram.messenger.a;
 import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
 import org.telegram.ui.Components.CheckBoxBase;
 import org.telegram.utils.code.highlight.PrismaHighlighter;
-public final class x22 implements yqa, zqa, cx4, cw4, ed, mhc, l83, rhc, xr2 {
+public final class x22 implements zqa, ara, bx4, bw4, ed, phc, l83, uhc, xr2 {
     public final byte a;
 
     public x22(byte b) {
@@ -44,7 +44,7 @@ public final class x22 implements yqa, zqa, cx4, cw4, ed, mhc, l83, rhc, xr2 {
         }
     }
 
-    public static void d(Object obj, String str) {
+    public static void b(Object obj, String str) {
         throw new IllegalArgumentException(str + obj);
     }
 
@@ -53,7 +53,22 @@ public final class x22 implements yqa, zqa, cx4, cw4, ed, mhc, l83, rhc, xr2 {
     }
 
     @Override
-    public final void b(Object obj, float f) {
+    public final boolean c(rr6 rr6Var) {
+        switch (this.a) {
+            case 5:
+                return false;
+            default:
+                return ChatAttachAlertPhotoLayout.L1.containsValue(rr6Var);
+        }
+    }
+
+    @Override
+    public final n83 createDataSource() {
+        return new jx(a.b);
+    }
+
+    @Override
+    public final void d(Object obj, float f) {
         switch (this.a) {
             case 1:
                 ((y22) obj).setLoadProgress(f);
@@ -97,22 +112,7 @@ public final class x22 implements yqa, zqa, cx4, cw4, ed, mhc, l83, rhc, xr2 {
     }
 
     @Override
-    public final boolean c(sr6 sr6Var) {
-        switch (this.a) {
-            case 5:
-                return false;
-            default:
-                return ChatAttachAlertPhotoLayout.L1.containsValue(sr6Var);
-        }
-    }
-
-    @Override
-    public final n83 createDataSource() {
-        return new jx(a.b);
-    }
-
-    @Override
-    public final Boolean e(fdc fdcVar, View view, Integer num, Float f, Float f2) {
+    public final Boolean e(hdc hdcVar, View view, Integer num, Float f, Float f2) {
         byte b = this.a;
         return Boolean.FALSE;
     }
@@ -126,7 +126,7 @@ public final class x22 implements yqa, zqa, cx4, cw4, ed, mhc, l83, rhc, xr2 {
     public final Object g(Integer num, Object obj) {
         Integer num2 = (Integer) obj;
         if (num.intValue() == 0) {
-            return ve6.H(',', "Stars", num2.intValue());
+            return ue6.H(',', "Stars", num2.intValue());
         }
         return String.valueOf(num2);
     }
@@ -150,11 +150,11 @@ public final class x22 implements yqa, zqa, cx4, cw4, ed, mhc, l83, rhc, xr2 {
     }
 
     @Override
-    public final Object i(Object obj) {
+    public final Object j(Object obj) {
         Void r1 = (Void) obj;
         switch (this.a) {
             case 4:
-                ara araVar = d32.c0;
+                bra braVar = d32.c0;
                 return Boolean.FALSE;
             default:
                 return CheckBoxBase.I;

@@ -1,4 +1,13 @@
 package defpackage;
-public interface i66 extends k66 {
-    void b(l66 l66Var, b66 b66Var);
+
+import android.app.Activity;
+import android.content.Intent;
+public interface i66 {
+    void a(String str, e66 e66Var);
+
+    e66 b(Class cls, String str);
+
+    Activity e();
+
+    void startActivityForResult(Intent intent, int i);
 }

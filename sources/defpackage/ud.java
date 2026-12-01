@@ -23,13 +23,13 @@ public final class ud implements Runnable {
                 if (hdVar != null) {
                     hdVar.dismiss();
                 }
-                y01.u(context, ve6.M0(2131752868, null));
+                y01.u(context, ue6.M0(2131752868, null));
                 return;
             case 1:
                 if (hdVar != null) {
                     hdVar.dismiss();
                 }
-                y01.u(context, ve6.M0(2131752868, null));
+                y01.u(context, ue6.M0(2131752868, null));
                 return;
             default:
                 if (!((Activity) context).isFinishing()) {
@@ -37,7 +37,7 @@ public final class ud implements Runnable {
                         hdVar.dismiss();
                         return;
                     } catch (Exception e) {
-                        ae4.g(e, true);
+                        zd4.g(e, true);
                         return;
                     }
                 }

@@ -1,48 +1,19 @@
 package defpackage;
 
-import android.graphics.Point;
-public final class bvb extends jyd {
-    public final byte a;
-    public final jr7 b;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class bvb extends AnimatorListenerAdapter {
+    public final uvb a;
 
-    public bvb(jr7 jr7Var, byte b) {
-        this.a = b;
-        this.b = jr7Var;
+    public bvb(uvb uvbVar) {
+        this.a = uvbVar;
     }
 
     @Override
-    public final void a() {
-        switch (this.a) {
-            case 1:
-                ((spc) this.b).w.invalidate();
-                return;
-            default:
-                return;
-        }
-    }
-
-    @Override
-    public final void b(int i, int i2) {
-        boolean z;
-        switch (this.a) {
-            case 0:
-                Point point = gl.q;
-                boolean z2 = false;
-                if (point.x <= point.y) {
-                    z = true;
-                } else {
-                    z = false;
-                }
-                if (i <= i2) {
-                    z2 = true;
-                }
-                if (z == z2) {
-                    ((svb) this.b).z0.invalidate();
-                    return;
-                }
-                return;
-            default:
-                return;
+    public final void onAnimationEnd(Animator animator) {
+        uvb uvbVar = this.a;
+        if (uvbVar.Y0 == null) {
+            uvbVar.L0[0].setVisibility(4);
         }
     }
 }

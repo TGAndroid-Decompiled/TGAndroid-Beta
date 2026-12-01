@@ -3,7 +3,7 @@ package defpackage;
 import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_communities;
-public final class wo2 implements lhc {
+public final class wo2 implements ohc {
     public final byte a;
     public final ap2 b;
 
@@ -33,8 +33,8 @@ public final class wo2 implements lhc {
                 return;
             default:
                 ArrayList arrayList2 = (ArrayList) obj;
-                oec oecVar = (oec) obj2;
-                arrayList2.add(fdc.l(140, ap2Var.s));
+                qec qecVar = (qec) obj2;
+                arrayList2.add(hdc.l(140, ap2Var.s));
                 if (ae2.y(1, ap2Var.J)) {
                     TLRPC.Chat chat = ap2Var.J;
                     if (chat != null && (chatPhoto = chat.photo) != null && !(chatPhoto instanceof TLRPC.TL_chatPhotoEmpty)) {
@@ -42,26 +42,26 @@ public final class wo2 implements lhc {
                     } else {
                         i = 2131751808;
                     }
-                    fdc c = fdc.c(141, 2131232515, ve6.M0(i, null));
+                    hdc c = hdc.c(141, 2131232516, ue6.M0(i, null));
                     c.r = true;
                     arrayList2.add(c);
-                    arrayList2.add(fdc.F(2, gl.M(14.0f)));
-                    arrayList2.add(fdc.u(0, ve6.M0(2131751831, null)));
-                    arrayList2.add(fdc.j(7, ap2Var.r));
-                    arrayList2.add(fdc.F(1, gl.M(14.0f)));
+                    arrayList2.add(hdc.F(2, gl.M(14.0f)));
+                    arrayList2.add(hdc.u(0, ue6.M0(2131751831, null)));
+                    arrayList2.add(hdc.j(7, ap2Var.r));
+                    arrayList2.add(hdc.F(1, gl.M(14.0f)));
                 }
                 if (ae2.w(2, ap2Var.J)) {
-                    arrayList2.add(fdc.u(3, ve6.M0(2131751829, null)));
-                    fdc z = fdc.z(150, ve6.M0(2131751800, null), ve6.M0(2131751799, null));
+                    arrayList2.add(hdc.u(3, ue6.M0(2131751829, null)));
+                    hdc z = hdc.z(150, ue6.M0(2131751800, null), ue6.M0(2131751799, null));
                     z.M(ap2Var.n);
                     arrayList2.add(z);
-                    fdc z2 = fdc.z(151, ve6.M0(2131751798, null), ve6.M0(2131751797, null));
+                    hdc z2 = hdc.z(151, ue6.M0(2131751798, null), ue6.M0(2131751797, null));
                     z2.M(!ap2Var.n);
                     arrayList2.add(z2);
-                    arrayList2.add(fdc.F(4, gl.M(14.0f)));
+                    arrayList2.add(hdc.F(4, gl.M(14.0f)));
                 }
                 if (ae2.N(ap2Var.J)) {
-                    String M0 = ve6.M0(2131751922, null);
+                    String M0 = ue6.M0(2131751922, null);
                     TLRPC.ChatFull chatFull = ap2Var.K;
                     String str3 = "";
                     if (chatFull == null) {
@@ -69,24 +69,24 @@ public final class wo2 implements lhc {
                     } else {
                         str = Integer.toString(chatFull.admins_count);
                     }
-                    arrayList2.add(fdc.d(142, 2131232057, M0, str));
-                    String M02 = ve6.M0(2131751852, null);
+                    arrayList2.add(hdc.d(142, 2131232057, M0, str));
+                    String M02 = ue6.M0(2131751852, null);
                     TLRPC.ChatFull chatFull2 = ap2Var.K;
                     if (chatFull2 == null) {
                         str2 = "";
                     } else {
                         str2 = Integer.toString(chatFull2.requests_pending);
                     }
-                    arrayList2.add(fdc.d(143, 2131231034, M02, str2));
-                    String M03 = ve6.M0(2131751838, null);
+                    arrayList2.add(hdc.d(143, 2131231034, M02, str2));
+                    String M03 = ue6.M0(2131751838, null);
                     TLRPC.ChatFull chatFull3 = ap2Var.K;
                     if (chatFull3 != null) {
                         str3 = Integer.toString(chatFull3.kicked_count);
                     }
-                    arrayList2.add(fdc.d(144, 2131232423, M03, str3));
+                    arrayList2.add(hdc.d(144, 2131232423, M03, str3));
                 }
-                arrayList2.add(fdc.F(5, gl.M(14.0f)));
-                fdc c2 = fdc.c(146, 2131232184, ve6.M0(2131751875, null));
+                arrayList2.add(hdc.F(5, gl.M(14.0f)));
+                hdc c2 = hdc.c(146, 2131232184, ue6.M0(2131751875, null));
                 c2.r = true;
                 arrayList2.add(c2);
                 TLRPC.ChatFull chatFull4 = ap2Var.K;
@@ -95,7 +95,7 @@ public final class wo2 implements lhc {
                     while (i2 < size) {
                         TL_communities.CommunityPeer communityPeer = arrayList.get(i2);
                         i2++;
-                        arrayList2.add(fdc.x(ap2Var.getMessagesController().b2(bh3.n(communityPeer.peer))));
+                        arrayList2.add(hdc.x(ap2Var.getMessagesController().b2(bh3.n(communityPeer.peer))));
                     }
                     return;
                 }

@@ -1,27 +1,26 @@
 package defpackage;
-
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class u18 extends AnimatorListenerAdapter {
+public final class u18 implements Runnable {
     public final byte a;
-    public final v18 b;
+    public final w18 b;
+    public final px c;
 
-    public u18(v18 v18Var, byte b) {
+    public u18(w18 w18Var, px pxVar, byte b) {
         this.a = b;
-        this.b = v18Var;
+        this.b = w18Var;
+        this.c = pxVar;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
+    public final void run() {
         byte b = this.a;
-        v18 v18Var = this.b;
+        px pxVar = this.c;
+        w18 w18Var = this.b;
         switch (b) {
             case 0:
-                v18Var.K = null;
-                v18Var.f.f(new gg7(this, (byte) 20));
+                w18Var.p(pxVar, true);
                 return;
             default:
-                v18Var.f.f(new gg7(this, (byte) 21));
+                w18Var.f.f(new u18(w18Var, pxVar, (byte) 0));
                 return;
         }
     }

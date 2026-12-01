@@ -8,23 +8,23 @@ import java.util.HashSet;
 import org.telegram.messenger.ImageReceiver;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-public final class pj4 extends FrameLayout implements vsb {
-    public final ysb a;
+public final class pj4 extends FrameLayout implements xsb {
+    public final atb a;
     public final ne0 b;
     public final TextView c;
     public co2 d;
     public qj4 e;
 
-    public pj4(Context context, ysb ysbVar) {
+    public pj4(Context context, atb atbVar) {
         super(context);
-        this.a = ysbVar;
+        this.a = atbVar;
         ne0 ne0Var = new ne0(context);
         this.b = ne0Var;
-        addView(ne0Var, uxe.c(30.0f, 30));
+        addView(ne0Var, vxe.c(30.0f, 30));
         TextView textView = new TextView(context);
         this.c = textView;
         textView.setTextSize(1, 14.0f);
-        addView(textView, uxe.d(-2, -2.0f, 16, 36.0f, 0.0f, 14.0f, 0.0f));
+        addView(textView, vxe.d(-2, -2.0f, 16, 36.0f, 0.0f, 14.0f, 0.0f));
         updateColors();
     }
 
@@ -35,40 +35,40 @@ public final class pj4 extends FrameLayout implements vsb {
         byte b = qj4Var.d;
         String str = qj4Var.c;
         TextView textView = this.c;
-        ysb ysbVar = this.a;
+        atb atbVar = this.a;
         float f = 16.0f;
         if (b == 7) {
-            co2 M = ctb.M(gl.M(32.0f), 2131230998);
+            co2 M = etb.M(gl.M(32.0f), 2131230998);
             this.d = M;
             int M2 = gl.M(16.0f);
             int M3 = gl.M(16.0f);
             M.e = M2;
             M.f = M3;
-            ctb.z1(this.d, ctb.v0(ctb.Fi, ysbVar), false);
-            ctb.z1(this.d, ctb.v0(ctb.Ji, ysbVar), true);
+            etb.z1(this.d, etb.v0(etb.Fi, atbVar), false);
+            etb.z1(this.d, etb.v0(etb.Ji, atbVar), true);
             ne0Var.setImageDrawable(this.d);
             textView.setText(str);
             return;
         }
-        co2 M4 = ctb.M(gl.M(32.0f), qj4Var.a);
+        co2 M4 = etb.M(gl.M(32.0f), qj4Var.a);
         this.d = M4;
-        int i = ctb.Fi;
-        ctb.z1(M4, ctb.v0(i, ysbVar), false);
+        int i = etb.Fi;
+        etb.z1(M4, etb.v0(i, atbVar), false);
         co2 co2Var = this.d;
-        int i2 = ctb.Ji;
-        ctb.z1(co2Var, ctb.v0(i2, ysbVar), true);
+        int i2 = etb.Ji;
+        etb.z1(co2Var, etb.v0(i2, atbVar), true);
         if (qj4Var.d == 4) {
             TLObject tLObject = qj4Var.f;
             if (tLObject instanceof TLRPC.User) {
                 TLRPC.User user = (TLRPC.User) tLObject;
-                if (bgc.h(bgc.t0).f().id == user.id) {
-                    co2 M5 = ctb.M(gl.M(32.0f), 2131231005);
+                if (dgc.h(dgc.t0).f().id == user.id) {
+                    co2 M5 = etb.M(gl.M(32.0f), 2131231005);
                     int M6 = gl.M(16.0f);
                     int M7 = gl.M(16.0f);
                     M5.e = M6;
                     M5.f = M7;
-                    ctb.z1(M5, ctb.v0(i, ysbVar), false);
-                    ctb.z1(M5, ctb.v0(i2, ysbVar), true);
+                    etb.z1(M5, etb.v0(i, atbVar), false);
+                    etb.z1(M5, etb.v0(i2, atbVar), true);
                     ne0Var.setImageDrawable(M5);
                 } else {
                     ne0Var.getImageReceiver().q0(gl.M(16.0f));
@@ -93,26 +93,26 @@ public final class pj4 extends FrameLayout implements vsb {
     public final void updateColors() {
         qj4 qj4Var;
         boolean z = getBackground() instanceof ShapeDrawable;
-        ysb ysbVar = this.a;
+        atb atbVar = this.a;
         if (z) {
-            ctb.A1(ctb.v0(ctb.Ti, ysbVar), getBackground());
+            etb.A1(etb.v0(etb.Ti, atbVar), getBackground());
             invalidate();
         } else {
-            setBackground(ctb.b0(gl.M(28.0f), ctb.v0(ctb.Ti, ysbVar)));
+            setBackground(etb.b0(gl.M(28.0f), etb.v0(etb.Ti, atbVar)));
         }
         TextView textView = this.c;
         if (textView != null) {
-            textView.setTextColor(ctb.v0(ctb.G6, ysbVar));
+            textView.setTextColor(etb.v0(etb.G6, atbVar));
         }
         co2 co2Var = this.d;
         if (co2Var != null && (qj4Var = this.e) != null) {
             if (qj4Var.d == 7) {
-                ctb.z1(co2Var, ctb.v0(ctb.Fi, ysbVar), false);
-                ctb.z1(this.d, ctb.v0(ctb.Ji, ysbVar), true);
+                etb.z1(co2Var, etb.v0(etb.Fi, atbVar), false);
+                etb.z1(this.d, etb.v0(etb.Ji, atbVar), true);
                 return;
             }
-            ctb.z1(co2Var, ctb.v0(ctb.Fi, ysbVar), false);
-            ctb.z1(this.d, ctb.v0(ctb.Ji, ysbVar), true);
+            etb.z1(co2Var, etb.v0(etb.Fi, atbVar), false);
+            etb.z1(this.d, etb.v0(etb.Ji, atbVar), true);
         }
     }
 

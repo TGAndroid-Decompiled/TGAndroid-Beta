@@ -1,57 +1,58 @@
 package defpackage;
 
-import android.text.Editable;
-import android.text.TextWatcher;
-public final class vu3 implements TextWatcher {
-    public final int a;
-    public final gv3 b;
-    public final boolean c;
-    public final xu3 d;
+import android.view.KeyEvent;
+import android.view.View;
+import androidx.appcompat.widget.SearchView;
+import org.telegram.ui.ActionBar.a;
+public final class vu3 implements View.OnFocusChangeListener {
+    public final byte a;
+    public final KeyEvent.Callback b;
 
-    public vu3(xu3 xu3Var, int i, gv3 gv3Var, boolean z) {
-        this.d = xu3Var;
-        this.a = i;
-        this.b = gv3Var;
-        this.c = z;
+    public vu3(KeyEvent.Callback callback, byte b) {
+        this.a = b;
+        this.b = callback;
     }
 
     @Override
-    public final void afterTextChanged(Editable editable) {
-        xu3 xu3Var = this.d;
-        boolean z = xu3Var.a;
-        int i = this.a;
-        if (!z) {
-            if (i > 0 && editable != null && editable.length() > i) {
-                xu3Var.a = true;
-                CharSequence subSequence = editable.subSequence(0, i);
-                gv3 gv3Var = this.b;
-                gv3Var.setText(subSequence);
-                gv3Var.setSelection(gv3Var.length());
-                xu3Var.a = false;
-            }
-            xu3Var.b(editable);
-        }
-        if (this.c) {
-            while (true) {
-                int indexOf = editable.toString().indexOf("\n");
-                if (indexOf < 0) {
-                    break;
+    public final void onFocusChange(View view, boolean z) {
+        byte b = this.a;
+        KeyEvent.Callback callback = this.b;
+        switch (b) {
+            case 0:
+                wu3 wu3Var = (wu3) callback;
+                wu3Var.n = z;
+                if (wu3Var.h) {
+                    wu3Var.c();
+                    return;
                 }
-                editable.delete(indexOf, indexOf + 1);
-            }
+                return;
+            case 1:
+                hv3 hv3Var = (hv3) callback;
+                hv3Var.s = z;
+                if (hv3Var.n) {
+                    hv3Var.c();
+                }
+                hv3Var.a(z);
+                return;
+            case 2:
+                SearchView searchView = (SearchView) callback;
+                View.OnFocusChangeListener onFocusChangeListener = searchView.e0;
+                if (onFocusChangeListener != null) {
+                    onFocusChangeListener.onFocusChange(searchView, z);
+                    return;
+                }
+                return;
+            default:
+                if (z) {
+                    m6a m6aVar = (m6a) callback;
+                    m6aVar.Z1 = true;
+                    c86 c86Var = new c86(m6aVar.getContext(), 2);
+                    c86Var.a = 1;
+                    c86Var.p = (a.getCurrentActionBarHeight() + gl.m) - gl.M(1.0f);
+                    ((a86) m6aVar.j1.getLayoutManager()).v0(c86Var);
+                    return;
+                }
+                return;
         }
-        gn gnVar = xu3Var.y;
-        if (gnVar != null && i > 0) {
-            gnVar.a();
-            xu3Var.c();
-        }
-    }
-
-    @Override
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-    }
-
-    @Override
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

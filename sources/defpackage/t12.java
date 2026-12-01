@@ -1,5 +1,5 @@
 package defpackage;
-public final class t12 implements ura {
+public final class t12 implements vra {
     public final j22 a;
 
     public t12(j22 j22Var) {
@@ -7,7 +7,7 @@ public final class t12 implements ura {
     }
 
     @Override
-    public final void L(int i, boolean z) {
+    public final void M(int i, boolean z) {
         j22 j22Var = this.a;
         x12 x12Var = j22Var.H1;
         if (x12Var == j22Var.w1) {

@@ -14,15 +14,15 @@ public final class mx3 extends View {
     public final nx3 e;
     public ImageReceiver f;
     public long h;
-    public final lq5[] n;
+    public final kq5[] n;
     public ImageReceiver r;
     public final h51 s;
     public boolean w;
 
     public mx3(Context context, nx3 nx3Var) {
         super(context);
-        this.c = bgc.t0;
-        this.n = new lq5[2];
+        this.c = dgc.t0;
+        this.n = new kq5[2];
         this.s = new h51(this);
         setPadding(gl.M(2.0f), gl.M(2.0f), gl.M(2.0f), gl.M(2.0f));
         this.e = nx3Var;
@@ -46,7 +46,7 @@ public final class mx3 extends View {
                 int i2 = 1;
                 this.b = true;
                 this.h = document.id;
-                int i3 = jy3.y1;
+                int i3 = iy3.y1;
                 if (!z) {
                     i2 = 16388;
                 }
@@ -180,7 +180,7 @@ public final class mx3 extends View {
                     view = this.e;
                 }
                 imageReceiver3.p0(view);
-                TLRPC.PhotoSize x = vd4.x(document.thumbs, 90, false, null, false);
+                TLRPC.PhotoSize x = ud4.x(document.thumbs, 90, false, null, false);
                 if ("video/webm".equals(document.mime_type)) {
                     str = "80_80_g";
                 } else {
@@ -189,7 +189,7 @@ public final class mx3 extends View {
                 if (!mb6.e(1)) {
                     str = str.concat("_firstframe");
                 }
-                this.f.Z(jq5.b(document), str, jq5.c(x, document), "80_80", null, 0L, null, document, 0);
+                this.f.Z(iq5.b(document), str, iq5.c(x, document), "80_80", null, 0L, null, document, 0);
                 return;
             }
             return;

@@ -1,16 +1,20 @@
 package defpackage;
 
-import android.os.Build;
+import android.os.Parcel;
+import android.os.Parcelable;
 public abstract class oxd {
-    public static final int a;
+    public static final int a = 0;
 
     static {
-        int i;
-        if (Build.VERSION.SDK_INT >= 31) {
-            i = 33554432;
-        } else {
-            i = 0;
+        oxd.class.getClassLoader();
+    }
+
+    public static void a(Parcel parcel, Parcelable parcelable) {
+        if (parcelable == null) {
+            parcel.writeInt(0);
+            return;
         }
-        a = i;
+        parcel.writeInt(1);
+        parcelable.writeToParcel(parcel, 0);
     }
 }

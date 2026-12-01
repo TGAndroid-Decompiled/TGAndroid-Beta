@@ -2,7 +2,7 @@ package defpackage;
 
 import j$.util.Objects;
 import java.util.Arrays;
-public final class io extends xo5 {
+public final class io extends wo5 {
     public final String b;
     public final String c;
     public final short d;
@@ -17,8 +17,8 @@ public final class io extends xo5 {
     }
 
     @Override
-    public final void b(pw6 pw6Var) {
-        pw6Var.a(this.d, this.e);
+    public final void b(ow6 ow6Var) {
+        ow6Var.a(this.d, this.e);
     }
 
     public final boolean equals(Object obj) {

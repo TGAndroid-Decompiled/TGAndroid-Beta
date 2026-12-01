@@ -7,7 +7,7 @@ import android.os.Build;
 import android.view.View;
 import android.widget.FrameLayout;
 import androidx.recyclerview.widget.RecyclerView;
-public final class jd implements uv7, vpa {
+public final class jd implements vv7, wpa {
     public final byte a;
     public final FrameLayout b;
 
@@ -22,30 +22,30 @@ public final class jd implements uv7, vpa {
         FrameLayout frameLayout = this.b;
         switch (b) {
             case 1:
-                tb9 tb9Var = (tb9) recyclerView;
-                fl0.a(tb9Var, canvas, rectF, tb9Var, frameLayout);
+                ub9 ub9Var = (ub9) recyclerView;
+                fl0.a(ub9Var, canvas, rectF, ub9Var, frameLayout);
                 return;
             default:
-                tb9 tb9Var2 = (tb9) recyclerView;
-                fl0.a(tb9Var2, canvas, rectF, tb9Var2, frameLayout);
+                ub9 ub9Var2 = (ub9) recyclerView;
+                fl0.a(ub9Var2, canvas, rectF, ub9Var2, frameLayout);
                 return;
         }
     }
 
     @Override
-    public final e8d q0(View view, e8d e8dVar) {
+    public final f8d q0(View view, f8d f8dVar) {
         Rect rect = new Rect();
         int i = Build.VERSION.SDK_INT;
-        b8d b8dVar = e8dVar.a;
+        c8d c8dVar = f8dVar.a;
         if (i >= 30) {
-            lt5 f = b8dVar.f(527);
+            kt5 f = c8dVar.f(527);
             rect.set(f.a, f.b, f.c, f.d);
         } else {
-            rect.set(b8dVar.i().a, b8dVar.i().b, b8dVar.i().c, b8dVar.i().d);
+            rect.set(c8dVar.i().a, c8dVar.i().b, c8dVar.i().c, c8dVar.i().d);
         }
         FrameLayout frameLayout = this.b;
         frameLayout.setPadding(rect.left, rect.top, rect.right, rect.bottom + gl.n);
         frameLayout.requestLayout();
-        return e8dVar;
+        return f8dVar;
     }
 }

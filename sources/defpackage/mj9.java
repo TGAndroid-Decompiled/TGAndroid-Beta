@@ -20,19 +20,19 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 import java.util.ArrayList;
 public final class mj9 extends FrameLayout {
-    public final byte a = 1;
+    public final byte a = 0;
     public int b;
     public int c;
     public final Object d;
     public Object e;
     public final Object f;
 
-    public mj9(Context context, bhb bhbVar) {
+    public mj9(Context context, chb chbVar) {
         super(context);
         this.b = -1;
         int i = 0;
         this.c = 0;
-        this.f = new hoa(this, (byte) 27);
+        this.f = new ona(this, (byte) 29);
         ImageView imageView = new ImageView(context);
         imageView.setScaleType(ImageView.ScaleType.CENTER_CROP);
         addView(imageView, -1, -1);
@@ -46,62 +46,62 @@ public final class mj9 extends FrameLayout {
         TextView textView = new TextView(context);
         textView.setTextColor(-1);
         textView.setTypeface(gl.o());
-        textView.setText(ve6.M0(2131744412, null));
+        textView.setText(ue6.M0(2131744410, null));
         textView.setTextSize(1, 20.0f);
-        linearLayout.addView(textView, uxe.o(-2, -2));
+        linearLayout.addView(textView, vxe.o(-2, -2));
         TextView textView2 = new TextView(context);
         textView2.setTextColor(-1761607681);
-        textView2.setText(ve6.M0(2131744409, null));
+        textView2.setText(ue6.M0(2131744407, null));
         textView2.setTextSize(1, 14.0f);
         textView2.setGravity(1);
-        linearLayout.addView(textView2, uxe.k(68.0f, 8.0f, 68.0f, 36.0f, -2, -2));
+        linearLayout.addView(textView2, vxe.k(68.0f, 8.0f, 68.0f, 36.0f, -2, -2));
         ArrayList arrayList = new ArrayList(4);
         this.d = arrayList;
-        arrayList.add(new gbb(context, 2131624229, ve6.M0(2131744416, null), ve6.M0(2131744415, null)));
-        arrayList.add(new gbb(context, 2131624231, ve6.M0(2131744411, null), ve6.M0(2131744410, null)));
-        arrayList.add(new gbb(context, 2131624228, ve6.M0(2131744418, null), ve6.M0(2131744417, null)));
-        arrayList.add(new gbb(context, 2131624230, ve6.M0(2131744414, null), ve6.M0(2131744413, null)));
-        int measuredWidth = bhbVar.getMeasuredWidth() - gl.M(100.0f);
+        arrayList.add(new hbb(context, 2131624229, ue6.M0(2131744414, null), ue6.M0(2131744413, null)));
+        arrayList.add(new hbb(context, 2131624231, ue6.M0(2131744409, null), ue6.M0(2131744408, null)));
+        arrayList.add(new hbb(context, 2131624228, ue6.M0(2131744416, null), ue6.M0(2131744415, null)));
+        arrayList.add(new hbb(context, 2131624230, ue6.M0(2131744412, null), ue6.M0(2131744411, null)));
+        int measuredWidth = chbVar.getMeasuredWidth() - gl.M(100.0f);
         int size = arrayList.size();
         int i2 = 0;
         while (i2 < size) {
             Object obj = arrayList.get(i2);
             i2++;
-            gbb gbbVar = (gbb) obj;
-            TextPaint textPaint = gbbVar.e;
-            String str = gbbVar.a;
+            hbb hbbVar = (hbb) obj;
+            TextPaint textPaint = hbbVar.e;
+            String str = hbbVar.a;
             int length = str.length();
-            Rect rect = gbbVar.r;
+            Rect rect = hbbVar.r;
             textPaint.getTextBounds(str, 0, length, rect);
             int width = rect.width();
-            TextPaint textPaint2 = gbbVar.f;
-            String str2 = gbbVar.b;
+            TextPaint textPaint2 = hbbVar.f;
+            String str2 = hbbVar.b;
             textPaint2.getTextBounds(str2, 0, str2.length(), rect);
             int max = Math.max(width, rect.width()) + gl.M(8.0f) + gl.M(88.0f);
             if (max > measuredWidth) {
                 measuredWidth = max;
             }
         }
-        LinearLayout.LayoutParams layoutParams = new LinearLayout.LayoutParams(gl.M(8.0f) + measuredWidth > bhbVar.getMeasuredWidth() ? bhbVar.getMeasuredWidth() - gl.M(8.0f) : measuredWidth, gl.M(64.0f));
+        LinearLayout.LayoutParams layoutParams = new LinearLayout.LayoutParams(gl.M(8.0f) + measuredWidth > chbVar.getMeasuredWidth() ? chbVar.getMeasuredWidth() - gl.M(8.0f) : measuredWidth, gl.M(64.0f));
         layoutParams.setMargins(0, gl.M(5.0f), 0, gl.M(5.0f));
         ArrayList arrayList2 = (ArrayList) this.d;
         int size2 = arrayList2.size();
         while (i < size2) {
             Object obj2 = arrayList2.get(i);
             i++;
-            linearLayout.addView((gbb) obj2, layoutParams);
+            linearLayout.addView((hbb) obj2, layoutParams);
         }
         TextView textView3 = new TextView(context);
         textView3.setTextColor(-1);
         textView3.setTypeface(gl.o());
-        textView3.setText(ve6.M0(2131744419, null));
+        textView3.setText(ue6.M0(2131744417, null));
         textView3.setTextSize(1, 14.0f);
-        linearLayout.addView(textView3, uxe.k(0.0f, 73.0f, 0.0f, 0.0f, -2, -2));
-        addView(linearLayout, uxe.e(-1, -2, 17));
-        BitmapDrawable bitmapDrawable = new BitmapDrawable(getContext().getResources(), gl.i2(12.0f, 10, bhbVar));
+        linearLayout.addView(textView3, vxe.k(0.0f, 73.0f, 0.0f, 0.0f, -2, -2));
+        addView(linearLayout, vxe.e(-1, -2, 17));
+        BitmapDrawable bitmapDrawable = new BitmapDrawable(getContext().getResources(), gl.i2(12.0f, 10, chbVar));
         bitmapDrawable.setColorFilter(new PorterDuffColorFilter(-587202560, PorterDuff.Mode.DST_OVER));
         imageView.setImageDrawable(bitmapDrawable);
-        getViewTreeObserver().addOnGlobalLayoutListener(new fbb(this, textView3, bhbVar, textView2));
+        getViewTreeObserver().addOnGlobalLayoutListener(new gbb(this, textView3, chbVar, textView2));
     }
 
     public final void a(boolean z) {
@@ -117,15 +117,15 @@ public final class mj9 extends FrameLayout {
         ((ValueAnimator) this.e).setDuration(350L);
         ((ValueAnimator) this.e).setInterpolator(new AccelerateDecelerateInterpolator());
         ((ValueAnimator) this.e).getCurrentPlayTime();
-        ((ValueAnimator) this.e).addListener(new ya9(this, (byte) 27));
-        ((ValueAnimator) this.e).addUpdateListener(new mia(this, (byte) 18));
+        ((ValueAnimator) this.e).addListener(new za9(this, (byte) 27));
+        ((ValueAnimator) this.e).addUpdateListener(new nia(this, (byte) 18));
         ((ValueAnimator) this.e).start();
-        gl.e3((hoa) this.f, (((gbb) ((ArrayList) this.d).get(this.c)).c.m() << 1) + 100);
+        gl.e3((ona) this.f, (((hbb) ((ArrayList) this.d).get(this.c)).c.m() << 1) + 100);
     }
 
     public final void b() {
         ArrayList arrayList = (ArrayList) this.d;
-        gl.r((hoa) this.f);
+        gl.r((ona) this.f);
         ValueAnimator valueAnimator = (ValueAnimator) this.e;
         if (valueAnimator != null) {
             valueAnimator.cancel();
@@ -133,19 +133,19 @@ public final class mj9 extends FrameLayout {
         }
         int i = this.b;
         if (i != -1) {
-            gbb gbbVar = (gbb) arrayList.get(i);
-            r69 r69Var = gbbVar.c;
-            r69Var.H(0);
-            r69Var.stop();
-            gbbVar.n = 0.0f;
-            gbbVar.invalidate();
+            hbb hbbVar = (hbb) arrayList.get(i);
+            t69 t69Var = hbbVar.c;
+            t69Var.H(0);
+            t69Var.stop();
+            hbbVar.n = 0.0f;
+            hbbVar.invalidate();
         }
-        gbb gbbVar2 = (gbb) arrayList.get(this.c);
-        r69 r69Var2 = gbbVar2.c;
-        r69Var2.H(0);
-        r69Var2.stop();
-        gbbVar2.n = 0.0f;
-        gbbVar2.invalidate();
+        hbb hbbVar2 = (hbb) arrayList.get(this.c);
+        t69 t69Var2 = hbbVar2.c;
+        t69Var2.H(0);
+        t69Var2.stop();
+        hbbVar2.n = 0.0f;
+        hbbVar2.invalidate();
         c();
     }
 
@@ -167,7 +167,7 @@ public final class mj9 extends FrameLayout {
     public final void onDraw(Canvas canvas) {
         switch (this.a) {
             case 0:
-                int v0 = ctb.v0(ctb.h5, (ysb) this.e);
+                int v0 = etb.v0(etb.h5, (atb) this.e);
                 Paint paint = (Paint) this.d;
                 if (paint.getShader() == null || this.b != v0 || this.c != getHeight()) {
                     this.b = v0;
@@ -184,9 +184,9 @@ public final class mj9 extends FrameLayout {
         }
     }
 
-    public mj9(Context context, ysb ysbVar, float[] fArr) {
+    public mj9(Context context, atb atbVar, float[] fArr) {
         super(context);
-        this.e = ysbVar;
+        this.e = atbVar;
         this.f = fArr;
         this.d = new Paint();
         setWillNotDraw(false);

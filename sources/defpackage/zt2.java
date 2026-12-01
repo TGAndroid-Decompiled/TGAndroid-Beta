@@ -11,7 +11,7 @@ public final class zt2 extends c4 {
     public final String d;
     public final Integer e;
     public static final zt2 f = new zt2(0, null, null);
-    public static final Parcelable.Creator<zt2> CREATOR = new efd((byte) 2);
+    public static final Parcelable.Creator<zt2> CREATOR = new ffd((byte) 2);
 
     public zt2(int i, int i2, PendingIntent pendingIntent, String str, Integer num) {
         this.a = i;
@@ -115,7 +115,7 @@ public final class zt2 extends c4 {
             return false;
         }
         zt2 zt2Var = (zt2) obj;
-        if (this.b == zt2Var.b && r0f.a(this.c, zt2Var.c) && r0f.a(this.d, zt2Var.d) && r0f.a(this.e, zt2Var.e)) {
+        if (this.b == zt2Var.b && s0f.a(this.c, zt2Var.c) && s0f.a(this.d, zt2Var.d) && s0f.a(this.e, zt2Var.e)) {
             return true;
         }
         return false;
@@ -126,25 +126,25 @@ public final class zt2 extends c4 {
     }
 
     public final String toString() {
-        ap4 ap4Var = new ap4(this);
-        ap4Var.a(d(this.b), "statusCode");
-        ap4Var.a(this.c, "resolution");
-        ap4Var.a(this.d, "message");
-        ap4Var.a(this.e, "clientMethodKey");
-        return ap4Var.toString();
+        zo4 zo4Var = new zo4(this);
+        zo4Var.a(d(this.b), "statusCode");
+        zo4Var.a(this.c, "resolution");
+        zo4Var.a(this.d, "message");
+        zo4Var.a(this.e, "clientMethodKey");
+        return zo4Var.toString();
     }
 
     @Override
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = x3f.r(parcel, 20293);
-        x3f.q(parcel, 1, 4);
+        int r = y3f.r(parcel, 20293);
+        y3f.q(parcel, 1, 4);
         parcel.writeInt(this.a);
-        x3f.q(parcel, 2, 4);
+        y3f.q(parcel, 2, 4);
         parcel.writeInt(this.b);
-        x3f.k(parcel, 3, this.c, i);
-        x3f.l(parcel, 4, this.d);
-        x3f.i(parcel, 5, this.e);
-        x3f.s(parcel, r);
+        y3f.k(parcel, 3, this.c, i);
+        y3f.l(parcel, 4, this.d);
+        y3f.i(parcel, 5, this.e);
+        y3f.s(parcel, r);
     }
 
     public zt2(int i, PendingIntent pendingIntent, String str) {

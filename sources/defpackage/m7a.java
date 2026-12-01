@@ -1,41 +1,62 @@
 package defpackage;
 
-import android.util.Pair;
+import android.text.TextUtils;
 import java.util.ArrayList;
 import java.util.List;
-public final class m7a implements shc {
+public final class m7a implements vhc {
     public final byte a;
-    public final o7a b;
-    public final boolean c;
+    public final p7a b;
 
-    public m7a(o7a o7aVar, boolean z, byte b) {
+    public m7a(p7a p7aVar, byte b) {
         this.a = b;
-        this.b = o7aVar;
-        this.c = z;
+        this.b = p7aVar;
     }
 
     @Override
     public final void a(Object obj) {
         byte b = this.a;
-        boolean z = this.c;
-        o7a o7aVar = this.b;
+        p7a p7aVar = this.b;
         switch (b) {
             case 0:
-                List list = (List) obj;
-                ArrayList arrayList = o7aVar.X1;
-                if (z) {
-                    o7aVar.Y1.addAll(list);
+                String str = (String) obj;
+                ArrayList arrayList = p7aVar.X1;
+                f87 f87Var = p7aVar.m2;
+                p7aVar.e2 = str;
+                byte b2 = p7aVar.i2;
+                if (b2 != 1) {
+                    if (b2 != 2) {
+                        if (b2 == 3) {
+                            p7aVar.c1(false, true);
+                            p7aVar.Z0(true);
+                            return;
+                        }
+                        return;
+                    } else if (TextUtils.isEmpty(str)) {
+                        gl.r(f87Var);
+                        arrayList.clear();
+                        arrayList.addAll(zn0.f(p7aVar.h2.id));
+                        p7aVar.c1(false, true);
+                        p7aVar.Z0(true);
+                        return;
+                    } else {
+                        gl.r(f87Var);
+                        gl.e3(f87Var, 350L);
+                        return;
+                    }
                 }
-                if (o7aVar.i2 == 1) {
-                    arrayList.clear();
-                    arrayList.addAll(list);
-                    o7aVar.d1(true, true);
-                    o7aVar.Z0(true);
-                    return;
-                }
+                gl.r(f87Var);
+                gl.e3(f87Var, 350L);
                 return;
             default:
-                o7aVar.U0(z, (Pair) obj);
+                List list = (List) obj;
+                ArrayList arrayList2 = p7aVar.X1;
+                if (!TextUtils.isEmpty(p7aVar.e2)) {
+                    arrayList2.clear();
+                    arrayList2.addAll(list);
+                    p7aVar.d1(true, true);
+                    p7aVar.Z0(true);
+                    return;
+                }
                 return;
         }
     }

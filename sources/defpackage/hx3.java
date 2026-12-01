@@ -2,34 +2,34 @@ package defpackage;
 
 import android.content.Context;
 import android.view.View;
-public final class hx3 extends pnc {
+public final class hx3 extends tnc {
     public final boolean a;
     public final Context b;
-    public final jy3 c;
+    public final iy3 c;
 
-    public hx3(jy3 jy3Var, boolean z, Context context) {
-        this.c = jy3Var;
+    public hx3(iy3 iy3Var, boolean z, Context context) {
+        this.c = iy3Var;
         this.a = z;
         this.b = context;
     }
 
     @Override
     public final void b(View view, int i, int i2) {
-        tx3 tx3Var = (tx3) view;
+        sx3 sx3Var = (sx3) view;
         if (this.a) {
             i = 1;
         }
-        tx3Var.a(i);
+        sx3Var.a(i);
     }
 
     @Override
     public final View d(int i) {
         Context context = this.b;
-        jy3 jy3Var = this.c;
+        iy3 iy3Var = this.c;
         if (i == 1) {
-            return new sx3(jy3Var, context);
+            return new rx3(iy3Var, context);
         }
-        return new yx3(jy3Var, context);
+        return new xx3(iy3Var, context);
     }
 
     @Override

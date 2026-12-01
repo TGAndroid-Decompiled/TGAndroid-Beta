@@ -1,70 +1,116 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.drawable.Drawable;
-public abstract class t2d extends Drawable {
-    private final Path a = new Path();
-    public final Paint b;
-    public final lm c;
+import android.text.Editable;
+import android.text.TextUtils;
+import android.text.TextWatcher;
+import android.view.ViewGroup;
+import android.widget.ImageView;
+import org.telegram.ui.m;
+import org.telegram.ui.o;
+public final class t2d implements TextWatcher {
+    public final byte a;
+    public final ViewGroup b;
 
-    public t2d() {
-        Paint paint = new Paint(1);
-        this.b = paint;
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeJoin(Paint.Join.ROUND);
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        this.c = new lm(new kpc(this, (byte) 24), 350L, q53.h, 0);
+    public t2d(ViewGroup viewGroup, byte b) {
+        this.a = b;
+        this.b = viewGroup;
     }
 
     @Override
-    public final void draw(Canvas canvas) {
-        float d = this.c.d(true);
-        float centerX = getBounds().centerX();
-        float centerY = getBounds().centerY();
-        float width = getBounds().width();
-        float f = 0.57f * width;
-        this.a.rewind();
-        float f2 = f / 2.0f;
-        this.a.moveTo(centerX - gl.S1(f2, (-f) / 2.0f, d), centerY);
-        float f3 = f2 + centerX;
-        this.a.lineTo(f3, centerY);
-        float f4 = f3 - (0.27f * width);
-        float f5 = (0.54f * width) / 2.0f;
-        this.a.moveTo(f4, centerY - f5);
-        this.a.lineTo(f3, centerY);
-        this.a.lineTo(f4, f5 + centerY);
-        canvas.save();
-        Paint paint = this.b;
-        paint.setStrokeWidth(gl.M(2.0f));
-        canvas.translate(0.0f, (-width) * 0.1f * d);
-        canvas.rotate(d * 90.0f, centerX, centerY);
-        canvas.drawPath(this.a, paint);
-        canvas.restore();
+    public final void afterTextChanged(Editable editable) {
+        boolean z;
+        switch (this.a) {
+            case 0:
+                vt vtVar = (vt) this.b;
+                ImageView imageView = vtVar.K;
+                if (editable.length() > 0 && vtVar.U) {
+                    z = true;
+                } else {
+                    z = false;
+                }
+                gl.Q3(imageView, z, true);
+                String obj = editable.toString();
+                o oVar = vtVar.C0;
+                String lowerCase = obj.toLowerCase();
+                li7 li7Var = oVar.X0;
+                if (li7Var != null) {
+                    gl.r(li7Var);
+                    oVar.X0 = null;
+                }
+                if (TextUtils.isEmpty(lowerCase)) {
+                    oVar.F.clear();
+                    oVar.G = lowerCase;
+                    oVar.v0[0].c.E.clear();
+                    oVar.b0(false);
+                    boolean e = oVar.v0[0].e();
+                    m[] mVarArr = oVar.v0;
+                    if (e) {
+                        if (mVarArr[0].getWebView() != null) {
+                            yv0 webView = oVar.v0[0].getWebView();
+                            webView.J = new ws(oVar, (byte) 7);
+                            webView.findAllAsync("");
+                            oVar.f0();
+                        }
+                    } else {
+                        mVarArr[0].b.l1();
+                        oVar.U(0);
+                    }
+                    oVar.Y0 = -1;
+                    return;
+                }
+                int i = oVar.Y0 + 1;
+                oVar.Y0 = i;
+                if (oVar.v0[0].e()) {
+                    oVar.b0(true);
+                    if (oVar.v0[0].getWebView() != null) {
+                        yv0 webView2 = oVar.v0[0].getWebView();
+                        webView2.J = new ws(oVar, (byte) 7);
+                        webView2.findAllAsync(lowerCase);
+                        oVar.f0();
+                        return;
+                    }
+                    return;
+                }
+                li7 li7Var2 = new li7(oVar, lowerCase, i, (byte) 3);
+                oVar.X0 = li7Var2;
+                gl.e3(li7Var2, 400L);
+                return;
+            default:
+                return;
+        }
     }
 
     @Override
-    public final int getIntrinsicHeight() {
-        return gl.M(24.0f);
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        switch (this.a) {
+            case 0:
+                return;
+            default:
+                ak6 ak6Var = (ak6) this.b;
+                nj6 nj6Var = ak6Var.u0;
+                if (ak6Var.t0) {
+                    ak6Var.removeCallbacks(nj6Var);
+                    nj6Var.run();
+                    return;
+                }
+                return;
+        }
     }
 
     @Override
-    public final int getIntrinsicWidth() {
-        return gl.M(24.0f);
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
     }
 
-    @Override
-    public final int getOpacity() {
-        return -2;
+    private final void a(Editable editable) {
     }
 
-    @Override
-    public final void setAlpha(int i) {
+    private final void b(int i, int i2, int i3, CharSequence charSequence) {
     }
 
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
+    private final void c(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void d(int i, int i2, int i3, CharSequence charSequence) {
     }
 }

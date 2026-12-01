@@ -14,10 +14,10 @@ public final class z81 implements Runnable {
         w91 w91Var = this.b;
         switch (b) {
             case 0:
-                w91Var.k0(false);
+                w91Var.l0(false);
                 return;
             default:
-                w91Var.b0();
+                w91Var.c0();
                 return;
         }
     }

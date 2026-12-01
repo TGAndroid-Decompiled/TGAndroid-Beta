@@ -1,25 +1,21 @@
 package defpackage;
 
-import android.view.ViewTreeObserver;
-public final class c05 extends ii9 {
-    public final ViewTreeObserver d0;
-    public final uz4 e0;
+import android.graphics.drawable.Drawable;
+import android.view.ViewGroup;
+public final class c05 extends tl {
+    public final d05 N;
 
-    public c05(long j, String str, long j2, ysb ysbVar, ViewTreeObserver viewTreeObserver, uz4 uz4Var) {
-        super(j, str, j2, ysbVar);
-        this.d0 = viewTreeObserver;
-        this.e0 = uz4Var;
+    public c05(d05 d05Var, ViewGroup viewGroup, int i) {
+        super(i, viewGroup);
+        this.N = d05Var;
     }
 
     @Override
-    public final void onPause() {
-        super.onPause();
-        this.d0.removeOnPreDrawListener(this.e0);
-    }
-
-    @Override
-    public final void onResume() {
-        super.onResume();
-        this.d0.addOnPreDrawListener(this.e0);
+    public final void invalidate() {
+        super.invalidate();
+        Drawable drawable = this.N;
+        if (drawable.getCallback() != null) {
+            drawable.getCallback().invalidateDrawable(drawable);
+        }
     }
 }

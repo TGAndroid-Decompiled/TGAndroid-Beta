@@ -18,17 +18,17 @@ import org.telegram.tgnet.tl.TL_keyboard;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.EditTextBoldCursor;
 import org.telegram.ui.ProfileActivity;
-public final class zf implements ed, qi7, pe3, gn3, rf7, lac {
+public final class zf implements ed, pi7, pe3, fn3, rf7, oac {
     public final byte a;
     public final boolean b;
     public final Object c;
     public final Object d;
     public final Object e;
 
-    public zf(w9b w9bVar, lhc lhcVar, Context context, boolean z) {
+    public zf(x9b x9bVar, ohc ohcVar, Context context, boolean z) {
         this.a = (byte) 8;
-        this.d = w9bVar;
-        this.e = lhcVar;
+        this.d = x9bVar;
+        this.e = ohcVar;
         this.c = context;
         this.b = z;
     }
@@ -36,39 +36,39 @@ public final class zf implements ed, qi7, pe3, gn3, rf7, lac {
     @Override
     public final boolean b(TLRPC.TL_error tL_error) {
         RectF rectF = ProfileActivity.Z6;
-        return ((ProfileActivity) this.c).D2((boolean[]) this.d, this.b, (e) this.e, tL_error);
+        return ((ProfileActivity) this.c).E2((boolean[]) this.d, this.b, (e) this.e, tL_error);
     }
 
     @Override
     public final void c(TLRPC.TL_error tL_error, String str) {
         boolean z;
-        io3 io3Var = (io3) this.c;
-        hn3 hn3Var = (hn3) this.d;
-        hn3 hn3Var2 = (hn3) this.e;
-        if (io3Var.r != 4) {
+        ho3 ho3Var = (ho3) this.c;
+        gn3 gn3Var = (gn3) this.d;
+        gn3 gn3Var2 = (gn3) this.e;
+        if (ho3Var.r != 4) {
             return;
         }
         if (str == null) {
-            io3Var.J(3);
-            io3Var.K = hn3Var;
-            io3Var.F.f(false);
-            io3Var.l(0L, 240L);
+            ho3Var.J(3);
+            ho3Var.K = gn3Var;
+            ho3Var.F.f(false);
+            ho3Var.l(0L, 240L);
             if (!this.b) {
-                io3Var.J = null;
+                ho3Var.J = null;
             }
-            io3Var.w.e(hn3Var.a(), false);
-            yo3 yo3Var = io3Var.w;
-            if (io3Var.J != null) {
+            ho3Var.w.e(gn3Var.a(), false);
+            xo3 xo3Var = ho3Var.w;
+            if (ho3Var.J != null) {
                 z = true;
             } else {
                 z = false;
             }
-            yo3Var.setRevert(z);
-            io3Var.G(false);
-            io3.K(tL_error);
+            xo3Var.setRevert(z);
+            ho3Var.G(false);
+            ho3.K(tL_error);
             return;
         }
-        gl.e3(new kw2(io3Var, str, hn3Var2, (byte) 11), Math.max(0L, (io3Var.W + 1200) - SystemClock.uptimeMillis()));
+        gl.e3(new kw2(ho3Var, str, gn3Var2, (byte) 11), Math.max(0L, (ho3Var.W + 1200) - SystemClock.uptimeMillis()));
     }
 
     @Override
@@ -83,8 +83,8 @@ public final class zf implements ed, qi7, pe3, gn3, rf7, lac {
         if (this.b) {
             boolean z = true;
             CountDownLatch countDownLatch = new CountDownLatch(1);
-            new Thread(new f49(mg9Var, countDownLatch, (byte) 19)).start();
-            ExecutorService executorService = xhc.a;
+            new Thread(new b49(mg9Var, countDownLatch, (byte) 20)).start();
+            ExecutorService executorService = aic.a;
             boolean z2 = false;
             try {
                 long j = 2000000000;
@@ -118,15 +118,15 @@ public final class zf implements ed, qi7, pe3, gn3, rf7, lac {
     }
 
     @Override
-    public final ce9 i(int i, w6c w6cVar, int[] iArr) {
+    public final de9 k(int i, y6c y6cVar, int[] iArr) {
         se3 se3Var = (se3) this.c;
         ne3 ne3Var = (ne3) this.d;
         se3Var.getClass();
         he3 he3Var = new he3(se3Var, ne3Var);
         int i2 = ((int[]) this.e)[i];
-        mr5 p = pr5.p();
-        for (int i3 = 0; i3 < w6cVar.a; i3++) {
-            p.c(new je3(i, w6cVar, i3, ne3Var, iArr[i3], this.b, he3Var, i2));
+        lr5 p = or5.p();
+        for (int i3 = 0; i3 < y6cVar.a; i3++) {
+            p.c(new je3(i, y6cVar, i3, ne3Var, iArr[i3], this.b, he3Var, i2));
         }
         return p.f();
     }
@@ -152,7 +152,7 @@ public final class zf implements ed, qi7, pe3, gn3, rf7, lac {
                         context.startActivity(intent);
                         return;
                     } catch (Exception e) {
-                        ae4.g(e, true);
+                        zd4.g(e, true);
                         return;
                     }
                 }
@@ -166,21 +166,21 @@ public final class zf implements ed, qi7, pe3, gn3, rf7, lac {
                 ((fg7) this.d).z2 = 1;
                 fg7.e1().edit().putInt("secretWebpage2", ov1Var.getMessagesController().z2).commit();
                 ov1Var.Z5 = null;
-                ov1Var.tb((CharSequence) this.e, z2);
+                ov1Var.ub((CharSequence) this.e, z2);
                 return;
             case 7:
                 boolean z3 = this.b;
                 we7 we7Var = (we7) this.c;
                 EditTextBoldCursor editTextBoldCursor = (EditTextBoldCursor) this.d;
-                en9 en9Var = (en9) this.e;
-                int i2 = en9Var.b;
+                fn9 fn9Var = (fn9) this.e;
+                int i2 = fn9Var.b;
                 if (!z3) {
                     we7Var.run();
                     return;
                 }
                 String trim = editTextBoldCursor.getText().toString().trim();
                 if (!TextUtils.isEmpty(trim)) {
-                    TL_iv.pageBlockButtonRow d = en9Var.d();
+                    TL_iv.pageBlockButtonRow d = fn9Var.d();
                     if (d != null && i2 >= 0 && i2 < d.buttons.size()) {
                         pageButton = d.buttons.get(i2);
                     } else {
@@ -199,7 +199,7 @@ public final class zf implements ed, qi7, pe3, gn3, rf7, lac {
                     }
                     if (j > 0) {
                         TL_keyboard.TL_inlineButtonTypeUserProfile tL_inlineButtonTypeUserProfile = new TL_keyboard.TL_inlineButtonTypeUserProfile();
-                        TL_iv.pageBlockButtonRow d2 = en9Var.d();
+                        TL_iv.pageBlockButtonRow d2 = fn9Var.d();
                         if (d2 != null && i2 >= 0 && i2 < d2.buttons.size()) {
                             pageButton2 = d2.buttons.get(i2);
                         } else {
@@ -212,32 +212,32 @@ public final class zf implements ed, qi7, pe3, gn3, rf7, lac {
                             j2 = ((TL_keyboard.TL_inlineButtonTypeUserProfile) inlineButtonType2).user_id;
                         }
                         tL_inlineButtonTypeUserProfile.user_id = j2;
-                        en9Var.a(trim, tL_inlineButtonTypeUserProfile);
+                        fn9Var.a(trim, tL_inlineButtonTypeUserProfile);
                         return;
                     }
                     return;
                 }
                 return;
             default:
-                w9b w9bVar = (w9b) this.d;
-                lhc lhcVar = (lhc) this.e;
+                x9b x9bVar = (x9b) this.d;
+                ohc ohcVar = (ohc) this.e;
                 Context context2 = (Context) this.c;
                 boolean z4 = this.b;
-                String trim2 = w9bVar.getText().toString().trim();
+                String trim2 = x9bVar.getText().toString().trim();
                 if (!TextUtils.isEmpty(trim2) && !TextUtils.isEmpty(gl.J3(trim2.toString()))) {
-                    gl.u1(w9bVar);
+                    gl.u1(x9bVar);
                     if (!z4) {
                         d73Var = new d73();
                     }
                     hd hdVar2 = new hd(3, d73Var, context2);
                     hdVar2.q(250L);
-                    lhcVar.a(trim2, new lq7(hdVar2, hdVar, w9bVar, (byte) 12));
+                    ohcVar.a(trim2, new mq7(hdVar2, hdVar, x9bVar, (byte) 12));
                     return;
                 }
-                w9bVar.setErrorText(".");
-                gl.B3(-6.0f, w9bVar, null);
+                x9bVar.setErrorText(".");
+                gl.B3(-6.0f, x9bVar, null);
                 jx0.APP_ERROR.a();
-                gl.F3(w9bVar);
+                gl.F3(x9bVar);
                 return;
         }
     }
@@ -252,7 +252,7 @@ public final class zf implements ed, qi7, pe3, gn3, rf7, lac {
         }
         to2Var.b = -j;
         to2Var.c = to2Var.getMessagesController().M0(Long.valueOf(j));
-        to2Var.Y(str, this.b);
+        to2Var.Z(str, this.b);
     }
 
     public zf(Object obj, Object obj2, boolean z, Object obj3, byte b) {
@@ -263,10 +263,10 @@ public final class zf implements ed, qi7, pe3, gn3, rf7, lac {
         this.e = obj3;
     }
 
-    public zf(e eVar, jr7 jr7Var, CharSequence charSequence, boolean z, byte b) {
+    public zf(e eVar, kr7 kr7Var, CharSequence charSequence, boolean z, byte b) {
         this.a = b;
         this.c = eVar;
-        this.d = jr7Var;
+        this.d = kr7Var;
         this.e = charSequence;
         this.b = z;
     }

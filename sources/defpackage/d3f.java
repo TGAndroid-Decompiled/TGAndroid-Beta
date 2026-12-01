@@ -1,17 +1,18 @@
 package defpackage;
-public final class d3f implements gv7 {
-    public static final d3f a = new Object();
+public enum d3f implements jud {
+    TYPE_UNKNOWN(0),
+    TYPE_THIN(1),
+    TYPE_THICK(2),
+    TYPE_GMV(3);
+    
+    public final byte a;
 
-    static {
-        nsb.z(nsb.q(qsd.class, nsb.u(nsb.q(qsd.class, nsb.u(nsb.q(qsd.class, nsb.u(nsb.q(qsd.class, new kqd(1)), 2)), 3)), 4)));
+    d3f(int i) {
+        this.a = i;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            hv7 hv7Var = (hv7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final int zza() {
+        return this.a;
     }
 }

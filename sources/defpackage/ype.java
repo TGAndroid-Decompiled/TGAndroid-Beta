@@ -1,17 +1,10 @@
 package defpackage;
-public final class ype implements gv7 {
-    public static final ype a = new Object();
 
-    static {
-        nsb.z(nsb.r(uud.class, nsb.v(nsb.r(uud.class, new mtd(1)), 2)));
-    }
+import android.text.InputFilter;
+public abstract class ype {
+    public abstract InputFilter[] a(InputFilter[] inputFilterArr);
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            hv7 hv7Var = (hv7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
-    }
+    public abstract void b(boolean z);
+
+    public abstract void c(boolean z);
 }

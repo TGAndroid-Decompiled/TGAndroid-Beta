@@ -20,12 +20,12 @@ public final class js0 implements RequestDelegate {
     public final Object g;
     public final Object h;
 
-    public js0(int i, hd hdVar, Context context, long j, ysb ysbVar, nu0 nu0Var, p pVar) {
+    public js0(int i, hd hdVar, Context context, long j, atb atbVar, nu0 nu0Var, p pVar) {
         this.b = i;
         this.d = hdVar;
         this.e = context;
         this.c = j;
-        this.f = ysbVar;
+        this.f = atbVar;
         this.g = nu0Var;
         this.h = pVar;
     }
@@ -41,7 +41,7 @@ public final class js0 implements RequestDelegate {
         Object obj5 = this.d;
         switch (b) {
             case 0:
-                gl.d3(new ms0(tLObject, this.b, (hd) obj5, (Context) obj3, this.c, (ysb) obj4, (nu0) obj2, (p) obj));
+                gl.d3(new ms0(tLObject, this.b, (hd) obj5, (Context) obj3, this.c, (atb) obj4, (nu0) obj2, (p) obj));
                 return;
             case 1:
                 gl.d3(new ms0(this.b, tL_error, (ct0) obj5, (TLRPC.TL_inputCheckPasswordSRP) obj3, (TwoStepVerificationActivity) obj4, (hz) obj2, (e) obj, this.c));
@@ -65,7 +65,7 @@ public final class js0 implements RequestDelegate {
                     }
                 }
                 if (atomicInteger.incrementAndGet() == i && !hashSet.isEmpty()) {
-                    gl.d3(new f95(jc5Var, hashSet, yd2Var, str, (byte) 1));
+                    gl.d3(new e95(jc5Var, hashSet, yd2Var, str, (byte) 1));
                     return;
                 }
                 return;
@@ -75,25 +75,25 @@ public final class js0 implements RequestDelegate {
                 return;
             default:
                 Activity activity = (Activity) obj5;
-                ysb ysbVar = (ysb) obj4;
+                atb atbVar = (atb) obj4;
                 byte[] bArr = (byte[]) obj3;
                 ov1 ov1Var = (ov1) obj2;
-                a87 a87Var = (a87) obj;
+                z77 z77Var = (z77) obj;
                 if (tLObject != null) {
                     if (tLObject instanceof TLRPC.TL_channels_sponsoredMessageReportResultChooseOption) {
-                        gl.d3(new xs6((TLRPC.TL_channels_sponsoredMessageReportResultChooseOption) tLObject, activity, ysbVar, this.c, bArr, ov1Var, a87Var, (byte) 4));
+                        gl.d3(new ws6((TLRPC.TL_channels_sponsoredMessageReportResultChooseOption) tLObject, activity, atbVar, this.c, bArr, ov1Var, z77Var, (byte) 4));
                         return;
                     } else if (tLObject instanceof TLRPC.TL_channels_sponsoredMessageReportResultReported) {
-                        gl.e3(new xf9(ov1Var, activity, ysbVar, a87Var, (byte) 0), 200L);
+                        gl.e3(new yf9(ov1Var, activity, atbVar, z77Var, (byte) 0), 200L);
                         return;
                     } else if (tLObject instanceof TLRPC.TL_channels_sponsoredMessageReportResultAdsHidden) {
-                        gl.e3(new hm1(ov1Var, i, a87Var), 200L);
+                        gl.e3(new hm1(ov1Var, i, z77Var), 200L);
                         return;
                     } else {
                         return;
                     }
                 } else if (tL_error != null && "AD_EXPIRED".equalsIgnoreCase(tL_error.text)) {
-                    gl.e3(new xf9(ov1Var, activity, ysbVar, a87Var, (byte) 1), 200L);
+                    gl.e3(new yf9(ov1Var, activity, atbVar, z77Var, (byte) 1), 200L);
                     return;
                 } else {
                     return;
@@ -121,13 +121,13 @@ public final class js0 implements RequestDelegate {
         this.h = str;
     }
 
-    public js0(Activity activity, ysb ysbVar, long j, byte[] bArr, ov1 ov1Var, a87 a87Var, int i) {
+    public js0(Activity activity, atb atbVar, long j, byte[] bArr, ov1 ov1Var, z77 z77Var, int i) {
         this.d = activity;
-        this.f = ysbVar;
+        this.f = atbVar;
         this.c = j;
         this.e = bArr;
         this.g = ov1Var;
-        this.h = a87Var;
+        this.h = z77Var;
         this.b = i;
     }
 

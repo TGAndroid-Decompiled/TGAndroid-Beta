@@ -1,16 +1,14 @@
 package defpackage;
 
-import android.os.IBinder;
 import android.os.IInterface;
-public final class k3e implements IInterface {
-    public final IBinder a;
+public interface k3e extends IInterface {
+    boolean getBooleanFlagValue(String str, boolean z, int i);
 
-    public k3e(IBinder iBinder) {
-        this.a = iBinder;
-    }
+    int getIntFlagValue(String str, int i, int i2);
 
-    @Override
-    public final IBinder asBinder() {
-        return this.a;
-    }
+    long getLongFlagValue(String str, long j, int i);
+
+    String getStringFlagValue(String str, String str2, int i);
+
+    void init(ao5 ao5Var);
 }

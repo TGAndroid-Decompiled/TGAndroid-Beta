@@ -1,45 +1,17 @@
 package defpackage;
+public final class dyd implements hv7 {
+    public static final dyd a = new Object();
 
-import android.os.Build;
-public abstract class dyd {
-    public static int a(tj0 tj0Var, sj0 sj0Var) {
-        byte b = tj0Var.d;
-        if (b != 0) {
-            return b;
-        }
-        if (sj0Var != null) {
-            return 15;
-        }
-        return 255;
+    static {
+        psb.z(psb.o(shd.class, psb.s(psb.o(shd.class, psb.s(psb.o(shd.class, new pgd(1)), 2)), 3)));
     }
 
-    public static boolean b(int i) {
-        if ((i & 32768) != 0) {
-            return true;
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            iv7 iv7Var = (iv7) obj2;
+            throw null;
         }
-        return false;
-    }
-
-    public static boolean c(int i) {
-        if (i != 15 && i != 255) {
-            if (i != 32768) {
-                if (i != 32783) {
-                    if (i != 33023 && i != 0) {
-                        return false;
-                    }
-                    return true;
-                }
-                int i2 = Build.VERSION.SDK_INT;
-                if (i2 >= 28 && i2 <= 29) {
-                    return false;
-                }
-                return true;
-            } else if (Build.VERSION.SDK_INT < 30) {
-                return false;
-            } else {
-                return true;
-            }
-        }
-        return true;
+        throw new ClassCastException();
     }
 }

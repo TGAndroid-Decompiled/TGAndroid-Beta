@@ -52,7 +52,7 @@ public final class bv2 extends d6 {
             i2 = ((e) fv2Var).currentAccount;
             fg7.s1(i2).X3.edit().putInt("dialog_bar_vis3" + fv2Var.I, 3).commit();
             fv2Var.getNotificationCenter().k(2, 1);
-            fv2Var.getNotificationCenter().k(nr7.Q0, Long.valueOf(fv2Var.I));
+            fv2Var.getNotificationCenter().k(or7.Q0, Long.valueOf(fv2Var.I));
             if (Y1 != null) {
                 if (textWithEntities != null && textWithEntities.text.length() > 0) {
                     Y1.flags2 |= 4194304;
@@ -63,7 +63,7 @@ public final class bv2 extends d6 {
                 }
                 i3 = ((e) fv2Var).currentAccount;
                 vi7.a0(i3).l2(Y1, true);
-                fv2Var.getNotificationCenter().k(nr7.E0, Long.valueOf(Y1.id), Y1);
+                fv2Var.getNotificationCenter().k(or7.E0, Long.valueOf(Y1.id), Y1);
             }
             fv2Var.finishFragment();
             ev2 ev2Var = fv2Var.P;

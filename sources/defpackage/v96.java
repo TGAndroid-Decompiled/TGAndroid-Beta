@@ -7,7 +7,7 @@ import android.graphics.Path;
 import android.graphics.PorterDuff;
 import android.graphics.PorterDuffXfermode;
 import android.graphics.RectF;
-public final class v96 extends o54 {
+public final class v96 extends n54 {
     public final Paint n;
     private Path r;
 

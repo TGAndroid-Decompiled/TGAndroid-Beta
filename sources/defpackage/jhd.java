@@ -1,15 +1,12 @@
 package defpackage;
-public final class jhd {
-    public static final jhd a;
-    public static final jhd[] b;
 
-    static {
-        ?? r0 = new Enum("DEFAULT", 0);
-        a = r0;
-        b = new jhd[]{r0, new Enum("SIGNED", 1), new Enum("FIXED", 2)};
+import android.os.IBinder;
+public final class jhd extends o9d {
+    public jhd(IBinder iBinder) {
+        super(iBinder, "com.google.android.gms.cast.internal.ICastDeviceController", (byte) 3);
     }
 
-    public static jhd[] values() {
-        return (jhd[]) b.clone();
+    public final void Z() {
+        W(R(), 1);
     }
 }

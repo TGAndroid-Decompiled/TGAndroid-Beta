@@ -1,5 +1,3 @@
 package defpackage;
-
-import android.os.IInterface;
-public interface hge extends IInterface {
+public final class hge extends o9d implements yre {
 }

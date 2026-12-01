@@ -1,17 +1,11 @@
 package defpackage;
-public final class lee implements gv7 {
-    public static final lee a = new Object();
 
-    static {
-        nsb.z(nsb.p(tid.class, nsb.t(nsb.p(tid.class, nsb.t(nsb.p(tid.class, new mhd(1)), 2)), 3)));
-    }
+import java.io.Serializable;
+public final class lee extends qee implements Serializable {
+    public final byte[] b;
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            hv7 hv7Var = (hv7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public lee(byte[] bArr) {
+        bArr.getClass();
+        this.b = bArr;
     }
 }

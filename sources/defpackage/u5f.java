@@ -1,27 +1,57 @@
 package defpackage;
-
-import android.content.Context;
-import android.widget.TextView;
 public abstract class u5f {
-    public static t96 a(Context context, float f, int i, boolean z, ysb ysbVar) {
-        int i2 = ctb.Xc;
-        t96 t96Var = new t96(context, null);
-        t96Var.setTextSize(1, f);
-        aub.X(t96Var, i, ysbVar);
-        aub.G(t96Var, i2, ysbVar);
-        if (z) {
-            t96Var.setTypeface(gl.o());
+    public static String a(z51 z51Var) {
+        StringBuilder sb = new StringBuilder(z51Var.size());
+        for (int i = 0; i < z51Var.size(); i++) {
+            byte h = z51Var.h(i);
+            if (h != 34) {
+                if (h != 39) {
+                    if (h != 92) {
+                        switch (h) {
+                            case 7:
+                                sb.append("\\a");
+                                continue;
+                            case 8:
+                                sb.append("\\b");
+                                continue;
+                            case 9:
+                                sb.append("\\t");
+                                continue;
+                            case 10:
+                                sb.append("\\n");
+                                continue;
+                            case 11:
+                                sb.append("\\v");
+                                continue;
+                            case 12:
+                                sb.append("\\f");
+                                continue;
+                            case 13:
+                                sb.append("\\r");
+                                continue;
+                            default:
+                                if (h >= 32 && h <= 126) {
+                                    sb.append((char) h);
+                                    continue;
+                                } else {
+                                    sb.append('\\');
+                                    sb.append((char) (((h >>> 6) & 3) + 48));
+                                    sb.append((char) (((h >>> 3) & 7) + 48));
+                                    sb.append((char) ((h & 7) + 48));
+                                    break;
+                                }
+                                break;
+                        }
+                    } else {
+                        sb.append("\\\\");
+                    }
+                } else {
+                    sb.append("\\'");
+                }
+            } else {
+                sb.append("\\\"");
+            }
         }
-        return t96Var;
-    }
-
-    public static TextView b(Context context, float f, int i, boolean z, ysb ysbVar) {
-        TextView textView = new TextView(context);
-        textView.setTextSize(1, f);
-        aub.X(textView, i, ysbVar);
-        if (z) {
-            textView.setTypeface(gl.o());
-        }
-        return textView;
+        return sb.toString();
     }
 }

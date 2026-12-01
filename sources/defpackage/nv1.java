@@ -2,7 +2,7 @@ package defpackage;
 
 import android.app.Activity;
 import org.telegram.ui.Components.NumberTextView;
-public final class nv1 extends dra {
+public final class nv1 extends era {
     public boolean N0;
     public final ov1 O0;
 

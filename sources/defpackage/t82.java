@@ -21,7 +21,7 @@ public final class t82 implements d22 {
 
     @Override
     public final void p(p1 p1Var) {
-        nr7.f(this.b.J).d(p1Var);
+        or7.f(this.b.J).d(p1Var);
     }
 
     @Override
@@ -31,32 +31,32 @@ public final class t82 implements d22 {
 
     @Override
     public final void z0(int i, boolean z, boolean z2, int i2, int i3, long j, boolean z3, boolean z4, long j2) {
-        hn9 hn9Var = this.b.K;
+        in9 in9Var = this.b.K;
         j22 j22Var = this.a;
         ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = j22Var.p1;
         if (i == 7 || i == 8) {
             HashMap<Object, Object> selectedPhotos = chatAttachAlertPhotoLayout.getSelectedPhotos();
             ArrayList<Object> selectedPhotosOrder = chatAttachAlertPhotoLayout.getSelectedPhotosOrder();
-            xk0 xk0Var = hn9Var.j4;
-            hn9Var.j4 = null;
+            xk0 xk0Var = in9Var.j4;
+            in9Var.j4 = null;
             int i4 = 0;
             while (true) {
                 if (i4 >= selectedPhotosOrder.size()) {
                     break;
                 }
                 Object obj = selectedPhotos.get(selectedPhotosOrder.get(i4));
-                if (obj instanceof sr6) {
+                if (obj instanceof rr6) {
                     if (xk0Var != null) {
-                        hn9Var.V1(xk0Var, (sr6) obj);
+                        in9Var.V1(xk0Var, (rr6) obj);
                     } else {
-                        hn9Var.g2((sr6) obj);
+                        in9Var.g2((rr6) obj);
                     }
                 } else {
                     i4++;
                 }
             }
         }
-        hn9Var.j4 = null;
+        in9Var.j4 = null;
         j22Var.W(true);
     }
 

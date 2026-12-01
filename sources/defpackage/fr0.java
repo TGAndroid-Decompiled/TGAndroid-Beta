@@ -8,7 +8,7 @@ import android.view.View;
 import android.widget.FrameLayout;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.ProfileActivity;
-public final class fr0 extends xnc {
+public final class fr0 extends boc {
     public final byte W;
     public Object a0;
     public final FrameLayout b0;
@@ -26,19 +26,19 @@ public final class fr0 extends xnc {
         FrameLayout frameLayout = this.b0;
         switch (b) {
             case 0:
-                ala alaVar = (ala) frameLayout;
-                String currentLang = alaVar.getCurrentLang();
+                bla blaVar = (bla) frameLayout;
+                String currentLang = blaVar.getCurrentLang();
                 if (!TextUtils.equals((String) this.a0, currentLang)) {
                     this.a0 = currentLang;
-                    alaVar.H.S0();
+                    blaVar.H.S0();
                     return;
                 }
                 return;
             case 1:
-                ((bla) frameLayout).l();
+                ((cla) frameLayout).l();
                 e eVar = (e) this.a0;
                 if (eVar instanceof ProfileActivity) {
-                    ((ProfileActivity) eVar).V();
+                    ((ProfileActivity) eVar).W();
                     return;
                 }
                 return;
@@ -53,18 +53,18 @@ public final class fr0 extends xnc {
     public final void b() {
         switch (this.W) {
             case 1:
-                bla blaVar = (bla) this.b0;
-                wnc wncVar = blaVar.n;
-                if (blaVar.b() && wncVar != null) {
-                    SpannableStringBuilder spannableStringBuilder = blaVar.K;
+                cla claVar = (cla) this.b0;
+                aoc aocVar = claVar.n;
+                if (claVar.b() && aocVar != null) {
+                    SpannableStringBuilder spannableStringBuilder = claVar.K;
                     if (spannableStringBuilder == null) {
-                        spannableStringBuilder = new SpannableStringBuilder("+ ".concat(ve6.M0(2131750049, null)));
-                        zn2 zn2Var = new zn2(2131232579, 0);
+                        spannableStringBuilder = new SpannableStringBuilder("+ ".concat(ue6.M0(2131750049, null)));
+                        zn2 zn2Var = new zn2(2131232580, 0);
                         zn2Var.H = 0.8f;
                         spannableStringBuilder.setSpan(zn2Var, 0, 1, 33);
-                        blaVar.K = spannableStringBuilder;
+                        claVar.K = spannableStringBuilder;
                     }
-                    wncVar.a(-1, spannableStringBuilder);
+                    aocVar.a(-1, spannableStringBuilder);
                     return;
                 }
                 return;
@@ -80,10 +80,10 @@ public final class fr0 extends xnc {
         FrameLayout frameLayout = this.b0;
         switch (b) {
             case 0:
-                z = ((ala) frameLayout).H.F1;
+                z = ((bla) frameLayout).H.F1;
                 break;
             case 1:
-                z = ((bla) frameLayout).g();
+                z = ((cla) frameLayout).g();
                 break;
             default:
                 return super.c(motionEvent);
@@ -97,26 +97,26 @@ public final class fr0 extends xnc {
         FrameLayout frameLayout = this.b0;
         switch (b) {
             case 0:
-                ala alaVar = (ala) frameLayout;
-                String currentLang = alaVar.getCurrentLang();
+                bla blaVar = (bla) frameLayout;
+                String currentLang = blaVar.getCurrentLang();
                 if (!TextUtils.equals((String) this.a0, currentLang)) {
                     this.a0 = currentLang;
-                    alaVar.H.S0();
+                    blaVar.H.S0();
                     return;
                 }
                 return;
             case 1:
-                bla blaVar = (bla) frameLayout;
-                blaVar.l();
+                cla claVar = (cla) frameLayout;
+                claVar.l();
                 e eVar = (e) this.a0;
                 if (eVar instanceof ProfileActivity) {
-                    ((ProfileActivity) eVar).V();
+                    ((ProfileActivity) eVar).W();
                     View fragmentView = eVar.getFragmentView();
                     if (fragmentView != null) {
                         fragmentView.invalidate();
                     }
                 }
-                blaVar.p();
+                claVar.p();
                 return;
             default:
                 ((ela) this.a0).d.P0(((fla) frameLayout).b.getAnimatingIndicatorProgress());
@@ -128,11 +128,11 @@ public final class fr0 extends xnc {
     public final void y(int i) {
         switch (this.W) {
             case 0:
-                ala alaVar = (ala) this.b0;
-                String currentLang = alaVar.getCurrentLang();
+                bla blaVar = (bla) this.b0;
+                String currentLang = blaVar.getCurrentLang();
                 if (!TextUtils.equals((String) this.a0, currentLang)) {
                     this.a0 = currentLang;
-                    alaVar.H.S0();
+                    blaVar.H.S0();
                     return;
                 }
                 return;
@@ -146,12 +146,12 @@ public final class fr0 extends xnc {
         switch (this.W) {
             case 2:
                 int i2 = ((fla) this.b0).b.c0.get(i, -1);
-                eoa eoaVar = ((ela) this.a0).d;
+                foa foaVar = ((ela) this.a0).d;
                 if (i2 <= 0) {
-                    eoaVar.X0(8, z);
+                    foaVar.X0(8, z);
                     return;
                 } else {
-                    eoaVar.X0(eoaVar.t1(i2).a, z);
+                    foaVar.X0(foaVar.t1(i2).a, z);
                     return;
                 }
             default:
@@ -160,9 +160,9 @@ public final class fr0 extends xnc {
         }
     }
 
-    public fr0(ala alaVar, Context context) {
+    public fr0(bla blaVar, Context context) {
         super(context, null);
         this.W = (byte) 0;
-        this.b0 = alaVar;
+        this.b0 = blaVar;
     }
 }

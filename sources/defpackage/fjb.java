@@ -1,8 +1,10 @@
 package defpackage;
 
-import java.io.Closeable;
-public interface fjb extends Closeable, k66, fy7 {
-    @Override
-    @lw7(b66.ON_DESTROY)
-    void close();
+import java.util.ArrayList;
+public final class fjb {
+    public final ArrayList a;
+
+    public fjb(ArrayList arrayList) {
+        this.a = arrayList;
+    }
 }

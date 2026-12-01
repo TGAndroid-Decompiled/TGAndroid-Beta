@@ -1,11 +1,17 @@
 package defpackage;
-public abstract class vyd {
-    public void b() {
+public final class vyd implements hv7 {
+    public static final vyd a = new Object();
+
+    static {
+        psb.z(psb.o(shd.class, psb.s(psb.o(shd.class, psb.s(psb.o(shd.class, new pgd(1)), 2)), 3)));
     }
 
-    public void c(rj0 rj0Var) {
-    }
-
-    public void a(int i, CharSequence charSequence) {
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            iv7 iv7Var = (iv7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

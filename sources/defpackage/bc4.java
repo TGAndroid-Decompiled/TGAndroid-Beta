@@ -1,136 +1,274 @@
 package defpackage;
 
-import android.os.SystemClock;
+import android.app.Activity;
+import android.view.View;
 import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.Iterator;
-import java.util.LinkedHashMap;
-import java.util.List;
+import org.telegram.messenger.a;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLRPC;
-public final class bc4 {
-    public final jc4 a;
-    public final int b;
-    public final String c;
-    public final ArrayList d = new ArrayList();
-    public final px3 e = new px3(this, (byte) 15);
+import org.telegram.ui.ActionBar.ActionBarLayout;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.BubbleActivity;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.PhotoViewer;
+public abstract class bc4 {
+    public static final eo3 a = new eo3((byte) 2);
+    public static long b;
+    public static long c;
+    public static final HashMap d;
+    public static final aq3 e;
+    public static final HashMap f;
+    public static final ni2 g;
+    public static ec4 h;
+    public static String i;
+    public static final si2 j;
 
-    public bc4(int i, String str) {
-        this.b = i;
-        this.c = cc4.i(i);
-        this.a = new jc4(new et3((byte) 23), str, this);
+    static {
+        tr trVar = tr.f;
+        if (trVar != null) {
+            trVar.d.add(new Object());
+        }
+        d = new HashMap();
+        e = new aq3("feedEvents", true);
+        f = new HashMap();
+        g = new ni2((byte) 28, false);
+        j = new si2((byte) 1);
     }
 
-    public final void a() {
-        LinkedHashMap linkedHashMap;
-        HashMap hashMap;
-        int i;
-        int i2;
-        long j;
-        String str;
-        gl.r(this.e);
-        int elapsedRealtime = (int) (SystemClock.elapsedRealtime() / 1000);
-        int i3 = 0;
-        cc4.a(cc4.j.c(0, 0, elapsedRealtime, true));
-        LinkedHashMap linkedHashMap2 = new LinkedHashMap();
-        HashMap hashMap2 = new HashMap();
-        ArrayList arrayList = this.d;
+    public static void a(ArrayList arrayList) {
         int size = arrayList.size();
-        int i4 = 0;
-        while (i4 < size) {
-            Object obj = arrayList.get(i4);
-            i4++;
-            gc4 gc4Var = (gc4) obj;
-            TLRPC.InputPeer j2 = cc4.j(this.b, gc4Var.c, 0L, gc4Var.a, gc4Var.b);
-            if (j2 != null) {
-                StringBuilder sb = new StringBuilder();
-                sb.append(gc4Var.c);
-                if (j2 instanceof TLRPC.TL_inputPeerChannelFromMessage) {
-                    str = "/" + gc4Var.a + ":" + gc4Var.b;
+        int i2 = 0;
+        while (i2 < size) {
+            Object obj = arrayList.get(i2);
+            i2++;
+            int[] iArr = (int[]) obj;
+            ConnectionsManager.getInstance(iArr[0]).cancelRequest(iArr[1], false);
+        }
+    }
+
+    public static boolean b(e eVar) {
+        if (eVar.getVisibleDialog() != null && eVar.getVisibleDialog().isShowing()) {
+            return true;
+        }
+        return false;
+    }
+
+    public static void c(int i2, ec4 ec4Var, String str) {
+        ec4 ec4Var2;
+        if (str != null) {
+            ec4Var2 = ec4Var;
+        } else {
+            ec4Var2 = null;
+        }
+        h = ec4Var2;
+        i = str;
+        String i3 = i(i2);
+        ec4 a2 = ec4.a(ec4Var.b());
+        if (i3 != null) {
+            e.postRunnable(new ub4(i3, a2, (byte) 1));
+        }
+    }
+
+    public static boolean d(ub9 ub9Var) {
+        if (ub9Var != null && ub9Var.isShown() && ub9Var.getWidth() > 0) {
+            float f2 = 1.0f;
+            ub9 ub9Var2 = ub9Var;
+            while (ub9Var2 != 0) {
+                f2 *= ub9Var2.getAlpha();
+                if (ub9Var2.getParent() instanceof View) {
+                    ub9Var2 = (View) ub9Var2.getParent();
                 } else {
-                    str = "";
+                    ub9Var2 = 0;
                 }
-                sb.append(str);
-                String sb2 = sb.toString();
-                if (!linkedHashMap2.containsKey(sb2)) {
-                    linkedHashMap2.put(sb2, new ArrayList());
+            }
+            int[] iArr = new int[2];
+            ub9Var.getLocationInWindow(iArr);
+            if (f2 >= 0.5f) {
+                if (Math.min(ub9Var.getWidth() + iArr[0], ub9Var.getRootView().getWidth()) - Math.max(iArr[0], 0) >= ub9Var.getWidth() / 2.0f) {
+                    return true;
                 }
-                ((ArrayList) linkedHashMap2.get(sb2)).add(gc4Var);
-                hashMap2.put(sb2, j2);
             }
         }
-        arrayList.clear();
-        Iterator it = linkedHashMap2.keySet().iterator();
-        while (it.hasNext()) {
-            String str2 = (String) it.next();
-            List list = (List) linkedHashMap2.get(str2);
-            ArrayList arrayList2 = new ArrayList();
-            int i5 = i3;
-            while (i5 < list.size()) {
-                int i6 = i5 + 100;
-                arrayList2.add(list.subList(i5, Math.min(list.size(), i6)));
-                i5 = i6;
+        return false;
+    }
+
+    public static boolean e(e eVar) {
+        Activity parentActivity;
+        wn5 parentLayout;
+        LaunchActivity launchActivity;
+        ActionBarLayout actionBarLayout;
+        wn5 wn5Var = null;
+        if (eVar == null) {
+            parentActivity = null;
+        } else {
+            parentActivity = eVar.getParentActivity();
+        }
+        if (parentActivity instanceof BubbleActivity) {
+            if (a.E) {
+                return false;
             }
-            int size2 = arrayList2.size();
-            int i7 = i3;
-            while (i7 < size2) {
-                Object obj2 = arrayList2.get(i7);
-                i7++;
-                TLRPC.TL_messages_reportReadMetrics tL_messages_reportReadMetrics = new TLRPC.TL_messages_reportReadMetrics();
-                tL_messages_reportReadMetrics.peer = (TLRPC.InputPeer) hashMap2.get(str2);
-                tL_messages_reportReadMetrics.metrics = new ArrayList<>();
-                for (gc4 gc4Var2 : (List) obj2) {
-                    TLRPC.TL_inputMessageReadMetric tL_inputMessageReadMetric = new TLRPC.TL_inputMessageReadMetric();
-                    int i8 = gc4Var2.e;
-                    dc4 dc4Var = gc4Var2.j;
-                    tL_inputMessageReadMetric.msg_id = i8;
-                    Iterator it2 = it;
-                    tL_inputMessageReadMetric.view_id = gc4Var2.d;
-                    tL_inputMessageReadMetric.time_in_view_ms = gc4Var2.f;
-                    tL_inputMessageReadMetric.active_time_in_view_ms = gc4Var2.g;
-                    tL_inputMessageReadMetric.height_to_viewport_ratio_permille = gc4Var2.h;
-                    tL_inputMessageReadMetric.seen_range_ratio_permille = gc4Var2.i;
-                    tL_inputMessageReadMetric.flags = 24;
-                    tL_inputMessageReadMetric.surface = gc4Var2.k;
-                    tL_inputMessageReadMetric.event_time = gc4Var2.l;
-                    if (dc4Var != null) {
-                        String str3 = dc4Var.c;
-                        if (str3 != null) {
-                            i = 4;
-                        } else {
-                            i = 0;
-                        }
-                        Long l = dc4Var.a;
-                        if (l != null) {
-                            i2 = 3;
-                        } else {
-                            i2 = 0;
-                        }
-                        tL_inputMessageReadMetric.flags = 24 | i | i2;
-                        if (l != null) {
-                            j = l.longValue();
-                        } else {
-                            j = 0;
-                        }
-                        linkedHashMap = linkedHashMap2;
-                        hashMap = hashMap2;
-                        tL_inputMessageReadMetric.recommendation_id = j;
-                        tL_inputMessageReadMetric.recommendation_rank = dc4Var.b;
-                        tL_inputMessageReadMetric.recommendation_role = str3;
-                    } else {
-                        linkedHashMap = linkedHashMap2;
-                        hashMap = hashMap2;
+        } else if (a.x) {
+            return false;
+        }
+        if (eVar == null) {
+            parentLayout = null;
+        } else {
+            parentLayout = eVar.getParentLayout();
+        }
+        if (eVar != null && (eVar.getParentActivity() instanceof LaunchActivity)) {
+            launchActivity = (LaunchActivity) eVar.getParentActivity();
+        } else {
+            launchActivity = null;
+        }
+        if (launchActivity != null) {
+            actionBarLayout = launchActivity.q0;
+        } else {
+            actionBarLayout = null;
+        }
+        if (launchActivity != null) {
+            ArrayList arrayList = launchActivity.Q;
+            if (!arrayList.isEmpty()) {
+                wn5Var = (wn5) m00.g(1, arrayList);
+            }
+        }
+        if (parentLayout != null && parentLayout.getSafeLastFragment() == eVar && !e.hasSheets(eVar) && !b(eVar) && !wja.B) {
+            if (actionBarLayout == null || actionBarLayout == parentLayout || actionBarLayout.getLastFragment() == null) {
+                if (wn5Var == null || wn5Var == parentLayout) {
+                    if (!PhotoViewer.C0() || !PhotoViewer.r0().V0()) {
+                        return true;
                     }
-                    tL_messages_reportReadMetrics.metrics.add(tL_inputMessageReadMetric);
-                    linkedHashMap2 = linkedHashMap;
-                    hashMap2 = hashMap;
-                    it = it2;
+                    return false;
                 }
-                cc4.k(this.c, this.b, tL_messages_reportReadMetrics, new ag2((byte) 0), elapsedRealtime + 3600);
-                linkedHashMap2 = linkedHashMap2;
-                hashMap2 = hashMap2;
-                i3 = 0;
-                it = it;
+                return false;
+            }
+            return false;
+        }
+        return false;
+    }
+
+    public static String f(z77 z77Var) {
+        if (!z77Var.s4() && !z77Var.J2()) {
+            if (z77Var.g4()) {
+                return "round";
+            }
+            if (z77.t3(z77Var.k)) {
+                return "gif";
+            }
+            if (z77.K4(z77Var.k)) {
+                return "video";
+            }
+            if (z77.Q4(z77Var.k)) {
+                return "voice";
+            }
+            if (z77Var.F0() != null) {
+                return "document";
+            }
+            return "photo";
+        }
+        return null;
+    }
+
+    public static int g(int i2) {
+        return ConnectionsManager.getInstance(i2).getCurrentTime();
+    }
+
+    public static gc4 h(String str) {
+        HashMap hashMap = f;
+        if (hashMap.get(str) == null) {
+            hashMap.put(str, new gc4(new zb4(str)));
+        }
+        return (gc4) hashMap.get(str);
+    }
+
+    public static String i(int i2) {
+        String str;
+        dgc h2 = dgc.h(i2);
+        if (h2.o()) {
+            StringBuilder sb = new StringBuilder();
+            sb.append(h2.e());
+            if (ConnectionsManager.getInstance(i2).isTestBackend()) {
+                str = "t";
+            } else {
+                str = "";
+            }
+            sb.append(str);
+            return sb.toString();
+        }
+        return null;
+    }
+
+    public static TLRPC.InputPeer j(int i2, long j2, long j3, long j4, int i3) {
+        TLRPC.Chat M0;
+        TLRPC.InputPeer inputPeer;
+        if (j3 != 0) {
+            M0 = null;
+        } else {
+            M0 = fg7.s1(i2).M0(Long.valueOf(-j2));
+        }
+        if (M0 != null && !M0.min) {
+            long j5 = M0.access_hash;
+            if (j5 != 0) {
+                j3 = j5;
             }
         }
+        if (j3 != 0) {
+            TLRPC.TL_inputPeerChannel tL_inputPeerChannel = new TLRPC.TL_inputPeerChannel();
+            tL_inputPeerChannel.channel_id = -j2;
+            tL_inputPeerChannel.access_hash = j3;
+            return tL_inputPeerChannel;
+        }
+        if (j4 != 0) {
+            inputPeer = fg7.s1(i2).j1(j4);
+        } else {
+            inputPeer = null;
+        }
+        if (inputPeer == null || (inputPeer instanceof TLRPC.TL_inputPeerEmpty)) {
+            return null;
+        }
+        TLRPC.TL_inputPeerChannelFromMessage tL_inputPeerChannelFromMessage = new TLRPC.TL_inputPeerChannelFromMessage();
+        tL_inputPeerChannelFromMessage.peer = inputPeer;
+        tL_inputPeerChannelFromMessage.msg_id = i3;
+        tL_inputPeerChannelFromMessage.channel_id = -j2;
+        return tL_inputPeerChannelFromMessage;
+    }
+
+    public static int k(String str, int i2, TLMethod tLMethod, RequestDelegate requestDelegate, int i3) {
+        if (str == null || !str.equals(i(i2))) {
+            return 0;
+        }
+        int[] iArr = {0};
+        int sendRequestSync = ConnectionsManager.getInstance(i2).sendRequestSync(tLMethod, new se7(i2, iArr, requestDelegate, (byte) 5), null, null, 2, Integer.MAX_VALUE, 1, true);
+        iArr[0] = sendRequestSync;
+        j.a.add(new int[]{i2, sendRequestSync, i3});
+        return iArr[0];
+    }
+
+    public static e l(e eVar) {
+        LaunchActivity launchActivity;
+        ActionBarLayout actionBarLayout;
+        if (eVar != null && (eVar.getParentActivity() instanceof LaunchActivity)) {
+            launchActivity = (LaunchActivity) eVar.getParentActivity();
+        } else {
+            launchActivity = null;
+        }
+        if (launchActivity != null) {
+            ArrayList arrayList = launchActivity.Q;
+            if (!arrayList.isEmpty()) {
+                return ((wn5) m00.g(1, arrayList)).getLastFragment();
+            }
+            actionBarLayout = launchActivity.q0;
+        } else {
+            actionBarLayout = null;
+        }
+        if (actionBarLayout != null && actionBarLayout.getLastFragment() != null) {
+            return actionBarLayout.getLastFragment();
+        }
+        if (eVar == null || eVar.getParentLayout() == null) {
+            return null;
+        }
+        return eVar.getParentLayout().getSafeLastFragment();
     }
 }

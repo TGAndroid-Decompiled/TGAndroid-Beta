@@ -1,30 +1,17 @@
 package defpackage;
+public final class ebe implements hv7 {
+    public static final ebe a = new Object();
 
-import j$.util.concurrent.ConcurrentHashMap;
-import java.lang.ref.Reference;
-import java.lang.ref.ReferenceQueue;
-import java.util.List;
-public final class ebe extends gcf {
-    public final whb a = new whb((byte) 16);
+    static {
+        psb.z(psb.q(rsd.class, psb.u(psb.q(rsd.class, psb.u(psb.q(rsd.class, new lqd(1)), 2)), 3)));
+    }
 
     @Override
-    public final void a(Exception exc) {
-        exc.printStackTrace();
-        whb whbVar = this.a;
-        ConcurrentHashMap concurrentHashMap = (ConcurrentHashMap) whbVar.b;
-        ReferenceQueue referenceQueue = (ReferenceQueue) whbVar.c;
-        for (Reference poll = referenceQueue.poll(); poll != null; poll = referenceQueue.poll()) {
-            concurrentHashMap.remove(poll);
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            iv7 iv7Var = (iv7) obj2;
+            throw null;
         }
-        List<Throwable> list = (List) concurrentHashMap.get(new tae(exc));
-        if (list == null) {
-            return;
-        }
-        synchronized (list) {
-            for (Throwable th : list) {
-                System.err.print("Suppressed: ");
-                th.printStackTrace();
-            }
-        }
+        throw new ClassCastException();
     }
 }

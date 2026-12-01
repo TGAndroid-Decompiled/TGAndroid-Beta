@@ -1,13 +1,30 @@
 package defpackage;
-public final class p3b extends x01 {
-    public final o51 d;
 
-    public p3b(o51 o51Var) {
-        this.d = o51Var;
+import android.text.TextPaint;
+import android.text.style.ClickableSpan;
+import android.view.View;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+public final class p3b extends ClickableSpan {
+    public final yx0[] a;
+    public final long b;
+
+    public p3b(yx0[] yx0VarArr, long j) {
+        this.a = yx0VarArr;
+        this.b = j;
     }
 
     @Override
-    public final void b() {
-        this.d.setLoading(false);
+    public final void onClick(View view) {
+        this.a[0].dismiss();
+        e S = LaunchActivity.S();
+        if (S != null) {
+            S.presentFragment(ov1.ga(this.b));
+        }
+    }
+
+    @Override
+    public final void updateDrawState(TextPaint textPaint) {
+        textPaint.setUnderlineText(false);
     }
 }

@@ -1,11 +1,17 @@
 package defpackage;
+public final class qwd implements hv7 {
+    public static final qwd a = new Object();
 
-import com.google.android.gms.common.api.Status;
-public abstract class qwd {
-    public static zn a(Status status) {
-        if (status.c != null) {
-            return new zn(status);
+    static {
+        psb.z(psb.o(shd.class, psb.s(psb.o(shd.class, psb.s(psb.o(shd.class, psb.s(psb.o(shd.class, new pgd(1)), 2)), 3)), 4)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            iv7 iv7Var = (iv7) obj2;
+            throw null;
         }
-        return new zn(status);
+        throw new ClassCastException();
     }
 }

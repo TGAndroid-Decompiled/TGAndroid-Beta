@@ -3,7 +3,7 @@ package defpackage;
 import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.drawable.Drawable;
-public class wz1 extends u69 {
+public class wz1 extends w69 {
     public final lm E;
     public final tz1 F;
     public uz1 r;
@@ -41,7 +41,7 @@ public class wz1 extends u69 {
                 canvas2 = canvas;
                 canvas2.save();
             }
-            float A = of4.A(1.0f, d, 0.6f, 0.4f);
+            float A = nf4.A(1.0f, d, 0.6f, 0.4f);
             canvas2.scale(A, A, width, height);
             super.onDraw(canvas);
             canvas2.restore();

@@ -8,7 +8,7 @@ import java.util.ArrayList;
 import org.telegram.ui.ActionBar.e;
 public class p61 extends e {
     public n61 a;
-    public tb9 b;
+    public ub9 b;
     public final ArrayList c;
     public ArrayList d;
     public int e;
@@ -19,7 +19,7 @@ public class p61 extends e {
         this.d = new ArrayList();
     }
 
-    public final void Y() {
+    public final void Z() {
         ArrayList arrayList;
         boolean z = this.isPaused;
         ArrayList arrayList2 = this.c;
@@ -63,28 +63,28 @@ public class p61 extends e {
         this.fragmentView = frameLayout;
         this.simpleActionBar.setBackButtonDrawable(new qd0(false));
         this.simpleActionBar.setActionBarMenuOnItemClick(new r8(this, (byte) 13));
-        this.simpleActionBar.setTitle(ve6.M0(2131747631, null));
-        tb9 tb9Var = new tb9(context, null);
-        this.b = tb9Var;
-        tb9Var.x1();
+        this.simpleActionBar.setTitle(ue6.M0(2131747629, null));
+        ub9 ub9Var = new ub9(context, null);
+        this.b = ub9Var;
+        ub9Var.x1();
         this.b.setSectionsDrawBackground(true);
         fd3 fd3Var = new fd3();
         fd3Var.C = false;
         fd3Var.m = false;
         this.b.setItemAnimator(fd3Var);
-        this.b.setLayoutManager(new b86());
-        tb9 tb9Var2 = this.b;
+        this.b.setLayoutManager(new a86());
+        ub9 ub9Var2 = this.b;
         n61 n61Var = new n61(this);
         this.a = n61Var;
-        tb9Var2.setAdapter(n61Var);
+        ub9Var2.setAdapter(n61Var);
         this.b.setOnItemClickListener(new ng0(this, (byte) 20));
         frameLayout.addView(this.b);
-        Y();
+        Z();
         return this.fragmentView;
     }
 
     @Override
-    public final tb9 getListViewForSimpleGlass() {
+    public final ub9 getListViewForSimpleGlass() {
         return this.b;
     }
 
@@ -96,7 +96,7 @@ public class p61 extends e {
     @Override
     public final boolean onFragmentCreate() {
         this.e = getArguments().getInt("type");
-        Y();
+        Z();
         return super.onFragmentCreate();
     }
 

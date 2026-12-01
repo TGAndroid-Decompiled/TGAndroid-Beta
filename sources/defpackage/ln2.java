@@ -2,7 +2,7 @@ package defpackage;
 
 import android.content.Context;
 import android.graphics.Bitmap;
-public final class ln2 extends cj8 {
+public final class ln2 extends ej8 {
     public final vn2 E;
 
     public ln2(vn2 vn2Var, Context context, Bitmap bitmap) {

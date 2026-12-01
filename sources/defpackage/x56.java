@@ -1,24 +1,12 @@
 package defpackage;
+
+import j$.util.concurrent.ConcurrentHashMap;
 public final class x56 {
-    public static final String d;
-    public static final String e;
-    public static final String f;
-    public static final String g;
-    public final int a;
-    public final long b;
-    public final qea c;
+    public static final d23 b = new d23("LibraryVersion", "", (byte) 1);
+    public static final x56 c = new x56();
+    public final ConcurrentHashMap a = new ConcurrentHashMap();
 
-    static {
-        String str = jhc.a;
-        d = "0";
-        e = "1";
-        f = "4";
-        g = "5";
-    }
-
-    public x56(int i, long j, qea qeaVar) {
-        this.a = i;
-        this.b = j;
-        this.c = qeaVar;
+    public final java.lang.String a(java.lang.String r10) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.x56.a(java.lang.String):java.lang.String");
     }
 }

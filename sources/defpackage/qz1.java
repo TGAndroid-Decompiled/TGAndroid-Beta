@@ -30,38 +30,38 @@ public final class qz1 extends FrameLayout {
         ImageView imageView = new ImageView(activity);
         this.c = imageView;
         imageView.setScaleType(ImageView.ScaleType.CENTER);
-        addView(imageView, uxe.d(32, 32.0f, 0, 12.0f, 4.0f, 0.0f, 0.0f));
+        addView(imageView, vxe.d(32, 32.0f, 0, 12.0f, 4.0f, 0.0f, 0.0f));
         LinearLayout linearLayout = new LinearLayout(activity);
         linearLayout.setOrientation(1);
-        addView(linearLayout, uxe.d(-1, -2.0f, 0, 64.0f, 4.0f, 0.0f, 4.0f));
+        addView(linearLayout, vxe.d(-1, -2.0f, 0, 64.0f, 4.0f, 0.0f, 4.0f));
         TextView textView = new TextView(activity);
         this.d = textView;
         textView.setTextSize(2, 16.0f);
         textView.setGravity(3);
-        aub.X(textView, ctb.G6, null);
+        cub.X(textView, etb.G6, null);
         if (z) {
             i = 64;
         } else {
             i = 0;
         }
-        linearLayout.addView(textView, uxe.t(-1, -2, 0, 0, 0, i, 0));
+        linearLayout.addView(textView, vxe.t(-1, -2, 0, 0, 0, i, 0));
         TextView textView2 = new TextView(activity);
         this.e = textView2;
         textView2.setTextSize(2, 13.0f);
         textView2.setGravity(3);
-        aub.X(textView2, ctb.y6, null);
+        cub.X(textView2, etb.y6, null);
         if (z) {
             i2 = 64;
         } else {
             i2 = 0;
         }
-        linearLayout.addView(textView2, uxe.t(-1, -2, 0, 0, 4, i2, 0));
+        linearLayout.addView(textView2, vxe.t(-1, -2, 0, 0, 4, i2, 0));
         setPadding(0, gl.M(4.0f), 0, gl.M(4.0f));
         if (z) {
             Switch r3 = new Switch(activity, null);
             this.f = r3;
             r3.setDrawIconType(1);
-            addView(r3, uxe.d(37, 40.0f, 21, 21.0f, 0.0f, 21.0f, 0.0f));
+            addView(r3, vxe.d(37, 40.0f, 21, 21.0f, 0.0f, 21.0f, 0.0f));
         }
     }
 
@@ -71,7 +71,7 @@ public final class qz1 extends FrameLayout {
             case 1:
                 super.dispatchDraw(canvas);
                 if (this.b) {
-                    canvas.drawRect(gl.M(64.0f), getMeasuredHeight() - 1, getMeasuredWidth(), getMeasuredHeight(), ctb.j0);
+                    canvas.drawRect(gl.M(64.0f), getMeasuredHeight() - 1, getMeasuredWidth(), getMeasuredHeight(), etb.j0);
                     return;
                 }
                 return;
@@ -85,15 +85,15 @@ public final class qz1 extends FrameLayout {
     public final boolean drawChild(Canvas canvas, View view, long j) {
         switch (this.a) {
             case 0:
-                if ((view instanceof dra) && this.b) {
-                    dra draVar = (dra) view;
+                if ((view instanceof era) && this.b) {
+                    era eraVar = (era) view;
                     canvas.save();
                     canvas.scale(0.8f, 0.8f);
                     canvas.translate(-gl.M(12.0f), gl.M(6.0f));
-                    int color = draVar.getTextPaint().getColor();
-                    draVar.getTextPaint().setColor(-1);
+                    int color = eraVar.getTextPaint().getColor();
+                    eraVar.getTextPaint().setColor(-1);
                     boolean drawChild = super.drawChild(canvas, view, j);
-                    draVar.getTextPaint().setColor(color);
+                    eraVar.getTextPaint().setColor(color);
                     canvas.restore();
                     return drawChild;
                 }
@@ -146,11 +146,11 @@ public final class qz1 extends FrameLayout {
                     sb.append((Object) ((TextView) this.e).getText());
                     sb.append("\n");
                     if (r0.h) {
-                        i = 2131747611;
+                        i = 2131747609;
                     } else {
-                        i = 2131747613;
+                        i = 2131747611;
                     }
-                    sb.append(ve6.M0(i, null));
+                    sb.append(ue6.M0(i, null));
                     accessibilityNodeInfo.setText(sb.toString());
                     return;
                 }
@@ -179,15 +179,15 @@ public final class qz1 extends FrameLayout {
         this.d = new RectF();
         this.e = new Paint(1);
         this.b = false;
-        dra draVar = new dra(activity);
-        this.c = draVar;
-        addView(draVar, uxe.c(-1.0f, -1));
+        era eraVar = new era(activity);
+        this.c = eraVar;
+        addView(eraVar, vxe.c(-1.0f, -1));
         setWillNotDraw(false);
         Drawable drawable = activity.getDrawable(2131232243);
         this.f = drawable;
         drawable.setBounds(0, 0, drawable.getIntrinsicWidth(), drawable.getIntrinsicHeight());
         setClipToPadding(false);
         setClipChildren(false);
-        f4f.a(this);
+        g4f.a(this);
     }
 }

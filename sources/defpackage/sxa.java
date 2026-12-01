@@ -1,26 +1,25 @@
 package defpackage;
-public final class sxa implements Runnable {
-    public final byte a;
-    public final wza b;
 
-    public sxa(wza wzaVar, byte b) {
+import android.content.DialogInterface;
+public final class sxa implements DialogInterface.OnDismissListener {
+    public final byte a;
+    public final xza b;
+
+    public sxa(xza xzaVar, byte b) {
         this.a = b;
-        this.b = wzaVar;
+        this.b = xzaVar;
     }
 
     @Override
-    public final void run() {
+    public final void onDismiss(DialogInterface dialogInterface) {
         byte b = this.a;
-        wza wzaVar = this.b;
+        xza xzaVar = this.b;
         switch (b) {
             case 0:
-                wzaVar.V1();
-                return;
-            case 1:
-                wzaVar.onBackPressed();
+                xzaVar.b2.setLoading(false);
                 return;
             default:
-                new xg5(wzaVar.getContext()).show();
+                xzaVar.b2.setLoading(false);
                 return;
         }
     }

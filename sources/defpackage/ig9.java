@@ -24,10 +24,10 @@ public final class ig9 extends yx0 {
     public final ArrayList n1;
     public final byte[] o1;
     public final long p1;
-    public dg9 q1;
+    public eg9 q1;
 
-    public ig9(boolean z, Context context, ysb ysbVar, long j, boolean z2, boolean z3, ArrayList arrayList, byte[] bArr) {
-        super(1, ysbVar, context, true);
+    public ig9(boolean z, Context context, atb atbVar, long j, boolean z2, boolean z3, ArrayList arrayList, byte[] bArr) {
+        super(1, atbVar, context, true);
         Paint paint = new Paint(1);
         this.i1 = paint;
         this.k1 = z;
@@ -36,18 +36,18 @@ public final class ig9 extends yx0 {
         this.m1 = z3;
         this.o1 = bArr;
         this.p1 = j;
-        int i = ctb.h5;
-        paint.setColor(ctb.v0(i, ysbVar));
+        int i = etb.h5;
+        paint.setColor(etb.v0(i, atbVar));
         I(i);
         this.j1 = this.F0;
         this.O0 = true;
         this.P0 = true;
-        this.b = new cg9(this, context);
+        this.b = new dg9(this, context);
         vr1 vr1Var = new vr1((byte) 7, context, this);
         this.h1 = vr1Var;
         int i2 = this.s0;
         vr1Var.setPadding(i2, 0, i2, 0);
-        this.b.addView(vr1Var, uxe.e(-1, -1, 119));
+        this.b.addView(vr1Var, vxe.e(-1, -1, 119));
         vr1Var.setAdapter(new mn0((byte) 5, context, this));
         if (arrayList == null && bArr == null) {
             if (z) {
@@ -67,22 +67,22 @@ public final class ig9 extends yx0 {
         y0(currentAccount, context, j, false, false, new ArrayList(), null, null, new byte[0], null, null);
     }
 
-    public static void B0(ov1 ov1Var, a87 a87Var) {
+    public static void B0(ov1 ov1Var, z77 z77Var) {
         int e1;
         int currentAccount = ov1Var.getCurrentAccount();
         Activity parentActivity = ov1Var.getParentActivity();
         if (parentActivity == null) {
             return;
         }
-        if (a87.c3(a87Var.k)) {
-            e1 = a87Var.P0();
+        if (z77.c3(z77Var.k)) {
+            e1 = z77Var.P0();
         } else {
-            e1 = a87Var.e1();
+            e1 = z77Var.e1();
         }
-        y0(currentAccount, parentActivity, a87.B0(a87Var.k), false, a87.c3(a87Var.k), new ArrayList(Collections.singleton(Integer.valueOf(e1))), p31.b0(ov1Var), ov1Var.getResourceProvider(), new byte[0], null, null);
+        y0(currentAccount, parentActivity, z77.B0(z77Var.k), false, z77.c3(z77Var.k), new ArrayList(Collections.singleton(Integer.valueOf(e1))), p31.b0(ov1Var), ov1Var.getResourceProvider(), new byte[0], null, null);
     }
 
-    public static void C0(ov1 ov1Var, a87 a87Var, ysb ysbVar) {
+    public static void C0(ov1 ov1Var, z77 z77Var, atb atbVar) {
         if (ov1Var != null) {
             int currentAccount = ov1Var.getCurrentAccount();
             Activity parentActivity = ov1Var.getParentActivity();
@@ -91,14 +91,14 @@ public final class ig9 extends yx0 {
                 return;
             }
             TLRPC.TL_messages_reportSponsoredMessage tL_messages_reportSponsoredMessage = new TLRPC.TL_messages_reportSponsoredMessage();
-            byte[] bArr = a87Var.R0;
+            byte[] bArr = z77Var.R0;
             tL_messages_reportSponsoredMessage.random_id = bArr;
             tL_messages_reportSponsoredMessage.option = new byte[0];
-            ConnectionsManager.getInstance(currentAccount).sendRequest(tL_messages_reportSponsoredMessage, new js0(parentActivity, ysbVar, a, bArr, ov1Var, a87Var, currentAccount));
+            ConnectionsManager.getInstance(currentAccount).sendRequest(tL_messages_reportSponsoredMessage, new js0(parentActivity, atbVar, a, bArr, ov1Var, z77Var, currentAccount));
         }
     }
 
-    public static void y0(int i, final Context context, final long j, final boolean z, final boolean z2, final ArrayList arrayList, final p31 p31Var, final ysb ysbVar, byte[] bArr, String str, final shc shcVar) {
+    public static void y0(int i, final Context context, final long j, final boolean z, final boolean z2, final ArrayList arrayList, final p31 p31Var, final atb atbVar, byte[] bArr, String str, final vhc vhcVar) {
         TLRPC.TL_messages_report tL_messages_report;
         if (context != null) {
             final boolean[] zArr = {false};
@@ -136,19 +136,19 @@ public final class ig9 extends yx0 {
                 tL_messages_report2.message = str2;
                 tL_messages_report = tL_messages_report2;
             }
-            ConnectionsManager.getInstance(i).sendRequestTyped(tL_messages_report, new hc((byte) 0), new lhc() {
+            ConnectionsManager.getInstance(i).sendRequestTyped(tL_messages_report, new hc((byte) 0), new ohc() {
                 @Override
                 public final void a(Object obj, Object obj2) {
                     TLRPC.ReportResult reportResult = (TLRPC.ReportResult) obj;
                     TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
                     boolean z3 = reportResult instanceof TLRPC.TL_reportResultChooseOption;
                     boolean[] zArr2 = zArr;
-                    shc shcVar2 = shcVar;
+                    vhc vhcVar2 = vhcVar;
                     if (!z3 && !(reportResult instanceof TLRPC.TL_reportResultAddComment)) {
-                        gl.e3(new wf9((byte) 1, shcVar2, zArr2), 200L);
+                        gl.e3(new xf9((byte) 1, vhcVar2, zArr2), 200L);
                         return;
                     }
-                    ig9 ig9Var = new ig9(false, context, ysbVar, j, z, z2, arrayList, null);
+                    ig9 ig9Var = new ig9(false, context, atbVar, j, z, z2, arrayList, null);
                     if (z3) {
                         ig9Var.E0((TLRPC.TL_reportResultChooseOption) reportResult);
                     } else if (reportResult instanceof TLRPC.TL_reportResultAddComment) {
@@ -157,15 +157,15 @@ public final class ig9 extends yx0 {
                         View view = viewPages[0];
                         if (view instanceof hg9) {
                             ((hg9) view).a(0);
-                            ig9Var.b.post(new f49(viewPages, tL_reportResultAddComment, (byte) 16));
+                            ig9Var.b.post(new b49(viewPages, tL_reportResultAddComment, (byte) 17));
                         }
                         View view2 = viewPages[1];
                         if (view2 instanceof hg9) {
                             ((hg9) view2).a(1);
                         }
                     }
-                    ig9Var.q1 = new vn3(zArr2, shcVar2, p31Var, (byte) 27);
-                    ig9Var.n(new wf9((byte) 0, shcVar2, zArr2));
+                    ig9Var.q1 = new un3(zArr2, vhcVar2, p31Var, (byte) 27);
+                    ig9Var.n(new xf9((byte) 0, vhcVar2, zArr2));
                     ig9Var.show();
                 }
             });
@@ -190,7 +190,7 @@ public final class ig9 extends yx0 {
         View view = viewPages[0];
         if (view instanceof hg9) {
             ((hg9) view).a(0);
-            this.b.post(new f49(viewPages, tL_channels_sponsoredMessageReportResultChooseOption, (byte) 15));
+            this.b.post(new b49(viewPages, tL_channels_sponsoredMessageReportResultChooseOption, (byte) 16));
         }
         View view2 = viewPages[1];
         if (view2 instanceof hg9) {
@@ -203,7 +203,7 @@ public final class ig9 extends yx0 {
         View view = viewPages[0];
         if (view instanceof hg9) {
             ((hg9) view).a(0);
-            this.b.post(new f49(viewPages, tL_reportResultChooseOption, (byte) 14));
+            this.b.post(new b49(viewPages, tL_reportResultChooseOption, (byte) 15));
         }
         View view2 = viewPages[1];
         if (view2 instanceof hg9) {
@@ -270,7 +270,7 @@ public final class ig9 extends yx0 {
         Paint paint = this.i1;
         super.l0();
         try {
-            int v0 = ctb.v0(ctb.h5, this.H0);
+            int v0 = etb.v0(etb.h5, this.H0);
             if (paint.getColor() != v0) {
                 paint.setColor(v0);
                 ViewGroup viewGroup = this.b;
@@ -284,7 +284,7 @@ public final class ig9 extends yx0 {
                 t0(v0);
             }
         } catch (Exception e) {
-            ae4.g(e, true);
+            zd4.g(e, true);
         }
     }
 
@@ -302,7 +302,7 @@ public final class ig9 extends yx0 {
         }
     }
 
-    public ig9(Context context, ysb ysbVar, long j, byte[] bArr) {
-        this(true, context, ysbVar, j, false, false, null, bArr);
+    public ig9(Context context, atb atbVar, long j, byte[] bArr) {
+        this(true, context, atbVar, j, false, false, null, bArr);
     }
 }

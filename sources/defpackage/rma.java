@@ -7,19 +7,19 @@ import android.view.ViewGroup;
 import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
-public final class rma extends sb9 {
+public final class rma extends tb9 {
     public final Context c;
     public TLRPC.ChatFull d;
     public ArrayList e;
-    public final eoa f;
+    public final foa f;
 
-    public rma(eoa eoaVar, Context context) {
-        this.f = eoaVar;
+    public rma(foa foaVar, Context context) {
+        this.f = foaVar;
         this.c = context;
     }
 
     @Override
-    public final boolean D(yc9 yc9Var) {
+    public final boolean D(zc9 zc9Var) {
         return true;
     }
 
@@ -46,7 +46,7 @@ public final class rma extends sb9 {
     }
 
     @Override
-    public final void t(yc9 yc9Var, int i) {
+    public final void t(zc9 zc9Var, int i) {
         TLRPC.ChatParticipant chatParticipant;
         String str;
         boolean z;
@@ -57,11 +57,11 @@ public final class rma extends sb9 {
         boolean z6;
         boolean z7;
         boolean z8;
-        eoa eoaVar = this.f;
-        e eVar = eoaVar.y1;
-        View view = yc9Var.a;
-        if (view instanceof yfc) {
-            yfc yfcVar = (yfc) view;
+        foa foaVar = this.f;
+        e eVar = foaVar.y1;
+        View view = zc9Var.a;
+        if (view instanceof agc) {
+            agc agcVar = (agc) view;
             boolean isEmpty = this.e.isEmpty();
             TLRPC.ChatFull chatFull = this.d;
             if (!isEmpty) {
@@ -76,14 +76,14 @@ public final class rma extends sb9 {
                     String str2 = channelParticipant.rank;
                     if (channelParticipant instanceof TLRPC.TL_channelParticipantCreator) {
                         if (TextUtils.isEmpty(str2)) {
-                            str2 = ve6.M0(2131752389, "ChannelCreator");
+                            str2 = ue6.M0(2131752389, "ChannelCreator");
                         }
                         z7 = true;
                         z8 = true;
                         z6 = false;
                     } else if (channelParticipant instanceof TLRPC.TL_channelParticipantAdmin) {
                         if (TextUtils.isEmpty(str2)) {
-                            str2 = ve6.M0(2131752487, "ChannelAdmin");
+                            str2 = ue6.M0(2131752487, "ChannelAdmin");
                         }
                         if (channelParticipant.promoted_by == eVar.getUserConfig().e()) {
                             z6 = true;
@@ -106,7 +106,7 @@ public final class rma extends sb9 {
                     String str3 = chatParticipant.rank;
                     if (chatParticipant instanceof TLRPC.TL_chatParticipantCreator) {
                         if (TextUtils.isEmpty(str3)) {
-                            str3 = ve6.M0(2131752389, "ChannelCreator");
+                            str3 = ue6.M0(2131752389, "ChannelCreator");
                         }
                         str = str3;
                         z = true;
@@ -114,7 +114,7 @@ public final class rma extends sb9 {
                         z3 = false;
                     } else if (chatParticipant instanceof TLRPC.TL_chatParticipantAdmin) {
                         if (TextUtils.isEmpty(str3)) {
-                            str3 = ve6.M0(2131752487, "ChannelAdmin");
+                            str3 = ue6.M0(2131752487, "ChannelAdmin");
                         }
                         if (chatParticipant.inviter_id == eVar.getUserConfig().e()) {
                             z4 = true;
@@ -133,30 +133,30 @@ public final class rma extends sb9 {
                     }
                 }
                 TLRPC.User X1 = eVar.getMessagesController().X1(Long.valueOf(chatParticipant.user_id));
-                if (ogc.D(X1) && ae2.h(eVar.getMessagesController().M0(Long.valueOf(-eoaVar.m1)))) {
+                if (rgc.D(X1) && ae2.h(eVar.getMessagesController().M0(Long.valueOf(-foaVar.m1)))) {
                     z5 = true;
                 } else {
                     z5 = false;
                 }
-                yfcVar.a(str, z, z2, z5, new sv5(this, X1, str, z, z2, z3, (byte) 2));
+                agcVar.a(str, z, z2, z5, new rv5(this, X1, str, z, z2, z3, (byte) 2));
                 if (i == this.d.participants.participants.size() - 1) {
                     z9 = false;
                 }
-                yfcVar.d(X1, null, null, z9);
+                agcVar.d(X1, null, null, z9);
             }
         }
     }
 
     @Override
-    public final yc9 x(ViewGroup viewGroup, int i) {
-        eoa eoaVar = this.f;
+    public final zc9 x(ViewGroup viewGroup, int i) {
+        foa foaVar = this.f;
         if (i == 20) {
-            bi G = eoa.G(7, eoaVar.m1, eoaVar.I1, this.c);
-            G.setLayoutParams(new kc9(-1, -1));
-            return new yc9(G);
+            bi G = foa.G(7, foaVar.m1, foaVar.I1, this.c);
+            G.setLayoutParams(new lc9(-1, -1));
+            return new zc9(G);
         }
-        yfc yfcVar = new yfc(9, 0, eoaVar.I1, this.c, true, false);
-        yfcVar.setLayoutParams(new kc9(-1, -2));
-        return new yc9(yfcVar);
+        agc agcVar = new agc(9, 0, foaVar.I1, this.c, true, false);
+        agcVar.setLayoutParams(new lc9(-1, -2));
+        return new zc9(agcVar);
     }
 }

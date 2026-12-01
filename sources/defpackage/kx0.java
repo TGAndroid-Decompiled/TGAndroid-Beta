@@ -11,18 +11,18 @@ public final class kx0 extends View {
     public int c;
     public int d;
     public final RectF e;
-    public final hnc f;
+    public final lnc f;
     public final int h;
     public int n;
     public int r;
 
-    public kx0(Context context, hnc hncVar, int i) {
+    public kx0(Context context, lnc lncVar, int i) {
         super(context);
         this.a = new Paint(1);
         this.e = new RectF();
         this.n = -1;
         this.r = -1;
-        this.f = hncVar;
+        this.f = lncVar;
         this.h = i;
     }
 
@@ -35,9 +35,9 @@ public final class kx0 extends View {
         int i2 = this.n;
         Paint paint = this.a;
         if (i2 >= 0) {
-            paint.setColor((ctb.w0(null, i2, false) & 16777215) | (-1275068416));
+            paint.setColor((etb.w0(null, i2, false) & 16777215) | (-1275068416));
         } else {
-            if (ctb.B0().o()) {
+            if (etb.B0().o()) {
                 i = -11184811;
             } else {
                 i = -4473925;
@@ -60,7 +60,7 @@ public final class kx0 extends View {
         }
         int i5 = this.r;
         if (i5 >= 0) {
-            paint.setColor(ctb.w0(null, i5, false));
+            paint.setColor(etb.w0(null, i5, false));
         } else {
             paint.setColor(-14509328);
         }
@@ -69,7 +69,7 @@ public final class kx0 extends View {
             if (this.c >= this.d) {
                 rectF.set(M2, 0.0f, (gl.M(11.0f) * this.b) + gl.M(5.0f) + M2, gl.M(5.0f));
             } else {
-                rectF.set(sw6.B(1.0f, this.b, gl.M(11.0f), M2), 0.0f, gl.M(5.0f) + M2, gl.M(5.0f));
+                rectF.set(rw6.B(1.0f, this.b, gl.M(11.0f), M2), 0.0f, gl.M(5.0f) + M2, gl.M(5.0f));
             }
         } else {
             rectF.set(M2, 0.0f, gl.M(5.0f) + M2, gl.M(5.0f));

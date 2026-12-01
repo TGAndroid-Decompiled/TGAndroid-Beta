@@ -29,11 +29,11 @@ public final class g38 extends AnimatorListenerAdapter {
             default:
                 o38 o38Var2 = h38Var.d;
                 if (!o38Var2.Q) {
-                    uj5 uj5Var = h38Var.c;
-                    if (uj5Var != null) {
-                        uj5Var.run();
+                    tj5 tj5Var = h38Var.c;
+                    if (tj5Var != null) {
+                        tj5Var.run();
                     }
-                    if (vja.q == 1 && o38Var2.y.getVisibility() != 0 && (editTextBoldCursor = o38Var2.r) != null) {
+                    if (wja.q == 1 && o38Var2.y.getVisibility() != 0 && (editTextBoldCursor = o38Var2.r) != null) {
                         editTextBoldCursor.requestFocus();
                         gl.F3(o38Var2.r);
                         return;

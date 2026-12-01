@@ -5,7 +5,7 @@ import android.graphics.Paint;
 import android.graphics.PorterDuff;
 import android.graphics.drawable.Drawable;
 import android.util.SparseIntArray;
-public final class ji1 implements ysb {
+public final class ji1 implements atb {
     public final ki1 a;
 
     public ji1(ki1 ki1Var) {
@@ -19,12 +19,12 @@ public final class ji1 implements ysb {
 
     @Override
     public final void c(float f, float f2, int i, int i2) {
-        ctb.q(f, f2, i, i2);
+        etb.q(f, f2, i, i2);
     }
 
     @Override
     public final ColorFilter d() {
-        return ctb.v3;
+        return etb.v3;
     }
 
     @Override
@@ -32,12 +32,12 @@ public final class ji1 implements ysb {
         if (str.equals("paintDivider")) {
             return this.a.z0;
         }
-        return ctb.T0(str);
+        return etb.T0(str);
     }
 
     @Override
     public final boolean f() {
-        return vja.D0;
+        return wja.D0;
     }
 
     @Override
@@ -63,17 +63,17 @@ public final class ji1 implements ysb {
             return ki1Var.w0;
         }
         if (str.equals("drawableMsgOutCheckRead")) {
-            drawable2.setColorFilter(i(ctb.Cb), PorterDuff.Mode.MULTIPLY);
+            drawable2.setColorFilter(i(etb.Cb), PorterDuff.Mode.MULTIPLY);
             return drawable2;
         } else if (str.equals("drawableMsgOutHalfCheck")) {
-            drawable.setColorFilter(i(ctb.Cb), PorterDuff.Mode.MULTIPLY);
+            drawable.setColorFilter(i(etb.Cb), PorterDuff.Mode.MULTIPLY);
             return drawable;
         } else {
-            ysb ysbVar = ki1Var.r0;
-            if (ysbVar != null) {
-                return ysbVar.getDrawable(str);
+            atb atbVar = ki1Var.r0;
+            if (atbVar != null) {
+                return atbVar.getDrawable(str);
             }
-            return ctb.P0(str);
+            return etb.P0(str);
         }
     }
 
@@ -90,11 +90,11 @@ public final class ji1 implements ysb {
         if (indexOfKey >= 0) {
             return sparseIntArray.valueAt(indexOfKey);
         }
-        ysb ysbVar = ki1Var.r0;
-        if (ysbVar != null) {
-            return ysbVar.i(i);
+        atb atbVar = ki1Var.r0;
+        if (atbVar != null) {
+            return atbVar.i(i);
         }
-        return ctb.w0(null, i, false);
+        return etb.w0(null, i, false);
     }
 
     @Override

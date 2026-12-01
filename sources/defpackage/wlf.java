@@ -1,19 +1,13 @@
 package defpackage;
-
-import java.util.concurrent.Executor;
 public final class wlf {
-    public static final wlf d = new wlf();
-    public final Runnable a;
-    public final Executor b;
-    public wlf c;
+    public final Throwable a;
 
-    public wlf() {
-        this.a = null;
-        this.b = null;
+    static {
+        new wlf(new j2("Failure occurred while trying to finish a future.", (byte) 5));
     }
 
-    public wlf(Runnable runnable, Executor executor) {
-        this.a = runnable;
-        this.b = executor;
+    public wlf(Throwable th) {
+        th.getClass();
+        this.a = th;
     }
 }

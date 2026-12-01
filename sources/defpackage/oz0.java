@@ -17,16 +17,16 @@ public abstract class oz0 extends FrameLayout {
         super(context);
         ImageView imageView = new ImageView(context);
         this.b = imageView;
-        addView(imageView, uxe.d(24, 24.0f, 51, 17.0f, 12.0f, 0.0f, 0.0f));
+        addView(imageView, vxe.d(24, 24.0f, 51, 17.0f, 12.0f, 0.0f, 0.0f));
         nz0 nz0Var = new nz0(context, true, null, (byte) 0);
         this.d = nz0Var;
         nz0Var.setReportChanges(true);
-        nz0Var.setDelegate(new yl6(this, (byte) 12));
+        nz0Var.setDelegate(new xl6(this, (byte) 12));
         nz0Var.setImportantForAccessibility(2);
-        addView(nz0Var, uxe.d(-1, 38.0f, 51, 54.0f, 5.0f, 54.0f, 0.0f));
+        addView(nz0Var, vxe.d(-1, 38.0f, 51, 54.0f, 5.0f, 54.0f, 0.0f));
         ImageView imageView2 = new ImageView(context);
         this.c = imageView2;
-        addView(imageView2, uxe.d(24, 24.0f, 53, 0.0f, 12.0f, 17.0f, 0.0f));
+        addView(imageView2, vxe.d(24, 24.0f, 53, 0.0f, 12.0f, 17.0f, 0.0f));
         imageView.setImageResource(2131232083);
         imageView2.setImageResource(2131232082);
         this.a = (byte) 48;
@@ -35,10 +35,10 @@ public abstract class oz0 extends FrameLayout {
     @Override
     public final void onAttachedToWindow() {
         super.onAttachedToWindow();
-        int i = ctb.m6;
+        int i = etb.m6;
         PorterDuff.Mode mode = PorterDuff.Mode.MULTIPLY;
-        aub.s(this.b, i, null, mode);
-        aub.s(this.c, i, null, mode);
+        cub.s(this.b, i, null, mode);
+        cub.s(this.c, i, null, mode);
     }
 
     @Override

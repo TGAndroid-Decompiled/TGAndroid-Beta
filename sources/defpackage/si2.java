@@ -29,7 +29,7 @@ public final class si2 {
             Object obj = arrayList.get(i);
             i++;
             if (obj != null) {
-                kic.d();
+                nic.d();
                 return;
             }
             try {

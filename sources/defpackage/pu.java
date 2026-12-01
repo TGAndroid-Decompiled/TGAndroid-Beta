@@ -7,7 +7,7 @@ import java.util.HashMap;
 import org.telegram.messenger.a;
 import org.telegram.ui.j;
 import org.telegram.ui.o;
-public final class pu implements w3d {
+public final class pu implements x3d {
     public final j a;
 
     public pu(j jVar) {
@@ -19,11 +19,11 @@ public final class pu implements w3d {
         j jVar = this.a;
         o oVar = jVar.y;
         if (z) {
-            oVar.S.addView(oVar.R, uxe.c(-1.0f, -1));
+            oVar.S.addView(oVar.R, vxe.c(-1.0f, -1));
             oVar.S.setVisibility(0);
             oVar.S.a(f, i);
             oVar.G0 = jVar.b;
-            oVar.Q.addView(view, uxe.c(-1.0f, -1));
+            oVar.Q.addView(view, vxe.c(-1.0f, -1));
             oVar.Q.setVisibility(0);
         } else {
             oVar.S.removeView(oVar.R);
@@ -56,31 +56,31 @@ public final class pu implements w3d {
     }
 
     @Override
-    public final void g(z3d z3dVar, boolean z) {
+    public final void g(a4d a4dVar, boolean z) {
         o oVar = this.a.y;
         if (z) {
-            z3d z3dVar2 = oVar.F0;
-            if (z3dVar2 != null && z3dVar2 != z3dVar) {
-                z3dVar2.a.f0();
-                z3dVar2.n();
-                z3dVar2.g0.d(true, true);
+            a4d a4dVar2 = oVar.F0;
+            if (a4dVar2 != null && a4dVar2 != a4dVar) {
+                a4dVar2.a.f0();
+                a4dVar2.n();
+                a4dVar2.g0.d(true, true);
             }
-            oVar.F0 = z3dVar;
+            oVar.F0 = a4dVar;
             try {
                 oVar.M.getWindow().addFlags(128);
                 return;
             } catch (Exception e) {
-                ae4.g(e, true);
+                zd4.g(e, true);
                 return;
             }
         }
-        if (oVar.F0 == z3dVar) {
+        if (oVar.F0 == a4dVar) {
             oVar.F0 = null;
         }
         try {
             oVar.M.getWindow().clearFlags(128);
         } catch (Exception e2) {
-            ae4.g(e2, true);
+            zd4.g(e2, true);
         }
     }
 
@@ -99,6 +99,6 @@ public final class pu implements w3d {
     }
 
     @Override
-    public final void a(boolean z, s3d s3dVar, float f, boolean z2) {
+    public final void a(boolean z, t3d t3dVar, float f, boolean z2) {
     }
 }

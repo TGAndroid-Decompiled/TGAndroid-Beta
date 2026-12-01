@@ -1,51 +1,75 @@
 package defpackage;
 
-import android.app.Dialog;
-import android.content.res.Configuration;
-public class gy6 extends yg3 {
-    public boolean B0 = false;
-    public cp C0;
-    public hz6 D0;
+import android.content.IntentFilter;
+import android.os.Bundle;
+import android.os.Parcelable;
+import java.util.ArrayList;
+import java.util.HashSet;
+public final class gy6 {
+    public final Bundle a;
+    public final ArrayList b;
+    public final ArrayList c;
+    public final HashSet d;
 
-    public gy6() {
-        this.r0 = true;
-        Dialog dialog = this.w0;
-        if (dialog != null) {
-            dialog.setCancelable(true);
-        }
-    }
-
-    @Override
-    public final void I() {
-        super.I();
-        cp cpVar = this.C0;
-        if (cpVar != null && !this.B0) {
-            ((fy6) cpVar).i(false);
-        }
-    }
-
-    @Override
-    public final Dialog P() {
-        if (this.B0) {
-            az6 az6Var = new az6(n());
-            this.C0 = az6Var;
-            az6Var.i(this.D0);
-        } else {
-            this.C0 = new fy6(n());
-        }
-        return this.C0;
-    }
-
-    @Override
-    public final void onConfigurationChanged(Configuration configuration) {
-        this.V = true;
-        cp cpVar = this.C0;
-        if (cpVar != null) {
-            if (this.B0) {
-                ((az6) cpVar).j();
+    public gy6(String str, String str2) {
+        this.b = new ArrayList();
+        this.c = new ArrayList();
+        this.d = new HashSet();
+        Bundle bundle = new Bundle();
+        this.a = bundle;
+        if (str != null) {
+            bundle.putString("id", str);
+            if (str2 != null) {
+                bundle.putString("name", str2);
+                return;
             } else {
-                ((fy6) cpVar).s();
+                u5d.j("name must not be null");
+                throw null;
             }
         }
+        u5d.j("id must not be null");
+        throw null;
+    }
+
+    public final void a(ArrayList arrayList) {
+        if (arrayList != null) {
+            if (!arrayList.isEmpty()) {
+                int size = arrayList.size();
+                int i = 0;
+                while (i < size) {
+                    Object obj = arrayList.get(i);
+                    i++;
+                    IntentFilter intentFilter = (IntentFilter) obj;
+                    if (intentFilter != null) {
+                        ArrayList arrayList2 = this.c;
+                        if (!arrayList2.contains(intentFilter)) {
+                            arrayList2.add(intentFilter);
+                        }
+                    }
+                }
+                return;
+            }
+            return;
+        }
+        te6.i("filters must not be null");
+    }
+
+    public final hy6 b() {
+        ArrayList<? extends Parcelable> arrayList = new ArrayList<>(this.c);
+        Bundle bundle = this.a;
+        bundle.putParcelableArrayList("controlFilters", arrayList);
+        bundle.putStringArrayList("groupMemberIds", new ArrayList<>(this.b));
+        bundle.putStringArrayList("allowedPackages", new ArrayList<>(this.d));
+        return new hy6(bundle);
+    }
+
+    public gy6(hy6 hy6Var) {
+        this.b = new ArrayList();
+        this.c = new ArrayList();
+        this.d = new HashSet();
+        this.a = new Bundle(hy6Var.a);
+        this.b = hy6Var.c();
+        this.c = hy6Var.b();
+        this.d = hy6Var.a();
     }
 }

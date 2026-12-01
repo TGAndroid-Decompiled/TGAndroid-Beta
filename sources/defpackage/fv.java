@@ -14,8 +14,8 @@ import java.util.ArrayList;
 import java.util.regex.Pattern;
 import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.ui.o;
-public final class fv extends FrameLayout implements drb, cw {
-    public final yl5 a;
+public final class fv extends FrameLayout implements frb, cw {
+    public final xl5 a;
     public final cx b;
     public aw c;
     public final dv d;
@@ -26,16 +26,16 @@ public final class fv extends FrameLayout implements drb, cw {
     public int r;
     public final Paint s;
 
-    public fv(Activity activity, yl5 yl5Var, cx cxVar) {
+    public fv(Activity activity, xl5 xl5Var, cx cxVar) {
         super(activity);
         this.s = new Paint();
-        this.a = yl5Var;
+        this.a = xl5Var;
         this.b = cxVar;
-        dv dvVar = new dv(this, activity, yl5Var);
+        dv dvVar = new dv(this, activity, xl5Var);
         this.d = dvVar;
         dvVar.setPadding(0, gl.M(8.0f), 0, gl.M(8.0f));
-        addView(dvVar, uxe.c(-2.0f, -1));
-        ev evVar = new ev(this, activity, yl5Var, cxVar);
+        addView(dvVar, vxe.c(-2.0f, -1));
+        ev evVar = new ev(this, activity, xl5Var, cxVar);
         this.e = evVar;
         FrameLayout.LayoutParams layoutParams = new FrameLayout.LayoutParams(-2, -1);
         int M = gl.M(16.0f);
@@ -44,9 +44,9 @@ public final class fv extends FrameLayout implements drb, cw {
         int M2 = gl.M(12.0f);
         layoutParams.bottomMargin = M2;
         layoutParams.topMargin = M2;
-        nr7.i(evVar);
+        or7.i(evVar);
         dvVar.addView(evVar, layoutParams);
-        dvVar.setOnScrollChangeListener(new cv(yl5Var, (byte) 0));
+        dvVar.setOnScrollChangeListener(new cv(xl5Var, (byte) 0));
         setWillNotDraw(false);
     }
 
@@ -57,7 +57,7 @@ public final class fv extends FrameLayout implements drb, cw {
             if (indexOf < 0) {
                 indexOf = spannableString.length();
             }
-            int e = io6.e(i, spannableString);
+            int e = ho6.e(i, spannableString);
             if (e != 1) {
                 if (e != 2) {
                     if (e == 3 && indexOf > i) {
@@ -77,12 +77,12 @@ public final class fv extends FrameLayout implements drb, cw {
         char c;
         SpannableString spannableString = new SpannableString(charSequence);
         setDiffMarkerSpans(spannableString);
-        Pattern pattern = io6.a;
+        Pattern pattern = ho6.a;
         char[] cArr = new char[spannableString.length()];
         int i = 0;
         for (int i2 = 0; i2 <= spannableString.length(); i2++) {
             if (i2 >= spannableString.length() || spannableString.charAt(i2) == '\n') {
-                int e = io6.e(i, spannableString);
+                int e = ho6.e(i, spannableString);
                 for (int i3 = i; i3 < i2; i3++) {
                     if (e != 3 && i3 != i) {
                         c = spannableString.charAt(i3);
@@ -99,9 +99,9 @@ public final class fv extends FrameLayout implements drb, cw {
         }
         String str2 = new String(cArr);
         yf2 yf2Var = new yf2(this, spannableString, (byte) 27);
-        nr8 nr8Var = pl2.a;
+        or8 or8Var = pl2.a;
         if (str2.length() == spannableString.length()) {
-            String b = nr8.b(str);
+            String b = or8.b(str);
             if (!b.isEmpty() && !str2.isEmpty()) {
                 pl2.a.d(str2, b, new r82(spannableString, yf2Var, (byte) 7));
             }
@@ -123,7 +123,7 @@ public final class fv extends FrameLayout implements drb, cw {
             return -1;
         }
         int M = gl.M(16.0f);
-        return yo8.h(this.a, 18.0f, this.c.m() + M);
+        return zo8.h(this.a, 18.0f, this.c.m() + M);
     }
 
     @Override
@@ -132,7 +132,7 @@ public final class fv extends FrameLayout implements drb, cw {
             return -1;
         }
         int M = gl.M(16.0f);
-        return yo8.C(this.a, 18.0f, this.c.n() + M);
+        return zo8.C(this.a, 18.0f, this.c.n() + M);
     }
 
     @Override
@@ -141,11 +141,11 @@ public final class fv extends FrameLayout implements drb, cw {
             return -1;
         }
         int M = gl.M(16.0f);
-        return yo8.C(this.a, 18.0f, this.c.o() + M);
+        return zo8.C(this.a, 18.0f, this.c.o() + M);
     }
 
     public int getMinWidth() {
-        return yo8.a(this);
+        return zo8.a(this);
     }
 
     @Override
@@ -195,7 +195,7 @@ public final class fv extends FrameLayout implements drb, cw {
                     int top = this.e.getTop() + this.d.getTop();
                     int lineCount = staticLayout.getLineCount();
                     for (int i3 = 0; i3 < lineCount; i3++) {
-                        int e = io6.e(staticLayout.getLineStart(i3), text);
+                        int e = ho6.e(staticLayout.getLineStart(i3), text);
                         Paint paint = this.s;
                         if (e == 1) {
                             paint.setColor(640993113);

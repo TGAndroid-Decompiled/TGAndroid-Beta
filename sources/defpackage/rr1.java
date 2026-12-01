@@ -8,8 +8,8 @@ import org.telegram.ui.ActionBar.e;
 public final class rr1 extends rl1 {
     public final ov1 z2;
 
-    public rr1(ov1 ov1Var, ysb ysbVar, Context context) {
-        super(ysbVar, context, false);
+    public rr1(ov1 ov1Var, atb atbVar, Context context) {
+        super(atbVar, context, false);
         this.z2 = ov1Var;
     }
 
@@ -43,7 +43,7 @@ public final class rr1 extends rl1 {
         if (getAlpha() != 0.0f) {
             ov1 ov1Var = this.z2;
             aVar = ((e) ov1Var).actionBar;
-            if (!aVar.C() && !ov1Var.a8()) {
+            if (!aVar.C() && !ov1Var.b8()) {
                 return super.onInterceptTouchEvent(motionEvent);
             }
             return false;
@@ -57,7 +57,7 @@ public final class rr1 extends rl1 {
         if (getAlpha() != 0.0f) {
             ov1 ov1Var = this.z2;
             aVar = ((e) ov1Var).actionBar;
-            if (!aVar.C() && !ov1Var.a8()) {
+            if (!aVar.C() && !ov1Var.b8()) {
                 return super.onTouchEvent(motionEvent);
             }
             return false;

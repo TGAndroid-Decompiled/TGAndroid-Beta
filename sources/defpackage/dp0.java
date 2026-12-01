@@ -1,5 +1,5 @@
 package defpackage;
-public final class dp0 extends vyd {
+public final class dp0 extends wyd {
     public final byte a;
     public final Object b;
 
@@ -14,7 +14,7 @@ public final class dp0 extends vyd {
         Object obj = this.b;
         switch (b) {
             case 0:
-                ae4.b("BotBiometry onAuthenticationError " + i + " \"" + ((Object) charSequence) + "\"");
+                zd4.b("BotBiometry onAuthenticationError " + i + " \"" + ((Object) charSequence) + "\"");
                 fp0 fp0Var = (fp0) obj;
                 tf2 tf2Var = fp0Var.j;
                 if (tf2Var != null) {
@@ -24,7 +24,7 @@ public final class dp0 extends vyd {
                 }
                 return;
             default:
-                ae4.b("PasscodeView onAuthenticationError " + i + " \"" + ((Object) charSequence) + "\"");
+                zd4.b("PasscodeView onAuthenticationError " + i + " \"" + ((Object) charSequence) + "\"");
                 ((o38) obj).o(true);
                 return;
         }
@@ -34,10 +34,10 @@ public final class dp0 extends vyd {
     public final void b() {
         switch (this.a) {
             case 0:
-                ae4.b("BotBiometry onAuthenticationFailed");
+                zd4.b("BotBiometry onAuthenticationFailed");
                 return;
             default:
-                ae4.b("PasscodeView onAuthenticationFailed");
+                zd4.b("PasscodeView onAuthenticationFailed");
                 ((o38) this.b).o(true);
                 return;
         }
@@ -49,7 +49,7 @@ public final class dp0 extends vyd {
         Object obj = this.b;
         switch (b) {
             case 0:
-                ae4.b("BotBiometry onAuthenticationSucceeded");
+                zd4.b("BotBiometry onAuthenticationSucceeded");
                 fp0 fp0Var = (fp0) obj;
                 tf2 tf2Var = fp0Var.j;
                 if (tf2Var != null) {
@@ -59,7 +59,7 @@ public final class dp0 extends vyd {
                 }
                 return;
             default:
-                ae4.b("PasscodeView onAuthenticationSucceeded");
+                zd4.b("PasscodeView onAuthenticationSucceeded");
                 ((o38) obj).n(true);
                 return;
         }

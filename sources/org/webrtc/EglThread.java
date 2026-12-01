@@ -87,7 +87,7 @@ public class EglThread implements RenderSynchronizer.Listener {
         HandlerWithExceptionCallbacks handlerWithExceptionCallbacks = new HandlerWithExceptionCallbacks(handlerThread.getLooper());
         EglBase.EglConnection eglConnection = (EglBase.EglConnection) ThreadUtils.invokeAtFrontUninterruptibly(handlerWithExceptionCallbacks, new o83(context, iArr, (byte) 3));
         if (releaseMonitor == null) {
-            releaseMonitor = new et3((byte) 4);
+            releaseMonitor = new dt3((byte) 4);
         }
         return new EglThread(releaseMonitor, handlerWithExceptionCallbacks, eglConnection, renderSynchronizer);
     }
@@ -102,7 +102,7 @@ public class EglThread implements RenderSynchronizer.Listener {
         if (context instanceof EglBase10.Context) {
             return new EglBase10Impl.EglConnection(((EglBase10.Context) context).getRawContext(), iArr);
         }
-        ue6.j("Unrecognized Context");
+        te6.i("Unrecognized Context");
         return null;
     }
 
@@ -142,7 +142,7 @@ public class EglThread implements RenderSynchronizer.Listener {
         if (eglConnection instanceof EglBase10Impl.EglConnection) {
             return new EglBase10Impl((EglBase10Impl.EglConnection) eglConnection);
         }
-        ue6.j("Unrecognized EglConnection");
+        te6.i("Unrecognized EglConnection");
         return null;
     }
 
@@ -152,12 +152,12 @@ public class EglThread implements RenderSynchronizer.Listener {
 
     @Override
     public void onRenderWindowClose() {
-        this.handler.post(new iw3(this, (byte) 1));
+        this.handler.post(new hw3(this, (byte) 1));
     }
 
     @Override
     public void onRenderWindowOpen() {
-        this.handler.post(new iw3(this, (byte) 0));
+        this.handler.post(new hw3(this, (byte) 0));
     }
 
     public void release() {
@@ -171,7 +171,7 @@ public class EglThread implements RenderSynchronizer.Listener {
         HandlerWithExceptionCallbacks handlerWithExceptionCallbacks = this.handler;
         EglBase.EglConnection eglConnection = this.eglConnection;
         Objects.requireNonNull(eglConnection);
-        handlerWithExceptionCallbacks.post(new ie3(eglConnection, (byte) 25));
+        handlerWithExceptionCallbacks.post(new ie3(eglConnection, (byte) 27));
         this.handler.getLooper().quitSafely();
     }
 

@@ -1,5 +1,5 @@
 package defpackage;
-public final class zg2 implements rm6, xra {
+public final class zg2 implements qm6, yra {
     public final byte a;
     public final ah2 b;
 
@@ -9,13 +9,13 @@ public final class zg2 implements rm6, xra {
     }
 
     @Override
-    public final boolean a(sm6 sm6Var, boolean z) {
+    public final boolean a(rm6 rm6Var, boolean z) {
         eh2 eh2Var = this.b.d;
-        return eh2Var.h0(eh2Var.a.E(((Integer) sm6Var.getTag()).intValue()), !z, sm6Var);
+        return eh2Var.i0(eh2Var.a.E(((Integer) rm6Var.getTag()).intValue()), !z, rm6Var);
     }
 
     @Override
-    public final void j(int i) {
+    public final void l(int i) {
         byte b = this.a;
         boolean z = true;
         ah2 ah2Var = this.b;
@@ -29,9 +29,9 @@ public final class zg2 implements rm6, xra {
                     }
                     eh2Var.p1 = i;
                     if (z) {
-                        yg2 z0 = eh2Var.z0();
-                        eh2Var.E0();
-                        eh2Var.C0(z0);
+                        yg2 A0 = eh2Var.A0();
+                        eh2Var.F0();
+                        eh2Var.D0(A0);
                     }
                     eh2Var.a.g(eh2Var.P0);
                     return;
@@ -44,7 +44,7 @@ public final class zg2 implements rm6, xra {
     }
 
     @Override
-    public final void m() {
+    public final void n() {
         byte b = this.a;
     }
 

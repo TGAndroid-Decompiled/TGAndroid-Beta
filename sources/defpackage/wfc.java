@@ -1,12 +1,17 @@
 package defpackage;
 
-import android.graphics.Canvas;
-public final class wfc extends ul {
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class wfc extends c4 {
+    public static final Parcelable.Creator<wfc> CREATOR = new ase((byte) 29);
+    public String a;
+    public String b;
+
     @Override
-    public final void draw(Canvas canvas) {
-        canvas.save();
-        canvas.translate(0.0f, gl.M(1.0f));
-        super.draw(canvas);
-        canvas.restore();
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = y3f.r(parcel, 20293);
+        y3f.l(parcel, 2, this.a);
+        y3f.l(parcel, 3, this.b);
+        y3f.s(parcel, r);
     }
 }

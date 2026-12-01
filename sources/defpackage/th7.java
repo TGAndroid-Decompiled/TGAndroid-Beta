@@ -1,32 +1,42 @@
 package defpackage;
-
-import org.telegram.tgnet.TLRPC;
 public final class th7 implements Runnable {
     public final byte a;
-    public final vi7 b;
-    public final TLRPC.TL_chatFull c;
+    public final int b;
+    public final int c;
+    public final int d;
+    public final int e;
+    public final Object f;
 
-    public th7(vi7 vi7Var, TLRPC.TL_chatFull tL_chatFull, byte b) {
+    public th7(Object obj, int i, int i2, int i3, int i4, byte b) {
         this.a = b;
-        this.b = vi7Var;
-        this.c = tL_chatFull;
+        this.f = obj;
+        this.b = i;
+        this.c = i2;
+        this.d = i3;
+        this.e = i4;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        TLRPC.TL_chatFull tL_chatFull = this.c;
-        vi7 vi7Var = this.b;
+        int i = this.e;
+        int i2 = this.d;
+        int i3 = this.c;
+        int i4 = this.b;
+        Object obj = this.f;
         switch (b) {
             case 0:
-                nr7 notificationCenter = vi7Var.getNotificationCenter();
-                Boolean bool = Boolean.FALSE;
-                notificationCenter.k(31, tL_chatFull, 0, bool, bool);
+                ((vi7) obj).C1(i4, i3, i2, i);
                 return;
             default:
-                nr7 notificationCenter2 = vi7Var.getNotificationCenter();
-                Boolean bool2 = Boolean.FALSE;
-                notificationCenter2.k(31, tL_chatFull, 0, bool2, bool2);
+                gsb gsbVar = (gsb) obj;
+                gsbVar.J = null;
+                gsbVar.h = i4;
+                gsbVar.n = i3;
+                gsbVar.e = i2;
+                gsbVar.f = i;
+                gsbVar.g();
+                gsbVar.requestLayout();
                 return;
         }
     }

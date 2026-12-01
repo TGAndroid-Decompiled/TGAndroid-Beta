@@ -1,20 +1,8 @@
 package defpackage;
+public abstract class rmc {
+    public static final int a = 0;
 
-import java.util.LinkedHashMap;
-import java.util.LinkedHashSet;
-public final class rmc {
-    public final qi5 a = new qi5((byte) 27);
-    public final LinkedHashMap b = new LinkedHashMap();
-    public final LinkedHashSet c = new LinkedHashSet();
-    public volatile boolean d;
-
-    public static void a(AutoCloseable autoCloseable) {
-        if (autoCloseable != null) {
-            try {
-                nsb.x(autoCloseable);
-            } catch (Exception e) {
-                qmb.h(e);
-            }
-        }
+    static {
+        f8d.b.g();
     }
 }

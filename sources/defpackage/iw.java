@@ -74,6 +74,10 @@ public final class iw implements gv0 {
     }
 
     @Override
+    public final void s() {
+    }
+
+    @Override
     public final void d(TLRPC.Document document) {
     }
 
@@ -103,10 +107,6 @@ public final class iw implements gv0 {
 
     @Override
     public final void r(int i) {
-    }
-
-    @Override
-    public final void s() {
     }
 
     @Override

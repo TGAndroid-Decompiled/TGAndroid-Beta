@@ -1,52 +1,32 @@
 package defpackage;
+public final class f3f implements n4f {
+    public n4f[] a;
 
-import android.util.Log;
-import android.util.LongSparseArray;
-import java.lang.reflect.Field;
-public abstract class f3f {
-    public static Field a;
-    public static boolean b;
-    public static Class c;
-    public static boolean d;
-    public static Field e;
-    public static boolean f;
-    public static Field g;
-    public static boolean h;
-
-    public static void a(Object obj) {
-        LongSparseArray longSparseArray;
-        if (!d) {
-            try {
-                c = Class.forName("android.content.res.ThemedResourceCache");
-            } catch (ClassNotFoundException e2) {
-                Log.e("ResourcesFlusher", "Could not find ThemedResourceCache class", e2);
-            }
-            d = true;
-        }
-        Class cls = c;
-        if (cls != null) {
-            if (!f) {
-                try {
-                    Field declaredField = cls.getDeclaredField("mUnthemedEntries");
-                    e = declaredField;
-                    declaredField.setAccessible(true);
-                } catch (NoSuchFieldException e3) {
-                    Log.e("ResourcesFlusher", "Could not retrieve ThemedResourceCache#mUnthemedEntries field", e3);
-                }
-                f = true;
-            }
-            Field field = e;
-            if (field != null) {
-                try {
-                    longSparseArray = (LongSparseArray) field.get(obj);
-                } catch (IllegalAccessException e4) {
-                    Log.e("ResourcesFlusher", "Could not retrieve value from ThemedResourceCache#mUnthemedEntries", e4);
-                    longSparseArray = null;
-                }
-                if (longSparseArray != null) {
-                    ui9.a(longSparseArray);
-                }
+    @Override
+    public final boolean zza(Class cls) {
+        for (n4f n4fVar : this.a) {
+            if (n4fVar.zza(cls)) {
+                return true;
             }
         }
+        return false;
+    }
+
+    @Override
+    public final b7f zzb(Class cls) {
+        n4f[] n4fVarArr;
+        String str;
+        for (n4f n4fVar : this.a) {
+            if (n4fVar.zza(cls)) {
+                return n4fVar.zzb(cls);
+            }
+        }
+        String name = cls.getName();
+        if (name.length() != 0) {
+            str = "No factory is available for message type: ".concat(name);
+        } else {
+            str = new String("No factory is available for message type: ");
+        }
+        throw new UnsupportedOperationException(str);
     }
 }

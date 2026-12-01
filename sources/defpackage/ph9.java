@@ -2,24 +2,24 @@ package defpackage;
 
 import android.content.Context;
 import android.view.View;
-public final class ph9 extends edc {
+public final class ph9 extends gdc {
     static {
-        edc.h(new edc());
+        gdc.h(new gdc());
     }
 
-    public static fdc i(String str) {
-        fdc L = fdc.L(ph9.class);
+    public static hdc i(String str) {
+        hdc L = hdc.L(ph9.class);
         L.m = str;
         return L;
     }
 
     @Override
-    public final void b(View view, fdc fdcVar, boolean z, oec oecVar, tec tecVar) {
-        ((qh9) view).set(fdcVar.m);
+    public final void b(View view, hdc hdcVar, boolean z, qec qecVar, vec vecVar) {
+        ((qh9) view).set(hdcVar.m);
     }
 
     @Override
-    public final View d(Context context, tb9 tb9Var, int i, ysb ysbVar) {
-        return new qh9(context, ysbVar);
+    public final View d(Context context, ub9 ub9Var, int i, atb atbVar) {
+        return new qh9(context, atbVar);
     }
 }

@@ -8,8 +8,8 @@ import java.math.RoundingMode;
 public final class x40 {
     public boolean A;
     public long B;
-    public final m25 a;
-    public final xlb b;
+    public final l25 a;
+    public final ylb b;
     public final long[] c;
     public final AudioTrack d;
     public final int e;
@@ -35,10 +35,10 @@ public final class x40 {
     public long y;
     public long z;
 
-    public x40(m25 m25Var, xlb xlbVar, AudioTrack audioTrack, int i, int i2, int i3) {
+    public x40(l25 l25Var, ylb ylbVar, AudioTrack audioTrack, int i, int i2, int i3) {
         long j;
-        this.a = m25Var;
-        this.b = xlbVar;
+        this.a = l25Var;
+        this.b = ylbVar;
         this.d = audioTrack;
         try {
             this.m = AudioTrack.class.getMethod("getLatency", null);
@@ -47,13 +47,13 @@ public final class x40 {
         this.c = new long[10];
         this.z = -9223372036854775807L;
         this.y = -9223372036854775807L;
-        this.h = new l40(audioTrack, m25Var);
+        this.h = new l40(audioTrack, l25Var);
         int sampleRate = audioTrack.getSampleRate();
         this.e = sampleRate;
-        boolean N = jhc.N(i);
+        boolean N = mhc.N(i);
         this.g = N;
         if (N) {
-            j = jhc.Z(sampleRate, i3 / i2);
+            j = mhc.Z(sampleRate, i3 / i2);
         } else {
             j = -9223372036854775807L;
         }
@@ -112,16 +112,16 @@ public final class x40 {
         int i2 = this.e;
         if (i == 0) {
             if (this.u != -9223372036854775807L) {
-                D = jhc.Z(i2, c());
+                D = mhc.Z(i2, c());
             } else {
-                D = jhc.Z(i2, a());
+                D = mhc.Z(i2, a());
             }
         } else {
-            D = jhc.D(j + this.k, this.i);
+            D = mhc.D(j + this.k, this.i);
         }
         long max = Math.max(0L, D - this.n);
         if (this.u != -9223372036854775807L) {
-            return Math.min(jhc.Z(i2, this.x), max);
+            return Math.min(mhc.Z(i2, this.x), max);
         }
         return max;
     }
@@ -131,15 +131,15 @@ public final class x40 {
             return this.w;
         }
         this.b.getClass();
-        return this.w + jhc.b0(jhc.D(jhc.T(SystemClock.elapsedRealtime()) - this.u, this.i), this.e, 1000000L, RoundingMode.UP);
+        return this.w + mhc.b0(mhc.D(mhc.T(SystemClock.elapsedRealtime()) - this.u, this.i), this.e, 1000000L, RoundingMode.UP);
     }
 
     public final void d(long j) {
         long j2 = this.j;
         if (j2 != -9223372036854775807L && j >= j2) {
-            long H = jhc.H(j - j2, this.i);
+            long H = mhc.H(j - j2, this.i);
             this.b.getClass();
-            long currentTimeMillis = System.currentTimeMillis() - jhc.i0(H);
+            long currentTimeMillis = System.currentTimeMillis() - mhc.i0(H);
             this.j = -9223372036854775807L;
             ib6 ib6Var = ((u40) this.a.a).i;
             ib6Var.getClass();

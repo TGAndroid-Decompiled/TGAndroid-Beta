@@ -1,50 +1,36 @@
 package defpackage;
-public final class ctd implements x0e {
-    public static final ctd b = new ctd((byte) 0);
-    public final byte a;
 
-    public ctd(byte b2) {
-        this.a = b2;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class ctd extends c4 {
+    public static final Parcelable.Creator<ctd> CREATOR = new sqd((byte) 13);
+    public final int a;
+    public final boolean b;
+    public final boolean c;
+    public final boolean d;
+    public final boolean e;
+
+    public ctd(int i, boolean z, boolean z2, boolean z3, boolean z4) {
+        this.a = i;
+        this.b = z;
+        this.c = z2;
+        this.d = z3;
+        this.e = z4;
     }
 
     @Override
-    public final boolean zza(Class cls) {
-        switch (this.a) {
-            case 0:
-                return ftd.class.isAssignableFrom(cls);
-            default:
-                return false;
-        }
-    }
-
-    @Override
-    public final o4e zzb(Class cls) {
-        String str;
-        String str2;
-        switch (this.a) {
-            case 0:
-                if (!ftd.class.isAssignableFrom(cls)) {
-                    String name = cls.getName();
-                    if (name.length() != 0) {
-                        str2 = "Unsupported message type: ".concat(name);
-                    } else {
-                        str2 = new String("Unsupported message type: ");
-                    }
-                    throw new IllegalArgumentException(str2);
-                }
-                try {
-                    return (o4e) ftd.d(cls.asSubclass(ftd.class)).a(3);
-                } catch (Exception e) {
-                    String name2 = cls.getName();
-                    if (name2.length() != 0) {
-                        str = "Unable to get message info for ".concat(name2);
-                    } else {
-                        str = new String("Unable to get message info for ");
-                    }
-                    throw new RuntimeException(str, e);
-                }
-            default:
-                throw new IllegalStateException("This should never be called.");
-        }
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = y3f.r(parcel, 20293);
+        y3f.q(parcel, 1, 4);
+        parcel.writeInt(this.a);
+        y3f.q(parcel, 2, 4);
+        parcel.writeInt(this.b ? 1 : 0);
+        y3f.q(parcel, 3, 4);
+        parcel.writeInt(this.c ? 1 : 0);
+        y3f.q(parcel, 4, 4);
+        parcel.writeInt(this.d ? 1 : 0);
+        y3f.q(parcel, 5, 4);
+        parcel.writeInt(this.e ? 1 : 0);
+        y3f.s(parcel, r);
     }
 }

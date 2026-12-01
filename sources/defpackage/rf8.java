@@ -1,22 +1,22 @@
 package defpackage;
 
+import android.content.Context;
+import org.telegram.tgnet.TLObject;
 import org.telegram.ui.PhotoViewer;
-public final class rf8 extends d6 {
-    public final ysb a;
-    public final PhotoViewer b;
+public final class rf8 extends u9b {
+    public final sf8 m2;
 
-    public rf8(PhotoViewer photoViewer, ysb ysbVar) {
-        this.b = photoViewer;
-        this.a = ysbVar;
+    public rf8(sf8 sf8Var, Context context, Object obj, TLObject tLObject, atb atbVar) {
+        super(context, obj, tLObject, atbVar);
+        this.m2 = sf8Var;
     }
 
     @Override
-    public final boolean a() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.rf8.a():boolean");
-    }
-
-    @Override
-    public final void b(int r39) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.rf8.b(int):void");
+    public final void dismiss() {
+        super.dismiss();
+        PhotoViewer photoViewer = this.m2.b;
+        if (photoViewer.U3 == this) {
+            photoViewer.U3 = null;
+        }
     }
 }

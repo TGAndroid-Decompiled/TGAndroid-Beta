@@ -1,5 +1,5 @@
 package defpackage;
-public final class q73 extends g5b {
+public final class q73 extends h5b {
     public final Object b;
     public final int c;
 

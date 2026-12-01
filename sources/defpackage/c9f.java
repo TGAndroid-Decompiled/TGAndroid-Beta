@@ -1,24 +1,31 @@
 package defpackage;
 
-import android.app.AppOpsManager;
-import android.os.Process;
-import android.text.TextUtils;
-import org.telegram.messenger.a;
-public abstract class c9f {
-    public static boolean a() {
-        try {
-            Class cls = Integer.TYPE;
-            if (((Integer) AppOpsManager.class.getMethod("checkOpNoThrow", cls, cls, String.class).invoke((AppOpsManager) a.b.getSystemService("appops"), 10020, Integer.valueOf(Process.myUid()), a.b.getPackageName())).intValue() == 0) {
-                return true;
-            }
-            return false;
-        } catch (Exception e) {
-            ae4.g(e, true);
-            return true;
+import android.content.Context;
+public final class c9f implements y7f {
+    public final k56 a;
+    public final q6f b;
+
+    public c9f(Context context, q6f q6fVar) {
+        this.b = q6fVar;
+        c61 c61Var = c61.e;
+        nac.b(context);
+        lac c = nac.a().c(c61Var);
+        if (c61.d.contains(new v44("json"))) {
+            new k56(new s8f(c, (byte) 0));
         }
+        this.a = new k56(new s8f(c, (byte) 1));
     }
 
-    public static boolean b() {
-        return !TextUtils.isEmpty(gl.k1("ro.miui.ui.version.name"));
+    @Override
+    public final void a(px pxVar) {
+        z90 z90Var;
+        this.b.getClass();
+        mac macVar = (mac) this.a.get();
+        if (pxVar.b) {
+            z90Var = z90.a(pxVar.k());
+        } else {
+            z90Var = new z90(null, pxVar.k(), hr8.b, null);
+        }
+        macVar.a(z90Var, new rmb((byte) 21));
     }
 }

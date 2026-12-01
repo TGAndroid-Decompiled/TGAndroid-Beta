@@ -1,37 +1,5 @@
 package defpackage;
-
-import java.util.Iterator;
-public final class qod extends gld {
-    public final transient wod h;
-    public final transient tod n;
-
-    public qod(wod wodVar, tod todVar) {
-        super((byte) 0);
-        this.h = wodVar;
-        this.n = todVar;
-    }
-
-    @Override
-    public final boolean contains(Object obj) {
-        if (this.h.get(obj) != null) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final int h(Object[] objArr) {
-        return this.n.h(objArr);
-    }
-
-    @Override
-    public final Iterator iterator() {
-        return this.n.listIterator(0);
-    }
-
-    @Override
-    public final int size() {
-        this.h.getClass();
-        return 1;
-    }
+public abstract class qod {
+    public static final ga4 a = new ga4("is_user_verifying_platform_authenticator_available_for_credential", 1);
+    public static final ga4 b = new ga4("is_user_verifying_platform_authenticator_available", 1);
 }

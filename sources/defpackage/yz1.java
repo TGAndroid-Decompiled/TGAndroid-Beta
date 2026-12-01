@@ -2,13 +2,13 @@ package defpackage;
 
 import org.telegram.tgnet.TLRPC;
 public interface yz1 {
-    vra C();
+    wra C();
 
-    void J(int i, int i2, int i3, int i4, boolean z, boolean z2);
+    void K(int i, int i2, int i3, int i4, boolean z, boolean z2);
 
-    boolean K();
+    boolean L();
 
-    long M();
+    long N();
 
     long a();
 

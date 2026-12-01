@@ -1,196 +1,162 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
+import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.Rect;
-import android.view.View;
-import android.view.ViewGroup;
-import j$.util.Objects;
-public final class j89 extends p54 {
-    public boolean A0;
-    public float B0;
-    public pra s0;
-    public bfb t0;
-    public bfb u0;
-    public g89 v0;
-    public g89 w0;
-    public m99 x0;
-    public lm y0;
-    public lm z0;
+import android.graphics.Paint;
+import android.graphics.RectF;
+public final class j89 extends n54 {
+    public final byte n;
+    public RectF r;
 
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        int i;
-        pra praVar = this.s0;
-        int padding = getPadding();
-        float e = this.z0.e(false, 1.0f);
-        if (e == 1.0f) {
-            this.u0 = null;
-        }
-        canvas.save();
-        float f = this.B0;
-        canvas.scale(f, f, getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f);
-        bfb bfbVar = this.u0;
-        if (bfbVar != null) {
-            bfbVar.e = (int) ((1.0f - e) * 255.0f);
-            bfbVar.setBounds(padding, padding, ((int) praVar.a) - padding, ((int) praVar.b) - padding);
-            this.u0.draw(canvas);
-        }
-        bfb bfbVar2 = this.t0;
-        bfbVar2.e = (int) (e * 255.0f);
-        bfbVar2.setBounds(padding, padding, ((int) praVar.a) - padding, ((int) praVar.b) - padding);
-        this.t0.draw(canvas);
-        Rect rect = gl.Q;
-        float width = (this.t0.getBounds().width() * 0.61f) / 2.0f;
-        rect.set((int) (this.t0.getBounds().centerX() - width), (int) (this.t0.getBounds().centerY() - width), (int) (this.t0.getBounds().centerX() + width), (int) (this.t0.getBounds().centerY() + width));
-        float e2 = this.y0.e(false, 1.0f);
-        this.v0.c(rect);
-        this.w0.c(rect);
-        g89 g89Var = this.v0;
-        if (this.t0.a == 1) {
-            i = -1;
-        } else {
-            i = -16777216;
-        }
-        g89Var.d(i);
-        if (e2 == 1.0f) {
-            this.v0.a(canvas);
-        } else {
-            canvas.save();
-            float f2 = 1.0f - e2;
-            canvas.scale(f2, f2, rect.centerX(), rect.top);
-            g89 g89Var2 = this.w0;
-            g89Var2.h = f2;
-            g89Var2.a(canvas);
-            canvas.restore();
-            canvas.save();
-            canvas.scale(e2, e2, rect.centerX(), rect.bottom);
-            g89 g89Var3 = this.v0;
-            g89Var3.h = e2;
-            g89Var3.a(canvas);
-            canvas.restore();
-        }
-        canvas.restore();
-    }
-
-    public m99 getCurrentReaction() {
-        return this.x0;
+    public j89(ju9 ju9Var, Context context) {
+        super(ju9Var, context);
+        this.n = (byte) 1;
+        this.r = new RectF();
     }
 
     @Override
-    public float getMaxScale() {
-        return 1.8f;
-    }
-
-    @Override
-    public float getMinScale() {
-        return 0.5f;
-    }
-
-    public int getPadding() {
-        return (int) ((this.s0.b - gl.M(84.0f)) / 2.0f);
-    }
-
-    @Override
-    public qa9 getSelectionBounds() {
-        ViewGroup viewGroup = (ViewGroup) getParent();
-        if (viewGroup == null) {
-            return new Object();
+    public final int a(float f, float f2) {
+        float measuredWidth;
+        float measuredWidth2;
+        float measuredWidth3;
+        switch (this.n) {
+            case 0:
+                float M = gl.M(19.5f);
+                float M2 = gl.M(1.0f) + M;
+                float f3 = M2 * 2.0f;
+                float z = pp1.z(getMeasuredHeight(), f3, 2.0f, M2);
+                if (f > M2 - M && f2 > z - M && f < M2 + M && f2 < z + M) {
+                    return 1;
+                }
+                if (f > ((getMeasuredWidth() - f3) + M2) - M && f2 > z - M && f < (getMeasuredWidth() - f3) + M2 + M && f2 < z + M) {
+                    return 2;
+                }
+                if (Math.pow(f2 - measuredWidth, 2.0d) + Math.pow(f - measuredWidth, 2.0d) < Math.pow(getMeasuredWidth() / 2.0f, 2.0d)) {
+                    return 3;
+                }
+                return 0;
+            case 1:
+                float M3 = gl.M(19.5f);
+                float M4 = gl.M(1.0f) + M3;
+                float f4 = M4 * 2.0f;
+                float z2 = pp1.z(getMeasuredHeight(), f4, 2.0f, M4);
+                if (f > M4 - M3 && f2 > z2 - M3 && f < M4 + M3 && f2 < z2 + M3) {
+                    return 1;
+                }
+                if (f > ((getMeasuredWidth() - f4) + M4) - M3 && f2 > z2 - M3 && f < (getMeasuredWidth() - f4) + M4 + M3 && f2 < z2 + M3) {
+                    return 2;
+                }
+                if (Math.pow(f2 - measuredWidth2, 2.0d) + Math.pow(f - measuredWidth2, 2.0d) < Math.pow(getMeasuredWidth() / 2.0f, 2.0d)) {
+                    return 3;
+                }
+                return 0;
+            default:
+                float M5 = gl.M(19.5f);
+                float M6 = gl.M(1.0f) + M5;
+                float f5 = M6 * 2.0f;
+                float z3 = pp1.z(getMeasuredHeight(), f5, 2.0f, M6);
+                if (f > M6 - M5 && f2 > z3 - M5 && f < M6 + M5 && f2 < z3 + M5) {
+                    return 1;
+                }
+                if (f > ((getMeasuredWidth() - f5) + M6) - M5 && f2 > z3 - M5 && f < (getMeasuredWidth() - f5) + M6 + M5 && f2 < z3 + M5) {
+                    return 2;
+                }
+                if (Math.pow(f2 - measuredWidth3, 2.0d) + Math.pow(f - measuredWidth3, 2.0d) < Math.pow(getMeasuredWidth() / 2.0f, 2.0d)) {
+                    return 3;
+                }
+                return 0;
         }
-        float scaleX = viewGroup.getScaleX();
-        float scale = (getScale() + 0.4f) * getMeasuredWidth();
-        float f = scale / 2.0f;
-        float f2 = scale * scaleX;
-        return new qa9((getPositionX() - f) * scaleX, (getPositionY() - f) * scaleX, f2, f2);
     }
 
     @Override
-    public final void k() {
-        pra praVar = this.s0;
-        setX(getPositionX() - (praVar.a / 2.0f));
-        setY(getPositionY() - (praVar.b / 2.0f));
-        m();
-    }
-
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.v0.b(true);
-        this.w0.b(true);
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.v0.b(false);
-        this.w0.b(false);
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        pra praVar = this.s0;
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec((int) praVar.a, 1073741824), View.MeasureSpec.makeMeasureSpec((int) praVar.b, 1073741824));
-    }
-
-    public final void q(boolean z) {
-        bfb bfbVar = this.t0;
-        if (!z) {
-            bfbVar.a();
-        } else {
-            this.u0 = bfbVar;
-            bfb bfbVar2 = new bfb(this);
-            this.t0 = bfbVar2;
-            if (this.u0.a != 1) {
-                bfbVar2.a();
-            }
-            this.t0.b(this.A0, false);
-            this.t0.c(getScaleX());
-            this.z0.e(true, 0.0f);
+    public final void onDraw(Canvas canvas) {
+        byte b = this.n;
+        Paint paint = this.c;
+        Paint paint2 = this.b;
+        switch (b) {
+            case 0:
+                RectF rectF = this.r;
+                super.onDraw(canvas);
+                int saveCount = canvas.getSaveCount();
+                float showAlpha = getShowAlpha();
+                if (showAlpha > 0.0f) {
+                    if (showAlpha < 1.0f) {
+                        canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), (int) (showAlpha * 255.0f), 31);
+                    }
+                    float O = gl.O(5.66f);
+                    float M = gl.M(1.0f) + O + gl.M(15.0f);
+                    float measuredWidth = (getMeasuredWidth() / 2) - M;
+                    float f = (2.0f * measuredWidth) + M;
+                    rectF.set(M, M, f, f);
+                    Paint paint3 = this.a;
+                    canvas.drawArc(rectF, 0.0f, 180.0f, false, paint3);
+                    canvas.drawArc(rectF, 180.0f, 180.0f, false, paint3);
+                    float f2 = measuredWidth + M;
+                    canvas.drawCircle(M, f2, O, paint);
+                    canvas.drawCircle(M, f2, O - gl.M(1.0f), paint2);
+                    canvas.drawCircle(f, f2, O, paint);
+                    canvas.drawCircle(f, f2, O - gl.M(1.0f), paint2);
+                    canvas.restoreToCount(saveCount);
+                    return;
+                }
+                return;
+            case 1:
+                RectF rectF2 = this.r;
+                super.onDraw(canvas);
+                int saveCount2 = canvas.getSaveCount();
+                float showAlpha2 = getShowAlpha();
+                if (showAlpha2 > 0.0f) {
+                    if (showAlpha2 < 1.0f) {
+                        canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), (int) (showAlpha2 * 255.0f), 31);
+                    }
+                    float O2 = gl.O(5.66f);
+                    float M2 = gl.M(1.0f) + O2 + gl.M(15.0f);
+                    float measuredWidth2 = (getMeasuredWidth() / 2.0f) - M2;
+                    float f3 = (2.0f * measuredWidth2) + M2;
+                    rectF2.set(M2, M2, f3, f3);
+                    Paint paint4 = this.a;
+                    canvas.drawArc(rectF2, 0.0f, 180.0f, false, paint4);
+                    canvas.drawArc(rectF2, 180.0f, 180.0f, false, paint4);
+                    float f4 = measuredWidth2 + M2;
+                    canvas.drawCircle(M2, f4, O2, paint);
+                    canvas.drawCircle(M2, f4, O2 - gl.M(1.0f), paint2);
+                    canvas.drawCircle(f3, f4, O2, paint);
+                    canvas.drawCircle(f3, f4, O2 - gl.M(1.0f), paint2);
+                    canvas.restoreToCount(saveCount2);
+                    return;
+                }
+                return;
+            default:
+                RectF rectF3 = this.r;
+                super.onDraw(canvas);
+                int saveCount3 = canvas.getSaveCount();
+                float showAlpha3 = getShowAlpha();
+                if (showAlpha3 > 0.0f) {
+                    if (showAlpha3 < 1.0f) {
+                        canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), (int) (showAlpha3 * 255.0f), 31);
+                    }
+                    float O3 = gl.O(5.66f);
+                    float M3 = gl.M(1.0f) + O3 + gl.M(15.0f);
+                    float measuredWidth3 = (getMeasuredWidth() / 2) - M3;
+                    float f5 = (2.0f * measuredWidth3) + M3;
+                    rectF3.set(M3, M3, f5, f5);
+                    Paint paint5 = this.a;
+                    canvas.drawArc(rectF3, 0.0f, 180.0f, false, paint5);
+                    canvas.drawArc(rectF3, 180.0f, 180.0f, false, paint5);
+                    float f6 = measuredWidth3 + M3;
+                    canvas.drawCircle(M3, f6, O3, paint);
+                    canvas.drawCircle(M3, f6, O3 - gl.M(1.0f), paint2);
+                    canvas.drawCircle(f5, f6, O3, paint);
+                    canvas.drawCircle(f5, f6, O3 - gl.M(1.0f), paint2);
+                    canvas.restoreToCount(saveCount3);
+                    return;
+                }
+                return;
         }
-        invalidate();
     }
 
-    public final void r(boolean z) {
-        boolean z2 = !this.A0;
-        this.A0 = z2;
-        if (!z) {
-            this.t0.b(z2, z);
-            return;
-        }
-        boolean[] zArr = {false};
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-        ofFloat.addUpdateListener(new kk(this, zArr, (byte) 24));
-        ofFloat.addListener(new ji8(this, zArr, (byte) 5));
-        ofFloat.setInterpolator(q53.g);
-        ofFloat.setDuration(350L);
-        ofFloat.start();
-    }
-
-    public final void s(m99 m99Var, boolean z) {
-        if (Objects.equals(this.x0, m99Var)) {
-            return;
-        }
-        if (!z) {
-            this.x0 = m99Var;
-            this.v0.e(m99Var);
-            invalidate();
-            return;
-        }
-        this.x0 = m99Var;
-        this.w0.e(m99Var);
-        g89 g89Var = this.v0;
-        this.v0 = this.w0;
-        this.w0 = g89Var;
-        this.y0.e(true, 0.0f);
-        invalidate();
-    }
-
-    @Override
-    public void setScaleX(float f) {
-        if (getScaleX() != f) {
-            super.setScaleX(f);
-            this.t0.c(f);
-            invalidate();
-        }
+    public j89(o54 o54Var, Context context, byte b) {
+        super(o54Var, context);
+        this.n = b;
     }
 }

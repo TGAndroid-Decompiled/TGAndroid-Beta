@@ -1,36 +1,83 @@
 package defpackage;
 
-import java.util.Arrays;
-public final class vmf {
-    public final Boolean a;
-    public final Boolean b;
-    public final Boolean c;
-    public final Boolean d;
-    public final Boolean e;
+import java.util.List;
+import java.util.concurrent.AbstractExecutorService;
+import java.util.concurrent.Callable;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.Future;
+import java.util.concurrent.RunnableFuture;
+import java.util.concurrent.TimeUnit;
+public class vmf extends AbstractExecutorService implements AutoCloseable, ExecutorService {
+    public final ExecutorService a;
 
-    public vmf(dn2 dn2Var) {
-        this.a = (Boolean) dn2Var.b;
-        this.b = (Boolean) dn2Var.c;
-        this.c = (Boolean) dn2Var.d;
-        this.d = (Boolean) dn2Var.e;
-        this.e = (Boolean) dn2Var.f;
+    public vmf(ExecutorService executorService) {
+        executorService.getClass();
+        this.a = executorService;
     }
 
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof vmf)) {
-            return false;
-        }
-        vmf vmfVar = (vmf) obj;
-        if (r0f.a(this.a, vmfVar.a) && r0f.a(this.b, vmfVar.b) && r0f.a(this.c, vmfVar.c) && r0f.a(this.d, vmfVar.d) && r0f.a(this.e, vmfVar.e)) {
-            return true;
-        }
-        return false;
+    @Override
+    public final boolean awaitTermination(long j, TimeUnit timeUnit) {
+        return this.a.awaitTermination(j, timeUnit);
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b, this.c, this.d, this.e});
+    public void close() {
+        a3.i(this);
+    }
+
+    @Override
+    public final void execute(Runnable runnable) {
+        this.a.execute(runnable);
+    }
+
+    @Override
+    public final boolean isShutdown() {
+        return this.a.isShutdown();
+    }
+
+    @Override
+    public final boolean isTerminated() {
+        return this.a.isTerminated();
+    }
+
+    @Override
+    public final RunnableFuture newTaskFor(Runnable runnable, Object obj) {
+        return new mnf(Executors.callable(runnable, obj));
+    }
+
+    @Override
+    public final void shutdown() {
+        this.a.shutdown();
+    }
+
+    @Override
+    public final List shutdownNow() {
+        return this.a.shutdownNow();
+    }
+
+    @Override
+    public final Future submit(Runnable runnable) {
+        return (bb6) super.submit(runnable);
+    }
+
+    public final String toString() {
+        String obj = super.toString();
+        String valueOf = String.valueOf(this.a);
+        return obj + "[" + valueOf + "]";
+    }
+
+    @Override
+    public final Future submit(Runnable runnable, Object obj) {
+        return (bb6) super.submit(runnable, obj);
+    }
+
+    @Override
+    public final Future submit(Callable callable) {
+        return (bb6) super.submit(callable);
+    }
+
+    @Override
+    public final RunnableFuture newTaskFor(Callable callable) {
+        return new mnf(callable);
     }
 }

@@ -1,64 +1,27 @@
 package defpackage;
-public final class k4c extends fd3 {
-    public Runnable F;
-    public int G;
-    public final w4c H;
 
-    public k4c(w4c w4cVar) {
-        this.H = w4cVar;
+import android.content.Context;
+import java.util.ArrayList;
+public final class k4c extends w4c {
+    public final y4c p3;
+
+    public k4c(y4c y4cVar, Context context) {
+        super(y4cVar, context);
+        this.p3 = y4cVar;
     }
 
     @Override
-    public final void F() {
-        if (this.G == -1) {
-            this.G = this.H.getNotificationCenter().p(null, this.G, false);
-            Runnable runnable = this.F;
-            if (runnable != null) {
-                gl.r(runnable);
-                this.F = null;
-            }
+    public final boolean W0() {
+        ArrayList arrayList = this.p3.b;
+        if (getAdapter() == null || this.W1 || (arrayList == null || arrayList.size() != 1 || arrayList.get(0) == null || ((q4c) arrayList.get(0)).c == null || ((q4c) arrayList.get(0)).c.id != 1 ? getAdapter().b() > 1 : getAdapter().b() > 2)) {
+            return false;
         }
+        return true;
     }
 
     @Override
-    public final void N() {
-        Runnable runnable = this.F;
-        if (runnable != null) {
-            gl.r(runnable);
-            this.F = null;
-        }
-        j4c j4cVar = new j4c(this, (byte) 0);
-        this.F = j4cVar;
-        gl.d3(j4cVar);
-    }
-
-    @Override
-    public final void g() {
-        super.g();
-        Runnable runnable = this.F;
-        if (runnable != null) {
-            gl.r(runnable);
-        }
-        j4c j4cVar = new j4c(this, (byte) 1);
-        this.F = j4cVar;
-        gl.d3(j4cVar);
-    }
-
-    @Override
-    public final void z(yc9 yc9Var) {
-        w4c w4cVar = this.H;
-        t4c t4cVar = w4cVar.d1;
-        if (t4cVar == yc9Var.a) {
-            t4cVar.setTranslationX(0.0f);
-            b4c b4cVar = w4cVar.P;
-            if (b4cVar != null) {
-                b4cVar.G.clear();
-            }
-            t4c t4cVar2 = w4cVar.d1;
-            if (yo8.A(t4cVar2)) {
-                t4cVar2.setTopicIcon(t4cVar2.d5);
-            }
-            w4cVar.d1 = null;
-        }
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        this.p3.z0();
     }
 }

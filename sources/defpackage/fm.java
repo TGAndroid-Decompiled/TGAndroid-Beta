@@ -38,7 +38,7 @@ public class fm extends TextView {
         } else {
             f = 0.0f;
         }
-        if (ve6.a0) {
+        if (ue6.a0) {
             paddingLeft = getPaddingRight();
         } else {
             paddingLeft = getPaddingLeft();

@@ -1,24 +1,17 @@
 package defpackage;
+public final class t0e implements hv7 {
+    public static final t0e a = new Object();
 
-import java.io.ByteArrayOutputStream;
-import java.io.InputStream;
-public abstract class t0e {
-    public static void a(InputStream inputStream, ByteArrayOutputStream byteArrayOutputStream) {
-        inputStream.getClass();
-        byte[] bArr = new byte[8192];
-        int read = inputStream.read(bArr);
-        while (read >= 0) {
-            byteArrayOutputStream.write(bArr, 0, read);
-            read = inputStream.read(bArr);
-        }
+    static {
+        psb.z(psb.o(shd.class, psb.s(psb.o(shd.class, new pgd(1)), 2)));
     }
 
-    public static final byte[] b(InputStream inputStream) {
-        inputStream.getClass();
-        ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream(Math.max(8192, inputStream.available()));
-        a(inputStream, byteArrayOutputStream);
-        byte[] byteArray = byteArrayOutputStream.toByteArray();
-        byteArray.getClass();
-        return byteArray;
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            iv7 iv7Var = (iv7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

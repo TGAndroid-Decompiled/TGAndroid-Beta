@@ -1,51 +1,29 @@
 package defpackage;
 
-import java.util.ArrayList;
-public final class rp5 implements Runnable {
-    public final byte a = 0;
-    public final String b;
-    public final int c;
-    public final boolean d;
+import android.os.SystemClock;
+public final class rp5 {
+    public final int a;
+    public final hq5 b;
 
-    public rp5(int i, String str, boolean z) {
-        this.c = i;
-        this.b = str;
-        this.d = z;
+    public rp5(hq5 hq5Var, int i) {
+        this.b = hq5Var;
+        this.a = i;
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        boolean z = this.d;
-        int i = this.c;
-        String str = this.b;
-        switch (b) {
-            case 0:
-                nr7.f(i).k(140, str, Boolean.valueOf(z));
-                return;
-            default:
-                z5d z5dVar = (z5d) d6d.a.get(str);
-                if (z5dVar != null && z5dVar.v != null) {
-                    if (d6d.g.contains(z5dVar)) {
-                        z5dVar.M = i;
-                        z5dVar.v.m(i);
-                        return;
-                    }
-                    z5dVar.M = i;
-                    z5dVar.N = z;
-                    ArrayList arrayList = d6d.f;
-                    arrayList.remove(z5dVar);
-                    arrayList.add(z5dVar);
-                    d6d.o();
-                    return;
-                }
-                return;
+    public final void a(kf4 kf4Var, final String str, final long j, final long j2, final boolean z) {
+        this.b.u.put(str, new long[]{j, j2});
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        long j3 = kf4Var.S;
+        if (j3 != 0 && j3 >= elapsedRealtime - 100 && j != j2) {
+            return;
         }
-    }
-
-    public rp5(String str, int i, boolean z) {
-        this.b = str;
-        this.c = i;
-        this.d = z;
+        kf4Var.S = elapsedRealtime;
+        final int i = this.a;
+        gl.d3(new Runnable() {
+            @Override
+            public final void run() {
+                or7.f(i).k(or7.W1, str, Long.valueOf(j), Long.valueOf(j2), Boolean.valueOf(z));
+            }
+        });
     }
 }

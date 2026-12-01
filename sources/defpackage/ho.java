@@ -24,7 +24,7 @@ public final class ho extends c4 {
     public final boolean equals(Object obj) {
         if (obj instanceof ho) {
             ho hoVar = (ho) obj;
-            if (r0f.a(this.a, hoVar.a) && this.c == hoVar.c && this.b == hoVar.b) {
+            if (s0f.a(this.a, hoVar.a) && this.c == hoVar.c && this.b == hoVar.b) {
                 return true;
             }
             return false;
@@ -38,7 +38,7 @@ public final class ho extends c4 {
 
     public final String toString() {
         String valueOf = String.valueOf(this.a);
-        return sw6.p("ApiMetadata(complianceOptions=", valueOf, ")", new StringBuilder(valueOf.length() + 31));
+        return rw6.p("ApiMetadata(complianceOptions=", valueOf, ")", new StringBuilder(valueOf.length() + 31));
     }
 
     @Override
@@ -49,10 +49,10 @@ public final class ho extends c4 {
             return;
         }
         parcel.writeInt(-204102970);
-        int r = x3f.r(parcel, 20293);
-        x3f.k(parcel, 1, this.a, i);
-        x3f.q(parcel, 2, 4);
+        int r = y3f.r(parcel, 20293);
+        y3f.k(parcel, 1, this.a, i);
+        y3f.q(parcel, 2, 4);
         parcel.writeInt(this.b ? 1 : 0);
-        x3f.s(parcel, r);
+        y3f.s(parcel, r);
     }
 }

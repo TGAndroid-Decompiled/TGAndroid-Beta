@@ -2,7 +2,7 @@ package defpackage;
 
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.TwoStepVerificationActivity;
-public final class dj1 implements ecc {
+public final class dj1 implements gcc {
     public final byte a;
     public final wj1 b;
     public final TwoStepVerificationActivity c;

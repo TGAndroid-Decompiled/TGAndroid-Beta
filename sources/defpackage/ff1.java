@@ -16,7 +16,7 @@ import android.widget.FrameLayout;
 import android.widget.ImageView;
 import java.util.HashSet;
 import org.telegram.tgnet.TLRPC;
-public abstract class ff1 extends FrameLayout implements vsb {
+public abstract class ff1 extends FrameLayout implements xsb {
     public final lm E;
     public float F;
     public ValueAnimator G;
@@ -24,8 +24,8 @@ public abstract class ff1 extends FrameLayout implements vsb {
     public boolean I;
     public final lm J;
     public boolean a;
-    public final ysb b;
-    public final dra c;
+    public final atb b;
+    public final era c;
     public final ImageView d;
     public final fj2 e;
     public final hn f;
@@ -37,43 +37,43 @@ public abstract class ff1 extends FrameLayout implements vsb {
     public boolean x;
     public long y;
 
-    public ff1(Context context, ysb ysbVar) {
+    public ff1(Context context, atb atbVar) {
         super(context);
         this.a = false;
         this.E = new lm(300L, this, q53.f);
         this.J = new lm(400L, this, q53.h);
-        this.b = ysbVar;
-        aub.h(ctb.d6, ysbVar, this);
-        dra draVar = new dra(getContext());
-        this.c = draVar;
-        draVar.setTextSize(16);
-        aub.W(draVar, ctb.G6, ysbVar);
-        draVar.setEllipsizeByGradient(true);
-        addView(draVar, uxe.d(-1, -2.0f, 48, 70.0f, 9.0f, 0.0f, 50.0f));
+        this.b = atbVar;
+        cub.h(etb.d6, atbVar, this);
+        era eraVar = new era(getContext());
+        this.c = eraVar;
+        eraVar.setTextSize(16);
+        cub.W(eraVar, etb.G6, atbVar);
+        eraVar.setEllipsizeByGradient(true);
+        addView(eraVar, vxe.d(-1, -2.0f, 48, 70.0f, 9.0f, 0.0f, 50.0f));
         ImageView imageView = new ImageView(getContext());
         this.d = imageView;
-        fj2 fj2Var = new fj2(gl.M(7.0f), gl.M(1.35f), ctb.v0(ctb.n6, ysbVar));
+        fj2 fj2Var = new fj2(gl.M(7.0f), gl.M(1.35f), etb.v0(etb.n6, atbVar));
         this.e = fj2Var;
         imageView.setScaleType(ImageView.ScaleType.CENTER);
         imageView.setImageDrawable(fj2Var);
         imageView.setAlpha(0.0f);
         imageView.setVisibility(0);
         fj2Var.setBounds(0, 0, gl.M(14.0f), gl.M(14.0f));
-        addView(imageView, uxe.d(14, 14.0f, 48, 70.0f, 35.0f, 0.0f, 0.0f));
+        addView(imageView, vxe.d(14, 14.0f, 48, 70.0f, 35.0f, 0.0f, 0.0f));
         hn hnVar = new hn(getContext(), false, true, true);
         this.f = hnVar;
-        hnVar.setTextColor(ctb.v0(ctb.z6, ysbVar));
+        hnVar.setTextColor(etb.v0(etb.z6, atbVar));
         hnVar.b(0.4f, 120L, q53.g);
         hnVar.setTextSize(gl.M(13.0f));
-        addView(hnVar, uxe.d(-1, -2.0f, 48, 70.0f, 23.0f, 0.0f, 0.0f));
+        addView(hnVar, vxe.d(-1, -2.0f, 48, 70.0f, 23.0f, 0.0f, 0.0f));
         Drawable[] drawableArr = {context.getDrawable(2131232213).mutate(), context.getDrawable(2131232214).mutate()};
         this.h = drawableArr;
         Drawable drawable = drawableArr[0];
         PorterDuff.Mode mode = PorterDuff.Mode.MULTIPLY;
         drawable.setColorFilter(new PorterDuffColorFilter(-1, mode));
         drawableArr[1].setColorFilter(new PorterDuffColorFilter(-1, mode));
-        jf1.I.setColor(ctb.v0(ctb.Fi, ysbVar));
-        jf1.J.setColor(ctb.v0(ctb.V8, ysbVar));
+        jf1.I.setColor(etb.v0(etb.Fi, atbVar));
+        jf1.J.setColor(etb.v0(etb.V8, atbVar));
     }
 
     public final void a(TLRPC.TL_username tL_username, boolean z, boolean z2, long j) {
@@ -103,22 +103,22 @@ public abstract class ff1 extends FrameLayout implements vsb {
         hn hnVar = this.f;
         if (z5) {
             if (z6) {
-                i2 = 2131743293;
+                i2 = 2131743291;
             } else if (this.H) {
-                i2 = 2131743294;
-            } else {
                 i2 = 2131743292;
+            } else {
+                i2 = 2131743290;
             }
-            hnVar.c(ve6.M0(i2, null), z2, !this.H);
+            hnVar.c(ue6.M0(i2, null), z2, !this.H);
         } else {
             if (z6) {
-                i = 2131743297;
+                i = 2131743295;
             } else if (this.H) {
-                i = 2131743298;
-            } else {
                 i = 2131743296;
+            } else {
+                i = 2131743294;
             }
-            hnVar.c(ve6.M0(i, null), z2, !this.H);
+            hnVar.c(ue6.M0(i, null), z2, !this.H);
         }
         if (!this.H && !this.I) {
             z4 = false;
@@ -148,19 +148,19 @@ public abstract class ff1 extends FrameLayout implements vsb {
             f = 1.0f;
         }
         this.F = f;
-        int i3 = ctb.z6;
-        ysb ysbVar = this.b;
-        int f3 = yn2.f(this.F, ctb.v0(i3, ysbVar), ctb.v0(ctb.n6, ysbVar));
+        int i3 = etb.z6;
+        atb atbVar = this.b;
+        int f3 = yn2.f(this.F, etb.v0(i3, atbVar), etb.v0(etb.n6, atbVar));
         this.e.b(f3);
         hnVar.setTextColor(f3);
     }
 
     @Override
     public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(ctb.Fi));
-        hashSet.add(Integer.valueOf(ctb.V8));
-        hashSet.add(Integer.valueOf(ctb.z6));
-        hashSet.add(Integer.valueOf(ctb.n6));
+        hashSet.add(Integer.valueOf(etb.Fi));
+        hashSet.add(Integer.valueOf(etb.V8));
+        hashSet.add(Integer.valueOf(etb.z6));
+        hashSet.add(Integer.valueOf(etb.n6));
     }
 
     public final void b(String str) {
@@ -168,16 +168,16 @@ public abstract class ff1 extends FrameLayout implements vsb {
             str = getUsernameEditable();
         }
         boolean isEmpty = TextUtils.isEmpty(str);
-        dra draVar = this.c;
+        era eraVar = this.c;
         if (isEmpty) {
             SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("@");
-            SpannableString spannableString = new SpannableString(ve6.M0(2131743295, null));
-            spannableString.setSpan(new hq4(ctb.H6, this.b), 0, spannableString.length(), 33);
+            SpannableString spannableString = new SpannableString(ue6.M0(2131743293, null));
+            spannableString.setSpan(new gq4(etb.H6, this.b), 0, spannableString.length(), 33);
             spannableStringBuilder.append((CharSequence) spannableString);
-            draVar.l(spannableStringBuilder, false);
+            eraVar.l(spannableStringBuilder, false);
             return;
         }
-        draVar.l("@" + str, false);
+        eraVar.l("@" + str, false);
     }
 
     public String getUsernameEditable() {
@@ -226,13 +226,13 @@ public abstract class ff1 extends FrameLayout implements vsb {
         }
         float e2 = this.E.e(false, f4);
         if (e2 > f3) {
-            int alpha = ctb.j0.getAlpha();
-            ctb.j0.setAlpha((int) (alpha * e2));
-            canvas.drawRect(gl.M(70.0f), getHeight() - 1, getWidth(), getHeight(), ctb.j0);
-            ctb.j0.setAlpha(alpha);
+            int alpha = etb.j0.getAlpha();
+            etb.j0.setAlpha((int) (alpha * e2));
+            canvas.drawRect(gl.M(70.0f), getHeight() - 1, getWidth(), getHeight(), etb.j0);
+            etb.j0.setAlpha(alpha);
         }
         Paint paint2 = jf1.K;
-        paint2.setColor(ctb.w0(null, ctb.Li, false));
+        paint2.setColor(etb.w0(null, etb.Li, false));
         paint2.setAlpha((int) (paint2.getAlpha() * e));
         RectF rectF = gl.P;
         rectF.set(getWidth() - gl.M(37.0f), gl.M(25.0f), getWidth() - gl.M(21.0f), gl.M(27.0f));
@@ -275,19 +275,19 @@ public abstract class ff1 extends FrameLayout implements vsb {
     public final void updateColors() {
         fj2 fj2Var;
         hn hnVar;
-        ysb ysbVar = this.b;
+        atb atbVar = this.b;
         try {
-            jf1.I.setColor(ctb.v0(ctb.Fi, ysbVar));
-            jf1.J.setColor(ctb.v0(ctb.V8, ysbVar));
+            jf1.I.setColor(etb.v0(etb.Fi, atbVar));
+            jf1.J.setColor(etb.v0(etb.V8, atbVar));
             ValueAnimator valueAnimator = this.G;
             if ((valueAnimator == null || !valueAnimator.isRunning()) && (fj2Var = this.e) != null && (hnVar = this.f) != null) {
-                int f = yn2.f(this.F, ctb.v0(ctb.z6, ysbVar), ctb.v0(ctb.n6, ysbVar));
+                int f = yn2.f(this.F, etb.v0(etb.z6, atbVar), etb.v0(etb.n6, atbVar));
                 fj2Var.b(f);
                 hnVar.setTextColor(f);
             }
             invalidate();
         } catch (Exception e) {
-            ae4.g(e, true);
+            zd4.g(e, true);
         }
     }
 }

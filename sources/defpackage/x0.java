@@ -15,13 +15,13 @@ public final class x0 extends LinearLayout {
     public final RectF c;
     public final RectF d;
     public final Paint e;
-    public final ysb f;
+    public final atb f;
     public final FrameLayout h;
 
-    public x0(a1 a1Var, Context context, ysb ysbVar) {
+    public x0(a1 a1Var, Context context, atb atbVar) {
         super(context);
         this.h = a1Var;
-        this.f = ysbVar;
+        this.f = atbVar;
         this.b = new RectF();
         this.c = new RectF();
         this.d = new RectF();
@@ -37,7 +37,7 @@ public final class x0 extends LinearLayout {
         float f3;
         float f4;
         byte b = this.a;
-        ysb ysbVar = this.f;
+        atb atbVar = this.f;
         FrameLayout frameLayout = this.h;
         RectF rectF = this.b;
         RectF rectF2 = this.c;
@@ -86,7 +86,7 @@ public final class x0 extends LinearLayout {
                     rectF2.set(childAt2.getLeft(), childAt2.getTop(), childAt2.getRight(), childAt2.getBottom());
                 }
                 gl.W1(f6, rectF, rectF2, rectF3);
-                paint.setColor(ctb.p1(e * 0.1f, ctb.v0(ctb.Fi, ysbVar)));
+                paint.setColor(etb.p1(e * 0.1f, etb.v0(etb.Fi, atbVar)));
                 if (e > f2) {
                     canvas.drawRoundRect(rectF3, gl.M(a1Var.e), gl.M(a1Var.e), paint);
                 }
@@ -105,10 +105,10 @@ public final class x0 extends LinearLayout {
                 super.dispatchDraw(canvas);
                 return;
             default:
-                xvc xvcVar = (xvc) frameLayout;
-                float e3 = xvcVar.f.e(false, xvcVar.d);
+                yvc yvcVar = (yvc) frameLayout;
+                float e3 = yvcVar.f.e(false, yvcVar.d);
                 double d2 = e3;
-                TextView[] textViewArr = xvcVar.c;
+                TextView[] textViewArr = yvcVar.c;
                 int j = Utilities.j((int) Math.floor(d2), textViewArr.length, 0);
                 int j2 = Utilities.j((int) Math.ceil(d2), textViewArr.length, 0);
                 if (j >= 0 && j < textViewArr.length) {
@@ -120,7 +120,7 @@ public final class x0 extends LinearLayout {
                     rectF2.set(textView2.getX(), textView2.getY(), textView2.getX() + textView2.getWidth(), textView2.getY() + textView2.getHeight());
                 }
                 gl.W1(e3 - j, rectF, rectF2, rectF3);
-                paint.setColor(ctb.p1(0.1f, ctb.v0(ctb.Fi, ysbVar)));
+                paint.setColor(etb.p1(0.1f, etb.v0(etb.Fi, atbVar)));
                 canvas.drawRoundRect(rectF3, gl.M(14.0f), gl.M(14.0f), paint);
                 super.dispatchDraw(canvas);
                 return;
@@ -197,10 +197,10 @@ public final class x0 extends LinearLayout {
         }
     }
 
-    public x0(xvc xvcVar, Context context, ysb ysbVar) {
+    public x0(yvc yvcVar, Context context, atb atbVar) {
         super(context);
-        this.h = xvcVar;
-        this.f = ysbVar;
+        this.h = yvcVar;
+        this.f = atbVar;
         this.b = new RectF();
         this.c = new RectF();
         this.d = new RectF();

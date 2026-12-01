@@ -3,7 +3,7 @@ package defpackage;
 import android.view.View;
 import android.view.ViewGroup;
 import org.telegram.tgnet.TLRPC;
-public final class ua2 extends sb9 {
+public final class ua2 extends tb9 {
     public final va2 c;
 
     public ua2(va2 va2Var) {
@@ -11,8 +11,8 @@ public final class ua2 extends sb9 {
     }
 
     @Override
-    public final boolean D(yc9 yc9Var) {
-        if (yc9Var.f == 1) {
+    public final boolean D(zc9 zc9Var) {
+        if (zc9Var.f == 1) {
             return true;
         }
         return false;
@@ -35,16 +35,16 @@ public final class ua2 extends sb9 {
     }
 
     @Override
-    public final void t(yc9 yc9Var, int i) {
+    public final void t(zc9 zc9Var, int i) {
         va2 va2Var = this.c;
         wa2 wa2Var = va2Var.i3;
-        int i2 = yc9Var.f;
-        View view = yc9Var.a;
+        int i2 = zc9Var.f;
+        View view = zc9Var.a;
         if (i2 != 0) {
             boolean z = true;
             if (i2 != 1) {
                 if (i2 == 2) {
-                    ((lqb) view).setText(ve6.M0(2131743290, null));
+                    ((nqb) view).setText(ue6.M0(2131743288, null));
                     return;
                 }
                 return;
@@ -64,24 +64,24 @@ public final class ua2 extends sb9 {
             }
             return;
         }
-        mi5 mi5Var = (mi5) view;
-        aub.h(ctb.d6, va2Var.o2, mi5Var);
-        mi5Var.setText(ve6.M0(2131743291, null));
+        li5 li5Var = (li5) view;
+        cub.h(etb.d6, va2Var.o2, li5Var);
+        li5Var.setText(ue6.M0(2131743289, null));
     }
 
     @Override
-    public final yc9 x(ViewGroup viewGroup, int i) {
+    public final zc9 x(ViewGroup viewGroup, int i) {
         va2 va2Var = this.c;
-        ysb ysbVar = va2Var.o2;
+        atb atbVar = va2Var.o2;
         if (i != 0) {
             if (i != 1) {
                 if (i != 2) {
                     return null;
                 }
-                return new yc9(new lqb(12, ysbVar, va2Var.getContext()));
+                return new zc9(new nqb(12, atbVar, va2Var.getContext()));
             }
-            return new yc9(new bf1(this, va2Var.getContext(), ysbVar));
+            return new zc9(new bf1(this, va2Var.getContext(), atbVar));
         }
-        return new yc9(new mi5(va2Var.getContext(), ysbVar));
+        return new zc9(new li5(va2Var.getContext(), atbVar));
     }
 }

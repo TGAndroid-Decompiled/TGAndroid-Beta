@@ -14,7 +14,7 @@ public final class e92 extends m8 {
         d(true);
         ov1 ov1Var = this.o.H;
         if (ov1Var != null) {
-            ov1Var.x6(false, true, 0.0f);
+            ov1Var.y6(false, true, 0.0f);
         }
     }
 }

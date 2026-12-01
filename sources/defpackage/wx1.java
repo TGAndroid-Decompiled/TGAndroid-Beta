@@ -25,13 +25,13 @@ public final class wx1 implements gj {
         }
         chatActivityEnterView.H5 = 0.0f;
         chatActivityEnterView.G5 = 0.0f;
-        u69 u69Var = chatActivityEnterView.h1;
-        if (u69Var != null) {
-            u69Var.setRotation(0.0f);
-            u69 u69Var2 = chatActivityEnterView.h1;
-            u69Var2.setPivotX(u69Var2.getWidth() / 2.0f);
-            u69 u69Var3 = chatActivityEnterView.h1;
-            u69Var3.setPivotY(u69Var3.getHeight() / 2.0f);
+        w69 w69Var = chatActivityEnterView.h1;
+        if (w69Var != null) {
+            w69Var.setRotation(0.0f);
+            w69 w69Var2 = chatActivityEnterView.h1;
+            w69Var2.setPivotX(w69Var2.getWidth() / 2.0f);
+            w69 w69Var3 = chatActivityEnterView.h1;
+            w69Var3.setPivotY(w69Var3.getHeight() / 2.0f);
             if (chatActivityEnterView.h1.getAnimatedDrawable() == chatActivityEnterView.D5) {
                 chatActivityEnterView.h1.setProgress(0.0f);
             }

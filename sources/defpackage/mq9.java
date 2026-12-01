@@ -3,19 +3,17 @@ package defpackage;
 import android.graphics.Rect;
 import android.text.Layout;
 import org.telegram.tgnet.tl.TL_iv;
-public final class mq9 implements orb {
+public final class mq9 implements qrb {
     public final Layout a;
     public final int b;
     public final int c;
-    public final int d;
-    public final TL_iv.pageTableCell e;
+    public final rq9 d;
 
-    public mq9(Layout layout, int i, int i2, int i3, TL_iv.pageTableCell pagetablecell) {
+    public mq9(rq9 rq9Var, Layout layout, int i, int i2) {
+        this.d = rq9Var;
         this.a = layout;
         this.b = i;
         this.c = i2;
-        this.d = i3;
-        this.e = pagetablecell;
     }
 
     @Override
@@ -35,12 +33,21 @@ public final class mq9 implements orb {
 
     @Override
     public final int getRow() {
-        return this.d;
+        return 0;
     }
 
     @Override
     public final CharSequence getText() {
-        return dob.h(this.e);
+        TL_iv.RichText richText;
+        xk0 xk0Var = this.d.a;
+        if (xk0Var != null) {
+            TL_iv.PageBlock pageBlock = xk0Var.b;
+            if ((pageBlock instanceof TL_iv.pageBlockTable) && (richText = ((TL_iv.pageBlockTable) pageBlock).title) != null) {
+                return gr9.r(richText, null, true);
+            }
+            return "";
+        }
+        return "";
     }
 
     @Override

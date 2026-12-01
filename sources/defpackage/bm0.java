@@ -2,18 +2,18 @@ package defpackage;
 
 import android.graphics.Color;
 public final class bm0 extends zl0 {
-    public final ysb s;
+    public final atb s;
 
-    public bm0(ysb ysbVar, ysb ysbVar2) {
-        super(ysbVar);
-        this.s = ysbVar2;
+    public bm0(atb atbVar, atb atbVar2) {
+        super(atbVar);
+        this.s = atbVar2;
     }
 
     @Override
     public final int V() {
         int a = a(this.c);
-        ysb ysbVar = this.s;
-        if (ctb.g1(ysbVar) && Color.alpha(ctb.v0(ctb.wa, ysbVar)) != 0) {
+        atb atbVar = this.s;
+        if (etb.g1(atbVar) && Color.alpha(etb.v0(etb.wa, atbVar)) != 0) {
             return 0;
         }
         return a;
@@ -21,7 +21,7 @@ public final class bm0 extends zl0 {
 
     @Override
     public final float b() {
-        if (ctb.g1(this.s)) {
+        if (etb.g1(this.s)) {
             return gl.O(1.0f);
         }
         return this.r;
@@ -29,7 +29,7 @@ public final class bm0 extends zl0 {
 
     @Override
     public final float c() {
-        if (ctb.g1(this.s)) {
+        if (etb.g1(this.s)) {
             return gl.O(2.25f);
         }
         return this.n;
@@ -37,9 +37,9 @@ public final class bm0 extends zl0 {
 
     @Override
     public final int g0() {
-        ysb ysbVar = this.s;
-        if (ctb.g1(ysbVar)) {
-            return ctb.v0(ctb.wa, ysbVar);
+        atb atbVar = this.s;
+        if (etb.g1(atbVar)) {
+            return etb.v0(etb.wa, atbVar);
         }
         return 0;
     }
@@ -51,18 +51,18 @@ public final class bm0 extends zl0 {
 
     @Override
     public final int h1() {
-        ysb ysbVar = this.s;
-        if (ctb.g1(ysbVar)) {
-            return ctb.v0(ctb.ya, ysbVar);
+        atb atbVar = this.s;
+        if (etb.g1(atbVar)) {
+            return etb.v0(etb.ya, atbVar);
         }
         return 0;
     }
 
     @Override
     public final int r1() {
-        ysb ysbVar = this.s;
-        if (ctb.g1(ysbVar)) {
-            return ctb.v0(ctb.xa, ysbVar);
+        atb atbVar = this.s;
+        if (etb.g1(atbVar)) {
+            return etb.v0(etb.xa, atbVar);
         }
         return a(this.b);
     }
@@ -70,8 +70,8 @@ public final class bm0 extends zl0 {
     @Override
     public final int u0() {
         int a = a(this.d);
-        ysb ysbVar = this.s;
-        if (ctb.g1(ysbVar) && Color.alpha(ctb.v0(ctb.wa, ysbVar)) != 0) {
+        atb atbVar = this.s;
+        if (etb.g1(atbVar) && Color.alpha(etb.v0(etb.wa, atbVar)) != 0) {
             return 0;
         }
         return a;

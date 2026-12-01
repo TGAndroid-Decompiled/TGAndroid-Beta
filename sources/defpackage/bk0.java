@@ -32,7 +32,7 @@ public final class bk0 implements Cloneable {
             this.b = i3;
             return;
         }
-        ue6.j("Num bits must be between 0 and 32");
+        te6.i("Num bits must be between 0 and 32");
     }
 
     public final void c(int i) {

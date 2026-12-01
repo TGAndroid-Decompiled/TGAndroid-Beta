@@ -9,10 +9,10 @@ public final class st2 extends l11 {
             if (i >= 1) {
                 return;
             }
-            vka.i(of4.o(i, "Buffered channel capacity must be at least 1, but ", " was specified"));
+            wka.h(nf4.o(i, "Buffered channel capacity must be at least 1, but ", " was specified"));
             throw null;
         }
-        String b = ld9.a(l11.class).b();
+        String b = md9.a(l11.class).b();
         throw new IllegalArgumentException(("This implementation does not support suspension for senders, use " + b + " instead").toString());
     }
 
@@ -23,7 +23,7 @@ public final class st2 extends l11 {
     @Override
     public final Object a(dy2 dy2Var, Object obj) {
         if (!(G(obj, true) instanceof bk1)) {
-            return jec.a;
+            return lec.a;
         }
         throw n();
     }

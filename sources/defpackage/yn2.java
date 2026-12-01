@@ -164,7 +164,7 @@ public abstract class yn2 {
             dArr[2] = (d4 + (pow2 * 0.1192d) + (pow * 0.0193d)) * 100.0d;
             return;
         }
-        ue6.j("outXyz must have a length of 3.");
+        te6.i("outXyz must have a length of 3.");
     }
 
     public static int e(double d, double d2, double d3) {
@@ -206,7 +206,7 @@ public abstract class yn2 {
             double h2 = h(i2) + 0.05d;
             return Math.max(h, h2) / Math.min(h, h2);
         }
-        x22.d(Integer.toHexString(i2), "background can not be translucent: #");
+        x22.b(Integer.toHexString(i2), "background can not be translucent: #");
         return 0.0d;
     }
 
@@ -239,7 +239,7 @@ public abstract class yn2 {
             }
             return i3;
         }
-        x22.d(Integer.toHexString(i2), "background can not be translucent: #");
+        x22.b(Integer.toHexString(i2), "background can not be translucent: #");
         return 0;
     }
 
@@ -257,7 +257,7 @@ public abstract class yn2 {
             dArr[2] = (n2 - n3) * 200.0d;
             return;
         }
-        ue6.j("outLab must have a length of 3.");
+        te6.i("outLab must have a length of 3.");
     }
 
     public static int k(int i, int i2) {
@@ -292,7 +292,7 @@ public abstract class yn2 {
         if (i2 >= 0 && i2 <= 255) {
             return (i & 16777215) | (i2 << 24);
         }
-        ue6.j("alpha must be between 0 and 255.");
+        te6.i("alpha must be between 0 and 255.");
         return 0;
     }
 }

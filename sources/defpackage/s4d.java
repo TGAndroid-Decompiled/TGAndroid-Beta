@@ -1,30 +1,44 @@
 package defpackage;
-public final class s4d extends bo {
-    public final byte e;
 
-    public s4d(String str, String str2, byte b) {
-        super(str, str2, (byte) 2);
-        this.e = b;
+import android.content.pm.PackageInfo;
+import android.net.Uri;
+import android.webkit.WebView;
+import java.util.Set;
+import java.util.WeakHashMap;
+public abstract class s4d {
+    public static final boolean a;
+    public static final WeakHashMap b;
+
+    static {
+        Uri.parse("*");
+        Uri.parse("");
+        a = true;
+        b = new WeakHashMap();
     }
 
-    @Override
-    public final boolean b() {
-        switch (this.e) {
-            case 0:
-                if (!super.b() || !t4d.a("MULTI_PROCESS")) {
-                    return false;
-                }
-                boolean z = q4d.a;
-                if (t4d.b.b()) {
-                    return u4d.a.getStatics().isMultiProcessEnabled();
-                }
-                kic.f("This method is not supported by the current version of the framework and the current WebView APK");
-                return false;
-            default:
-                if (!t4d.a("MULTI_PROFILE")) {
-                    return false;
-                }
-                return super.b();
+    public static void a(WebView webView, String str, Set set, r4d r4dVar) {
+        if (v4d.c.b()) {
+            c(webView).a.addWebMessageListener(str, (String[]) set.toArray(new String[0]), new az0(new jc9(r4dVar, (byte) 22)));
+            return;
         }
+        nic.f("This method is not supported by the current version of the framework and the current WebView APK");
+    }
+
+    public static PackageInfo b() {
+        return (PackageInfo) Class.forName("android.webkit.WebViewFactory").getMethod("getLoadedPackageInfo", null).invoke(null, null);
+    }
+
+    public static x4d c(WebView webView) {
+        if (v4d.e.b() && a) {
+            WeakHashMap weakHashMap = b;
+            x4d x4dVar = (x4d) weakHashMap.get(webView);
+            if (x4dVar == null) {
+                x4d x4dVar2 = new x4d(w4d.a.createWebView(webView));
+                weakHashMap.put(webView, x4dVar2);
+                return x4dVar2;
+            }
+            return x4dVar;
+        }
+        return new x4d(w4d.a.createWebView(webView));
     }
 }

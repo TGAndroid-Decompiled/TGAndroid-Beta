@@ -1,17 +1,11 @@
 package defpackage;
-public enum ozb extends v1c {
+public enum ozb extends x1c {
     public ozb() {
-        super("ScriptDataEndTagOpen", 17);
+        super("RawtextEndTagName", 15);
     }
 
     @Override
-    public final void c(fzb fzbVar, wk1 wk1Var) {
-        if (wk1Var.o()) {
-            fzbVar.d(false);
-            fzbVar.c = v1c.I;
-            return;
-        }
-        fzbVar.h("</");
-        fzbVar.c = v1c.f;
+    public final void c(hzb hzbVar, wk1 wk1Var) {
+        x1c.b(hzbVar, wk1Var, x1c.e);
     }
 }

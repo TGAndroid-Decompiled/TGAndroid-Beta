@@ -29,14 +29,14 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stars;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.ThemeEditorView;
-public final class mv1 implements ysb, y87 {
+public final class mv1 implements atb, x87 {
     public Bitmap A;
     public int B;
     public boolean C;
     public boolean D;
     public final ov1 G;
     public SparseIntArray e;
-    public n04 f;
+    public m04 f;
     public TLRPC.WallPaper g;
     public Drawable h;
     public ValueAnimator i;
@@ -48,8 +48,8 @@ public final class mv1 implements ysb, y87 {
     public boolean p;
     public AnimatorSet r;
     public boolean s;
-    public z67 t;
-    public z67 u;
+    public y67 t;
+    public y67 u;
     public int v;
     public int w;
     public int x;
@@ -62,48 +62,48 @@ public final class mv1 implements ysb, y87 {
     public final Paint l = new Paint();
     public final Rect E = new Rect();
     public final Rect F = new Rect();
-    public boolean q = ctb.I.o();
+    public boolean q = etb.I.o();
 
     public mv1(ov1 ov1Var) {
         int i;
         int i2;
-        fub fubVar;
+        hub hubVar;
         this.G = ov1Var;
         if (p(false)) {
             i = ((e) ov1Var).currentAccount;
             dg2 e = dg2.e(i);
             long j = ov1Var.l6;
             LongSparseArray longSparseArray = e.h;
-            fub fubVar2 = (fub) longSparseArray.get(j);
-            if (fubVar2 == null) {
+            hub hubVar2 = (hub) longSparseArray.get(j);
+            if (hubVar2 == null) {
                 String string = a.b.getSharedPreferences("chatthemeconfig_emoji", 0).getString("chatTheme_" + e.currentAccount + "_" + j, null);
                 if (string != null) {
                     if (string.startsWith("gift_")) {
-                        fubVar = new fub(null, string.substring(5));
+                        hubVar = new hub(null, string.substring(5));
                     } else if (string.startsWith("emoticon_")) {
-                        fubVar = new fub(string.substring(9), null);
+                        hubVar = new hub(string.substring(9), null);
                     } else if (!TextUtils.isEmpty(string)) {
-                        fubVar = new fub(string, null);
+                        hubVar = new hub(string, null);
                     }
-                    fubVar2 = fubVar;
-                    longSparseArray.put(j, fubVar2);
+                    hubVar2 = hubVar;
+                    longSparseArray.put(j, hubVar2);
                 }
-                fubVar2 = null;
-                longSparseArray.put(j, fubVar2);
+                hubVar2 = null;
+                longSparseArray.put(j, hubVar2);
             }
-            this.f = e.g(fubVar2);
+            this.f = e.g(hubVar2);
             i2 = ((e) ov1Var).currentAccount;
             TLRPC.WallPaper c = dg2.e(i2).c(ov1Var.l6);
             this.g = c;
-            n04 n04Var = this.f;
-            if (n04Var != null || c != null) {
-                r(n04Var, c, false);
+            m04 m04Var = this.f;
+            if (m04Var != null || c != null) {
+                r(m04Var, c, false);
                 gl.d3(new jc((byte) 18));
             }
         }
         s();
         if (ThemeEditorView.p == null) {
-            ctb.r1(true, true);
+            etb.r1(true, true);
             return;
         }
         gl.d3(new jc((byte) 18));
@@ -114,7 +114,7 @@ public final class mv1 implements ysb, y87 {
         SparseIntArray sparseIntArray;
         int indexOfKey2;
         if (this.f == null && this.h == null) {
-            return ctb.w0(null, i, false);
+            return etb.w0(null, i, false);
         }
         if (!z && (sparseIntArray = this.e) != null && (indexOfKey2 = sparseIntArray.indexOfKey(i)) >= 0) {
             return this.e.valueAt(indexOfKey2);
@@ -123,7 +123,7 @@ public final class mv1 implements ysb, y87 {
         if (sparseIntArray2 != null && (indexOfKey = sparseIntArray2.indexOfKey(i)) >= 0) {
             return this.d.valueAt(indexOfKey);
         }
-        return ctb.w0(null, i, false);
+        return etb.w0(null, i, false);
     }
 
     @Override
@@ -132,7 +132,7 @@ public final class mv1 implements ysb, y87 {
         if (sparseIntArray != null && sparseIntArray.size() > 0) {
             return this.q;
         }
-        return ctb.I.o();
+        return etb.I.o();
     }
 
     @Override
@@ -143,19 +143,19 @@ public final class mv1 implements ysb, y87 {
             boolean z = this.p;
             Matrix matrix = this.c;
             if (z) {
-                ctb.r(this.k, this.o, matrix, i, i2, f, f2);
+                etb.r(this.k, this.o, matrix, i, i2, f, f2);
                 return;
             } else {
-                ctb.r(bitmap, bitmapShader, matrix, i, i2, f, f2);
+                etb.r(bitmap, bitmapShader, matrix, i, i2, f, f2);
                 return;
             }
         }
-        ctb.q(f, f2, i, i2);
+        etb.q(f, f2, i, i2);
     }
 
     @Override
     public final ColorFilter d() {
-        return ctb.v3;
+        return etb.v3;
     }
 
     @Override
@@ -168,7 +168,7 @@ public final class mv1 implements ysb, y87 {
 
     @Override
     public final boolean f() {
-        return this.G.S7();
+        return this.G.T7();
     }
 
     @Override
@@ -188,7 +188,7 @@ public final class mv1 implements ysb, y87 {
     @Override
     public final boolean h() {
         if (this.h == null && !this.s) {
-            return ctb.b1();
+            return etb.b1();
         }
         if (this.n != null) {
             return true;
@@ -205,21 +205,21 @@ public final class mv1 implements ysb, y87 {
         if (sparseIntArray != null && (indexOfKey2 = sparseIntArray.indexOfKey(i)) >= 0) {
             return this.e.valueAt(indexOfKey2);
         }
-        if (this.s && (y0 = ctb.y0(i, this)) != null) {
+        if (this.s && (y0 = etb.y0(i, this)) != null) {
             return y0.intValue();
         }
         if (this.f == null) {
-            return ctb.w0(null, i, false);
+            return etb.w0(null, i, false);
         }
         int indexOfKey3 = this.d.indexOfKey(i);
         if (indexOfKey3 >= 0) {
             return this.d.valueAt(indexOfKey3);
         }
-        int i2 = ctb.im.get(i);
+        int i2 = etb.im.get(i);
         if (i2 >= 0 && (indexOfKey = this.d.indexOfKey(i2)) >= 0) {
             return this.d.valueAt(indexOfKey);
         }
-        return ctb.w0(null, i, false);
+        return etb.w0(null, i, false);
     }
 
     @Override
@@ -240,12 +240,12 @@ public final class mv1 implements ysb, y87 {
         if (drawable != null) {
             return drawable;
         }
-        return ctb.s0();
+        return etb.s0();
     }
 
     public final void m() {
-        Drawable z67Var;
-        for (Map.Entry entry : ctb.dm.entrySet()) {
+        Drawable y67Var;
+        for (Map.Entry entry : etb.dm.entrySet()) {
             String str = (String) entry.getKey();
             str.getClass();
             char c = 65535;
@@ -301,54 +301,54 @@ public final class mv1 implements ysb, y87 {
             }
             switch (c) {
                 case 0:
-                    z67Var = new z67(0, false, false, this);
+                    y67Var = new y67(0, false, false, this);
                     break;
                 case 1:
-                    z67Var = new z67(1, false, false, this);
+                    y67Var = new y67(1, false, false, this);
                     break;
                 case 2:
-                    z67Var = new z67(1, false, true, this);
+                    y67Var = new y67(1, false, true, this);
                     break;
                 case 3:
-                    z67Var = new z67(1, true, false, this);
+                    y67Var = new y67(1, true, false, this);
                     break;
                 case 4:
-                    z67Var = new z67(0, true, true, this);
+                    y67Var = new y67(0, true, true, this);
                     break;
                 case 5:
-                    z67Var = new z67(1, true, true, this);
+                    y67Var = new y67(1, true, true, this);
                     break;
                 case 6:
-                    z67Var = new z67(0, false, true, this);
+                    y67Var = new y67(0, false, true, this);
                     break;
                 case 7:
-                    z67Var = new z67(0, true, false, this);
+                    y67Var = new y67(0, true, false, this);
                     break;
                 default:
                     Drawable.ConstantState constantState = ((Drawable) entry.getValue()).getConstantState();
                     if (constantState != null) {
-                        z67Var = constantState.newDrawable().mutate();
+                        y67Var = constantState.newDrawable().mutate();
                     } else {
-                        z67Var = null;
+                        y67Var = null;
                     }
-                    if (z67Var != null) {
-                        int intValue = ((Integer) ctb.em.get((String) entry.getKey())).intValue();
+                    if (y67Var != null) {
+                        int intValue = ((Integer) etb.em.get((String) entry.getKey())).intValue();
                         if (intValue >= 0) {
-                            ctb.A1(i(intValue), z67Var);
+                            etb.A1(i(intValue), y67Var);
                             break;
                         }
                     }
                     break;
             }
-            if (z67Var != null) {
-                this.a.put((String) entry.getKey(), z67Var);
+            if (y67Var != null) {
+                this.a.put((String) entry.getKey(), y67Var);
             }
         }
     }
 
     public final void n() {
         Paint paint;
-        for (Map.Entry entry : ctb.fm.entrySet()) {
+        for (Map.Entry entry : etb.fm.entrySet()) {
             Paint paint2 = (Paint) entry.getValue();
             if (paint2 instanceof TextPaint) {
                 paint = new TextPaint();
@@ -360,7 +360,7 @@ public final class mv1 implements ysb, y87 {
             if ((paint2.getFlags() & 1) != 0) {
                 paint.setFlags(1);
             }
-            int intValue = ((Integer) ctb.gm.get((String) entry.getKey())).intValue();
+            int intValue = ((Integer) etb.gm.get((String) entry.getKey())).intValue();
             if (intValue >= 0 && !"paintChatActionBackgroundDarken".equals(entry.getKey())) {
                 paint.setColor(i(intValue));
             }
@@ -387,11 +387,11 @@ public final class mv1 implements ysb, y87 {
         return false;
     }
 
-    public final void q(defpackage.n04 r14, org.telegram.tgnet.TLRPC.WallPaper r15, boolean r16, java.lang.Boolean r17, boolean r18) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.mv1.q(n04, org.telegram.tgnet.TLRPC$WallPaper, boolean, java.lang.Boolean, boolean):void");
+    public final void q(defpackage.m04 r14, org.telegram.tgnet.TLRPC.WallPaper r15, boolean r16, java.lang.Boolean r17, boolean r18) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.mv1.q(m04, org.telegram.tgnet.TLRPC$WallPaper, boolean, java.lang.Boolean, boolean):void");
     }
 
-    public final void r(n04 n04Var, TLRPC.WallPaper wallPaper, boolean z) {
+    public final void r(m04 m04Var, TLRPC.WallPaper wallPaper, boolean z) {
         Drawable drawable;
         tk7 tk7Var;
         int i;
@@ -399,23 +399,23 @@ public final class mv1 implements ysb, y87 {
         int i2;
         int i3;
         ArrayList arrayList;
-        atb atbVar;
+        ctb ctbVar;
         SparseIntArray sparseIntArray;
         int indexOfKey2;
-        btb btbVar;
+        dtb dtbVar;
         boolean z2;
         Drawable drawable2;
         int i4;
         char c;
-        btb O0;
+        dtb O0;
         int i5;
-        btb O02;
-        n04 n04Var2 = n04Var;
+        dtb O02;
+        m04 m04Var2 = m04Var;
         ov1 ov1Var = this.G;
         if (ov1Var.Ba != null) {
             return;
         }
-        this.f = n04Var2;
+        this.f = m04Var2;
         this.g = wallPaper;
         if (ov1Var.fragmentView != null) {
             drawable = ov1Var.m1.getBackgroundImage();
@@ -432,39 +432,39 @@ public final class mv1 implements ysb, y87 {
         } else {
             i = 0;
         }
-        if ((n04Var2 == null || n04Var2.a) && wallPaper == null && (indexOfKey = ctb.lm.indexOfKey(ctb.cd)) >= 0) {
-            ctb.lm.valueAt(indexOfKey);
+        if ((m04Var2 == null || m04Var2.a) && wallPaper == null && (indexOfKey = etb.lm.indexOfKey(etb.cd)) >= 0) {
+            etb.lm.valueAt(indexOfKey);
         }
         String str = "Dark Blue";
         String str2 = "Blue";
-        if (n04Var2 == null && wallPaper == null) {
+        if (m04Var2 == null && wallPaper == null) {
             this.d = new SparseIntArray();
             this.b.clear();
             this.a.clear();
-            Drawable s0 = ctb.s0();
+            Drawable s0 = etb.s0();
             if (s0 instanceof tk7) {
                 ((tk7) s0).t(i);
             }
             this.h = null;
-            if (ctb.I.o() == this.q) {
-                O02 = ctb.I;
+            if (etb.I.o() == this.q) {
+                O02 = etb.I;
             } else {
                 SharedPreferences sharedPreferences = a.b.getSharedPreferences("themeconfig", 0);
                 String string = sharedPreferences.getString("lastDayTheme", "Blue");
-                if (ctb.O0(string) != null && !ctb.O0(string).o()) {
+                if (etb.O0(string) != null && !etb.O0(string).o()) {
                     str2 = string;
                 }
                 String string2 = sharedPreferences.getString("lastDarkTheme", "Dark Blue");
-                if (ctb.O0(string2) != null && ctb.O0(string2).o()) {
+                if (etb.O0(string2) != null && etb.O0(string2).o()) {
                     str = string2;
                 }
                 if (this.q) {
-                    O02 = ctb.O0(str);
+                    O02 = etb.O0(str);
                 } else {
-                    O02 = ctb.O0(str2);
+                    O02 = etb.O0(str2);
                 }
             }
-            ctb.t(O02, false, this.q);
+            etb.t(O02, false, this.q);
             o(this.h);
             this.s = false;
             s();
@@ -472,56 +472,56 @@ public final class mv1 implements ysb, y87 {
         }
         this.s = false;
         if (a.b != null) {
-            ctb.J(a.b, false);
+            etb.J(a.b, false);
         }
-        if (n04Var2 != null) {
+        if (m04Var2 != null) {
             i2 = ((e) this.G).currentAccount;
             boolean z3 = this.q;
-            ArrayList arrayList2 = n04Var2.f;
-            btb i6 = n04Var2.i(z3 ? 1 : 0);
+            ArrayList arrayList2 = m04Var2.f;
+            dtb i6 = m04Var2.i(z3 ? 1 : 0);
             if (i6 == null) {
-                int i7 = ((m04) n04Var2.f.get(z3 ? 1 : 0)).d;
+                int i7 = ((l04) m04Var2.f.get(z3 ? 1 : 0)).d;
                 i3 = 0;
-                m04 m04Var = (m04) ((io5) n04Var2.f.get(z3 ? 1 : 0));
-                TLRPC.ThemeSettings b = m04Var.b(i7);
-                TLRPC.TL_theme tL_theme = ((m04) n04Var2.f.get(z3 ? 1 : 0)).b;
-                btb btbVar2 = new btb(ctb.O0(ctb.q0(b)));
+                l04 l04Var = (l04) ((ho5) m04Var2.f.get(z3 ? 1 : 0));
+                TLRPC.ThemeSettings b = l04Var.b(i7);
+                TLRPC.TL_theme tL_theme = ((l04) m04Var2.f.get(z3 ? 1 : 0)).b;
+                dtb dtbVar2 = new dtb(etb.O0(etb.q0(b)));
                 arrayList = arrayList2;
-                atbVar = btbVar2.c(m04Var.a(), b, tL_theme, i2, true);
-                btbVar2.u(atbVar.a);
-                i6 = btbVar2;
+                ctbVar = dtbVar2.c(l04Var.a(), b, tL_theme, i2, true);
+                dtbVar2.u(ctbVar.a);
+                i6 = dtbVar2;
             } else {
                 i3 = 0;
                 arrayList = arrayList2;
                 SparseArray sparseArray = i6.b0;
                 if (sparseArray != null) {
-                    atbVar = (atb) sparseArray.get(((m04) arrayList.get(z3 ? 1 : 0)).e);
+                    ctbVar = (ctb) sparseArray.get(((l04) arrayList.get(z3 ? 1 : 0)).e);
                 } else {
-                    atbVar = null;
+                    ctbVar = null;
                 }
             }
             String[] strArr = new String[1];
             if (i6.b != null) {
-                sparseIntArray = ctb.R0(new File(i6.b), null, strArr);
+                sparseIntArray = etb.R0(new File(i6.b), null, strArr);
             } else {
                 String str3 = i6.d;
                 if (str3 != null) {
-                    sparseIntArray = ctb.R0(null, str3, strArr);
+                    sparseIntArray = etb.R0(null, str3, strArr);
                 } else {
                     sparseIntArray = new SparseIntArray();
                 }
             }
-            ((m04) arrayList.get(z3 ? 1 : 0)).g = strArr[i3];
-            if (atbVar != null) {
+            ((l04) arrayList.get(z3 ? 1 : 0)).g = strArr[i3];
+            if (ctbVar != null) {
                 SparseIntArray clone = sparseIntArray.clone();
-                atbVar.d(sparseIntArray, clone);
-                fub fubVar = n04Var2.c;
-                if (fubVar != null && !TextUtils.isEmpty(fubVar.b) && (btbVar = atbVar.b) != null && btbVar.b == null && !btbVar.o()) {
-                    atb.g(clone);
+                ctbVar.d(sparseIntArray, clone);
+                hub hubVar = m04Var2.c;
+                if (hubVar != null && !TextUtils.isEmpty(hubVar.b) && (dtbVar = ctbVar.b) != null && dtbVar.b == null && !dtbVar.o()) {
+                    ctb.g(clone);
                 }
                 sparseIntArray = clone;
             }
-            SparseIntArray sparseIntArray2 = ctb.im;
+            SparseIntArray sparseIntArray2 = etb.im;
             for (int i8 = i3; i8 < sparseIntArray2.size(); i8++) {
                 int keyAt = sparseIntArray2.keyAt(i8);
                 int valueAt = sparseIntArray2.valueAt(i8);
@@ -529,7 +529,7 @@ public final class mv1 implements ysb, y87 {
                     sparseIntArray.put(keyAt, sparseIntArray.valueAt(indexOfKey2));
                 }
             }
-            int[] iArr = ctb.hm;
+            int[] iArr = etb.hm;
             for (int i9 = i3; i9 < iArr.length; i9++) {
                 if (sparseIntArray.indexOfKey(i9) < 0) {
                     sparseIntArray.put(i9, iArr[i9]);
@@ -543,23 +543,23 @@ public final class mv1 implements ysb, y87 {
         if (!TextUtils.isEmpty(dg2.h(this.g))) {
             Drawable drawable3 = this.h;
             i5 = ((e) this.G).currentAccount;
-            this.h = dr8.e(drawable3, i5, this.g, this.q);
+            this.h = er8.e(drawable3, i5, this.g, this.q);
         } else if (wallPaper != null) {
             this.h = h92.d(this.h, wallPaper, this.q);
         } else {
-            if (n04Var2.a) {
-                btb d = n04.d(this.q);
+            if (m04Var2.a) {
+                dtb d = m04.d(this.q);
                 i4 = ((e) this.G).currentAccount;
-                ctb.I(d, n04Var2.g(i4, this.q ? 1 : 0), ((m04) n04Var2.f.get(this.q ? 1 : 0)).g, i, i3);
+                etb.I(d, m04Var2.g(i4, this.q ? 1 : 0), ((l04) m04Var2.f.get(this.q ? 1 : 0)).g, i, i3);
                 drawable2 = new ColorDrawable(-16777216);
             } else {
-                int i10 = i(ctb.Ee);
-                int i11 = i(ctb.Fe);
-                int i12 = i(ctb.Ge);
-                int i13 = i(ctb.He);
+                int i10 = i(etb.Ee);
+                int i11 = i(etb.Fe);
+                int i12 = i(etb.Ge);
+                int i13 = i(etb.He);
                 tk7 tk7Var2 = new tk7();
-                tk7Var2.r(n04Var2.j(this.q ? 1 : 0).settings.intensity, tk7Var2.u);
-                TLRPC.Document e = n04Var2.e();
+                tk7Var2.r(m04Var2.j(this.q ? 1 : 0).settings.intensity, tk7Var2.u);
+                TLRPC.Document e = m04Var2.e();
                 if (tk7Var2.y == null) {
                     ImageReceiver imageReceiver = new ImageReceiver(null);
                     tk7Var2.y = imageReceiver;
@@ -572,7 +572,7 @@ public final class mv1 implements ysb, y87 {
                         tk7Var2.y.I();
                     }
                 }
-                tk7Var2.y.d0(jq5.b(e), "80_80", null, null, null, 0);
+                tk7Var2.y.d0(iq5.b(e), "80_80", null, null, null, 0);
                 tk7Var2.y.N(1);
                 tk7Var2.y.M(1);
                 tk7Var2.n(true, i10, i11, i12, i13);
@@ -580,10 +580,10 @@ public final class mv1 implements ysb, y87 {
                 int f = tk7Var2.f();
                 boolean z4 = this.q;
                 t01 t01Var = new t01(this, tk7Var2, (byte) 19);
-                m04 m04Var2 = (m04) n04Var2.f.get(z4 ? 1 : 0);
-                if (m04Var2 != null && m04Var2.c != null) {
-                    long h = n04Var2.h(z4 ? 1 : 0);
-                    TL_stars.StarGift starGift = m04Var2.c.gift;
+                l04 l04Var2 = (l04) m04Var2.f.get(z4 ? 1 : 0);
+                if (l04Var2 != null && l04Var2.c != null) {
+                    long h = m04Var2.h(z4 ? 1 : 0);
+                    TL_stars.StarGift starGift = l04Var2.c.gift;
                     TLRPC.Document document = starGift.sticker;
                     ArrayList<TL_stars.StarGiftAttribute> arrayList3 = starGift.attributes;
                     if (arrayList3 != null && document == null) {
@@ -610,17 +610,17 @@ public final class mv1 implements ysb, y87 {
                         z2 = z4 ? 1 : 0;
                     }
                     TLRPC.Document document2 = document;
-                    jq5 b2 = jq5.b(document2);
+                    iq5 b2 = iq5.b(document2);
                     ImageReceiver imageReceiver2 = new ImageReceiver(null);
                     imageReceiver2.A1 = false;
                     imageReceiver2.d0(b2, "40_40_firstframe", null, ".jpg", document2, 1);
                     imageReceiver2.h1 = new u02(t01Var, h, (byte) 4);
-                    iq5.z().I(imageReceiver2, null);
+                    hq5.z().I(imageReceiver2, null);
                 } else {
                     z2 = z4 ? 1 : 0;
                 }
-                n04Var2 = n04Var;
-                n04Var2.n(this.q ? 1 : 0, new iv1(this, n04Var2, z2, tk7Var2, f));
+                m04Var2 = m04Var;
+                m04Var2.n(this.q ? 1 : 0, new iv1(this, m04Var2, z2, tk7Var2, f));
                 drawable2 = tk7Var2;
             }
             this.h = drawable2;
@@ -650,27 +650,27 @@ public final class mv1 implements ysb, y87 {
             }
             this.r.start();
         }
-        if (n04Var2 == null && this.G.l6 >= 0) {
-            if (ctb.I.o() == this.q) {
-                O0 = ctb.I;
+        if (m04Var2 == null && this.G.l6 >= 0) {
+            if (etb.I.o() == this.q) {
+                O0 = etb.I;
             } else {
                 SharedPreferences sharedPreferences2 = a.b.getSharedPreferences("themeconfig", 0);
                 String string3 = sharedPreferences2.getString("lastDayTheme", "Blue");
-                if (ctb.O0(string3) != null && !ctb.O0(string3).o()) {
+                if (etb.O0(string3) != null && !etb.O0(string3).o()) {
                     str2 = string3;
                 }
                 String string4 = sharedPreferences2.getString("lastDarkTheme", "Dark Blue");
-                if (ctb.O0(string4) != null && ctb.O0(string4).o()) {
+                if (etb.O0(string4) != null && etb.O0(string4).o()) {
                     str = string4;
                 }
                 if (this.q) {
-                    O0 = ctb.O0(str);
+                    O0 = etb.O0(str);
                 } else {
-                    O0 = ctb.O0(str2);
+                    O0 = etb.O0(str2);
                 }
             }
             c = 0;
-            ctb.t(O0, false, this.q);
+            etb.t(O0, false, this.q);
         } else {
             c = 0;
         }
@@ -685,7 +685,7 @@ public final class mv1 implements ysb, y87 {
         boolean z;
         ov1 ov1Var = this.G;
         if (ov1Var.Ba == null && this.f == null && this.g == null) {
-            if (ov1Var.S7() && !vja.D0) {
+            if (ov1Var.T7() && !wja.D0) {
                 z = true;
             } else {
                 z = false;
@@ -696,12 +696,12 @@ public final class mv1 implements ysb, y87 {
                 this.a.clear();
                 if (z) {
                     if (a.b != null) {
-                        ctb.J(a.b, false);
+                        etb.J(a.b, false);
                     }
                     m();
                     n();
                 }
-                o(ctb.s0());
+                o(etb.s0());
                 t(1.0f);
             }
         }
@@ -722,43 +722,43 @@ public final class mv1 implements ysb, y87 {
             Paint e2 = e("paintChatActionBackgroundSelected");
             Paint e3 = e("paintChatMessageBackgroundSelected");
             int i5 = this.B;
-            boolean S7 = this.G.S7();
+            boolean T7 = this.G.T7();
             int i6 = -1;
             if (this.C) {
                 a = -1;
             } else {
-                if (S7) {
-                    i = ctb.Fa;
+                if (T7) {
+                    i = etb.Fa;
                 } else {
-                    i = ctb.Zc;
+                    i = etb.Zc;
                 }
                 a = a(i, true);
             }
             if (this.C) {
                 a2 = -1;
             } else {
-                if (S7) {
-                    i2 = ctb.Fa;
+                if (T7) {
+                    i2 = etb.Fa;
                 } else {
-                    i2 = ctb.ad;
+                    i2 = etb.ad;
                 }
                 a2 = a(i2, true);
             }
             if (this.C) {
                 a3 = -1;
             } else {
-                if (S7) {
-                    i3 = ctb.Ha;
+                if (T7) {
+                    i3 = etb.Ha;
                 } else {
-                    i3 = ctb.ad;
+                    i3 = etb.ad;
                 }
                 a3 = a(i3, true);
             }
             if (!this.C) {
-                if (S7) {
-                    i4 = ctb.Ga;
+                if (T7) {
+                    i4 = etb.Ga;
                 } else {
-                    i4 = ctb.bd;
+                    i4 = etb.bd;
                 }
                 i6 = a(i4, true);
             }
@@ -780,20 +780,20 @@ public final class mv1 implements ysb, y87 {
                 e("paintChatActionText").setColor(a);
                 e("paintChatBotButton").setColor(a3);
             }
-            ctb.A1(a, getDrawable("drawableMsgStickerCheck"));
-            ctb.A1(a, getDrawable("drawableMsgStickerClock"));
-            ctb.A1(a, getDrawable("drawableMsgStickerHalfCheck"));
-            ctb.A1(a, getDrawable("drawableMsgStickerPinned"));
-            ctb.A1(a, getDrawable("drawableMsgStickerReplies"));
-            ctb.A1(a, getDrawable("drawableMsgStickerViews"));
-            ctb.A1(i6, getDrawable("drawableBotInline"));
-            ctb.A1(i6, getDrawable("drawableBotLink"));
-            ctb.A1(i6, getDrawable("drawableBotLock"));
-            ctb.A1(i6, getDrawable("drawable_botInvite"));
-            ctb.A1(i6, getDrawable("drawableCommentSticker"));
-            ctb.A1(i6, getDrawable("drawableGoIcon"));
-            ctb.A1(i6, getDrawable("drawableReplyIcon"));
-            ctb.A1(i6, getDrawable("drawableShareIcon"));
+            etb.A1(a, getDrawable("drawableMsgStickerCheck"));
+            etb.A1(a, getDrawable("drawableMsgStickerClock"));
+            etb.A1(a, getDrawable("drawableMsgStickerHalfCheck"));
+            etb.A1(a, getDrawable("drawableMsgStickerPinned"));
+            etb.A1(a, getDrawable("drawableMsgStickerReplies"));
+            etb.A1(a, getDrawable("drawableMsgStickerViews"));
+            etb.A1(i6, getDrawable("drawableBotInline"));
+            etb.A1(i6, getDrawable("drawableBotLink"));
+            etb.A1(i6, getDrawable("drawableBotLock"));
+            etb.A1(i6, getDrawable("drawable_botInvite"));
+            etb.A1(i6, getDrawable("drawableCommentSticker"));
+            etb.A1(i6, getDrawable("drawableGoIcon"));
+            etb.A1(i6, getDrawable("drawableReplyIcon"));
+            etb.A1(i6, getDrawable("drawableShareIcon"));
             if (this.m != null && (bitmap = this.k) != null) {
                 Rect rect = this.F;
                 Rect rect2 = this.E;

@@ -1,22 +1,60 @@
 package defpackage;
-public interface bk9 {
-    void E1();
 
-    erb H0();
+import android.graphics.Rect;
+import android.text.Layout;
+import org.telegram.tgnet.tl.TL_iv;
+public final class bk9 implements qrb {
+    public final Layout a;
+    public final int b;
+    public final int c;
+    public final dk9 d;
 
-    void O0(CharSequence charSequence);
+    public bk9(dk9 dk9Var, Layout layout, int i, int i2) {
+        this.d = dk9Var;
+        this.a = layout;
+        this.b = i;
+        this.c = i2;
+    }
 
-    drb Y0();
+    @Override
+    public final Layout a() {
+        return this.a;
+    }
 
-    xk0 d1();
+    @Override
+    public final Rect c() {
+        return null;
+    }
 
-    void e(wk9 wk9Var);
+    @Override
+    public final CharSequence getPrefix() {
+        return null;
+    }
 
-    boolean g1();
+    @Override
+    public final int getRow() {
+        return 0;
+    }
 
-    void j2();
+    @Override
+    public final CharSequence getText() {
+        TL_iv.PageBlock pageBlock;
+        TL_iv.PageCaption pageCaption;
+        TL_iv.RichText richText;
+        xk0 d1 = this.d.c.d1();
+        if (d1 != null && (pageBlock = d1.b) != null && (pageCaption = pageBlock.caption) != null && (richText = pageCaption.text) != null) {
+            return gr9.r(richText, null, true);
+        }
+        return "";
+    }
 
-    void p();
+    @Override
+    public final int getX() {
+        return this.b;
+    }
 
-    void r1(int i, int i2);
+    @Override
+    public final int getY() {
+        return this.c;
+    }
 }

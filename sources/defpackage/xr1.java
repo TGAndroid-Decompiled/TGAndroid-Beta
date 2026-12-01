@@ -12,19 +12,19 @@ public final class xr1 extends we2 {
     @Override
     public final void a(boolean z) {
         ov1 ov1Var = this.f;
-        ov1Var.E5();
-        ov1Var.C5();
         ov1Var.F5();
+        ov1Var.D5();
         ov1Var.G5();
+        ov1Var.H5();
         us1 us1Var = ov1Var.Qb;
         if (us1Var != null) {
             us1Var.setTranslationY(ov1Var.V9 + getCurrentHeight());
         }
         if (z) {
             ov1Var.ca = true;
-            ov1Var.Pc();
+            ov1Var.Qc();
             return;
         }
-        ov1Var.M7();
+        ov1Var.N7();
     }
 }

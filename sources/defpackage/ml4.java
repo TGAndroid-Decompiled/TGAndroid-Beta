@@ -7,14 +7,14 @@ public final class ml4 {
     public static final ml4 a = new Object();
     public static final Map b = DesugarCollections.synchronizedMap(new LinkedHashMap());
 
-    public static kl4 a(ffa ffaVar) {
+    public static kl4 a(gfa gfaVar) {
         Map map = b;
         map.getClass();
-        Object obj = map.get(ffaVar);
+        Object obj = map.get(gfaVar);
         if (obj != null) {
             return (kl4) obj;
         }
-        kk4.g(ffaVar, ". Dependencies should be added at class load time.", "Cannot get dependency ");
+        kk4.g(gfaVar, ". Dependencies should be added at class load time.", "Cannot get dependency ");
         return null;
     }
 

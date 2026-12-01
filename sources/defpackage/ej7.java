@@ -1,8 +1,8 @@
 package defpackage;
 public interface ej7 {
-    kq4 a();
+    jq4 a();
 
-    void b(pw6 pw6Var);
+    void b(ow6 ow6Var);
 
     byte[] c();
 }

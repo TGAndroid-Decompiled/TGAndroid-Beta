@@ -11,7 +11,7 @@ public final class eo7 extends FrameLayout {
         setClipToPadding(false);
         FrameLayout frameLayout = new FrameLayout(context);
         this.a = frameLayout;
-        addView(frameLayout, uxe.e(-1, -2, 80));
+        addView(frameLayout, vxe.e(-1, -2, 80));
     }
 
     public FrameLayout getContent() {

@@ -1,18 +1,17 @@
 package defpackage;
+public final class v8f implements hv7 {
+    public static final v8f a = new Object();
 
-import android.os.Build;
-import android.view.View;
-import android.view.Window;
-public abstract class v8f {
-    public static void a(Window window) {
-        int i = Build.VERSION.SDK_INT;
-        if (i >= 35) {
-            mpa.t(window);
-        } else if (i >= 30) {
-            mpa.s(window);
-        } else {
-            View decorView = window.getDecorView();
-            decorView.setSystemUiVisibility(decorView.getSystemUiVisibility() | 1792);
+    static {
+        psb.z(psb.q(rsd.class, new lqd(1)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            iv7 iv7Var = (iv7) obj2;
+            throw null;
         }
+        throw new ClassCastException();
     }
 }

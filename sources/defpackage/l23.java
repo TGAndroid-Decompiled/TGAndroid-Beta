@@ -8,7 +8,7 @@ import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 public final class l23 extends zy0 {
-    public final cz5 O1;
+    public final bz5 O1;
     public final ArrayList P1;
     public final boolean Q1;
     public final boolean R1;
@@ -19,7 +19,7 @@ public final class l23 extends zy0 {
     public final e W1;
     public final long X1;
 
-    public l23(e eVar, ArrayList arrayList, long j, cz5 cz5Var) {
+    public l23(e eVar, ArrayList arrayList, long j, bz5 bz5Var) {
         super(eVar, false);
         boolean z;
         String a0;
@@ -31,7 +31,7 @@ public final class l23 extends zy0 {
         this.q1 = 0.26f;
         ArrayList arrayList2 = new ArrayList(arrayList);
         this.P1 = arrayList2;
-        this.O1 = cz5Var;
+        this.O1 = bz5Var;
         boolean W = ae2.W(M0);
         this.S1 = W;
         this.U1 = (TLRPC.Peer) arrayList2.get(0);
@@ -43,7 +43,7 @@ public final class l23 extends zy0 {
         this.Q1 = z;
         this.R1 = ae2.w(14, M0);
         Context context = this.b.getContext();
-        this.b.addView(new sb((byte) 10, context, this), uxe.d(-1, 120.0f, 80, 0.0f, 0.0f, 0.0f, 0.0f));
+        this.b.addView(new sb((byte) 10, context, this), vxe.d(-1, 120.0f, 80, 0.0f, 0.0f, 0.0f, 0.0f));
         TextView textView = new TextView(context);
         textView.setGravity(17);
         TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
@@ -52,23 +52,23 @@ public final class l23 extends zy0 {
         textView.setTextSize(1, 14.0f);
         textView.setTypeface(gl.o());
         if (W) {
-            a0 = ve6.a0(null, null, 2131743099, new Object[0]);
+            a0 = ue6.a0(null, null, 2131743097, new Object[0]);
         } else {
-            a0 = ve6.a0(null, null, 2131742968, new Object[0]);
+            a0 = ue6.a0(null, null, 2131742966, new Object[0]);
         }
         textView.setText(a0);
-        aub.X(textView, ctb.Ji, null);
+        cub.X(textView, etb.Ji, null);
         int M = gl.M(8.0f);
-        int i = ctb.Fi;
-        int w0 = ctb.w0(null, i, false);
-        int i2 = ctb.d6;
-        int o = yn2.o(ctb.w0(null, i2, false), 120);
-        rf0 i0 = ctb.i0(M, M, M, M, w0, o, o);
-        wtb M2 = aub.M(i);
-        wtb g = aub.g(i2, 120);
+        int i = etb.Fi;
+        int w0 = etb.w0(null, i, false);
+        int i2 = etb.d6;
+        int o = yn2.o(etb.w0(null, i2, false), 120);
+        rf0 i0 = etb.i0(M, M, M, M, w0, o, o);
+        ytb M2 = cub.M(i);
+        ytb g = cub.g(i2, 120);
         textView.setBackground(i0);
-        aub.j(textView, i0, M2, g, null);
-        this.b.addView(textView, uxe.d(-1, 48.0f, 80, 16.0f, 0.0f, 16.0f, 60.0f));
+        cub.j(textView, i0, M2, g, null);
+        this.b.addView(textView, vxe.d(-1, 48.0f, 80, 16.0f, 0.0f, 16.0f, 60.0f));
         TextView textView2 = new TextView(context);
         textView2.setGravity(17);
         textView2.setEllipsize(truncateAt);
@@ -77,21 +77,21 @@ public final class l23 extends zy0 {
         textView2.setTypeface(gl.o());
         if (W) {
             z2 = false;
-            a02 = ve6.a0(null, null, 2131743106, new Object[0]);
+            a02 = ue6.a0(null, null, 2131743104, new Object[0]);
         } else {
             z2 = false;
-            a02 = ve6.a0(null, null, 2131742985, new Object[0]);
+            a02 = ue6.a0(null, null, 2131742983, new Object[0]);
         }
         textView2.setText(a02);
         textView2.setLetterSpacing(0.025f);
-        aub.X(textView2, i, null);
+        cub.X(textView2, i, null);
         int M3 = gl.M(8.0f);
-        int o2 = yn2.o(ctb.w0(null, i, z2), 120);
-        rf0 i02 = ctb.i0(M3, M3, M3, M3, 0, o2, o2);
-        wtb g2 = aub.g(i, 120);
+        int o2 = yn2.o(etb.w0(null, i, z2), 120);
+        rf0 i02 = etb.i0(M3, M3, M3, M3, 0, o2, o2);
+        ytb g2 = cub.g(i, 120);
         textView2.setBackground(i02);
-        aub.j(textView2, i02, null, g2, null);
-        this.b.addView(textView2, uxe.d(-1, 48.0f, 80, 16.0f, 0.0f, 16.0f, 6.0f));
+        cub.j(textView2, i02, null, g2, null);
+        this.b.addView(textView2, vxe.d(-1, 48.0f, 80, 16.0f, 0.0f, 16.0f, 6.0f));
         textView.setOnClickListener(new View.OnClickListener(this) {
             public final l23 b;
 
@@ -105,11 +105,11 @@ public final class l23 extends zy0 {
                 l23 l23Var = this.b;
                 switch (b) {
                     case 0:
-                        l23Var.V1 = fg7.s1(l23Var.a).j1(a87.B1(l23Var.U1));
+                        l23Var.V1 = fg7.s1(l23Var.a).j1(z77.B1(l23Var.U1));
                         l23Var.dismiss();
                         return;
                     default:
-                        l23Var.V1 = fg7.s1(l23Var.a).j1(a87.B1(l23Var.U1));
+                        l23Var.V1 = fg7.s1(l23Var.a).j1(z77.B1(l23Var.U1));
                         l23Var.T1 = true;
                         l23Var.dismiss();
                         return;
@@ -129,36 +129,36 @@ public final class l23 extends zy0 {
                 l23 l23Var = this.b;
                 switch (b) {
                     case 0:
-                        l23Var.V1 = fg7.s1(l23Var.a).j1(a87.B1(l23Var.U1));
+                        l23Var.V1 = fg7.s1(l23Var.a).j1(z77.B1(l23Var.U1));
                         l23Var.dismiss();
                         return;
                     default:
-                        l23Var.V1 = fg7.s1(l23Var.a).j1(a87.B1(l23Var.U1));
+                        l23Var.V1 = fg7.s1(l23Var.a).j1(z77.B1(l23Var.U1));
                         l23Var.T1 = true;
                         l23Var.dismiss();
                         return;
                 }
             }
         });
-        tb9 tb9Var = this.j1;
+        ub9 ub9Var = this.j1;
         int i3 = this.s0;
-        tb9Var.setPadding(i3, 0, i3, gl.M(120.0f));
+        ub9Var.setPadding(i3, 0, i3, gl.M(120.0f));
         this.j1.setOnItemClickListener(new u(this, (byte) 18));
         G();
         R0();
     }
 
     @Override
-    public final sb9 B0(tb9 tb9Var) {
+    public final tb9 B0(ub9 ub9Var) {
         return new k23(this);
     }
 
     @Override
     public final CharSequence E0() {
         if (this.S1) {
-            return ve6.M0(2131744552, null);
+            return ue6.M0(2131744550, null);
         }
-        return ve6.M0(2131744549, null);
+        return ue6.M0(2131744547, null);
     }
 
     @Override

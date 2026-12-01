@@ -17,7 +17,7 @@ public final class ng3 implements Interpolator {
                 }
                 float f2 = f - 0.33f;
                 if (f2 < 0.33f) {
-                    return mm9.x(f2, 0.34f, 0.15f, 0.1f);
+                    return nm9.x(f2, 0.34f, 0.15f, 0.1f);
                 }
                 return (((f2 - 0.34f) / 0.33f) * 0.05f) - 0.05f;
             case 1:

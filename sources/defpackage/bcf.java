@@ -1,60 +1,57 @@
 package defpackage;
-
-import android.content.Context;
-import java.io.ByteArrayOutputStream;
-import java.io.IOException;
-import java.io.UnsupportedEncodingException;
-import java.util.HashMap;
-public final class bcf implements waf {
-    public final l56 a;
-    public final saf b;
-
-    public bcf(Context context, saf safVar) {
-        this.b = safVar;
-        c61 c61Var = c61.e;
-        kac.b(context);
-        iac c = kac.a().c(c61Var);
-        if (c61.d.contains(new w44("json"))) {
-            new l56(new r8f(c, (byte) 2));
-        }
-        this.a = new l56(new r8f(c, (byte) 3));
-    }
-
-    @Override
-    public final void a(pob pobVar) {
-        jid jidVar;
-        gv7 gv7Var;
-        saf safVar = this.b;
-        safVar.getClass();
-        jac jacVar = (jac) this.a.get();
-        safVar.getClass();
-        qcf qcfVar = qcf.n;
-        mxd mxdVar = (mxd) pobVar.b;
-        ((y2f) pobVar.c).h = false;
-        y2f y2fVar = (y2f) pobVar.c;
-        y2fVar.f = Boolean.FALSE;
-        mxdVar.b = new x6f(y2fVar);
-        try {
-            qcf.O3();
-            owe oweVar = new owe(mxdVar);
-            pob pobVar2 = new pob((byte) 11);
-            qcfVar.j(pobVar2);
-            HashMap hashMap = new HashMap((HashMap) pobVar2.b);
-            HashMap hashMap2 = new HashMap((HashMap) pobVar2.c);
-            ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
-            try {
-                jidVar = new jid(byteArrayOutputStream, hashMap, hashMap2);
-                gv7Var = (gv7) hashMap.get(owe.class);
-            } catch (IOException unused) {
+public abstract class bcf {
+    public static String a(pnd pndVar) {
+        String str;
+        StringBuilder sb = new StringBuilder(pndVar.size());
+        for (int i = 0; i < pndVar.size(); i++) {
+            int j = pndVar.j(i);
+            if (j != 34) {
+                if (j != 39) {
+                    if (j != 92) {
+                        switch (j) {
+                            case 7:
+                                str = "\\a";
+                                break;
+                            case 8:
+                                str = "\\b";
+                                break;
+                            case 9:
+                                str = "\\t";
+                                break;
+                            case 10:
+                                str = "\\n";
+                                break;
+                            case 11:
+                                str = "\\v";
+                                break;
+                            case 12:
+                                str = "\\f";
+                                break;
+                            case 13:
+                                str = "\\r";
+                                break;
+                            default:
+                                if (j < 32 || j > 126) {
+                                    sb.append('\\');
+                                    sb.append((char) (((j >>> 6) & 3) + 48));
+                                    sb.append((char) (((j >>> 3) & 7) + 48));
+                                    j = (j & 7) + 48;
+                                }
+                                sb.append((char) j);
+                                continue;
+                                break;
+                        }
+                    } else {
+                        str = "\\\\";
+                    }
+                } else {
+                    str = "\\'";
+                }
+            } else {
+                str = "\\\"";
             }
-            if (gv7Var != null) {
-                gv7Var.a(oweVar, jidVar);
-                jacVar.a(new z90(null, byteArrayOutputStream.toByteArray(), gr8.b, null), new qmb((byte) 21));
-                return;
-            }
-            throw new RuntimeException("No encoder for ".concat(String.valueOf(owe.class)));
-        } catch (UnsupportedEncodingException e) {
-            throw new UnsupportedOperationException("Failed to covert logging to UTF-8 byte array", e);
+            sb.append(str);
         }
+        return sb.toString();
     }
 }

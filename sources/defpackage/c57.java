@@ -1,25 +1,15 @@
 package defpackage;
 
+import android.graphics.Paint;
 import org.telegram.tgnet.TLRPC;
-public final class c57 extends kh8 {
-    public final g57 a;
+public interface c57 {
+    void E0(String str);
 
-    public c57(g57 g57Var) {
-        this.a = g57Var;
-    }
+    Paint.FontMetricsInt X();
 
-    @Override
-    public final void L(int i, sjc sjcVar, boolean z, int i2, int i3, boolean z2) {
-        if (i >= 0) {
-            g57 g57Var = this.a;
-            if (i < g57Var.R.size()) {
-                g57Var.y.z((TLRPC.BotInlineResult) g57Var.R.get(i), z, i2);
-            }
-        }
-    }
+    void l0(TLRPC.TL_document tL_document, String str, Object obj);
 
-    @Override
-    public final defpackage.rh8 M(defpackage.a87 r4, org.telegram.tgnet.TLRPC.FileLocation r5, int r6, boolean r7, boolean r8) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.c57.M(a87, org.telegram.tgnet.TLRPC$FileLocation, int, boolean, boolean):rh8");
-    }
+    void z(TLRPC.BotInlineResult botInlineResult, boolean z, int i);
+
+    void z0(int i, int i2, CharSequence charSequence, boolean z);
 }

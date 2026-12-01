@@ -6,10 +6,10 @@ import org.telegram.ui.Components.Switch;
 public final class aea implements View.OnClickListener {
     public final qz1 a;
     public final TLRPC.TL_authorization b;
-    public final cea c;
+    public final dea c;
 
-    public aea(cea ceaVar, qz1 qz1Var, TLRPC.TL_authorization tL_authorization) {
-        this.c = ceaVar;
+    public aea(dea deaVar, qz1 qz1Var, TLRPC.TL_authorization tL_authorization) {
+        this.c = deaVar;
         this.a = qz1Var;
         this.b = tL_authorization;
     }
@@ -18,7 +18,7 @@ public final class aea implements View.OnClickListener {
     public final void onClick(View view) {
         Switch r3 = (Switch) this.a.f;
         r3.c(!r3.h, true);
-        this.b.call_requests_disabled = !r3.h;
+        this.b.encrypted_requests_disabled = !r3.h;
         this.c.z0();
     }
 }

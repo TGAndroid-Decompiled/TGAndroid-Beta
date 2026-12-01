@@ -1,31 +1,35 @@
 package defpackage;
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.TwoStepVerificationActivity;
-public final class qxa implements RequestDelegate {
+public final class qxa implements Runnable {
     public final byte a;
-    public final wza b;
-    public final TwoStepVerificationActivity c;
-    public final boolean d;
+    public final Object b;
+    public final Object c;
+    public final Object d;
 
-    public qxa(wza wzaVar, TwoStepVerificationActivity twoStepVerificationActivity, boolean z, byte b) {
-        this.a = b;
-        this.b = wzaVar;
-        this.c = twoStepVerificationActivity;
-        this.d = z;
+    public qxa(xza xzaVar, Runnable runnable, x01 x01Var, TwoStepVerificationActivity twoStepVerificationActivity) {
+        this.a = (byte) 0;
+        this.b = runnable;
+        this.c = x01Var;
+        this.d = twoStepVerificationActivity;
     }
 
     @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        switch (this.a) {
-            case 0:
-                gl.d3(new wxa(this.b, tLObject, this.c, this.d, tL_error));
-                return;
-            default:
-                gl.d3(new wxa(this.b, tL_error, this.c, tLObject, this.d));
-                return;
-        }
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.qxa.run():void");
+    }
+
+    public qxa(Object obj, Object obj2, Object obj3, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
+        this.d = obj3;
+    }
+
+    public qxa(Object obj, Object obj2, Runnable runnable, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.d = obj2;
+        this.b = runnable;
     }
 }

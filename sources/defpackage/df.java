@@ -10,11 +10,11 @@ public final class df implements DialogInterface.OnCancelListener {
     public final Object c;
     public final Object d;
 
-    public df(int i, int[] iArr, uj5 uj5Var) {
+    public df(int i, int[] iArr, tj5 tj5Var) {
         this.a = (byte) 1;
         this.b = i;
         this.c = iArr;
-        this.d = uj5Var;
+        this.d = tj5Var;
     }
 
     @Override
@@ -38,11 +38,11 @@ public final class df implements DialogInterface.OnCancelListener {
                 }
                 return;
             case 1:
-                uj5 uj5Var = (uj5) obj;
+                tj5 tj5Var = (tj5) obj;
                 String str = LaunchActivity.C1;
                 ConnectionsManager.getInstance(i).cancelRequest(((int[]) obj2)[0], true);
-                if (uj5Var != null) {
-                    uj5Var.run();
+                if (tj5Var != null) {
+                    tj5Var.run();
                     return;
                 }
                 return;

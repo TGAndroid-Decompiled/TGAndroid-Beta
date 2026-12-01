@@ -9,7 +9,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
-public final class qk implements khc {
+public final class qk implements nhc {
     public final SpannableStringBuilder a;
     public final byte b;
     public final boolean c;
@@ -49,7 +49,7 @@ public final class qk implements khc {
                         break;
                     }
                     URLSpan uRLSpan = uRLSpanArr[length];
-                    if (!(uRLSpan instanceof ldc) || z3) {
+                    if (!(uRLSpan instanceof ndc) || z3) {
                         spannableStringBuilder2.removeSpan(uRLSpan);
                     }
                     length--;
@@ -156,7 +156,7 @@ public final class qk implements khc {
                             for (int i16 = i9; i16 < uRLSpanArr2.length; i16++) {
                                 URLSpan uRLSpan2 = uRLSpanArr2[i16];
                                 spannableStringBuilder2.removeSpan(uRLSpan2);
-                                if (!(uRLSpan2 instanceof ldc) || z3) {
+                                if (!(uRLSpan2 instanceof ndc) || z3) {
                                     spannableStringBuilder2.removeSpan(uRLSpan2);
                                 }
                             }

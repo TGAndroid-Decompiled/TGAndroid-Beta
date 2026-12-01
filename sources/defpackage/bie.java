@@ -1,43 +1,42 @@
 package defpackage;
 
-import java.math.RoundingMode;
-public abstract class bie {
-    public static final int[] a;
+import java.util.Iterator;
+public final class bie extends afe {
+    public final transient Object s;
 
-    static {
-        int[] iArr = new int[RoundingMode.values().length];
-        a = iArr;
-        try {
-            iArr[RoundingMode.UNNECESSARY.ordinal()] = 1;
-        } catch (NoSuchFieldError unused) {
-        }
-        try {
-            a[RoundingMode.DOWN.ordinal()] = 2;
-        } catch (NoSuchFieldError unused2) {
-        }
-        try {
-            a[RoundingMode.FLOOR.ordinal()] = 3;
-        } catch (NoSuchFieldError unused3) {
-        }
-        try {
-            a[RoundingMode.UP.ordinal()] = 4;
-        } catch (NoSuchFieldError unused4) {
-        }
-        try {
-            a[RoundingMode.CEILING.ordinal()] = 5;
-        } catch (NoSuchFieldError unused5) {
-        }
-        try {
-            a[RoundingMode.HALF_DOWN.ordinal()] = 6;
-        } catch (NoSuchFieldError unused6) {
-        }
-        try {
-            a[RoundingMode.HALF_UP.ordinal()] = 7;
-        } catch (NoSuchFieldError unused7) {
-        }
-        try {
-            a[RoundingMode.HALF_EVEN.ordinal()] = 8;
-        } catch (NoSuchFieldError unused8) {
-        }
+    public bie(Object obj) {
+        super((byte) 5);
+        this.s = obj;
+    }
+
+    @Override
+    public final boolean contains(Object obj) {
+        return this.s.equals(obj);
+    }
+
+    @Override
+    public final int hashCode() {
+        return this.s.hashCode();
+    }
+
+    @Override
+    public final Iterator iterator() {
+        return new ffe(this.s);
+    }
+
+    @Override
+    public final int p(Object[] objArr) {
+        objArr[0] = this.s;
+        return 1;
+    }
+
+    @Override
+    public final int size() {
+        return 1;
+    }
+
+    @Override
+    public final String toString() {
+        return rw6.o("[", this.s.toString(), "]");
     }
 }

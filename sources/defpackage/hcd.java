@@ -1,10 +1,8 @@
 package defpackage;
+public final class hcd extends b35 {
+    public final w25 b;
 
-import android.os.Bundle;
-public interface hcd {
-    void C0(int i);
-
-    void j1(Bundle bundle);
-
-    void v(zt2 zt2Var);
+    public hcd(w25 w25Var) {
+        this.b = w25Var;
+    }
 }

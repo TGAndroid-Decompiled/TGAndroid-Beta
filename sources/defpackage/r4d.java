@@ -1,43 +1,7 @@
 package defpackage;
 
-import android.content.pm.PackageInfo;
-import android.os.Build;
-import java.lang.reflect.InvocationTargetException;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
-public final class r4d extends co {
-    public final Pattern d;
-
-    public r4d() {
-        super("ALGORITHMIC_DARKENING", "ALGORITHMIC_DARKENING");
-        this.d = Pattern.compile("\\A\\d+");
-    }
-
-    @Override
-    public final boolean b() {
-        int i;
-        PackageInfo packageInfo;
-        boolean b = super.b();
-        if (b && (i = Build.VERSION.SDK_INT) < 29) {
-            boolean z = q4d.a;
-            if (i >= 26) {
-                packageInfo = qt5.c();
-            } else {
-                try {
-                    packageInfo = q4d.b();
-                } catch (ClassNotFoundException | IllegalAccessException | NoSuchMethodException | InvocationTargetException unused) {
-                    packageInfo = null;
-                }
-            }
-            if (packageInfo == null) {
-                return false;
-            }
-            Matcher matcher = this.d.matcher(packageInfo.versionName);
-            if (!matcher.find() || Integer.parseInt(packageInfo.versionName.substring(matcher.start(), matcher.end())) < 105) {
-                return false;
-            }
-            return true;
-        }
-        return b;
-    }
+import android.net.Uri;
+import android.webkit.WebView;
+public interface r4d {
+    void k(WebView webView, px pxVar, Uri uri, boolean z, ey5 ey5Var);
 }

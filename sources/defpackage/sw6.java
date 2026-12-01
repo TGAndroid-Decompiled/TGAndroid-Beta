@@ -1,297 +1,222 @@
 package defpackage;
 
-import android.content.SharedPreferences;
-import android.media.MediaMetadataRetriever;
+import android.content.res.Resources;
+import android.graphics.Bitmap;
+import android.media.Rating;
 import android.os.Bundle;
-import android.text.SpannableStringBuilder;
-import android.view.View;
-import java.util.ArrayList;
-import java.util.Iterator;
-import java.util.concurrent.ExecutorService;
-public abstract class sw6 {
-    public static float A(float f, float f2, float f3, float f4) {
-        return Math.min(f4, (f / f2) + f3);
+import android.text.TextUtils;
+import android.util.Log;
+import java.util.Arrays;
+import java.util.MissingFormatArgumentException;
+import org.json.JSONArray;
+import org.json.JSONException;
+public final class sw6 {
+    public final Bundle a;
+
+    public sw6(Bundle bundle) {
+        this.a = new Bundle(bundle);
     }
 
-    public static float B(float f, float f2, float f3, float f4) {
-        return f4 - ((f - f2) * f3);
-    }
-
-    public static String C(int i) {
-        if (i != 1) {
-            if (i != 2) {
-                if (i != 3) {
-                    if (i == 4) {
-                        return "FAILED";
-                    }
-                    throw null;
-                }
-                return "PENDING";
-            }
-            return "CANCELLED";
-        }
-        return "PAID";
-    }
-
-    public static int D(String str) {
-        if (str != null) {
-            if (str.equals("GET")) {
-                return 1;
-            }
-            if (str.equals("PUT")) {
-                return 2;
-            }
-            if (str.equals("POST")) {
-                return 3;
-            }
-            if (str.equals("DELETE")) {
-                return 4;
-            }
-            if (str.equals("HEAD")) {
-                return 5;
-            }
-            if (str.equals("OPTIONS")) {
-                return 6;
-            }
-            if (str.equals("TRACE")) {
-                return 7;
-            }
-            if (str.equals("CONNECT")) {
-                return 8;
-            }
-            if (str.equals("PATCH")) {
-                return 9;
-            }
-            if (str.equals("PROPFIND")) {
-                return 10;
-            }
-            if (str.equals("PROPPATCH")) {
-                return 11;
-            }
-            if (str.equals("MKCOL")) {
-                return 12;
-            }
-            if (str.equals("MOVE")) {
-                return 13;
-            }
-            if (str.equals("COPY")) {
-                return 14;
-            }
-            if (str.equals("LOCK")) {
-                return 15;
-            }
-            if (str.equals("UNLOCK")) {
-                return 16;
-            }
-            ue6.j("No enum constant fi.iki.elonen.NanoHTTPD.Method.".concat(str));
-            return 0;
-        }
-        s5d.j("Name is null");
-        return 0;
-    }
-
-    public static int a(int i, int i2, int i3, int i4) {
-        return i | i2 | i3 | 128 | i4;
-    }
-
-    public static String b(int i) {
-        switch (i) {
-            case 1:
-                return "Switching Protocols";
-            case 2:
-                return "OK";
-            case 3:
-                return "Created";
-            case 4:
-                return "Accepted";
-            case 5:
-                return "No Content";
-            case 6:
-                return "Partial Content";
-            case 7:
-                return "Multi-Status";
-            case 8:
-                return "Moved Permanently";
-            case 9:
-                return "Found";
-            case 10:
-                return "See Other";
-            case 11:
-                return "Not Modified";
-            case 12:
-                return "Temporary Redirect";
-            case 13:
-                return "Bad Request";
-            case 14:
-                return "Unauthorized";
-            case 15:
-                return "Forbidden";
-            case 16:
-                return "Not Found";
-            case 17:
-                return "Method Not Allowed";
-            case 18:
-                return "Not Acceptable";
-            case 19:
-                return "Request Timeout";
-            case 20:
-                return "Conflict";
-            case 21:
-                return "Gone";
-            case 22:
-                return "Length Required";
-            case 23:
-                return "Precondition Failed";
-            case 24:
-                return "Payload Too Large";
-            case 25:
-                return "Unsupported Media Type";
-            case 26:
-                return "Requested Range Not Satisfiable";
-            case 27:
-                return "Expectation Failed";
-            case 28:
-                return "Too Many Requests";
-            case 29:
-                return "Internal Server Error";
-            case 30:
-                return "Not Implemented";
-            case 31:
-                return "Service Unavailable";
-            case 32:
-                return "HTTP Version Not Supported";
-            default:
-                throw null;
-        }
-    }
-
-    public static boolean c(int i, boolean z) {
-        int i2 = i & 7;
-        if (i2 != 4) {
-            if (!z || i2 != 3) {
-                return false;
-            }
-            return true;
+    public static boolean f(Bundle bundle) {
+        if (!"1".equals(bundle.getString("gcm.n.e")) && !"1".equals(bundle.getString("gcm.n.e".replace("gcm.n.", "gcm.notification.")))) {
+            return false;
         }
         return true;
     }
 
-    public static float d(float f, float f2, float f3, float f4) {
-        return ((f * f2) / f3) + f4;
+    public static String m(String str) {
+        if (str.startsWith("gcm.n.")) {
+            return str.substring(6);
+        }
+        return str;
     }
 
-    public static int e(float f, int i, int i2) {
-        return Math.max(i2, gl.M(f) + i);
+    public final boolean a(String str) {
+        String e = e(str);
+        if (!"1".equals(e) && !Boolean.parseBoolean(e)) {
+            return false;
+        }
+        return true;
     }
 
-    public static int f(int i, int i2, int i3, int i4) {
-        return am2.h(i) + i2 + i3 + i4;
-    }
-
-    public static int g(String str, String str2, SharedPreferences sharedPreferences, int i) {
-        return sharedPreferences.getInt(str + str2, i);
-    }
-
-    public static db9 h(View view, View view2, int i, int i2) {
-        view.setLayoutParams(new kc9(i, i2));
-        return new yc9(view2);
-    }
-
-    public static SharedPreferences.Editor i(SharedPreferences.Editor editor, String str, String str2, String str3, String str4) {
-        return editor.remove(str).remove(str2).remove(str3).remove(str4);
-    }
-
-    public static Bundle j(int i, String str) {
-        Bundle bundle = new Bundle();
-        bundle.putInt(str, i);
-        return bundle;
-    }
-
-    public static Bundle k(long j, String str) {
-        Bundle bundle = new Bundle();
-        bundle.putLong(str, j);
-        return bundle;
-    }
-
-    public static ClassCastException l(Iterator it) {
-        it.next().getClass();
-        return new ClassCastException();
-    }
-
-    public static String m(long j, char c, StringBuilder sb) {
-        sb.append(ve6.E(j, c));
-        return sb.toString();
-    }
-
-    public static String n(long j, String str) {
-        return str + j;
-    }
-
-    public static String o(String str, String str2, String str3) {
-        return str + str2 + str3;
-    }
-
-    public static String p(String str, String str2, String str3, StringBuilder sb) {
-        sb.append(str);
-        sb.append(str2);
-        sb.append(str3);
-        return sb.toString();
-    }
-
-    public static String q(StringBuilder sb, long j, String str) {
-        sb.append(j);
-        sb.append(str);
-        return sb.toString();
-    }
-
-    public static void r(int i, String str, ArrayList arrayList) {
-        arrayList.add(new tg9(i, str));
-    }
-
-    public static void s(MediaMetadataRetriever mediaMetadataRetriever) {
-        if (mediaMetadataRetriever instanceof AutoCloseable) {
-            mediaMetadataRetriever.close();
-        } else if (!(mediaMetadataRetriever instanceof ExecutorService)) {
-            if (yo8.A(mediaMetadataRetriever)) {
-                mediaMetadataRetriever.release();
-            } else {
-                ze8.d();
+    public final Integer b(String str) {
+        String e = e(str);
+        if (!TextUtils.isEmpty(e)) {
+            try {
+                return Integer.valueOf(Integer.parseInt(e));
+            } catch (NumberFormatException unused) {
+                Log.w("NotificationParams", "Couldn't parse value of " + m(str) + "(" + e + ") into an int");
+                return null;
             }
+        }
+        return null;
+    }
+
+    public final JSONArray c(String str) {
+        String e = e(str);
+        if (!TextUtils.isEmpty(e)) {
+            try {
+                return new JSONArray(e);
+            } catch (JSONException unused) {
+                Log.w("NotificationParams", "Malformed JSON for key " + m(str) + ": " + e + ", falling back to default");
+                return null;
+            }
+        }
+        return null;
+    }
+
+    public final String d(Resources resources, String str, String str2) {
+        String[] strArr;
+        String e = e(str2);
+        if (!TextUtils.isEmpty(e)) {
+            return e;
+        }
+        String e2 = e(str2.concat("_loc_key"));
+        if (TextUtils.isEmpty(e2)) {
+            return null;
+        }
+        int identifier = resources.getIdentifier(e2, "string", str);
+        if (identifier == 0) {
+            Log.w("NotificationParams", m(str2.concat("_loc_key")) + " resource not found: " + str2 + " Default value will be used.");
+            return null;
+        }
+        JSONArray c = c(str2.concat("_loc_args"));
+        if (c == null) {
+            strArr = null;
         } else {
-            throw null;
+            int length = c.length();
+            strArr = new String[length];
+            for (int i = 0; i < length; i++) {
+                strArr[i] = c.optString(i);
+            }
+        }
+        if (strArr == null) {
+            return resources.getString(identifier);
+        }
+        try {
+            return resources.getString(identifier, strArr);
+        } catch (MissingFormatArgumentException e3) {
+            Log.w("NotificationParams", "Missing format argument for " + m(str2) + ": " + Arrays.toString(strArr) + " Default value will be used.", e3);
+            return null;
         }
     }
 
-    public static void t(String str, String str2, int i, Object[] objArr, SpannableStringBuilder spannableStringBuilder) {
-        spannableStringBuilder.append((CharSequence) gl.T2(ve6.a0(str, str2, i, objArr)));
+    public final String e(String str) {
+        String replace;
+        Bundle bundle = this.a;
+        if (!bundle.containsKey(str) && str.startsWith("gcm.n.")) {
+            if (!str.startsWith("gcm.n.")) {
+                replace = str;
+            } else {
+                replace = str.replace("gcm.n.", "gcm.notification.");
+            }
+            if (bundle.containsKey(replace)) {
+                str = replace;
+            }
+        }
+        return bundle.getString(str);
     }
 
-    public static void u(StringBuilder sb, char c, char c2, int i) {
-        sb.append(c);
-        sb.append(c2);
-        sb.append(ve6.M0(i, null));
+    public final Bundle g() {
+        Bundle bundle = this.a;
+        Bundle bundle2 = new Bundle(bundle);
+        for (String str : bundle.keySet()) {
+            if (!str.startsWith("google.c.a.") && !str.equals("from")) {
+                bundle2.remove(str);
+            }
+        }
+        return bundle2;
     }
 
-    public static void v(StringBuilder sb, String str, String str2, String str3, String str4) {
-        sb.append(str);
-        sb.append(str2);
-        sb.append(str3);
-        sb.append(str4);
+    public final void h(String str, Bitmap bitmap) {
+        Integer num = (Integer) tw6.c.get(str);
+        if (num != null && num.intValue() != 2) {
+            te6.i(rw6.o("The ", str, " key cannot be used to put a Bitmap"));
+        } else {
+            this.a.putParcelable(str, bitmap);
+        }
     }
 
-    public static boolean w(String str, long j, SharedPreferences sharedPreferences, boolean z) {
-        return sharedPreferences.getBoolean(str + j, z);
+    public final void i(long j, String str) {
+        Integer num = (Integer) tw6.c.get(str);
+        if (num != null && num.intValue() != 0) {
+            te6.i(rw6.o("The ", str, " key cannot be used to put a long"));
+        } else {
+            this.a.putLong(str, j);
+        }
     }
 
-    public static float x(float f, float f2, float f3, float f4) {
-        return Math.max(f4, Math.min(f3, f / f2));
+    public final void j(String str, m79 m79Var) {
+        Rating rating;
+        float f = m79Var.b;
+        Integer num = (Integer) tw6.c.get(str);
+        if (num != null && num.intValue() != 3) {
+            te6.i(rw6.o("The ", str, " key cannot be used to put a Rating"));
+            return;
+        }
+        Rating rating2 = m79Var.c;
+        if (rating2 == null) {
+            boolean b = m79Var.b();
+            int i = m79Var.a;
+            if (b) {
+                boolean z = true;
+                switch (i) {
+                    case 1:
+                        if (i != 1 || f != 1.0f) {
+                            z = false;
+                        }
+                        rating2 = Rating.newHeartRating(z);
+                        m79Var.c = rating2;
+                        break;
+                    case 2:
+                        if (i != 2 || f != 1.0f) {
+                            z = false;
+                        }
+                        rating2 = Rating.newThumbRating(z);
+                        m79Var.c = rating2;
+                        break;
+                    case 3:
+                    case 4:
+                    case 5:
+                        rating2 = Rating.newStarRating(i, m79Var.a());
+                        m79Var.c = rating2;
+                        break;
+                    case 6:
+                        rating2 = Rating.newPercentageRating((i == 6 && m79Var.b()) ? -1.0f : -1.0f);
+                        m79Var.c = rating2;
+                        break;
+                    default:
+                        rating = null;
+                        break;
+                }
+                this.a.putParcelable(str, rating);
+            }
+            rating2 = Rating.newUnratedRating(i);
+            m79Var.c = rating2;
+        }
+        rating = rating2;
+        this.a.putParcelable(str, rating);
     }
 
-    public static int y(float f, int i, int i2) {
-        return (i - gl.M(f)) - i2;
+    public final void k(String str, String str2) {
+        Integer num = (Integer) tw6.c.get(str);
+        if (num != null && num.intValue() != 1) {
+            te6.i(rw6.o("The ", str, " key cannot be used to put a String"));
+        } else {
+            this.a.putCharSequence(str, str2);
+        }
     }
 
-    public static int z(int i, int i2, int i3, int i4) {
-        return ((i * i2) / i3) + i4;
+    public final void l(CharSequence charSequence, String str) {
+        Integer num = (Integer) tw6.c.get(str);
+        if (num != null && num.intValue() != 1) {
+            te6.i(rw6.o("The ", str, " key cannot be used to put a CharSequence"));
+        } else {
+            this.a.putCharSequence(str, charSequence);
+        }
+    }
+
+    public sw6() {
+        this.a = new Bundle();
     }
 }

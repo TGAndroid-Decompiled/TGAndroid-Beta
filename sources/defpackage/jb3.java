@@ -8,7 +8,7 @@ import java.util.Set;
 import org.scilab.forge.jlatexmath.XMLResourceParseException;
 import org.webrtc.DtmfSender;
 import org.webrtc.NativeLifecycleLock;
-public final class jb3 implements fb6, wr2, ed, xtb, ytb, ws3, NativeLifecycleLock.NativePointerCallable {
+public final class jb3 implements fb6, wr2, ed, ztb, aub, vs3, NativeLifecycleLock.NativePointerCallable {
     public final byte a;
 
     public static void c(String str, String str2, String str3, String str4) {
@@ -18,17 +18,17 @@ public final class jb3 implements fb6, wr2, ed, xtb, ytb, ws3, NativeLifecycleLo
     @Override
     public final Object X(dn2 dn2Var) {
         Set H = dn2Var.H(ka0.class);
-        m25 m25Var = m25.b;
-        if (m25Var == null) {
-            synchronized (m25.class) {
-                m25Var = m25.b;
-                if (m25Var == null) {
-                    m25Var = new m25((byte) 0);
-                    m25.b = m25Var;
+        l25 l25Var = l25.b;
+        if (l25Var == null) {
+            synchronized (l25.class) {
+                l25Var = l25.b;
+                if (l25Var == null) {
+                    l25Var = new l25((byte) 0);
+                    l25.b = l25Var;
                 }
             }
         }
-        return new te3(H, m25Var);
+        return new te3(H, l25Var);
     }
 
     @Override
@@ -49,9 +49,9 @@ public final class jb3 implements fb6, wr2, ed, xtb, ytb, ws3, NativeLifecycleLo
                 if (!Boolean.TRUE.equals(Class.forName("androidx.media3.decoder.flac.FlacLibrary").getMethod("isAvailable", null).invoke(null, null))) {
                     return null;
                 }
-                return Class.forName("androidx.media3.decoder.flac.FlacExtractor").asSubclass(l94.class).getConstructor(Integer.TYPE);
+                return Class.forName("androidx.media3.decoder.flac.FlacExtractor").asSubclass(k94.class).getConstructor(Integer.TYPE);
             default:
-                return Class.forName("androidx.media3.decoder.midi.MidiExtractor").asSubclass(l94.class).getConstructor(null);
+                return Class.forName("androidx.media3.decoder.midi.MidiExtractor").asSubclass(k94.class).getConstructor(null);
         }
     }
 

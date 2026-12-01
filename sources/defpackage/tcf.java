@@ -1,9 +1,9 @@
 package defpackage;
 public abstract class tcf {
-    public static String a(i5e i5eVar) {
-        StringBuilder sb = new StringBuilder(i5eVar.j());
-        for (int i = 0; i < i5eVar.j(); i++) {
-            byte h = i5eVar.h(i);
+    public static String a(zke zkeVar) {
+        StringBuilder sb = new StringBuilder(zkeVar.k());
+        for (int i = 0; i < zkeVar.k(); i++) {
+            byte h = zkeVar.h(i);
             if (h != 34) {
                 if (h != 39) {
                     if (h != 92) {

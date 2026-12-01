@@ -1,23 +1,19 @@
 package defpackage;
 public final class ib3 implements fb6 {
     public final byte a = 1;
-    public final klc b;
+    public final nlc b;
 
     @Override
     public final void invoke(Object obj) {
         switch (this.a) {
             case 0:
-                klc klcVar = this.b;
-                ((uj) obj).s(klcVar);
-                int i = klcVar.a;
+                nlc nlcVar = this.b;
+                ((uj) obj).s(nlcVar);
+                int i = nlcVar.a;
                 return;
             default:
-                ((pk8) obj).a(this.b);
+                ((rk8) obj).a(this.b);
                 return;
         }
-    }
-
-    public ib3(klc klcVar) {
-        this.b = klcVar;
     }
 }

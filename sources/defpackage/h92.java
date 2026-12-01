@@ -47,7 +47,7 @@ public final class h92 extends Drawable {
             TLRPC.WallPaperSettings wallPaperSettings3 = wallPaper.settings;
             tk7Var.n(true, wallPaperSettings3.background_color, wallPaperSettings3.second_background_color, wallPaperSettings3.third_background_color, wallPaperSettings3.fourth_background_color);
             if (wallPaper.document != null) {
-                n04.o(bgc.t0, wallPaper.id, new gy1(this, wallPaper, (byte) 7), wallPaper);
+                m04.o(dgc.t0, wallPaper.id, new gy1(this, wallPaper, (byte) 7), wallPaper);
                 return;
             }
             return;
@@ -61,7 +61,7 @@ public final class h92 extends Drawable {
             StringBuilder sb = new StringBuilder();
             sb.append((int) (min / gl.p));
             sb.append("_");
-            k = mm9.k(sb, (int) (max / gl.p), "_wallpaper");
+            k = nm9.k(sb, (int) (max / gl.p), "_wallpaper");
         }
         StringBuilder sb2 = new StringBuilder(k + wallPaper.id);
         sb2.append(e(wallPaper.settings));
@@ -69,12 +69,12 @@ public final class h92 extends Drawable {
         Drawable b = b(wallPaper);
         String str = wallPaper.uploadingImage;
         if (str != null) {
-            mlVar.d0(jq5.g(str), sb3, b, null, wallPaper, 1);
+            mlVar.d0(iq5.g(str), sb3, b, null, wallPaper, 1);
             return;
         }
         TLRPC.Document document = wallPaper.document;
         if (document != null) {
-            mlVar.d0(jq5.b(document), sb3, b, null, wallPaper, 1);
+            mlVar.d0(iq5.b(document), sb3, b, null, wallPaper, 1);
         } else {
             mlVar.g0(b);
         }
@@ -105,7 +105,7 @@ public final class h92 extends Drawable {
             a = null;
             while (i < wallPaper.document.thumbs.size()) {
                 if (wallPaper.document.thumbs.get(i) instanceof TLRPC.TL_photoStrippedSize) {
-                    a = new BitmapDrawable(iq5.B("b", wallPaper.document.thumbs.get(i).bytes));
+                    a = new BitmapDrawable(hq5.B("b", wallPaper.document.thumbs.get(i).bytes));
                 }
                 i++;
             }

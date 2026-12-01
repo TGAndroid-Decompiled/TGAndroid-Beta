@@ -1,7 +1,6 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.Matrix;
+import android.content.Context;
 import android.net.Uri;
 import android.os.Bundle;
 import android.text.TextUtils;
@@ -10,11 +9,12 @@ import android.view.View;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Iterator;
-import java.util.List;
+import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_account;
 import org.telegram.tgnet.tl.TL_chatlists;
+import org.telegram.tgnet.tl.TL_stars;
 import org.telegram.ui.ActionBar.ActionBarLayout;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.ActionBar.e;
@@ -41,10 +41,56 @@ public final class va7 implements Runnable {
     }
 
     private final void a() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.va7.a():void");
+        int[] iArr = (int[]) this.c;
+        uo3 uo3Var = (uo3) this.d;
+        ud4 ud4Var = (ud4) this.e;
+        TLRPC.Document document = (TLRPC.Document) this.f;
+        or7 f = or7.f(this.b);
+        for (int i = 0; i < 3; i++) {
+            f.a(uo3Var, iArr[i]);
+        }
+        ud4Var.Z(document, "speech_model", 3, 1);
     }
 
     private final void b() {
+        af afVar = (af) this.f;
+        String str = ((zb4) this.c).a;
+        xe xeVar = new xe(afVar, (byte) 25);
+        int k = bc4.k(str, this.b, (TLMethod) this.e, xeVar, 0);
+        ((int[]) this.d)[0] = k;
+        if (k == 0) {
+            bc4.e.postRunnable(new yb4(afVar, (byte) 2), 0L);
+        }
+    }
+
+    private final void c() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.va7.c():void");
+    }
+
+    private final void d() {
+        boolean z;
+        TLRPC.DisallowedGiftsSettings disallowedGiftsSettings;
+        TLRPC.DisallowedGiftsSettings disallowedGiftsSettings2;
+        m05 m05Var = (m05) this.c;
+        Context context = (Context) this.d;
+        TL_stars.StarGift starGift = (TL_stars.StarGift) this.e;
+        long j = m05Var.S1;
+        sz4 sz4Var = new sz4(m05Var, (vhc) this.f, (byte) 2);
+        boolean z2 = starGift.limited;
+        boolean z3 = true;
+        if (z2 && (disallowedGiftsSettings2 = m05Var.R1) != null && disallowedGiftsSettings2.disallow_limited_stargifts) {
+            z = true;
+        } else {
+            z = true;
+            z3 = false;
+        }
+        if (!z2 || (disallowedGiftsSettings = m05Var.R1) == null || !disallowedGiftsSettings.disallow_unique_stargifts) {
+            z = false;
+        }
+        new xz4(m05Var, context, this.b, starGift, j, sz4Var, z3, z).show();
+    }
+
+    private final void e() {
         boolean z;
         boolean z2;
         LaunchActivity launchActivity = (LaunchActivity) this.c;
@@ -101,14 +147,14 @@ public final class va7 implements Runnable {
                 } else if (o.F() && o.u().W) {
                     o.u().l(false, true);
                 }
-                ugb.w();
+                vgb.w();
                 jc5 jc5Var = jc5.o5;
                 if (jc5Var != null) {
                     jc5Var.dismiss();
                 }
-                xv9 xv9Var = xv9.Q0;
-                if (xv9Var != null) {
-                    xv9Var.dismiss();
+                yv9 yv9Var = yv9.Q0;
+                if (yv9Var != null) {
+                    yv9Var.dismiss();
                 }
                 if (gl.P1()) {
                     launchActivity.p0.W(true, true);
@@ -116,7 +162,7 @@ public final class va7 implements Runnable {
                 }
                 yk3 yk3Var = new yk3(l);
                 yk3Var.E2 = launchActivity;
-                if (!gl.P1() ? !(launchActivity.p0.getFragmentStack().size() <= 1 || !(launchActivity.p0.getFragmentStack().get(launchActivity.p0.getFragmentStack().size() - 1) instanceof mm6)) : !(launchActivity.q0.getFragmentStack().isEmpty() || !(launchActivity.q0.getFragmentStack().get(launchActivity.q0.getFragmentStack().size() - 1) instanceof mm6))) {
+                if (!gl.P1() ? !(launchActivity.p0.getFragmentStack().size() <= 1 || !(launchActivity.p0.getFragmentStack().get(launchActivity.p0.getFragmentStack().size() - 1) instanceof lm6)) : !(launchActivity.q0.getFragmentStack().isEmpty() || !(launchActivity.q0.getFragmentStack().get(launchActivity.q0.getFragmentStack().size() - 1) instanceof lm6))) {
                     z2 = true;
                 } else {
                     z2 = false;
@@ -135,23 +181,23 @@ public final class va7 implements Runnable {
             try {
                 hdVar.dismiss();
             } catch (Exception e) {
-                ae4.g(e, true);
+                zd4.g(e, true);
             }
         }
     }
 
-    private final void c() {
+    private final void f() {
         LaunchActivity launchActivity = (LaunchActivity) this.c;
-        uj5 uj5Var = (uj5) this.d;
+        tj5 tj5Var = (tj5) this.d;
         TLRPC.TL_error tL_error = (TLRPC.TL_error) this.e;
         TLRPC.Updates updates = (TLRPC.Updates) this.f;
         String str = LaunchActivity.C1;
         ArrayList arrayList = launchActivity.e0;
         if (!launchActivity.isFinishing()) {
             try {
-                uj5Var.run();
+                tj5Var.run();
             } catch (Exception e) {
-                ae4.g(e, true);
+                zd4.g(e, true);
             }
             if (tL_error == null) {
                 if (launchActivity.p0 != null && updates != null && !updates.chats.isEmpty()) {
@@ -165,7 +211,7 @@ public final class va7 implements Runnable {
                     bundle.putLong("chat_id", chat.id);
                     if (arrayList.isEmpty() || fg7.s1(i).C(bundle, (e) m00.g(1, arrayList), null, null)) {
                         ov1 ov1Var = new ov1(bundle);
-                        nr7.f(i).k(nr7.s, new Object[0]);
+                        or7.f(i).k(or7.s, new Object[0]);
                         ((ActionBarLayout) launchActivity.N()).U(ov1Var, false, true);
                         return;
                     }
@@ -174,28 +220,28 @@ public final class va7 implements Runnable {
                 return;
             }
             AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(launchActivity);
-            String M0 = ve6.M0(2131689472, null);
+            String M0 = ue6.M0(2131689472, null);
             hd hdVar = alertDialog$Builder.a;
             hdVar.S = M0;
             if (tL_error.text.startsWith("FLOOD_WAIT")) {
-                hdVar.U = ve6.M0(2131750639, null);
+                hdVar.U = ue6.M0(2131750639, null);
             } else if (tL_error.text.equals("USERS_TOO_MUCH")) {
-                hdVar.U = ve6.M0(2131748822, null);
+                hdVar.U = ue6.M0(2131748822, null);
             } else {
-                hdVar.U = ve6.M0(2131748821, null);
+                hdVar.U = ue6.M0(2131748821, null);
             }
-            alertDialog$Builder.j(ve6.M0(2131747550, null), null);
+            alertDialog$Builder.j(ue6.M0(2131747548, null), null);
             launchActivity.F0(alertDialog$Builder);
         }
     }
 
-    private final void d() {
+    private final void g() {
         p31 b0;
         ArrayList<TLRPC.User> arrayList;
         ArrayList<TLRPC.Chat> arrayList2;
         TLObject tLObject = (TLObject) this.d;
         String str = (String) this.e;
-        uj5 uj5Var = (uj5) this.f;
+        tj5 tj5Var = (tj5) this.f;
         String str2 = LaunchActivity.C1;
         e eVar = (e) m00.g(1, ((LaunchActivity) this.c).e0);
         try {
@@ -265,27 +311,27 @@ public final class va7 implements Runnable {
                     }
                     zy0Var.V0();
                     eVar.showDialog(zy0Var);
-                    uj5Var.run();
+                    tj5Var.run();
                     return;
                 }
             } else {
                 b0 = p31.b0(eVar);
             }
-            uj5Var.run();
+            tj5Var.run();
             return;
         } catch (Exception e) {
-            ae4.g(e, true);
+            zd4.g(e, true);
             return;
         }
-        nsb.y(null, 2131747932, b0, null);
+        psb.y(null, 2131747930, b0, null);
     }
 
-    private final void e() {
+    private final void h() {
         ((i96) this.c).v((String) this.d, this.b + 1, (String) this.e, (String) this.f);
     }
 
-    private final void f() {
-        gk6 gk6Var = (gk6) this.c;
+    private final void i() {
+        fk6 fk6Var = (fk6) this.c;
         String str = (String) this.d;
         String str2 = (String) this.e;
         String str3 = (String) this.f;
@@ -294,72 +340,76 @@ public final class va7 implements Runnable {
         obj.b = "inapp";
         obj.a = str;
         arrayList.add(obj.a());
-        ae4.b("LoginBilling querying \"" + str + "\" product");
-        ni0.h().o(arrayList, new dg(gk6Var, str, str2, str3, this.b));
-    }
-
-    private final void g() {
-        Pair pair = (Pair) this.d;
-        ((j37) this.c).b.i.O(((Integer) pair.first).intValue(), (z27) pair.second, (pd6) this.e, (nw6) this.f, this.b);
-    }
-
-    private final void h() {
-        ((View) this.d).removeOnAttachStateChangeListener((gr7) this.e);
-        ((nr7) this.c).n((fr7) this.f, this.b);
-    }
-
-    private final void i() {
-        e0a e0aVar = (e0a) this.c;
-        ArrayList arrayList = (ArrayList) this.d;
-        ArrayList arrayList2 = (ArrayList) this.e;
-        ArrayList arrayList3 = (ArrayList) this.f;
-        if (this.b == e0aVar.F) {
-            e0aVar.d = arrayList;
-            e0aVar.e = arrayList2;
-            e0aVar.I = arrayList3;
-            e0aVar.f.f(arrayList, null);
-            e0aVar.E = false;
-            e0aVar.f();
-            e0aVar.F();
-        }
+        zd4.b("LoginBilling querying \"" + str + "\" product");
+        ni0.h().o(arrayList, new dg(fk6Var, str, str2, str3, this.b));
     }
 
     private final void j() {
+        Pair pair = (Pair) this.d;
+        ((i37) this.c).b.i.O(((Integer) pair.first).intValue(), (y27) pair.second, (od6) this.e, (mw6) this.f, this.b);
+    }
+
+    private final void k() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.va7.k():void");
+    }
+
+    private final void l() {
+        ((View) this.d).removeOnAttachStateChangeListener((hr7) this.e);
+        ((or7) this.c).n((gr7) this.f, this.b);
+    }
+
+    private final void m() {
+        f0a f0aVar = (f0a) this.c;
+        ArrayList arrayList = (ArrayList) this.d;
+        ArrayList arrayList2 = (ArrayList) this.e;
+        ArrayList arrayList3 = (ArrayList) this.f;
+        if (this.b == f0aVar.F) {
+            f0aVar.d = arrayList;
+            f0aVar.e = arrayList2;
+            f0aVar.I = arrayList3;
+            f0aVar.f.f(arrayList, null);
+            f0aVar.E = false;
+            f0aVar.f();
+            f0aVar.F();
+        }
+    }
+
+    private final void n() {
         boolean[] zArr = (boolean[]) this.d;
-        shc shcVar = (shc) this.e;
+        vhc vhcVar = (vhc) this.e;
         TL_account.updateEmojiStatus updateemojistatus = (TL_account.updateEmojiStatus) this.f;
         if (!(((TLObject) this.c) instanceof TLRPC.TL_boolTrue)) {
             if (!zArr[0]) {
                 zArr[0] = true;
-                shcVar.a("SERVER_ERROR");
+                vhcVar.a("SERVER_ERROR");
                 return;
             }
             return;
         }
         int i = this.b;
-        TLRPC.User f = bgc.h(i).f();
+        TLRPC.User f = dgc.h(i).f();
         if (f != null) {
             f.emoji_status = updateemojistatus.emoji_status;
-            nr7.f(i).k(nr7.p5, f);
+            or7.f(i).k(or7.p5, f);
             fg7.s1(i).x5(f.id, f.emoji_status);
         }
         if (!zArr[0]) {
             zArr[0] = true;
-            shcVar.a(null);
+            vhcVar.a(null);
         }
     }
 
-    private final void k() {
+    private final void o() {
         int i;
         int i2;
-        ksa ksaVar = (ksa) this.c;
+        lsa lsaVar = (lsa) this.c;
         TLRPC.TL_messages_stickerSet tL_messages_stickerSet = (TLRPC.TL_messages_stickerSet) this.d;
-        a87 a87Var = (a87) this.e;
+        z77 z77Var = (z77) this.e;
         yc2 yc2Var = (yc2) this.f;
-        int[] iArr = ksaVar.e;
-        RLottieNative[] rLottieNativeArr = ksaVar.g1;
-        if (ksaVar.X0) {
-            gl.d3(new isa(ksaVar, (byte) 2));
+        int[] iArr = lsaVar.e;
+        RLottieNative[] rLottieNativeArr = lsaVar.g1;
+        if (lsaVar.X0) {
+            gl.d3(new jsa(lsaVar, (byte) 2));
             return;
         }
         boolean z = false;
@@ -384,27 +434,27 @@ public final class va7 implements Runnable {
                 }
                 if (i2 < tL_messages_stickerSet.documents.size()) {
                     TLRPC.Document document = tL_messages_stickerSet.documents.get(i2);
-                    vd4.H(bgc.t0);
-                    String w2 = gl.w2(vd4.L(document, null, true, true), 0);
+                    ud4.H(dgc.t0);
+                    String w2 = gl.w2(ud4.L(document, null, true, true), 0);
                     if (TextUtils.isEmpty(w2)) {
-                        gl.d3(new jsa(document, i, a87Var, yc2Var, tL_messages_stickerSet, (byte) 1));
+                        gl.d3(new ksa(document, i, z77Var, yc2Var, tL_messages_stickerSet, (byte) 1));
                         z = true;
                     } else {
                         rLottieNativeArr[i3] = RLottieNative.b(w2, iArr, null, null);
-                        ksaVar.h1[i3] = iArr[0];
+                        lsaVar.h1[i3] = iArr[0];
                     }
                 }
             }
             i3++;
         }
         if (z) {
-            gl.d3(new isa(ksaVar, (byte) 3));
+            gl.d3(new jsa(lsaVar, (byte) 3));
         } else {
-            gl.d3(new q79(ksaVar, i, yc2Var, (byte) 11));
+            gl.d3(new z39(lsaVar, i, yc2Var, (byte) 12));
         }
     }
 
-    private final void l() {
+    private final void p() {
         TLObject tLObject = (TLObject) this.e;
         String str = (String) this.f;
         ((o51) this.c).setLoading(false);
@@ -412,78 +462,10 @@ public final class va7 implements Runnable {
         if (yx0Var != null) {
             yx0Var.dismiss();
         }
-        i2b.v(this.b, false).P();
+        j2b.v(this.b, false).P();
         e S = LaunchActivity.S();
         if (S != null) {
-            p31.b0(S).V(Collections.singletonList(tLObject), ve6.M0(2131744628, null), gl.T2(ve6.a0(null, null, 2131744627, str)), null).k(false);
-        }
-    }
-
-    private final void m() {
-        int i;
-        int i2;
-        l8b l8bVar = (l8b) this.c;
-        int i3 = this.b;
-        List list = (List) this.d;
-        ArrayList arrayList = (ArrayList) this.e;
-        oe8 oe8Var = (oe8) this.f;
-        if (l8bVar.J != null && !l8bVar.E) {
-            Matrix matrix = new Matrix();
-            matrix.postScale(1.0f / l8bVar.J.getWidth(), 1.0f / l8bVar.J.getHeight());
-            matrix.postTranslate(-0.5f, -0.5f);
-            matrix.postRotate(i3);
-            matrix.postTranslate(0.5f, 0.5f);
-            int i4 = (i3 / 90) % 2;
-            Bitmap bitmap = l8bVar.J;
-            if (i4 != 0) {
-                matrix.postScale(bitmap.getHeight(), l8bVar.J.getWidth());
-            } else {
-                matrix.postScale(bitmap.getWidth(), l8bVar.J.getHeight());
-            }
-            if (list.isEmpty()) {
-                i8b i8bVar = new i8b(l8bVar);
-                i8bVar.h.set(0.0f, 0.0f, l8bVar.J.getWidth(), l8bVar.J.getHeight());
-                i8bVar.i.set(i8bVar.h);
-                matrix.mapRect(i8bVar.i);
-                i8bVar.c = i3;
-                Bitmap e = l8bVar.e(0, 0, l8bVar.J, false);
-                i8bVar.d = e;
-                if (e == null) {
-                    ae4.g(new RuntimeException("createSmoothEdgesSegmentedImage failed on empty image"), true);
-                    return;
-                }
-                i8bVar.f = i8bVar.g();
-                l8b.d(i8bVar, l8bVar.U, l8bVar.V);
-                l8bVar.P = i8bVar.j;
-                l8bVar.Q = i8bVar.k;
-                arrayList.add(i8bVar);
-                gl.d3(new gxa(l8bVar, arrayList, oe8Var, i8bVar, (byte) 5));
-                l8bVar.F = i8bVar;
-                l8bVar.E = true;
-                l8bVar.y = false;
-                return;
-            }
-            for (int i5 = 0; i5 < list.size(); i5++) {
-                k8b k8bVar = (k8b) list.get(i5);
-                i8b i8bVar2 = new i8b(l8bVar);
-                i8bVar2.h.set(k8bVar.b, k8bVar.c, i + k8bVar.d, i2 + k8bVar.e);
-                i8bVar2.i.set(i8bVar2.h);
-                matrix.mapRect(i8bVar2.i);
-                i8bVar2.c = i3;
-                Bitmap e2 = l8bVar.e(k8bVar.b, k8bVar.c, k8bVar.a, false);
-                i8bVar2.d = e2;
-                if (e2 != null) {
-                    i8bVar2.f = i8bVar2.g();
-                    l8b.d(i8bVar2, l8bVar.U, l8bVar.V);
-                    l8bVar.P = i8bVar2.j;
-                    l8bVar.Q = i8bVar2.k;
-                    arrayList.add(i8bVar2);
-                }
-            }
-            l8bVar.F = null;
-            l8bVar.E = true;
-            l8bVar.y = false;
-            gl.d3(new y1b(l8bVar, arrayList, (byte) 4));
+            p31.b0(S).V(Collections.singletonList(tLObject), ue6.M0(2131744626, null), gl.T2(ue6.a0(null, null, 2131744625, str)), null).k(false);
         }
     }
 

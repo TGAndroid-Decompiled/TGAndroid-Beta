@@ -3,7 +3,7 @@ package defpackage;
 import android.os.Parcel;
 import android.os.Parcelable;
 public final class ye0 extends c4 {
-    public static final Parcelable.Creator<ye0> CREATOR = new rqd((byte) 20);
+    public static final Parcelable.Creator<ye0> CREATOR = new sqd((byte) 20);
     public int a;
     public int b;
     public int c;
@@ -15,29 +15,29 @@ public final class ye0 extends c4 {
 
     @Override
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = x3f.r(parcel, 20293);
+        int r = y3f.r(parcel, 20293);
         int i2 = this.a;
-        x3f.q(parcel, 2, 4);
+        y3f.q(parcel, 2, 4);
         parcel.writeInt(i2);
         int i3 = this.b;
-        x3f.q(parcel, 3, 4);
+        y3f.q(parcel, 3, 4);
         parcel.writeInt(i3);
         int i4 = this.c;
-        x3f.q(parcel, 4, 4);
+        y3f.q(parcel, 4, 4);
         parcel.writeInt(i4);
         int i5 = this.d;
-        x3f.q(parcel, 5, 4);
+        y3f.q(parcel, 5, 4);
         parcel.writeInt(i5);
         int i6 = this.e;
-        x3f.q(parcel, 6, 4);
+        y3f.q(parcel, 6, 4);
         parcel.writeInt(i6);
         int i7 = this.f;
-        x3f.q(parcel, 7, 4);
+        y3f.q(parcel, 7, 4);
         parcel.writeInt(i7);
         boolean z = this.h;
-        x3f.q(parcel, 8, 4);
+        y3f.q(parcel, 8, 4);
         parcel.writeInt(z ? 1 : 0);
-        x3f.l(parcel, 9, this.n);
-        x3f.s(parcel, r);
+        y3f.l(parcel, 9, this.n);
+        y3f.s(parcel, r);
     }
 }

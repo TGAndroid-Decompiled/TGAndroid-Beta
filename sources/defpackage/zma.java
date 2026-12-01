@@ -8,24 +8,24 @@ import android.graphics.drawable.Drawable;
 import android.view.View;
 import android.widget.FrameLayout;
 public abstract class zma extends FrameLayout {
-    public lz6 E;
+    public kz6 E;
     public int F;
-    public aw8 G;
-    public bca H;
+    public bw8 G;
+    public vba H;
     public boolean I;
     public int J;
     public boolean K;
     public float L;
     public boolean M;
     public final Paint N;
-    public ysb O;
+    public atb O;
     public Drawable P;
     public long a;
     public boolean b;
     public ObjectAnimator c;
     public fd3 d;
-    public qc9 e;
-    public qc9 f;
+    public rc9 e;
+    public rc9 f;
     public jla h;
     public yma n;
     public kla r;
@@ -80,7 +80,7 @@ public abstract class zma extends FrameLayout {
             this.P.draw(canvas);
             canvas.restore();
         } else if (this.M) {
-            int v0 = ctb.v0(ctb.a7, this.O);
+            int v0 = etb.v0(etb.a7, this.O);
             Paint paint = this.N;
             paint.setColor(v0);
             canvas.drawRect(-M, min, getWidth() + M, max, paint);
@@ -89,28 +89,28 @@ public abstract class zma extends FrameLayout {
 
     @Override
     public final void dispatchDraw(Canvas canvas) {
-        aw8 aw8Var;
+        bw8 bw8Var;
         c(canvas);
         super.dispatchDraw(canvas);
-        aw8 aw8Var2 = this.G;
-        if (aw8Var2 != null && aw8Var2.getVisibility() == 0) {
-            ab9 fastScroll = this.h.getFastScroll();
+        bw8 bw8Var2 = this.G;
+        if (bw8Var2 != null && bw8Var2.getVisibility() == 0) {
+            bb9 fastScroll = this.h.getFastScroll();
             if (fastScroll != null) {
                 float M = gl.M(36.0f) + fastScroll.getScrollBarY();
                 if (this.F == 9) {
                     M += gl.M(64.0f);
                 }
                 int i = this.F;
-                if (i == 8 || eoa.t0(i)) {
+                if (i == 8 || foa.t0(i)) {
                     M += gl.M(42.0f);
                 }
-                this.G.setPivotX(aw8Var.getMeasuredWidth());
+                this.G.setPivotX(bw8Var.getMeasuredWidth());
                 this.G.setPivotY(0.0f);
                 this.G.setTranslationX((getMeasuredWidth() - this.G.getMeasuredWidth()) - gl.M(16.0f));
                 this.G.setTranslationY(M);
             }
             if (fastScroll.getProgress() > 0.85f) {
-                eoa.m1(this, null, false);
+                foa.m1(this, null, false);
             }
         }
     }

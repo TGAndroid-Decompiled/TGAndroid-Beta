@@ -23,7 +23,7 @@ public abstract class bo7 {
                         str = "x86";
                     } else if (!str3.equalsIgnoreCase("mips")) {
                         if (r11.a) {
-                            ae4.d("Unsupported arch: ".concat(str3));
+                            zd4.d("Unsupported arch: ".concat(str3));
                         }
                     }
                 }
@@ -31,7 +31,7 @@ public abstract class bo7 {
             }
             str2 = str;
         } catch (Exception e) {
-            ae4.g(e, true);
+            zd4.g(e, true);
         }
         String property = System.getProperty("os.arch");
         if (property != null && property.contains("686")) {
@@ -40,9 +40,9 @@ public abstract class bo7 {
         return str2;
     }
 
-    public static void b(int i, m28 m28Var) {
-        m28Var.K(7);
-        byte[] bArr = m28Var.a;
+    public static void b(int i, n28 n28Var) {
+        n28Var.K(7);
+        byte[] bArr = n28Var.a;
         bArr[0] = -84;
         bArr[1] = 64;
         bArr[2] = -1;
@@ -119,6 +119,6 @@ public abstract class bo7 {
             ne1Var.n(f << 3);
             return;
         }
-        throw p28.d(String.format("Invalid language tag bytes number: %d. Must be between 2 and 42.", Integer.valueOf(f)));
+        throw q28.d(String.format("Invalid language tag bytes number: %d. Must be between 2 and 42.", Integer.valueOf(f)));
     }
 }

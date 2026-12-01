@@ -1,155 +1,62 @@
 package defpackage;
 
 import java.util.ArrayList;
-import java.util.HashMap;
-import org.telegram.messenger.a;
 public final class hc4 {
-    public final ac4 a;
-    public boolean e;
-    public boolean f;
-    public boolean g;
+    public final dc4 a;
+    public final long c;
+    public long d;
+    public long e;
+    public long f;
+    public long g;
     public boolean h;
-    public int i;
-    public int k;
-    public fc4 l;
-    public final ArrayList b = new ArrayList();
-    public final HashMap c = new HashMap();
-    public final px3 d = new px3(this, (byte) 16);
-    public int j = 100;
+    public float j;
+    public float k;
+    public float m;
+    public float n;
+    public float o;
+    public long p;
+    public final ic4 q;
+    public final long b = ic4.g.nextLong();
+    public final ArrayList i = new ArrayList();
+    public float l = Float.MAX_VALUE;
 
-    public hc4(ac4 ac4Var) {
-        this.a = ac4Var;
+    public hc4(ic4 ic4Var, dc4 dc4Var, long j) {
+        this.q = ic4Var;
+        this.a = dc4Var;
+        this.p = j;
+        this.f = j;
+        this.c = j;
+        b(dc4Var, j);
     }
 
-    public final void a(int i, int i2, ArrayList arrayList) {
-        int intValue;
-        if (i == this.k && this.f) {
-            boolean z = false;
-            this.f = false;
-            int size = arrayList.size();
-            HashMap hashMap = this.c;
-            ArrayList arrayList2 = this.b;
-            if (i2 != -1 && i2 != -2) {
-                long j = 2000;
-                if (i2 >= 0) {
-                    d(Math.max(i2 * 1000, 2000L));
-                    return;
-                }
-                if (i2 == -3) {
-                    if (size > 1) {
-                        this.j = size / 2;
-                        d(0L);
-                        return;
-                    }
-                    fc4 fc4Var = (fc4) arrayList2.remove(0);
-                    Integer num = (Integer) hashMap.remove(Long.valueOf(fc4Var.c));
-                    if (num == null) {
-                        intValue = 1;
-                    } else {
-                        intValue = num.intValue() + 1;
-                    }
-                    if (intValue < 3) {
-                        arrayList2.add(fc4Var);
-                        hashMap.put(Long.valueOf(fc4Var.c), Integer.valueOf(intValue));
-                    }
-                    c();
-                    this.j = 100;
-                    int size2 = arrayList2.size();
-                    int i3 = 0;
-                    while (i3 < size2) {
-                        Object obj = arrayList2.get(i3);
-                        i3++;
-                        if (!hashMap.containsKey(Long.valueOf(((fc4) obj).c))) {
-                            d(0L);
-                            return;
-                        }
-                    }
-                }
-                if (i2 != -5) {
-                    this.i = Math.min(this.i + 1, 8);
-                }
-                if (i2 == -3) {
-                    z = true;
-                }
-                this.h = z;
-                if (i2 != -5) {
-                    j = 2000 << (this.i - 1);
-                }
-                d(j);
-                return;
-            }
-            arrayList2.subList(0, size).clear();
-            int size3 = arrayList.size();
-            int i4 = 0;
-            while (i4 < size3) {
-                Object obj2 = arrayList.get(i4);
-                i4++;
-                hashMap.remove(Long.valueOf(((fc4) obj2).c));
-            }
-            c();
-            this.j = 100;
-            this.i = 0;
-            if (!arrayList2.isEmpty()) {
-                d(0L);
-            }
+    public final void a(long j) {
+        long j2 = this.f;
+        if (j2 >= 0 && !this.h) {
+            this.d = (j - j2) + this.d;
+            this.e = Math.max(0L, Math.min(j, this.q.f + 15000) - this.f) + this.e;
+            this.f = j;
         }
     }
 
-    public final void b() {
-        ac4 ac4Var = this.a;
-        if (!this.e) {
-            this.e = true;
-            ArrayList arrayList = new ArrayList();
-            String[] split = a.b.getSharedPreferences("feed_events", 0).getString("outbox" + ac4Var.a, "").split("\n");
-            int length = split.length;
-            boolean z = false;
-            for (int i = 0; i < length; i++) {
-                String trim = split[i].trim();
-                if (!trim.isEmpty()) {
-                    try {
-                        boolean startsWith = trim.startsWith("~");
-                        if (startsWith) {
-                            trim = trim.substring(1);
-                        }
-                        arrayList.add(fc4.a(trim));
-                        z |= startsWith;
-                    } catch (RuntimeException unused) {
-                        z = true;
-                    }
-                }
+    public final void b(dc4 dc4Var, long j) {
+        float f = dc4Var.g;
+        float f2 = dc4Var.f;
+        float f3 = this.m;
+        if (f3 > 0.0f && (f2 > this.o || f < this.n)) {
+            if (j - this.p >= 300) {
+                this.i.add(new float[]{this.l, f3});
             }
-            this.b.addAll(0, arrayList);
-            if (z) {
-                c();
-            }
+            this.l = Float.MAX_VALUE;
+            this.m = 0.0f;
+            this.p = j;
         }
-    }
-
-    public final void c() {
-        StringBuilder sb = new StringBuilder();
-        ArrayList arrayList = this.b;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            sb.append(((fc4) obj).b());
-            sb.append('\n');
-        }
-        if (this.l != null) {
-            sb.append('~');
-            sb.append(this.l.b());
-            sb.append('\n');
-        }
-        ac4 ac4Var = this.a;
-        String sb2 = sb.toString();
-        a.b.getSharedPreferences("feed_events", 0).edit().putString("outbox" + ac4Var.a, sb2).apply();
-    }
-
-    public final void d(long j) {
-        if (!this.g && !this.f) {
-            this.g = true;
-            cc4.e.postRunnable(this.d, j);
-        }
+        float f4 = this.l;
+        this.n = f2;
+        this.l = Math.min(f4, f2);
+        float f5 = this.m;
+        this.o = f;
+        this.m = Math.max(f5, f);
+        this.j = dc4Var.h;
+        this.k = dc4Var.i;
     }
 }

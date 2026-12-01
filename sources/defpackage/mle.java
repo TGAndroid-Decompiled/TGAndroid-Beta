@@ -1,3 +1,3 @@
 package defpackage;
-public final class mle extends dtd {
+public final class mle extends etd {
 }

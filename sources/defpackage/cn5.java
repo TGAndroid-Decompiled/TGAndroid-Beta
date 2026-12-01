@@ -1,4 +1,3 @@
 package defpackage;
-public interface cn5 {
-    void c(int i);
+public final class cn5 extends en5 {
 }

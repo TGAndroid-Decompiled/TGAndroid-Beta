@@ -1,7 +1,7 @@
 package defpackage;
-public final class ql7 implements kw3 {
+public final class ql7 implements jw3 {
     public String e;
-    public a7c f;
+    public c7c f;
     public boolean i;
     public int k;
     public int l;
@@ -10,9 +10,9 @@ public final class ql7 implements kw3 {
     public int s;
     public boolean u;
     public byte d = 0;
-    public final m28 a = new m28(2, new byte[15]);
+    public final n28 a = new n28(2, new byte[15]);
     public final ne1 b = new ne1();
-    public final m28 c = new m28();
+    public final n28 c = new n28();
     public final c01 p = new c01();
     public int q = -2147483647;
     public int r = -1;
@@ -23,8 +23,8 @@ public final class ql7 implements kw3 {
     public double h = -9.223372036854776E18d;
 
     @Override
-    public final void b(defpackage.m28 r27) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ql7.b(m28):void");
+    public final void b(defpackage.n28 r27) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ql7.b(n28):void");
     }
 
     @Override
@@ -62,12 +62,12 @@ public final class ql7 implements kw3 {
     }
 
     @Override
-    public final void h(n94 n94Var, nbc nbcVar) {
-        nbcVar.a();
-        nbcVar.b();
-        this.e = nbcVar.e;
-        nbcVar.b();
-        this.f = n94Var.c0(nbcVar.d, 1);
+    public final void h(m94 m94Var, qbc qbcVar) {
+        qbcVar.a();
+        qbcVar.b();
+        this.e = qbcVar.e;
+        qbcVar.b();
+        this.f = m94Var.c0(qbcVar.d, 1);
     }
 
     @Override

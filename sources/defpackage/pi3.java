@@ -5,7 +5,7 @@ import android.graphics.PointF;
 import android.graphics.RectF;
 import android.widget.FrameLayout;
 import org.telegram.ui.ActionBar.e;
-public final class pi3 implements zl5 {
+public final class pi3 implements yl5 {
     public final byte a;
     public final e b;
     public final FrameLayout c;
@@ -19,9 +19,9 @@ public final class pi3 implements zl5 {
     }
 
     @Override
-    public final void a(tjb tjbVar, RectF rectF) {
+    public final void a(ujb ujbVar, RectF rectF) {
         byte b = this.a;
-        tjbVar.b = true;
+        ujbVar.b = true;
     }
 
     @Override
@@ -50,9 +50,9 @@ public final class pi3 implements zl5 {
                 while (i2 < length) {
                     xk3 xk3Var = xk3VarArr[i2];
                     if (xk3Var != null && xk3Var.getVisibility() == 0 && xk3Var.getAlpha() > 0.0f) {
-                        float s3 = yk3Var.s3();
-                        if (xk3Var.G != null && s3 > 0.0f) {
-                            if (aoc.b(xk3Var.a, rk3Var, pointF)) {
+                        float t3 = yk3Var.t3();
+                        if (xk3Var.G != null && t3 > 0.0f) {
+                            if (eoc.b(xk3Var.a, rk3Var, pointF)) {
                                 canvas.save();
                                 canvas.clipRect(rectF);
                                 canvas.translate(pointF.x, pointF.y);
@@ -87,20 +87,20 @@ public final class pi3 implements zl5 {
                 }
                 return;
             default:
-                v6b v6bVar = (v6b) eVar;
+                w6b w6bVar = (w6b) eVar;
                 jd jdVar = (jd) obj;
-                u5b u5bVar = v6bVar.T;
-                if (u5bVar != null) {
-                    fl0.a(u5bVar, canvas, rectF, u5bVar, frameLayout);
+                v5b v5bVar = w6bVar.T;
+                if (v5bVar != null) {
+                    fl0.a(v5bVar, canvas, rectF, v5bVar, frameLayout);
                 }
-                hh1 hh1Var = v6bVar.j0;
+                hh1 hh1Var = w6bVar.j0;
                 if (hh1Var != null) {
-                    tb9 tb9Var = hh1Var.G;
-                    fl0.a(tb9Var, canvas, rectF, tb9Var, frameLayout);
+                    ub9 ub9Var = hh1Var.G;
+                    fl0.a(ub9Var, canvas, rectF, ub9Var, frameLayout);
                 }
-                wj1 wj1Var = v6bVar.k0;
-                if (wj1Var != null && wj1Var.getParent() == v6bVar.i0 && v6bVar.k0.getVisibility() == 0) {
-                    v6bVar.k0.d(canvas, rectF, jdVar);
+                wj1 wj1Var = w6bVar.k0;
+                if (wj1Var != null && wj1Var.getParent() == w6bVar.i0 && w6bVar.k0.getVisibility() == 0) {
+                    w6bVar.k0.d(canvas, rectF, jdVar);
                     return;
                 }
                 return;

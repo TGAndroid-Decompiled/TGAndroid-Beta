@@ -1,38 +1,25 @@
 package defpackage;
+public final class ru3 {
+    public static final ru3 a;
+    public static final ru3 b;
+    public static final ru3 c;
+    public static final ru3[] d;
 
-import android.os.Build;
-import android.widget.EdgeEffect;
-import androidx.recyclerview.widget.RecyclerView;
-import java.util.ArrayList;
-public final class ru3 extends fc9 {
-    public final qu3[] a = new qu3[4];
-    public final ArrayList b = new ArrayList();
-
-    @Override
-    public final EdgeEffect a(RecyclerView recyclerView, int i) {
-        qu3[] qu3VarArr = this.a;
-        qu3 qu3Var = qu3VarArr[i];
-        if (qu3Var != null) {
-            qu3Var.c.removeCallbacks(qu3Var.d);
-            if (qu3Var.e) {
-                qu3Var.e = false;
-                pu3 pu3Var = qu3Var.b;
-                if (pu3Var != null) {
-                    pu3Var.a(qu3Var.a, false);
-                }
-            }
-            qu3Var.f = true;
-        }
-        qu3 qu3Var2 = new qu3(recyclerView, i, new pu3(this, (byte) 0));
-        qu3VarArr[i] = qu3Var2;
-        return qu3Var2;
+    static {
+        ?? r0 = new Enum("NONE", 0);
+        a = r0;
+        ?? r1 = new Enum("VERTICAL", 1);
+        b = r1;
+        ?? r3 = new Enum("FULL", 2);
+        c = r3;
+        d = new ru3[]{r0, r1, r3};
     }
 
-    public final float b(int i) {
-        qu3 qu3Var = this.a[i];
-        if (Build.VERSION.SDK_INT >= 31 && qu3Var != null && !qu3Var.isFinished()) {
-            return qu3Var.getDistance();
-        }
-        return 0.0f;
+    public static ru3 valueOf(String str) {
+        return (ru3) Enum.valueOf(ru3.class, str);
+    }
+
+    public static ru3[] values() {
+        return (ru3[]) d.clone();
     }
 }

@@ -13,7 +13,7 @@ public final class lg2 implements qe2 {
 
     @Override
     public final void a(TLRPC.User user) {
-        this.b.v0(user);
+        this.b.w0(user);
     }
 
     @Override
@@ -24,7 +24,7 @@ public final class lg2 implements qe2 {
             channelParticipant.admin_rights = tL_chatAdminRights;
             channelParticipant.banned_rights = tL_chatBannedRights;
             channelParticipant.rank = str;
-            this.b.D0(channelParticipant, tL_chatAdminRights, tL_chatBannedRights);
+            this.b.E0(channelParticipant, tL_chatAdminRights, tL_chatBannedRights);
         }
     }
 }

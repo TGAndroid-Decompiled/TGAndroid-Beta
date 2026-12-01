@@ -1,18 +1,68 @@
 package defpackage;
-
-import java.util.concurrent.Executor;
 public abstract class i5f {
-    public static uxd a(gjb gjbVar) {
-        prd prdVar = (prd) vj7.c().a(prd.class);
-        zof b = hpf.b();
-        ?? ak7Var = new ak7((exe) prdVar.a.c(gjbVar), (Executor) prdVar.b.a.get());
-        ?? obj = new Object();
-        obj.c = dff.TYPE_THIN;
-        whb whbVar = new whb((byte) 20, false);
-        whbVar.c = gjbVar.a();
-        whbVar.b = uff.NO_ERROR;
-        obj.d = new flf(whbVar);
-        nsb.c(1, new rd1(b, new px((ef4) obj, 1), xff.ON_DEVICE_SUBJECT_SEGMENTATION_CREATE, b.c(), (byte) 5));
-        return ak7Var;
+    public static String a(String str) {
+        if (d(str)) {
+            return null;
+        }
+        if ("American Express".equalsIgnoreCase(str)) {
+            return "American Express";
+        }
+        if ("MasterCard".equalsIgnoreCase(str)) {
+            return "MasterCard";
+        }
+        if ("Diners Club".equalsIgnoreCase(str)) {
+            return "Diners Club";
+        }
+        if ("Discover".equalsIgnoreCase(str)) {
+            return "Discover";
+        }
+        if ("JCB".equalsIgnoreCase(str)) {
+            return "JCB";
+        }
+        if ("Visa".equalsIgnoreCase(str)) {
+            return "Visa";
+        }
+        return "Unknown";
+    }
+
+    public static String b(String str) {
+        if (d(str)) {
+            return null;
+        }
+        if ("credit".equalsIgnoreCase(str)) {
+            return "credit";
+        }
+        if ("debit".equalsIgnoreCase(str)) {
+            return "debit";
+        }
+        if ("prepaid".equalsIgnoreCase(str)) {
+            return "prepaid";
+        }
+        return "unknown";
+    }
+
+    public static boolean c(String str, String... strArr) {
+        if (str != null) {
+            for (String str2 : strArr) {
+                if (str.startsWith(str2)) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    public static boolean d(String str) {
+        if (str != null && str.trim().length() != 0) {
+            return false;
+        }
+        return true;
+    }
+
+    public static String e(String str) {
+        if (d(str)) {
+            return null;
+        }
+        return str;
     }
 }

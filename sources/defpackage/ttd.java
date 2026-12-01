@@ -1,20 +1,22 @@
 package defpackage;
-public final class ttd implements Runnable {
-    public final bzd a;
-    public final hxd b;
+public final class ttd {
+    public static final ttd c;
+    public static final ttd d;
+    public final boolean a;
+    public final RuntimeException b;
 
-    public ttd(bzd bzdVar, hxd hxdVar) {
-        this.a = bzdVar;
-        this.b = hxdVar;
+    static {
+        if (lud.f) {
+            d = null;
+            c = null;
+            return;
+        }
+        d = new ttd(false, null);
+        c = new ttd(true, null);
     }
 
-    @Override
-    public final void run() {
-        if (this.a.a == this) {
-            hxd hxdVar = this.b;
-            if (kud.h.f(this.a, this, bzd.h(hxdVar))) {
-                bzd.j(this.a);
-            }
-        }
+    public ttd(boolean z, RuntimeException runtimeException) {
+        this.a = z;
+        this.b = runtimeException;
     }
 }

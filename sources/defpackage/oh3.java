@@ -7,7 +7,7 @@ import android.view.View;
 import androidx.recyclerview.widget.RecyclerView;
 import java.util.ArrayList;
 import java.util.Collections;
-public final class oh3 extends tb9 {
+public final class oh3 extends ub9 {
     public final byte f3;
     public final nj3 g3;
 
@@ -102,9 +102,9 @@ public final class oh3 extends tb9 {
     public final void o0(int i) {
         switch (this.f3) {
             case 1:
-                lj5 lj5Var = this.g3.K;
-                if (lj5Var != null) {
-                    lj5Var.f(true);
+                kj5 kj5Var = this.g3.K;
+                if (kj5Var != null) {
+                    kj5Var.f(true);
                     return;
                 }
                 return;

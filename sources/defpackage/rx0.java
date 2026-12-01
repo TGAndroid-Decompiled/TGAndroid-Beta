@@ -62,7 +62,7 @@ public final class rx0 extends AnimatorListenerAdapter {
                     }
                 }
                 if (yx0Var.J0) {
-                    nr7.e().k(100, 512);
+                    or7.e().k(100, 512);
                 }
                 yx0Var.K0.e();
                 return;
@@ -73,7 +73,7 @@ public final class rx0 extends AnimatorListenerAdapter {
                     yx0Var.z0 = (byte) 0;
                     gl.d3(new gs0(this, (byte) 7));
                 }
-                nr7.e().k(100, 512);
+                or7.e().k(100, 512);
                 return;
         }
     }

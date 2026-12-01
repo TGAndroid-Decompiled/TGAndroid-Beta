@@ -1,6 +1,17 @@
 package defpackage;
-public abstract class kse {
-    public static final java.lang.Object a(defpackage.kwb r4, defpackage.d93 r5, java.lang.Throwable r6, defpackage.dy2 r7) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.kse.a(kwb, d93, java.lang.Throwable, dy2):java.lang.Object");
+public final class kse implements hv7 {
+    public static final kse a = new Object();
+
+    static {
+        psb.z(psb.q(rsd.class, psb.u(psb.q(rsd.class, new lqd(1)), 2)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            iv7 iv7Var = (iv7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

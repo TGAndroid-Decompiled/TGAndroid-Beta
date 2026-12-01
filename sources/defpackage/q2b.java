@@ -1,84 +1,99 @@
 package defpackage;
 
+import android.os.Bundle;
+import org.telegram.tgnet.tl.TL_stars;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.ProfileActivity;
 public final class q2b implements Runnable {
     public final byte a;
     public final yx0[] b;
-    public final long c;
+    public final TL_stars.StarsTransaction c;
+    public final long d;
 
-    public q2b(yx0[] yx0VarArr, long j, byte b) {
-        this.a = b;
+    public q2b(yx0[] yx0VarArr, long j, TL_stars.StarsTransaction starsTransaction) {
+        this.a = (byte) 3;
         this.b = yx0VarArr;
-        this.c = j;
+        this.d = j;
+        this.c = starsTransaction;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        long j = this.c;
+        long j = this.d;
+        TL_stars.StarsTransaction starsTransaction = this.c;
         yx0[] yx0VarArr = this.b;
         switch (b) {
             case 0:
                 yx0VarArr[0].dismiss();
                 e S = LaunchActivity.S();
                 if (S != null) {
-                    S.presentFragment(ov1.fa(j));
-                    return;
+                    if ((starsTransaction.flags & 8192) != 0) {
+                        S.presentFragment(ov1.fa(starsTransaction.giveaway_post_id, j));
+                        return;
+                    } else {
+                        S.presentFragment(ov1.ga(j));
+                        return;
+                    }
                 }
                 return;
             case 1:
                 yx0VarArr[0].dismiss();
                 e S2 = LaunchActivity.S();
                 if (S2 != null) {
-                    S2.presentFragment(new bc(j));
-                    return;
+                    if ((starsTransaction.flags & 8192) != 0) {
+                        S2.presentFragment(ov1.fa(starsTransaction.giveaway_post_id, j));
+                        return;
+                    } else {
+                        S2.presentFragment(ov1.ga(j));
+                        return;
+                    }
                 }
                 return;
             case 2:
                 yx0VarArr[0].dismiss();
                 e S3 = LaunchActivity.S();
                 if (S3 != null) {
-                    S3.presentFragment(ProfileActivity.P2(j));
-                    return;
+                    if ((starsTransaction.flags & 8192) != 0) {
+                        S3.presentFragment(ov1.fa(starsTransaction.giveaway_post_id, j));
+                        return;
+                    } else {
+                        S3.presentFragment(ov1.ga(j));
+                        return;
+                    }
                 }
                 return;
             case 3:
                 yx0VarArr[0].dismiss();
                 e S4 = LaunchActivity.S();
                 if (S4 != null) {
-                    S4.presentFragment(ProfileActivity.P2(j));
-                    return;
-                }
-                return;
-            case 4:
-                yx0VarArr[0].dismiss();
-                e S5 = LaunchActivity.S();
-                if (S5 != null) {
-                    S5.presentFragment(ProfileActivity.P2(j));
-                    return;
-                }
-                return;
-            case 5:
-                yx0VarArr[0].dismiss();
-                e S6 = LaunchActivity.S();
-                if (S6 != null) {
-                    S6.presentFragment(ov1.fa(j));
+                    Bundle bundle = new Bundle();
+                    bundle.putLong("chat_id", -j);
+                    bundle.putInt("message_id", starsTransaction.msg_id);
+                    S4.presentFragment(new ov1(bundle));
                     return;
                 }
                 return;
             default:
-                yx0 yx0Var = yx0VarArr[0];
-                if (yx0Var != null) {
-                    yx0Var.dismiss();
-                }
-                e S7 = LaunchActivity.S();
-                if (S7 != null) {
-                    S7.presentFragment(ov1.fa(j));
-                    return;
+                yx0VarArr[0].dismiss();
+                e S5 = LaunchActivity.S();
+                if (S5 != null) {
+                    if ((starsTransaction.flags & 8192) != 0) {
+                        S5.presentFragment(ov1.fa(starsTransaction.giveaway_post_id, j));
+                        return;
+                    } else {
+                        S5.presentFragment(ov1.ga(j));
+                        return;
+                    }
                 }
                 return;
         }
+    }
+
+    public q2b(yx0[] yx0VarArr, TL_stars.StarsTransaction starsTransaction, long j, byte b) {
+        this.a = b;
+        this.b = yx0VarArr;
+        this.c = starsTransaction;
+        this.d = j;
     }
 }

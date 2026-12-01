@@ -1,4 +1,4 @@
 package defpackage;
 public interface n19 {
-    Object get();
+    Object mo14get();
 }

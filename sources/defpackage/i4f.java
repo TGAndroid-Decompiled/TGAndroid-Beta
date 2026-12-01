@@ -1,17 +1,17 @@
 package defpackage;
-public abstract class i4f {
-    public static final b4a a(Object obj) {
-        if (obj != af3.a) {
-            return (b4a) obj;
-        }
-        qmb.g("Does not contain segment");
-        return null;
+public final class i4f implements hv7 {
+    public static final i4f a = new Object();
+
+    static {
+        psb.z(psb.q(rsd.class, new lqd(1)));
     }
 
-    public static final boolean b(Object obj) {
-        if (obj == af3.a) {
-            return true;
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            iv7 iv7Var = (iv7) obj2;
+            throw null;
         }
-        return false;
+        throw new ClassCastException();
     }
 }

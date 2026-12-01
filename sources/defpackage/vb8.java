@@ -1,15 +1,18 @@
 package defpackage;
-public final class vb8 extends d6 {
-    public final ac8 a;
 
-    public vb8(ac8 ac8Var) {
-        this.a = ac8Var;
+import android.app.Activity;
+import org.telegram.ui.ActionBar.a;
+public final class vb8 extends a {
+    public final bc8 I1;
+
+    public vb8(bc8 bc8Var, Activity activity) {
+        super(activity, null);
+        this.I1 = bc8Var;
     }
 
     @Override
-    public final void b(int i) {
-        if (i == -1) {
-            this.a.dismiss();
-        }
+    public final void setAlpha(float f) {
+        super.setAlpha(f);
+        this.I1.b.invalidate();
     }
 }

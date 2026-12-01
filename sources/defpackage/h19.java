@@ -1,106 +1,76 @@
 package defpackage;
 
-import java.util.AbstractList;
-import java.util.Arrays;
-import java.util.RandomAccess;
-public final class h19 extends t3 implements RandomAccess {
-    public static final h19 d = new h19(new Object[0], 0, false);
-    public Object[] b;
-    public int c;
+import j$.util.concurrent.ConcurrentHashMap;
+public final class h19 {
+    public static final h19 c = new h19();
+    public final ConcurrentHashMap b = new ConcurrentHashMap();
+    public final sed a = new sed((byte) 1);
 
-    public h19(Object[] objArr, int i, boolean z) {
-        this.a = z;
-        this.b = objArr;
-        this.c = i;
-    }
-
-    @Override
-    public final void add(int i, Object obj) {
-        int i2;
-        h();
-        if (i >= 0 && i <= (i2 = this.c)) {
-            Object[] objArr = this.b;
-            if (i2 < objArr.length) {
-                System.arraycopy(objArr, i, objArr, i + 1, i2 - i);
-            } else {
-                Object[] objArr2 = new Object[sw6.z(i2, 3, 2, 1)];
-                System.arraycopy(objArr, 0, objArr2, 0, i);
-                System.arraycopy(this.b, i, objArr2, i + 1, this.c - i);
-                this.b = objArr2;
+    public final zy9 a(Class cls) {
+        boolean z;
+        c94 c94Var;
+        zy9 w;
+        Class cls2;
+        pu5.a(cls, "messageType");
+        ConcurrentHashMap concurrentHashMap = this.b;
+        zy9 zy9Var = (zy9) concurrentHashMap.get(cls);
+        if (zy9Var == null) {
+            Class cls3 = cz9.a;
+            c94 c94Var2 = null;
+            if (!xw4.class.isAssignableFrom(cls) && (cls2 = cz9.a) != null && !cls2.isAssignableFrom(cls)) {
+                te6.i("Message classes must extend GeneratedMessage or GeneratedMessageLite");
+                return null;
             }
-            this.b[i] = obj;
-            this.c++;
-            ((AbstractList) this).modCount++;
-            return;
+            n79 a = ((jn6) this.a.a).a(cls);
+            if ((a.d & 2) == 2) {
+                z = true;
+            } else {
+                z = false;
+            }
+            if (z) {
+                if (xw4.class.isAssignableFrom(cls)) {
+                    w = new aa7(cz9.c, d94.a, a.a);
+                } else {
+                    yec yecVar = cz9.b;
+                    c94 c94Var3 = d94.b;
+                    if (c94Var3 != null) {
+                        w = new aa7(yecVar, c94Var3, a.a);
+                    } else {
+                        rmb.g("Protobuf runtime is not correctly loaded.");
+                        return null;
+                    }
+                }
+            } else if (xw4.class.isAssignableFrom(cls)) {
+                fp7 fp7Var = gp7.b;
+                la6 la6Var = ma6.b;
+                yec yecVar2 = cz9.c;
+                if (zo8.F(a.a()) != 1) {
+                    c94Var2 = d94.a;
+                }
+                w = e97.w(a, fp7Var, la6Var, yecVar2, c94Var2, on6.b);
+            } else {
+                fp7 fp7Var2 = gp7.a;
+                la6 la6Var2 = ma6.a;
+                yec yecVar3 = cz9.b;
+                if (zo8.F(a.a()) != 1) {
+                    c94 c94Var4 = d94.b;
+                    if (c94Var4 != null) {
+                        c94Var = c94Var4;
+                    } else {
+                        rmb.g("Protobuf runtime is not correctly loaded.");
+                        return null;
+                    }
+                } else {
+                    c94Var = null;
+                }
+                w = e97.w(a, fp7Var2, la6Var2, yecVar3, c94Var, on6.a);
+            }
+            zy9 zy9Var2 = (zy9) concurrentHashMap.putIfAbsent(cls, w);
+            if (zy9Var2 != null) {
+                return zy9Var2;
+            }
+            return w;
         }
-        ue6.g(this.c, mm9.l(i, "Index:", ", Size:"));
-    }
-
-    @Override
-    public final Object get(int i) {
-        i(i);
-        return this.b[i];
-    }
-
-    public final void i(int i) {
-        if (i >= 0 && i < this.c) {
-            return;
-        }
-        ue6.g(this.c, mm9.l(i, "Index:", ", Size:"));
-    }
-
-    public final h19 j(int i) {
-        if (i >= this.c) {
-            return new h19(Arrays.copyOf(this.b, i), this.c, true);
-        }
-        ze8.d();
-        return null;
-    }
-
-    @Override
-    public final Object remove(int i) {
-        int i2;
-        h();
-        i(i);
-        Object[] objArr = this.b;
-        Object obj = objArr[i];
-        if (i < this.c - 1) {
-            System.arraycopy(objArr, i + 1, objArr, i, (i2 - i) - 1);
-        }
-        this.c--;
-        ((AbstractList) this).modCount++;
-        return obj;
-    }
-
-    @Override
-    public final Object set(int i, Object obj) {
-        h();
-        i(i);
-        Object[] objArr = this.b;
-        Object obj2 = objArr[i];
-        objArr[i] = obj;
-        ((AbstractList) this).modCount++;
-        return obj2;
-    }
-
-    @Override
-    public final int size() {
-        return this.c;
-    }
-
-    @Override
-    public final boolean add(Object obj) {
-        h();
-        int i = this.c;
-        Object[] objArr = this.b;
-        if (i == objArr.length) {
-            objArr = Arrays.copyOf(objArr, ((i * 3) / 2) + 1);
-            this.b = objArr;
-        }
-        int i2 = this.c;
-        this.c = i2 + 1;
-        objArr[i2] = obj;
-        ((AbstractList) this).modCount++;
-        return true;
+        return zy9Var;
     }
 }

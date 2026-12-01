@@ -1,17 +1,47 @@
 package defpackage;
-public final class c2e implements gv7 {
-    public static final c2e a = new Object();
+public final class c2e extends w1e {
+    public static final c2e e = new c2e(0, new Object[0]);
+    public final transient Object[] c;
+    public final transient int d;
 
-    static {
-        nsb.z(nsb.p(tid.class, nsb.t(nsb.p(tid.class, nsb.t(nsb.p(tid.class, nsb.t(nsb.p(tid.class, nsb.t(nsb.p(tid.class, nsb.t(nsb.p(tid.class, new mhd(1)), 2)), 3)), 4)), 5)), 6)));
+    public c2e(int i, Object[] objArr) {
+        this.c = objArr;
+        this.d = i;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            hv7 hv7Var = (hv7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final Object get(int i) {
+        wbf.a(i, this.d);
+        Object obj = this.c[i];
+        obj.getClass();
+        return obj;
+    }
+
+    @Override
+    public final int h(Object[] objArr) {
+        Object[] objArr2 = this.c;
+        int i = this.d;
+        System.arraycopy(objArr2, 0, objArr, 0, i);
+        return i;
+    }
+
+    @Override
+    public final int i() {
+        return this.d;
+    }
+
+    @Override
+    public final boolean k() {
+        return false;
+    }
+
+    @Override
+    public final Object[] l() {
+        return this.c;
+    }
+
+    @Override
+    public final int size() {
+        return this.d;
     }
 }

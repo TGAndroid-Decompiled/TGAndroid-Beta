@@ -35,7 +35,7 @@ public class ScreenCapturerAndroid implements VideoCapturer, VideoSink {
         if (!this.isDisposed) {
             return;
         }
-        kk4.j("capturer is disposed.");
+        kk4.i("capturer is disposed.");
     }
 
     private void createVirtualDisplay() {
@@ -65,7 +65,7 @@ public class ScreenCapturerAndroid implements VideoCapturer, VideoSink {
         if (this.virtualDisplay == null) {
             return;
         }
-        ThreadUtils.invokeAtFrontUninterruptibly(this.surfaceTextureHelper.getHandler(), new ba9(this, (byte) 27));
+        ThreadUtils.invokeAtFrontUninterruptibly(this.surfaceTextureHelper.getHandler(), new v89(this, (byte) 29));
     }
 
     @Override

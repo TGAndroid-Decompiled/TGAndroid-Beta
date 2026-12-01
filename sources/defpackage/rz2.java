@@ -23,7 +23,7 @@ public final class rz2 implements BiConsumer {
                 return;
             default:
                 String str2 = (String) obj;
-                ((o7a) zy0Var).b2.addAll((List) obj2);
+                ((p7a) zy0Var).b2.addAll((List) obj2);
                 return;
         }
     }

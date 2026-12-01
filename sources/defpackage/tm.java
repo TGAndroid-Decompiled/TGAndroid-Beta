@@ -1,7 +1,7 @@
 package defpackage;
 
 import android.graphics.drawable.Animatable;
-public final class tm extends kwd {
+public final class tm extends lwd {
     public final byte a;
     public final Animatable b;
 

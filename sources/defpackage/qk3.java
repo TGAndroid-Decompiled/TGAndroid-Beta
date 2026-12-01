@@ -21,7 +21,7 @@ public final class qk3 implements Runnable {
                 yk3 yk3Var = rk3Var.u0;
                 Context context = rk3Var.getContext();
                 i = ((e) yk3Var).currentAccount;
-                yk3Var.showDialog(new p76(3, i, null, context, yk3Var));
+                yk3Var.showDialog(new o76(3, i, null, context, yk3Var));
                 return;
             default:
                 yk3 yk3Var2 = rk3Var.u0;

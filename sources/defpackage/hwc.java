@@ -2,34 +2,111 @@ package defpackage;
 
 import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.Path;
-import android.widget.FrameLayout;
-public final class hwc extends FrameLayout {
-    private final Path a;
+import android.graphics.Color;
+import android.graphics.LinearGradient;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.graphics.Shader;
+import android.view.View;
+public final class hwc extends View {
+    public boolean a;
+    public final jwc b;
 
-    public hwc(Context context) {
+    public hwc(jwc jwcVar, Context context) {
         super(context);
-        this.a = new Path();
-        setClipChildren(false);
-        setClipToPadding(false);
+        this.b = jwcVar;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
+    public final void onDraw(Canvas canvas) {
+        float f;
+        float f2;
+        float f3;
+        boolean z;
+        super.onDraw(canvas);
         int save = canvas.save();
-        canvas.clipPath(this.a);
-        super.dispatchDraw(canvas);
+        float f4 = 336.0f;
+        float f5 = 205.0f;
+        canvas.scale(getWidth() / 336.0f, getHeight() / 205.0f);
+        jwc jwcVar = this.b;
+        fwc fwcVar = jwcVar.b;
+        int i = 0;
+        if (fwcVar != null) {
+            if (!jwcVar.a && this.a) {
+                z = true;
+            } else {
+                z = false;
+            }
+            fwcVar.g(canvas, z);
+        }
+        fwc fwcVar2 = jwcVar.b;
+        if (fwcVar2 != null && !jwcVar.a) {
+            fwcVar2.f(canvas);
+        }
+        fwc fwcVar3 = jwcVar.b;
+        if (fwcVar3 != null) {
+            RectF rectF = fwcVar3.g;
+            Paint paint = fwcVar3.d;
+            double radians = Math.toRadians((fwcVar3.T * 3.6d) - (fwcVar3.S * 3.2d)) - 2.0420352248333655d;
+            float cos = (float) Math.cos(radians);
+            float sin = (float) Math.sin(radians);
+            float abs = ((Math.abs(sin) * 205.0f) + (Math.abs(cos) * 336.0f)) * 0.5f;
+            while (true) {
+                float f6 = 0.8f;
+                if (i >= 3) {
+                    break;
+                }
+                if (i == 0) {
+                    f6 = 0.66f;
+                } else if (i != 1) {
+                    f6 = 0.92f;
+                }
+                if (i == 0) {
+                    f = 0.4f;
+                } else if (i == 1) {
+                    f = 0.24f;
+                } else {
+                    f = 0.1f;
+                }
+                float f7 = f4;
+                float f8 = f5;
+                int rgb = Color.rgb(Math.round(Color.red(fwcVar3.g0) * f6), Math.round(Color.green(fwcVar3.g0) * f6), Math.round(Color.blue(fwcVar3.g0) * f6));
+                int f9 = yn2.f(0.45f, fwcVar3.g0, fwcVar3.h0);
+                int f10 = yn2.f(f, fwcVar3.h0, -1);
+                float f11 = cos * abs;
+                float f12 = sin * abs;
+                paint.setShader(new LinearGradient(168.0f - f11, 102.5f - f12, f11 + 168.0f, f12 + 102.5f, new int[]{rgb, rgb, f9, f10, f10}, new float[]{0.0f, 0.32f, 0.53f, 0.76f, 1.0f}, Shader.TileMode.CLAMP));
+                if (i == 0) {
+                    f2 = 0.3f;
+                } else if (i == 1) {
+                    f2 = 0.88f;
+                } else {
+                    f2 = 1.47f;
+                }
+                if (i == 0) {
+                    f3 = 0.6f;
+                } else if (i == 1) {
+                    f3 = 1.0f;
+                } else {
+                    f3 = 0.43f;
+                }
+                paint.setStrokeWidth(f3);
+                rectF.set(f2, f2, f7 - f2, f8 - f2);
+                float f13 = 25.2f - f2;
+                canvas.drawRoundRect(rectF, f13, f13, paint);
+                i++;
+                f4 = f7;
+                f5 = f8;
+            }
+            float c = fwc.c(((float) Math.sin(Math.toRadians(fwcVar3.T))) * 1.7f);
+            float c2 = fwc.c((-((float) Math.sin(Math.toRadians(fwcVar3.T)))) * 1.7f);
+            int f14 = yn2.f(0.38f, fwcVar3.h0, -1);
+            paint.setShader(new LinearGradient(0.0f, 102.5f, 336.0f, 102.5f, new int[]{fwc.a(c2 * 0.8f, f14), fwc.a(c2 * 0.38f, f14), fwc.a(0.0f, f14), fwc.a(0.0f, f14), fwc.a(0.38f * c, f14), fwc.a(c * 0.8f, f14)}, new float[]{0.0f, 0.15f, 0.34f, 0.66f, 0.85f, 1.0f}, Shader.TileMode.CLAMP));
+            paint.setStrokeWidth(1.05f);
+            rectF.set(0.95f, 0.95f, 335.05f, 204.05f);
+            canvas.drawRoundRect(rectF, 24.25f, 24.25f, paint);
+            paint.setShader(null);
+        }
         canvas.restoreToCount(save);
-    }
-
-    @Override
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        super.onSizeChanged(i, i2, i3, i4);
-        Path path = this.a;
-        float paddingLeft = (i - getPaddingLeft()) - getPaddingRight();
-        float paddingTop = (i2 - getPaddingTop()) - getPaddingBottom();
-        path.rewind();
-        path.addRoundRect(0.0f, 0.0f, paddingLeft, paddingTop, (paddingLeft * 0.15f) / 2.0f, (0.15f * paddingTop) / 1.212122f, Path.Direction.CW);
-        this.a.offset(getPaddingLeft(), getPaddingTop());
     }
 }

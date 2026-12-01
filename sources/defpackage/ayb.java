@@ -1,174 +1,200 @@
 package defpackage;
 
-import android.content.SharedPreferences;
+import android.content.Context;
 import android.text.TextUtils;
-import j$.time.Instant;
-import j$.time.ZoneId;
-import j$.time.format.TextStyle;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+import android.widget.TextView;
 import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.SerializedData;
 import org.telegram.tgnet.TLRPC;
-public final class ayb {
-    public static volatile ayb[] e = new ayb[4];
-    public static final Object[] f = new Object[4];
-    public final int a;
-    public boolean b;
-    public boolean c;
-    public final ArrayList d = new ArrayList();
+import org.telegram.ui.ActionBar.e;
+public final class ayb extends e implements kr7 {
+    public vec a;
+    public LinearLayout b;
+    public z55 c;
+    public boolean d;
+    public String e;
+    public String f;
+    public boolean h;
+    public String n;
 
-    static {
-        for (int i = 0; i < 4; i++) {
-            f[i] = new Object();
+    public final void Z(ArrayList arrayList, qec qecVar) {
+        boolean z;
+        boolean z2;
+        if (this.d && !TextUtils.isEmpty(this.e)) {
+            z = true;
+        } else {
+            z = false;
         }
-    }
-
-    public ayb(int i) {
-        this.a = i;
-    }
-
-    public static ayb b(int i) {
-        ayb aybVar;
-        ayb aybVar2 = e[i];
-        if (aybVar2 == null) {
-            synchronized (f[i]) {
-                aybVar = e[i];
-                if (aybVar == null) {
-                    ayb[] aybVarArr = e;
-                    ayb aybVar3 = new ayb(i);
-                    aybVarArr[i] = aybVar3;
-                    aybVar = aybVar3;
-                }
+        cyb b = cyb.b(this.currentAccount);
+        ArrayList arrayList2 = b.d;
+        if (!z) {
+            qecVar.V();
+            String M0 = ue6.M0(2131743763, null);
+            hdc hdcVar = new hdc(9);
+            hdcVar.d = -1;
+            hdcVar.m = M0;
+            hdcVar.M(this.h);
+            arrayList.add(hdcVar);
+            qecVar.U();
+            arrayList.add(hdc.D(ue6.a0(null, null, 2131743762, b.d(this.n, true))));
+        }
+        qecVar.V();
+        if (!z) {
+            pp1.o(2131743761, null, arrayList);
+        }
+        boolean z3 = true;
+        int i = 0;
+        while (true) {
+            b.g();
+            if (i >= arrayList2.size()) {
+                break;
             }
-            return aybVar;
-        }
-        return aybVar2;
-    }
-
-    public static String e(TLRPC.TL_timezone tL_timezone, boolean z) {
-        if (tL_timezone == null) {
-            return null;
-        }
-        String str = tL_timezone.name;
-        if (z) {
-            return str + ", " + f(tL_timezone);
-        }
-        return str;
-    }
-
-    public static String f(TLRPC.TL_timezone tL_timezone) {
-        String str;
-        String str2;
-        int i = tL_timezone.utc_offset;
-        if (i == 0) {
-            return "GMT";
-        }
-        if (i < 0) {
-            str = "-";
-        } else {
-            str = "+";
-        }
-        String concat = "GMT".concat(str);
-        int abs = Math.abs(tL_timezone.utc_offset) / 60;
-        int i2 = abs / 60;
-        int i3 = abs % 60;
-        StringBuilder sb = new StringBuilder(concat);
-        String str3 = "";
-        if (i2 >= 10) {
-            str2 = "";
-        } else {
-            str2 = "0";
-        }
-        sb.append(str2);
-        sb.append(i2);
-        StringBuilder sb2 = new StringBuilder(sb.toString().concat(":"));
-        if (i3 < 10) {
-            str3 = "0";
-        }
-        sb2.append(str3);
-        sb2.append(i3);
-        return sb2.toString();
-    }
-
-    public final TLRPC.TL_timezone a(String str) {
-        if (str != null) {
-            g();
-            int i = 0;
-            while (true) {
-                ArrayList arrayList = this.d;
-                if (i < arrayList.size()) {
-                    TLRPC.TL_timezone tL_timezone = (TLRPC.TL_timezone) arrayList.get(i);
-                    if (TextUtils.equals(tL_timezone.id, str)) {
-                        return tL_timezone;
-                    }
-                    i++;
+            b.g();
+            TLRPC.TL_timezone tL_timezone = (TLRPC.TL_timezone) arrayList2.get(i);
+            CharSequence e = cyb.e(tL_timezone, false);
+            if (z) {
+                String replace = gl.J3(tL_timezone.name).toLowerCase().replace("/", " ");
+                String lowerCase = gl.J3(this.e).toLowerCase();
+                if (nm9.s(" ", lowerCase, replace) || replace.startsWith(lowerCase)) {
+                    e = gl.v1(e, this.e, this.resourceProvider);
                 } else {
-                    return null;
+                    i++;
                 }
             }
+            String f = cyb.f(tL_timezone);
+            hdc hdcVar2 = new hdc(10);
+            hdcVar2.d = i;
+            hdcVar2.m = e;
+            hdcVar2.o = f;
+            hdcVar2.M(TextUtils.equals(tL_timezone.id, this.n));
+            if (this.h && !z) {
+                z2 = false;
+            } else {
+                z2 = true;
+            }
+            hdcVar2.g = z2;
+            arrayList.add(hdcVar2);
+            z3 = false;
+            i++;
+        }
+        qecVar.U();
+        if (z3) {
+            arrayList.add(hdc.m(this.b));
         } else {
-            return null;
+            arrayList.add(hdc.D(null));
         }
     }
 
-    public final java.lang.String c() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ayb.c():java.lang.String");
+    public final void a0(hdc hdcVar, View view) {
+        if (hdcVar.d == -1) {
+            boolean z = this.h;
+            this.h = !z;
+            if (!z) {
+                String str = this.f;
+                this.n = str;
+                z55 z55Var = this.c;
+                if (z55Var != null) {
+                    z55Var.a(str);
+                }
+            }
+            ((bqb) view).setChecked(this.h);
+            this.a.g3.O(true);
+        } else if (view.isEnabled()) {
+            cyb b = cyb.b(this.currentAccount);
+            ArrayList arrayList = b.d;
+            int i = hdcVar.d;
+            if (i >= 0) {
+                b.g();
+                if (i < arrayList.size()) {
+                    b.g();
+                    this.h = false;
+                    String str2 = ((TLRPC.TL_timezone) arrayList.get(hdcVar.d)).id;
+                    this.n = str2;
+                    z55 z55Var2 = this.c;
+                    if (z55Var2 != null) {
+                        z55Var2.a(str2);
+                    }
+                    if (this.d) {
+                        this.simpleActionBar.x(true);
+                    }
+                    this.a.g3.O(true);
+                }
+            }
+        }
     }
 
-    public final String d(String str, boolean z) {
-        String str2;
-        TLRPC.TL_timezone a = a(str);
-        if (a != null) {
-            return e(a, z);
-        }
-        ZoneId of = ZoneId.of(str);
-        String str3 = "";
-        if (of == null) {
-            return "";
-        }
-        if (z) {
-            String displayName = of.getRules().getOffset(Instant.now()).getDisplayName(TextStyle.FULL, ve6.D0().y);
-            str2 = "GMT";
-            if (displayName.length() != 1 || displayName.charAt(0) != 'Z') {
-                str2 = "GMT".concat(displayName);
-            }
-        } else {
-            str2 = null;
-        }
-        StringBuilder sb = new StringBuilder();
-        sb.append(of.getId().replace("/", ", ").replace("_", " "));
-        if (str2 != null) {
-            str3 = ", ".concat(str2);
-        }
-        sb.append(str3);
-        return sb.toString();
+    @Override
+    public final View createView(Context context) {
+        setHasOwnBackground(true);
+        this.simpleActionBar.setBackButtonImage(2131231246);
+        this.simpleActionBar.setTitle(ue6.M0(2131743759, null));
+        this.simpleActionBar.setActionBarMenuOnItemClick(new ms8(this, (byte) 20));
+        sqa a = this.simpleActionBar.F().a(1, 2131232506);
+        a.N();
+        a.E0 = new b20(this, (byte) 23);
+        a.setSearchFieldHint(ue6.M0(2131745554, null));
+        FrameLayout frameLayout = new FrameLayout(context);
+        vec vecVar = new vec(this, new h9b(this, (byte) 7), new ioa(this, (byte) 29), null);
+        this.a = vecVar;
+        vecVar.x1();
+        this.a.setSectionsDrawBackground(true);
+        frameLayout.addView(this.a, vxe.c(-1.0f, -1));
+        this.a.setOnScrollListener(new x5b(this, (byte) 4));
+        LinearLayout linearLayout = new LinearLayout(context);
+        this.b = linearLayout;
+        linearLayout.setOrientation(1);
+        this.b.setMinimumHeight(gl.M(500.0f));
+        ne0 ne0Var = new ne0(context);
+        ne0Var.getImageReceiver().A1 = false;
+        nv6.d0(this.currentAccount).f2(ne0Var, "RestrictedEmoji", "🌖", "130_130");
+        this.b.addView(ne0Var, vxe.t(130, 130, 49, 0, 42, 0, 12));
+        TextView textView = new TextView(context);
+        textView.setText(ue6.M0(2131743760, null));
+        cub.X(textView, etb.y6, this.resourceProvider);
+        textView.setTextSize(1, 15.0f);
+        this.b.addView(textView, vxe.t(-2, -2, 49, 0, 0, 0, 0));
+        this.fragmentView = frameLayout;
+        return frameLayout;
     }
 
-    public final void g() {
-        if (!this.b && !this.c) {
-            this.b = true;
-            int i = this.a;
-            SharedPreferences sharedPreferences = fg7.s1(i).Y3;
-            TLRPC.help_timezonesList help_timezoneslist = null;
-            String string = sharedPreferences.getString("timezones", null);
-            int i2 = 0;
-            if (string != null) {
-                SerializedData serializedData = new SerializedData(Utilities.v(string));
-                help_timezoneslist = TLRPC.help_timezonesList.TLdeserialize(serializedData, serializedData.readInt32(false), false);
-            }
-            ArrayList arrayList = this.d;
-            arrayList.clear();
-            if (help_timezoneslist != null) {
-                arrayList.addAll(help_timezoneslist.timezones);
-            }
-            nr7.f(i).k(nr7.s3, new Object[0]);
-            TLRPC.TL_help_getTimezonesList tL_help_getTimezonesList = new TLRPC.TL_help_getTimezonesList();
-            if (help_timezoneslist != null) {
-                i2 = help_timezoneslist.hash;
-            }
-            tL_help_getTimezonesList.hash = i2;
-            ConnectionsManager.getInstance(i).sendRequest(tL_help_getTimezonesList, new fxa(this, sharedPreferences, (byte) 16));
+    @Override
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        vec vecVar;
+        qec qecVar;
+        if (i == or7.s3 && (vecVar = this.a) != null && (qecVar = vecVar.g3) != null) {
+            qecVar.O(true);
         }
+    }
+
+    @Override
+    public final ub9 getListViewForSimpleGlass() {
+        return this.a;
+    }
+
+    @Override
+    public final boolean isSupportEdgeToEdge() {
+        return true;
+    }
+
+    @Override
+    public final boolean onFragmentCreate() {
+        String c = cyb.b(this.currentAccount).c();
+        this.f = c;
+        this.h = TextUtils.equals(c, this.n);
+        getNotificationCenter().b(this, or7.s3);
+        return super.onFragmentCreate();
+    }
+
+    @Override
+    public final void onFragmentDestroy() {
+        getNotificationCenter().n(this, or7.s3);
+        super.onFragmentDestroy();
+    }
+
+    @Override
+    public final boolean useSimpleActionBar() {
+        return true;
     }
 }

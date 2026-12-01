@@ -42,11 +42,11 @@ public final class nj {
     public static nj k(double d, oj ojVar) {
         oj ojVar2 = oj.b;
         if (ojVar == ojVar2) {
-            return new nj((long) ((d / fg7.s1(bgc.t0).l4.k.i) * 1.0E9d), ojVar2).o(2);
+            return new nj((long) ((d / fg7.s1(dgc.t0).l4.k.i) * 1.0E9d), ojVar2).o(2);
         }
         oj ojVar3 = oj.a;
         if (ojVar == ojVar3) {
-            return new nj((long) (((d * 100000.0d) / fg7.s1(bgc.t0).l4.A3.i) * 1.0E9d), ojVar3).o(0);
+            return new nj((long) (((d * 100000.0d) / fg7.s1(dgc.t0).l4.A3.i) * 1.0E9d), ojVar3).o(0);
         }
         return h(0L, ojVar);
     }
@@ -89,7 +89,7 @@ public final class nj {
     }
 
     public final String d() {
-        StringBuilder sb = new StringBuilder(ve6.E(a(), ','));
+        StringBuilder sb = new StringBuilder(ue6.E(a(), ','));
         long j = this.b % 1000000000;
         if (j == 0) {
             return sb.toString();
@@ -129,10 +129,10 @@ public final class nj {
     public final double f() {
         oj ojVar = this.a;
         if (ojVar == oj.a) {
-            return ((c() / 1000.0d) * fg7.s1(bgc.t0).l4.A3.i) / 100.0d;
+            return ((c() / 1000.0d) * fg7.s1(dgc.t0).l4.A3.i) / 100.0d;
         }
         if (ojVar == oj.b) {
-            return c() * fg7.s1(bgc.t0).l4.k.i;
+            return c() * fg7.s1(dgc.t0).l4.k.i;
         }
         return 0.0d;
     }
@@ -144,20 +144,20 @@ public final class nj {
             int ordinal = ojVar.ordinal();
             if (ordinal != 0) {
                 if (ordinal == 1) {
-                    return ve6.H(' ', "TonCount", (int) a());
+                    return ue6.H(' ', "TonCount", (int) a());
                 }
                 return "";
             }
-            return ve6.H(' ', "StarsCount", (int) a());
+            return ue6.H(' ', "StarsCount", (int) a());
         }
         int ordinal2 = ojVar.ordinal();
         if (ordinal2 != 0) {
             if (ordinal2 != 1) {
                 return "";
             }
-            return ve6.a0(null, null, 2131743695, b());
+            return ue6.a0(null, null, 2131743693, b());
         }
-        return ve6.a0(null, null, 2131744762, b());
+        return ue6.a0(null, null, 2131744760, b());
     }
 
     public final boolean l() {

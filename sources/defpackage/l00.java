@@ -1,7 +1,7 @@
 package defpackage;
 
 import android.content.Context;
-public final class l00 implements okb {
+public final class l00 implements pkb {
     public final byte a;
     public final Context b;
 
@@ -24,7 +24,7 @@ public final class l00 implements okb {
             case 3:
                 return new pd3(context, new jc3());
             case 4:
-                return new se3(context, new wff((byte) 13));
+                return new se3(context, new xff((byte) 13));
             default:
                 return rb3.d(context);
         }

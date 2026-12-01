@@ -1,57 +1,30 @@
 package defpackage;
-public abstract class zdf {
-    public static String a(ate ateVar) {
-        StringBuilder sb = new StringBuilder(ateVar.i());
-        for (int i = 0; i < ateVar.i(); i++) {
-            byte h = ateVar.h(i);
-            if (h != 34) {
-                if (h != 39) {
-                    if (h != 92) {
-                        switch (h) {
-                            case 7:
-                                sb.append("\\a");
-                                continue;
-                            case 8:
-                                sb.append("\\b");
-                                continue;
-                            case 9:
-                                sb.append("\\t");
-                                continue;
-                            case 10:
-                                sb.append("\\n");
-                                continue;
-                            case 11:
-                                sb.append("\\v");
-                                continue;
-                            case 12:
-                                sb.append("\\f");
-                                continue;
-                            case 13:
-                                sb.append("\\r");
-                                continue;
-                            default:
-                                if (h >= 32 && h <= 126) {
-                                    sb.append((char) h);
-                                    continue;
-                                } else {
-                                    sb.append('\\');
-                                    sb.append((char) (((h >>> 6) & 3) + 48));
-                                    sb.append((char) (((h >>> 3) & 7) + 48));
-                                    sb.append((char) ((h & 7) + 48));
-                                    break;
-                                }
-                                break;
-                        }
-                    } else {
-                        sb.append("\\\\");
-                    }
-                } else {
-                    sb.append("\\'");
-                }
-            } else {
-                sb.append("\\\"");
-            }
+
+import java.util.Arrays;
+public final class zdf {
+    public final wdf a;
+    public final Integer b;
+
+    public zdf(qob qobVar) {
+        this.a = (wdf) qobVar.b;
+        this.b = (Integer) qobVar.c;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
-        return sb.toString();
+        if (!(obj instanceof zdf)) {
+            return false;
+        }
+        zdf zdfVar = (zdf) obj;
+        if (s0f.a(this.a, zdfVar.a) && s0f.a(this.b, zdfVar.b) && s0f.a(null, null) && s0f.a(null, null)) {
+            return true;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b, null, null});
     }
 }

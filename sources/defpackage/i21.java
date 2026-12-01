@@ -1,5 +1,5 @@
 package defpackage;
-public final class i21 implements zt3 {
+public final class i21 implements yt3 {
     public final byte a;
     public final l21 b;
     public final su2 c;
@@ -11,7 +11,7 @@ public final class i21 implements zt3 {
     }
 
     @Override
-    public final void a(tua tuaVar, float f, float f2) {
+    public final void a(uua uuaVar, float f, float f2) {
         byte b = this.a;
         l21 l21Var = this.b;
         su2 su2Var = this.c;

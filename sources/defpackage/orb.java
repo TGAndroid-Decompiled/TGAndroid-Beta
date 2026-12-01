@@ -1,19 +1,8 @@
 package defpackage;
 
-import android.graphics.Rect;
 import android.text.Layout;
-public interface orb {
-    Layout a();
-
-    Rect c();
-
-    CharSequence getPrefix();
-
-    int getRow();
+public interface orb extends nrb {
+    Layout getStaticTextLayout();
 
     CharSequence getText();
-
-    int getX();
-
-    int getY();
 }

@@ -1,17 +1,29 @@
 package defpackage;
-public final class yfe implements gv7 {
-    public static final yfe a = new Object();
 
-    static {
-        nsb.z(nsb.p(tid.class, nsb.t(nsb.p(tid.class, new mhd(1)), 2)));
+import java.util.AbstractMap;
+public final class yfe extends eee {
+    public final ege r;
+
+    public yfe(ege egeVar) {
+        super((byte) 5);
+        this.r = egeVar;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            hv7 hv7Var = (hv7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final Object get(int i) {
+        ege egeVar = this.r;
+        dcf.a(i, egeVar.x);
+        Object[] objArr = egeVar.w;
+        int i2 = i << 1;
+        Object obj = objArr[i2];
+        obj.getClass();
+        Object obj2 = objArr[i2 + 1];
+        obj2.getClass();
+        return new AbstractMap.SimpleImmutableEntry(obj, obj2);
+    }
+
+    @Override
+    public final int size() {
+        return this.r.x;
     }
 }

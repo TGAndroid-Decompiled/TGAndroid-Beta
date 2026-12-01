@@ -12,7 +12,7 @@ import android.widget.FrameLayout;
 import java.util.ArrayList;
 import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
-public final class rk3 extends vra {
+public final class rk3 extends wra {
     public final Paint m0;
     public int n0;
     public int o0;
@@ -28,7 +28,7 @@ public final class rk3 extends vra {
         this.u0 = yk3Var;
         this.m0 = new Paint(1);
         this.r0 = new Rect();
-        this.t0 = new fk2(new m25(this));
+        this.t0 = new fk2(new l25(this));
     }
 
     @Override
@@ -39,14 +39,14 @@ public final class rk3 extends vra {
     @Override
     public final void J(Canvas canvas, ArrayList arrayList) {
         fk3 fk3Var;
-        tb9 m;
+        ub9 m;
         yk3 yk3Var = this.u0;
         if (yk3Var.s3 && (fk3Var = yk3Var.D0) != null && fk3Var.getVisibility() == 0) {
             fk3 fk3Var2 = yk3Var.D0;
             View[] viewArr = fk3Var2.e;
             for (int i = 0; i < viewArr.length; i++) {
                 View view = viewArr[i];
-                if (view != null && view.getVisibility() == 0 && (m = xnc.m(viewArr[i])) != null) {
+                if (view != null && view.getVisibility() == 0 && (m = boc.m(viewArr[i])) != null) {
                     for (int i2 = 0; i2 < m.getChildCount(); i2++) {
                         View childAt = m.getChildAt(i2);
                         if (childAt.getY() < gl.M(100.0f) + gl.M(203.0f)) {
@@ -63,10 +63,10 @@ public final class rk3 extends vra {
 
     @Override
     public final void K() {
-        k15 k15Var;
+        j15 j15Var;
         super.K();
-        k15Var = ((e) this.u0).glassEngine;
-        k15Var.g();
+        j15Var = ((e) this.u0).glassEngine;
+        j15Var.g();
     }
 
     @Override
@@ -91,9 +91,9 @@ public final class rk3 extends vra {
             f = 0.0f;
         }
         if (yk3Var.L) {
-            height = of4.A(1.0f, yk3Var.w3, (1.0f - f) * (1.0f - yk3Var.z1) * gl.M(81.0f), height);
+            height = nf4.A(1.0f, yk3Var.w3, (1.0f - f) * (1.0f - yk3Var.z1) * gl.M(81.0f), height);
         }
-        return (int) of4.A(1.0f, f, (1.0f - yk3Var.z1) * (1.0f - yk3Var.w3) * gl.M(48.0f), height + yk3Var.U);
+        return (int) nf4.A(1.0f, f, (1.0f - yk3Var.z1) * (1.0f - yk3Var.w3) * gl.M(48.0f), height + yk3Var.U);
     }
 
     public final int Z() {
@@ -106,7 +106,7 @@ public final class rk3 extends vra {
         } else {
             f = 0.0f;
         }
-        return (int) of4.A(1.0f, yk3Var.z1, of4.z(1.0f, f, 1.0f - yk3Var.w3, f2), -getY());
+        return (int) nf4.A(1.0f, yk3Var.z1, nf4.z(1.0f, f, 1.0f - yk3Var.w3, f2), -getY());
     }
 
     public final boolean a0(MotionEvent motionEvent, boolean z) {
@@ -136,8 +136,8 @@ public final class rk3 extends vra {
         xk3Var.h = i3;
         xk3Var.setVisibility(0);
         yk3Var.k3 = z;
-        yk3Var.i5(false);
-        yk3Var.m5(true);
+        yk3Var.j5(false);
+        yk3Var.n5(true);
         xk3[] xk3VarArr = yk3Var.f0;
         if (z) {
             xk3VarArr[1].setTranslationX(xk3VarArr[0].getMeasuredWidth());
@@ -168,7 +168,7 @@ public final class rk3 extends vra {
         if (view == yk3Var.L0) {
             return true;
         }
-        if (vra.l0) {
+        if (wra.l0) {
             return super.drawChild(canvas, view, j);
         }
         xk3[] xk3VarArr = yk3Var.f0;
@@ -180,7 +180,7 @@ public final class rk3 extends vra {
                 if (yk3Var.e4) {
                     canvas.translate((1.0f - yk3Var.d4) * gl.M(40.0f) * (-1), 0.0f);
                 } else {
-                    float B = sw6.B(1.0f, yk3Var.d4, 0.05f, 1.0f);
+                    float B = rw6.B(1.0f, yk3Var.d4, 0.05f, 1.0f);
                     canvas.translate((1.0f - yk3Var.d4) * (-gl.M(4.0f)), 0.0f);
                     aVar2 = ((e) yk3Var).actionBar;
                     if (aVar2.getOccupyStatusBar()) {
@@ -203,7 +203,7 @@ public final class rk3 extends vra {
             if (yk3Var.e4) {
                 canvas.translate((1.0f - yk3Var.d4) * gl.M(40.0f) * (-1), 0.0f);
             } else {
-                float B2 = sw6.B(1.0f, f, 0.05f, 1.0f);
+                float B2 = rw6.B(1.0f, f, 0.05f, 1.0f);
                 canvas.translate((1.0f - yk3Var.d4) * (-gl.M(4.0f)), 0.0f);
                 canvas.scale(B2, B2, 0.0f, (-getY()) + yk3Var.O + Y());
             }
@@ -339,7 +339,7 @@ public final class rk3 extends vra {
                             yk3Var.D0.s0.setKeyboardHeight(Q);
                             int makeMeasureSpec3 = View.MeasureSpec.makeMeasureSpec(size, 1073741824);
                             int makeMeasureSpec4 = View.MeasureSpec.makeMeasureSpec(gl.M(b) + View.MeasureSpec.getSize(i2), 1073741824);
-                            yk3Var.b3(true);
+                            yk3Var.c3(true);
                             childAt.measure(makeMeasureSpec3, makeMeasureSpec4);
                             childAt.setPivotX(childAt.getMeasuredWidth() / 2.0f);
                             Rect rect = gl.Q;

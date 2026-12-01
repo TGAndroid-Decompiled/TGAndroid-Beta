@@ -1,24 +1,75 @@
 package defpackage;
 
-import android.os.Bundle;
-public final class oge extends wed {
-    public final sg0 g;
+import android.content.Context;
+import com.google.mlkit.nl.languageid.IdentifiedLanguage;
+import com.google.mlkit.nl.languageid.bundled.internal.ThickLanguageIdentifier;
+import java.util.ArrayList;
+import java.util.concurrent.atomic.AtomicReference;
+public final class oge extends ek7 {
+    public ThickLanguageIdentifier d;
+    public final Context e;
+    public final eed f;
 
-    public oge(sg0 sg0Var, int i, Bundle bundle) {
-        super(sg0Var, i, bundle);
-        this.g = sg0Var;
+    public oge(Context context, eed eedVar) {
+        this.e = context;
+        this.f = eedVar;
+        eedVar.getClass();
     }
 
     @Override
-    public final boolean a() {
-        this.g.o.a(zt2.f);
-        return true;
+    public final void b() {
+        x1f.k(Thread.currentThread().equals(((AtomicReference) this.a.d).get()));
+        if (this.d == null) {
+            this.f.getClass();
+            ThickLanguageIdentifier thickLanguageIdentifier = new ThickLanguageIdentifier(this.e);
+            this.d = thickLanguageIdentifier;
+            thickLanguageIdentifier.b();
+        }
     }
 
     @Override
-    public final void b(zt2 zt2Var) {
-        sg0 sg0Var = this.g;
-        sg0Var.o.a(zt2Var);
-        sg0Var.s(zt2Var);
+    public final void c() {
+        x1f.k(Thread.currentThread().equals(((AtomicReference) this.a.d).get()));
+        ThickLanguageIdentifier thickLanguageIdentifier = this.d;
+        if (thickLanguageIdentifier != null) {
+            thickLanguageIdentifier.c();
+            this.d = null;
+        }
+    }
+
+    public final String e(String str) {
+        String str2;
+        if (this.d == null) {
+            b();
+        }
+        if (!str.isEmpty()) {
+            ThickLanguageIdentifier thickLanguageIdentifier = this.d;
+            x1f.h(thickLanguageIdentifier);
+            ArrayList a = thickLanguageIdentifier.a(str);
+            int size = a.size();
+            int i = 0;
+            while (true) {
+                if (i < size) {
+                    Object obj = a.get(i);
+                    i++;
+                    IdentifiedLanguage identifiedLanguage = (IdentifiedLanguage) obj;
+                    if (!"unknown".equals(identifiedLanguage.a)) {
+                        str2 = identifiedLanguage.a;
+                        break;
+                    }
+                } else {
+                    str2 = "";
+                    break;
+                }
+            }
+            if (str2.isEmpty()) {
+                return "und";
+            }
+            if ("iw".equals(str2)) {
+                return "he";
+            }
+            return str2;
+        }
+        return "und";
     }
 }

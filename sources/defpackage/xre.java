@@ -1,5 +1,4 @@
 package defpackage;
-
-import android.os.IInterface;
-public interface xre extends IInterface {
+public interface xre {
+    byte[] b(int i, int i2, byte[] bArr);
 }

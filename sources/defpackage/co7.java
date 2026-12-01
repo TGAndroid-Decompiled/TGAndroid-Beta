@@ -1,7 +1,7 @@
 package defpackage;
 
 import java.io.Serializable;
-public final class co7 extends ly7 implements Serializable {
+public final class co7 extends my7 implements Serializable {
     public static final co7 b = new co7((byte) 0);
     public static final co7 c = new co7((byte) 1);
     public final byte a;
@@ -11,7 +11,7 @@ public final class co7 extends ly7 implements Serializable {
     }
 
     @Override
-    public final ly7 a() {
+    public final my7 a() {
         switch (this.a) {
             case 0:
                 return c;

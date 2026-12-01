@@ -3,7 +3,7 @@ package defpackage;
 import android.animation.ValueAnimator;
 import android.view.View;
 import androidx.recyclerview.widget.RecyclerView;
-public final class zi3 extends b86 {
+public final class zi3 extends a86 {
     public boolean I;
     public boolean J;
     public ValueAnimator K;
@@ -18,19 +18,19 @@ public final class zi3 extends b86 {
     @Override
     public final int Q0() {
         xk3 xk3Var = this.L;
-        if (xk3Var.s == 0 && this.M.x3() && xk3Var.w == 2) {
+        if (xk3Var.s == 0 && this.M.y3() && xk3Var.w == 2) {
             return 1;
         }
         return 0;
     }
 
     @Override
-    public final void a0(qi2 qi2Var, vc9 vc9Var) {
+    public final void a0(qi2 qi2Var, wc9 wc9Var) {
         boolean z = r11.a;
         try {
-            super.a0(qi2Var, vc9Var);
+            super.a0(qi2Var, wc9Var);
         } catch (IndexOutOfBoundsException e) {
-            ae4.g(e, true);
+            zd4.g(e, true);
             gl.d3(new yi3(this.L, (byte) 0));
         }
     }
@@ -70,18 +70,18 @@ public final class zi3 extends b86 {
     }
 
     @Override
-    public final int n0(int r23, defpackage.qi2 r24, defpackage.vc9 r25) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.zi3.n0(int, qi2, vc9):int");
+    public final int n0(int r23, defpackage.qi2 r24, defpackage.wc9 r25) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.zi3.n0(int, qi2, wc9):int");
     }
 
     @Override
-    public final void u0(RecyclerView recyclerView, vc9 vc9Var, int i) {
-        if (this.M.x3() && i == 1) {
-            super.u0(recyclerView, vc9Var, i);
+    public final void u0(RecyclerView recyclerView, wc9 wc9Var, int i) {
+        if (this.M.y3() && i == 1) {
+            super.u0(recyclerView, wc9Var, i);
             return;
         }
-        d86 d86Var = new d86(recyclerView.getContext(), 0);
-        d86Var.a = i;
-        v0(d86Var);
+        c86 c86Var = new c86(recyclerView.getContext(), 0);
+        c86Var.a = i;
+        v0(c86Var);
     }
 }

@@ -4,8 +4,8 @@ import android.os.Bundle;
 import android.os.Parcel;
 import android.os.Parcelable;
 public class hj9 implements Parcelable {
-    public static final Parcelable.Creator<hj9> CREATOR = new q07((byte) 18);
-    public do5 a;
+    public static final Parcelable.Creator<hj9> CREATOR = new p07((byte) 18);
+    public co5 a;
 
     @Override
     public final int describeContents() {
@@ -15,12 +15,12 @@ public class hj9 implements Parcelable {
     @Override
     public final void writeToParcel(Parcel parcel, int i) {
         synchronized (this) {
-            do5 do5Var = this.a;
-            if (do5Var == null) {
-                do5Var = new gj9(this);
-                this.a = do5Var;
+            co5 co5Var = this.a;
+            if (co5Var == null) {
+                co5Var = new gj9(this);
+                this.a = co5Var;
             }
-            parcel.writeStrongBinder(do5Var.asBinder());
+            parcel.writeStrongBinder(co5Var.asBinder());
         }
     }
 

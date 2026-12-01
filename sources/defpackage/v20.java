@@ -13,8 +13,8 @@ public final class v20 {
         this.a = i;
         this.b = i2;
         this.c = i3;
-        if (jhc.N(i3)) {
-            i4 = jhc.u(i3) * i2;
+        if (mhc.N(i3)) {
+            i4 = mhc.u(i3) * i2;
         } else {
             i4 = -1;
         }

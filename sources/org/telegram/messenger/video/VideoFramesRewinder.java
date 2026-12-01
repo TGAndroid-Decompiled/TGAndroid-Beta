@@ -32,10 +32,10 @@ public class VideoFramesRewinder {
     private AtomicBoolean stop = new AtomicBoolean(false);
     private AtomicLong until = new AtomicLong(0);
     private float lastSpeed = 1.0f;
-    private Runnable prepareRunnable = new ixb(this, (byte) 20);
+    private Runnable prepareRunnable = new hxb(this, (byte) 22);
 
     public VideoFramesRewinder() {
-        int o = vja.o();
+        int o = wja.o();
         if (o != 1) {
             if (o != 2) {
                 this.maxFramesCount = 100;
@@ -62,9 +62,9 @@ public class VideoFramesRewinder {
     }
 
     public void lambda$new$1(ArrayList arrayList, long j) {
-        ae4.b("[VideoFramesRewinder] total prepare of " + arrayList.size() + " took " + (System.currentTimeMillis() - j) + "ms");
+        zd4.b("[VideoFramesRewinder] total prepare of " + arrayList.size() + " took " + (System.currentTimeMillis() - j) + "ms");
         if (!arrayList.isEmpty()) {
-            ae4.b("[VideoFramesRewinder] prepared from " + ((Frame) arrayList.get(0)).position + "ms to " + ((Frame) arrayList.get(arrayList.size() - 1)).position + "ms (requested up to " + this.prepareToMs + "ms)");
+            zd4.b("[VideoFramesRewinder] prepared from " + ((Frame) arrayList.get(0)).position + "ms to " + ((Frame) arrayList.get(arrayList.size() - 1)).position + "ms (requested up to " + this.prepareToMs + "ms)");
         }
         this.isPreparing = false;
         Iterator<Frame> it = this.frames.iterator();
@@ -80,10 +80,10 @@ public class VideoFramesRewinder {
             }
         }
         while (!arrayList.isEmpty() && this.frames.size() < this.maxFramesCount) {
-            this.frames.add((Frame) of4.m(1, arrayList));
+            this.frames.add((Frame) nf4.m(1, arrayList));
         }
         if (arrayList.size() > 0) {
-            ae4.b("[VideoFramesRewinder] prepared " + arrayList.size() + " more frames than I could fit :(");
+            zd4.b("[VideoFramesRewinder] prepared " + arrayList.size() + " more frames than I could fit :(");
         }
         if (this.destroyAfterPrepare) {
             release();
@@ -136,7 +136,7 @@ public class VideoFramesRewinder {
                 try {
                     frame.bitmap = Bitmap.createBitmap(min, min2, Bitmap.Config.ARGB_8888);
                 } catch (OutOfMemoryError unused) {
-                    ae4.b("[VideoFramesRewinder] failed to create bitmap: out of memory");
+                    zd4.b("[VideoFramesRewinder] failed to create bitmap: out of memory");
                 }
             }
             while (true) {
@@ -171,14 +171,14 @@ public class VideoFramesRewinder {
             c3 = c;
             i4 = 0;
         }
-        gl.d3(new kab(this, arrayList, currentTimeMillis, (byte) 13));
+        gl.d3(new lab(this, arrayList, currentTimeMillis, (byte) 13));
     }
 
     private void prepare(long j) {
         if (this.isPreparing) {
             return;
         }
-        ae4.b("[VideoFramesRewinder] starting preparing " + j + "ms");
+        zd4.b("[VideoFramesRewinder] starting preparing " + j + "ms");
         this.isPreparing = true;
         this.prepareToMs = j;
         this.prepareWithSpeed = this.lastSpeed;
@@ -255,7 +255,7 @@ public class VideoFramesRewinder {
             float f2 = 25.0f * f;
             if (((float) Math.abs(next.position - j)) < f2) {
                 if (this.currentFrame != next) {
-                    ae4.b("[VideoFramesRewinder] found a frame " + next.position + "ms to fit to " + j + "ms from " + this.frames.size() + " frames");
+                    zd4.b("[VideoFramesRewinder] found a frame " + next.position + "ms to fit to " + j + "ms from " + this.frames.size() + " frames");
                     this.currentFrame = next;
                     invalidate();
                     int i = 0;
@@ -265,7 +265,7 @@ public class VideoFramesRewinder {
                         i++;
                     }
                     if (i > 0) {
-                        ae4.b("[VideoFramesRewinder] also deleted " + i + " frames after this frame");
+                        zd4.b("[VideoFramesRewinder] also deleted " + i + " frames after this frame");
                     }
                 }
                 for (int size = arrayList.size() - 2; size >= 0; size--) {
@@ -280,7 +280,7 @@ public class VideoFramesRewinder {
                 return;
             }
         }
-        ae4.b("[VideoFramesRewinder] didn't find a frame, wanting to prepare " + j + "ms");
+        zd4.b("[VideoFramesRewinder] didn't find a frame, wanting to prepare " + j + "ms");
         prepare(Math.max(0L, j));
     }
 
@@ -294,7 +294,7 @@ public class VideoFramesRewinder {
             return;
         }
         this.stop.set(false);
-        this.mDecoder = AnimatedFileNative.a(file.getAbsolutePath(), this.meta, bgc.t0, 0L, null, true);
+        this.mDecoder = AnimatedFileNative.a(file.getAbsolutePath(), this.meta, dgc.t0, 0L, null, true);
     }
 
     public class Frame {

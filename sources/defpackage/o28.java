@@ -1,3 +1,5 @@
 package defpackage;
-public interface o28 {
+
+import java.util.ArrayList;
+public final class o28 extends ArrayList {
 }

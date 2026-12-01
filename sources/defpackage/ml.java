@@ -42,15 +42,15 @@ public final class ml extends ImageReceiver {
                 return super.h0(drawable, str, i, z, i2);
             case 4:
                 if (drawable != null && i != 1) {
-                    yo8.t(((ag6) ((wb0) obj).I).h.animate().alpha(1.0f).translationY(0.0f), q53.k, 250L);
+                    zo8.t(((zf6) ((wb0) obj).I).h.animate().alpha(1.0f).translationY(0.0f), q53.k, 250L);
                 }
                 return super.h0(drawable, str, i, z, i2);
             case 5:
-                xa8 xa8Var = (xa8) obj;
+                ya8 ya8Var = (ya8) obj;
                 boolean h03 = super.h0(drawable, str, i, z, i2);
-                if (i == 1 && (runnable = xa8Var.Y0) != null) {
+                if (i == 1 && (runnable = ya8Var.Y0) != null) {
                     runnable.run();
-                    xa8Var.Y0 = null;
+                    ya8Var.Y0 = null;
                 }
                 return h03;
             case 6:
@@ -78,9 +78,9 @@ public final class ml extends ImageReceiver {
                 return;
             case 7:
                 super.invalidate();
-                hyc hycVar = ((gyc) obj).d0;
-                int i = hyc.J1;
-                hycVar.h0();
+                iyc iycVar = ((hyc) obj).d0;
+                int i = iyc.J1;
+                iycVar.h0();
                 return;
             default:
                 super.invalidate();
@@ -90,7 +90,7 @@ public final class ml extends ImageReceiver {
 
     @Override
     public final void s0(int[] iArr) {
-        bm8 bm8Var;
+        cm8 cm8Var;
         switch (this.K1) {
             case 3:
                 super.s0(iArr);
@@ -102,8 +102,8 @@ public final class ml extends ImageReceiver {
                 iArr2[3] = M;
                 iArr2[2] = M;
                 ed2 ed2Var = yc2Var.x2;
-                if (ed2Var != null && (bm8Var = ed2Var.m) != null) {
-                    bm8Var.b.s0(iArr2);
+                if (ed2Var != null && (cm8Var = ed2Var.m) != null) {
+                    cm8Var.b.s0(iArr2);
                     return;
                 }
                 return;

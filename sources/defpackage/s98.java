@@ -1,40 +1,31 @@
 package defpackage;
 
+import android.content.Context;
+import android.graphics.Canvas;
 import android.graphics.Paint;
-import org.telegram.tgnet.TLRPC;
-public final class s98 implements d57 {
-    public final xa8 a;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import org.telegram.ui.ActionBar.e;
+public final class s98 extends f57 {
+    public final ya8 W;
 
-    public s98(xa8 xa8Var) {
-        this.a = xa8Var;
+    public s98(ya8 ya8Var, Context context, long j, e eVar, d73 d73Var) {
+        super(context, j, 0L, eVar, d73Var);
+        this.W = ya8Var;
     }
 
     @Override
-    public final void E0(String str) {
-        p98 p98Var = this.a.R1;
-        p98Var.a0();
-        p98Var.V0.d(str);
-    }
-
-    @Override
-    public final Paint.FontMetricsInt X() {
-        return this.a.R1.getEditField().getPaint().getFontMetricsInt();
-    }
-
-    @Override
-    public final void l0(TLRPC.TL_document tL_document, String str, Object obj) {
-        xa8 xa8Var = this.a;
-        ij.X(xa8Var.s2, xa8Var.r1, 1, new wu0(this, tL_document, str, obj, (byte) 13));
-    }
-
-    @Override
-    public final void z(TLRPC.BotInlineResult botInlineResult, boolean z, int i) {
-        xa8 xa8Var = this.a;
-        ij.X(xa8Var.s2, xa8Var.r1, 1, new b42(this, botInlineResult, z, i, (byte) 1));
-    }
-
-    @Override
-    public final void z0(int i, int i2, CharSequence charSequence, boolean z) {
-        this.a.R1.y1(i, i2, charSequence, z);
+    public final void f(Canvas canvas, Rect rect, float f) {
+        ya8 ya8Var = this.W;
+        dp dpVar = ya8Var.F1;
+        dpVar.j(getX(), -getY(), getX() + getMeasuredWidth(), (-getY()) + getMeasuredHeight());
+        RectF rectF = gl.P;
+        rectF.set(rect);
+        rectF.offset(0.0f, 0.0f);
+        canvas.drawRoundRect(rectF, f, f, (Paint) dpVar.a);
+        canvas.drawRoundRect(rectF, f, f, ya8Var.d2);
+        if (rectF.top < getMeasuredHeight() - 1) {
+            canvas.drawRect(0.0f, getMeasuredHeight(), getMeasuredWidth(), getMeasuredHeight() - 1, ya8Var.r0.e("paintDivider"));
+        }
     }
 }

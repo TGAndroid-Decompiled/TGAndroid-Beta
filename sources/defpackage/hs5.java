@@ -1,6 +1,8 @@
 package defpackage;
-public interface hs5 {
-    uq7 b();
+public final class hs5 {
+    public final gs5 a;
 
-    boolean isActive();
+    public hs5(gs5 gs5Var) {
+        this.a = gs5Var;
+    }
 }

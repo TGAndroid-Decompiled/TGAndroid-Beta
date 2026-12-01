@@ -1,27 +1,31 @@
 package defpackage;
-public final class q08 implements Runnable {
-    public final byte a;
-    public final l18 b;
-    public final iu9 c;
 
-    public q08(l18 l18Var, iu9 iu9Var, byte b) {
-        this.a = b;
-        this.b = l18Var;
-        this.c = iu9Var;
+import android.view.KeyEvent;
+import org.telegram.tgnet.TLRPC;
+public final class q08 implements k8, rhc {
+    public final m18 a;
+
+    public q08(m18 m18Var) {
+        this.a = m18Var;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        iu9 iu9Var = this.c;
-        l18 l18Var = this.b;
-        switch (b) {
-            case 0:
-                l18Var.C0(iu9Var, true);
-                return;
-            default:
-                l18Var.B0(iu9Var);
-                return;
+    public final void g(Object obj, TLRPC.Document document, Boolean bool) {
+        m18 m18Var = this.a;
+        m18Var.f2 = true;
+        e18 k0 = m18Var.k0(obj, document);
+        if (bool.booleanValue()) {
+            k0.setScale(1.5f);
+        }
+        m18Var.a0(k0);
+    }
+
+    @Override
+    public final void m(KeyEvent keyEvent) {
+        m18 m18Var;
+        m8 m8Var;
+        if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0 && (m8Var = (m18Var = this.a).x1) != null && m8Var.isShowing()) {
+            m18Var.x1.d(true);
         }
     }
 }

@@ -17,9 +17,9 @@ import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
 import org.telegram.ui.Components.UndoView;
 public final class c72 extends x12 {
     public static final HashMap k0 = new HashMap();
-    public ysb J;
+    public atb J;
     public eu K;
-    public b86 L;
+    public a86 L;
     public b72 M;
     public UndoView N;
     public TextView O;
@@ -108,7 +108,7 @@ public final class c72 extends x12 {
 
     @Override
     public final void B() {
-        sr6 sr6Var;
+        rr6 rr6Var;
         this.V = null;
         UndoView undoView = this.N;
         if (undoView != null) {
@@ -127,8 +127,8 @@ public final class c72 extends x12 {
                 Object obj2 = arrayList2.get(i2);
                 i2++;
                 z62 z62Var = (z62) obj2;
-                if (z62Var.e && (sr6Var = z62Var.b) != null) {
-                    sr6Var.R = false;
+                if (z62Var.e && (rr6Var = z62Var.b) != null) {
+                    rr6Var.R = false;
                 }
             }
         }
@@ -186,13 +186,13 @@ public final class c72 extends x12 {
         }
         int i4 = this.h0;
         if (i4 != Integer.MIN_VALUE) {
-            b86 b86Var = this.L;
+            a86 a86Var = this.L;
             if (i4 == -2147483647) {
                 min = -this.g0;
             } else {
                 min = Math.min(0, (i4 - layoutParams.topMargin) - this.g0);
             }
-            b86Var.g1(0, min);
+            a86Var.g1(0, min);
         }
         TextView textView = this.O;
         if (j22Var.l()) {
@@ -302,7 +302,7 @@ public final class c72 extends x12 {
         ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = j22Var.p1;
         if (chatAttachAlertPhotoLayout != null) {
             chatAttachAlertPhotoLayout.r1.setIcon(2131232428);
-            j22Var.p1.r1.setText(ve6.M0(2131753942, null));
+            j22Var.p1.r1.setText(ue6.M0(2131753942, null));
             j22Var.p1.r1.setRightIcon(2131232067);
         }
     }
@@ -347,10 +347,10 @@ public final class c72 extends x12 {
             return Integer.MAX_VALUE;
         }
         View childAt = euVar.getChildAt(0);
-        db9 db9Var = (db9) euVar.H(childAt);
+        eb9 eb9Var = (eb9) euVar.H(childAt);
         int top = childAt.getTop();
         int M = gl.M(8.0f);
-        if (top < gl.M(8.0f) || db9Var == null || db9Var.b() != 0) {
+        if (top < gl.M(8.0f) || eb9Var == null || eb9Var.b() != 0) {
             top = M;
         }
         euVar.setTopGlowOffset(top);

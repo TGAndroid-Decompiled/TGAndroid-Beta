@@ -11,7 +11,7 @@ public final class tq2 implements SensorEventListener {
     public float G;
     public boolean H;
     public long I;
-    public final jf6 a;
+    public final if6 a;
     public SensorManager b;
     public Sensor c;
     public Sensor d;
@@ -25,8 +25,8 @@ public final class tq2 implements SensorEventListener {
     public boolean x;
     public float y;
 
-    public tq2(jf6 jf6Var) {
-        this.a = jf6Var;
+    public tq2(if6 if6Var) {
+        this.a = if6Var;
     }
 
     public final void a(Location location) {
@@ -36,7 +36,7 @@ public final class tq2 implements SensorEventListener {
         try {
             this.y = new GeomagneticField((float) location.getLatitude(), (float) location.getLongitude(), (float) location.getAltitude(), System.currentTimeMillis()).getDeclination();
         } catch (Exception e) {
-            ae4.g(e, true);
+            zd4.g(e, true);
         }
     }
 

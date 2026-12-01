@@ -1,16 +1,21 @@
 package defpackage;
-public final class ghc {
+public final class ghc implements Runnable {
     public final byte a;
+    public final hhc b;
+    public final String c;
+    public final boolean d;
+    public final boolean e;
 
-    public ghc(byte b) {
+    public ghc(hhc hhcVar, String str, boolean z, boolean z2, byte b) {
         this.a = b;
+        this.b = hhcVar;
+        this.c = str;
+        this.d = z;
+        this.e = z2;
     }
 
-    public final java.lang.String a(int r10, int r11, byte[] r12) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ghc.a(int, int, byte[]):java.lang.String");
-    }
-
-    public final int b(java.lang.String r25, byte[] r26, int r27, int r28) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ghc.b(java.lang.String, byte[], int, int):int");
+    @Override
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ghc.run():void");
     }
 }

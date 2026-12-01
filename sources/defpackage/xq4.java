@@ -1,58 +1,43 @@
 package defpackage;
-public abstract class xq4 extends cxb {
-    public final cxb e;
+public abstract class xq4 implements c7c {
+    public final c7c a;
 
-    public xq4(cxb cxbVar) {
-        this.e = cxbVar;
+    public xq4(c7c c7cVar) {
+        this.a = c7cVar;
     }
 
     @Override
-    public final int a(boolean z) {
-        return this.e.a(z);
+    public void a(long j, int i, int i2, int i3, b7c b7cVar) {
+        this.a.a(j, i, i2, i3, b7cVar);
     }
 
     @Override
-    public int b(Object obj) {
-        return this.e.b(obj);
+    public void b(n28 n28Var, int i, int i2) {
+        this.a.b(n28Var, i, i2);
     }
 
     @Override
-    public final int c(boolean z) {
-        return this.e.c(z);
+    public int c(f83 f83Var, int i, boolean z) {
+        return this.a.c(f83Var, i, z);
     }
 
     @Override
-    public int e(int i, int i2, boolean z) {
-        return this.e.e(i, i2, z);
+    public final void d(long j) {
+        this.a.d(j);
     }
 
     @Override
-    public zwb f(int i, zwb zwbVar, boolean z) {
-        return this.e.f(i, zwbVar, z);
+    public void e(int i, n28 n28Var) {
+        this.a.e(i, n28Var);
     }
 
     @Override
-    public final int h() {
-        return this.e.h();
+    public int f(f83 f83Var, int i, boolean z) {
+        return this.a.f(f83Var, i, z);
     }
 
     @Override
-    public int k(int i, int i2, boolean z) {
-        return this.e.k(i, i2, z);
-    }
-
-    @Override
-    public Object l(int i) {
-        return this.e.l(i);
-    }
-
-    @Override
-    public bxb m(int i, bxb bxbVar, long j) {
-        return this.e.m(i, bxbVar, j);
-    }
-
-    @Override
-    public final int o() {
-        return this.e.o();
+    public void g(jq4 jq4Var) {
+        this.a.g(jq4Var);
     }
 }

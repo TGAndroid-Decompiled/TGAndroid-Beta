@@ -1,8 +1,11 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.RectF;
+import android.view.View;
 import androidx.recyclerview.widget.RecyclerView;
 public interface vpa {
-    void a(Canvas canvas, RectF rectF, RecyclerView recyclerView);
+    float b(RecyclerView recyclerView);
+
+    RecyclerView i(View view);
+
+    void p(RecyclerView recyclerView);
 }

@@ -1,7 +1,7 @@
 package defpackage;
 
-import j$.util.Objects;
-public final class a28 {
+import java.io.Serializable;
+public final class a28 implements Serializable {
     public final Object a;
     public final Object b;
 
@@ -11,14 +11,17 @@ public final class a28 {
     }
 
     public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
         if (!(obj instanceof a28)) {
             return false;
         }
         a28 a28Var = (a28) obj;
-        if (!Objects.equals(a28Var.a, this.a) || !Objects.equals(a28Var.b, this.b)) {
-            return false;
+        if (uu5.a(this.a, a28Var.a) && uu5.a(this.b, a28Var.b)) {
+            return true;
         }
-        return true;
+        return false;
     }
 
     public final int hashCode() {
@@ -30,14 +33,15 @@ public final class a28 {
         } else {
             hashCode = obj.hashCode();
         }
+        int i2 = hashCode * 31;
         Object obj2 = this.b;
         if (obj2 != null) {
             i = obj2.hashCode();
         }
-        return hashCode ^ i;
+        return i2 + i;
     }
 
     public final String toString() {
-        return "Pair{" + this.a + " " + this.b + "}";
+        return "(" + this.a + ", " + this.b + ')';
     }
 }

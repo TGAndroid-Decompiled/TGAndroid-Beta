@@ -1,28 +1,17 @@
 package defpackage;
-public final class efe extends yec {
-    public boolean b;
-    public final Object c;
+public final class efe implements hv7 {
+    public static final efe a = new Object();
 
-    public efe(Object obj) {
-        super((byte) 12);
-        this.c = obj;
+    static {
+        psb.z(psb.q(rsd.class, new lqd(1)));
     }
 
     @Override
-    public final boolean hasNext() {
-        if (!this.b) {
-            return true;
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            iv7 iv7Var = (iv7) obj2;
+            throw null;
         }
-        return false;
-    }
-
-    @Override
-    public final Object next() {
-        if (!this.b) {
-            this.b = true;
-            return this.c;
-        }
-        b95.m();
-        return null;
+        throw new ClassCastException();
     }
 }

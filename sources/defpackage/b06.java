@@ -1,8 +1,13 @@
 package defpackage;
 
-import java.lang.annotation.Retention;
-import java.lang.annotation.RetentionPolicy;
-@Retention(RetentionPolicy.RUNTIME)
-public @interface b06 {
-    String[] names();
+import java.util.regex.Pattern;
+public abstract class b06 {
+    static {
+        Pattern.compile("\\\\.");
+        Pattern.compile("[\\\\\"/\b\f\n\r\t]");
+    }
+
+    public static boolean a(java.lang.Object r4, java.lang.Object r5) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.b06.a(java.lang.Object, java.lang.Object):boolean");
+    }
 }

@@ -1,26 +1,14 @@
 package defpackage;
+public abstract class fpd {
+    public static final Class a;
 
-import java.io.Serializable;
-import java.util.Arrays;
-public final class fpd implements Serializable {
-    public final Object a;
-
-    public fpd(Object obj) {
-        this.a = obj;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj instanceof fpd) {
-            return uaf.a(this.a, ((fpd) obj).a);
+    static {
+        Class<?> cls;
+        try {
+            cls = Class.forName("com.google.protobuf.ExtensionRegistry");
+        } catch (ClassNotFoundException unused) {
+            cls = null;
         }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a});
-    }
-
-    public final String toString() {
-        return sw6.o("Suppliers.ofInstance(", this.a.toString(), ")");
+        a = cls;
     }
 }

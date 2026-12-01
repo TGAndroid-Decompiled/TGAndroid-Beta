@@ -1,110 +1,95 @@
 package defpackage;
 
-import j$.time.LocalDate;
-import j$.time.Period;
-import java.util.ArrayList;
-import java.util.HashSet;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-public final class cx8 {
-    public final int a;
-    public boolean b;
-    public ex8 c;
-    public final boolean[] g;
-    public boolean i;
-    public final ArrayList d = new ArrayList();
-    public final ArrayList e = new ArrayList();
-    public final ArrayList f = new ArrayList();
-    public final ArrayList h = new ArrayList();
-    public final ArrayList j = new ArrayList();
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.drawable.Drawable;
+import java.math.BigDecimal;
+import java.text.DecimalFormat;
+import java.text.DecimalFormatSymbols;
+import java.util.Locale;
+import org.telegram.ui.Wallet.c;
+public final class cx8 extends mz8 {
+    public final Drawable R;
+    public final Drawable S;
+    public final upb T;
+    public upb U;
+    public final Paint V;
+    private final Path W;
+    public float a0;
+    public final DecimalFormat b0;
 
-    public cx8(int i, int i2) {
-        boolean[] zArr = new boolean[2];
-        this.g = zArr;
-        this.a = i2;
-        if (i2 <= 0) {
-            zArr[0] = true;
+    public cx8(Context context) {
+        super(context);
+        Paint paint = new Paint(1);
+        this.V = paint;
+        Path path = new Path();
+        this.W = path;
+        this.b0 = new DecimalFormat("#,##0.#########", new DecimalFormatSymbols(Locale.US));
+        this.R = m00.e(context, 2131232600);
+        this.S = m00.e(context, 2131232601);
+        this.T = new upb(ue6.M0(2131744802, null).concat(":"), 11.0f, null);
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        paint.setStrokeJoin(Paint.Join.ROUND);
+        paint.setStrokeWidth(gl.O(1.16f));
+        path.moveTo(0.0f, -gl.O(3.33f));
+        path.lineTo(gl.O(3.16f), 0.0f);
+        path.lineTo(0.0f, gl.O(3.33f));
+        setBalance(0L);
+    }
+
+    @Override
+    public final void b(Canvas canvas, float f) {
+        Drawable drawable;
+        float height = getHeight() / 2.0f;
+        canvas.translate(0.0f, (-gl.M(20.0f)) * this.a0);
+        float f2 = f * 0.85f;
+        this.T.c(0.0f, height, f2, this.F, canvas);
+        canvas.translate(this.T.j() + gl.M(4.0f), 0.0f);
+        if (!this.G && this.H < 0.8f) {
+            drawable = this.R;
         } else {
-            ArrayList arrayList = new ArrayList();
-            HashSet hashSet = new HashSet();
-            String valueOf = String.valueOf(i2);
-            for (int i3 = 0; i3 < valueOf.length(); i3++) {
-                int charAt = valueOf.charAt(i3) - '0';
-                if (charAt >= 0 && charAt <= 9) {
-                    arrayList.add(Integer.valueOf(charAt));
-                    hashSet.add(Integer.valueOf(charAt));
-                }
-            }
-            TLRPC.TL_inputStickerSetShortName tL_inputStickerSetShortName = new TLRPC.TL_inputStickerSetShortName();
-            String[] strArr = fx8.s;
-            tL_inputStickerSetShortName.short_name = "FestiveFontEmoji";
-            ov6.d0(i).m0(tL_inputStickerSetShortName, 0, false, false, new lq7(this, hashSet, arrayList, (byte) 5));
+            drawable = this.S;
         }
-        String str = fx8.s[Utilities.b.nextInt(3)];
-        TLRPC.TL_inputStickerSetShortName tL_inputStickerSetShortName2 = new TLRPC.TL_inputStickerSetShortName();
-        tL_inputStickerSetShortName2.short_name = "EmojiAnimations";
-        ov6.d0(i).m0(tL_inputStickerSetShortName2, 0, false, false, new a65(this, str, (byte) 23));
+        int M = gl.M(13.0f);
+        int i = ((int) height) - (M / 2);
+        drawable.setBounds(0, i, M, i + M);
+        drawable.setAlpha((int) (255.0f * f));
+        drawable.draw(canvas);
+        canvas.translate(gl.M(2.0f) + M, 0.0f);
+        this.U.c(0.0f, height, f, this.F, canvas);
+        canvas.translate(gl.O(4.8f) + this.U.j(), height);
+        int p1 = etb.p1(f2, this.F);
+        Paint paint = this.V;
+        paint.setColor(p1);
+        canvas.drawPath(this.W, paint);
     }
 
-    public static cx8 c(int i, TLRPC.UserFull userFull, cx8 cx8Var) {
-        int i2;
-        TL_account.TL_birthday tL_birthday;
-        if (mb6.e(2) && ak0.d(userFull)) {
-            if (userFull != null && (tL_birthday = userFull.birthday) != null && (tL_birthday.flags & 1) != 0) {
-                i2 = Period.between(LocalDate.of(tL_birthday.year, tL_birthday.month, tL_birthday.day), LocalDate.now()).getYears();
-            } else {
-                i2 = 0;
-            }
-            if (cx8Var != null) {
-                if (cx8Var.a == i2) {
-                    return cx8Var;
-                }
-                cx8Var.b(false);
-            }
-            return new cx8(i, i2);
-        } else if (cx8Var != null) {
-            cx8Var.b(false);
-            return null;
-        } else {
-            return null;
-        }
+    @Override
+    public final float c(float f) {
+        upb upbVar = this.T;
+        upbVar.p = -1.0f;
+        this.U.p = -1.0f;
+        float max = Math.max(0.0f, f - gl.M(43.0f));
+        upbVar.p = Math.max(0.0f, max - this.U.j());
+        this.U.p = Math.max(0.0f, max - upbVar.j());
+        return this.U.j() + upbVar.j() + gl.M(27.0f);
     }
 
-    public final void a() {
-        if (!this.b && this.f.size() >= this.e.size()) {
-            boolean[] zArr = this.g;
-            int i = 0;
-            if (zArr[0] && zArr[1]) {
-                this.b = true;
-                ArrayList arrayList = this.h;
-                int size = arrayList.size();
-                while (i < size) {
-                    Object obj = arrayList.get(i);
-                    i++;
-                    ((Runnable) obj).run();
-                }
-                arrayList.clear();
-            }
-        }
+    public void setBalance(long j) {
+        String format = this.b0.format(new BigDecimal(c.t(j, false)));
+        this.U = new upb(format, 11.0f, gl.o());
+        setContentDescription(ue6.M0(2131744802, null) + ": " + format);
+        invalidate();
     }
 
-    public final void b(boolean z) {
-        if (!z && !this.j.isEmpty()) {
-            this.i = true;
+    public void setEjectProgress(float f) {
+        if (this.a0 == f) {
             return;
         }
-        this.h.clear();
-        int i = 0;
-        while (true) {
-            ArrayList arrayList = this.e;
-            if (i < arrayList.size()) {
-                ((ex8) arrayList.get(i)).K();
-                i++;
-            } else {
-                arrayList.clear();
-                return;
-            }
-        }
+        this.a0 = f;
+        invalidate();
     }
 }

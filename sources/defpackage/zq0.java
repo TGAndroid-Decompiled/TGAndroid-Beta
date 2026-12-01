@@ -10,8 +10,8 @@ import android.widget.ScrollView;
 import java.util.ArrayList;
 import java.util.Iterator;
 import org.telegram.tgnet.TLRPC;
-public abstract class zq0 extends LinearLayout implements fs5, pf9 {
-    public final ysb a;
+public abstract class zq0 extends LinearLayout implements es5, qf9 {
+    public final atb a;
     public final FrameLayout b;
     public TLRPC.TL_replyKeyboardMarkup c;
     public wq0 d;
@@ -23,14 +23,14 @@ public abstract class zq0 extends LinearLayout implements fs5, pf9 {
     public int s;
     public final GradientDrawable w;
     public int x;
-    public final qf9 y;
+    public final rf9 y;
 
-    public zq0(Context context, ysb ysbVar) {
+    public zq0(Context context, atb atbVar) {
         super(context);
         this.n = new ArrayList();
         this.w = new GradientDrawable(GradientDrawable.Orientation.BOTTOM_TOP, null);
-        this.y = new qf9(this, q53.h, 320L);
-        this.a = ysbVar;
+        this.y = new rf9(this, q53.h, 320L);
+        this.a = atbVar;
         setOrientation(1);
         ScrollView scrollView = new ScrollView(context);
         this.r = scrollView;
@@ -56,7 +56,7 @@ public abstract class zq0 extends LinearLayout implements fs5, pf9 {
     }
 
     public final void c() {
-        gl.v3(this.r, ctb.v0(ctb.zf, this.a));
+        gl.v3(this.r, etb.v0(etb.zf, this.a));
         int i = 0;
         while (true) {
             ArrayList arrayList = this.n;
@@ -75,11 +75,11 @@ public abstract class zq0 extends LinearLayout implements fs5, pf9 {
         super.dispatchDraw(canvas);
         float R0 = gl.R0(this.s);
         if (R0 > 0.0f) {
-            int p1 = ctb.p1(R0, ctb.v0(ctb.zf, this.a));
+            int p1 = etb.p1(R0, etb.v0(etb.zf, this.a));
             int i = this.x;
             GradientDrawable gradientDrawable = this.w;
             if (i != p1) {
-                gradientDrawable.setColors(new int[]{p1, ctb.p1(0.66f, p1), yn2.o(p1, 0)});
+                gradientDrawable.setColors(new int[]{p1, etb.p1(0.66f, p1), yn2.o(p1, 0)});
                 this.x = p1;
             }
             gradientDrawable.setBounds(0, getMeasuredHeight() - this.s, getMeasuredWidth(), getMeasuredHeight());
@@ -88,7 +88,7 @@ public abstract class zq0 extends LinearLayout implements fs5, pf9 {
     }
 
     @Override
-    public final void e(qf9 qf9Var) {
+    public final void e(rf9 rf9Var) {
         Iterator it = this.y.iterator();
         while (it.hasNext()) {
             ca6 ca6Var = (ca6) it.next();
@@ -110,7 +110,7 @@ public abstract class zq0 extends LinearLayout implements fs5, pf9 {
             return this.e;
         }
         int M = gl.M(this.h) * tL_replyKeyboardMarkup.rows.size();
-        return mm9.y(4.0f, this.c.rows.size() - 1, gl.M(16.0f) + M);
+        return nm9.y(4.0f, this.c.rows.size() - 1, gl.M(16.0f) + M);
     }
 
     public void setButtons(org.telegram.tgnet.TLRPC.TL_replyKeyboardMarkup r21) {
@@ -150,10 +150,10 @@ public abstract class zq0 extends LinearLayout implements fs5, pf9 {
     }
 
     @Override
-    public final void b(float f) {
+    public final void d() {
     }
 
     @Override
-    public final void d() {
+    public final void b(float f) {
     }
 }

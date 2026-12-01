@@ -1,7 +1,7 @@
 package defpackage;
 
 import android.view.View;
-public final class hg2 implements qi7, ed, ib9, jb9 {
+public final class hg2 implements pi7, ed, jb9, kb9 {
     public final byte a;
     public final eh2 b;
 
@@ -14,10 +14,10 @@ public final class hg2 implements qi7, ed, ib9, jb9 {
     public final boolean c(int i, View view) {
         eh2 eh2Var = this.b;
         if (eh2Var.getParentActivity() != null) {
-            bc9 adapter = eh2Var.c.getAdapter();
+            cc9 adapter = eh2Var.c.getAdapter();
             ah2 ah2Var = eh2Var.a;
             if (adapter == ah2Var) {
-                return eh2Var.h0(ah2Var.E(i), false, view);
+                return eh2Var.i0(ah2Var.E(i), false, view);
             }
         }
         return false;
@@ -30,7 +30,7 @@ public final class hg2 implements qi7, ed, ib9, jb9 {
 
     @Override
     public final void h(float f, float f2, int i, View view) {
-        this.b.r0(i, view);
+        this.b.s0(i, view);
     }
 
     @Override
@@ -39,7 +39,7 @@ public final class hg2 implements qi7, ed, ib9, jb9 {
         eh2 eh2Var = this.b;
         switch (b) {
             case 1:
-                eh2Var.x0();
+                eh2Var.y0();
                 return;
             default:
                 eh2Var.finishFragment();
@@ -49,7 +49,7 @@ public final class hg2 implements qi7, ed, ib9, jb9 {
 
     @Override
     public final void run(long j) {
-        this.b.s0(j);
+        this.b.t0(j);
     }
 
     @Override

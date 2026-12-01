@@ -59,7 +59,7 @@ public final class xx {
         Drawable drawable = this.a;
         drawable.setAlpha(255);
         int i5 = this.b;
-        drawable.setBounds(0, i2 - i5, i, mm9.v(45.0f, kyVar.e, i5));
+        drawable.setBounds(0, i2 - i5, i, nm9.v(45.0f, kyVar.e, i5));
         drawable.draw(canvas);
         if (kyVar.v < 1.0f) {
             int i6 = kyVar.w;

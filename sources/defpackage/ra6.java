@@ -14,13 +14,13 @@ public final class ra6 implements AdapterView.OnItemSelectedListener {
 
     @Override
     public final void onItemSelected(AdapterView adapterView, View view, int i, long j) {
-        dt3 dt3Var;
+        ct3 ct3Var;
         byte b = this.a;
         Object obj = this.b;
         switch (b) {
             case 0:
-                if (i != -1 && (dt3Var = ((wa6) obj).c) != null) {
-                    dt3Var.setListSelectionHidden(false);
+                if (i != -1 && (ct3Var = ((wa6) obj).c) != null) {
+                    ct3Var.setListSelectionHidden(false);
                     return;
                 }
                 return;

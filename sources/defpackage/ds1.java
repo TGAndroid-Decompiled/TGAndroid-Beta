@@ -61,7 +61,7 @@ public final class ds1 extends FrameLayout {
         switch (this.a) {
             case 0:
                 super.setVisibility(i);
-                pqf pqfVar = this.b.Bd;
+                qqf qqfVar = this.b.Bd;
                 boolean z2 = false;
                 if (i == 0) {
                     z = true;
@@ -71,7 +71,7 @@ public final class ds1 extends FrameLayout {
                 if (getMeasuredWidth() > 0) {
                     z2 = true;
                 }
-                pqfVar.s(2, z, z2);
+                qqfVar.s(2, z, z2);
                 return;
             default:
                 super.setVisibility(i);

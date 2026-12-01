@@ -3,7 +3,7 @@ package defpackage;
 import android.view.View;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stars;
-public final class nh1 implements nhc {
+public final class nh1 implements qhc {
     public final ki1 a;
     public final int b;
     public final View c;
@@ -25,10 +25,10 @@ public final class nh1 implements nhc {
         int i2 = this.b;
         if (i2 == i) {
             ki1Var.n = l.longValue();
-            ki1Var.g1(true);
+            ki1Var.h1(true);
         } else if (i2 == ki1Var.d0) {
             ki1Var.x = l.longValue();
-            ki1Var.h1();
+            ki1Var.i1();
         } else if (i2 == ki1Var.g0) {
             if (l.longValue() == 0) {
                 ki1Var.E = null;
@@ -50,9 +50,9 @@ public final class nh1 implements nhc {
                 }
                 ki1Var.E = tL_emojiStatus;
             }
-            ki1Var.h1();
+            ki1Var.i1();
         }
-        ki1Var.d1(true);
+        ki1Var.e1(true);
         yh1 yh1Var = (yh1) this.c;
         long longValue = l.longValue();
         if (tL_starGiftUnique != null) {
@@ -61,6 +61,6 @@ public final class nh1 implements nhc {
             z = false;
         }
         yh1Var.c(longValue, z, true);
-        ki1Var.f1(true);
+        ki1Var.g1(true);
     }
 }

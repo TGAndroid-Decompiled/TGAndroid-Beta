@@ -36,10 +36,10 @@ public final class a91 implements RequestDelegate {
                     public final void run() {
                         switch (r8) {
                             case 0:
-                                w91Var.h0(hdVar, tLObject, hashSet, tL_inputGroupCallInviteMessage, z, tL_error);
+                                w91Var.i0(hdVar, tLObject, hashSet, tL_inputGroupCallInviteMessage, z, tL_error);
                                 return;
                             default:
-                                w91Var.g0(hdVar, tLObject, hashSet, tL_inputGroupCallInviteMessage, z, tL_error);
+                                w91Var.h0(hdVar, tLObject, hashSet, tL_inputGroupCallInviteMessage, z, tL_error);
                                 return;
                         }
                     }
@@ -56,10 +56,10 @@ public final class a91 implements RequestDelegate {
                     public final void run() {
                         switch (r8) {
                             case 0:
-                                w91Var2.h0(hdVar2, tLObject, hashSet2, tL_inputGroupCallInviteMessage2, z2, tL_error);
+                                w91Var2.i0(hdVar2, tLObject, hashSet2, tL_inputGroupCallInviteMessage2, z2, tL_error);
                                 return;
                             default:
-                                w91Var2.g0(hdVar2, tLObject, hashSet2, tL_inputGroupCallInviteMessage2, z2, tL_error);
+                                w91Var2.h0(hdVar2, tLObject, hashSet2, tL_inputGroupCallInviteMessage2, z2, tL_error);
                                 return;
                         }
                     }

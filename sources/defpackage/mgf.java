@@ -1,54 +1,30 @@
 package defpackage;
 
-import java.util.logging.Level;
-import java.util.logging.Logger;
-public abstract class mgf {
-    public static String a(String str, Object... objArr) {
-        int length;
-        int indexOf;
-        StringBuilder sb = new StringBuilder(str.length() + (objArr.length << 4));
-        int i = 0;
-        int i2 = 0;
-        while (true) {
-            length = objArr.length;
-            if (i >= length || (indexOf = str.indexOf("%s", i2)) == -1) {
-                break;
-            }
-            sb.append((CharSequence) str, i2, indexOf);
-            sb.append(b(objArr[i]));
-            i2 = indexOf + 2;
-            i++;
-        }
-        sb.append((CharSequence) str, i2, str.length());
-        if (i < length) {
-            String str2 = " [";
-            while (i < objArr.length) {
-                sb.append(str2);
-                sb.append(b(objArr[i]));
-                i++;
-                str2 = ", ";
-            }
-            sb.append(']');
-        }
-        return sb.toString();
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class mgf extends c4 {
+    public static final Parcelable.Creator<mgf> CREATOR = new laf((byte) 10);
+    public final String a;
+    public final float b;
+    public final String c;
+    public final int d;
+
+    public mgf(float f, int i, String str, String str2) {
+        this.a = str;
+        this.b = f;
+        this.c = str2;
+        this.d = i;
     }
 
-    public static String b(Object obj) {
-        if (obj == null) {
-            return "null";
-        }
-        try {
-            return obj.toString();
-        } catch (Exception e) {
-            String name = obj.getClass().getName();
-            String hexString = Integer.toHexString(System.identityHashCode(obj));
-            String p = sw6.p(name, "@", hexString, new StringBuilder(name.length() + 1 + String.valueOf(hexString).length()));
-            Logger.getLogger("com.google.common.base.Strings").logp(Level.WARNING, "com.google.common.base.Strings", "lenientToString", "Exception during lenientFormat for ".concat(p), (Throwable) e);
-            String name2 = e.getClass().getName();
-            StringBuilder sb = new StringBuilder(p.length() + 8 + name2.length() + 1);
-            sw6.v(sb, "<", p, " threw ", name2);
-            sb.append(">");
-            return sb.toString();
-        }
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = y3f.r(parcel, 20293);
+        y3f.l(parcel, 1, this.a);
+        y3f.q(parcel, 2, 4);
+        parcel.writeFloat(this.b);
+        y3f.l(parcel, 3, this.c);
+        y3f.q(parcel, 4, 4);
+        parcel.writeInt(this.d);
+        y3f.s(parcel, r);
     }
 }

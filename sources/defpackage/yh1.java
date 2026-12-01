@@ -6,11 +6,11 @@ import android.view.View;
 import android.widget.FrameLayout;
 import java.util.HashSet;
 import org.telegram.tgnet.TLRPC;
-public final class yh1 extends FrameLayout implements vsb {
-    public dra a;
-    public spb b;
+public final class yh1 extends FrameLayout implements xsb {
+    public era a;
+    public upb b;
     public tl c;
-    public ysb d;
+    public atb d;
     public boolean e;
     public int f;
 
@@ -20,7 +20,7 @@ public final class yh1 extends FrameLayout implements vsb {
         if (i2 < 0) {
             b(null);
         } else if (i2 < 7) {
-            this.f = ctb.v0(ctb.r8[i2], this.d);
+            this.f = etb.v0(etb.r8[i2], this.d);
         } else {
             fg7 s1 = fg7.s1(i);
             if (z) {
@@ -37,21 +37,21 @@ public final class yh1 extends FrameLayout implements vsb {
     }
 
     public final void b(vf7 vf7Var) {
-        ysb ysbVar = this.d;
+        atb atbVar = this.d;
         if (vf7Var == null) {
-            int i = ctb.s8;
-            if (gl.B(ctb.v0(i, ysbVar)) > 0.8f) {
-                this.f = ctb.v0(ctb.n6, ysbVar);
+            int i = etb.s8;
+            if (gl.B(etb.v0(i, atbVar)) > 0.8f) {
+                this.f = etb.v0(etb.n6, atbVar);
                 return;
-            } else if (gl.B(ctb.v0(i, ysbVar)) < 0.2f) {
-                this.f = ctb.p1(0.5f, ctb.v0(ctb.A8, ysbVar));
+            } else if (gl.B(etb.v0(i, atbVar)) < 0.2f) {
+                this.f = etb.p1(0.5f, etb.v0(etb.A8, atbVar));
                 return;
             } else {
-                this.f = ctb.v(ctb.v0(ctb.d6, ysbVar), ctb.p1(0.7f, q88.y0(ctb.v0(i, ysbVar))));
+                this.f = etb.v(etb.v0(etb.d6, atbVar), etb.p1(0.7f, r88.z0(etb.v0(i, atbVar))));
                 return;
             }
         }
-        this.f = vf7Var.e(0, ysbVar);
+        this.f = vf7Var.e(0, atbVar);
     }
 
     public final void c(long j, boolean z, boolean z2) {
@@ -60,7 +60,7 @@ public final class yh1 extends FrameLayout implements vsb {
         if (i == 0) {
             tlVar.g(null, z2);
             if (this.b == null) {
-                this.b = new spb(ve6.M0(2131752269, null), 16.0f, null);
+                this.b = new upb(ue6.M0(2131752269, null), 16.0f, null);
             }
         } else {
             tlVar.j(j, z2);
@@ -74,7 +74,7 @@ public final class yh1 extends FrameLayout implements vsb {
         if (document == null) {
             tlVar.g(null, false);
             if (this.b == null) {
-                this.b = new spb(ve6.M0(2131752269, null), 16.0f, null);
+                this.b = new upb(ue6.M0(2131752269, null), 16.0f, null);
             }
         } else {
             tlVar.i(document, false);
@@ -89,28 +89,28 @@ public final class yh1 extends FrameLayout implements vsb {
         Paint paint;
         float M;
         int i;
-        ysb ysbVar = this.d;
+        atb atbVar = this.d;
         super.dispatchDraw(canvas);
         f();
         tl tlVar = this.c;
         tlVar.k(Integer.valueOf(this.f));
-        spb spbVar = this.b;
-        if (spbVar != null) {
+        upb upbVar = this.b;
+        if (upbVar != null) {
             canvas2 = canvas;
-            spbVar.c((getMeasuredWidth() - this.b.j()) - gl.M(19.0f), getMeasuredHeight() / 2.0f, 1.0f, ctb.v0(ctb.q6, ysbVar), canvas2);
+            upbVar.c((getMeasuredWidth() - this.b.j()) - gl.M(19.0f), getMeasuredHeight() / 2.0f, 1.0f, etb.v0(etb.q6, atbVar), canvas2);
         } else {
             canvas2 = canvas;
             tlVar.draw(canvas2);
         }
         if (this.e) {
-            if (ysbVar != null) {
-                paint = ysbVar.e("paintDivider");
+            if (atbVar != null) {
+                paint = atbVar.e("paintDivider");
             } else {
-                paint = ctb.j0;
+                paint = etb.j0;
             }
             Paint paint2 = paint;
             if (paint2 != null) {
-                if (ve6.a0) {
+                if (ue6.a0) {
                     M = 0.0f;
                 } else {
                     M = gl.M(23.0f);
@@ -118,7 +118,7 @@ public final class yh1 extends FrameLayout implements vsb {
                 float f = M;
                 float measuredHeight = getMeasuredHeight() - 1;
                 int measuredWidth = getMeasuredWidth();
-                if (ve6.a0) {
+                if (ue6.a0) {
                     i = gl.M(23.0f);
                 } else {
                     i = 0;
@@ -129,13 +129,13 @@ public final class yh1 extends FrameLayout implements vsb {
     }
 
     public final void e(int i) {
-        dra draVar = this.a;
+        era eraVar = this.a;
         if (i <= 0) {
-            draVar.i(null);
+            eraVar.i(null);
             return;
         }
-        draVar.i(new gc(i, this.d, getContext(), false));
-        draVar.setDrawablePadding(gl.M(6.0f));
+        eraVar.i(new gc(i, this.d, getContext(), false));
+        eraVar.setDrawablePadding(gl.M(6.0f));
     }
 
     public final void f() {
@@ -162,9 +162,9 @@ public final class yh1 extends FrameLayout implements vsb {
 
     @Override
     public final void updateColors() {
-        dra draVar = this.a;
-        if (draVar != null) {
-            draVar.setTextColor(ctb.v0(ctb.G6, this.d));
+        era eraVar = this.a;
+        if (eraVar != null) {
+            eraVar.setTextColor(etb.v0(etb.G6, this.d));
         }
     }
 

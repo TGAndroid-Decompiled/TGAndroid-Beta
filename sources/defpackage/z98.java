@@ -1,60 +1,65 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
+import android.app.Activity;
 import android.view.View;
-public final class z98 implements x89 {
-    public final xa8 a;
+import java.util.ArrayList;
+import org.telegram.tgnet.tl.TL_stories;
+public final class z98 implements yt5 {
+    public final ya8 a;
 
-    public z98(xa8 xa8Var) {
-        this.a = xa8Var;
+    public z98(ya8 ya8Var) {
+        this.a = ya8Var;
     }
 
     @Override
-    public final void j(View view, m99 m99Var, boolean z, boolean z2) {
-        xa8 xa8Var = this.a;
-        if (!z) {
-            xa8Var.d0(new we7(this, view, m99Var, z, z2));
-        } else {
-            ij.X(xa8Var.s2, xa8Var.r1, 1, new lw1(this, z, m99Var, view));
+    public final void H(rr6 rr6Var, vjc vjcVar, boolean z, int i, boolean z2, long j) {
+        k5 accountInstance;
+        k5 accountInstance2;
+        boolean z3;
+        k5 accountInstance3;
+        ya8 ya8Var = this.a;
+        TL_stories.StoryItem storyItem = ya8Var.E1.a;
+        if (storyItem != null && !(storyItem instanceof TL_stories.TL_storyItemSkipped)) {
+            storyItem.dialogId = ya8Var.r1;
+            if (rr6Var.b) {
+                accountInstance3 = ya8Var.getAccountInstance();
+                String str = rr6Var.I;
+                long j2 = ya8Var.r1;
+                ArrayList arrayList = rr6Var.n;
+                oca.a0(rr6Var.x, i, j2, 0L, j, 0L, accountInstance3, null, null, null, null, null, null, vjcVar, rr6Var.a, str, null, arrayList, null, storyItem, z, false, rr6Var.M);
+            } else if (rr6Var.h != null) {
+                accountInstance2 = ya8Var.getAccountInstance();
+                oca.Y(accountInstance2, rr6Var.h, rr6Var.c, null, ya8Var.r1, null, null, null, rr6Var.n, rr6Var.r, null, rr6Var.x, null, vjcVar, z, i, false, rr6Var.a, null, 0L, j, 0L, null);
+            } else if (rr6Var.I != null) {
+                accountInstance = ya8Var.getAccountInstance();
+                oca.Y(accountInstance, rr6Var.I, rr6Var.c, null, ya8Var.r1, null, null, null, rr6Var.n, rr6Var.r, null, rr6Var.x, null, vjcVar, z, i, false, rr6Var.a, null, 0L, j, 0L, null);
+            }
+            if (j <= 0) {
+                z3 = true;
+            } else {
+                z3 = false;
+            }
+            ya8Var.a0(z3);
         }
     }
 
     @Override
-    public final boolean k() {
-        return true;
+    public final int getClassGuid() {
+        return this.a.p2;
     }
 
     @Override
-    public final boolean l() {
-        return this.a.G0();
+    public final View getFragmentView() {
+        return this.a;
     }
 
     @Override
-    public final void q(Canvas canvas, RectF rectF, float f, float f2, float f3, int i, boolean z) {
-        xa8 xa8Var = this.a;
-        Paint paint = xa8Var.d2;
-        dp dpVar = xa8Var.F1;
-        float f4 = -f2;
-        float f5 = -f3;
-        dpVar.j(f4, f5, xa8Var.getMeasuredWidth() + f4, xa8Var.getMeasuredHeight() + f5);
-        if (f > 0.0f) {
-            canvas.drawRoundRect(rectF, f, f, (Paint) dpVar.a);
-            canvas.drawRoundRect(rectF, f, f, paint);
-            return;
-        }
-        canvas.drawRect(rectF, (Paint) dpVar.a);
-        canvas.drawRect(rectF, paint);
+    public final Activity getParentActivity() {
+        return gl.X(this.a.getContext());
     }
 
     @Override
-    public final void r() {
-        ((ehb) this.a.G1).b(false);
-    }
-
-    @Override
-    public final boolean t() {
+    public final boolean y() {
         return false;
     }
 }

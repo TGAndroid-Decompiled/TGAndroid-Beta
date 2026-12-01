@@ -1,141 +1,154 @@
 package defpackage;
 
 import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.os.Build;
-import android.text.SpannableStringBuilder;
-import android.view.ContextThemeWrapper;
 import android.view.View;
-public abstract class v7b extends o51 {
-    public final im0 m0;
-    public final RectF n0;
-    public byte o0;
-    public final l8b p0;
-    public final ysb q0;
-    public int r0;
-    public boolean s0;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.view.animation.AccelerateInterpolator;
+import android.widget.FrameLayout;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLRPC;
+public final class v7b extends FrameLayout {
+    public ne0 a;
+    public TLRPC.Document b;
+    public Object c;
+    public long d;
+    public boolean e;
+    public float f;
+    public boolean h;
+    public tp8 n;
+    public boolean r;
+    public boolean s;
+    public atb w;
 
-    public v7b(l8b l8bVar, ContextThemeWrapper contextThemeWrapper, ysb ysbVar, em0 em0Var) {
-        super(ysbVar, contextThemeWrapper, false);
-        this.n0 = new RectF();
-        this.r0 = 8;
-        this.q0 = ysbVar;
-        this.p0 = l8bVar;
-        this.m0 = new im0(em0Var, this, 0, true);
-        setWillNotDraw(false);
-        setTextColor(-1);
-        setFlickeringLoading(true);
-        this.d.x(gl.o());
-        removeView(this.r);
-        setForeground(ctb.Y(ctb.p1(0.08f, -1), 8, 8));
-        setPadding(gl.M(24.0f), 0, gl.M(24.0f), 0);
+    static {
+        new AccelerateInterpolator(0.5f);
     }
 
     @Override
-    public void onDraw(Canvas canvas) {
-        boolean z = this.i0;
-        RectF rectF = this.n0;
-        if (z) {
-            float c = this.d.c() + getPaddingLeft() + getPaddingRight();
-            rectF.set((getMeasuredWidth() - c) / 2.0f, 0.0f, (getMeasuredWidth() + c) / 2.0f, getMeasuredHeight());
-        } else {
-            rectF.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        boolean drawChild = super.drawChild(canvas, view, j);
+        ne0 ne0Var = this.a;
+        if (view == ne0Var) {
+            boolean z = this.e;
+            float f = 1.0f;
+            float f2 = 0.8f;
+            if ((z && this.f != 0.8f) || (!z && this.f != 1.0f)) {
+                long currentTimeMillis = System.currentTimeMillis();
+                long j2 = currentTimeMillis - this.d;
+                this.d = currentTimeMillis;
+                if (this.e) {
+                    float f3 = this.f;
+                    if (f3 != 0.8f) {
+                        f = f3 - (((float) j2) / 400.0f);
+                        this.f = f;
+                        if (f < 0.8f) {
+                            this.f = 0.8f;
+                            f = f2;
+                        }
+                        ne0Var.setScaleX(f);
+                        ne0Var.setScaleY(this.f);
+                        ne0Var.invalidate();
+                        invalidate();
+                    }
+                }
+                f2 = (((float) j2) / 400.0f) + this.f;
+                this.f = f2;
+                if (f2 > 1.0f) {
+                    this.f = 1.0f;
+                    ne0Var.setScaleX(f);
+                    ne0Var.setScaleY(this.f);
+                    ne0Var.invalidate();
+                    invalidate();
+                }
+                f = f2;
+                ne0Var.setScaleX(f);
+                ne0Var.setScaleY(this.f);
+                ne0Var.invalidate();
+                invalidate();
+            }
         }
-        super.onDraw(canvas);
+        return drawChild;
+    }
+
+    public Object getParentObject() {
+        return this.c;
+    }
+
+    public v77 getSendAnimationData() {
+        ne0 ne0Var = this.a;
+        ImageReceiver imageReceiver = ne0Var.getImageReceiver();
+        if (!imageReceiver.E()) {
+            return null;
+        }
+        ?? obj = new Object();
+        int[] iArr = new int[2];
+        ne0Var.getLocationInWindow(iArr);
+        obj.a = imageReceiver.r() + iArr[0];
+        obj.b = imageReceiver.s() + iArr[1];
+        obj.c = imageReceiver.N0;
+        return obj;
+    }
+
+    public TLRPC.Document getSticker() {
+        return this.b;
+    }
+
+    @Override
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        if (this.b == null) {
+            return;
+        }
+        String str = null;
+        for (int i = 0; i < this.b.attributes.size(); i++) {
+            TLRPC.DocumentAttribute documentAttribute = this.b.attributes.get(i);
+            if (documentAttribute instanceof TLRPC.TL_documentAttributeSticker) {
+                String str2 = documentAttribute.alt;
+                if (str2 != null && str2.length() > 0) {
+                    str = documentAttribute.alt;
+                } else {
+                    str = null;
+                }
+            }
+        }
+        if (str != null) {
+            StringBuilder l = m00.l(str, " ");
+            l.append(ue6.M0(2131753921, null));
+            accessibilityNodeInfo.setText(l.toString());
+        } else {
+            accessibilityNodeInfo.setText(ue6.M0(2131753921, null));
+        }
+        accessibilityNodeInfo.setEnabled(true);
     }
 
     @Override
     public final void onMeasure(int i, int i2) {
-        if (this.s0) {
-            i = View.MeasureSpec.makeMeasureSpec(getPaddingRight() + getPaddingLeft() + ((int) this.d.c()), 1073741824);
-        }
-        super.onMeasure(i, i2);
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(getPaddingRight() + getPaddingLeft() + gl.M(76.0f), 1073741824), View.MeasureSpec.makeMeasureSpec(gl.M(78.0f), 1073741824));
+    }
+
+    public void setClearsInputField(boolean z) {
+        this.h = z;
     }
 
     @Override
-    public void setAlpha(float f) {
-        i8b[] i8bVarArr;
-        l8b l8bVar = this.p0;
-        super.setAlpha((!l8bVar.E || (i8bVarArr = l8bVar.I) == null || i8bVarArr.length <= 0) ? 0.0f : 0.0f);
-    }
-
-    public void setCancelState(boolean z) {
-        this.o0 = (byte) 2;
-        i(ve6.M0(2131752562, null), z, true);
-    }
-
-    public void setCutOutState(boolean z) {
-        this.o0 = (byte) 0;
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("d");
-        zn2 zn2Var = new zn2(2131231755, 0);
-        zn2Var.c(gl.M(22.0f));
-        zn2Var.r = gl.M(1.0f);
-        zn2Var.s = gl.M(2.0f);
-        zn2Var.H = 1.2f;
-        spannableStringBuilder.setSpan(zn2Var, 0, 1, 0);
-        spannableStringBuilder.append((CharSequence) " ").append((CharSequence) ve6.M0(2131745400, null));
-        i(spannableStringBuilder, z, true);
-    }
-
-    public void setEraseState(boolean z) {
-        this.o0 = (byte) 3;
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("d");
-        zn2 zn2Var = new zn2(2131231734, 0);
-        zn2Var.c(gl.M(20.0f));
-        zn2Var.r = gl.M(-3.0f);
-        spannableStringBuilder.setSpan(zn2Var, 0, 1, 0);
-        spannableStringBuilder.append((CharSequence) " ").append((CharSequence) ve6.M0(2131745398, null));
-        i(spannableStringBuilder, z, true);
-    }
-
-    public void setOutlineState(boolean z) {
-        this.o0 = (byte) 6;
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("d");
-        zn2 zn2Var = new zn2(2131231765, 0);
-        zn2Var.c(gl.M(20.0f));
-        zn2Var.r = gl.M(-3.0f);
-        spannableStringBuilder.setSpan(zn2Var, 0, 1, 0);
-        spannableStringBuilder.append((CharSequence) " ").append((CharSequence) ve6.M0(2131745397, null));
-        i(spannableStringBuilder, z, true);
-    }
-
-    public void setRad(int i) {
-        this.r0 = i;
-        setForeground(ctb.Y(ctb.v0(ctb.i6, this.q0), i, i));
-    }
-
-    public void setRestoreState(boolean z) {
-        this.o0 = (byte) 4;
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("d");
-        zn2 zn2Var = new zn2(2131231735, 0);
-        zn2Var.c(gl.M(20.0f));
-        zn2Var.r = gl.M(-3.0f);
-        spannableStringBuilder.setSpan(zn2Var, 0, 1, 0);
-        spannableStringBuilder.append((CharSequence) " ").append((CharSequence) ve6.M0(2131745396, null));
-        i(spannableStringBuilder, z, true);
-    }
-
-    public void setUndoCutState(boolean z) {
-        this.o0 = (byte) 1;
-    }
-
-    public void setUndoState(boolean z) {
-        this.o0 = (byte) 5;
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("d");
-        zn2 zn2Var = new zn2(2131232550, 0);
-        zn2Var.c(gl.M(20.0f));
-        zn2Var.r = gl.M(-3.0f);
-        spannableStringBuilder.setSpan(zn2Var, 0, 1, 0);
-        spannableStringBuilder.append((CharSequence) " ").append((CharSequence) ve6.M0(2131745394, null));
-        i(spannableStringBuilder, z, true);
-    }
-
-    @Override
-    public void setVisibility(int i) {
-        if (Build.VERSION.SDK_INT < 24) {
-            super.setVisibility(8);
+    public void setPressed(boolean z) {
+        boolean z2;
+        ne0 ne0Var = this.a;
+        if (ne0Var.getImageReceiver().f1 != 0) {
+            z2 = true;
         } else {
-            super.setVisibility(i);
+            z2 = false;
         }
+        if (z2 != z) {
+            ne0Var.getImageReceiver().f1 = z ? 1 : 0;
+            ne0Var.invalidate();
+        }
+        super.setPressed(z);
+    }
+
+    public void setScaled(boolean z) {
+        this.e = z;
+        this.d = System.currentTimeMillis();
+        invalidate();
     }
 }

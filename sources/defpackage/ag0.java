@@ -67,15 +67,15 @@ public abstract class ag0 implements dy2, az2, Serializable {
             if (i >= 0) {
                 i3 = ma3Var.l()[i];
             }
-            kk7 kk7Var = fld.b;
-            kk7 kk7Var2 = fld.a;
+            kk7 kk7Var = gld.b;
+            kk7 kk7Var2 = gld.a;
             if (kk7Var == null) {
                 try {
                     kk7 kk7Var3 = new kk7(Class.class.getDeclaredMethod("getModule", null), getClass().getClassLoader().loadClass("java.lang.Module").getDeclaredMethod("getDescriptor", null), getClass().getClassLoader().loadClass("java.lang.module.ModuleDescriptor").getDeclaredMethod("name", null));
-                    fld.b = kk7Var3;
+                    gld.b = kk7Var3;
                     kk7Var = kk7Var3;
                 } catch (Exception unused2) {
-                    fld.b = kk7Var2;
+                    gld.b = kk7Var2;
                     kk7Var = kk7Var2;
                 }
             }
@@ -101,8 +101,8 @@ public abstract class ag0 implements dy2, az2, Serializable {
     }
 
     public Object invokeSuspend(Object obj) {
-        l3f.b(obj);
-        return jec.a;
+        m3f.b(obj);
+        return lec.a;
     }
 
     @Override

@@ -67,7 +67,7 @@ public abstract class mq2 implements Iterator {
                         }
                         this.c = i;
                     } else {
-                        b95.m();
+                        a95.m();
                     }
                 } else {
                     ag.b();
@@ -86,7 +86,7 @@ public abstract class mq2 implements Iterator {
                         }
                         this.c = i;
                     } else {
-                        b95.m();
+                        a95.m();
                     }
                 } else {
                     ag.b();
@@ -105,7 +105,7 @@ public abstract class mq2 implements Iterator {
                         }
                         this.c = i;
                     } else {
-                        b95.m();
+                        a95.m();
                     }
                 } else {
                     ag.b();
@@ -126,7 +126,7 @@ public abstract class mq2 implements Iterator {
                     if (this.d >= 0) {
                         z = true;
                     }
-                    x1f.o("no calls to next() since the last call to remove()", z);
+                    y1f.o("no calls to next() since the last call to remove()", z);
                     this.b += 32;
                     int i = this.d;
                     Object obj = oq2.w;
@@ -155,7 +155,7 @@ public abstract class mq2 implements Iterator {
                         this.d = -1;
                         return;
                     }
-                    qmb.g("no calls to next() since the last call to remove()");
+                    rmb.g("no calls to next() since the last call to remove()");
                     return;
                 }
                 ag.b();
@@ -178,7 +178,7 @@ public abstract class mq2 implements Iterator {
                         this.d = -1;
                         return;
                     }
-                    qmb.g("no calls to next() since the last call to remove()");
+                    rmb.g("no calls to next() since the last call to remove()");
                     return;
                 }
                 ag.b();

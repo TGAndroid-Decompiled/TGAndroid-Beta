@@ -20,7 +20,7 @@ public final class gn7 extends Drawable {
         this.b = paint;
         Paint paint2 = new Paint(1);
         this.c = paint2;
-        this.d = new lm(new gg7(this, (byte) 5), 200L, q53.g, 0);
+        this.d = new lm(new ja7(this, (byte) 7), 200L, q53.g, 0);
         this.a = m00.e(context, 2131231176);
         Paint.Style style = Paint.Style.STROKE;
         paint.setStyle(style);

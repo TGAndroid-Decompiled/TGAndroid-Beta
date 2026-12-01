@@ -6,7 +6,7 @@ import android.widget.FrameLayout;
 import java.io.Serializable;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
-public final class pp2 implements qhc, uv7, rhc {
+public final class pp2 implements thc, vv7, uhc {
     public final byte a;
     public final aq2 b;
 
@@ -16,13 +16,13 @@ public final class pp2 implements qhc, uv7, rhc {
     }
 
     @Override
-    public final Boolean e(fdc fdcVar, View view, Integer num, Float f, Float f2) {
+    public final Boolean e(hdc hdcVar, View view, Integer num, Float f, Float f2) {
         boolean z;
         long j;
         boolean z2;
         boolean z3;
         int i = aq2.L1;
-        Object obj = fdcVar.H;
+        Object obj = hdcVar.H;
         boolean z4 = obj instanceof TLRPC.Chat;
         aq2 aq2Var = this.b;
         boolean z5 = true;
@@ -43,7 +43,7 @@ public final class pp2 implements qhc, uv7, rhc {
             if (obj instanceof TLRPC.User) {
                 TLRPC.User user = (TLRPC.User) obj;
                 long j3 = user.id;
-                boolean v = ogc.v(user);
+                boolean v = rgc.v(user);
                 TLRPC.Chat chat3 = aq2Var.l1;
                 if (chat3 != null && ((user.bot && user.bot_can_edit) || ae2.y(27, chat3))) {
                     z = true;
@@ -58,8 +58,8 @@ public final class pp2 implements qhc, uv7, rhc {
             return Boolean.valueOf(z5);
         }
         if (z) {
-            ix5 I = ix5.I(aq2Var.c, null, view);
-            I.b(2131232095, ve6.M0(2131751872, null), new qm1(aq2Var, z2, z3, j, (byte) 2), true);
+            hx5 I = hx5.I(aq2Var.c, null, view);
+            I.b(2131232095, ue6.M0(2131751872, null), new qm1(aq2Var, z2, z3, j, (byte) 2), true);
             I.Z(aq2Var.q1.d.Z0(view, true));
             I.c0();
             return Boolean.valueOf(z5);
@@ -69,41 +69,41 @@ public final class pp2 implements qhc, uv7, rhc {
     }
 
     @Override
-    public final void k(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
+    public final void f(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
         long j;
         TLRPC.Chat chat;
         int i;
         byte b = this.a;
         aq2 aq2Var = this.b;
-        fdc fdcVar = (fdc) obj;
+        hdc hdcVar = (hdc) obj;
         View view = (View) obj2;
         Integer num = (Integer) number;
         Float f = (Float) serializable;
         Float f2 = (Float) serializable2;
         switch (b) {
             case 0:
-                aq2Var.B0(fdcVar);
+                aq2Var.B0(hdcVar);
                 return;
             case 1:
             default:
                 int i2 = aq2.L1;
-                aq2Var.y0(fdcVar);
+                aq2Var.y0(hdcVar);
                 return;
             case 2:
                 int i3 = aq2.L1;
-                aq2Var.B0(fdcVar);
+                aq2Var.B0(hdcVar);
                 return;
             case 3:
                 int i4 = aq2.L1;
                 e eVar = aq2Var.p1;
-                if (!aq2Var.y0(fdcVar)) {
-                    int i5 = fdcVar.d;
+                if (!aq2Var.y0(hdcVar)) {
+                    int i5 = hdcVar.d;
                     boolean z = false;
                     if (i5 == 101) {
                         aq2Var.m1 = !aq2Var.m1;
                         fg7.s1(aq2Var.a).s5(aq2Var.k1, aq2Var.m1);
-                        if (view instanceof ypb) {
-                            ((ypb) view).getCheckBox().c(aq2Var.m1, true);
+                        if (view instanceof aqb) {
+                            ((aqb) view).getCheckBox().c(aq2Var.m1, true);
                             return;
                         } else {
                             aq2Var.q1.d.g3.O(false);
@@ -114,7 +114,7 @@ public final class pp2 implements qhc, uv7, rhc {
                         aq2Var.C1.e();
                         return;
                     } else {
-                        Object obj3 = fdcVar.H;
+                        Object obj3 = hdcVar.H;
                         if (obj3 instanceof TLRPC.Chat) {
                             TLRPC.Chat chat2 = (TLRPC.Chat) obj3;
                             z = ae2.V(chat2);
@@ -129,9 +129,9 @@ public final class pp2 implements qhc, uv7, rhc {
                         int b2 = jq2.b(aq2Var.a, j);
                         if (b2 != 1 && b2 != 2) {
                             if (b2 == 3) {
-                                mz5 mz5Var = new mz5(aq2Var.getContext(), chat, null, aq2Var.p1, aq2Var.H0);
-                                mz5Var.o1 = new p31((FrameLayout) aq2Var.b, aq2Var.H0);
-                                mz5Var.show();
+                                lz5 lz5Var = new lz5(aq2Var.getContext(), chat, null, aq2Var.p1, aq2Var.H0);
+                                lz5Var.o1 = new p31((FrameLayout) aq2Var.b, aq2Var.H0);
+                                lz5Var.show();
                                 return;
                             } else if (b2 == 4) {
                                 p31 p31Var = new p31((FrameLayout) aq2Var.b, aq2Var.H0);
@@ -164,10 +164,10 @@ public final class pp2 implements qhc, uv7, rhc {
                         if (ae2.c0(chat)) {
                             if (ae2.a(chat)) {
                                 ov1 ov1Var2 = new ov1(bundle);
-                                rq4.a(ov1Var2, ui7.a(j, fg7.s1(aq2Var.a).Y3.getLong(sw6.n(chat.id, "forumlasttopic"), 1L)));
+                                qq4.a(ov1Var2, ui7.a(j, fg7.s1(aq2Var.a).Y3.getLong(rw6.n(chat.id, "forumlasttopic"), 1L)));
                                 eVar.presentFragment(ov1Var2);
                             } else {
-                                eVar.presentFragment(new w4c(bundle));
+                                eVar.presentFragment(new y4c(bundle));
                             }
                         } else {
                             eVar.presentFragment(new ov1(bundle));
@@ -181,14 +181,14 @@ public final class pp2 implements qhc, uv7, rhc {
     }
 
     @Override
-    public final e8d q0(View view, e8d e8dVar) {
-        b8d b8dVar = e8dVar.a;
-        lt5 f = b8dVar.f(527);
+    public final f8d q0(View view, f8d f8dVar) {
+        c8d c8dVar = f8dVar.a;
+        kt5 f = c8dVar.f(527);
         aq2 aq2Var = this.b;
         aq2Var.J1 = f;
-        aq2Var.K1 = b8dVar.f(519);
+        aq2Var.K1 = c8dVar.f(519);
         aq2Var.v1.j(gl.M(56.0f) + aq2Var.J1.b, aq2Var.J1.d, false);
         aq2Var.x1.invalidate();
-        return e8d.b;
+        return f8d.b;
     }
 }

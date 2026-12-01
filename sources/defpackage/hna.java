@@ -1,7 +1,7 @@
 package defpackage;
 
 import org.telegram.tgnet.TLRPC;
-public final class hna extends a87 {
+public final class hna extends z77 {
     @Override
     public final boolean s(TLRPC.Chat chat, boolean z) {
         return false;

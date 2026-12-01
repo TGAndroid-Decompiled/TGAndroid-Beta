@@ -19,12 +19,12 @@ public class l96 extends View {
     public final Drawable E;
     public final Paint F;
     public boolean G;
-    public spb H;
+    public upb H;
     public final Paint I;
     public boolean J;
-    public spb K;
+    public upb K;
     public boolean L;
-    public spb M;
+    public upb M;
     public boolean N;
     public final TextPaint O;
     public StaticLayout P;
@@ -100,7 +100,7 @@ public class l96 extends View {
         imageReceiver.K0 = true;
         this.f = (int) (f * 3.0f);
         this.h = (int) (f * 1.0f);
-        this.E = m00.e(context, 2131232792);
+        this.E = m00.e(context, 2131232793);
         textPaint.setTextSize(24.0f * f);
         textPaint.setTypeface(gl.o1("fonts/rcondensedbold.ttf"));
     }
@@ -160,7 +160,7 @@ public class l96 extends View {
         float f3;
         int i2;
         int i3;
-        jq5 c;
+        iq5 c;
         int i4;
         float f4;
         float f5;
@@ -172,7 +172,7 @@ public class l96 extends View {
         float f9;
         float f10;
         float f11;
-        jq5 i6;
+        iq5 i6;
         if (this.c && this.a0 != null) {
             boolean e = e();
             k96 k96Var = this.a0;
@@ -191,7 +191,7 @@ public class l96 extends View {
                 this.c0 = 0.0f;
                 this.b0 = 0.0f;
                 this.d0 = 0.0f;
-                int f14 = ogc.f(bgc.h(this.a).f());
+                int f14 = rgc.f(dgc.h(this.a).f());
                 wf7 wf7Var = fg7.s1(this.a).F3;
                 String str3 = null;
                 if (wf7Var != null && f14 >= 7) {
@@ -200,23 +200,23 @@ public class l96 extends View {
                     vf7Var = null;
                 }
                 if (vf7Var == null) {
-                    int[] iArr = ctb.r8;
-                    f = ctb.w0(null, iArr[f14 % iArr.length], false);
+                    int[] iArr = etb.r8;
+                    f = etb.w0(null, iArr[f14 % iArr.length], false);
                 } else {
                     f = vf7Var.f();
                 }
                 this.I.setColor(f);
                 this.c0 = (7.33f * f12) + this.c0;
                 this.G = this.a0.f;
-                spb spbVar = new spb(str2, 16.0f, null);
-                spbVar.a.setTextSize(16.0f * f12);
+                upb upbVar = new upb(str2, 16.0f, null);
+                upbVar.a.setTextSize(16.0f * f12);
                 float f15 = 20.0f * f12;
-                spbVar.o(f13 - f15);
-                this.H = spbVar;
-                this.b0 = Math.max(this.b0, Math.min(f15 + spbVar.c, f13));
+                upbVar.o(f13 - f15);
+                this.H = upbVar;
+                this.b0 = Math.max(this.b0, Math.min(f15 + upbVar.c, f13));
                 float f16 = 7.0f * f12;
                 this.c0 = this.H.h() + this.c0 + f16;
-                if (webPage.photo == null && !a87.J4(webPage.document)) {
+                if (webPage.photo == null && !z77.J4(webPage.document)) {
                     z = false;
                 } else {
                     z = true;
@@ -239,9 +239,9 @@ public class l96 extends View {
                 imageReceiver.q0((int) (4.0f * f12));
                 TLRPC.Photo photo = webPage.photo;
                 if (photo != null) {
-                    TLRPC.PhotoSize x = vd4.x(photo.sizes, 1, false, null, false);
+                    TLRPC.PhotoSize x = ud4.x(photo.sizes, 1, false, null, false);
                     f3 = 40.0f;
-                    TLRPC.PhotoSize x2 = vd4.x(webPage.photo.sizes, (int) (i * f12), false, x, false);
+                    TLRPC.PhotoSize x2 = ud4.x(webPage.photo.sizes, (int) (i * f12), false, x, false);
                     if (x2 != null) {
                         i3 = x2.w;
                         i2 = x2.h;
@@ -249,23 +249,23 @@ public class l96 extends View {
                         i2 = 0;
                         i3 = 0;
                     }
-                    jq5 i8 = jq5.i(x2, webPage.photo);
-                    String n = of4.n(i, i, "_");
+                    iq5 i8 = iq5.i(x2, webPage.photo);
+                    String n = nf4.n(i, i, "_");
                     if (this.V) {
                         i6 = null;
                     } else {
-                        i6 = jq5.i(x, webPage.photo);
+                        i6 = iq5.i(x, webPage.photo);
                     }
                     if (!this.V) {
-                        str3 = of4.n(i, i, "_");
+                        str3 = nf4.n(i, i, "_");
                     }
                     imageReceiver.Z(i8, n, i6, str3, null, 0L, null, null, 0);
                 } else {
                     f3 = 40.0f;
                     TLRPC.Document document = webPage.document;
                     if (document != null) {
-                        TLRPC.PhotoSize x3 = vd4.x(document.thumbs, 1, false, null, false);
-                        TLRPC.PhotoSize x4 = vd4.x(webPage.document.thumbs, (int) (i * f12), false, x3, false);
+                        TLRPC.PhotoSize x3 = ud4.x(document.thumbs, 1, false, null, false);
+                        TLRPC.PhotoSize x4 = ud4.x(webPage.document.thumbs, (int) (i * f12), false, x3, false);
                         if (x4 != null) {
                             i3 = x4.w;
                             i2 = x4.h;
@@ -273,15 +273,15 @@ public class l96 extends View {
                             i2 = 0;
                             i3 = 0;
                         }
-                        jq5 c2 = jq5.c(x4, webPage.document);
-                        String n2 = of4.n(i, i, "_");
+                        iq5 c2 = iq5.c(x4, webPage.document);
+                        String n2 = nf4.n(i, i, "_");
                         if (this.V) {
                             c = null;
                         } else {
-                            c = jq5.c(x3, webPage.document);
+                            c = iq5.c(x3, webPage.document);
                         }
                         if (!this.V) {
-                            str3 = of4.n(i, i, "_");
+                            str3 = nf4.n(i, i, "_");
                         }
                         imageReceiver.Z(c2, n2, c, str3, null, 0L, null, null, 0);
                     } else {
@@ -293,8 +293,8 @@ public class l96 extends View {
                 boolean isEmpty2 = TextUtils.isEmpty(webPage.site_name);
                 this.L = !isEmpty2;
                 if (!isEmpty2) {
-                    spb spbVar2 = new spb(webPage.site_name, 14.0f, gl.o());
-                    spbVar2.a.setTextSize(f12 * 14.0f);
+                    upb upbVar2 = new upb(webPage.site_name, 14.0f, gl.o());
+                    upbVar2.a.setTextSize(f12 * 14.0f);
                     float f17 = f12 * f3;
                     float f18 = f13 - f17;
                     if (this.S && this.T) {
@@ -302,10 +302,10 @@ public class l96 extends View {
                     } else {
                         f10 = 0.0f;
                     }
-                    spbVar2.o((int) Math.ceil(f18 - f10));
-                    this.M = spbVar2;
+                    upbVar2.o((int) Math.ceil(f18 - f10));
+                    this.M = upbVar2;
                     float f19 = this.b0;
-                    float f20 = f17 + spbVar2.c;
+                    float f20 = f17 + upbVar2.c;
                     if (this.S && this.T) {
                         f11 = f12 * 60.0f;
                     } else {
@@ -320,8 +320,8 @@ public class l96 extends View {
                 boolean isEmpty3 = TextUtils.isEmpty(webPage.title);
                 this.J = !isEmpty3;
                 if (!isEmpty3) {
-                    spb spbVar3 = new spb(webPage.title, 14.0f, gl.o());
-                    spbVar3.a.setTextSize(f12 * 14.0f);
+                    upb upbVar3 = new upb(webPage.title, 14.0f, gl.o());
+                    upbVar3.a.setTextSize(f12 * 14.0f);
                     float f21 = f12 * f3;
                     float f22 = f13 - f21;
                     f4 = 2.66f;
@@ -331,10 +331,10 @@ public class l96 extends View {
                         f8 = 0.0f;
                     }
                     f5 = 14.0f;
-                    spbVar3.o((int) Math.ceil(f22 - f8));
-                    this.K = spbVar3;
+                    upbVar3.o((int) Math.ceil(f22 - f8));
+                    this.K = upbVar3;
                     float f23 = this.b0;
-                    float f24 = f21 + spbVar3.c;
+                    float f24 = f21 + upbVar3.c;
                     if (this.S && this.T) {
                         f9 = 60.0f * f12;
                     } else {

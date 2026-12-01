@@ -4,20 +4,20 @@ import android.animation.ValueAnimator;
 public final class vh1 implements ValueAnimator.AnimatorUpdateListener {
     public final byte a;
     public boolean b = false;
-    public final jr7 c;
+    public final kr7 c;
 
-    public vh1(jr7 jr7Var, byte b) {
+    public vh1(kr7 kr7Var, byte b) {
         this.a = b;
-        this.c = jr7Var;
+        this.c = kr7Var;
     }
 
     @Override
     public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        jr7 jr7Var = this.c;
+        kr7 kr7Var = this.c;
         switch (b) {
             case 0:
-                ki1 ki1Var = (ki1) jr7Var;
+                ki1 ki1Var = (ki1) kr7Var;
                 ki1Var.o0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
                 ki1Var.n0.invalidate();
                 if (!this.b && ki1Var.o0 > 0.5f) {
@@ -26,31 +26,31 @@ public final class vh1 implements ValueAnimator.AnimatorUpdateListener {
                 }
                 return;
             case 1:
-                q88 q88Var = (q88) jr7Var;
-                q88Var.Z = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                q88Var.Y.invalidate();
-                if (!this.b && q88Var.Z > 0.5f) {
+                r88 r88Var = (r88) kr7Var;
+                r88Var.Z = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                r88Var.Y.invalidate();
+                if (!this.b && r88Var.Z > 0.5f) {
                     this.b = true;
                     return;
                 }
                 return;
             case 2:
-                ugb ugbVar = (ugb) jr7Var;
-                ugbVar.F2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                egb egbVar = ugbVar.E2;
-                if (egbVar != null) {
-                    egbVar.invalidate();
+                vgb vgbVar = (vgb) kr7Var;
+                vgbVar.F2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                fgb fgbVar = vgbVar.E2;
+                if (fgbVar != null) {
+                    fgbVar.invalidate();
                 }
-                if (!this.b && ugbVar.F2 > 0.5f) {
+                if (!this.b && vgbVar.F2 > 0.5f) {
                     this.b = true;
                     return;
                 }
                 return;
             default:
-                svb svbVar = (svb) jr7Var;
-                svbVar.k2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                svbVar.j2.invalidate();
-                if (!this.b && svbVar.k2 > 0.5f) {
+                uvb uvbVar = (uvb) kr7Var;
+                uvbVar.k2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                uvbVar.j2.invalidate();
+                if (!this.b && uvbVar.k2 > 0.5f) {
                     this.b = true;
                     return;
                 }

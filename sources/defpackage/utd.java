@@ -1,15 +1,20 @@
 package defpackage;
-public final class utd extends Throwable {
-    public final byte a;
+public final class utd implements Runnable {
+    public final czd a;
+    public final ixd b;
 
-    public utd(String str, byte b) {
-        super(str);
-        this.a = b;
+    public utd(czd czdVar, ixd ixdVar) {
+        this.a = czdVar;
+        this.b = ixdVar;
     }
 
     @Override
-    public final Throwable fillInStackTrace() {
-        byte b = this.a;
-        return this;
+    public final void run() {
+        if (this.a.a == this) {
+            ixd ixdVar = this.b;
+            if (lud.h.f(this.a, this, czd.h(ixdVar))) {
+                czd.j(this.a);
+            }
+        }
     }
 }

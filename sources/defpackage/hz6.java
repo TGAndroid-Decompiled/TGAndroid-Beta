@@ -1,63 +1,39 @@
 package defpackage;
+public abstract class hz6 {
+    public abstract void e(mz6 mz6Var);
 
-import android.os.Bundle;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Collections;
-import java.util.List;
-public final class hz6 {
-    public static final hz6 c = new hz6(new Bundle(), null);
-    public final Bundle a;
-    public List b;
-
-    public hz6(Bundle bundle, ArrayList arrayList) {
-        this.a = bundle;
-        this.b = arrayList;
+    public void h(oz6 oz6Var, mz6 mz6Var, int i) {
+        g(mz6Var);
     }
 
-    public static hz6 b(Bundle bundle) {
-        if (bundle == null) {
-            return null;
-        }
-        return new hz6(bundle, null);
+    public void j(oz6 oz6Var, mz6 mz6Var, int i) {
+        i();
     }
 
-    public final void a() {
-        if (this.b == null) {
-            ArrayList<String> stringArrayList = this.a.getStringArrayList("controlCategories");
-            this.b = stringArrayList;
-            if (stringArrayList == null || stringArrayList.isEmpty()) {
-                this.b = Collections.EMPTY_LIST;
-            }
-        }
+    public void a() {
     }
 
-    public final ArrayList c() {
-        a();
-        return new ArrayList(this.b);
+    public void b() {
     }
 
-    public final boolean d() {
-        a();
-        return this.b.isEmpty();
+    public void c() {
     }
 
-    public final boolean equals(Object obj) {
-        if (obj instanceof hz6) {
-            hz6 hz6Var = (hz6) obj;
-            a();
-            hz6Var.a();
-            return this.b.equals(hz6Var.b);
-        }
-        return false;
+    public void i() {
     }
 
-    public final int hashCode() {
-        a();
-        return this.b.hashCode();
+    public void d(mz6 mz6Var) {
     }
 
-    public final String toString() {
-        return "MediaRouteSelector{ controlCategories=" + Arrays.toString(c().toArray()) + " }";
+    public void f(mz6 mz6Var) {
+    }
+
+    public void g(mz6 mz6Var) {
+    }
+
+    public void k(mz6 mz6Var) {
+    }
+
+    public void l(qz6 qz6Var) {
     }
 }

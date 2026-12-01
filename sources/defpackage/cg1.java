@@ -45,21 +45,21 @@ public final class cg1 implements sc2 {
 
     @Override
     public final void H(yc2 yc2Var, int i, float f, float f2, boolean z) {
-        a87 a87Var = yc2Var.getMessageObject().C;
-        long B0 = a87.B0(a87Var.k);
+        z77 z77Var = yc2Var.getMessageObject().C;
+        long B0 = z77.B0(z77Var.k);
         kg1 kg1Var = this.a.n;
         if (B0 == (-kg1Var.f.id)) {
             for (int i2 = 0; i2 < kg1Var.q0.size(); i2++) {
-                a87 a87Var2 = (a87) kg1Var.q0.get(i2);
-                if (a87Var2 != null && a87Var2.U != 1 && a87Var2.L1() == a87Var.L1()) {
-                    kg1Var.b1(a87Var2);
+                z77 z77Var2 = (z77) kg1Var.q0.get(i2);
+                if (z77Var2 != null && z77Var2.U != 1 && z77Var2.L1() == z77Var.L1()) {
+                    kg1Var.c1(z77Var2);
                     return;
                 }
             }
         }
         Bundle bundle = new Bundle();
         bundle.putLong("chat_id", kg1Var.f.id);
-        bundle.putInt("message_id", a87Var.L1());
+        bundle.putInt("message_id", z77Var.L1());
         kg1Var.presentFragment(new ov1(bundle));
     }
 
@@ -75,15 +75,15 @@ public final class cg1 implements sc2 {
 
     @Override
     public final void L0(yc2 yc2Var, TL_keyboard.KeyboardButtonProto keyboardButtonProto) {
-        a87 messageObject = yc2Var.getMessageObject();
+        z77 messageObject = yc2Var.getMessageObject();
         kg1 kg1Var = this.a.n;
         if (kg1Var.r0.contains(Long.valueOf(messageObject.T))) {
             kg1Var.r0.remove(Long.valueOf(messageObject.T));
         } else {
             kg1Var.r0.add(Long.valueOf(messageObject.T));
         }
-        kg1Var.Z0(true);
-        kg1Var.N0();
+        kg1Var.a1(true);
+        kg1Var.O0();
         kg1Var.F.f();
     }
 
@@ -92,31 +92,31 @@ public final class cg1 implements sc2 {
         TLRPC.WebPage webPage;
         kg1 kg1Var = this.a.n;
         if (characterStyle != null) {
-            a87 messageObject = yc2Var.getMessageObject();
-            if (characterStyle instanceof idc) {
-                ((idc) characterStyle).a();
+            z77 messageObject = yc2Var.getMessageObject();
+            if (characterStyle instanceof kdc) {
+                ((kdc) characterStyle).a();
                 if (gl.D3()) {
-                    Toast.makeText(kg1Var.getParentActivity(), ve6.M0(2131743839, null), 0).show();
+                    Toast.makeText(kg1Var.getParentActivity(), ue6.M0(2131743837, null), 0).show();
                 }
-            } else if (characterStyle instanceof mdc) {
-                Long A = Utilities.A(((mdc) characterStyle).getURL());
+            } else if (characterStyle instanceof odc) {
+                Long A = Utilities.A(((odc) characterStyle).getURL());
                 long longValue = A.longValue();
                 if (longValue > 0) {
-                    TLRPC.User X1 = fg7.s1(kg1.f0(kg1Var)).X1(A);
+                    TLRPC.User X1 = fg7.s1(kg1.g0(kg1Var)).X1(A);
                     if (X1 != null) {
-                        fg7.s1(kg1.g0(kg1Var)).I3(X1, null, kg1Var, 0);
+                        fg7.s1(kg1.h0(kg1Var)).I3(X1, null, kg1Var, 0);
                         return;
                     }
                     return;
                 }
-                TLRPC.Chat M0 = fg7.s1(kg1.h0(kg1Var)).M0(Long.valueOf(-longValue));
+                TLRPC.Chat M0 = fg7.s1(kg1.i0(kg1Var)).M0(Long.valueOf(-longValue));
                 if (M0 != null) {
-                    fg7.s1(kg1.i0(kg1Var)).I3(null, M0, kg1Var, 0);
+                    fg7.s1(kg1.j0(kg1Var)).I3(null, M0, kg1Var, 0);
                 }
-            } else if (characterStyle instanceof jdc) {
-                String url = ((jdc) characterStyle).getURL();
+            } else if (characterStyle instanceof ldc) {
+                String url = ((ldc) characterStyle).getURL();
                 if (url.startsWith("@")) {
-                    fg7.s1(kg1.k0(kg1Var)).H3(url.substring(1), kg1Var, 0, null);
+                    fg7.s1(kg1.l0(kg1Var)).H3(url.substring(1), kg1Var, 0, null);
                 } else if (url.startsWith("#")) {
                     yk3 yk3Var = new yk3(null);
                     yk3Var.p2 = url;
@@ -125,24 +125,24 @@ public final class cg1 implements sc2 {
             } else {
                 String url2 = ((URLSpan) characterStyle).getURL();
                 if (z) {
-                    yx0 i = yo8.i(kg1Var.getParentActivity(), false, 1, null);
+                    yx0 i = zo8.i(kg1Var.getParentActivity(), false, 1, null);
                     i.O = url2;
                     i.P = false;
-                    CharSequence[] charSequenceArr = {ve6.M0(2131747536, null), ve6.M0(2131751724, null)};
+                    CharSequence[] charSequenceArr = {ue6.M0(2131747534, null), ue6.M0(2131751724, null)};
                     nh nhVar = new nh(this, url2, (byte) 2);
                     i.L = charSequenceArr;
                     i.K = nhVar;
                     kg1Var.showDialog(i);
-                } else if (characterStyle instanceof ldc) {
-                    String url3 = ((ldc) characterStyle).getURL();
+                } else if (characterStyle instanceof ndc) {
+                    String url3 = ((ndc) characterStyle).getURL();
                     if (!y01.h(url3)) {
                         AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(kg1Var.getParentActivity());
-                        String M02 = ve6.M0(2131747498, null);
+                        String M02 = ue6.M0(2131747496, null);
                         hd hdVar = alertDialog$Builder.a;
                         hdVar.S = M02;
-                        hdVar.U = ve6.a0(null, null, 2131747501, url3);
-                        alertDialog$Builder.j(ve6.M0(2131747536, null), new t01(kg1Var, url3, (byte) 6));
-                        alertDialog$Builder.g(ve6.M0(2131752562, null), null);
+                        hdVar.U = ue6.a0(null, null, 2131747499, url3);
+                        alertDialog$Builder.j(ue6.M0(2131747534, null), new t01(kg1Var, url3, (byte) 6));
+                        alertDialog$Builder.g(ue6.M0(2131752562, null), null);
                         kg1Var.showDialog(hdVar);
                         return;
                     }
@@ -168,7 +168,7 @@ public final class cg1 implements sc2 {
     }
 
     @Override
-    public final ri8 M1() {
+    public final si8 M1() {
         return null;
     }
 
@@ -208,13 +208,13 @@ public final class cg1 implements sc2 {
     }
 
     @Override
-    public final boolean U1(a87 a87Var) {
+    public final boolean U1(z77 z77Var) {
         return true;
     }
 
     @Override
     public final void W(yc2 yc2Var, TLRPC.User user, float f, float f2) {
-        if (user != null && user.id != bgc.h(kg1.c0(this.a.n)).e()) {
+        if (user != null && user.id != dgc.h(kg1.d0(this.a.n)).e()) {
             a(user);
         }
     }
@@ -228,7 +228,7 @@ public final class cg1 implements sc2 {
             if (i != 0) {
                 bundle.putInt("message_id", i);
             }
-            if (fg7.s1(kg1.b0(kg1Var)).C(bundle, kg1Var, null, null)) {
+            if (fg7.s1(kg1.c0(kg1Var)).C(bundle, kg1Var, null, null)) {
                 kg1Var.presentFragment(new ov1(bundle), true);
             }
         }
@@ -238,13 +238,13 @@ public final class cg1 implements sc2 {
     public final boolean Y1(yc2 yc2Var, TLRPC.User user) {
         ic0 b;
         kg1 kg1Var = this.a.n;
-        if (user != null && user.id != bgc.h(kg1.d0(kg1Var)).e()) {
+        if (user != null && user.id != dgc.h(kg1.e0(kg1Var)).e()) {
             oc0[] oc0VarArr = {oc0.d, oc0.h};
             TLRPC.UserFull Y1 = kg1Var.getMessagesController().Y1(user.id);
             if (Y1 != null) {
                 b = ic0.c(user, Y1, oc0VarArr);
             } else {
-                b = ic0.b(user, kg1.e0(kg1Var), oc0VarArr);
+                b = ic0.b(user, kg1.f0(kg1Var), oc0VarArr);
             }
             if (wj4.j(b)) {
                 wj4.t().J((ViewGroup) kg1Var.fragmentView, kg1Var.getResourceProvider(), b, new t01(this, yc2Var, user));
@@ -268,13 +268,13 @@ public final class cg1 implements sc2 {
             return;
         }
         Context context = hg1Var.c;
-        a87 messageObject = yc2Var.getMessageObject();
+        z77 messageObject = yc2Var.getMessageObject();
         if (ae2.T(kg1Var.f) && !kg1Var.f.megagroup) {
             z = true;
         } else {
             z = false;
         }
-        kg1Var.showDialog(ija.B0(context, messageObject, null, z, null));
+        kg1Var.showDialog(jja.B0(context, messageObject, null, z, null));
     }
 
     @Override
@@ -288,9 +288,9 @@ public final class cg1 implements sc2 {
         kg1 kg1Var = this.a.n;
         long j = user.id;
         int i = kg1.R0;
-        kg1Var.I0(bundle, j);
+        kg1Var.J0(bundle, j);
         ProfileActivity profileActivity = new ProfileActivity(bundle, null);
-        profileActivity.x3(0);
+        profileActivity.y3(0);
         kg1Var.presentFragment(profileActivity);
     }
 
@@ -313,7 +313,7 @@ public final class cg1 implements sc2 {
     public final void d2(yc2 yc2Var, float f, float f2) {
         kg1 kg1Var = this.a.n;
         int i = kg1.R0;
-        kg1Var.L0(yc2Var, 0.0f, 0.0f);
+        kg1Var.M0(yc2Var, 0.0f, 0.0f);
     }
 
     @Override
@@ -340,8 +340,8 @@ public final class cg1 implements sc2 {
     }
 
     @Override
-    public final boolean m1(a87 a87Var) {
-        return pp1.a(a87Var);
+    public final boolean m1(z77 z77Var) {
+        return pp1.a(z77Var);
     }
 
     @Override
@@ -355,14 +355,14 @@ public final class cg1 implements sc2 {
     }
 
     @Override
-    public final boolean n2(yc2 yc2Var, a87 a87Var) {
-        if (!a87.Q4(a87Var.k) && !a87Var.g4()) {
-            if (!a87Var.I3()) {
+    public final boolean n2(yc2 yc2Var, z77 z77Var) {
+        if (!z77.Q4(z77Var.k) && !z77Var.g4()) {
+            if (!z77Var.I3()) {
                 return false;
             }
-            return MediaController.z().q0(this.a.n.q0, a87Var, 0L, true, null, 0L);
+            return MediaController.z().q0(this.a.n.q0, z77Var, 0L, true, null, 0L);
         }
-        boolean V = MediaController.z().V(a87Var);
+        boolean V = MediaController.z().V(z77Var);
         MediaController.z().u0(null, false);
         return V;
     }
@@ -373,7 +373,7 @@ public final class cg1 implements sc2 {
     }
 
     @Override
-    public final frb p2() {
+    public final hrb p2() {
         return null;
     }
 
@@ -396,15 +396,15 @@ public final class cg1 implements sc2 {
     public final void t1(yc2 yc2Var, int i) {
         TLRPC.WebPage webPage;
         kg1 kg1Var = this.a.n;
-        a87 messageObject = yc2Var.getMessageObject();
+        z77 messageObject = yc2Var.getMessageObject();
         TLRPC.TL_channelAdminLogEvent tL_channelAdminLogEvent = messageObject.L1;
         if (tL_channelAdminLogEvent != null && (tL_channelAdminLogEvent.action instanceof TLRPC.TL_channelAdminLogEventActionEditMessage)) {
             Bundle bundle = new Bundle();
-            bundle.putLong("chat_id", -a87.B0(messageObject.k));
+            bundle.putLong("chat_id", -z77.B0(messageObject.k));
             bundle.putInt("message_id", messageObject.L1());
             ov1 ov1Var = new ov1(bundle);
             if (ae2.c0(kg1Var.f)) {
-                rq4.a(ov1Var, ui7.a(a87.B0(messageObject.k), a87.b2(kg1.l0(kg1Var), messageObject.k, true, false)));
+                qq4.a(ov1Var, ui7.a(z77.B0(messageObject.k), z77.b2(kg1.m0(kg1Var), messageObject.k, true, false)));
             }
             kg1Var.presentFragment(ov1Var);
         } else if (i == 0) {
@@ -428,9 +428,9 @@ public final class cg1 implements sc2 {
                 BufferedWriter bufferedWriter = new BufferedWriter(new FileWriter(file));
                 bufferedWriter.write(str);
                 bufferedWriter.close();
-                kg1Var.showDialog(new ac8(kg1Var, null, X1, null, file, null, str2, str3, null));
+                kg1Var.showDialog(new bc8(kg1Var, null, X1, null, file, null, str2, str3, null));
             } catch (Exception e) {
-                ae4.g(e, true);
+                zd4.g(e, true);
             }
         } else {
             TLRPC.MessageMedia messageMedia3 = messageObject.k.media;
@@ -444,13 +444,13 @@ public final class cg1 implements sc2 {
     public final void u(yc2 yc2Var, float f, float f2) {
         kg1 kg1Var = this.a.n;
         int i = kg1.R0;
-        kg1Var.L0(yc2Var, 0.0f, 0.0f);
+        kg1Var.M0(yc2Var, 0.0f, 0.0f);
     }
 
     @Override
-    public final void w1(a87 a87Var, String str, String str2, String str3, String str4, int i, int i2) {
+    public final void w1(z77 z77Var, String str, String str2, String str3, String str4, int i, int i2) {
         kg1 kg1Var = this.a.n;
-        sw3.D0(kg1Var, a87Var, kg1Var.D0, str2, str3, str4, str, i, i2, -1, false);
+        rw3.D0(kg1Var, z77Var, kg1Var.D0, str2, str3, str4, str, i, i2, -1, false);
     }
 
     @Override
@@ -469,11 +469,35 @@ public final class cg1 implements sc2 {
     }
 
     @Override
-    public final void A(yc2 yc2Var) {
+    public final void C1() {
     }
 
     @Override
-    public final void C1() {
+    public final void T0() {
+    }
+
+    @Override
+    public final void d() {
+    }
+
+    @Override
+    public final void g2() {
+    }
+
+    @Override
+    public final void o2() {
+    }
+
+    @Override
+    public final void q() {
+    }
+
+    @Override
+    public final void s0() {
+    }
+
+    @Override
+    public final void A(yc2 yc2Var) {
     }
 
     @Override
@@ -513,11 +537,7 @@ public final class cg1 implements sc2 {
     }
 
     @Override
-    public final void T(a87 a87Var) {
-    }
-
-    @Override
-    public final void T0() {
+    public final void T(z77 z77Var) {
     }
 
     @Override
@@ -533,15 +553,7 @@ public final class cg1 implements sc2 {
     }
 
     @Override
-    public final void d() {
-    }
-
-    @Override
-    public final void e0(a87 a87Var) {
-    }
-
-    @Override
-    public final void g2() {
+    public final void e0(z77 z77Var) {
     }
 
     @Override
@@ -565,23 +577,11 @@ public final class cg1 implements sc2 {
     }
 
     @Override
-    public final void o2() {
-    }
-
-    @Override
-    public final void q() {
-    }
-
-    @Override
-    public final void q1(x77 x77Var) {
+    public final void q1(w77 w77Var) {
     }
 
     @Override
     public final void q2(yc2 yc2Var) {
-    }
-
-    @Override
-    public final void s0() {
     }
 
     @Override
@@ -601,7 +601,7 @@ public final class cg1 implements sc2 {
     }
 
     @Override
-    public final void P1(yc2 yc2Var, a88 a88Var) {
+    public final void P1(yc2 yc2Var, b88 b88Var) {
     }
 
     @Override

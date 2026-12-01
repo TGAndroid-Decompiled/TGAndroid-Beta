@@ -19,10 +19,10 @@ public final class ko1 implements Runnable {
         ov1 ov1Var = this.b;
         switch (b) {
             case 0:
-                ov1Var.presentFragment(ov1.fa(user.id));
+                ov1Var.presentFragment(ov1.ga(user.id));
                 return;
             default:
-                ov1Var.Ba(user);
+                ov1Var.Ca(user);
                 return;
         }
     }

@@ -11,8 +11,8 @@ import java.util.HashSet;
 import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
 public final class oz2 extends e {
-    public tb9 a;
-    public k44 b;
+    public ub9 a;
+    public j44 b;
     public lz2 c;
     public h42 d;
     public boolean e;
@@ -30,29 +30,29 @@ public final class oz2 extends e {
         this.h = z;
     }
 
-    public static trb Y(Context context) {
+    public static vrb Z(Context context) {
         float f;
-        trb trbVar = new trb(context);
+        vrb vrbVar = new vrb(context);
         float f2 = 12.0f;
-        if (ve6.a0) {
+        if (ue6.a0) {
             f = 16.0f;
         } else {
             f = 12.0f;
         }
         int M = gl.M(f);
-        if (!ve6.a0) {
+        if (!ue6.a0) {
             f2 = 16.0f;
         }
-        trbVar.setPadding(M, 0, gl.M(f2), 0);
+        vrbVar.setPadding(M, 0, gl.M(f2), 0);
         wc wcVar = new wc();
-        wcVar.b = new rw2(trbVar, (byte) 1);
-        trbVar.addOnAttachStateChangeListener(wcVar);
-        return trbVar;
+        wcVar.b = new rw2(vrbVar, (byte) 1);
+        vrbVar.addOnAttachStateChangeListener(wcVar);
+        return vrbVar;
     }
 
-    public static SpannableStringBuilder Z(kz2 kz2Var) {
+    public static SpannableStringBuilder a0(kz2 kz2Var) {
         SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-        String E0 = ve6.E0(kz2Var.d);
+        String E0 = ue6.E0(kz2Var.d);
         if (E0 != null) {
             spannableStringBuilder.append((CharSequence) E0).append((CharSequence) " ");
             spannableStringBuilder.setSpan(new jz2((byte) 0), E0.length(), E0.length() + 1, 0);
@@ -64,36 +64,36 @@ public final class oz2 extends e {
     @Override
     public final void addThemeColorKeys(HashSet hashSet) {
         super.addThemeColorKeys(hashSet);
-        hashSet.add(Integer.valueOf(ctb.B6));
-        hashSet.add(Integer.valueOf(ctb.I6));
-        hashSet.add(Integer.valueOf(ctb.d7));
-        hashSet.add(Integer.valueOf(ctb.i6));
-        hashSet.add(Integer.valueOf(ctb.t8));
-        hashSet.add(Integer.valueOf(ctb.A8));
-        hashSet.add(Integer.valueOf(ctb.v8));
-        hashSet.add(Integer.valueOf(ctb.s8));
+        hashSet.add(Integer.valueOf(etb.B6));
+        hashSet.add(Integer.valueOf(etb.I6));
+        hashSet.add(Integer.valueOf(etb.d7));
+        hashSet.add(Integer.valueOf(etb.i6));
+        hashSet.add(Integer.valueOf(etb.t8));
+        hashSet.add(Integer.valueOf(etb.A8));
+        hashSet.add(Integer.valueOf(etb.v8));
+        hashSet.add(Integer.valueOf(etb.s8));
     }
 
     @Override
     public final View createView(Context context) {
         this.actionBar.setBackButtonImage(2131231246);
         this.actionBar.setAllowOverlayTitle(false);
-        this.actionBar.setTitle(ve6.M0(2131752091, null));
-        aub.h(ctb.d6, null, this.actionBar);
+        this.actionBar.setTitle(ue6.M0(2131752091, null));
+        cub.h(etb.d6, null, this.actionBar);
         a aVar = this.actionBar;
-        int i = ctb.G6;
+        int i = etb.G6;
         int i2 = 1;
-        aub.l(aVar, 1, i, null);
-        aub.l(this.actionBar, 3, ctb.u8, null);
-        aub.l(this.actionBar, 5, i, null);
+        cub.l(aVar, 1, i, null);
+        cub.l(this.actionBar, 3, etb.u8, null);
+        cub.l(this.actionBar, 5, i, null);
         this.actionBar.setActionBarMenuOnItemClick(new ro2(this, (byte) 7));
-        r7 a = this.actionBar.x().a(0, 2131232505);
+        r7 a = this.actionBar.x().a(0, 2131232506);
         a.N();
         a.I = new b20(this, (byte) 8);
-        a.setSearchFieldHint(ve6.M0(2131745556, null));
-        this.actionBar.P(ctb.w0(null, ctb.y6, false), true);
-        this.actionBar.P(ctb.w0(null, i, false), false);
-        this.actionBar.setSearchCursorColor(ctb.w0(null, i, false));
+        a.setSearchFieldHint(ue6.M0(2131745554, null));
+        this.actionBar.P(etb.w0(null, etb.y6, false), true);
+        this.actionBar.P(etb.w0(null, i, false), false);
+        this.actionBar.setSearchCursorColor(etb.w0(null, i, false));
         this.f = false;
         this.e = false;
         lz2 lz2Var = new lz2(this, context, this.s, this.n);
@@ -101,27 +101,27 @@ public final class oz2 extends e {
         this.d = new h42(this, context, lz2Var.s);
         FrameLayout frameLayout = new FrameLayout(context);
         this.fragmentView = frameLayout;
-        k44 k44Var = new k44(context, null);
-        this.b = k44Var;
-        k44Var.c();
+        j44 j44Var = new j44(context, null);
+        this.b = j44Var;
+        j44Var.c();
         this.b.setShowAtCenter(true);
-        this.b.setText(ve6.M0(2131747890, null));
-        tb9 tb9Var = new tb9(context, null);
-        this.a = tb9Var;
-        tb9Var.setSectionsType(3);
+        this.b.setText(ue6.M0(2131747888, null));
+        ub9 ub9Var = new ub9(context, null);
+        this.a = ub9Var;
+        ub9Var.setSectionsType(3);
         this.a.setEmptyView(this.b);
         this.a.setVerticalScrollBarEnabled(false);
         this.a.setFastScrollEnabled(0);
         this.a.setFastScrollVisible(true);
-        this.a.setLayoutManager(new b86(1, false));
+        this.a.setLayoutManager(new a86(1, false));
         this.a.setAdapter(this.c);
-        tb9 tb9Var2 = this.a;
-        if (!ve6.a0) {
+        ub9 ub9Var2 = this.a;
+        if (!ue6.a0) {
             i2 = 2;
         }
-        tb9Var2.setVerticalScrollbarPosition(i2);
-        frameLayout.addView(this.a, uxe.c(-1.0f, -1));
-        frameLayout.addView(this.b, uxe.c(-1.0f, -1));
+        ub9Var2.setVerticalScrollbarPosition(i2);
+        frameLayout.addView(this.a, vxe.c(-1.0f, -1));
+        frameLayout.addView(this.b, vxe.c(-1.0f, -1));
         this.a.setOnItemClickListener(new u(this, (byte) 17));
         this.a.setOnScrollListener(new tp2(this, (byte) 3));
         return this.fragmentView;
@@ -130,18 +130,18 @@ public final class oz2 extends e {
     @Override
     public final ArrayList getThemeDescriptions() {
         ArrayList arrayList = new ArrayList();
-        arrayList.add(new cub(this.actionBar, 134217728, (Class[]) null, (Paint) null, (Drawable[]) null, (bub) null, ctb.C8));
-        arrayList.add(new cub(this.actionBar, 67108864, (Class[]) null, (Paint) null, (Drawable[]) null, (bub) null, ctb.D8));
-        arrayList.add(new cub(this.a, 33554432, (Class[]) null, (Paint) null, (Drawable[]) null, (bub) null, ctb.l7));
-        arrayList.add(new cub(this.a, 33554432, (Class[]) null, (Paint) null, (Drawable[]) null, (bub) null, ctb.m7));
-        arrayList.add(new cub(this.a, 33554432, (Class[]) null, (Paint) null, (Drawable[]) null, (bub) null, ctb.n7));
-        arrayList.add(new cub(this.b, 4, (Class[]) null, (Paint) null, (Drawable[]) null, (bub) null, ctb.c7));
+        arrayList.add(new eub(this.actionBar, 134217728, (Class[]) null, (Paint) null, (Drawable[]) null, (dub) null, etb.C8));
+        arrayList.add(new eub(this.actionBar, 67108864, (Class[]) null, (Paint) null, (Drawable[]) null, (dub) null, etb.D8));
+        arrayList.add(new eub(this.a, 33554432, (Class[]) null, (Paint) null, (Drawable[]) null, (dub) null, etb.l7));
+        arrayList.add(new eub(this.a, 33554432, (Class[]) null, (Paint) null, (Drawable[]) null, (dub) null, etb.m7));
+        arrayList.add(new eub(this.a, 33554432, (Class[]) null, (Paint) null, (Drawable[]) null, (dub) null, etb.n7));
+        arrayList.add(new eub(this.b, 4, (Class[]) null, (Paint) null, (Drawable[]) null, (dub) null, etb.c7));
         return arrayList;
     }
 
     @Override
     public final boolean isLightStatusBar() {
-        if (yn2.h(ctb.w0(null, ctb.d6, true)) > 0.699999988079071d) {
+        if (yn2.h(etb.w0(null, etb.d6, true)) > 0.699999988079071d) {
             return true;
         }
         return false;
@@ -162,21 +162,21 @@ public final class oz2 extends e {
             super.onThemeColorsChanged();
             a aVar = this.actionBar;
             if (aVar != null) {
-                aVar.P(ctb.w0(null, ctb.y6, false), true);
+                aVar.P(etb.w0(null, etb.y6, false), true);
                 a aVar2 = this.actionBar;
-                int i = ctb.G6;
-                aVar2.P(ctb.w0(null, i, false), false);
-                this.actionBar.setSearchCursorColor(ctb.w0(null, i, false));
+                int i = etb.G6;
+                aVar2.P(etb.w0(null, i, false), false);
+                this.actionBar.setSearchCursorColor(etb.w0(null, i, false));
             }
-            tb9 tb9Var = this.a;
-            if (tb9Var != null) {
-                tb9Var.D1();
+            ub9 ub9Var = this.a;
+            if (ub9Var != null) {
+                ub9Var.D1();
                 if (this.a.getFastScroll() != null) {
                     this.a.getFastScroll().invalidate();
                 }
             }
         } catch (Exception e) {
-            ae4.g(e, true);
+            zd4.g(e, true);
         }
     }
 }

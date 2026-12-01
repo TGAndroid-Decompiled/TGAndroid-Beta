@@ -122,18 +122,18 @@ public final class vf7 {
         return h(z);
     }
 
-    public final int e(int i, ysb ysbVar) {
+    public final int e(int i, atb atbVar) {
         boolean o;
         int[] iArr;
         int i2;
         if (i >= 0 && i <= 5) {
             if (this.b && (i2 = this.c) >= 0 && i2 < 7) {
-                return ctb.v0(ctb.r8[i2], ysbVar);
+                return etb.v0(etb.r8[i2], atbVar);
             }
-            if (ysbVar != null) {
-                o = ysbVar.b();
+            if (atbVar != null) {
+                o = atbVar.b();
             } else {
-                o = ctb.I.o();
+                o = etb.I.o();
             }
             if (o) {
                 iArr = this.h;
@@ -147,7 +147,7 @@ public final class vf7 {
 
     public final int f() {
         int[] iArr;
-        if (ctb.I.o()) {
+        if (etb.I.o()) {
             iArr = this.h;
         } else {
             iArr = this.g;
@@ -157,7 +157,7 @@ public final class vf7 {
 
     public final int g() {
         int[] iArr;
-        if (ctb.I.o()) {
+        if (etb.I.o()) {
             iArr = this.h;
         } else {
             iArr = this.g;
@@ -177,7 +177,7 @@ public final class vf7 {
 
     public final int i() {
         int[] iArr;
-        if (ctb.I.o()) {
+        if (etb.I.o()) {
             iArr = this.h;
         } else {
             iArr = this.g;
@@ -197,7 +197,7 @@ public final class vf7 {
 
     public final int k() {
         int[] iArr;
-        if (ctb.I.o()) {
+        if (etb.I.o()) {
             iArr = this.h;
         } else {
             iArr = this.g;

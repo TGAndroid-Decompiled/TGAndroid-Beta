@@ -1,11 +1,11 @@
 package defpackage;
-public final class hw9 extends qp6 {
+public final class hw9 extends xq4 {
     @Override
-    public final cb3 M(tp6 tp6Var, kq4 kq4Var, kq4 kq4Var2, boolean z) {
-        cb3 M = super.M(tp6Var, kq4Var, kq4Var2, z);
-        if (M.d == 1) {
-            return new cb3(tp6Var.a, kq4Var, kq4Var2, 3, 0);
-        }
-        return M;
+    public final void g(jq4 jq4Var) {
+        iq4 a = jq4Var.a();
+        a.Q = 0;
+        a.R = 0;
+        a.t = 8192;
+        super.g(new jq4(a));
     }
 }

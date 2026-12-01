@@ -1,31 +1,29 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.messenger.voip.VoIPService;
-import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 public final class tqc implements Runnable {
     public final byte a;
-    public final TLObject b;
-    public final ArrayList c;
-    public final ArrayList d;
-    public final Runnable e;
+    public final VoIPService b;
+    public final TLRPC.GroupCallParticipant c;
 
-    public tqc(TLObject tLObject, ArrayList arrayList, ArrayList arrayList2, Runnable runnable, byte b) {
+    public tqc(VoIPService voIPService, TLRPC.GroupCallParticipant groupCallParticipant, byte b) {
         this.a = b;
-        this.b = tLObject;
-        this.c = arrayList;
-        this.d = arrayList2;
-        this.e = runnable;
+        this.b = voIPService;
+        this.c = groupCallParticipant;
     }
 
     @Override
     public final void run() {
-        switch (this.a) {
+        byte b = this.a;
+        TLRPC.GroupCallParticipant groupCallParticipant = this.c;
+        VoIPService voIPService = this.b;
+        switch (b) {
             case 0:
-                VoIPService.lambda$startConferenceGroupCall$51(this.b, this.c, this.d, this.e);
+                voIPService.lambda$startGroupCall$29(groupCallParticipant);
                 return;
             default:
-                VoIPService.lambda$startConferenceGroupCall$43(this.b, this.c, this.d, this.e);
+                voIPService.lambda$startConferenceGroupCall$40(groupCallParticipant);
                 return;
         }
     }

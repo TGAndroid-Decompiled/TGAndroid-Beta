@@ -1,11 +1,6 @@
 package defpackage;
 
-import android.os.IBinder;
-public final class yn5 implements ao5 {
-    public IBinder a;
-
-    @Override
-    public final IBinder asBinder() {
-        return this.a;
-    }
+import android.os.Binder;
+public abstract class yn5 extends Binder implements zn5 {
+    public static final int a = 0;
 }

@@ -1,7 +1,7 @@
 package defpackage;
 
 import org.telegram.tgnet.ConnectionsManager;
-public final class vx implements tsa {
+public final class vx implements usa {
     public final byte a = 2;
     public final long b;
     public final int c;
@@ -40,11 +40,11 @@ public final class vx implements tsa {
         switch (this.a) {
             case 0:
                 StringBuilder sb = new StringBuilder("AtomSizeTooSmall{type=");
-                sb.append(jhc.f0(this.c));
+                sb.append(mhc.f0(this.c));
                 sb.append(", size=");
                 sb.append(this.b);
                 sb.append(", minHeaderSize=");
-                return mm9.k(sb, this.d, "}");
+                return nm9.k(sb, this.d, "}");
             default:
                 return super.toString();
         }

@@ -1,93 +1,106 @@
 package defpackage;
 
-import android.os.Binder;
-import android.os.IBinder;
+import android.media.MediaMetadata;
+import android.media.session.MediaController;
+import android.media.session.MediaSession;
+import android.media.session.PlaybackState;
+import android.os.Build;
+import android.os.Bundle;
 import android.os.Parcel;
+import android.support.v4.media.MediaDescriptionCompat;
+import android.support.v4.media.MediaMetadataCompat;
+import android.support.v4.media.session.MediaSessionCompat$QueueItem;
+import android.support.v4.media.session.PlaybackStateCompat;
 import java.lang.ref.WeakReference;
-public final class zr6 extends Binder implements kn5 {
+import java.util.ArrayList;
+import java.util.List;
+public final class zr6 extends MediaController.Callback {
     public final WeakReference a;
 
-    public zr6() {
-        attachInterface(this, "android.support.v4.media.session.IMediaControllerCallback");
-        this.a = new WeakReference(null);
+    public zr6(by6 by6Var) {
+        this.a = new WeakReference(by6Var);
     }
 
     @Override
-    public final void g(int i) {
-        if (this.a.get() == null) {
-            return;
-        }
-        kic.d();
-    }
-
-    @Override
-    public final void i(int i) {
-        if (this.a.get() == null) {
-            return;
-        }
-        kic.d();
-    }
-
-    @Override
-    public final void j(gk8 gk8Var) {
-        if (this.a.get() == null) {
-            return;
-        }
-        kic.d();
-    }
-
-    @Override
-    public final boolean onTransact(int i, Parcel parcel, Parcel parcel2, int i2) {
-        gk8 gk8Var;
-        if (i != 3) {
-            if (i != 9) {
-                if (i != 1598968902) {
-                    WeakReference weakReference = this.a;
-                    switch (i) {
-                        case 11:
-                            parcel.enforceInterface("android.support.v4.media.session.IMediaControllerCallback");
-                            parcel.readInt();
-                            if (weakReference.get() != null) {
-                                kic.d();
-                                return false;
-                            }
-                            break;
-                        case 12:
-                            parcel.enforceInterface("android.support.v4.media.session.IMediaControllerCallback");
-                            i(parcel.readInt());
-                            return true;
-                        case 13:
-                            parcel.enforceInterface("android.support.v4.media.session.IMediaControllerCallback");
-                            if (weakReference.get() != null) {
-                                kic.d();
-                                return false;
-                            }
-                            break;
-                        default:
-                            return super.onTransact(i, parcel, parcel2, i2);
-                    }
-                    return true;
-                }
-                parcel2.getClass();
-                parcel2.writeString("android.support.v4.media.session.IMediaControllerCallback");
-                return true;
+    public final void onAudioInfoChanged(MediaController.PlaybackInfo playbackInfo) {
+        if (((by6) this.a.get()) != null) {
+            playbackInfo.getPlaybackType();
+            playbackInfo.getAudioAttributes();
+            if (Build.VERSION.SDK_INT >= 26) {
             }
-            parcel.enforceInterface("android.support.v4.media.session.IMediaControllerCallback");
-            g(parcel.readInt());
-            return true;
+            playbackInfo.getVolumeControl();
+            playbackInfo.getMaxVolume();
+            playbackInfo.getCurrentVolume();
         }
-        parcel.enforceInterface("android.support.v4.media.session.IMediaControllerCallback");
-        if (parcel.readInt() != 0) {
-            gk8Var = gk8.CREATOR.createFromParcel(parcel);
-        } else {
-            gk8Var = null;
-        }
-        j(gk8Var);
-        return true;
     }
 
     @Override
-    public final IBinder asBinder() {
-        return this;
+    public final void onExtrasChanged(Bundle bundle) {
+        u07.E(bundle);
+        by6 by6Var = (by6) this.a.get();
+    }
+
+    @Override
+    public final void onMetadataChanged(MediaMetadata mediaMetadata) {
+        MediaMetadataCompat mediaMetadataCompat;
+        by6 by6Var = (by6) this.a.get();
+        if (by6Var != null) {
+            os osVar = MediaMetadataCompat.d;
+            if (mediaMetadata != null) {
+                Parcel obtain = Parcel.obtain();
+                mediaMetadata.writeToParcel(obtain, 0);
+                obtain.setDataPosition(0);
+                mediaMetadataCompat = MediaMetadataCompat.CREATOR.createFromParcel(obtain);
+                obtain.recycle();
+                mediaMetadataCompat.b = mediaMetadata;
+            } else {
+                mediaMetadataCompat = null;
+            }
+            by6Var.a(mediaMetadataCompat);
+        }
+    }
+
+    @Override
+    public final void onPlaybackStateChanged(PlaybackState playbackState) {
+        by6 by6Var = (by6) this.a.get();
+        if (by6Var != null && by6Var.c == null) {
+            by6Var.b(PlaybackStateCompat.a(playbackState));
+        }
+    }
+
+    @Override
+    public final void onQueueChanged(List list) {
+        MediaSessionCompat$QueueItem mediaSessionCompat$QueueItem;
+        if (((by6) this.a.get()) != null && list != null) {
+            ArrayList arrayList = new ArrayList(list.size());
+            for (Object obj : list) {
+                if (obj != null) {
+                    MediaSession.QueueItem queueItem = (MediaSession.QueueItem) obj;
+                    mediaSessionCompat$QueueItem = new MediaSessionCompat$QueueItem(queueItem, MediaDescriptionCompat.a(q07.b(queueItem)), q07.c(queueItem));
+                } else {
+                    mediaSessionCompat$QueueItem = null;
+                }
+                arrayList.add(mediaSessionCompat$QueueItem);
+            }
+        }
+    }
+
+    @Override
+    public final void onQueueTitleChanged(CharSequence charSequence) {
+        by6 by6Var = (by6) this.a.get();
+    }
+
+    @Override
+    public final void onSessionDestroyed() {
+        by6 by6Var = (by6) this.a.get();
+        if (by6Var != null) {
+            by6Var.d();
+        }
+    }
+
+    @Override
+    public final void onSessionEvent(String str, Bundle bundle) {
+        u07.E(bundle);
+        by6 by6Var = (by6) this.a.get();
     }
 }

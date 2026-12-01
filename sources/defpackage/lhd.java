@@ -1,175 +1,62 @@
 package defpackage;
 
-import j$.util.List;
-import j$.util.Objects;
-import java.util.Collection;
-import java.util.Comparator;
-import java.util.Iterator;
-import java.util.List;
-import java.util.ListIterator;
-import java.util.RandomAccess;
-import java.util.function.UnaryOperator;
-public abstract class lhd extends t9d implements List, RandomAccess, j$.util.List {
-    public static final sgd n = new sgd(bid.w, 0);
+import android.app.PendingIntent;
+import android.content.ContentProviderClient;
+import android.content.Context;
+import android.content.Intent;
+import android.net.Uri;
+import android.os.Bundle;
+import android.os.RemoteException;
+import android.util.Log;
+public abstract class lhd {
+    public static final Uri a = new Uri.Builder().scheme("content").authority("com.google.android.gms.chimera").build();
 
-    @Override
-    public final sgd listIterator(int i) {
-        int size = size();
-        if (i >= 0 && i <= size) {
-            if (isEmpty()) {
-                return n;
+    public static Intent a(Context context, gdf gdfVar) {
+        Bundle bundle;
+        ContentProviderClient acquireUnstableContentProviderClient;
+        String str = gdfVar.a;
+        Intent intent = null;
+        if (str == null) {
+            return new Intent().setComponent(null);
+        }
+        if (gdfVar.c) {
+            Bundle bundle2 = new Bundle();
+            bundle2.putString("serviceActionBundleKey", str);
+            try {
+                acquireUnstableContentProviderClient = context.getContentResolver().acquireUnstableContentProviderClient(a);
+            } catch (RemoteException | IllegalArgumentException e) {
+                Log.w("ServiceBindIntentUtils", "Dynamic intent resolution failed: ".concat(e.toString()));
+                bundle = null;
             }
-            return new sgd(this, i);
-        }
-        et3.g(qef.c(i, size, "index"));
-        return null;
-    }
-
-    @Override
-    public final void add(int i, Object obj) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final boolean addAll(int i, Collection collection) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public boolean contains(Object obj) {
-        if (indexOf(obj) >= 0) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final boolean equals(Object obj) {
-        if (obj != this) {
-            if (obj instanceof List) {
-                List list = (List) obj;
-                int size = size();
-                if (size == list.size()) {
-                    if (list instanceof RandomAccess) {
-                        for (int i = 0; i < size; i++) {
-                            if (Objects.equals(get(i), list.get(i))) {
-                            }
-                        }
-                        return true;
-                    }
-                    sgd listIterator = listIterator(0);
-                    Iterator it = list.iterator();
-                    while (true) {
-                        if (listIterator.hasNext()) {
-                            if (it.hasNext()) {
-                                if (!Objects.equals(listIterator.next(), it.next())) {
-                                    break;
-                                }
-                            } else {
-                                break;
-                            }
-                        } else if (!it.hasNext()) {
-                            return true;
+            if (acquireUnstableContentProviderClient != null) {
+                bundle = acquireUnstableContentProviderClient.call("serviceIntentCall", null, bundle2);
+                acquireUnstableContentProviderClient.release();
+                if (bundle != null) {
+                    Intent intent2 = (Intent) bundle.getParcelable("serviceResponseIntentKey");
+                    if (intent2 != null) {
+                        intent = intent2;
+                    } else {
+                        PendingIntent pendingIntent = (PendingIntent) bundle.getParcelable("serviceMissingResolutionIntentKey");
+                        if (pendingIntent != null) {
+                            StringBuilder sb = new StringBuilder(str.length() + 72);
+                            sb.append("Dynamic lookup for intent failed for action ");
+                            sb.append(str);
+                            sb.append(" but has possible resolution");
+                            Log.w("ServiceBindIntentUtils", sb.toString());
+                            throw new ahd(new zt2(25, pendingIntent, null));
                         }
                     }
                 }
-            }
-            return false;
-        }
-        return true;
-    }
-
-    @Override
-    public final int hashCode() {
-        int size = size();
-        int i = 1;
-        for (int i2 = 0; i2 < size; i2++) {
-            i = (i * 31) + get(i2).hashCode();
-        }
-        return i;
-    }
-
-    public int indexOf(Object obj) {
-        if (obj == null) {
-            return -1;
-        }
-        int size = size();
-        for (int i = 0; i < size; i++) {
-            if (obj.equals(get(i))) {
-                return i;
+                if (intent == null) {
+                    Log.w("ServiceBindIntentUtils", "Dynamic lookup for intent failed for action: ".concat(str));
+                }
+            } else {
+                throw new RemoteException("Failed to acquire ContentProviderClient");
             }
         }
-        return -1;
-    }
-
-    @Override
-    public final Iterator iterator() {
-        return listIterator(0);
-    }
-
-    public int lastIndexOf(Object obj) {
-        if (obj == null) {
-            return -1;
+        if (intent == null) {
+            return new Intent(str).setPackage(gdfVar.b);
         }
-        for (int size = size() - 1; size >= 0; size--) {
-            if (obj.equals(get(size))) {
-                return size;
-            }
-        }
-        return -1;
-    }
-
-    @Override
-    public final ListIterator listIterator() {
-        return listIterator(0);
-    }
-
-    @Override
-    public final Object remove(int i) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final void replaceAll(UnaryOperator unaryOperator) {
-        List.CC.$default$replaceAll(this, unaryOperator);
-    }
-
-    @Override
-    public final Object set(int i, Object obj) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final void sort(Comparator comparator) {
-        List.CC.$default$sort(this, comparator);
-    }
-
-    @Override
-    public int w(Object[] objArr) {
-        int size = size();
-        for (int i = 0; i < size; i++) {
-            objArr[i] = get(i);
-        }
-        return size;
-    }
-
-    public lhd y() {
-        if (size() <= 1) {
-            return this;
-        }
-        return new bhd(this);
-    }
-
-    @Override
-    public lhd subList(int i, int i2) {
-        qef.b(i, i2, size());
-        int i3 = i2 - i;
-        if (i3 == size()) {
-            return this;
-        }
-        if (i3 == 0) {
-            return bid.w;
-        }
-        return new fhd(this, i, i3);
+        return intent;
     }
 }

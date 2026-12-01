@@ -9,7 +9,7 @@ import android.graphics.drawable.Drawable;
 import android.widget.FrameLayout;
 import java.util.HashMap;
 import java.util.HashSet;
-public final class j63 extends FrameLayout implements vsb {
+public final class j63 extends FrameLayout implements xsb {
     public final Drawable a;
     public final Rect b;
     public final Paint c;
@@ -38,20 +38,20 @@ public final class j63 extends FrameLayout implements vsb {
         this.r = 0.0f;
         this.s = 0.0f;
         this.w = new Path();
-        Drawable mutate = context.getDrawable(2131232692).mutate();
+        Drawable mutate = context.getDrawable(2131232693).mutate();
         this.a = mutate;
         int M = gl.M(7.0f);
         rect.bottom = M;
         rect.right = M;
         rect.top = M;
         rect.left = M;
-        int i = ctb.Ke;
-        ysb ysbVar = k63Var.t;
-        aub.x(this, mutate, i, ysbVar, PorterDuff.Mode.MULTIPLY);
+        int i = etb.Ke;
+        atb atbVar = k63Var.t;
+        cub.x(this, mutate, i, atbVar, PorterDuff.Mode.MULTIPLY);
         if (k63Var.z == 2) {
             paint.setColor(yn2.f(0.13f, -16777216, -1));
         } else {
-            paint.setColor(ctb.v0(ctb.G8, ysbVar));
+            paint.setColor(etb.v0(etb.G8, atbVar));
         }
     }
 
@@ -64,8 +64,8 @@ public final class j63 extends FrameLayout implements vsb {
     public final void invalidate() {
         super.invalidate();
         k63 k63Var = this.x;
-        y89 y89Var = k63Var.n;
-        if (k63Var.z != 1 && (y89Var == null || y89Var.getDelegate() == null || !y89Var.getDelegate().t())) {
+        a99 a99Var = k63Var.n;
+        if (k63Var.z != 1 && (a99Var == null || a99Var.getDelegate() == null || !a99Var.getDelegate().t())) {
             return;
         }
         k63Var.m.g0.invalidate();
@@ -82,11 +82,11 @@ public final class j63 extends FrameLayout implements vsb {
         try {
             k63 k63Var = this.x;
             if (k63Var.z != 2 && (paint = this.c) != null) {
-                paint.setColor(ctb.v0(ctb.G8, k63Var.t));
+                paint.setColor(etb.v0(etb.G8, k63Var.t));
                 invalidate();
             }
         } catch (Exception e) {
-            ae4.g(e, true);
+            zd4.g(e, true);
         }
     }
 

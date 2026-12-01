@@ -1,7 +1,7 @@
 package defpackage;
-public abstract class m63 extends fm6 {
+public abstract class m63 extends em6 {
     @Override
-    public final void a(bwd bwdVar) {
-        bwdVar.d(this);
+    public final void a(cwd cwdVar) {
+        cwdVar.d(this);
     }
 }

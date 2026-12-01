@@ -31,15 +31,15 @@ public final class lg7 implements Runnable {
         throw new UnsupportedOperationException("Method not decompiled: defpackage.lg7.run():void");
     }
 
-    public lg7(i2b i2bVar, TLObject tLObject, Runnable runnable, TLRPC.TL_error tL_error, boolean z, long j, int i, a87 a87Var, long j2) {
-        this.f = i2bVar;
+    public lg7(j2b j2bVar, TLObject tLObject, Runnable runnable, TLRPC.TL_error tL_error, boolean z, long j, int i, z77 z77Var, long j2) {
+        this.f = j2bVar;
         this.h = tLObject;
         this.n = runnable;
         this.r = tL_error;
         this.b = z;
         this.c = j;
         this.d = i;
-        this.s = a87Var;
+        this.s = z77Var;
         this.e = j2;
     }
 }

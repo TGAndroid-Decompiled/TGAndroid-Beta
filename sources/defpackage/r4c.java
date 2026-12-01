@@ -1,21 +1,9 @@
 package defpackage;
-
-import androidx.recyclerview.widget.RecyclerView;
-public final class r4c extends oc9 {
+public final class r4c {
     public final byte a;
+    public byte b;
 
-    public r4c(byte b) {
-        this.a = b;
-    }
-
-    @Override
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        byte b = this.a;
-    }
-
-    private final void c(RecyclerView recyclerView, int i, int i2) {
-    }
-
-    private final void d(RecyclerView recyclerView, int i, int i2) {
+    public r4c(int i) {
+        this.a = i;
     }
 }

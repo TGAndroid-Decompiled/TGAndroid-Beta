@@ -21,13 +21,13 @@ public final class cs1 extends zv1 {
     public final void d() {
         int i;
         try {
-            int themedColor = this.n.getThemedColor(ctb.nf);
+            int themedColor = this.n.getThemedColor(etb.nf);
             if (this.e != null) {
                 Drawable background = getBackground();
                 Drawable drawable = this.e;
                 if (background == drawable) {
                     if (themedColor != this.f) {
-                        ctb.F1(drawable, 436207615 & themedColor, true);
+                        etb.F1(drawable, 436207615 & themedColor, true);
                     }
                     if (getImageView() != null && (themedColor != this.f || getImageView().getColorFilter() == null)) {
                         getImageView().setColorFilter(new PorterDuffColorFilter(themedColor, PorterDuff.Mode.MULTIPLY));
@@ -45,7 +45,7 @@ public final class cs1 extends zv1 {
                 i = 0;
             }
             int i2 = i;
-            rf0 W = ctb.W(gl.M(19.0f), themedColor & 436207615, i2, gl.M(3.0f), 0, gl.M(3.0f));
+            rf0 W = etb.W(gl.M(19.0f), themedColor & 436207615, i2, gl.M(3.0f), 0, gl.M(3.0f));
             this.e = W;
             setBackground(W);
             if (getImageView() != null) {
@@ -55,7 +55,7 @@ public final class cs1 extends zv1 {
             if (getTextView() == null) {
             }
         } catch (Exception e) {
-            ae4.g(e, true);
+            zd4.g(e, true);
         }
     }
 

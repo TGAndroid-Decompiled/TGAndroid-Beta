@@ -1,7 +1,7 @@
 package defpackage;
 
 import java.util.concurrent.atomic.AtomicReferenceFieldUpdater;
-public final class m2 extends jvd {
+public final class m2 extends kvd {
     public final AtomicReferenceFieldUpdater a;
     public final AtomicReferenceFieldUpdater b;
     public final AtomicReferenceFieldUpdater c;

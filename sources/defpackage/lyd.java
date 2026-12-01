@@ -1,17 +1,18 @@
 package defpackage;
-public final class lyd implements gv7 {
-    public static final lyd a = new Object();
 
-    static {
-        nsb.z(nsb.p(tid.class, nsb.t(nsb.p(tid.class, nsb.t(nsb.p(tid.class, new mhd(1)), 2)), 3)));
+import android.util.Base64;
+public abstract class lyd {
+    public static byte[] a(String str) {
+        if (str == null) {
+            return null;
+        }
+        return Base64.decode(str, 11);
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            hv7 hv7Var = (hv7) obj2;
-            throw null;
+    public static String b(byte[] bArr) {
+        if (bArr == null) {
+            return null;
         }
-        throw new ClassCastException();
+        return Base64.encodeToString(bArr, 11);
     }
 }

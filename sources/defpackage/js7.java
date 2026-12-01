@@ -1,29 +1,99 @@
 package defpackage;
 
+import android.content.res.ColorStateList;
 import android.os.Bundle;
-public abstract class js7 {
-    public as7 a;
-    public CharSequence b;
-    public CharSequence c;
-    public boolean d = false;
+import android.text.SpannableStringBuilder;
+import android.text.TextUtils;
+import android.text.style.TextAppearanceSpan;
+import java.util.ArrayList;
+import java.util.Locale;
+public final class js7 extends ks7 {
+    public final ArrayList e = new ArrayList();
+    public final ArrayList f = new ArrayList();
+    public final lb8 g;
+    public String h;
+    public Boolean i;
 
-    public void a(Bundle bundle) {
-        if (this.d) {
-            bundle.putCharSequence("android.summaryText", this.c);
+    public js7() {
+        ?? obj = new Object();
+        obj.a = "";
+        obj.b = null;
+        obj.c = null;
+        obj.d = null;
+        obj.e = false;
+        obj.f = false;
+        this.g = obj;
+    }
+
+    @Override
+    public final void a(Bundle bundle) {
+        super.a(bundle);
+        lb8 lb8Var = this.g;
+        bundle.putCharSequence("android.selfDisplayName", lb8Var.a);
+        bundle.putBundle("android.messagingStyleUser", lb8Var.b());
+        bundle.putCharSequence("android.hiddenConversationTitle", this.h);
+        if (this.h != null && this.i.booleanValue()) {
+            bundle.putCharSequence("android.conversationTitle", this.h);
         }
-        CharSequence charSequence = this.b;
-        if (charSequence != null) {
-            bundle.putCharSequence("android.title.big", charSequence);
+        ArrayList arrayList = this.e;
+        if (!arrayList.isEmpty()) {
+            bundle.putParcelableArray("android.messages", is7.a(arrayList));
         }
-        String c = c();
-        if (c != null) {
-            bundle.putString("androidx.core.app.extra.COMPAT_TEMPLATE", c);
+        ArrayList arrayList2 = this.f;
+        if (!arrayList2.isEmpty()) {
+            bundle.putParcelableArray("android.messages.historic", is7.a(arrayList2));
+        }
+        Boolean bool = this.i;
+        if (bool != null) {
+            bundle.putBoolean("android.isGroupConversation", bool.booleanValue());
         }
     }
 
-    public abstract void b(c41 c41Var);
+    @Override
+    public final void b(defpackage.c41 r10) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.js7.b(c41):void");
+    }
 
-    public String c() {
-        return null;
+    @Override
+    public final String c() {
+        return "androidx.core.app.NotificationCompat$MessagingStyle";
+    }
+
+    public final SpannableStringBuilder d(is7 is7Var) {
+        di0 di0Var;
+        String str = di0.b;
+        if (TextUtils.getLayoutDirectionFromLocale(Locale.getDefault()) == 1) {
+            di0Var = di0.e;
+        } else {
+            di0Var = di0.d;
+        }
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
+        CharSequence charSequence = is7Var.c.a;
+        int i = -16777216;
+        if (TextUtils.isEmpty(charSequence)) {
+            charSequence = this.g.a;
+            int i2 = this.a.w;
+            if (i2 != 0) {
+                i = i2;
+            }
+        }
+        SpannableStringBuilder c = di0Var.c(charSequence);
+        spannableStringBuilder.append((CharSequence) c);
+        spannableStringBuilder.setSpan(new TextAppearanceSpan(null, 0, 0, ColorStateList.valueOf(i), null), spannableStringBuilder.length() - c.length(), spannableStringBuilder.length(), 33);
+        CharSequence charSequence2 = is7Var.a;
+        if (charSequence2 == null) {
+            charSequence2 = "";
+        }
+        spannableStringBuilder.append((CharSequence) "  ").append((CharSequence) di0Var.c(charSequence2));
+        return spannableStringBuilder;
+    }
+
+    public js7(lb8 lb8Var) {
+        if (!TextUtils.isEmpty(lb8Var.a)) {
+            this.g = lb8Var;
+        } else {
+            te6.i("User's name must not be empty.");
+            throw null;
+        }
     }
 }

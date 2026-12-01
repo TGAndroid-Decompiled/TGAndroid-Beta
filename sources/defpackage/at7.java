@@ -1,215 +1,351 @@
 package defpackage;
 
-import android.app.NotificationChannel;
-import android.graphics.Bitmap;
-import android.graphics.Typeface;
-import android.graphics.drawable.Drawable;
-import android.graphics.fonts.Font;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.PorterDuff;
+import android.text.TextUtils;
 import android.view.View;
+import android.view.accessibility.AccessibilityNodeInfo;
 import android.widget.FrameLayout;
-import java.util.ArrayList;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-import org.webrtc.NativeLifecycleLock;
-import org.webrtc.PeerConnection;
-import org.webrtc.PeerConnectionFactory;
-public final class at7 implements ed, xe3, yqa, zqa, b08, oq5, ku7, yl0, uv7, NativeLifecycleLock.NativeDisposer, NativeLifecycleLock.NativePointerCallable, NativeLifecycleLock.NativePointerRunnable, mw4 {
-    public final byte a;
+import android.widget.ImageView;
+import android.widget.TextView;
+import org.telegram.ui.Components.Switch;
+public class at7 extends FrameLayout {
+    public final TextView a;
+    public final hn b;
+    public final TextView c;
+    public final ImageView d;
+    public final zs7 e;
+    public boolean f;
+    public boolean h;
+    public boolean n;
+    public final byte r;
+    public boolean s;
 
-    public at7(byte b) {
-        this.a = b;
-    }
-
-    public static NotificationChannel e(Object obj) {
-        return (NotificationChannel) obj;
-    }
-
-    public static Font h(Object obj) {
-        return (Font) obj;
-    }
-
-    @Override
-    public final Typeface a() {
-        switch (this.a) {
-            case 12:
-                return gl.o1("fonts/rmedium.ttf");
-            case 13:
-                return gl.o1("fonts/rmediumitalic.ttf");
-            case 14:
-                return Typeface.create("serif", 1);
-            case 15:
-                return gl.o1("fonts/rcondensedbold.ttf");
-            case 16:
-                return gl.o1("fonts/rmono.ttf");
-            default:
-                return gl.o1("fonts/mw_bold.ttf");
+    public at7(Context context, int i, int i2, boolean z, atb atbVar) {
+        super(context);
+        int i3;
+        int i4;
+        int i5;
+        float f;
+        float f2;
+        int i6;
+        int i7;
+        int i8;
+        float f3;
+        int i9;
+        float f4;
+        int i10;
+        int i11;
+        int i12;
+        float f5;
+        float f6;
+        int i13;
+        int i14;
+        int i15;
+        this.h = true;
+        setWillNotDraw(false);
+        this.r = i2;
+        if (z) {
+            ImageView imageView = new ImageView(context);
+            this.d = imageView;
+            imageView.setFocusable(false);
+            imageView.setScaleType(ImageView.ScaleType.CENTER);
+            if (ue6.a0) {
+                i15 = 5;
+            } else {
+                i15 = 3;
+            }
+            addView(imageView, vxe.d(48, 48.0f, i15 | 16, 8.0f, 0.0f, 8.0f, 0.0f));
         }
+        TextView textView = new TextView(context);
+        this.a = textView;
+        cub.X(textView, etb.G6, atbVar);
+        zo8.w(textView, 1, 16.0f, 1, 1);
+        textView.setSingleLine(true);
+        if (ue6.a0) {
+            i3 = 5;
+        } else {
+            i3 = 3;
+        }
+        textView.setGravity(i3 | 16);
+        textView.setEllipsize(TextUtils.TruncateAt.END);
+        boolean z2 = ue6.a0;
+        if (z2) {
+            i4 = 5;
+        } else {
+            i4 = 3;
+        }
+        int i16 = i4 | 48;
+        if (z2) {
+            f = 80.0f;
+        } else {
+            if (z) {
+                i5 = 64;
+            } else {
+                i5 = i;
+            }
+            f = i5;
+        }
+        int i17 = (i2 - 70) / 2;
+        float f7 = i17 + 13;
+        if (z2) {
+            if (z) {
+                i14 = 64;
+            } else {
+                i14 = i;
+            }
+            f2 = i14;
+        } else {
+            f2 = 80.0f;
+        }
+        addView(textView, vxe.d(-1, -2.0f, i16, f, f7, f2, 0.0f));
+        hn hnVar = new hn(context, false, false, false);
+        this.b = hnVar;
+        hnVar.b(0.55f, 320L, q53.h);
+        int i18 = etb.z6;
+        cub.U(hnVar, i18, atbVar);
+        hnVar.setTextSize(gl.M(13.0f));
+        if (ue6.a0) {
+            i6 = 5;
+        } else {
+            i6 = 3;
+        }
+        hnVar.setGravity(i6);
+        hnVar.setPadding(0, 0, 0, 0);
+        hnVar.setEllipsizeByGradient(true);
+        boolean z3 = ue6.a0;
+        if (z3) {
+            i7 = 5;
+        } else {
+            i7 = 3;
+        }
+        int i19 = i7 | 48;
+        if (z3) {
+            f3 = 80.0f;
+        } else {
+            if (z) {
+                i8 = 64;
+            } else {
+                i8 = i;
+            }
+            f3 = i8;
+        }
+        if (z) {
+            i9 = 2;
+        } else {
+            i9 = 0;
+        }
+        float f8 = (29 - i9) + i17;
+        if (z3) {
+            if (z) {
+                i13 = 64;
+            } else {
+                i13 = i;
+            }
+            f4 = i13;
+        } else {
+            f4 = 80.0f;
+        }
+        addView(hnVar, vxe.d(-1, -2.0f, i19, f3, f8, f4, 0.0f));
+        TextView textView2 = new TextView(context);
+        this.c = textView2;
+        cub.X(textView2, i18, atbVar);
+        textView2.setTextSize(1, 13.0f);
+        if (ue6.a0) {
+            i10 = 5;
+        } else {
+            i10 = 3;
+        }
+        textView2.setGravity(i10);
+        textView2.setLines(0);
+        textView2.setMaxLines(0);
+        textView2.setSingleLine(false);
+        textView2.setEllipsize(null);
+        textView2.setPadding(0, 0, 0, 0);
+        textView2.setVisibility(8);
+        boolean z4 = ue6.a0;
+        if (z4) {
+            i11 = 5;
+        } else {
+            i11 = 3;
+        }
+        int i20 = i11 | 48;
+        if (z4) {
+            f5 = 80.0f;
+        } else {
+            if (z) {
+                i12 = 64;
+            } else {
+                i12 = i;
+            }
+            f5 = i12;
+        }
+        float f9 = (38 - (z ? 2 : 0)) + i17;
+        if (z4) {
+            f6 = z ? 64 : i;
+        } else {
+            f6 = 80.0f;
+        }
+        addView(textView2, vxe.d(-2, -2.0f, i20, f5, f9, f6, 0.0f));
+        zs7 zs7Var = new zs7(this, context, atbVar);
+        this.e = zs7Var;
+        int i21 = etb.M6;
+        int i22 = etb.N6;
+        int i23 = etb.d6;
+        zs7Var.d(i21, i22, i23, i23);
+        addView(zs7Var, vxe.d(37, 40.0f, (ue6.a0 ? 3 : 5) | 16, 21.0f, 0.0f, 21.0f, 0.0f));
+        zs7Var.setFocusable(false);
+    }
+
+    public final void b(CharSequence charSequence, CharSequence charSequence2, int i, boolean z, int i2, boolean z2, boolean z3, boolean z4) {
+        this.a.setText(charSequence);
+        ImageView imageView = this.d;
+        if (imageView != null) {
+            imageView.setImageResource(i);
+            cub.s(imageView, etb.J5, null, PorterDuff.Mode.MULTIPLY);
+        }
+        boolean z5 = this.s;
+        zs7 zs7Var = this.e;
+        zs7Var.b(i2, z, z5);
+        setMultiline(z2);
+        boolean z6 = this.n;
+        hn hnVar = this.b;
+        TextView textView = this.c;
+        if (z6) {
+            textView.setText(charSequence2);
+        } else {
+            hnVar.c(charSequence2, z4, true);
+        }
+        if (this.n) {
+            hnVar = textView;
+        }
+        hnVar.setVisibility(0);
+        zs7Var.setContentDescription(charSequence);
+        this.f = z3;
+    }
+
+    public Switch getCheckBox() {
+        return this.e;
     }
 
     @Override
-    public final void b(Object obj, float f) {
-        ry7 ry7Var = (ry7) obj;
-        switch (this.a) {
-            case 6:
-                ry7Var.f = f;
-                if (!ry7Var.E || ry7Var.G) {
-                    ry7Var.c.setStrokeWidth(gl.S1(ry7Var.w, ry7Var.x, f));
-                    ry7Var.f();
+    public final void onDraw(Canvas canvas) {
+        int y;
+        int D;
+        float f;
+        float M;
+        int i;
+        if (this.f) {
+            boolean z = ue6.a0;
+            float f2 = 20.0f;
+            ImageView imageView = this.d;
+            if (z) {
+                M = 0.0f;
+            } else {
+                if (imageView != null) {
+                    f = 64.0f;
+                } else {
+                    f = 20.0f;
                 }
-                ry7Var.invalidate();
-                return;
-            case 7:
-            default:
-                ry7Var.s = f;
-                ry7Var.f();
-                return;
-            case 8:
-                ry7Var.n = f;
-                if (!ry7Var.E || ry7Var.G) {
-                    ry7Var.f();
+                M = gl.M(f);
+            }
+            float f3 = M;
+            float measuredHeight = getMeasuredHeight() - 1;
+            int measuredWidth = getMeasuredWidth();
+            if (ue6.a0) {
+                if (imageView != null) {
+                    f2 = 64.0f;
                 }
-                ry7Var.invalidate();
-                return;
+                i = gl.M(f2);
+            } else {
+                i = 0;
+            }
+            canvas.drawLine(f3, measuredHeight, measuredWidth - i, getMeasuredHeight() - 1, etb.j0);
+        }
+        if (this.h) {
+            if (ue6.a0) {
+                y = gl.M(76.0f);
+            } else {
+                y = rw6.y(76.0f, getMeasuredWidth(), 1);
+            }
+            canvas.drawRect(y, zo8.D(22.0f, getMeasuredHeight(), 2), y + 2, gl.M(22.0f) + D, etb.j0);
         }
     }
 
     @Override
-    public final void b0(ImageReceiver imageReceiver, boolean z, boolean z2, boolean z3) {
-        r69 y;
-        if (z && !z2 && (y = imageReceiver.y()) != null) {
-            y.start();
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        accessibilityNodeInfo.setClassName("android.widget.Switch");
+        StringBuilder sb = new StringBuilder();
+        sb.append(this.a.getText());
+        if (this.n) {
+            TextView textView = this.c;
+            if (textView != null && !TextUtils.isEmpty(textView.getText())) {
+                sb.append("\n");
+                sb.append(textView.getText());
+            }
+        } else {
+            hn hnVar = this.b;
+            if (hnVar != null && !TextUtils.isEmpty(hnVar.getText())) {
+                sb.append("\n");
+                sb.append(hnVar.getText());
+            }
         }
+        accessibilityNodeInfo.setContentDescription(sb);
+        accessibilityNodeInfo.setCheckable(true);
+        accessibilityNodeInfo.setChecked(this.e.h);
     }
 
     @Override
-    public final String c(int i) {
-        if (i == 0) {
-            return ve6.M0(2131753784, null);
+    public final void onMeasure(int i, int i2) {
+        if (this.n) {
+            super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), 0);
+        } else {
+            super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(gl.M(this.r), 1073741824));
         }
-        if (i == 1) {
-            return ve6.a0("AutoLockInTime", null, 2131753783, ve6.G(1, "Minutes", new Object[0]));
-        }
-        if (i == 2) {
-            return ve6.a0("AutoLockInTime", null, 2131753783, ve6.G(5, "Minutes", new Object[0]));
-        }
-        if (i == 3) {
-            return ve6.a0("AutoLockInTime", null, 2131753783, ve6.G(1, "Hours", new Object[0]));
-        }
-        if (i == 4) {
-            return ve6.a0("AutoLockInTime", null, 2131753783, ve6.G(5, "Hours", new Object[0]));
-        }
-        return "";
     }
 
-    @Override
-    public final Object call(long j) {
-        return PeerConnectionFactory.j(j);
+    public void setAnimationsEnabled(boolean z) {
+        this.s = z;
     }
 
-    @Override
-    public final void d(Object obj, kw4 kw4Var, int[] iArr) {
-        ArrayList arrayList;
-        fc8 fc8Var = (fc8) obj;
-        dp dpVar = fc8Var.e;
-        if (!dpVar.q(kw4Var, new bc8(fc8Var, (byte) 1)) && fc8Var.d != null) {
+    public void setChecked(boolean z) {
+        this.e.c(z, true);
+    }
+
+    public void setDrawLine(boolean z) {
+        this.h = z;
+    }
+
+    public void setMultiline(boolean z) {
+        this.n = z;
+        hn hnVar = this.b;
+        TextView textView = this.c;
+        if (z) {
+            textView.setVisibility(0);
+            hnVar.setVisibility(8);
+            textView.setPadding(0, 0, 0, gl.M(14.0f));
             return;
         }
-        byte b = fc8Var.E;
-        if (b != 1 && b != 2 && b != 10 && fc8Var.F) {
-            arrayList = (ArrayList) dpVar.d;
+        textView.setVisibility(8);
+        hnVar.setVisibility(0);
+        hnVar.setPadding(0, 0, 0, 0);
+    }
+
+    public void setValue(CharSequence charSequence) {
+        if (this.n) {
+            this.c.setText(charSequence);
         } else {
-            arrayList = (ArrayList) dpVar.e;
-        }
-        fc8Var.d = arrayList;
-        FrameLayout frameLayout = fc8Var.w;
-        if (frameLayout != null) {
-            frameLayout.setVisibility(8);
-        }
-        tb9 tb9Var = fc8Var.r;
-        if (tb9Var != null && tb9Var.getEmptyView() == null) {
-            fc8Var.r.setEmptyView(fc8Var.x);
-        }
-        c30 c30Var = fc8Var.s;
-        if (c30Var != null) {
-            c30Var.f();
-        }
-        fc8Var.h = false;
-    }
-
-    @Override
-    public final void dispose(long j) {
-        switch (this.a) {
-            case 23:
-                PeerConnection.lambda$dispose$48(j);
-                return;
-            default:
-                PeerConnectionFactory.n(j);
-                return;
+            this.b.c(charSequence, true, true);
         }
     }
 
-    @Override
-    public final float get(Object obj) {
-        ry7 ry7Var = (ry7) obj;
-        switch (this.a) {
-            case 5:
-                return ry7Var.f;
-            case 6:
-            default:
-                return ry7Var.s;
-            case 7:
-                return ry7Var.n;
-        }
+    public int a(int i) {
+        return i;
     }
 
-    @Override
-    public final int l(ysb ysbVar, boolean z) {
-        Bitmap bitmap = w39.a;
-        return (((int) sw6.d(dnd.b[3], 255.0f, 100.0f, 0.5f)) << 24) | 16777215;
-    }
-
-    @Override
-    public final e8d q0(View view, e8d e8dVar) {
-        return e8d.b;
-    }
-
-    @Override
-    public final void r(hd hdVar, int i) {
-        switch (this.a) {
-            case 2:
-                hdVar.dismiss();
-                return;
-            case 3:
-                e S = LaunchActivity.S();
-                if (S != null) {
-                    S.presentFragment(new cwc());
-                    return;
-                }
-                return;
-            case 27:
-                hdVar.dismiss();
-                return;
-            default:
-                hdVar.dismiss();
-                return;
-        }
-    }
-
-    @Override
-    public final void run(long j) {
-        PeerConnectionFactory.e(j);
-    }
-
-    @Override
-    public final void L(ImageReceiver imageReceiver) {
-    }
-
-    @Override
-    public final void f(n19 n19Var) {
-    }
-
-    @Override
-    public final void B0(int i, Drawable drawable) {
+    public at7(Context context) {
+        this(context, 21, 70, false, null);
     }
 }

@@ -18,18 +18,18 @@ public final class mc2 implements Runnable {
     private final void a() {
         int i;
         k5 k5Var = (k5) this.d;
-        nca B = nca.B(k5Var.a);
+        oca B = oca.B(k5Var.a);
         ArrayList arrayList = (ArrayList) B.a.get("group_" + this.c);
         if (arrayList != null && !arrayList.isEmpty()) {
-            yba ybaVar = (yba) arrayList.get(0);
-            a87 a87Var = (a87) m00.g(1, ybaVar.x);
-            ybaVar.G = a87Var.e1();
-            a87Var.k.params.put("final", "1");
+            aca acaVar = (aca) arrayList.get(0);
+            z77 z77Var = (z77) m00.g(1, acaVar.x);
+            acaVar.G = z77Var.e1();
+            z77Var.k.params.put("final", "1");
             TLRPC.TL_messages_messages tL_messages_messages = new TLRPC.TL_messages_messages();
-            tL_messages_messages.messages.add(a87Var.k);
-            if (!ybaVar.I && !ybaVar.J) {
+            tL_messages_messages.messages.add(z77Var.k);
+            if (!acaVar.I && !acaVar.J) {
                 vi7 a0 = vi7.a0(k5Var.a);
-                long j = ybaVar.a;
+                long j = acaVar.a;
                 if (this.b != 0) {
                     i = 1;
                 } else {
@@ -37,7 +37,7 @@ public final class mc2 implements Runnable {
                 }
                 a0.i1(-2, 0, i, j, 0L, tL_messages_messages, false);
             }
-            B.s0(ybaVar, true);
+            B.s0(acaVar, true);
         }
     }
 

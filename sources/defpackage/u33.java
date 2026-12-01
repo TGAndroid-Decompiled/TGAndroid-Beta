@@ -2,7 +2,7 @@ package defpackage;
 
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
-public final class u33 implements rt4 {
+public final class u33 implements qt4 {
     public final byte a;
     public final Object b;
     public final Object c;
@@ -19,25 +19,25 @@ public final class u33 implements rt4 {
         String[] names;
         String str;
         byte b = this.a;
-        jec jecVar = jec.a;
+        lec lecVar = lec.a;
         Object obj2 = this.c;
         Object obj3 = this.b;
         switch (b) {
             case 0:
-                ((tt4) obj3).invoke(((id9) obj2).a);
-                return jecVar;
+                ((st4) obj3).invoke(((jd9) obj2).a);
+                return lecVar;
             case 1:
-                ((tt4) obj3).invoke(((id9) obj2).a);
-                return jecVar;
+                ((st4) obj3).invoke(((jd9) obj2).a);
+                return lecVar;
             default:
-                lda ldaVar = (lda) obj3;
+                mda mdaVar = (mda) obj3;
                 LinkedHashMap linkedHashMap = new LinkedHashMap();
-                wkd.a((sz5) obj2, ldaVar);
-                int f = ldaVar.f();
+                xkd.a((rz5) obj2, mdaVar);
+                int f = mdaVar.f();
                 for (int i = 0; i < f; i++) {
                     ArrayList arrayList = new ArrayList();
-                    for (Object obj4 : ldaVar.h(i)) {
-                        if (obj4 instanceof b06) {
+                    for (Object obj4 : mdaVar.h(i)) {
+                        if (obj4 instanceof a06) {
                             arrayList.add(obj4);
                         }
                     }
@@ -46,10 +46,10 @@ public final class u33 implements rt4 {
                     } else {
                         obj = null;
                     }
-                    b06 b06Var = (b06) obj;
-                    if (b06Var != null && (names = b06Var.names()) != null) {
+                    a06 a06Var = (a06) obj;
+                    if (a06Var != null && (names = a06Var.names()) != null) {
                         for (String str2 : names) {
-                            if (vu5.a(ldaVar.e(), nda.c)) {
+                            if (uu5.a(mdaVar.e(), oda.c)) {
                                 str = "enum value";
                             } else {
                                 str = "property";
@@ -57,14 +57,14 @@ public final class u33 implements rt4 {
                             if (!linkedHashMap.containsKey(str2)) {
                                 linkedHashMap.put(str2, Integer.valueOf(i));
                             } else {
-                                throw new IllegalArgumentException("The suggested name '" + str2 + "' for " + str + ' ' + ldaVar.g(i) + " is already one of the names for " + str + ' ' + ldaVar.g(((Number) bo6.a(linkedHashMap, str2)).intValue()) + " in " + ldaVar);
+                                throw new IllegalArgumentException("The suggested name '" + str2 + "' for " + str + ' ' + mdaVar.g(i) + " is already one of the names for " + str + ' ' + mdaVar.g(((Number) ao6.a(linkedHashMap, str2)).intValue()) + " in " + mdaVar);
                             }
                         }
                         continue;
                     }
                 }
                 if (linkedHashMap.isEmpty()) {
-                    return h44.a;
+                    return g44.a;
                 }
                 return linkedHashMap;
         }

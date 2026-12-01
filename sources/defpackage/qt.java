@@ -62,9 +62,9 @@ public final class qt implements Runnable {
         this.n = aw0Var;
     }
 
-    public qt(gk6 gk6Var, String str, ri0 ri0Var, List list, String str2, String str3, int i) {
+    public qt(fk6 fk6Var, String str, ri0 ri0Var, List list, String str2, String str3, int i) {
         this.a = (byte) 13;
-        this.e = gk6Var;
+        this.e = fk6Var;
         this.b = str;
         this.f = ri0Var;
         this.c = list;
@@ -73,20 +73,20 @@ public final class qt implements Runnable {
         this.d = i;
     }
 
-    public qt(s47 s47Var, int i, ArrayList arrayList, gl6 gl6Var, TLRPC.TL_error tL_error, TLObject tLObject, fg7 fg7Var) {
+    public qt(r47 r47Var, int i, ArrayList arrayList, fl6 fl6Var, TLRPC.TL_error tL_error, TLObject tLObject, fg7 fg7Var) {
         this.a = (byte) 14;
-        this.e = s47Var;
+        this.e = r47Var;
         this.d = i;
         this.f = arrayList;
-        this.b = gl6Var;
+        this.b = fl6Var;
         this.h = tL_error;
         this.c = tLObject;
         this.n = fg7Var;
     }
 
-    public qt(jr7 jr7Var, TLObject tLObject, Object obj, TLObject tLObject2, Object obj2, int i, String str, byte b) {
+    public qt(kr7 kr7Var, TLObject tLObject, Object obj, TLObject tLObject2, Object obj2, int i, String str, byte b) {
         this.a = b;
-        this.e = jr7Var;
+        this.e = kr7Var;
         this.c = tLObject;
         this.f = obj;
         this.h = tLObject2;
@@ -95,14 +95,14 @@ public final class qt implements Runnable {
         this.b = str;
     }
 
-    public qt(bla blaVar, int i, String str, TL_stars.TL_starGiftCollection tL_starGiftCollection, Context context, ysb ysbVar, e eVar) {
+    public qt(cla claVar, int i, String str, TL_stars.TL_starGiftCollection tL_starGiftCollection, Context context, atb atbVar, e eVar) {
         this.a = (byte) 16;
-        this.e = blaVar;
+        this.e = claVar;
         this.d = i;
         this.b = str;
         this.f = tL_starGiftCollection;
         this.c = context;
-        this.h = ysbVar;
+        this.h = atbVar;
         this.n = eVar;
     }
 
@@ -128,15 +128,15 @@ public final class qt implements Runnable {
         this.n = obj6;
     }
 
-    public qt(TLObject tLObject, hd hdVar, Context context, int i, TL_phone.exportGroupCallInvite exportgroupcallinvite, ysb ysbVar, hf5 hf5Var) {
+    public qt(TLObject tLObject, hd hdVar, Context context, int i, TL_phone.exportGroupCallInvite exportgroupcallinvite, atb atbVar, gf5 gf5Var) {
         this.a = (byte) 2;
         this.c = tLObject;
         this.e = hdVar;
         this.f = context;
         this.d = i;
         this.b = exportgroupcallinvite;
-        this.h = ysbVar;
-        this.n = hf5Var;
+        this.h = atbVar;
+        this.n = gf5Var;
     }
 
     public qt(TLRPC.TL_error tL_error, TLObject tLObject, ArrayList arrayList, int i, AtomicInteger atomicInteger, ArrayList arrayList2, co1 co1Var) {
@@ -150,15 +150,15 @@ public final class qt implements Runnable {
         this.n = co1Var;
     }
 
-    public qt(c cVar, atc atcVar, m25 m25Var, ArrayList arrayList, ArrayList arrayList2, int i, usc uscVar) {
+    public qt(c cVar, ctc ctcVar, l25 l25Var, ArrayList arrayList, ArrayList arrayList2, int i, wsc wscVar) {
         this.a = (byte) 4;
         this.e = cVar;
-        this.f = atcVar;
-        this.c = m25Var;
+        this.f = ctcVar;
+        this.c = l25Var;
         this.b = arrayList;
         this.h = arrayList2;
         this.d = i;
-        this.n = uscVar;
+        this.n = wscVar;
     }
 
     public qt(LaunchActivity launchActivity, TLObject tLObject, int i, yk3 yk3Var, e eVar, TLRPC.User user, String str) {
@@ -172,24 +172,24 @@ public final class qt implements Runnable {
         this.b = str;
     }
 
-    public qt(LaunchActivity launchActivity, TLRPC.TL_error tL_error, TLObject tLObject, int i, hd hdVar, uj5 uj5Var, String str) {
+    public qt(LaunchActivity launchActivity, TLRPC.TL_error tL_error, TLObject tLObject, int i, hd hdVar, tj5 tj5Var, String str) {
         this.a = (byte) 12;
         this.e = launchActivity;
         this.f = tL_error;
         this.c = tLObject;
         this.d = i;
         this.h = hdVar;
-        this.n = uj5Var;
+        this.n = tj5Var;
         this.b = str;
     }
 
-    public qt(LaunchActivity launchActivity, TLRPC.TL_error tL_error, TLObject tLObject, TLRPC.TL_inputInvoiceSlug tL_inputInvoiceSlug, uj5 uj5Var, int i, String str) {
+    public qt(LaunchActivity launchActivity, TLRPC.TL_error tL_error, TLObject tLObject, TLRPC.TL_inputInvoiceSlug tL_inputInvoiceSlug, tj5 tj5Var, int i, String str) {
         this.a = (byte) 11;
         this.e = launchActivity;
         this.f = tL_error;
         this.c = tLObject;
         this.h = tL_inputInvoiceSlug;
-        this.n = uj5Var;
+        this.n = tj5Var;
         this.d = i;
         this.b = str;
     }

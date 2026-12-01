@@ -1,72 +1,31 @@
 package defpackage;
 
 import android.graphics.RectF;
-import java.util.ArrayList;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stories;
+import org.telegram.ui.ProfileActivity;
 import org.telegram.ui.Stories.ProfileStoriesView;
-public final class a09 {
-    public final int a;
-    public final ImageReceiver b;
-    public int c;
-    public boolean d;
-    public float e;
-    public final lm f;
-    public final lm g;
-    public final lm h;
-    public float i;
-    public float j;
-    public float k;
-    public final boolean l;
-    public final RectF m;
-    public final RectF n;
+public final class a09 implements Runnable {
+    public final byte a;
+    public final ev8 b;
 
-    public a09(ProfileStoriesView profileStoriesView, TL_stories.StoryItem storyItem) {
-        TLRPC.Photo photo;
-        ArrayList<TLRPC.PhotoSize> arrayList;
-        bc0 bc0Var = new bc0((ysb) null);
-        ImageReceiver imageReceiver = new ImageReceiver(null);
-        this.b = imageReceiver;
-        this.c = 0;
-        this.d = false;
-        this.e = 1.0f;
-        q53 q53Var = q53.h;
-        this.f = new lm(420L, profileStoriesView, q53Var);
-        this.g = new lm(420L, profileStoriesView, q53Var);
-        this.h = new lm(420L, profileStoriesView, q53Var);
-        this.m = new RectF();
-        this.n = new RectF();
-        this.a = storyItem.id;
-        imageReceiver.q0(gl.M(200.0f));
-        imageReceiver.p0(profileStoriesView);
-        this.l = storyItem.media instanceof TLRPC.TL_messageMediaVideoStream;
-        if (profileStoriesView.y) {
-            imageReceiver.I();
-        }
-        e45[] e45VarArr = tbb.a;
-        TLRPC.MessageMedia messageMedia = storyItem.media;
-        if (messageMedia instanceof TLRPC.TL_messageMediaVideoStream) {
-            TLObject b2 = fg7.s1(imageReceiver.d).b2(storyItem.dialogId);
-            bc0Var.k(b2);
-            imageReceiver.U(b2, bc0Var, null);
-            return;
-        }
-        if (messageMedia != null) {
-            TLRPC.Document document = messageMedia.document;
-            if (document != null) {
-                imageReceiver.Z(jq5.c(vd4.x(document.thumbs, gl.M(25.0f), false, null, true), storyItem.media.document), "25_25", null, null, iq5.i(storyItem.media.document.thumbs), 0L, null, storyItem, 0);
+    public a09(ev8 ev8Var, byte b) {
+        this.a = b;
+        this.b = ev8Var;
+    }
+
+    @Override
+    public final void run() {
+        byte b = this.a;
+        ev8 ev8Var = this.b;
+        switch (b) {
+            case 0:
+                int i = ProfileStoriesView.t0;
+                ProfileActivity profileActivity = ev8Var.v0;
+                RectF rectF = ProfileActivity.Z6;
+                profileActivity.a3(false);
                 return;
-            }
-            photo = messageMedia.photo;
-        } else {
-            photo = null;
-        }
-        if (photo != null && (arrayList = photo.sizes) != null) {
-            imageReceiver.Y(null, null, jq5.i(vd4.x(arrayList, gl.M(25.0f), false, null, true), photo), "25_25", null, null, iq5.i(photo.sizes), 0L, null, storyItem, 0);
-        } else {
-            imageReceiver.f();
+            default:
+                ev8Var.invalidate();
+                return;
         }
     }
 }

@@ -1,3 +1,5 @@
 package defpackage;
-public abstract class fs6 {
+
+import android.support.v4.media.session.c;
+public class fs6 extends c {
 }

@@ -1,63 +1,39 @@
 package defpackage;
 
-import android.os.Build;
-import android.text.TextUtils;
-import android.util.Log;
-import java.util.Locale;
-public final class ph6 {
-    public final String a;
-    public final boolean b;
-    public final String c;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+public final class ph6 implements Runnable {
+    public final byte a;
+    public final xk6 b;
 
-    public ph6(String str, String str2) {
-        boolean z;
-        String o;
-        w1f.g(str, "The log tag cannot be null or empty.");
-        this.a = str;
-        if (str.length() <= 23) {
-            z = true;
-        } else {
-            z = false;
-        }
-        this.b = z;
-        if (TextUtils.isEmpty(str2)) {
-            o = null;
-        } else {
-            o = sw6.o("[", str2, "] ");
-        }
-        this.c = o;
+    public ph6(xk6 xk6Var, byte b) {
+        this.a = b;
+        this.b = xk6Var;
     }
 
-    public final void a(Exception exc, String str, Object... objArr) {
-        if (!Build.TYPE.equals("user") && this.b) {
-            String str2 = this.a;
-            if (Log.isLoggable(str2, 3)) {
-                Log.d(str2, d(str, objArr), exc);
-            }
+    @Override
+    public final void run() {
+        byte b = this.a;
+        xk6 xk6Var = this.b;
+        switch (b) {
+            case 0:
+                xk6Var.d0 = false;
+                return;
+            case 1:
+                xk6Var.y0 = false;
+                xk6Var.N1(true, true);
+                return;
+            default:
+                if (xk6Var.getParentActivity() != null && !xk6Var.getParentActivity().isFinishing() && xk6Var.getParentActivity() != null) {
+                    AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(xk6Var.getParentActivity());
+                    String M0 = ue6.M0(2131745788, null);
+                    hd hdVar = alertDialog$Builder.a;
+                    hdVar.S = M0;
+                    hdVar.U = ue6.M0(2131745667, null);
+                    alertDialog$Builder.j(ue6.M0(2131747548, null), new rh6(xk6Var, (byte) 1));
+                    alertDialog$Builder.o();
+                    return;
+                }
+                return;
         }
-    }
-
-    public final void b(String str, Object... objArr) {
-        if (!Build.TYPE.equals("user") && this.b) {
-            String str2 = this.a;
-            if (Log.isLoggable(str2, 3)) {
-                Log.d(str2, d(str, objArr));
-            }
-        }
-    }
-
-    public final void c(Object... objArr) {
-        Log.e(this.a, d("Bundle is null", objArr));
-    }
-
-    public final String d(String str, Object... objArr) {
-        if (objArr.length != 0) {
-            str = String.format(Locale.ROOT, str, objArr);
-        }
-        String str2 = this.c;
-        if (!TextUtils.isEmpty(str2)) {
-            return String.valueOf(str2).concat(str);
-        }
-        return str;
     }
 }

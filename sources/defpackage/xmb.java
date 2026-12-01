@@ -1,3 +1,3 @@
 package defpackage;
-public interface xmb {
+public abstract class xmb {
 }

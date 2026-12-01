@@ -1,22 +1,27 @@
 package defpackage;
 
-import android.os.Bundle;
-import android.util.Log;
-public final class vd9 {
-    public final wd9 a;
-
-    public vd9(wd9 wd9Var) {
-        this.a = wd9Var;
+import android.os.Handler;
+import android.os.Looper;
+public class vd9 extends Handler {
+    public vd9(Looper looper, byte b) {
+        super(looper);
+        switch (b) {
+            case 3:
+                super(looper);
+                Looper.getMainLooper();
+                return;
+            case 4:
+                super(looper);
+                Looper.getMainLooper();
+                return;
+            default:
+                Looper.getMainLooper();
+                return;
+        }
     }
 
-    public static void a(String str, Bundle bundle) {
-        Log.d("MediaRouteProviderProxy", "Error: " + str + ", data: " + bundle);
-    }
-
-    public final void b(Bundle bundle) {
-        String string = bundle.getString("groupableTitle");
-        wd9 wd9Var = this.a;
-        wd9Var.g = string;
-        wd9Var.h = bundle.getString("transferableTitle");
+    public vd9(Looper looper, Handler.Callback callback) {
+        super(looper, callback);
+        Looper.getMainLooper();
     }
 }

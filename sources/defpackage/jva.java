@@ -1,31 +1,12 @@
 package defpackage;
-public abstract class jva {
-    public static final int a = 0;
 
-    static {
-        Object bj9Var;
-        Object bj9Var2;
-        Exception exc = new Exception();
-        String simpleName = k9d.class.getSimpleName();
-        StackTraceElement stackTraceElement = exc.getStackTrace()[0];
-        new StackTraceElement("_COROUTINE.".concat(simpleName), "_", stackTraceElement.getFileName(), stackTraceElement.getLineNumber());
-        try {
-            bj9Var = ag0.class.getCanonicalName();
-        } catch (Throwable th) {
-            bj9Var = new bj9(th);
+import android.graphics.Paint;
+public class jva extends r76 {
+    public jva(bl1 bl1Var) {
+        super(bl1Var, false, null);
+        this.c.setStyle(Paint.Style.FILL);
+        if (zf0.B1) {
+            this.c.setAntiAlias(false);
         }
-        if (cj9.a(bj9Var) != null) {
-            bj9Var = "kotlin.coroutines.jvm.internal.BaseContinuationImpl";
-        }
-        String str = (String) bj9Var;
-        try {
-            bj9Var2 = jva.class.getCanonicalName();
-        } catch (Throwable th2) {
-            bj9Var2 = new bj9(th2);
-        }
-        if (cj9.a(bj9Var2) != null) {
-            bj9Var2 = "kotlinx.coroutines.internal.StackTraceRecoveryKt";
-        }
-        String str2 = (String) bj9Var2;
     }
 }

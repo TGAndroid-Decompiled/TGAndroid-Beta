@@ -1,5 +1,5 @@
 package defpackage;
-public final class he3 implements fo8 {
+public final class he3 implements go8 {
     public final se3 a;
     public final ne3 b;
 

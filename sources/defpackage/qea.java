@@ -1,42 +1,21 @@
 package defpackage;
-
-import android.os.Bundle;
-import j$.util.Objects;
 public final class qea {
-    public static final String d;
-    public static final String e;
-    public static final String f;
-    public final int a;
+    public static final pea Companion = new Object();
+    public final String a;
     public final String b;
-    public final Bundle c;
+    public final int c;
+    public final long d;
 
-    static {
-        String str = jhc.a;
-        d = "0";
-        e = "1";
-        f = "2";
-    }
-
-    public qea(String str, int i, Bundle bundle) {
-        boolean z = true;
-        if (i >= 0 && i != 1) {
-            z = false;
+    public qea(int i, String str, String str2, int i2, long j) {
+        if (15 == (i & 15)) {
+            this.a = str;
+            this.b = str2;
+            this.c = i2;
+            this.d = j;
+            return;
         }
-        x1f.f(z);
-        this.a = i;
-        this.b = str;
-        this.c = bundle;
-    }
-
-    public final Bundle a() {
-        Bundle bundle = new Bundle();
-        bundle.putInt(d, this.a);
-        bundle.putString(e, this.b);
-        Bundle bundle2 = this.c;
-        if (!bundle2.isEmpty()) {
-            bundle.putBundle(f, bundle2);
-        }
-        return bundle;
+        r1f.a(i, 15, oea.a.d());
+        throw null;
     }
 
     public final boolean equals(Object obj) {
@@ -47,17 +26,26 @@ public final class qea {
             return false;
         }
         qea qeaVar = (qea) obj;
-        if (this.a == qeaVar.a && Objects.equals(this.b, qeaVar.b)) {
+        if (uu5.a(this.a, qeaVar.a) && uu5.a(this.b, qeaVar.b) && this.c == qeaVar.c && this.d == qeaVar.d) {
             return true;
         }
         return false;
     }
 
     public final int hashCode() {
-        return Objects.hash(Integer.valueOf(this.a), this.b);
+        long j = this.d;
+        return ((et2.j(this.a.hashCode() * 31, 31, this.b) + this.c) * 31) + ((int) (j ^ (j >>> 32)));
     }
 
-    public qea(int i) {
-        this("no error message provided", i, Bundle.EMPTY);
+    public final String toString() {
+        return "SessionDetails(sessionId=" + this.a + ", firstSessionId=" + this.b + ", sessionIndex=" + this.c + ", sessionStartTimestampUs=" + this.d + ')';
+    }
+
+    public qea(long j, String str, String str2, int i) {
+        str2.getClass();
+        this.a = str;
+        this.b = str2;
+        this.c = i;
+        this.d = j;
     }
 }

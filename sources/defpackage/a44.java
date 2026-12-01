@@ -1,42 +1,13 @@
 package defpackage;
 
-import android.app.Activity;
-import android.app.Application;
-import android.os.Bundle;
-public abstract class a44 implements Application.ActivityLifecycleCallbacks {
+import android.content.Context;
+import android.view.View;
+import org.telegram.ui.ActionBar.e;
+public abstract class a44 extends e {
     @Override
-    public void onActivityCreated(Activity activity, Bundle bundle) {
-        activity.getClass();
-    }
-
-    @Override
-    public void onActivityDestroyed(Activity activity) {
-        activity.getClass();
-    }
-
-    @Override
-    public void onActivityPaused(Activity activity) {
-        activity.getClass();
-    }
-
-    @Override
-    public void onActivityResumed(Activity activity) {
-        activity.getClass();
-    }
-
-    @Override
-    public void onActivitySaveInstanceState(Activity activity, Bundle bundle) {
-        activity.getClass();
-        bundle.getClass();
-    }
-
-    @Override
-    public void onActivityStarted(Activity activity) {
-        activity.getClass();
-    }
-
-    @Override
-    public void onActivityStopped(Activity activity) {
-        activity.getClass();
+    public final View createView(Context context) {
+        wra wraVar = new wra(context, null);
+        this.fragmentView = wraVar;
+        return wraVar;
     }
 }

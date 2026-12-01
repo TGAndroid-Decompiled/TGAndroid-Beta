@@ -1,92 +1,79 @@
 package defpackage;
 
-import com.google.android.gms.common.api.Status;
-import com.google.android.gms.tasks.TaskCompletionSource;
-public final class dpd extends wgd {
-    public final kpd c;
+import java.util.ListIterator;
+public final class dpd extends afc implements ListIterator {
+    public final int b;
+    public int c;
+    public final ppd d;
 
-    public dpd(kpd kpdVar) {
-        super((byte) 1);
-        this.c = kpdVar;
+    public dpd(ppd ppdVar, int i) {
+        super((byte) 9);
+        int size = ppdVar.size();
+        raf.b(i, size);
+        this.b = size;
+        this.c = i;
+        this.d = ppdVar;
+    }
+
+    public final Object a(int i) {
+        return this.d.get(i);
     }
 
     @Override
-    public final void T(vr vrVar, String str, String str2, boolean z) {
-        kpd kpdVar = this.c;
-        kpdVar.u = vrVar;
-        kpdVar.v = str;
-        qjf qjfVar = new qjf(new Status(0, null, null, null), vrVar, str, str2, z);
-        synchronized (kpdVar.s) {
-            TaskCompletionSource taskCompletionSource = kpdVar.p;
-            if (taskCompletionSource != null) {
-                taskCompletionSource.setResult(qjfVar);
-            }
-            kpdVar.p = null;
+    public final void add(Object obj) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public final boolean hasNext() {
+        if (this.c < this.b) {
+            return true;
         }
+        return false;
     }
 
     @Override
-    public final void V(int i) {
-        this.c.i(i);
-    }
-
-    @Override
-    public final void W(int i) {
-        kpd kpdVar = this.c;
-        kpd.g(kpdVar, i);
-        if (kpdVar.E != null) {
-            kpd.k(kpdVar).post(new nod(this, i, (byte) 2));
+    public final boolean hasPrevious() {
+        if (this.c > 0) {
+            return true;
         }
+        return false;
     }
 
     @Override
-    public final void X(int i) {
-        kpd.g(this.c, i);
+    public final Object next() {
+        if (hasNext()) {
+            int i = this.c;
+            this.c = i + 1;
+            return a(i);
+        }
+        a95.m();
+        return null;
     }
 
     @Override
-    public final void Y(lfd lfdVar) {
-        kpd.k(this.c).post(new wu4(this, lfdVar, (byte) 20));
+    public final int nextIndex() {
+        return this.c;
     }
 
     @Override
-    public final void Z(int i) {
-        kpd.g(this.c, i);
+    public final Object previous() {
+        if (hasPrevious()) {
+            int i = this.c - 1;
+            this.c = i;
+            return a(i);
+        }
+        a95.m();
+        return null;
     }
 
     @Override
-    public final void b0(int i) {
-        kpd.k(this.c).post(new nod(this, i, (byte) 1));
+    public final int previousIndex() {
+        return this.c - 1;
     }
 
     @Override
-    public final void c0(xfd xfdVar) {
-        kpd.k(this.c).post(new dwd(this, xfdVar, (byte) 17));
-    }
-
-    @Override
-    public final void d0(int i) {
-        kpd.k(this.c).post(new nod(this, i, (byte) 0));
-    }
-
-    @Override
-    public final void e0(long j) {
-        kpd.f(this.c, j, 0);
-    }
-
-    @Override
-    public final void f0(int i, long j) {
-        kpd.f(this.c, j, i);
-    }
-
-    @Override
-    public final void h0(int i) {
-        kpd.k(this.c).post(new nod(this, i, (byte) 3));
-    }
-
-    @Override
-    public final void i0(String str, String str2) {
-        kpd.H.b("Receive (type=text, ns=%s) %s", str, str2);
-        kpd.k(this.c).post(new jz1(this, str, str2, false, (byte) 5));
+    public final void set(Object obj) {
+        throw new UnsupportedOperationException();
     }
 }

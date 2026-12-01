@@ -1,7 +1,4 @@
 package defpackage;
-
-import android.content.BroadcastReceiver;
-public abstract class fmb extends BroadcastReceiver {
-    public static final int a = 0;
-    public static final int b = 0;
+public abstract class fmb {
+    public static final int a = Runtime.getRuntime().availableProcessors();
 }

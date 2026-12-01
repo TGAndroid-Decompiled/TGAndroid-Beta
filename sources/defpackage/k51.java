@@ -101,8 +101,8 @@ public class k51 extends t96 {
         return true;
     }
 
-    public k51(Context context, ysb ysbVar) {
-        super(context, ysbVar);
+    public k51(Context context, atb atbVar) {
+        super(context, atbVar);
         this.M = new Path();
         this.N = new RectF();
     }

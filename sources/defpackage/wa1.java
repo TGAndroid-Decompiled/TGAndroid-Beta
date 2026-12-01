@@ -35,7 +35,7 @@ public final class wa1 extends ViewGroup {
         za1 za1Var = this.b;
         Paint paint = za1Var.r;
         Paint paint2 = za1Var.n;
-        if (za1Var.e0() && view == za1Var.d) {
+        if (za1Var.f0() && view == za1Var.d) {
             float min = Math.min(1.0f, Math.max(0.0f, ((float) (SystemClock.elapsedRealtime() - za1Var.N)) / 75.0f));
             if (min < 1.0f) {
                 za1Var.fragmentView.invalidate();
@@ -46,7 +46,7 @@ public final class wa1 extends ViewGroup {
             gl.W1(min, rectF, rectF2, rectF3);
             if (za1Var.d0 < 1.0f) {
                 if (za1Var.e0 == null) {
-                    za1Var.l0();
+                    za1Var.m0();
                 }
                 gl.W1(za1Var.d0, za1Var.e0, rectF3, rectF3);
             }
@@ -154,12 +154,12 @@ public final class wa1 extends ViewGroup {
             int i7 = measuredHeight - M;
             za1Var.b.layout(gl.M(36.0f), i7, za1Var.b.getMeasuredWidth() + gl.M(36.0f), za1Var.b.getMeasuredHeight() + i7);
             if (b == 3) {
-                int v = mm9.v(8.0f, za1Var.b.getMeasuredHeight(), i7);
+                int v = nm9.v(8.0f, za1Var.b.getMeasuredHeight(), i7);
                 za1Var.c.layout(gl.M(36.0f), v, za1Var.c.getMeasuredWidth() + gl.M(36.0f), za1Var.c.getMeasuredHeight() + v);
             }
             za1Var.h.layout(0, getMeasuredHeight() - za1Var.h.getMeasuredHeight(), getMeasuredWidth(), getMeasuredHeight());
             int measuredWidth2 = (i5 / 2) - (za1Var.w.getMeasuredWidth() / 2);
-            int M2 = gl.M(80.0f) + yo8.g(i6, min, 2, min);
+            int M2 = gl.M(80.0f) + zo8.g(i6, min, 2, min);
             ImageView imageView = za1Var.w;
             imageView.layout(measuredWidth2, M2, imageView.getMeasuredWidth() + measuredWidth2, za1Var.w.getMeasuredHeight() + M2);
         } else {
@@ -178,7 +178,7 @@ public final class wa1 extends ViewGroup {
             TextView textView = za1Var.c;
             textView.layout(i10, i9, textView.getMeasuredWidth() + i10, za1Var.c.getMeasuredHeight() + i9);
         }
-        za1Var.l0();
+        za1Var.m0();
     }
 
     @Override
@@ -202,10 +202,10 @@ public final class wa1 extends ViewGroup {
             za1Var.h.measure(View.MeasureSpec.makeMeasureSpec(size, 1073741824), View.MeasureSpec.makeMeasureSpec(size2, 0));
             za1Var.w.measure(View.MeasureSpec.makeMeasureSpec(gl.M(60.0f), 1073741824), View.MeasureSpec.makeMeasureSpec(gl.M(60.0f), 1073741824));
         }
-        za1Var.b.measure(yo8.f(72.0f, size, 1073741824), View.MeasureSpec.makeMeasureSpec(size2, 0));
+        za1Var.b.measure(zo8.f(72.0f, size, 1073741824), View.MeasureSpec.makeMeasureSpec(size2, 0));
         TextView textView = za1Var.c;
         if (b == 3) {
-            textView.measure(yo8.f(72.0f, size, 1073741824), View.MeasureSpec.makeMeasureSpec(size2, 0));
+            textView.measure(zo8.f(72.0f, size, 1073741824), View.MeasureSpec.makeMeasureSpec(size2, 0));
         } else {
             textView.measure(View.MeasureSpec.makeMeasureSpec((int) (size * 0.9f), 1073741824), View.MeasureSpec.makeMeasureSpec(size2, 0));
         }

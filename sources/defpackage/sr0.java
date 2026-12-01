@@ -2,19 +2,19 @@ package defpackage;
 
 import android.content.Context;
 import android.view.View;
-public final class sr0 extends edc {
+public final class sr0 extends gdc {
     public static final int b = 0;
 
     static {
-        edc.h(new edc());
+        gdc.h(new gdc());
     }
 
     @Override
-    public final void b(View view, fdc fdcVar, boolean z, oec oecVar, tec tecVar) {
+    public final void b(View view, hdc hdcVar, boolean z, qec qecVar, vec vecVar) {
         tr0 tr0Var = (tr0) view;
-        w9c w9cVar = (w9c) fdcVar.H;
-        tr0Var.a.setText(w9cVar.b);
-        tr0Var.b.setText(w9cVar.c);
+        z9c z9cVar = (z9c) hdcVar.H;
+        tr0Var.a.setText(z9cVar.b);
+        tr0Var.b.setText(z9cVar.c);
         if (tr0Var.c != z) {
             tr0Var.invalidate();
         }
@@ -23,7 +23,7 @@ public final class sr0 extends edc {
     }
 
     @Override
-    public final View d(Context context, tb9 tb9Var, int i, ysb ysbVar) {
+    public final View d(Context context, ub9 ub9Var, int i, atb atbVar) {
         return new tr0(context);
     }
 }

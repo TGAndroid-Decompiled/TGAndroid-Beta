@@ -1,26 +1,16 @@
 package defpackage;
-
-import android.content.Context;
-import java.util.ArrayList;
-public final class h7f implements x7f {
-    public final ArrayList a;
-
-    public h7f(Context context, p6f p6fVar) {
-        ArrayList arrayList = new ArrayList();
-        this.a = arrayList;
-        p6fVar.getClass();
-        arrayList.add(new b9f(context, p6fVar));
-    }
-
-    @Override
-    public final void a(px pxVar) {
-        ArrayList arrayList = this.a;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            ((x7f) obj).a(pxVar);
+public abstract class h7f {
+    public static long a(n28 n28Var, int i, int i2) {
+        n28Var.N(i);
+        if (n28Var.a() >= 5) {
+            int m = n28Var.m();
+            if ((8388608 & m) == 0 && ((2096896 & m) >> 8) == i2 && (m & 32) != 0 && n28Var.A() >= 7 && n28Var.a() >= 7 && (n28Var.A() & 16) == 16) {
+                byte[] bArr = new byte[6];
+                n28Var.k(0, 6, bArr);
+                return ((bArr[0] & 255) << 25) | ((bArr[1] & 255) << 17) | ((bArr[2] & 255) << 9) | ((bArr[3] & 255) << 1) | ((bArr[4] & 255) >> 7);
+            }
+            return -9223372036854775807L;
         }
+        return -9223372036854775807L;
     }
 }

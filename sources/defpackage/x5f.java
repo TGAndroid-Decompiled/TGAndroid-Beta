@@ -1,15 +1,17 @@
 package defpackage;
-public abstract class x5f {
-    public static final b6f a;
-    public static final b6f b;
+public final class x5f implements hv7 {
+    public static final x5f a = new Object();
 
     static {
-        b6f b6fVar = null;
-        try {
-            b6fVar = (b6f) Class.forName("com.google.protobuf.NewInstanceSchemaFull").getDeclaredConstructor(null).newInstance(null);
-        } catch (Exception unused) {
+        psb.z(psb.q(rsd.class, psb.u(psb.q(rsd.class, psb.u(psb.q(rsd.class, new lqd(3)), 4)), 5)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            iv7 iv7Var = (iv7) obj2;
+            throw null;
         }
-        a = b6fVar;
-        b = new Object();
+        throw new ClassCastException();
     }
 }

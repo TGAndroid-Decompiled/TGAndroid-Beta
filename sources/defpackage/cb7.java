@@ -23,7 +23,7 @@ public final class cb7 implements Runnable {
                 gl.d3(new cb7(fg7Var, tL_updatePeerBlocked, (byte) 1));
                 return;
             default:
-                long B1 = a87.B1(tL_updatePeerBlocked.peer_id);
+                long B1 = z77.B1(tL_updatePeerBlocked.peer_id);
                 boolean z = tL_updatePeerBlocked.blocked;
                 LongSparseIntArray longSparseIntArray = fg7Var.x0;
                 if (z) {

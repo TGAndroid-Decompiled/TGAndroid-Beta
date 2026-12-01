@@ -1,3 +1,4 @@
 package defpackage;
-public final class m3e extends n9d {
+public abstract class m3e {
+    public static final yn a = new yn("AppDataSearch.LIGHTWEIGHT_API", new ru5((byte) 15), new Object());
 }

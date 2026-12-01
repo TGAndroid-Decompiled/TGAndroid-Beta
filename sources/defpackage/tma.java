@@ -3,13 +3,13 @@ package defpackage;
 import android.view.View;
 import org.telegram.tgnet.TLRPC;
 public interface tma {
-    void I();
+    void J();
 
-    void V();
+    void W();
 
-    boolean X();
+    boolean Y();
 
-    tb9 e();
+    ub9 e();
 
     TLRPC.Chat f();
 

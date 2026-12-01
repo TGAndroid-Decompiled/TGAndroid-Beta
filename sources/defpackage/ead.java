@@ -1,4 +1,3 @@
 package defpackage;
-public interface ead {
-    Object a();
+public interface ead extends fad {
 }

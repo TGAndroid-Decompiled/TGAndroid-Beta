@@ -1,5 +1,5 @@
 package defpackage;
-public final class vl7 implements shc {
+public final class vl7 implements vhc {
     public final byte a;
     public final Object b;
 
@@ -9,7 +9,7 @@ public final class vl7 implements shc {
     }
 
     @Override
-    public final void a(java.lang.Object r10) {
+    public final void a(java.lang.Object r11) {
         throw new UnsupportedOperationException("Method not decompiled: defpackage.vl7.a(java.lang.Object):void");
     }
 }

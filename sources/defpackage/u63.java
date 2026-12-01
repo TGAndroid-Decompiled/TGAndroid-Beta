@@ -10,7 +10,7 @@ public abstract class u63 {
     public static final String e;
 
     static {
-        String str = jhc.a;
+        String str = mhc.a;
         a = "0";
         b = "1";
         c = "2";

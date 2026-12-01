@@ -21,14 +21,14 @@ public final class am1 implements ValueAnimator.AnimatorUpdateListener {
             case 0:
                 float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
                 ov1Var.Z9 = gl.M(30.0f) * floatValue;
-                ov1Var.M7();
+                ov1Var.N7();
                 rl1Var.setAlpha(floatValue);
                 return;
             default:
                 float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
                 ov1Var.Z9 = gl.M(30.0f) * floatValue2;
-                ov1Var.M7();
-                ov1Var.O7();
+                ov1Var.N7();
+                ov1Var.P7();
                 rl1Var.setAlpha(floatValue2);
                 return;
         }

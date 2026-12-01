@@ -1,10 +1,22 @@
 package defpackage;
-public interface y3a extends t3a {
-    long a();
+public final class y3a extends ad0 implements z3a {
+    @Override
+    public final long a() {
+        return -1L;
+    }
 
-    long b();
+    @Override
+    public final long b() {
+        return 0L;
+    }
 
-    long f(long j);
+    @Override
+    public final long f(long j) {
+        return 0L;
+    }
 
-    int g();
+    @Override
+    public final int g() {
+        return -2147483647;
+    }
 }

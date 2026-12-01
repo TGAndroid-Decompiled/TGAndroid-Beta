@@ -1,198 +1,149 @@
 package defpackage;
-public final class mn6 {
-    public final vn3 a;
 
-    public mn6(p8d p8dVar, r8d r8dVar, zo8 zo8Var) {
-        this.a = new vn3(p8dVar, r8dVar, zo8Var, (byte) 16);
+import java.nio.charset.Charset;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.LinkedHashMap;
+import java.util.Map;
+import java.util.Set;
+public final class mn6 extends LinkedHashMap {
+    public static final mn6 b;
+    public boolean a = true;
+
+    static {
+        mn6 mn6Var = new mn6();
+        b = mn6Var;
+        mn6Var.a = false;
     }
 
-    public static int a(vn3 vn3Var, Object obj, Object obj2) {
-        int i;
-        int size;
-        int h;
-        int size2;
-        int h2;
-        p8d p8dVar = (p8d) vn3Var.b;
-        int i2 = rc4.c;
-        int i3 = 1;
-        int g = am2.g(1);
-        q8d q8dVar = t8d.d;
-        if (p8dVar == q8dVar) {
-            g <<= 1;
+    public final void b() {
+        if (this.a) {
+            return;
         }
-        switch (p8dVar.ordinal()) {
-            case 0:
-                ((Double) obj).getClass();
-                i = 8;
-                break;
-            case 1:
-                ((Float) obj).getClass();
-                i = 4;
-                break;
-            case 2:
-                i = am2.i(((Long) obj).longValue());
-                break;
-            case 3:
-                i = am2.i(((Long) obj).longValue());
-                break;
-            case 4:
-                i = am2.i(((Integer) obj).intValue());
-                break;
-            case 5:
-                ((Long) obj).getClass();
-                i = 8;
-                break;
-            case 6:
-                ((Integer) obj).getClass();
-                i = 4;
-                break;
-            case 7:
-                ((Boolean) obj).getClass();
-                i = 1;
-                break;
-            case 8:
-                if (obj instanceof z51) {
-                    size = ((z51) obj).size();
-                    h = am2.h(size);
-                    i = size + h;
-                    break;
-                } else {
-                    i = am2.f((String) obj);
-                    break;
-                }
-            case 9:
-                i = ((yw4) ((p3) obj)).a(null);
-                break;
-            case 10:
-                size = ((yw4) ((p3) obj)).a(null);
-                h = am2.h(size);
-                i = size + h;
-                break;
-            case 11:
-                if (obj instanceof z51) {
-                    size = ((z51) obj).size();
-                    h = am2.h(size);
-                } else {
-                    size = ((byte[]) obj).length;
-                    h = am2.h(size);
-                }
-                i = size + h;
-                break;
-            case 12:
-                i = am2.h(((Integer) obj).intValue());
-                break;
-            case 13:
-                i = am2.i(((Integer) obj).intValue());
-                break;
-            case 14:
-                ((Integer) obj).getClass();
-                i = 4;
-                break;
-            case 15:
-                ((Long) obj).getClass();
-                i = 8;
-                break;
-            case 16:
-                int intValue = ((Integer) obj).intValue();
-                i = am2.h((intValue << 1) ^ (intValue >> 31));
-                break;
-            case 17:
-                long longValue = ((Long) obj).longValue();
-                i = am2.i((longValue << 1) ^ (longValue >> 63));
-                break;
-            default:
-                kk4.j("There is no way to get here, but the compiler thinks otherwise.");
-                return 0;
+        u5d.b();
+    }
+
+    public final mn6 c() {
+        if (isEmpty()) {
+            return new mn6();
         }
-        int i4 = i + g;
-        r8d r8dVar = (r8d) vn3Var.c;
-        int g2 = am2.g(2);
-        if (r8dVar == q8dVar) {
-            g2 <<= 1;
+        ?? linkedHashMap = new LinkedHashMap(this);
+        linkedHashMap.a = true;
+        return linkedHashMap;
+    }
+
+    @Override
+    public final void clear() {
+        b();
+        super.clear();
+    }
+
+    @Override
+    public final Set entrySet() {
+        if (isEmpty()) {
+            return Collections.EMPTY_SET;
         }
-        switch (r8dVar.ordinal()) {
-            case 0:
-                ((Double) obj2).getClass();
-                i3 = 8;
-                break;
-            case 1:
-                ((Float) obj2).getClass();
-                i3 = 4;
-                break;
-            case 2:
-                i3 = am2.i(((Long) obj2).longValue());
-                break;
-            case 3:
-                i3 = am2.i(((Long) obj2).longValue());
-                break;
-            case 4:
-                i3 = am2.i(((Integer) obj2).intValue());
-                break;
-            case 5:
-                ((Long) obj2).getClass();
-                i3 = 8;
-                break;
-            case 6:
-                ((Integer) obj2).getClass();
-                i3 = 4;
-                break;
-            case 7:
-                ((Boolean) obj2).getClass();
-                break;
-            case 8:
-                if (obj2 instanceof z51) {
-                    size2 = ((z51) obj2).size();
-                    h2 = am2.h(size2);
-                    i3 = h2 + size2;
-                    break;
-                } else {
-                    i3 = am2.f((String) obj2);
-                    break;
+        return super.entrySet();
+    }
+
+    @Override
+    public final boolean equals(Object obj) {
+        boolean equals;
+        if (obj instanceof Map) {
+            Map map = (Map) obj;
+            if (this != map) {
+                if (size() == map.size()) {
+                    for (Map.Entry entry : entrySet()) {
+                        if (map.containsKey(entry.getKey())) {
+                            Object value = entry.getValue();
+                            Object obj2 = map.get(entry.getKey());
+                            if ((value instanceof byte[]) && (obj2 instanceof byte[])) {
+                                equals = Arrays.equals((byte[]) value, (byte[]) obj2);
+                                continue;
+                            } else {
+                                equals = value.equals(obj2);
+                                continue;
+                            }
+                            if (!equals) {
+                                return false;
+                            }
+                        } else {
+                            return false;
+                        }
+                    }
+                    return true;
                 }
-            case 9:
-                i3 = ((yw4) ((p3) obj2)).a(null);
-                break;
-            case 10:
-                size2 = ((yw4) ((p3) obj2)).a(null);
-                h2 = am2.h(size2);
-                i3 = h2 + size2;
-                break;
-            case 11:
-                if (obj2 instanceof z51) {
-                    size2 = ((z51) obj2).size();
-                    h2 = am2.h(size2);
-                } else {
-                    size2 = ((byte[]) obj2).length;
-                    h2 = am2.h(size2);
-                }
-                i3 = h2 + size2;
-                break;
-            case 12:
-                i3 = am2.h(((Integer) obj2).intValue());
-                break;
-            case 13:
-                i3 = am2.i(((Integer) obj2).intValue());
-                break;
-            case 14:
-                ((Integer) obj2).getClass();
-                i3 = 4;
-                break;
-            case 15:
-                ((Long) obj2).getClass();
-                i3 = 8;
-                break;
-            case 16:
-                int intValue2 = ((Integer) obj2).intValue();
-                i3 = am2.h((intValue2 << 1) ^ (intValue2 >> 31));
-                break;
-            case 17:
-                long longValue2 = ((Long) obj2).longValue();
-                i3 = am2.i((longValue2 << 1) ^ (longValue2 >> 63));
-                break;
-            default:
-                kk4.j("There is no way to get here, but the compiler thinks otherwise.");
-                return 0;
+                return false;
+            }
+            return true;
         }
-        return i3 + g2 + i4;
+        return false;
+    }
+
+    @Override
+    public final int hashCode() {
+        int hashCode;
+        int i = 0;
+        for (Map.Entry entry : entrySet()) {
+            Object key = entry.getKey();
+            int i2 = 1;
+            if (key instanceof byte[]) {
+                byte[] bArr = (byte[]) key;
+                int length = bArr.length;
+                Charset charset = pu5.a;
+                hashCode = length;
+                for (byte b2 : bArr) {
+                    hashCode = (hashCode * 31) + b2;
+                }
+                if (hashCode == 0) {
+                    hashCode = 1;
+                }
+            } else {
+                hashCode = key.hashCode();
+            }
+            Object value = entry.getValue();
+            if (value instanceof byte[]) {
+                byte[] bArr2 = (byte[]) value;
+                int length2 = bArr2.length;
+                Charset charset2 = pu5.a;
+                int i3 = length2;
+                for (byte b3 : bArr2) {
+                    i3 = (i3 * 31) + b3;
+                }
+                if (i3 != 0) {
+                    i2 = i3;
+                }
+            } else {
+                i2 = value.hashCode();
+            }
+            i += hashCode ^ i2;
+        }
+        return i;
+    }
+
+    @Override
+    public final Object put(Object obj, Object obj2) {
+        b();
+        Charset charset = pu5.a;
+        obj.getClass();
+        obj2.getClass();
+        return super.put(obj, obj2);
+    }
+
+    @Override
+    public final void putAll(Map map) {
+        b();
+        for (Object obj : map.keySet()) {
+            Charset charset = pu5.a;
+            obj.getClass();
+            map.get(obj).getClass();
+        }
+        super.putAll(map);
+    }
+
+    @Override
+    public final Object remove(Object obj) {
+        b();
+        return super.remove(obj);
     }
 }

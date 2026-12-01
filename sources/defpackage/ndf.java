@@ -1,47 +1,46 @@
 package defpackage;
-public abstract class ndf {
-    public static void a(int i, int i2) {
-        String a;
-        if (i >= 0 && i < i2) {
-            return;
-        }
-        if (i >= 0) {
-            if (i2 < 0) {
-                ue6.j(mm9.j(i2, "negative size: "));
-                return;
-            }
-            a = sdf.a("%s (%s) must be less than size (%s)", "index", Integer.valueOf(i), Integer.valueOf(i2));
-        } else {
-            a = sdf.a("%s (%s) must not be negative", "index", Integer.valueOf(i));
-        }
-        throw new IndexOutOfBoundsException(a);
+public final class ndf extends dpf {
+    private static final ndf zzb;
+    private int zzd;
+    private int zze;
+    private boolean zzf;
+    private int zzg;
+    private boolean zzh;
+    private lpf zzi;
+    private lpf zzj;
+    private String zzk;
+
+    static {
+        ndf ndfVar = new ndf();
+        zzb = ndfVar;
+        dpf.e(ndf.class, ndfVar);
     }
 
-    public static void b(int i, int i2, int i3) {
-        String c;
-        if (i >= 0 && i2 >= i && i2 <= i3) {
-            return;
-        }
-        if (i >= 0 && i <= i3) {
-            if (i2 >= 0 && i2 <= i3) {
-                c = sdf.a("end index (%s) must not be less than start index (%s)", Integer.valueOf(i2), Integer.valueOf(i));
-            } else {
-                c = c(i2, i3, "end index");
-            }
-        } else {
-            c = c(i, i3, "start index");
-        }
-        throw new IndexOutOfBoundsException(c);
+    public ndf() {
+        zqf zqfVar = zqf.d;
+        this.zzi = zqfVar;
+        this.zzj = zqfVar;
+        this.zzk = "";
     }
 
-    public static String c(int i, int i2, String str) {
-        if (i < 0) {
-            return sdf.a("%s (%s) must not be negative", str, Integer.valueOf(i));
+    @Override
+    public final Object h(int i, dpf dpfVar) {
+        int i2 = i - 1;
+        if (i2 != 0) {
+            if (i2 != 2) {
+                if (i2 != 3) {
+                    if (i2 != 4) {
+                        if (i2 != 5) {
+                            return null;
+                        }
+                        return zzb;
+                    }
+                    return new cpf(zzb);
+                }
+                return new ndf();
+            }
+            return new arf(zzb, "\u0001\u0007\u0000\u0001\u0001\t\u0007\u0000\u0002\u0000\u0001᠌\u0000\u0002ဇ\u0001\u0003᠌\u0002\u0004ဇ\u0003\u0007\u001b\b\u001b\tဈ\u0004", new Object[]{"zzd", "zze", dk7.h, "zzf", "zzg", tk2.r, "zzh", "zzi", gjf.class, "zzj", gjf.class, "zzk"});
         }
-        if (i2 >= 0) {
-            return sdf.a("%s (%s) must not be greater than size (%s)", str, Integer.valueOf(i), Integer.valueOf(i2));
-        }
-        ue6.j(mm9.j(i2, "negative size: "));
-        return null;
+        return (byte) 1;
     }
 }

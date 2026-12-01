@@ -6,10 +6,10 @@ import android.view.View;
 public final class iz2 extends View {
     public final hz2 a;
 
-    public iz2(Context context, ysb ysbVar) {
+    public iz2(Context context, atb atbVar) {
         super(context);
         setVisibility(8);
-        hz2 hz2Var = new hz2(this, true, ysbVar);
+        hz2 hz2Var = new hz2(this, true, atbVar);
         this.a = hz2Var;
         hz2Var.F = true;
     }

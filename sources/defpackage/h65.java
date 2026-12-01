@@ -1,3 +1,10 @@
 package defpackage;
-public final class h65 extends Exception {
+
+import java.util.LinkedHashMap;
+public final class h65 {
+    public int a;
+    public boolean b;
+    public boolean c;
+    public long d;
+    public Object e = new LinkedHashMap();
 }

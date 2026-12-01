@@ -4,48 +4,48 @@ import android.view.Surface;
 import java.util.ArrayDeque;
 import java.util.List;
 import java.util.concurrent.Executor;
-public final class we3 implements jlc {
-    public final yjc a;
-    public final zjc b;
-    public final ekc c;
+public final class we3 implements mlc {
+    public final bkc a;
+    public final ckc b;
+    public final hkc c;
     public final ArrayDeque d;
-    public final yl4 e;
+    public final xl4 e;
     public Surface f;
-    public kq4 g;
+    public jq4 g;
     public long h;
-    public hlc i;
+    public klc i;
     public Executor j;
-    public wjc k;
+    public zjc k;
 
-    public we3(yjc yjcVar, zjc zjcVar, xlb xlbVar) {
-        this.a = yjcVar;
-        this.b = zjcVar;
-        yjcVar.k = xlbVar;
-        yl4 yl4Var = new yl4(new ku2(yjcVar, (byte) 21));
-        this.e = yl4Var;
-        this.c = new ekc(new ni2(this), yjcVar, zjcVar, yl4Var);
+    public we3(bkc bkcVar, ckc ckcVar, ylb ylbVar) {
+        this.a = bkcVar;
+        this.b = ckcVar;
+        bkcVar.k = ylbVar;
+        xl4 xl4Var = new xl4(new ku2(bkcVar, (byte) 21));
+        this.e = xl4Var;
+        this.c = new hkc(new ni2(this), bkcVar, ckcVar, xl4Var);
         this.d = new ArrayDeque();
-        this.g = new kq4(new jq4());
+        this.g = new jq4(new iq4());
         this.h = -9223372036854775807L;
-        this.i = hlc.C;
+        this.i = klc.C;
         this.j = new hc((byte) 2);
         this.k = new Object();
     }
 
     @Override
     public final boolean a() {
-        ekc ekcVar = this.c;
-        long j = ekcVar.k;
-        if (j != -9223372036854775807L && ekcVar.j == j) {
+        hkc hkcVar = this.c;
+        long j = hkcVar.k;
+        if (j != -9223372036854775807L && hkcVar.j == j) {
             return true;
         }
         return false;
     }
 
     @Override
-    public final void b(tq3 tq3Var) {
-        this.i = tq3Var;
-        this.j = tp3.a;
+    public final void b(sq3 sq3Var) {
+        this.i = sq3Var;
+        this.j = sp3.a;
     }
 
     @Override
@@ -56,7 +56,7 @@ public final class we3 implements jlc {
     }
 
     @Override
-    public final void d(Surface surface, qra qraVar) {
+    public final void d(Surface surface, rra rraVar) {
         this.f = surface;
         this.a.f(surface);
     }
@@ -69,16 +69,16 @@ public final class we3 implements jlc {
     @Override
     public final void f() {
         this.b.b();
-        yjc yjcVar = this.a;
-        yjcVar.d = false;
-        yjcVar.h = -9223372036854775807L;
-        dkc dkcVar = yjcVar.b;
-        dkcVar.d = false;
-        akc akcVar = dkcVar.c;
-        if (akcVar != null) {
-            akcVar.b();
+        bkc bkcVar = this.a;
+        bkcVar.d = false;
+        bkcVar.h = -9223372036854775807L;
+        gkc gkcVar = bkcVar.b;
+        gkcVar.d = false;
+        dkc dkcVar = gkcVar.c;
+        if (dkcVar != null) {
+            dkcVar.b();
         }
-        dkcVar.a();
+        gkcVar.a();
     }
 
     @Override
@@ -88,44 +88,44 @@ public final class we3 implements jlc {
     }
 
     @Override
-    public final void h(kq4 kq4Var, long j, int i, List list) {
+    public final void h(jq4 jq4Var, long j, int i, List list) {
         long j2;
         long j3;
-        x1f.p(list.isEmpty());
-        int i2 = kq4Var.A;
-        int i3 = kq4Var.B;
-        kq4 kq4Var2 = this.g;
-        int i4 = kq4Var2.A;
-        ekc ekcVar = this.c;
-        if (i2 != i4 || i3 != kq4Var2.B) {
-            hq hqVar = ekcVar.d;
-            long j4 = ekcVar.i;
+        y1f.p(list.isEmpty());
+        int i2 = jq4Var.A;
+        int i3 = jq4Var.B;
+        jq4 jq4Var2 = this.g;
+        int i4 = jq4Var2.A;
+        hkc hkcVar = this.c;
+        if (i2 != i4 || i3 != jq4Var2.B) {
+            hq hqVar = hkcVar.d;
+            long j4 = hkcVar.i;
             if (j4 == -9223372036854775807L) {
                 j2 = 0;
             } else {
                 j2 = j4 + 1;
             }
-            hqVar.b(j2, new klc(i2, i3));
+            hqVar.b(j2, new nlc(i2, i3));
         }
-        float f = kq4Var.F;
+        float f = jq4Var.F;
         if (f != this.g.F) {
-            yl4 yl4Var = this.e;
-            yl4Var.f = f;
-            yl4Var.a.c();
-            yl4Var.b.c();
-            yl4Var.c = false;
-            yl4Var.d = -9223372036854775807L;
-            yl4Var.e = 0;
-            yl4Var.c();
+            xl4 xl4Var = this.e;
+            xl4Var.f = f;
+            xl4Var.a.c();
+            xl4Var.b.c();
+            xl4Var.c = false;
+            xl4Var.d = -9223372036854775807L;
+            xl4Var.e = 0;
+            xl4Var.c();
         }
-        this.g = kq4Var;
+        this.g = jq4Var;
         if (j != this.h) {
-            if (ekcVar.f.c == 0) {
-                ekcVar.b.e(i);
-                ekcVar.m = j;
+            if (hkcVar.f.c == 0) {
+                hkcVar.b.e(i);
+                hkcVar.m = j;
             } else {
-                hq hqVar2 = ekcVar.e;
-                long j5 = ekcVar.i;
+                hq hqVar2 = hkcVar.e;
+                long j5 = hkcVar.i;
                 if (j5 == -9223372036854775807L) {
                     j3 = -4611686018427387904L;
                 } else {
@@ -144,24 +144,24 @@ public final class we3 implements jlc {
 
     @Override
     public final void j() {
-        ekc ekcVar = this.c;
-        long j = ekcVar.i;
+        hkc hkcVar = this.c;
+        long j = hkcVar.i;
         if (j == -9223372036854775807L) {
             j = Long.MIN_VALUE;
-            ekcVar.i = Long.MIN_VALUE;
-            ekcVar.j = Long.MIN_VALUE;
+            hkcVar.i = Long.MIN_VALUE;
+            hkcVar.j = Long.MIN_VALUE;
         }
-        ekcVar.k = j;
+        hkcVar.k = j;
     }
 
     @Override
     public final void k(int i) {
-        dkc dkcVar = this.a.b;
-        if (dkcVar.i == i) {
+        gkc gkcVar = this.a.b;
+        if (gkcVar.i == i) {
             return;
         }
-        dkcVar.i = i;
-        dkcVar.c(true);
+        gkcVar.i = i;
+        gkcVar.c(true);
     }
 
     @Override
@@ -171,45 +171,45 @@ public final class we3 implements jlc {
     }
 
     @Override
-    public final boolean m(long j, eq6 eq6Var) {
-        this.d.add(eq6Var);
-        ekc ekcVar = this.c;
-        jv4 jv4Var = ekcVar.f;
-        int i = jv4Var.c;
-        long[] jArr = (long[]) jv4Var.e;
+    public final boolean m(long j, dq6 dq6Var) {
+        this.d.add(dq6Var);
+        hkc hkcVar = this.c;
+        iv4 iv4Var = hkcVar.f;
+        int i = iv4Var.c;
+        long[] jArr = (long[]) iv4Var.e;
         if (i == jArr.length) {
             int length = jArr.length << 1;
             if (length >= 0) {
                 ?? r5 = new long[length];
                 int length2 = jArr.length;
-                int i2 = jv4Var.a;
+                int i2 = iv4Var.a;
                 int i3 = length2 - i2;
                 System.arraycopy(jArr, i2, r5, 0, i3);
-                System.arraycopy((long[]) jv4Var.e, 0, r5, i3, i2);
-                jv4Var.a = 0;
-                int i4 = jv4Var.c;
-                jv4Var.b = i4 - 1;
-                jv4Var.e = r5;
-                jv4Var.d = length - 1;
+                System.arraycopy((long[]) iv4Var.e, 0, r5, i3, i2);
+                iv4Var.a = 0;
+                int i4 = iv4Var.c;
+                iv4Var.b = i4 - 1;
+                iv4Var.e = r5;
+                iv4Var.d = length - 1;
                 i = i4;
                 jArr = r5;
             } else {
-                qmb.c();
+                rmb.c();
                 return false;
             }
         }
-        int i5 = (jv4Var.b + 1) & jv4Var.d;
-        jv4Var.b = i5;
+        int i5 = (iv4Var.b + 1) & iv4Var.d;
+        iv4Var.b = i5;
         jArr[i5] = j;
-        jv4Var.c = i + 1;
-        ekcVar.i = j;
-        ekcVar.k = -9223372036854775807L;
+        iv4Var.c = i + 1;
+        hkcVar.i = j;
+        hkcVar.k = -9223372036854775807L;
         this.j.execute(new ie3(this, (byte) 1));
         return true;
     }
 
     @Override
-    public final boolean n(kq4 kq4Var) {
+    public final boolean n(jq4 jq4Var) {
         return true;
     }
 
@@ -218,49 +218,49 @@ public final class we3 implements jlc {
         boolean z2;
         boolean z3 = false;
         if (z) {
-            yjc yjcVar = this.a;
-            yjcVar.b.b();
-            yjcVar.f = -9223372036854775807L;
-            yjcVar.e = Math.min(yjcVar.e, 1);
-            yjcVar.h = -9223372036854775807L;
-            yjcVar.m = false;
+            bkc bkcVar = this.a;
+            bkcVar.b.b();
+            bkcVar.f = -9223372036854775807L;
+            bkcVar.e = Math.min(bkcVar.e, 1);
+            bkcVar.h = -9223372036854775807L;
+            bkcVar.m = false;
         }
         this.b.b();
-        ekc ekcVar = this.c;
-        hq hqVar = ekcVar.d;
-        jv4 jv4Var = ekcVar.f;
-        jv4Var.a = 0;
-        jv4Var.b = -1;
-        jv4Var.c = 0;
-        ekcVar.i = -9223372036854775807L;
-        ekcVar.j = -9223372036854775807L;
-        ekcVar.k = -9223372036854775807L;
-        hq hqVar2 = ekcVar.e;
+        hkc hkcVar = this.c;
+        hq hqVar = hkcVar.d;
+        iv4 iv4Var = hkcVar.f;
+        iv4Var.a = 0;
+        iv4Var.b = -1;
+        iv4Var.c = 0;
+        hkcVar.i = -9223372036854775807L;
+        hkcVar.j = -9223372036854775807L;
+        hkcVar.k = -9223372036854775807L;
+        hq hqVar2 = hkcVar.e;
         if (hqVar2.s() > 0) {
             if (hqVar2.s() > 0) {
                 z2 = true;
             } else {
                 z2 = false;
             }
-            x1f.f(z2);
+            y1f.f(z2);
             while (hqVar2.s() > 1) {
                 hqVar2.l();
             }
             Object l = hqVar2.l();
             l.getClass();
-            ekcVar.m = ((Long) l).longValue();
+            hkcVar.m = ((Long) l).longValue();
         }
         if (hqVar.s() > 0) {
             if (hqVar.s() > 0) {
                 z3 = true;
             }
-            x1f.f(z3);
+            y1f.f(z3);
             while (hqVar.s() > 1) {
                 hqVar.l();
             }
             Object l2 = hqVar.l();
             l2.getClass();
-            hqVar.b(0L, (klc) l2);
+            hqVar.b(0L, (nlc) l2);
         }
         this.d.clear();
     }
@@ -274,8 +274,8 @@ public final class we3 implements jlc {
     public final void q(long j, long j2) {
         try {
             this.c.a(j, j2);
-        } catch (l74 e) {
-            throw new ilc(e, this.g);
+        } catch (k74 e) {
+            throw new llc(e, this.g);
         }
     }
 
@@ -290,8 +290,8 @@ public final class we3 implements jlc {
     }
 
     @Override
-    public final void t(wjc wjcVar) {
-        this.k = wjcVar;
+    public final void t(zjc zjcVar) {
+        this.k = zjcVar;
     }
 
     @Override
@@ -306,9 +306,9 @@ public final class we3 implements jlc {
 
     @Override
     public final void w() {
-        yjc yjcVar = this.a;
-        if (yjcVar.e == 0) {
-            yjcVar.e = 1;
+        bkc bkcVar = this.a;
+        if (bkcVar.e == 0) {
+            bkcVar.e = 1;
         }
     }
 

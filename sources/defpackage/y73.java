@@ -1,5 +1,5 @@
 package defpackage;
-public enum y73 implements qu7 {
+public enum y73 implements ru7 {
     COLLECTION_UNKNOWN(0),
     COLLECTION_SDK_NOT_INSTALLED(1),
     COLLECTION_ENABLED(2),

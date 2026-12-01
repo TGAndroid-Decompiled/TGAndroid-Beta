@@ -1,12 +1,8 @@
 package defpackage;
-public interface lrb {
-    int getBottom();
+public final class lrb {
+    public final String a;
 
-    int getTop();
-
-    float getX();
-
-    float getY();
-
-    void invalidate();
+    public lrb(String str) {
+        this.a = str;
+    }
 }

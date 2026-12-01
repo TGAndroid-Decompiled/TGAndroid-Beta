@@ -83,7 +83,7 @@ public final class h20 extends a {
                 super.L(i, z);
                 if (!z) {
                     profileActivity.I5 = i;
-                    profileActivity.V3();
+                    profileActivity.W3();
                     ImageView imageView2 = profileActivity.Y0;
                     if (imageView2 != null) {
                         imageView2.setColorFilter(new PorterDuffColorFilter(i, PorterDuff.Mode.MULTIPLY));
@@ -147,7 +147,7 @@ public final class h20 extends a {
             case 5:
                 super.onLayout(z, i, i2, i3, i4);
                 RectF rectF = ProfileActivity.Z6;
-                ((ProfileActivity) this.J1).h4(false);
+                ((ProfileActivity) this.J1).i4(false);
                 return;
             default:
                 super.onLayout(z, i, i2, i3, i4);
@@ -160,9 +160,9 @@ public final class h20 extends a {
         switch (this.I1) {
             case 5:
                 ProfileActivity profileActivity = (ProfileActivity) this.J1;
-                g56 g56Var = profileActivity.Y;
+                f56 f56Var = profileActivity.Y;
                 Rect rect = profileActivity.M2;
-                g56Var.getHitRect(rect);
+                f56Var.getHitRect(rect);
                 if (rect.contains((int) motionEvent.getX(), (int) motionEvent.getY())) {
                     return false;
                 }
@@ -210,12 +210,12 @@ public final class h20 extends a {
                 return;
             case 3:
                 super.setAlpha(f);
-                ((ln8) obj).b.invalidate();
+                ((mn8) obj).b.invalidate();
                 return;
             case 4:
                 if (getAlpha() != f) {
                     super.setAlpha(f);
-                    ((np8) obj).b.invalidate();
+                    ((op8) obj).b.invalidate();
                     return;
                 }
                 return;
@@ -234,20 +234,20 @@ public final class h20 extends a {
         switch (this.I1) {
             case 4:
                 super.setTag(obj);
-                np8 np8Var = (np8) this.J1;
-                h20 h20Var = np8Var.D1;
+                op8 op8Var = (op8) this.J1;
+                h20 h20Var = op8Var.D1;
                 if (h20Var != null && h20Var.getTag() != null) {
-                    if (yn2.h(ctb.v0(ctb.h5, np8Var.H0)) > 0.699999988079071d) {
+                    if (yn2.h(etb.v0(etb.h5, op8Var.H0)) > 0.699999988079071d) {
                         z = true;
                     } else {
                         z = false;
                     }
-                    gl.m3(np8Var, z);
+                    gl.m3(op8Var, z);
                     return;
                 }
-                e eVar = np8Var.h1;
+                e eVar = op8Var.h1;
                 if (eVar != null) {
-                    gl.m3(np8Var, eVar.isLightStatusBar());
+                    gl.m3(op8Var, eVar.isLightStatusBar());
                     return;
                 }
                 return;
@@ -273,9 +273,9 @@ public final class h20 extends a {
         }
     }
 
-    public h20(jr7 jr7Var, Context context, ysb ysbVar, byte b) {
-        super(context, ysbVar);
+    public h20(kr7 kr7Var, Context context, atb atbVar, byte b) {
+        super(context, atbVar);
         this.I1 = b;
-        this.J1 = jr7Var;
+        this.J1 = kr7Var;
     }
 }

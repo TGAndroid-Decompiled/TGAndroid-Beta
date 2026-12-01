@@ -1,14 +1,20 @@
 package defpackage;
+public final class hve {
+    public final Long a;
+    public final yue b;
+    public final xte c;
+    public final Integer d;
+    public final Integer e;
+    public final Integer f;
+    public final Integer g;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public abstract class hve {
-    public static void a(Parcel parcel, Parcelable parcelable) {
-        if (parcelable != null) {
-            parcel.writeInt(1);
-            parcelable.writeToParcel(parcel, 0);
-            return;
-        }
-        parcel.writeInt(0);
+    public hve(as2 as2Var) {
+        this.a = (Long) as2Var.a;
+        this.b = (yue) as2Var.b;
+        this.c = (xte) as2Var.c;
+        this.d = (Integer) as2Var.d;
+        this.e = (Integer) as2Var.e;
+        this.f = (Integer) as2Var.f;
+        this.g = (Integer) as2Var.h;
     }
 }

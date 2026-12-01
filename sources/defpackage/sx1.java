@@ -36,14 +36,14 @@ public final class sx1 implements Runnable {
                 }
                 return;
             case 1:
-                zo3 zo3Var = chatActivityEnterView.z6;
-                if (zo3Var != null && zo3Var.d) {
-                    long j4 = zo3Var.e;
+                yo3 yo3Var = chatActivityEnterView.z6;
+                if (yo3Var != null && yo3Var.d) {
+                    long j4 = yo3Var.e;
                     if (j4 == 0) {
                         j3 = 0;
                     } else {
-                        long j5 = j4 + zo3Var.a;
-                        if (zo3Var.C) {
+                        long j5 = j4 + yo3Var.a;
+                        if (yo3Var.C) {
                             j2 = 180;
                         } else {
                             j2 = 0;
@@ -62,9 +62,9 @@ public final class sx1 implements Runnable {
                 chatActivityEnterView.B6 = false;
                 chatActivityEnterView.C6 = true;
                 chatActivityEnterView.E6 = SystemClock.uptimeMillis();
-                zo3 zo3Var2 = chatActivityEnterView.z6;
-                if (zo3Var2 != null) {
-                    zo3Var2.c();
+                yo3 yo3Var2 = chatActivityEnterView.z6;
+                if (yo3Var2 != null) {
+                    yo3Var2.c();
                 }
                 try {
                     chatActivityEnterView.E1();
@@ -76,8 +76,8 @@ public final class sx1 implements Runnable {
             case 2:
                 qx1 qx1Var = chatActivityEnterView.K0;
                 if (!chatActivityEnterView.N2 && !chatActivityEnterView.u3 && chatActivityEnterView.F0 != null && qx1Var != null) {
-                    io3 io3Var = chatActivityEnterView.j1;
-                    if (io3Var == null || !io3Var.s()) {
+                    ho3 ho3Var = chatActivityEnterView.j1;
+                    if (ho3Var == null || !ho3Var.s()) {
                         if (chatActivityEnterView.F0.length() != 0) {
                             if (qx1Var.getVisibility() == 0 && qx1Var.getAlpha() >= 0.99f && chatActivityEnterView.p2.getVisibility() == 0 && chatActivityEnterView.g3 == null) {
                                 chatActivityEnterView.k1(qx1Var);

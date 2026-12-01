@@ -1,124 +1,49 @@
 package defpackage;
 
+import j$.util.DesugarCollections;
+import java.util.AbstractList;
+import java.util.Iterator;
+import java.util.List;
 import java.util.ListIterator;
-public final class o9e implements ListIterator {
-    public final byte a;
-    public ListIterator b;
+import java.util.RandomAccess;
+public final class o9e extends AbstractList implements ywd, RandomAccess {
+    public final nwd a;
 
-    public o9e(lrf lrfVar, int i) {
-        this.a = (byte) 2;
-        this.b = lrfVar.a.listIterator(i);
+    public o9e(nwd nwdVar) {
+        this.a = nwdVar;
     }
 
     @Override
-    public final void add(Object obj) {
-        switch (this.a) {
-            case 0:
-                throw new UnsupportedOperationException();
-            case 1:
-                String str = (String) obj;
-                throw new UnsupportedOperationException();
-            default:
-                String str2 = (String) obj;
-                throw new UnsupportedOperationException();
-        }
+    public final List c() {
+        return DesugarCollections.unmodifiableList(this.a.b);
     }
 
     @Override
-    public final boolean hasNext() {
-        switch (this.a) {
-            case 0:
-                return this.b.hasNext();
-            case 1:
-                return this.b.hasNext();
-            default:
-                return this.b.hasNext();
-        }
+    public final Object get(int i) {
+        return (String) this.a.get(i);
     }
 
     @Override
-    public final boolean hasPrevious() {
-        switch (this.a) {
-            case 0:
-                return this.b.hasPrevious();
-            case 1:
-                return this.b.hasPrevious();
-            default:
-                return this.b.hasPrevious();
-        }
+    public final Iterator iterator() {
+        pmd pmdVar = new pmd((byte) 2);
+        pmdVar.b = this.a.iterator();
+        return pmdVar;
     }
 
     @Override
-    public final Object next() {
-        switch (this.a) {
-            case 0:
-                return (String) this.b.next();
-            case 1:
-                return (String) this.b.next();
-            default:
-                return (String) this.b.next();
-        }
+    public final ListIterator listIterator(int i) {
+        p9e p9eVar = new p9e((byte) 0);
+        p9eVar.b = this.a.listIterator(i);
+        return p9eVar;
     }
 
     @Override
-    public final int nextIndex() {
-        switch (this.a) {
-            case 0:
-                return this.b.nextIndex();
-            case 1:
-                return this.b.nextIndex();
-            default:
-                return this.b.nextIndex();
-        }
+    public final int size() {
+        return this.a.size();
     }
 
     @Override
-    public final Object previous() {
-        switch (this.a) {
-            case 0:
-                return (String) this.b.previous();
-            case 1:
-                return (String) this.b.previous();
-            default:
-                return (String) this.b.previous();
-        }
-    }
-
-    @Override
-    public final int previousIndex() {
-        switch (this.a) {
-            case 0:
-                return this.b.previousIndex();
-            case 1:
-                return this.b.previousIndex();
-            default:
-                return this.b.previousIndex();
-        }
-    }
-
-    @Override
-    public final void remove() {
-        switch (this.a) {
-            case 0:
-                throw new UnsupportedOperationException();
-            case 1:
-                throw new UnsupportedOperationException();
-            default:
-                throw new UnsupportedOperationException();
-        }
-    }
-
-    @Override
-    public final void set(Object obj) {
-        switch (this.a) {
-            case 0:
-                throw new UnsupportedOperationException();
-            case 1:
-                String str = (String) obj;
-                throw new UnsupportedOperationException();
-            default:
-                String str2 = (String) obj;
-                throw new UnsupportedOperationException();
-        }
+    public final ywd g() {
+        return this;
     }
 }

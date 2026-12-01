@@ -1,59 +1,34 @@
 package defpackage;
 
-import android.text.TextUtils;
-import androidx.recyclerview.widget.RecyclerView;
-public final class xp7 extends oc9 {
-    public final int a;
-    public final cq7 b;
-    public final dq7 c;
-    public final gq7 d;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Color;
+import android.graphics.LinearGradient;
+import android.graphics.Paint;
+import android.graphics.Shader;
+import android.view.View;
+public final class xp7 extends View implements fx5 {
+    public final Paint a;
+    public int b;
+    public int c;
+    public final hq7 d;
 
-    public xp7(gq7 gq7Var, int i, cq7 cq7Var, dq7 dq7Var) {
-        this.d = gq7Var;
-        this.a = i;
-        this.b = cq7Var;
-        this.c = dq7Var;
+    public xp7(hq7 hq7Var, Context context) {
+        super(context);
+        this.d = hq7Var;
+        this.a = new Paint();
     }
 
     @Override
-    public final void a(RecyclerView recyclerView, int i) {
-        if (i == 1) {
-            gq7 gq7Var = this.d;
-            zp7[] zp7VarArr = gq7Var.X;
-            int i2 = this.a;
-            zp7VarArr[i2] = null;
-            if (i2 != 2) {
-                if (gq7Var.M && TextUtils.isEmpty(gq7Var.Q)) {
-                    gq7Var.k0();
-                }
-            } else if (gq7Var.getParentActivity() != null) {
-                gl.u1(gq7Var.getParentActivity().getCurrentFocus());
-            }
+    public final void onDraw(Canvas canvas) {
+        int themedColor = this.d.getThemedColor(etb.d6);
+        Paint paint = this.a;
+        if (paint.getShader() == null || this.b != themedColor || this.c != getHeight()) {
+            this.b = themedColor;
+            this.c = getHeight();
+            int alpha = Color.alpha(themedColor);
+            paint.setShader(new LinearGradient(0.0f, m00.d(60.0f, getHeight(), 0), 0.0f, getHeight(), new int[]{yn2.o(themedColor, (alpha * 232) / 285), yn2.o(themedColor, (alpha * 176) / 285), yn2.o(themedColor, (alpha * 96) / 285), yn2.o(themedColor, 0)}, (float[]) null, Shader.TileMode.CLAMP));
         }
-    }
-
-    @Override
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        gq7 gq7Var = this.d;
-        int i3 = this.a;
-        if (i3 != 2) {
-            gq7Var.g1();
-        }
-        dq7 dq7Var = this.c;
-        if (i2 >= 0) {
-            cq7 cq7Var = this.b;
-            if (cq7Var.f3.M0() >= cq7Var.g3.E.size() - 5 && !dq7Var.o) {
-                gq7Var.K0(i3, false);
-            }
-        }
-        if (i3 == 1) {
-            gq7Var.L0(dq7Var);
-        }
-        if (gq7Var.A0()) {
-            return;
-        }
-        gq7Var.f1(i3);
-        gq7Var.Q0(i3);
-        gq7Var.O0(i3);
+        canvas.drawRect(0.0f, 0.0f, getWidth(), getHeight(), paint);
     }
 }

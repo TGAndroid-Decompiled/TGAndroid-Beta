@@ -2,13 +2,13 @@ package defpackage;
 
 import android.content.Context;
 import android.view.View;
-public final class zb extends edc {
+public final class zb extends gdc {
     static {
-        edc.h(new edc());
+        gdc.h(new gdc());
     }
 
-    public static fdc i(int i, String str, String str2) {
-        fdc L = fdc.L(zb.class);
+    public static hdc i(int i, String str, String str2) {
+        hdc L = hdc.L(zb.class);
         L.k = i;
         L.m = str;
         L.n = str2;
@@ -16,13 +16,13 @@ public final class zb extends edc {
     }
 
     @Override
-    public final void b(View view, fdc fdcVar, boolean z, oec oecVar, tec tecVar) {
-        ((ac) view).a(fdcVar.k, fdcVar.m, fdcVar.n);
+    public final void b(View view, hdc hdcVar, boolean z, qec qecVar, vec vecVar) {
+        ((ac) view).a(hdcVar.k, hdcVar.m, hdcVar.n);
     }
 
     @Override
-    public final View d(Context context, tb9 tb9Var, int i, ysb ysbVar) {
-        return new ac(ysbVar, context, false);
+    public final View d(Context context, ub9 ub9Var, int i, atb atbVar) {
+        return new ac(atbVar, context, false);
     }
 
     @Override

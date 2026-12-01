@@ -1,25 +1,24 @@
 package defpackage;
+public final class v5a implements Runnable {
+    public final byte a;
+    public final bz b;
 
-import android.content.Context;
-public final class v5a extends t7b {
-    public final y4a H3;
-
-    public v5a(y4a y4aVar, Context context, int i, ysb ysbVar) {
-        super(i, ysbVar, context);
-        this.H3 = y4aVar;
+    public v5a(bz bzVar, byte b) {
+        this.a = b;
+        this.b = bzVar;
     }
 
     @Override
-    public final boolean H1() {
-        if (!mb6.e(16388) && this.H3.G.a0 != 4) {
-            return false;
+    public final void run() {
+        byte b = this.a;
+        bz bzVar = this.b;
+        switch (b) {
+            case 0:
+                gl.F3(((z4a) bzVar.g2).h);
+                return;
+            default:
+                bzVar.requestFocus();
+                return;
         }
-        return true;
-    }
-
-    @Override
-    public final void N1(int i) {
-        super.N1(i);
-        this.H3.d(false);
     }
 }

@@ -1,3 +1,3 @@
 package defpackage;
-public class hs6 extends gs6 {
+public final class hs6 extends gs6 {
 }

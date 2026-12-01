@@ -1,3 +1,4 @@
 package defpackage;
-public interface bic extends u44 {
+public final class bic {
+    public static final bic a = new Object();
 }

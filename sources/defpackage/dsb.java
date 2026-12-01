@@ -1,80 +1,86 @@
 package defpackage;
 
-import android.graphics.SurfaceTexture;
-import android.view.TextureView;
-import java.util.concurrent.CountDownLatch;
-import org.webrtc.Logging;
-import org.webrtc.ThreadUtils;
-import org.webrtc.VideoFrame;
-public final class dsb extends voc implements TextureView.SurfaceTextureListener {
-    public esb M;
-    public final Object N;
-    public boolean O;
-    public boolean P;
-    public int Q;
-    public int R;
-    public int S;
+import android.graphics.Bitmap;
+import android.opengl.GLES20;
+import android.opengl.GLUtils;
+import android.os.Build;
+import java.nio.ByteBuffer;
+import java.nio.IntBuffer;
+public final class dsb {
+    public final Bitmap a;
+    public int b;
 
-    public dsb(String str) {
-        super(str);
-        this.N = new Object();
+    public dsb(Bitmap bitmap) {
+        this.a = bitmap;
     }
 
-    @Override
-    public final void g(float f) {
-        boolean z;
-        synchronized (this.N) {
-            if (f == 0.0f) {
-                z = true;
-            } else {
-                z = false;
-            }
-            this.O = z;
-        }
-        super.g(f);
+    public static int b(qra qraVar) {
+        int i = (int) qraVar.a;
+        int i2 = (int) qraVar.b;
+        int[] iArr = new int[1];
+        GLES20.glGenTextures(1, iArr, 0);
+        int i3 = iArr[0];
+        GLES20.glBindTexture(3553, i3);
+        GLES20.glTexParameteri(3553, 10242, 33071);
+        GLES20.glTexParameteri(3553, 10243, 33071);
+        GLES20.glTexParameteri(3553, 10240, 9729);
+        GLES20.glTexParameteri(3553, 10241, 9729);
+        GLES20.glTexImage2D(3553, 0, 6408, i, i2, 0, 6408, 5121, null);
+        return i3;
     }
 
-    @Override
-    public final void onFrame(VideoFrame videoFrame) {
-        synchronized (this.N) {
-            if (!this.O) {
-                if (this.Q != videoFrame.getRotatedWidth() || this.R != videoFrame.getRotatedHeight() || this.S != videoFrame.getRotation()) {
-                    Logging.d("TextureEglRenderer", this.b + ": " + ("Reporting frame resolution changed to " + videoFrame.getBuffer().getWidth() + "x" + videoFrame.getBuffer().getHeight() + " with rotation " + videoFrame.getRotation()));
-                    esb esbVar = this.M;
-                    if (esbVar != null) {
-                        esbVar.onFrameResolutionChanged(videoFrame.getBuffer().getWidth(), videoFrame.getBuffer().getHeight(), videoFrame.getRotation());
-                    }
-                    this.Q = videoFrame.getRotatedWidth();
-                    this.R = videoFrame.getRotatedHeight();
-                    this.S = videoFrame.getRotation();
-                }
+    public final void a(boolean z) {
+        Bitmap bitmap;
+        int i = this.b;
+        if (i != 0) {
+            GLES20.glDeleteTextures(1, new int[]{i}, 0);
+            this.b = 0;
+            if (z && (bitmap = this.a) != null && !bitmap.isRecycled()) {
+                bitmap.recycle();
             }
         }
-        super.onFrame(videoFrame);
     }
 
-    @Override
-    public final void onSurfaceTextureAvailable(SurfaceTexture surfaceTexture, int i, int i2) {
-        ThreadUtils.checkIsOnMainThread();
-        a(surfaceTexture, false);
-    }
-
-    @Override
-    public final boolean onSurfaceTextureDestroyed(SurfaceTexture surfaceTexture) {
-        ThreadUtils.checkIsOnMainThread();
-        CountDownLatch countDownLatch = new CountDownLatch(1);
-        f(new uo3(countDownLatch, (byte) 1), false);
-        ThreadUtils.awaitUninterruptibly(countDownLatch);
-        return true;
-    }
-
-    @Override
-    public final void onSurfaceTextureSizeChanged(SurfaceTexture surfaceTexture, int i, int i2) {
-        ThreadUtils.checkIsOnMainThread();
-        Logging.d("TextureEglRenderer", this.b + ": " + ("surfaceChanged: size: " + i + "x" + i2));
-    }
-
-    @Override
-    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
+    public final int c() {
+        int i = this.b;
+        if (i != 0) {
+            return i;
+        }
+        Bitmap bitmap = this.a;
+        if (bitmap == null || bitmap.isRecycled()) {
+            return 0;
+        }
+        int[] iArr = new int[1];
+        GLES20.glGenTextures(1, iArr, 0);
+        int i2 = iArr[0];
+        this.b = i2;
+        GLES20.glBindTexture(3553, i2);
+        GLES20.glTexParameteri(3553, 10242, 33071);
+        GLES20.glTexParameteri(3553, 10243, 33071);
+        GLES20.glTexParameteri(3553, 10240, 9729);
+        GLES20.glTexParameteri(3553, 10241, 9729);
+        try {
+            GLUtils.texImage2D(3553, 0, 6408, this.a, 5121, 0);
+        } catch (Exception e) {
+            zd4.g(e, true);
+            int width = bitmap.getWidth();
+            int height = bitmap.getHeight();
+            int i3 = width * height;
+            int[] iArr2 = new int[i3];
+            this.a.getPixels(iArr2, 0, width, 0, 0, width, height);
+            for (int i4 = 0; i4 < i3; i4++) {
+                int i5 = iArr2[i4];
+                iArr2[i4] = (i5 & (-16711936)) | ((i5 & 255) << 16) | ((i5 >> 16) & 255);
+            }
+            GLES20.glTexImage2D(3553, 0, 6408, width, height, 0, 6408, 5121, IntBuffer.wrap(iArr2));
+        }
+        if (!bitmap.isRecycled() && Build.VERSION.SDK_INT <= 28) {
+            int pixel = bitmap.getPixel(0, 0);
+            ByteBuffer allocateDirect = ByteBuffer.allocateDirect(4);
+            allocateDirect.putInt(((-16711936) & pixel) | ((pixel & 255) << 16) | ((pixel >> 16) & 255)).position(0);
+            GLES20.glTexSubImage2D(3553, 0, 0, 0, 1, 1, 6408, 5121, allocateDirect);
+        }
+        g8f.a();
+        return this.b;
     }
 }

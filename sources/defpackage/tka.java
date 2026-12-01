@@ -1,30 +1,58 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.tgnet.tl.TL_stories;
-import org.telegram.ui.ActionBar.e;
-public final class tka implements ti7, ed {
-    public final eoa a;
-    public final TL_stories.StoryItem b;
+import android.content.Context;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+public final class tka implements Runnable {
+    public final byte a = 0;
+    public final foa b;
+    public final atb c;
+    public final z77 d;
+    public final int e;
 
-    public tka(eoa eoaVar, TL_stories.StoryItem storyItem) {
-        this.a = eoaVar;
-        this.b = storyItem;
+    public tka(foa foaVar, atb atbVar, int i, z77 z77Var) {
+        this.b = foaVar;
+        this.c = atbVar;
+        this.e = i;
+        this.d = z77Var;
     }
 
     @Override
-    public final void a(String str) {
-        this.a.y0(this.b, str);
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                hd[] hdVarArr = {new hd(3, this.c, this.b.getContext())};
+                int i = this.e;
+                int v0 = oca.B(i).v0(this.d, null, new hi0(hdVarArr, (byte) 10));
+                if (v0 != 0) {
+                    gl.e3(new xka(hdVarArr, i, v0, (byte) 0), 500L);
+                    return;
+                }
+                return;
+            default:
+                foa foaVar = this.b;
+                Context context = foaVar.getContext();
+                atb atbVar = this.c;
+                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, atbVar, context);
+                hd hdVar = alertDialog$Builder.a;
+                hdVar.Q0 = false;
+                z77 z77Var = this.d;
+                if (z77Var.b4()) {
+                    hdVar.S = ue6.M0(2131744471, null);
+                    hdVar.U = ue6.M0(2131744472, null);
+                } else {
+                    hdVar.S = ue6.M0(2131744476, null);
+                    hdVar.U = ue6.M0(2131744477, null);
+                }
+                alertDialog$Builder.j(ue6.M0(2131744488, null), new zm(foaVar, atbVar, z77Var, this.e, (byte) 10));
+                zo8.y(null, 2131752562, alertDialog$Builder, null);
+                return;
+        }
     }
 
-    @Override
-    public final void r(hd hdVar, int i) {
-        ArrayList arrayList = new ArrayList(1);
-        arrayList.add(this.b);
-        eoa eoaVar = this.a;
-        e eVar = eoaVar.y1;
-        eVar.getMessagesController().O1().r(arrayList, eoaVar.m1);
-        p31.b0(eVar).Q(2131624052, 36, ve6.G(1, "StoriesDeleted", new Object[0])).j();
-        eoaVar.E(false);
+    public tka(foa foaVar, atb atbVar, z77 z77Var, int i) {
+        this.b = foaVar;
+        this.c = atbVar;
+        this.d = z77Var;
+        this.e = i;
     }
 }

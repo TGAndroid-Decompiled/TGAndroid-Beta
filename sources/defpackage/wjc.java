@@ -1,6 +1,35 @@
 package defpackage;
 
-import android.media.MediaFormat;
-public interface wjc {
-    void b(long j, long j2, kq4 kq4Var, MediaFormat mediaFormat);
+import org.telegram.messenger.MediaController;
+import org.telegram.messenger.VideoEncodingService;
+public final class wjc implements Runnable {
+    public final byte a;
+    public final VideoEncodingService b;
+
+    public wjc(VideoEncodingService videoEncodingService, byte b) {
+        this.a = b;
+        this.b = videoEncodingService;
+    }
+
+    @Override
+    public final void run() {
+        byte b = this.a;
+        VideoEncodingService videoEncodingService = this.b;
+        switch (b) {
+            case 0:
+                VideoEncodingService videoEncodingService2 = VideoEncodingService.e;
+                videoEncodingService.b();
+                return;
+            default:
+                VideoEncodingService videoEncodingService3 = VideoEncodingService.e;
+                wr6 wr6Var = MediaController.z().b0;
+                if (wr6Var != null) {
+                    videoEncodingService.a(wr6Var);
+                    return;
+                } else {
+                    videoEncodingService.stopSelf();
+                    return;
+                }
+        }
+    }
 }

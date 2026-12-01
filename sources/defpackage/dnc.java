@@ -1,8 +1,23 @@
 package defpackage;
-public final class dnc {
-    public Object a;
-    public int b;
-    public boolean c;
-    public float d;
-    public float e;
+
+import android.graphics.Outline;
+import android.view.View;
+import android.view.ViewOutlineProvider;
+public final class dnc extends ViewOutlineProvider {
+    public final int a;
+    public final float b;
+
+    public dnc(int i, float f) {
+        this.a = i;
+        this.b = f;
+    }
+
+    @Override
+    public final void getOutline(View view, Outline outline) {
+        int width = view.getWidth();
+        int i = this.a;
+        float f = this.b;
+        int i2 = this.a;
+        outline.setRoundRect(i2, i2, width - i, view.getHeight() - i, f);
+    }
 }

@@ -13,16 +13,16 @@ public final class bl2 extends rl2 {
         this.i2 = i;
         this.j2 = i2;
         this.Q1 = 1.0f;
-        this.R1 = new tua(this, rl2.e2);
-        this.S1 = new tua(this, rl2.f2);
-        this.T1 = new tua(this, rl2.g2);
-        this.U1 = new tua(this, rl2.h2);
+        this.R1 = new uua(this, rl2.e2);
+        this.S1 = new uua(this, rl2.f2);
+        this.T1 = new uua(this, rl2.g2);
+        this.U1 = new uua(this, rl2.h2);
         this.V1 = true;
         this.W1 = 1.0f;
         this.X1 = 1.0f;
         this.d2 = false;
         setBackground(null);
-        aub.X(this, ctb.G6, null);
+        cub.X(this, etb.G6, null);
         setMovementMethod(null);
         addTextChangedListener(new b7(this, (byte) 14));
     }

@@ -1,334 +1,224 @@
 package defpackage;
 
-import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.ColorFilter;
 import android.graphics.LinearGradient;
+import android.graphics.Matrix;
 import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.Shader;
+import android.graphics.RectF;
 import android.graphics.drawable.Drawable;
-import android.view.MotionEvent;
-import android.view.View;
-import java.util.ArrayList;
-import java.util.HashSet;
-public final class b5b extends View implements vsb {
-    public PorterDuffColorFilter a;
-    public int b;
-    public final boolean c;
-    public final ArrayList d;
-    public final ArrayList e;
-    public final Paint f;
-    public final lm h;
-    public float n;
-    public a5b r;
-    public shc s;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLRPC;
+public final class b5b {
+    public int a;
+    public final RectF b = new RectF();
+    public final lm c;
+    public final lm d;
+    public final lm e;
+    public LinearGradient f;
+    public final Matrix g;
+    public final Paint h;
+    public final boolean i;
+    public long j;
+    public final ImageReceiver k;
+    public final bc0 l;
+    public final bc0 m;
+    public upb n;
+    public upb o;
+    public boolean p;
+    public final h51 q;
+    public int r;
+    public Drawable s;
+    public Drawable t;
+    public upb u;
+    public int v;
     public final c5b w;
 
-    public b5b(c5b c5bVar, Context context, boolean z) {
-        super(context);
+    public b5b(c5b c5bVar, boolean z, long j) {
+        String str;
         this.w = c5bVar;
-        this.d = new ArrayList();
-        this.e = new ArrayList();
-        Paint paint = new Paint(1);
-        this.f = paint;
-        this.h = new lm(this, 0L, 320L, q53.h);
-        this.c = z;
-        paint.setStyle(Paint.Style.FILL_AND_STROKE);
-        paint.setStrokeWidth(gl.M(3.0f));
-        paint.setColor(ctb.v0(ctb.h5, c5bVar.h1));
-    }
-
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        ArrayList arrayList = this.d;
-        this.n = this.h.e(false, arrayList.size());
-        int i = 0;
-        while (true) {
-            ArrayList arrayList2 = this.e;
-            if (i >= arrayList2.size()) {
-                break;
-            }
-            ((a5b) arrayList2.get(i)).a(canvas);
-            i++;
-        }
-        for (int i2 = 0; i2 < arrayList.size(); i2++) {
-            ((a5b) arrayList.get(i2)).a(canvas);
-        }
-    }
-
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        int i = 0;
-        while (true) {
-            ArrayList arrayList = this.d;
-            if (i < arrayList.size()) {
-                ((a5b) arrayList.get(i)).k.I();
-                i++;
+        q53 q53Var = q53.h;
+        this.c = new lm(c5bVar, 0L, 600L, q53Var);
+        this.d = new lm(c5bVar, 0L, 200L, q53Var);
+        this.e = new lm(c5bVar, 0L, 350L, q53Var);
+        this.f = null;
+        this.g = new Matrix();
+        this.h = new Paint(1);
+        ImageReceiver imageReceiver = new ImageReceiver(c5bVar);
+        this.k = imageReceiver;
+        bc0 bc0Var = new bc0((atb) null);
+        this.l = bc0Var;
+        bc0 bc0Var2 = new bc0((atb) null);
+        this.m = bc0Var2;
+        this.q = new h51(c5bVar);
+        this.i = z;
+        this.j = j;
+        int i = (j > 0L ? 1 : (j == 0L ? 0 : -1));
+        d5b d5bVar = c5bVar.w;
+        if (i >= 0) {
+            TLRPC.User X1 = fg7.s1(d5bVar.i1).X1(Long.valueOf(j));
+            str = rgc.l(X1);
+            bc0Var.q(X1);
+            imageReceiver.U(X1, bc0Var, null);
+        } else {
+            TLRPC.Chat M0 = fg7.s1(d5bVar.i1).M0(Long.valueOf(-j));
+            if (M0 == null) {
+                str = "";
             } else {
-                return;
+                str = M0.title;
             }
+            bc0Var.p(M0);
+            imageReceiver.U(M0, bc0Var, null);
         }
+        imageReceiver.q0(gl.M(56.0f));
+        imageReceiver.I();
+        imageReceiver.B0 = true;
+        bc0Var2.f(21);
+        bc0Var2.g(etb.v0(etb.c8, d5bVar.h1));
+        this.n = new upb(str, 12.0f, null);
     }
 
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        int i = 0;
-        while (true) {
-            ArrayList arrayList = this.d;
-            if (i < arrayList.size()) {
-                ((a5b) arrayList.get(i)).k.K();
-                i++;
+    public final void a(Canvas canvas) {
+        float f;
+        float f2;
+        float f3;
+        boolean z = false;
+        float e = this.c.e(false, this.a);
+        int i = this.a;
+        c5b c5bVar = this.w;
+        if (i >= 0 && i < c5bVar.d.size()) {
+            z = true;
+        }
+        float d = this.d.d(z);
+        canvas.save();
+        float width = (c5bVar.getWidth() - gl.M(80.0f)) / Math.max(1.0f, c5bVar.n);
+        float M = ((c5bVar.n - (e + 0.5f)) * width) + gl.M(40.0f);
+        float M2 = gl.M(40.0f);
+        float f4 = width / 2.0f;
+        this.b.set(M - f4, M2 - gl.M(50.0f), f4 + M, gl.M(50.0f) + M2);
+        float f5 = (0.3f * d) + 0.7f;
+        canvas.scale(f5, f5, M, M2);
+        float a = this.q.a(0.04f);
+        canvas.scale(a, a, M, M2);
+        if (d > 0.0f) {
+            float d2 = this.e.d(this.p);
+            if (d2 < 1.0f) {
+                f3 = 255.0f;
+                f = 40.0f;
+                f2 = 2.0f;
+                ImageReceiver imageReceiver = this.k;
+                imageReceiver.i0(M - (gl.M(56.0f) / 2.0f), M2 - (gl.M(56.0f) / 2.0f), gl.M(56.0f), gl.M(56.0f));
+                imageReceiver.setAlpha(d);
+                imageReceiver.h(canvas, null);
+                imageReceiver.setAlpha(1.0f);
             } else {
-                return;
+                f = 40.0f;
+                f2 = 2.0f;
+                f3 = 255.0f;
             }
+            if (d2 > 0.0f) {
+                int i2 = (int) M;
+                int M3 = i2 - (gl.M(56.0f) / 2);
+                int i3 = (int) M2;
+                int M4 = i3 - (gl.M(56.0f) / 2);
+                int M5 = (gl.M(56.0f) / 2) + i2;
+                int M6 = (gl.M(56.0f) / 2) + i3;
+                bc0 bc0Var = this.m;
+                bc0Var.setBounds(M3, M4, M5, M6);
+                bc0Var.y = (int) (d * f3 * d2);
+                bc0Var.draw(canvas);
+                bc0Var.y = 255;
+            }
+        } else {
+            f = 40.0f;
+            f2 = 2.0f;
+            f3 = 255.0f;
         }
+        RectF rectF = gl.P;
+        rectF.set((M - (this.o.c / f2)) - gl.M(5.66f), (gl.M(23.0f) + M2) - (gl.M(16.0f) / f2), (this.o.c / f2) + M + gl.M(5.66f), (gl.M(16.0f) / f2) + gl.M(23.0f) + M2);
+        canvas.drawRoundRect(rectF, rectF.height() / f2, rectF.height() / f2, c5bVar.f);
+        int i4 = (int) (d * f3);
+        Paint paint = this.h;
+        paint.setAlpha(i4);
+        if (this.f != null) {
+            Matrix matrix = this.g;
+            matrix.reset();
+            matrix.postTranslate(0.0f, rectF.top);
+            this.f.setLocalMatrix(matrix);
+        }
+        canvas.drawRoundRect(rectF, rectF.height() / f2, rectF.height() / f2, paint);
+        upb upbVar = this.o;
+        upbVar.c(M - (upbVar.c / f2), gl.M(23.0f) + M2, d, -1, canvas);
+        upb upbVar2 = this.n;
+        upbVar2.p = width - gl.M(4.0f);
+        upbVar2.c(M - (this.n.j() / f2), gl.M(42.0f) + M2, d, etb.v0(etb.G6, c5bVar.w.h1), canvas);
+        if (this.v > 0) {
+            int i5 = (int) M;
+            int i6 = (int) M2;
+            this.t.setBounds(i5 - gl.M(12.0f), i6 - gl.M(f), gl.M(12.0f) + i5, i6 - gl.M(16.0f));
+            this.s.setBounds(i5 - gl.M(12.0f), i6 - gl.M(f), gl.M(12.0f) + i5, i6 - gl.M(16.0f));
+            this.t.setAlpha(i4);
+            this.s.setAlpha(i4);
+            this.t.draw(canvas);
+            this.s.draw(canvas);
+            upb upbVar3 = this.u;
+            upbVar3.c(M - (upbVar3.c / f2), M2 - gl.M(27.0f), d, -1, canvas);
+        }
+        canvas.restore();
     }
 
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        a5b a5bVar;
-        shc shcVar;
-        if (motionEvent.getAction() == 0) {
-            a5b a5bVar2 = this.r;
-            if (a5bVar2 != null) {
-                a5bVar2.q.c(false);
+    public final void b(long j) {
+        long j2;
+        boolean z;
+        String str;
+        String str2;
+        c5b c5bVar = this.w;
+        d5b d5bVar = c5bVar.w;
+        if (this.i) {
+            if (this.p) {
+                j2 = 2666000;
+            } else if (this.j == dgc.h(d5bVar.i1).e()) {
+                j2 = 0;
+            } else {
+                j2 = this.j;
             }
-            this.r = null;
-            int i = 0;
-            while (true) {
-                ArrayList arrayList = this.d;
-                if (i >= arrayList.size()) {
-                    break;
-                } else if (((a5b) arrayList.get(i)).b.contains(motionEvent.getX(), motionEvent.getY())) {
-                    this.r = (a5b) arrayList.get(i);
-                    break;
+            if (j2 != j) {
+                int i = (j > 2666000L ? 1 : (j == 2666000L ? 0 : -1));
+                if (i == 0) {
+                    z = true;
                 } else {
-                    i++;
+                    z = false;
                 }
-            }
-            a5b a5bVar3 = this.r;
-            if (a5bVar3 != null) {
-                a5bVar3.q.c(true);
-            }
-        } else if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
-            if (motionEvent.getAction() == 1 && (a5bVar = this.r) != null && !a5bVar.p && a5bVar.b.contains(motionEvent.getX(), motionEvent.getY()) && (shcVar = this.s) != null) {
-                shcVar.a(Long.valueOf(this.r.j));
-            }
-            a5b a5bVar4 = this.r;
-            if (a5bVar4 != null) {
-                a5bVar4.q.c(false);
-            }
-            this.r = null;
-        }
-        if (this.r == null) {
-            return false;
-        }
-        return true;
-    }
-
-    public void setMyPrivacy(long j) {
-        int i = 0;
-        while (true) {
-            ArrayList arrayList = this.d;
-            if (i < arrayList.size()) {
-                a5b a5bVar = (a5b) arrayList.get(i);
-                if (a5bVar.i) {
-                    a5bVar.b(j);
-                    return;
+                this.p = z;
+                if (j == 0 || i == 0) {
+                    j = dgc.h(d5bVar.i1).e();
                 }
-                i++;
-            } else {
-                return;
-            }
-        }
-    }
-
-    public void setOnSenderClickListener(shc shcVar) {
-        this.s = shcVar;
-    }
-
-    public void setSenders(ArrayList<x4b> arrayList) {
-        ArrayList arrayList2;
-        zn2[] zn2VarArr;
-        ?? r7;
-        ?? r8;
-        a5b a5bVar;
-        ?? r2;
-        String s;
-        ArrayList<x4b> arrayList3 = arrayList;
-        int i = 0;
-        while (true) {
-            arrayList2 = this.d;
-            int size = arrayList2.size();
-            zn2VarArr = null;
-            x4b x4bVar = null;
-            r7 = this.e;
-            r8 = 1;
-            if (i >= size) {
-                break;
-            }
-            a5b a5bVar2 = (a5b) arrayList2.get(i);
-            for (int i2 = 0; i2 < arrayList3.size(); i2++) {
-                x4b x4bVar2 = arrayList3.get(i2);
-                boolean z = x4bVar2.b;
-                if ((z && a5bVar2.i) || (!a5bVar2.i && !z && x4bVar2.c == a5bVar2.j)) {
-                    x4bVar = arrayList3.get(i2);
-                    break;
-                }
-            }
-            if (x4bVar == null) {
-                a5bVar2.k.K();
-                arrayList2.remove(i);
-                i--;
-                a5bVar2.a = -1;
-                r7.add(a5bVar2);
-            }
-            i++;
-        }
-        int i3 = 0;
-        while (i3 < arrayList3.size()) {
-            x4b x4bVar3 = arrayList3.get(i3);
-            for (int i4 = 0; i4 < arrayList2.size(); i4++) {
-                a5b a5bVar3 = (a5b) arrayList2.get(i4);
-                if (a5bVar3.i) {
-                    if (x4bVar3.b) {
-                        a5bVar = (a5b) arrayList2.get(i4);
-                        break;
-                    }
+                this.j = j;
+                if (this.p) {
+                    str2 = ue6.M0(2131744695, null);
                 } else {
-                    if (!x4bVar3.b && a5bVar3.j == x4bVar3.c) {
-                        a5bVar = (a5b) arrayList2.get(i4);
-                        break;
-                    }
-                }
-            }
-            a5bVar = zn2VarArr;
-            if (a5bVar == null) {
-                for (int i5 = 0; i5 < r7.size(); i5++) {
-                    a5b a5bVar4 = (a5b) r7.get(i5);
-                    if (a5bVar4.i) {
-                        if (x4bVar3.b) {
-                            a5bVar = (a5b) r7.get(i5);
-                            break;
-                        }
+                    int i2 = (j > 0L ? 1 : (j == 0L ? 0 : -1));
+                    ImageReceiver imageReceiver = this.k;
+                    bc0 bc0Var = this.l;
+                    if (i2 >= 0) {
+                        TLRPC.User X1 = fg7.s1(d5bVar.i1).X1(Long.valueOf(this.j));
+                        str = rgc.l(X1);
+                        bc0Var.q(X1);
+                        imageReceiver.U(X1, bc0Var, null);
                     } else {
-                        if (!x4bVar3.b && a5bVar4.j == x4bVar3.c) {
-                            a5bVar = (a5b) r7.get(i5);
-                            break;
+                        TLRPC.Chat M0 = fg7.s1(d5bVar.i1).M0(Long.valueOf(-this.j));
+                        if (M0 == null) {
+                            str = "";
+                        } else {
+                            str = M0.title;
                         }
+                        bc0Var.p(M0);
+                        imageReceiver.U(M0, bc0Var, null);
                     }
+                    str2 = str;
                 }
-                if (a5bVar != null) {
-                    r7.remove(a5bVar);
-                    a5bVar.k.I();
-                    arrayList2.add(a5bVar);
-                }
+                this.n = new upb(str2, 12.0f, null);
+                c5bVar.invalidate();
             }
-            if (a5bVar == null) {
-                a5bVar = new a5b(this, x4bVar3.b, x4bVar3.c);
-                a5bVar.d.e(r8, 0.0f);
-                arrayList2.add(a5bVar);
-                a5bVar.c.e(r8, (arrayList3.size() - r8) - i3);
-            }
-            b5b b5bVar = a5bVar.w;
-            c5b c5bVar = b5bVar.w;
-            a5bVar.a = (arrayList3.size() - r8) - i3;
-            long j = x4bVar3.d;
-            Paint paint = a5bVar.h;
-            a5bVar.o = new spb(l4b.T0("⭐️".concat(ve6.E(j, ',')), 0.85f, zn2VarArr), 12.0f, gl.o1("fonts/num.otf"));
-            boolean z2 = b5bVar.c;
-            int i6 = c5bVar.i1;
-            if (z2) {
-                int i7 = (int) j;
-                a5bVar.f = new LinearGradient(0.0f, 0.0f, 0.0f, gl.M(16.0f), new int[]{ej5.b(i6, i7, 4), ej5.b(i6, i7, 3)}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP);
-                a5bVar.r = yn2.f(0.5f, ej5.b(i6, i7, 4), ej5.b(i6, i7, 3));
-                paint.setShader(a5bVar.f);
-            } else {
-                paint.setShader(null);
-                a5bVar.r = -1002750;
-                paint.setColor(-1002750);
-            }
-            Drawable drawable = a5bVar.s;
-            if (drawable != null) {
-                drawable.setColorFilter(new PorterDuffColorFilter(a5bVar.r, PorterDuff.Mode.SRC_IN));
-            }
-            if (this.c) {
-                int i8 = i3 + 1;
-                a5bVar.v = i8;
-                a5bVar.u = new spb(String.valueOf(i8), 10.0f, gl.o1("fonts/num.otf"));
-                if (i8 > 0 && a5bVar.s == null) {
-                    Drawable mutate = b5bVar.getContext().getResources().getDrawable(2131231179).mutate();
-                    a5bVar.s = mutate;
-                    int i9 = a5bVar.r;
-                    PorterDuff.Mode mode = PorterDuff.Mode.SRC_IN;
-                    mutate.setColorFilter(new PorterDuffColorFilter(i9, mode));
-                    Drawable mutate2 = b5bVar.getContext().getResources().getDrawable(2131231180).mutate();
-                    a5bVar.t = mutate2;
-                    mutate2.setColorFilter(new PorterDuffColorFilter(ctb.v0(ctb.h5, c5bVar.h1), mode));
-                }
-            }
-            if (x4bVar3.b) {
-                a5bVar.b(this.w.u1);
-            } else {
-                boolean z3 = x4bVar3.a;
-                if (!a5bVar.i && a5bVar.p != z3) {
-                    a5bVar.p = z3;
-                    if (z3) {
-                        r2 = null;
-                        s = ve6.M0(2131744697, null);
-                    } else {
-                        r2 = null;
-                        s = bh3.s(a5bVar.j);
-                    }
-                    a5bVar.n = new spb(s, 12.0f, r2);
-                    b5bVar.invalidate();
-                    i3++;
-                    arrayList3 = arrayList;
-                    zn2VarArr = r2;
-                    r8 = 1;
-                }
-            }
-            r2 = null;
-            i3++;
-            arrayList3 = arrayList;
-            zn2VarArr = r2;
-            r8 = 1;
         }
-        invalidate();
-    }
-
-    @Override
-    public final void updateColors() {
-        Drawable drawable;
-        ArrayList arrayList = this.d;
-        try {
-            int v0 = ctb.v0(ctb.h5, this.w.h1);
-            this.f.setColor(v0);
-            if (this.a == null || v0 != this.b) {
-                this.b = v0;
-                this.a = new PorterDuffColorFilter(v0, PorterDuff.Mode.SRC_IN);
-            }
-            for (int i = 0; i < arrayList.size(); i++) {
-                a5b a5bVar = (a5b) arrayList.get(i);
-                if (a5bVar != null && (drawable = a5bVar.t) != null) {
-                    ColorFilter colorFilter = drawable.getColorFilter();
-                    PorterDuffColorFilter porterDuffColorFilter = this.a;
-                    if (colorFilter != porterDuffColorFilter) {
-                        a5bVar.t.setColorFilter(porterDuffColorFilter);
-                    }
-                }
-            }
-            invalidate();
-        } catch (Exception e) {
-            ae4.g(e, true);
-        }
-    }
-
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
     }
 }

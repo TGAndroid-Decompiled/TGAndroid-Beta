@@ -1,5 +1,5 @@
 package defpackage;
-public final class k93 extends alb implements hu4 {
+public final class k93 extends blb implements gu4 {
     public final byte a;
     public byte b;
     public final u93 c;
@@ -25,14 +25,14 @@ public final class k93 extends alb implements hu4 {
     @Override
     public final Object invoke(Object obj, Object obj2) {
         byte b = this.a;
-        jec jecVar = jec.a;
+        lec lecVar = lec.a;
         yy2 yy2Var = (yy2) obj;
         dy2 dy2Var = (dy2) obj2;
         switch (b) {
             case 0:
-                return ((k93) create(yy2Var, dy2Var)).invokeSuspend(jecVar);
+                return ((k93) create(yy2Var, dy2Var)).invokeSuspend(lecVar);
             default:
-                return ((k93) create(yy2Var, dy2Var)).invokeSuspend(jecVar);
+                return ((k93) create(yy2Var, dy2Var)).invokeSuspend(lecVar);
         }
     }
 

@@ -3,7 +3,7 @@ package defpackage;
 import java.util.Collection;
 import java.util.Iterator;
 import java.util.Map;
-public class f3 extends cga {
+public class f3 extends dga {
     public final Map b;
     public final rm7 c;
 

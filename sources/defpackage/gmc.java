@@ -1,28 +1,37 @@
 package defpackage;
 
+import android.os.Build;
 import android.view.View;
-public abstract class gmc {
-    public static CharSequence a(View view) {
-        return view.getAccessibilityPaneTitle();
+import android.view.WindowInsets;
+import java.util.WeakHashMap;
+public final class gmc implements View.OnApplyWindowInsetsListener {
+    public f8d a = null;
+    public final View b;
+    public final vv7 c;
+
+    public gmc(View view, vv7 vv7Var) {
+        this.b = view;
+        this.c = vv7Var;
     }
 
-    public static boolean b(View view) {
-        return view.isAccessibilityHeading();
-    }
-
-    public static boolean c(View view) {
-        return view.isScreenReaderFocusable();
-    }
-
-    public static void d(View view, boolean z) {
-        view.setAccessibilityHeading(z);
-    }
-
-    public static void e(View view, CharSequence charSequence) {
-        view.setAccessibilityPaneTitle(charSequence);
-    }
-
-    public static void f(View view, boolean z) {
-        view.setScreenReaderFocusable(z);
+    @Override
+    public WindowInsets onApplyWindowInsets(View view, WindowInsets windowInsets) {
+        f8d h = f8d.h(view, windowInsets);
+        int i = Build.VERSION.SDK_INT;
+        vv7 vv7Var = this.c;
+        if (i < 30) {
+            hmc.a(windowInsets, this.b);
+            if (h.equals(this.a)) {
+                return vv7Var.q0(view, h).g();
+            }
+        }
+        this.a = h;
+        f8d q0 = vv7Var.q0(view, h);
+        if (i >= 30) {
+            return q0.g();
+        }
+        WeakHashMap weakHashMap = pmc.a;
+        fmc.c(view);
+        return q0.g();
     }
 }

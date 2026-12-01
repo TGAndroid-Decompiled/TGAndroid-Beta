@@ -1,18 +1,18 @@
 package defpackage;
 public final class wf3 {
-    public final a59 a;
+    public final c59 a;
     public final byte b;
     public final byte c;
 
-    public wf3(a59 a59Var, int i, int i2) {
-        y1f.a(a59Var, "Null dependency anInterface.");
-        this.a = a59Var;
+    public wf3(c59 c59Var, int i, int i2) {
+        z1f.a(c59Var, "Null dependency anInterface.");
+        this.a = c59Var;
         this.b = i;
         this.c = i2;
     }
 
-    public static wf3 a(a59 a59Var) {
-        return new wf3(a59Var, 1, 0);
+    public static wf3 a(c59 c59Var) {
+        return new wf3(c59Var, 1, 0);
     }
 
     public static wf3 b(Class cls) {
@@ -56,7 +56,7 @@ public final class wf3 {
                 if (b2 == 2) {
                     str2 = "deferred";
                 } else {
-                    i27.c(mm9.j(b2, "Unsupported injection: "));
+                    h27.c(nm9.j(b2, "Unsupported injection: "));
                     return null;
                 }
             } else {
@@ -69,6 +69,6 @@ public final class wf3 {
     }
 
     public wf3(int i, int i2, Class cls) {
-        this(a59.a(cls), i, i2);
+        this(c59.a(cls), i, i2);
     }
 }

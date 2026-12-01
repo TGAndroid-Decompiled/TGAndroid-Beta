@@ -1,4 +1,6 @@
 package defpackage;
-public interface oy9 extends l66 {
-    no g();
+
+import android.os.Bundle;
+public interface oy9 {
+    Bundle c();
 }

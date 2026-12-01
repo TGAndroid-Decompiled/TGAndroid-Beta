@@ -1,3 +1,20 @@
 package defpackage;
-public final class njd extends n9d implements yjd {
+
+import android.os.Bundle;
+import android.os.Parcel;
+import android.os.Parcelable;
+public abstract class njd {
+    public static final int a = 0;
+
+    static {
+        njd.class.getClassLoader();
+    }
+
+    public static Parcelable a(Parcel parcel) {
+        Parcelable.Creator creator = Bundle.CREATOR;
+        if (parcel.readInt() == 0) {
+            return null;
+        }
+        return (Parcelable) creator.createFromParcel(parcel);
+    }
 }

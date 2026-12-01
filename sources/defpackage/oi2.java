@@ -12,7 +12,7 @@ public final class oi2 extends InputStream {
         try {
             this.c = n83Var.open(t83Var);
         } catch (IOException e) {
-            qmb.h(e);
+            rmb.h(e);
             throw null;
         }
     }

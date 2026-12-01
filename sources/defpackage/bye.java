@@ -1,22 +1,19 @@
 package defpackage;
+
+import android.os.Parcel;
+import android.os.Parcelable;
 public abstract class bye {
-    public static final void a(qmc qmcVar, no noVar, d66 d66Var) {
-        AutoCloseable autoCloseable;
-        noVar.getClass();
-        d66Var.getClass();
-        rmc rmcVar = qmcVar.a;
-        synchronized (rmcVar.a) {
-            autoCloseable = (AutoCloseable) rmcVar.b.get("androidx.lifecycle.savedstate.vm.tag");
+    public static Parcelable a(Parcelable parcelable, Parcelable.Creator creator) {
+        if (parcelable == null) {
+            return null;
         }
-        iy9 iy9Var = (iy9) autoCloseable;
-        if (iy9Var != null && !iy9Var.c) {
-            iy9Var.a(noVar, d66Var);
-            c66 c66Var = ((n66) d66Var).b;
-            if (c66Var != c66.b && c66Var.compareTo(c66.d) < 0) {
-                d66Var.a(new hd3(d66Var, noVar, (byte) 1));
-            } else {
-                noVar.g();
-            }
+        Parcel obtain = Parcel.obtain();
+        try {
+            parcelable.writeToParcel(obtain, 0);
+            obtain.setDataPosition(0);
+            return (Parcelable) creator.createFromParcel(obtain);
+        } finally {
+            obtain.recycle();
         }
     }
 }

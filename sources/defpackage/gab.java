@@ -1,27 +1,97 @@
 package defpackage;
-public final class gab implements Runnable {
-    public final byte a;
-    public final dbb b;
 
-    public gab(dbb dbbVar, byte b) {
-        this.a = b;
-        this.b = dbbVar;
+import android.animation.AnimatorSet;
+import android.animation.ValueAnimator;
+import android.graphics.Paint;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import java.util.HashSet;
+public final class gab extends FrameLayout implements xsb {
+    public vrb E;
+    public float F;
+    public float G;
+    public ValueAnimator H;
+    public ValueAnimator I;
+    public wj4 J;
+    public float K;
+    public boolean L;
+    public te1 M;
+    public Paint a;
+    public Paint b;
+    public Paint c;
+    public Paint d;
+    public boolean e;
+    public iv8 f;
+    public TextView h;
+    public TextView n;
+    public TextView r;
+    public TextView s;
+    public TextView w;
+    public View x;
+    public int y;
+
+    @Override
+    public final void invalidate() {
+        TextView textView = this.s;
+        TextView textView2 = this.r;
+        TextView textView3 = this.n;
+        TextView textView4 = this.h;
+        super.invalidate();
+        this.f.invalidate();
+        int i = this.y;
+        int i2 = etb.Mj;
+        if (i != etb.w0(null, i2, false)) {
+            this.y = etb.w0(null, i2, false);
+            textView4.setCompoundDrawablesWithIntrinsicBounds(etb.K(gl.M(10.0f), this.y), (Drawable) null, (Drawable) null, (Drawable) null);
+            textView4.setCompoundDrawablePadding(gl.M(6.0f));
+            textView3.setCompoundDrawablesWithIntrinsicBounds(etb.K(gl.M(10.0f), this.y), (Drawable) null, (Drawable) null, (Drawable) null);
+            textView3.setCompoundDrawablePadding(gl.M(6.0f));
+            textView2.setCompoundDrawablesWithIntrinsicBounds(etb.K(gl.M(10.0f), yn2.o(this.y, 64)), (Drawable) null, (Drawable) null, (Drawable) null);
+            textView2.setCompoundDrawablePadding(gl.M(6.0f));
+            textView.setCompoundDrawablesWithIntrinsicBounds(etb.K(gl.M(10.0f), yn2.o(this.y, 127)), (Drawable) null, (Drawable) null, (Drawable) null);
+            textView.setCompoundDrawablePadding(gl.M(6.0f));
+        }
+        cub.X(this.E.getTextView(), etb.G6, null);
+        cub.h(etb.d7, null, this.x);
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        dbb dbbVar = this.b;
-        switch (b) {
-            case 0:
-                dbbVar.s = true;
-                dbbVar.l.edit().putBoolean("read_loaded", true).apply();
-                return;
-            case 1:
-            default:
-                dbbVar.R = false;
-                dbbVar.S = null;
-                return;
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        wj4 wj4Var = this.J;
+        if (wj4Var != null) {
+            wj4Var.a = true;
+            AnimatorSet animatorSet = (AnimatorSet) wj4Var.d;
+            if (!animatorSet.isRunning()) {
+                animatorSet.start();
+            }
         }
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        wj4 wj4Var = this.J;
+        if (wj4Var != null) {
+            wj4Var.a = false;
+            ((AnimatorSet) wj4Var.d).cancel();
+        }
+    }
+
+    @Override
+    public final void updateColors() {
+        try {
+            if (this.f != null && this.h != null && this.y != etb.w0(null, etb.Mj, false)) {
+                invalidate();
+            }
+        } catch (Exception e) {
+            zd4.g(e, true);
+        }
+    }
+
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

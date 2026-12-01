@@ -2,7 +2,7 @@ package defpackage;
 
 import java.util.List;
 import org.json.JSONObject;
-public final class wi1 extends alb implements hu4 {
+public final class wi1 extends blb implements gu4 {
     public final byte a;
     public boolean b;
     public Object c;
@@ -29,7 +29,7 @@ public final class wi1 extends alb implements hu4 {
                 wi1Var2.c = obj;
                 return wi1Var2;
             case 2:
-                wi1 wi1Var3 = new wi1((j9a) obj2, dy2Var, (byte) 2);
+                wi1 wi1Var3 = new wi1((k9a) obj2, dy2Var, (byte) 2);
                 wi1Var3.c = obj;
                 return wi1Var3;
             case 3:
@@ -37,19 +37,19 @@ public final class wi1 extends alb implements hu4 {
                 wi1Var4.c = obj;
                 return wi1Var4;
             case 4:
-                return new wi1((hu4) this.c, (q73) obj2, dy2Var, (byte) 4);
+                return new wi1((gu4) this.c, (q73) obj2, dy2Var, (byte) 4);
             case 5:
                 wi1 wi1Var5 = new wi1((u93) obj2, dy2Var, (byte) 5);
                 wi1Var5.c = obj;
                 return wi1Var5;
             case 6:
-                return new wi1((dy5) this.c, (tt4) obj2, dy2Var, (byte) 6);
+                return new wi1((cy5) this.c, (st4) obj2, dy2Var, (byte) 6);
             case 7:
-                wi1 wi1Var6 = new wi1((te9) obj2, dy2Var, (byte) 7);
+                wi1 wi1Var6 = new wi1((ue9) obj2, dy2Var, (byte) 7);
                 wi1Var6.c = obj;
                 return wi1Var6;
             default:
-                wi1 wi1Var7 = new wi1((no4) obj2, dy2Var, (byte) 8);
+                wi1 wi1Var7 = new wi1((mo4) obj2, dy2Var, (byte) 8);
                 wi1Var7.c = obj;
                 return wi1Var7;
         }
@@ -58,26 +58,26 @@ public final class wi1 extends alb implements hu4 {
     @Override
     public final Object invoke(Object obj, Object obj2) {
         byte b = this.a;
-        jec jecVar = jec.a;
+        lec lecVar = lec.a;
         switch (b) {
             case 0:
-                return ((wi1) create((kt8) obj, (dy2) obj2)).invokeSuspend(jecVar);
+                return ((wi1) create((lt8) obj, (dy2) obj2)).invokeSuspend(lecVar);
             case 1:
-                return ((wi1) create((no4) obj, (dy2) obj2)).invokeSuspend(jecVar);
+                return ((wi1) create((mo4) obj, (dy2) obj2)).invokeSuspend(lecVar);
             case 2:
-                return ((wi1) create((yy2) obj, (dy2) obj2)).invokeSuspend(jecVar);
+                return ((wi1) create((yy2) obj, (dy2) obj2)).invokeSuspend(lecVar);
             case 3:
-                return ((wi1) create((x83) obj, (dy2) obj2)).invokeSuspend(jecVar);
+                return ((wi1) create((x83) obj, (dy2) obj2)).invokeSuspend(lecVar);
             case 4:
-                return ((wi1) create((yy2) obj, (dy2) obj2)).invokeSuspend(jecVar);
+                return ((wi1) create((yy2) obj, (dy2) obj2)).invokeSuspend(lecVar);
             case 5:
-                return ((wi1) create((p67) obj, (dy2) obj2)).invokeSuspend(jecVar);
+                return ((wi1) create((o67) obj, (dy2) obj2)).invokeSuspend(lecVar);
             case 6:
-                return ((wi1) create((yy2) obj, (dy2) obj2)).invokeSuspend(jecVar);
+                return ((wi1) create((yy2) obj, (dy2) obj2)).invokeSuspend(lecVar);
             case 7:
-                return ((wi1) create((JSONObject) obj, (dy2) obj2)).invokeSuspend(jecVar);
+                return ((wi1) create((JSONObject) obj, (dy2) obj2)).invokeSuspend(lecVar);
             default:
-                return ((wi1) create(obj, (dy2) obj2)).invokeSuspend(jecVar);
+                return ((wi1) create(obj, (dy2) obj2)).invokeSuspend(lecVar);
         }
     }
 

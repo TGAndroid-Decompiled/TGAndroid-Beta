@@ -1,156 +1,321 @@
 package defpackage;
 
-import android.content.Context;
-import android.content.SharedPreferences;
+import android.content.Intent;
+import android.location.Location;
 import android.os.Bundle;
-import android.os.DeadObjectException;
+import android.os.IBinder;
 import android.os.Parcel;
-import j$.util.Objects;
-import java.util.concurrent.Callable;
-public final class zed implements Callable {
+import android.os.RemoteException;
+import android.os.ResultReceiver;
+import android.text.TextUtils;
+import android.util.Log;
+import com.android.billingclient.api.ProxyBillingActivityV2;
+import com.google.android.gms.location.LocationResult;
+import com.google.android.gms.tasks.OnFailureListener;
+import com.google.android.gms.tasks.TaskCompletionSource;
+import java.nio.charset.Charset;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+public final class zed implements me9, OnFailureListener, db6, r9, afa {
     public final byte a;
-    public final Object b;
-    public final Object c;
-    public final Object d;
+    public Object b;
 
-    public zed(fi0 fi0Var, z29 z29Var, String str) {
-        this.a = (byte) 3;
-        this.b = z29Var;
-        this.c = str;
-        Objects.requireNonNull(fi0Var);
-        this.d = fi0Var;
-    }
-
-    private final Object a() {
-        pid pidVar;
-        int readInt;
-        String str;
-        fi0 fi0Var = (fi0) this.b;
-        qu2 qu2Var = (qu2) this.c;
-        pu2 pu2Var = (pu2) this.d;
-        if (!fi0Var.n()) {
-            ri0 ri0Var = aud.h;
-            fi0Var.y(2, 4, ri0Var);
-            qu2Var.d(ri0Var);
-            return null;
+    public zed(byte b) {
+        this.a = b;
+        switch (b) {
+            case 8:
+                return;
+            default:
+                this.b = new HashMap();
+                return;
         }
-        String str2 = pu2Var.a;
-        try {
-            grd.g("BillingClient", "Consuming purchase with token: ".concat(str2));
-            synchronized (fi0Var.a) {
-                pidVar = fi0Var.i;
-            }
-            if (pidVar == null) {
-                fi0Var.g(qu2Var, str2, aud.h, 107, "Service has been reset to null.", null);
-                return null;
-            }
-            boolean z = fi0Var.n;
-            Context context = fi0Var.g;
-            if (z) {
-                String packageName = context.getPackageName();
-                boolean z2 = fi0Var.n;
-                String str3 = fi0Var.c;
-                String str4 = fi0Var.d;
-                long longValue = fi0Var.A.longValue();
-                Bundle bundle = new Bundle();
-                if (z2) {
-                    grd.b(bundle, str3, str4, longValue);
-                }
-                Bundle Z = ((eid) pidVar).Z(packageName, str2, bundle);
-                readInt = Z.getInt("RESPONSE_CODE");
-                str = grd.f("BillingClient", Z);
-            } else {
-                String packageName2 = context.getPackageName();
-                eid eidVar = (eid) pidVar;
-                Parcel X = eidVar.X();
-                X.writeInt(3);
-                X.writeString(packageName2);
-                X.writeString(str2);
-                Parcel Y = eidVar.Y(X, 5);
-                readInt = Y.readInt();
-                Y.recycle();
-                str = "";
-            }
-            ri0 a = aud.a(readInt, str);
-            if (readInt == 0) {
-                grd.g("BillingClient", "Successfully consumed purchase.");
-                qu2Var.d(a);
-                return null;
-            }
-            fi0Var.g(qu2Var, str2, a, 23, "Error consuming purchase with token. Response code: " + readInt, null);
-            return null;
-        } catch (DeadObjectException e) {
-            fi0Var.g(qu2Var, str2, aud.h, 29, "Error consuming purchase!", e);
-            return null;
-        } catch (Exception e2) {
-            fi0Var.g(qu2Var, str2, aud.f, 29, "Error consuming purchase!", e2);
-            return null;
-        }
-    }
-
-    private final java.lang.Object b() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.zed.b():java.lang.Object");
-    }
-
-    private final java.lang.Object c() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.zed.c():java.lang.Object");
     }
 
     @Override
-    public final Object call() {
-        Bundle c;
-        pid pidVar;
-        switch (this.a) {
-            case 0:
-                return Boolean.valueOf(((SharedPreferences) this.b).getBoolean((String) this.c, ((Boolean) this.d).booleanValue()));
-            case 1:
-                return a();
-            case 2:
-                return b();
-            case 3:
-                return c();
-            case 4:
-                return Integer.valueOf(((SharedPreferences) this.b).getInt((String) this.c, ((Integer) this.d).intValue()));
-            case 5:
-                return Long.valueOf(((SharedPreferences) this.b).getLong((String) this.c, ((Long) this.d).longValue()));
-            case 6:
-                return ((SharedPreferences) this.b).getString((String) this.c, (String) this.d);
-            default:
-                fi0 fi0Var = (fi0) this.b;
-                String str = (String) this.c;
-                String str2 = (String) this.d;
-                try {
-                    synchronized (fi0Var.a) {
-                        pidVar = fi0Var.i;
-                    }
-                    if (pidVar == null) {
-                        return grd.c(aud.h, 107);
-                    }
-                    return ((eid) pidVar).a0(fi0Var.g.getPackageName(), str, str2);
-                } catch (DeadObjectException e) {
-                    ri0 ri0Var = aud.h;
-                    String a = itd.a(e);
-                    c = grd.c(ri0Var, 5);
-                    if (a != null) {
-                        c.putString("ADDITIONAL_LOG_DETAILS", a);
-                    }
-                    return c;
-                } catch (Exception e2) {
-                    ri0 ri0Var2 = aud.f;
-                    String a2 = itd.a(e2);
-                    c = grd.c(ri0Var2, 5);
-                    if (a2 != null) {
-                        c.putString("ADDITIONAL_LOG_DETAILS", a2);
-                    }
-                    return c;
-                }
+    public final void C(tda tdaVar) {
+        ae1 ae1Var = (ae1) tdaVar;
+    }
+
+    @Override
+    public final void E(tda tdaVar, boolean z) {
+        fsf fsfVar = new fsf(new fj8(4));
+        dn2 dn2Var = (dn2) this.b;
+        dn2.L(dn2Var, fsfVar);
+        urf urfVar = (urf) dn2Var.e;
+        x1f.h(urfVar);
+        urfVar.a((ae1) tdaVar);
+    }
+
+    @Override
+    public final void F(tda tdaVar, int i) {
+        ae1 ae1Var = (ae1) tdaVar;
+        fj8 fj8Var = new fj8(8);
+        fj8Var.b = Integer.valueOf(i);
+        fsf fsfVar = new fsf(fj8Var);
+        dn2 dn2Var = (dn2) this.b;
+        dn2.L(dn2Var, fsfVar);
+        dn2Var.N();
+    }
+
+    @Override
+    public final void L(tda tdaVar, int i) {
+        ae1 ae1Var = (ae1) tdaVar;
+        fj8 fj8Var = new fj8(5);
+        fj8Var.b = Integer.valueOf(i);
+        fsf fsfVar = new fsf(fj8Var);
+        dn2 dn2Var = (dn2) this.b;
+        dn2.L(dn2Var, fsfVar);
+        dn2Var.N();
+    }
+
+    @Override
+    public final void Q(tda tdaVar, String str) {
+        fsf fsfVar = new fsf(new fj8(7));
+        dn2 dn2Var = (dn2) this.b;
+        dn2.L(dn2Var, fsfVar);
+        urf urfVar = (urf) dn2Var.e;
+        x1f.h(urfVar);
+        urfVar.a((ae1) tdaVar);
+        urf urfVar2 = (urf) dn2Var.e;
+        x1f.h(urfVar2);
+        String str2 = urfVar2.k;
+        if (str2 == null) {
+            urfVar2.k = str;
+        } else if (!TextUtils.equals(str, str2)) {
+            urfVar2.b(4);
         }
     }
 
-    public zed(Object obj, Object obj2, Object obj3, byte b) {
+    @Override
+    public final void S(tda tdaVar, String str) {
+        fsf fsfVar = new fsf(new fj8(4));
+        dn2 dn2Var = (dn2) this.b;
+        dn2.L(dn2Var, fsfVar);
+        urf urfVar = (urf) dn2Var.e;
+        x1f.h(urfVar);
+        urfVar.a((ae1) tdaVar);
+        urf urfVar2 = (urf) dn2Var.e;
+        x1f.h(urfVar2);
+        String str2 = urfVar2.k;
+        if (str2 == null) {
+            urfVar2.k = str;
+        } else if (!TextUtils.equals(str, str2)) {
+            urfVar2.b(4);
+        }
+    }
+
+    @Override
+    public final void a(Object obj) {
+        Location location;
+        pm5 pm5Var = ((g35) obj).a;
+        List list = ((LocationResult) this.b).a;
+        int size = list.size();
+        if (size == 0) {
+            location = null;
+        } else {
+            location = (Location) list.get(size - 1);
+        }
+        pm5Var.onLocationChanged(location);
+    }
+
+    @Override
+    public final void accept(Object obj, Object obj2) {
+        switch (this.a) {
+            case 0:
+                f9e f9eVar = new f9e((TaskCompletionSource) obj2, (byte) 0);
+                ymf ymfVar = (ymf) ((yhf) obj).k();
+                Parcel obtain = Parcel.obtain();
+                obtain.writeInterfaceToken(ymfVar.b);
+                int i = xqd.a;
+                obtain.writeStrongBinder(f9eVar);
+                obtain.writeInt(1);
+                ((p29) this.b).writeToParcel(obtain, 0);
+                Parcel obtain2 = Parcel.obtain();
+                try {
+                    ymfVar.a.transact(1, obtain, obtain2, 0);
+                    obtain2.readException();
+                    return;
+                } finally {
+                    obtain.recycle();
+                    obtain2.recycle();
+                }
+            case 5:
+                su5 su5Var = new su5((TaskCompletionSource) obj2, (byte) 0);
+                ho hoVar = new ho(new fr2(-1, -1, 0, true), false);
+                hoVar.c = false;
+                Parcel obtain3 = Parcel.obtain();
+                obtain3.writeInterfaceToken("com.google.android.gms.identitycredentials.internal.IIdentityCredentialService");
+                int i2 = ard.a;
+                obtain3.writeStrongBinder(su5Var);
+                ard.b(obtain3, (e23) this.b);
+                ard.b(obtain3, hoVar);
+                ((km5) ((mm5) ((bp5) obj).k())).a(obtain3, 6);
+                return;
+            default:
+                m2f m2fVar = new m2f((TaskCompletionSource) obj2, (byte) 2);
+                zhd zhdVar = (zhd) ((nff) obj).k();
+                Parcel R = zhdVar.R();
+                tqd.d(R, m2fVar);
+                R.writeStringArray((String[]) this.b);
+                zhdVar.W(R, 7);
+                return;
+        }
+    }
+
+    public final void b(int i, Object obj, g7f g7fVar) {
+        vte vteVar = (vte) this.b;
+        zne zneVar = (zne) obj;
+        vteVar.c(i, 2);
+        int c = zneVar.c();
+        if (c == -1) {
+            c = g7fVar.zzb(zneVar);
+            zneVar.b(c);
+        }
+        vteVar.g(c);
+        g7fVar.e(zneVar, vteVar.a);
+    }
+
+    public final void c(int i, bte bteVar) {
+        vte vteVar = (vte) this.b;
+        vteVar.c(i, 2);
+        vteVar.g(bteVar.i());
+        vteVar.k(bteVar.b, bteVar.m(), bteVar.i());
+    }
+
+    public final void d(int i, Object obj, g7f g7fVar) {
+        vte vteVar = (vte) this.b;
+        vteVar.c(i, 3);
+        g7fVar.e((zne) obj, vteVar.a);
+        vteVar.c(i, 4);
+    }
+
+    public final void e(IBinder iBinder) {
+        synchronized (((HashMap) this.b)) {
+            if (iBinder != null) {
+                iBinder.queryLocalInterface("com.google.android.gms.wearable.internal.IWearableService");
+            }
+            new ifd();
+            for (Map.Entry entry : ((HashMap) this.b).entrySet()) {
+                if (entry.getValue() == null) {
+                    try {
+                        throw null;
+                        break;
+                    } catch (RemoteException unused) {
+                        String valueOf = String.valueOf(entry.getKey());
+                        Log.w("WearableClient", "onPostInitHandler: Didn't add: " + valueOf + "/null");
+                    }
+                } else {
+                    throw new ClassCastException();
+                }
+            }
+        }
+    }
+
+    @Override
+    public final void k(Object obj) {
+        Bundle extras;
+        ProxyBillingActivityV2 proxyBillingActivityV2 = (ProxyBillingActivityV2) this.b;
+        q9 q9Var = (q9) obj;
+        Intent intent = q9Var.b;
+        int i = q9Var.a;
+        if (intent == null) {
+            extras = null;
+        } else {
+            extras = intent.getExtras();
+        }
+        if (i != -1) {
+            if (extras == null) {
+                extras = new Bundle();
+            }
+            hrd.h("ProxyBillingActivityV2", "External offer flow finished with resultCode: " + i);
+            extras.putInt("INTERNAL_LOG_ERROR_REASON", 134);
+            extras.putString("INTERNAL_LOG_ERROR_ADDITIONAL_DETAILS", "External offer flow finished with error resultCode: " + i);
+        }
+        int i2 = hrd.e("ProxyBillingActivityV2", intent).a;
+        ResultReceiver resultReceiver = proxyBillingActivityV2.P;
+        if (resultReceiver != null) {
+            resultReceiver.send(i2, extras);
+        } else {
+            hrd.h("ProxyBillingActivityV2", "External offer flow result receiver is null");
+        }
+        if (i2 != 0) {
+            hrd.h("ProxyBillingActivityV2", "External offer flow finished with billing responseCode: " + i2);
+        }
+        proxyBillingActivityV2.finish();
+    }
+
+    @Override
+    public final void o(tda tdaVar, int i) {
+        boolean z;
+        ae1 ae1Var = (ae1) tdaVar;
+        fj8 fj8Var = new fj8(9);
+        fj8Var.b = Integer.valueOf(i);
+        dn2 dn2Var = (dn2) this.b;
+        if (((bhd) dn2Var.c).c == 2) {
+            z = true;
+        } else {
+            z = false;
+        }
+        fj8Var.c = Boolean.valueOf(z);
+        dn2.L(dn2Var, new fsf(fj8Var));
+        dn2Var.N();
+    }
+
+    @Override
+    public final void onFailure(Exception exc) {
+        jod jodVar = (jod) this.b;
+        jodVar.getClass();
+        oh6 oh6Var = jod.i;
+        Log.w(oh6Var.a, oh6Var.d("Fail to store SessionState", new Object[0]), exc);
+        jodVar.b(100);
+    }
+
+    @Override
+    public final void q(tda tdaVar) {
+        boolean z;
+        ae1 ae1Var = (ae1) tdaVar;
+        fj8 fj8Var = new fj8(2);
+        dn2 dn2Var = (dn2) this.b;
+        if (((bhd) dn2Var.c).c == 2) {
+            z = true;
+        } else {
+            z = false;
+        }
+        fj8Var.c = Boolean.valueOf(z);
+        dn2.L(dn2Var, new fsf(fj8Var));
+        urf urfVar = (urf) dn2Var.e;
+        x1f.h(urfVar);
+        urfVar.a(ae1Var);
+        ae1Var.l = (osd) dn2Var.f;
+    }
+
+    @Override
+    public final void r(tda tdaVar, int i) {
+        fj8 fj8Var = new fj8(6);
+        fj8Var.b = Integer.valueOf(i);
+        fsf fsfVar = new fsf(fj8Var);
+        dn2 dn2Var = (dn2) this.b;
+        dn2.L(dn2Var, fsfVar);
+        urf urfVar = (urf) dn2Var.e;
+        x1f.h(urfVar);
+        urfVar.a((ae1) tdaVar);
+    }
+
+    public zed(Object obj, byte b) {
         this.a = b;
         this.b = obj;
-        this.c = obj2;
-        this.d = obj3;
+    }
+
+    public zed(w25 w25Var, Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
+    }
+
+    public zed(vte vteVar) {
+        this.a = (byte) 7;
+        Charset charset = qye.a;
+        this.b = vteVar;
+        vteVar.a = this;
     }
 }

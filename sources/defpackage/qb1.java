@@ -70,13 +70,13 @@ public final class qb1 extends Drawable {
         if (i != 0) {
             if (i != 1) {
                 if (i != 3) {
-                    return ctb.w0(null, ctb.Sh, false);
+                    return etb.w0(null, etb.Sh, false);
                 }
-                return yn2.f(0.5f, yn2.f(0.5f, ctb.w0(null, ctb.Zh, false), ctb.w0(null, ctb.ai, false)), ctb.w0(null, ctb.bi, false));
+                return yn2.f(0.5f, yn2.f(0.5f, etb.w0(null, etb.Zh, false), etb.w0(null, etb.ai, false)), etb.w0(null, etb.bi, false));
             }
-            return yn2.f(0.5f, ctb.w0(null, ctb.Qh, false), ctb.w0(null, ctb.Rh, false));
+            return yn2.f(0.5f, etb.w0(null, etb.Qh, false), etb.w0(null, etb.Rh, false));
         }
-        return yn2.f(0.5f, ctb.w0(null, ctb.Oh, false), ctb.w0(null, ctb.Ph, false));
+        return yn2.f(0.5f, etb.w0(null, etb.Oh, false), etb.w0(null, etb.Ph, false));
     }
 
     public final void a(int i) {
@@ -114,7 +114,7 @@ public final class qb1 extends Drawable {
         float f6 = ((pb1Var.d - f4) * f5) + f4;
         float f7 = 1.0f;
         float f8 = 0.0f;
-        float A = nsb.A(f5, 1.0f, 0.0f, this.d * pb1Var.e);
+        float A = psb.A(f5, 1.0f, 0.0f, this.d * pb1Var.e);
         float[] fArr = pb1Var.u;
         float[] fArr2 = pb1Var.v;
         float[] fArr3 = pb1Var.w;
@@ -142,7 +142,7 @@ public final class qb1 extends Drawable {
                     }
                     float f12 = f8;
                     float f13 = fArr[i8];
-                    fArr2[i8] = of4.A((fArr[i9] + fArr[i3]) * 0.5f, f13, f10, f13);
+                    fArr2[i8] = nf4.A((fArr[i9] + fArr[i3]) * 0.5f, f13, f10, f13);
                     i8 = i10;
                     f7 = f11;
                     f8 = f12;
@@ -334,8 +334,8 @@ public final class qb1 extends Drawable {
             float f7 = 1.0f - (this.v * 0.7f);
             float f8 = pb1Var2.f;
             float f9 = this.e;
-            float A = nsb.A((float) Math.sin(this.s), 0.5f, 0.5f, f8 * f9 * f7);
-            float A2 = nsb.A((float) Math.sin(this.s + pb1Var.b), 0.5f, 0.5f, f9 * pb1Var.f * f7);
+            float A = psb.A((float) Math.sin(this.s), 0.5f, 0.5f, f8 * f9 * f7);
+            float A2 = psb.A((float) Math.sin(this.s + pb1Var.b), 0.5f, 0.5f, f9 * pb1Var.f * f7);
             c(canvas, this.q, exactCenterX, exactCenterY, A);
             c(canvas, this.r, exactCenterX, exactCenterY, A2);
             if (this.E < 1.0f) {

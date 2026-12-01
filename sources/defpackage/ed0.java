@@ -21,7 +21,7 @@ public final class ed0 implements zc0 {
         if (i != 1935960438) {
             if (i != 1935963489) {
                 if (i != 1937012852) {
-                    ald.f("AviStreamHeaderChunk", "Found unsupported streamType fourCC: " + Integer.toHexString(i));
+                    bld.f("AviStreamHeaderChunk", "Found unsupported streamType fourCC: " + Integer.toHexString(i));
                     return -1;
                 }
                 return 3;

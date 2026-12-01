@@ -1,11 +1,17 @@
 package defpackage;
+public final class yq7 extends t99 {
+    public static final yq7 c;
 
-import android.graphics.Path;
-import android.graphics.RectF;
-public final class yq7 {
-    public byte a;
-    public boolean b;
-    public boolean c;
-    public Path d;
-    public RectF e;
+    static {
+        ?? exc = new Exception();
+        c = exc;
+        exc.setStackTrace(t99.b);
+    }
+
+    public static yq7 a() {
+        if (t99.a) {
+            return new Exception();
+        }
+        return c;
+    }
 }

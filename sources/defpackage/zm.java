@@ -17,26 +17,26 @@ import org.telegram.tgnet.tl.TL_phone;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.UndoView;
 import org.telegram.ui.PasskeysActivity;
-public final class zm implements en, mi0, ed, ni7, ru2, yq5, z29, jb9 {
+public final class zm implements en, mi0, ed, mi7, ru2, xq5, a39, kb9 {
     public final byte a;
     public final Object b;
     public final int c;
     public final Object d;
     public final Object e;
 
-    public zm(int i, qt1 qt1Var, xn5 xn5Var, zq5 zq5Var) {
+    public zm(int i, qt1 qt1Var, wn5 wn5Var, yq5 yq5Var) {
         this.a = (byte) 7;
         this.c = i;
         this.d = qt1Var;
-        this.b = xn5Var;
-        this.e = zq5Var;
+        this.b = wn5Var;
+        this.e = yq5Var;
     }
 
     @Override
-    public final void U(final TLRPC.InputFile inputFile, final TLRPC.InputFile inputFile2, final double d, String str, final TLRPC.PhotoSize photoSize, final TLRPC.PhotoSize photoSize2, boolean z, final TLRPC.VideoSize videoSize) {
+    public final void V(final TLRPC.InputFile inputFile, final TLRPC.InputFile inputFile2, final double d, String str, final TLRPC.PhotoSize photoSize, final TLRPC.PhotoSize photoSize2, boolean z, final TLRPC.VideoSize videoSize) {
         final qt1 qt1Var = (qt1) this.d;
-        final xn5 xn5Var = (xn5) this.b;
-        final zq5 zq5Var = (zq5) this.e;
+        final wn5 wn5Var = (wn5) this.b;
+        final yq5 yq5Var = (yq5) this.e;
         final int i = this.c;
         gl.d3(new Runnable() {
             @Override
@@ -60,92 +60,25 @@ public final class zm implements en, mi0, ed, ni7, ru2, yq5, z29, jb9 {
                     tL_photos_uploadProfilePhoto.flags |= 16;
                 }
                 int i3 = i;
-                ConnectionsManager.getInstance(i3).sendRequest(tL_photos_uploadProfilePhoto, new qu0(i3, photoSize2, photoSize, qt1Var, xn5Var, (byte) 9));
-                zq5Var.i();
+                ConnectionsManager.getInstance(i3).sendRequest(tL_photos_uploadProfilePhoto, new qu0(i3, photoSize2, photoSize, qt1Var, wn5Var, (byte) 9));
+                yq5Var.i();
             }
         });
     }
 
     @Override
     public final void a(ri0 ri0Var, List list) {
-        gl.d3(new se(ri0Var, (e) this.d, list, this.c, (pi0) this.b, (kq8) this.e, (byte) 10));
+        gl.d3(new se(ri0Var, (e) this.d, list, this.c, (pi0) this.b, (lq8) this.e, (byte) 10));
     }
 
     @Override
     public final void accept(Object obj) {
         jp jpVar = (jp) this.d;
-        ((d37) obj).O(jpVar.b, (z27) jpVar.c, (pd6) this.b, (nw6) this.e, this.c);
+        ((c37) obj).O(jpVar.b, (y27) jpVar.c, (od6) this.b, (mw6) this.e, this.c);
     }
 
     @Override
-    public final void b(ri0 ri0Var, List list) {
-        ArrayList arrayList = (ArrayList) this.b;
-        TLRPC.Chat chat = (TLRPC.Chat) this.d;
-        shc shcVar = (shc) this.e;
-        Iterator it = list.iterator();
-        while (it.hasNext()) {
-            ot8 ot8Var = (ot8) it.next();
-            lt8 a = ot8Var.a();
-            int size = arrayList.size();
-            int i = 0;
-            while (true) {
-                if (i < size) {
-                    Object obj = arrayList.get(i);
-                    i++;
-                    TLRPC.TL_premiumGiftCodeOption tL_premiumGiftCodeOption = (TLRPC.TL_premiumGiftCodeOption) obj;
-                    String str = tL_premiumGiftCodeOption.store_product;
-                    if (str != null && str.equals(ot8Var.c)) {
-                        tL_premiumGiftCodeOption.amount = (long) (Math.pow(10.0d, ni0.h().g(tL_premiumGiftCodeOption.currency)) * (a.b / 1000000.0d));
-                        tL_premiumGiftCodeOption.currency = a.c;
-                        break;
-                    }
-                }
-            }
-        }
-        gl.d3(new rn0(chat, this.c, arrayList, shcVar, (byte) 0));
-    }
-
-    @Override
-    public final boolean c(int i, View view) {
-        int i2;
-        j1a j1aVar = (j1a) this.d;
-        e eVar = (e) this.b;
-        ysb ysbVar = (ysb) this.e;
-        ArrayList arrayList = j1aVar.r;
-        if (i >= 0 && i < arrayList.size()) {
-            int i3 = this.c;
-            if (bgc.h(i3).p()) {
-                if (!bgc.h(i3).p()) {
-                    new np8(eVar, 24, true).show();
-                    return true;
-                }
-                h1a h1aVar = ((i1a) view).a;
-                if (h1aVar != null) {
-                    h1aVar.p();
-                }
-                g1a g1aVar = (g1a) arrayList.get(i);
-                ix5 K = ix5.K(eVar, view);
-                K.i = (byte) 3;
-                if (TextUtils.isEmpty(g1aVar.c)) {
-                    i2 = 2131745601;
-                } else {
-                    i2 = 2131745589;
-                }
-                K.b(2131231908, ve6.M0(i2, null), new b76(j1aVar, i3, g1aVar, ysbVar, (byte) 24), false);
-                K.c0();
-                return true;
-            }
-        }
-        return false;
-    }
-
-    @Override
-    public final boolean d() {
-        return true;
-    }
-
-    @Override
-    public final void e(CharSequence charSequence) {
+    public final void b(CharSequence charSequence) {
         gn gnVar = (gn) this.d;
         ArrayList arrayList = (ArrayList) this.b;
         ArrayList arrayList2 = (ArrayList) this.e;
@@ -163,7 +96,74 @@ public final class zm implements en, mi0, ed, ni7, ru2, yq5, z29, jb9 {
     }
 
     @Override
-    public final rh8 getCloseIntoObject() {
+    public final boolean c(int i, View view) {
+        int i2;
+        k1a k1aVar = (k1a) this.d;
+        e eVar = (e) this.b;
+        atb atbVar = (atb) this.e;
+        ArrayList arrayList = k1aVar.r;
+        if (i >= 0 && i < arrayList.size()) {
+            int i3 = this.c;
+            if (dgc.h(i3).p()) {
+                if (!dgc.h(i3).p()) {
+                    new op8(eVar, 24, true).show();
+                    return true;
+                }
+                i1a i1aVar = ((j1a) view).a;
+                if (i1aVar != null) {
+                    i1aVar.p();
+                }
+                h1a h1aVar = (h1a) arrayList.get(i);
+                hx5 K = hx5.K(eVar, view);
+                K.i = (byte) 3;
+                if (TextUtils.isEmpty(h1aVar.c)) {
+                    i2 = 2131745599;
+                } else {
+                    i2 = 2131745587;
+                }
+                K.b(2131231908, ue6.M0(i2, null), new a76(k1aVar, i3, h1aVar, atbVar, (byte) 25), false);
+                K.c0();
+                return true;
+            }
+        }
+        return false;
+    }
+
+    @Override
+    public final boolean d() {
+        return true;
+    }
+
+    @Override
+    public final void f(ri0 ri0Var, List list) {
+        ArrayList arrayList = (ArrayList) this.b;
+        TLRPC.Chat chat = (TLRPC.Chat) this.d;
+        vhc vhcVar = (vhc) this.e;
+        Iterator it = list.iterator();
+        while (it.hasNext()) {
+            pt8 pt8Var = (pt8) it.next();
+            mt8 a = pt8Var.a();
+            int size = arrayList.size();
+            int i = 0;
+            while (true) {
+                if (i < size) {
+                    Object obj = arrayList.get(i);
+                    i++;
+                    TLRPC.TL_premiumGiftCodeOption tL_premiumGiftCodeOption = (TLRPC.TL_premiumGiftCodeOption) obj;
+                    String str = tL_premiumGiftCodeOption.store_product;
+                    if (str != null && str.equals(pt8Var.c)) {
+                        tL_premiumGiftCodeOption.amount = (long) (Math.pow(10.0d, ni0.h().g(tL_premiumGiftCodeOption.currency)) * (a.b / 1000000.0d));
+                        tL_premiumGiftCodeOption.currency = a.c;
+                        break;
+                    }
+                }
+            }
+        }
+        gl.d3(new rn0(chat, this.c, arrayList, vhcVar, (byte) 0));
+    }
+
+    @Override
+    public final sh8 getCloseIntoObject() {
         return null;
     }
 
@@ -183,22 +183,22 @@ public final class zm implements en, mi0, ed, ni7, ru2, yq5, z29, jb9 {
             return;
         }
         ArrayList arrayList2 = new ArrayList(arrayList);
-        UndoView v3 = yk3Var.v3();
+        UndoView w3 = yk3Var.w3();
         int i2 = this.c;
-        if (v3 != null) {
+        if (w3 != null) {
             if (i2 == 102) {
                 i = 27;
             } else {
                 i = 26;
             }
-            v3.n(arrayList2, i, null, null, new fi3(yk3Var, i2, arrayList2, z, hashSet), null);
+            w3.n(arrayList2, i, null, null, new fi3(yk3Var, i2, arrayList2, z, hashSet), null);
         }
         if (i2 == 103) {
             z2 = true;
         } else {
             z2 = false;
         }
-        yk3Var.z3(z2);
+        yk3Var.A3(z2);
     }
 
     @Override
@@ -226,7 +226,7 @@ public final class zm implements en, mi0, ed, ni7, ru2, yq5, z29, jb9 {
                     toggleusername = toggleusername2;
                 } else {
                     TL_bots.toggleUsername toggleusername3 = new TL_bots.toggleUsername();
-                    toggleusername3.bot = fg7.s1(jf1.Y(jf1Var)).o1(j);
+                    toggleusername3.bot = fg7.s1(jf1.Z(jf1Var)).o1(j);
                     toggleusername3.username = str;
                     toggleusername3.active = z2;
                     toggleusername = toggleusername3;
@@ -256,27 +256,27 @@ public final class zm implements en, mi0, ed, ni7, ru2, yq5, z29, jb9 {
             case 4:
             case 5:
             default:
-                eoa eoaVar = (eoa) obj3;
-                a87 a87Var = (a87) obj;
-                hd[] hdVarArr = {new hd(3, (ysb) obj2, eoaVar.getContext())};
+                foa foaVar = (foa) obj3;
+                z77 z77Var = (z77) obj;
+                hd[] hdVarArr = {new hd(3, (atb) obj2, foaVar.getContext())};
                 TLRPC.TL_messages_editMessage tL_messages_editMessage = new TLRPC.TL_messages_editMessage();
                 TLRPC.TL_inputMediaPoll tL_inputMediaPoll = new TLRPC.TL_inputMediaPoll();
                 TLRPC.TL_poll tL_poll = new TLRPC.TL_poll();
                 tL_inputMediaPoll.poll = tL_poll;
-                TLRPC.Poll poll = ((TLRPC.TL_messageMediaPoll) a87Var.k.media).poll;
+                TLRPC.Poll poll = ((TLRPC.TL_messageMediaPoll) z77Var.k.media).poll;
                 tL_poll.id = poll.id;
                 tL_poll.question = poll.question;
                 tL_poll.answers = poll.answers;
                 tL_poll.closed = true;
                 tL_messages_editMessage.media = tL_inputMediaPoll;
                 int i4 = this.c;
-                tL_messages_editMessage.peer = fg7.s1(i4).j1(eoaVar.m1);
-                tL_messages_editMessage.id = a87Var.e1();
+                tL_messages_editMessage.peer = fg7.s1(i4).j1(foaVar.m1);
+                tL_messages_editMessage.id = z77Var.e1();
                 tL_messages_editMessage.flags |= 16384;
-                gl.e3(new wka(hdVarArr, i4, ConnectionsManager.getInstance(i4).sendRequest(tL_messages_editMessage, new kh(eoaVar, hdVarArr, i4, tL_messages_editMessage, (byte) 9)), (byte) 1), 500L);
+                gl.e3(new xka(hdVarArr, i4, ConnectionsManager.getInstance(i4).sendRequest(tL_messages_editMessage, new kh(foaVar, hdVarArr, i4, tL_messages_editMessage, (byte) 9)), (byte) 1), 500L);
                 return;
             case 6:
-                ((PasskeysActivity) obj3).b0((TL_account.Passkey) obj2, (String) obj, i2);
+                ((PasskeysActivity) obj3).c0((TL_account.Passkey) obj2, (String) obj, i2);
                 return;
         }
     }
@@ -310,23 +310,23 @@ public final class zm implements en, mi0, ed, ni7, ru2, yq5, z29, jb9 {
         this.c = i;
     }
 
-    public zm(ArrayList arrayList, TLRPC.Chat chat, int i, shc shcVar) {
+    public zm(ArrayList arrayList, TLRPC.Chat chat, int i, vhc vhcVar) {
         this.a = (byte) 1;
         this.b = arrayList;
         this.d = chat;
         this.c = i;
-        this.e = shcVar;
+        this.e = vhcVar;
     }
 
     @Override
-    public final void H(float f) {
+    public final void U() {
     }
 
     @Override
-    public final void T() {
+    public final void I(float f) {
     }
 
     @Override
-    public final void O(boolean z, boolean z2) {
+    public final void P(boolean z, boolean z2) {
     }
 }

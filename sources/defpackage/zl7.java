@@ -5,8 +5,8 @@ public final class zl7 extends o51 {
     public final byte m0;
     public final zy0 n0;
 
-    public zl7(zy0 zy0Var, Context context, ysb ysbVar, byte b) {
-        super(ysbVar, context, true);
+    public zl7(zy0 zy0Var, Context context, atb atbVar, byte b) {
+        super(atbVar, context, true);
         this.m0 = b;
         this.n0 = zy0Var;
     }
@@ -29,14 +29,14 @@ public final class zl7 extends o51 {
                 }
                 return f;
             default:
-                vgc vgcVar = (vgc) zy0Var;
-                if (vgcVar.j2 != 0.0f) {
+                ygc ygcVar = (ygc) zy0Var;
+                if (ygcVar.j2 != 0.0f) {
                     z = false;
                 }
-                vgcVar.j2 = f;
+                ygcVar.j2 = f;
                 if (z) {
-                    vgcVar.k2 = new wh2(vgcVar, (byte) 4);
-                    vgcVar.Z0(false);
+                    ygcVar.k2 = new wh2(ygcVar, (byte) 4);
+                    ygcVar.Z0(false);
                 }
                 return f;
         }

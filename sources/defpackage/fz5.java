@@ -1,18 +1,82 @@
 package defpackage;
 
+import android.content.Context;
+import android.text.TextUtils;
 import android.view.View;
 import android.widget.FrameLayout;
+import android.widget.LinearLayout;
 import android.widget.TextView;
-public final class fz5 extends FrameLayout {
-    public View a;
-    public TextView b;
+import org.telegram.tgnet.TLRPC;
+public abstract class fz5 extends yx0 {
+    public boolean h1;
+
+    public fz5(Context context, TLRPC.Chat chat) {
+        super(context, true);
+        this.u0 = false;
+        this.t0 = false;
+        LinearLayout i = nm9.i(context, 1);
+        this.N = i;
+        ne0 ne0Var = new ne0(context);
+        ne0Var.setRoundRadius(gl.M(45.0f));
+        i.addView(ne0Var, vxe.t(90, 90, 49, 0, 29, 0, 0));
+        ne0Var.g(chat, new bc0(chat));
+        TextView textView = new TextView(context);
+        zo8.v(textView, 1, 18.0f);
+        cub.X(textView, etb.j5, null);
+        textView.setGravity(1);
+        TextView m = zo8.m(i, textView, vxe.t(-2, -2, 49, 17, 24, 17, 0), context);
+        m.setTextSize(1, 14.0f);
+        cub.X(m, etb.r5, null);
+        m.setGravity(1);
+        i.addView(m, vxe.t(-2, -2, 49, 30, 8, 30, 0));
+        yd2 g1 = fg7.s1(k5.a(this.a).a).g1(chat.id, false, null);
+        if (g1 != null) {
+            if (TextUtils.isEmpty(g1.b.title)) {
+                textView.setText(chat.title);
+            } else {
+                textView.setText(g1.b.title);
+            }
+            int i2 = g1.b.participants_count;
+            if (i2 == 0) {
+                m.setText(ue6.M0(2131747907, null));
+            } else {
+                m.setText(ue6.G(i2, "Participants", new Object[0]));
+            }
+        } else {
+            textView.setText(chat.title);
+            m.setText(ue6.M0(2131747907, null));
+        }
+        ?? frameLayout = new FrameLayout(context);
+        View view = new View(context);
+        frameLayout.a = view;
+        view.setBackground(wsb.f(etb.Fi, 4.0f));
+        frameLayout.addView(view, vxe.d(-1, -1.0f, 0, 16.0f, 16.0f, 16.0f, 16.0f));
+        TextView textView2 = new TextView(context);
+        frameLayout.b = textView2;
+        textView2.setLines(1);
+        textView2.setSingleLine(true);
+        textView2.setGravity(1);
+        textView2.setEllipsize(TextUtils.TruncateAt.END);
+        textView2.setGravity(17);
+        nf4.x(textView2, etb.Ji, null, 1, 14.0f);
+        frameLayout.addView(textView2, vxe.e(-2, -2, 17));
+        frameLayout.setBackground(null);
+        if (ae2.W(chat)) {
+            frameLayout.setText(ue6.M0(2131743117, null));
+        } else {
+            frameLayout.setText(ue6.M0(2131743007, null));
+        }
+        view.setOnClickListener(new sd5(this, (byte) 13));
+        i.addView((View) frameLayout, vxe.t(-1, 50, 51, 0, 30, 0, 0));
+    }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(gl.M(80.0f), 1073741824));
+    public final void F() {
+        super.F();
+        if (this.h1) {
+            y0();
+        }
     }
 
-    public void setText(CharSequence charSequence) {
-        this.b.setText(charSequence);
-    }
+    public abstract void y0();
 }

@@ -1,17 +1,13 @@
 package defpackage;
-public final class m0f implements gv7 {
-    public static final m0f a = new Object();
 
-    static {
-        nsb.z(nsb.q(qsd.class, nsb.u(nsb.q(qsd.class, new kqd(1)), 2)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            hv7 hv7Var = (hv7) obj2;
-            throw null;
+import java.io.DataInputStream;
+public abstract class m0f {
+    public static float[] a(DataInputStream dataInputStream) {
+        int readInt = dataInputStream.readInt();
+        float[] fArr = new float[readInt];
+        for (int i = 0; i < readInt; i++) {
+            fArr[i] = dataInputStream.readFloat();
         }
-        throw new ClassCastException();
+        return fArr;
     }
 }

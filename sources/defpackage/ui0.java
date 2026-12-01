@@ -1,7 +1,7 @@
 package defpackage;
 
 import java.util.Arrays;
-public final class ui0 extends xo5 {
+public final class ui0 extends wo5 {
     public final byte[] b;
 
     public ui0(String str, byte[] bArr) {

@@ -1,31 +1,31 @@
 package defpackage;
-public final class jc1 implements shc {
+public final class jc1 implements vhc {
     public final byte a;
-    public final kgb b;
+    public final lgb b;
 
-    public jc1(kgb kgbVar, byte b) {
+    public jc1(lgb lgbVar, byte b) {
         this.a = b;
-        this.b = kgbVar;
+        this.b = lgbVar;
     }
 
     @Override
     public final void a(Object obj) {
         byte b = this.a;
-        kgb kgbVar = this.b;
+        lgb lgbVar = this.b;
         Integer num = (Integer) obj;
         switch (b) {
             case 0:
-                kgbVar.setPeriod(num.intValue());
-                shc shcVar = kgbVar.B1;
-                if (shcVar != null) {
-                    shcVar.a(num);
+                lgbVar.setPeriod(num.intValue());
+                vhc vhcVar = lgbVar.B1;
+                if (vhcVar != null) {
+                    vhcVar.a(num);
                     return;
                 }
                 return;
             default:
-                shc shcVar2 = kgbVar.C1;
-                if (shcVar2 != null) {
-                    shcVar2.a(num);
+                vhc vhcVar2 = lgbVar.C1;
+                if (vhcVar2 != null) {
+                    vhcVar2.a(num);
                     return;
                 }
                 return;

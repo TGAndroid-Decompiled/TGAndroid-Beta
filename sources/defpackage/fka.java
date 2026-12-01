@@ -1,77 +1,135 @@
 package defpackage;
 
-import java.util.Collections;
-import org.telegram.tgnet.TLObject;
+import android.os.Bundle;
+import java.util.regex.Pattern;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
 public final class fka implements Runnable {
     public final byte a;
-    public final eoa b;
-    public final TLRPC.TL_error c;
-    public final int d;
-    public final int e;
-    public final TLObject f;
+    public final foa b;
 
-    public fka(eoa eoaVar, TLRPC.TL_error tL_error, int i, int i2, TLObject tLObject, byte b) {
+    public fka(foa foaVar, byte b) {
         this.a = b;
-        this.b = eoaVar;
-        this.c = tL_error;
-        this.d = i;
-        this.e = i2;
-        this.f = tLObject;
+        this.b = foaVar;
     }
 
     @Override
     public final void run() {
-        switch (this.a) {
+        byte b = this.a;
+        foa foaVar = this.b;
+        switch (b) {
             case 0:
-                eoa eoaVar = this.b;
-                nr7.f(eoaVar.y1.getCurrentAccount()).d(new fka(eoaVar, this.c, this.d, this.e, this.f, (byte) 1));
-                return;
-            default:
-                eoa eoaVar2 = this.b;
-                tna[] tnaVarArr = eoaVar2.w1;
-                if (this.c == null) {
-                    int i = this.e;
-                    tna tnaVar = tnaVarArr[i];
-                    if (this.d == tnaVar.p) {
-                        TLRPC.TL_messages_searchResultsPositions tL_messages_searchResultsPositions = (TLRPC.TL_messages_searchResultsPositions) this.f;
-                        tnaVar.e.clear();
-                        int size = tL_messages_searchResultsPositions.positions.size();
-                        int i2 = 0;
-                        for (int i3 = 0; i3 < size; i3++) {
-                            TLRPC.TL_searchResultPosition tL_searchResultPosition = tL_messages_searchResultsPositions.positions.get(i3);
-                            int i4 = tL_searchResultPosition.date;
-                            if (i4 != 0) {
-                                ?? obj = new Object();
-                                obj.c = i4;
-                                obj.d = tL_searchResultPosition.msg_id;
-                                obj.b = tL_searchResultPosition.offset;
-                                obj.a = ve6.e0(i4, true);
-                                tnaVarArr[i].e.add(obj);
-                            }
+                foaVar.p2 = (int) foaVar.S0.c(foa.v2);
+                foaVar.n();
+                if (foaVar.b0 != null) {
+                    foaVar.F1();
+                }
+                zma[] zmaVarArr = foaVar.n0;
+                if (zmaVarArr != null) {
+                    for (zma zmaVar : zmaVarArr) {
+                        if (zmaVar != null) {
+                            int paddingTop = zmaVar.h.getPaddingTop();
+                            jla jlaVar = zmaVar.h;
+                            int paddingLeft = jlaVar.getPaddingLeft();
+                            int T = foaVar.T(zmaVar.F);
+                            int paddingRight = zmaVar.h.getPaddingRight();
+                            jla jlaVar2 = zmaVar.h;
+                            int S = foaVar.S(foaVar.s0());
+                            jlaVar2.i3 = S;
+                            jlaVar.setPadding(paddingLeft, T, paddingRight, S);
+                            gl.K(zmaVar.h, new ika(zmaVar, paddingTop - zmaVar.h.getPaddingTop(), (byte) 0));
                         }
-                        Collections.sort(tnaVarArr[i].e, new yp7((byte) 29));
-                        tna tnaVar2 = tnaVarArr[i];
-                        tnaVar2.f[0] = tL_messages_searchResultsPositions.count;
-                        tnaVar2.h = true;
-                        if (!tnaVar2.e.isEmpty()) {
-                            while (true) {
-                                zma[] zmaVarArr = eoaVar2.n0;
-                                if (i2 < zmaVarArr.length) {
-                                    zma zmaVar = zmaVarArr[i2];
-                                    if (zmaVar.F == i) {
-                                        zmaVar.b = true;
-                                        eoaVar2.D1(zmaVar, true);
-                                    }
-                                    i2++;
-                                }
-                            }
-                        }
-                        eoaVar2.K.f();
-                        return;
                     }
                     return;
                 }
+                return;
+            case 1:
+                ij.P(foaVar.getContext(), foaVar.y1, foaVar.I1, new gka(foaVar));
+                return;
+            case 2:
+                Bundle j = rw6.j(2, "type");
+                j.putLong("dialog_id", -foaVar.g1.id);
+                jp6 jp6Var = new jp6(j, null);
+                jp6Var.c = foaVar.g1;
+                foaVar.y1.presentFragment(jp6Var);
+                return;
+            case 3:
+                e eVar = foaVar.y1;
+                vgb D = vgb.D(eVar.getParentActivity(), eVar.getCurrentAccount());
+                long j2 = foaVar.m1;
+                String currentLang = foaVar.a0.getCurrentLang();
+                D.w0 = j2;
+                D.x0 = currentLang;
+                D.R(null);
+                D.w0 = j2;
+                D.x0 = currentLang;
+                return;
+            case 4:
+                foaVar.a0.f();
+                return;
+            case 5:
+                bla blaVar = foaVar.a0;
+                if (blaVar.d()) {
+                    blaVar.h();
+                    return;
+                } else {
+                    blaVar.f();
+                    return;
+                }
+            case 6:
+                bla blaVar2 = foaVar.a0;
+                blaVar2.b(blaVar2.getCurrentLang());
+                return;
+            case 7:
+                e eVar2 = foaVar.y1;
+                eVar2.getMessagesController().b5(false);
+                Bundle bundle = new Bundle();
+                bundle.putLong("user_id", eVar2.getUserConfig().e());
+                eVar2.presentFragment(new ov1(bundle), true);
+                return;
+            case 8:
+                e eVar3 = foaVar.y1;
+                try {
+                    nv6 mediaDataController = eVar3.getMediaDataController();
+                    long e = eVar3.getUserConfig().e();
+                    Pattern pattern = nv6.U1;
+                    mediaDataController.z0(e, 0, null);
+                    return;
+                } catch (Exception e2) {
+                    zd4.g(e2, true);
+                    return;
+                }
+            case 9:
+                e eVar4 = foaVar.y1;
+                TLRPC.User f = eVar4.getUserConfig().f();
+                ij.r(eVar4, false, null, f, false, true, false, true, new u1a(foaVar, f, (byte) 5));
+                return;
+            case 10:
+                cla claVar = foaVar.b0;
+                claVar.getClass();
+                claVar.h(new cy8(claVar, (byte) 1), null);
+                return;
+            case 11:
+                foaVar.b0.setReordering(true);
+                return;
+            case 12:
+                if (!foaVar.n0()) {
+                    foaVar.C1();
+                    return;
+                }
+                return;
+            case 13:
+                foaVar.l1(false);
+                lqa lqaVar = foaVar.I;
+                if (lqaVar != null) {
+                    lqaVar.x(true);
+                } else {
+                    foaVar.H.r(true);
+                }
+                foaVar.d1 = 0;
+                return;
+            default:
+                foaVar.g0();
                 return;
         }
     }

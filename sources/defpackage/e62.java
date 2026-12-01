@@ -57,7 +57,7 @@ public final class e62 extends AnimatorListenerAdapter {
                 }
                 return;
             default:
-                j9d j9dVar = chatAttachAlertPhotoLayout.x0;
+                k9d k9dVar = chatAttachAlertPhotoLayout.x0;
                 chatAttachAlertPhotoLayout.u1.e();
                 chatAttachAlertPhotoLayout.B1 = false;
                 chatAttachAlertPhotoLayout.setAlertKeepScreenOn(false);
@@ -77,9 +77,9 @@ public final class e62 extends AnimatorListenerAdapter {
                 if (ycVar != null) {
                     ycVar.setVisibility(8);
                 }
-                if (j9dVar != null) {
-                    j9dVar.setVisibility(8);
-                    j9dVar.setTag(null);
+                if (k9dVar != null) {
+                    k9dVar.setVisibility(8);
+                    k9dVar.setTag(null);
                 }
                 f62 f62Var3 = chatAttachAlertPhotoLayout.K;
                 if (f62Var3 != null) {

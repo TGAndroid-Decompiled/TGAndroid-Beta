@@ -4,21 +4,21 @@ import android.animation.Animator;
 import android.animation.AnimatorListenerAdapter;
 public final class am3 extends AnimatorListenerAdapter {
     public final byte a;
-    public final yc9 b;
+    public final zc9 b;
     public final tg3 c;
     public final xi3 d;
 
-    public am3(xi3 xi3Var, yc9 yc9Var, tg3 tg3Var, byte b) {
+    public am3(xi3 xi3Var, zc9 zc9Var, tg3 tg3Var, byte b) {
         this.a = b;
         this.d = xi3Var;
-        this.b = yc9Var;
+        this.b = zc9Var;
         this.c = tg3Var;
     }
 
     @Override
     public final void onAnimationEnd(Animator animator) {
         byte b = this.a;
-        yc9 yc9Var = this.b;
+        zc9 zc9Var = this.b;
         xi3 xi3Var = this.d;
         tg3 tg3Var = this.c;
         switch (b) {
@@ -26,16 +26,16 @@ public final class am3 extends AnimatorListenerAdapter {
                 animator.removeAllListeners();
                 tg3Var.setClipProgress(0.0f);
                 tg3Var.setElevation(0.0f);
-                xi3Var.d(yc9Var);
-                xi3Var.x.remove(yc9Var);
+                xi3Var.d(zc9Var);
+                xi3Var.x.remove(zc9Var);
                 xi3Var.A();
                 return;
             default:
                 animator.removeAllListeners();
                 tg3Var.setClipProgress(0.0f);
                 tg3Var.setElevation(0.0f);
-                xi3Var.d(yc9Var);
-                xi3Var.x.remove(yc9Var);
+                xi3Var.d(zc9Var);
+                xi3Var.x.remove(zc9Var);
                 xi3Var.A();
                 return;
         }

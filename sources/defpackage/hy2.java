@@ -8,7 +8,7 @@ import java.util.List;
 public final class hy2 {
     public final String a;
     public final CarText b;
-    public final kb8 c;
+    public final lb8 c;
     public final CarIcon d;
     public final boolean e;
     public List f;

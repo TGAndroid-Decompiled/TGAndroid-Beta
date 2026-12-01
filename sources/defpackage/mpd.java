@@ -1,17 +1,11 @@
 package defpackage;
-public final class mpd implements gv7 {
-    public static final mpd a = new Object();
+public final class mpd {
+    public static final int a = 0;
 
     static {
-        nsb.z(nsb.p(tid.class, nsb.t(nsb.p(tid.class, nsb.t(nsb.p(tid.class, nsb.t(nsb.p(tid.class, nsb.t(nsb.p(tid.class, nsb.t(nsb.p(tid.class, nsb.t(nsb.p(tid.class, new mhd(1)), 2)), 3)), 4)), 5)), 6)), 7)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            hv7 hv7Var = (hv7) obj2;
-            throw null;
+        try {
+            Class.forName("com.google.protobuf.Extension");
+        } catch (ClassNotFoundException unused) {
         }
-        throw new ClassCastException();
     }
 }

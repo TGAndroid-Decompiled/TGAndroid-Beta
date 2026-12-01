@@ -1,35 +1,42 @@
 package defpackage;
 
-import android.app.Activity;
+import android.animation.ValueAnimator;
 import android.graphics.RectF;
 import android.view.View;
 import org.telegram.ui.ProfileActivity;
-public final class hu8 implements View.OnClickListener {
+public final class hu8 implements ValueAnimator.AnimatorUpdateListener {
     public final byte a;
     public final ProfileActivity b;
-    public final String c;
 
-    public hu8(ProfileActivity profileActivity, String str, byte b) {
+    public hu8(ProfileActivity profileActivity, byte b) {
         this.a = b;
         this.b = profileActivity;
-        this.c = str;
     }
 
     @Override
-    public final void onClick(View view) {
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        String str = this.c;
         ProfileActivity profileActivity = this.b;
         switch (b) {
             case 0:
                 RectF rectF = ProfileActivity.Z6;
-                Activity parentActivity = profileActivity.getParentActivity();
-                y01.u(parentActivity, "https://" + profileActivity.getMessagesController().N2 + "/nft/" + str);
+                View view = profileActivity.fragmentView;
+                if (view != null) {
+                    view.invalidate();
+                }
+                profileActivity.i4(true);
+                return;
+            case 1:
+                RectF rectF2 = ProfileActivity.Z6;
+                profileActivity.i4(true);
+                return;
+            case 2:
+                RectF rectF3 = ProfileActivity.Z6;
+                profileActivity.y0.setAlpha((int) (((Float) valueAnimator.getAnimatedValue()).floatValue() * 255.0f));
                 return;
             default:
-                RectF rectF2 = ProfileActivity.Z6;
-                Activity parentActivity2 = profileActivity.getParentActivity();
-                y01.u(parentActivity2, "https://" + profileActivity.getMessagesController().N2 + "/nft/" + str);
+                RectF rectF4 = ProfileActivity.Z6;
+                profileActivity.o3(valueAnimator.getAnimatedFraction());
                 return;
         }
     }

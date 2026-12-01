@@ -1,48 +1,19 @@
 package defpackage;
-public final class ogd implements rhd {
-    public final byte a;
+public final class ogd extends rhd {
+    public final transient Object[] e;
 
-    public ogd(int i) {
-        this.a = i;
+    public ogd(Object[] objArr) {
+        super((byte) 6);
+        this.e = objArr;
     }
 
     @Override
-    public final Class annotationType() {
-        return rhd.class;
+    public final java.lang.Object get(java.lang.Object r3) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ogd.get(java.lang.Object):java.lang.Object");
     }
 
     @Override
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj instanceof rhd) {
-                rhd rhdVar = (rhd) obj;
-                if (this.a == rhdVar.zza() && jhd.a.equals(rhdVar.zzb())) {
-                    return true;
-                }
-                return false;
-            }
-            return false;
-        }
-        return true;
-    }
-
-    @Override
-    public final int hashCode() {
-        return (this.a ^ 14552422) + (jhd.a.hashCode() ^ 2041407134);
-    }
-
-    @Override
-    public final String toString() {
-        return "@com.google.firebase.encoders.proto.Protobuf(tag=" + ((int) this.a) + "intEncoding=" + jhd.a + ')';
-    }
-
-    @Override
-    public final int zza() {
-        return this.a;
-    }
-
-    @Override
-    public final jhd zzb() {
-        return jhd.a;
+    public final int size() {
+        return 1;
     }
 }

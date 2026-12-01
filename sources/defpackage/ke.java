@@ -10,7 +10,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
-public final class ke implements shc {
+public final class ke implements vhc {
     public final byte a = 0;
     public final long b;
     public final int c;
@@ -20,13 +20,13 @@ public final class ke implements shc {
     public final Object g;
     public final Serializable h;
 
-    public ke(int i, long j, ysb ysbVar, shc shcVar, Activity activity, ArrayList arrayList, HashMap hashMap) {
+    public ke(int i, long j, atb atbVar, vhc vhcVar, Activity activity, ArrayList arrayList, HashMap hashMap) {
         this.c = i;
         this.d = arrayList;
         this.b = j;
         this.e = activity;
-        this.f = ysbVar;
-        this.g = shcVar;
+        this.f = atbVar;
+        this.g = vhcVar;
         this.h = hashMap;
     }
 
@@ -43,8 +43,8 @@ public final class ke implements shc {
             case 0:
                 ArrayList arrayList = (ArrayList) obj5;
                 Activity activity = (Activity) obj4;
-                ysb ysbVar = (ysb) obj3;
-                shc shcVar = (shc) obj2;
+                atb atbVar = (atb) obj3;
+                vhc vhcVar = (vhc) obj2;
                 HashMap hashMap = (HashMap) serializable;
                 boolean booleanValue = ((Boolean) obj).booleanValue();
                 int i = this.c;
@@ -61,14 +61,14 @@ public final class ke implements shc {
                         if (M1 <= 0 && longValue > 0) {
                             M1 = bh3.j(fg7.s1(i).P2(longValue));
                         }
-                        edit.putLong(yo8.n(longValue, "ask_paid_message_", "_price"), M1);
-                        i2b.v(i, false).O.put(l, Long.valueOf(System.currentTimeMillis()));
+                        edit.putLong(zo8.n(longValue, "ask_paid_message_", "_price"), M1);
+                        j2b.v(i, false).O.put(l, Long.valueOf(System.currentTimeMillis()));
                     }
                     edit.apply();
                 }
-                pe peVar = new pe(i, this.b, ysbVar, shcVar, activity, arrayList, hashMap);
-                if (!i2b.v(i, false).e) {
-                    i2b v = i2b.v(i, false);
+                pe peVar = new pe(i, this.b, atbVar, vhcVar, activity, arrayList, hashMap);
+                if (!j2b.v(i, false).e) {
+                    j2b v = j2b.v(i, false);
                     v.e = false;
                     v.n(peVar, false, true);
                     v.e = true;

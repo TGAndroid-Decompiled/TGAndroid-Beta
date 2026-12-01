@@ -1,5 +1,4 @@
 package defpackage;
-
-import android.os.IInterface;
-public interface vad extends IInterface {
+public abstract class vad extends dad implements wad {
+    public static final int i = 0;
 }

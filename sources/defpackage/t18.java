@@ -1,26 +1,28 @@
 package defpackage;
 public final class t18 implements Runnable {
     public final byte a;
-    public final v18 b;
-    public final px c;
+    public final w18 b;
 
-    public t18(v18 v18Var, px pxVar, byte b) {
+    public t18(w18 w18Var, byte b) {
         this.a = b;
-        this.b = v18Var;
-        this.c = pxVar;
+        this.b = w18Var;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        px pxVar = this.c;
-        v18 v18Var = this.b;
+        w18 w18Var = this.b;
         switch (b) {
             case 0:
-                v18Var.p(pxVar, true);
+                w18Var.c = null;
+                jc9 jc9Var = w18Var.a;
+                if (jc9Var != null) {
+                    jc9Var.f0();
+                    return;
+                }
                 return;
             default:
-                v18Var.f.f(new t18(v18Var, pxVar, (byte) 0));
+                w18Var.b();
                 return;
         }
     }

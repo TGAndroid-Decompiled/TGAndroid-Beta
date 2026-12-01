@@ -24,7 +24,7 @@ public final class vn7 implements Iterable {
         if (!it.hasNext()) {
             return;
         }
-        throw sw6.l(it);
+        throw rw6.l(it);
     }
 
     @Override

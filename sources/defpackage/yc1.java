@@ -7,23 +7,23 @@ import android.text.TextUtils;
 import android.view.View;
 import android.view.ViewGroup;
 import java.util.ArrayList;
-public final class yc1 extends vqb {
+public final class yc1 extends xqb {
     public final ArrayList D0;
-    public ocb E0;
+    public pcb E0;
     public boolean F0;
     public boolean G0;
     public boolean H0;
     public int I0;
     public wc1 J0;
     public vc1 K0;
-    public shc L0;
-    public shc M0;
+    public vhc L0;
+    public vhc M0;
     public final p1 N0;
     public xc1 O0;
     public float P0;
 
-    public yc1(Context context, PointF pointF, int i, klb klbVar) {
-        super(context, pointF, i, "", klbVar, 3);
+    public yc1(Context context, PointF pointF, int i, llb llbVar) {
+        super(context, pointF, i, "", llbVar, 3);
         this.D0 = new ArrayList();
         this.N0 = new p1(this, (byte) 15);
         this.P0 = -1.0f;
@@ -32,20 +32,20 @@ public final class yc1 extends vqb {
         getEditText().addTextChangedListener(new b7(this, (byte) 4));
     }
 
-    public static void v(vv3 vv3Var, int i) {
+    public static void v(uv3 uv3Var, int i) {
         if (i == 3) {
-            float textSize = vv3Var.getTextSize();
-            vv3Var.setShadowLayer(Math.max(1.0f, 0.09f * textSize), 0.0f, textSize * 0.025f, Integer.MIN_VALUE);
+            float textSize = uv3Var.getTextSize();
+            uv3Var.setShadowLayer(Math.max(1.0f, 0.09f * textSize), 0.0f, textSize * 0.025f, Integer.MIN_VALUE);
             return;
         }
-        vv3Var.setShadowLayer(0.0f, 0.0f, 0.0f, 0);
+        uv3Var.setShadowLayer(0.0f, 0.0f, 0.0f, 0);
     }
 
     public float getLineWidth() {
         return (this.I0 - getEditText().getPaddingLeft()) - getEditText().getPaddingRight();
     }
 
-    public ArrayList<ocb> getSegments() {
+    public ArrayList<pcb> getSegments() {
         return this.D0;
     }
 
@@ -77,9 +77,9 @@ public final class yc1 extends vqb {
         if (!this.G0) {
             this.G0 = true;
             getEditText().setSpokenWords(null);
-            shc shcVar = this.L0;
-            if (shcVar != null) {
-                shcVar.a(Boolean.TRUE);
+            vhc vhcVar = this.L0;
+            if (vhcVar != null) {
+                vhcVar.a(Boolean.TRUE);
             }
         }
         super.q();
@@ -90,9 +90,9 @@ public final class yc1 extends vqb {
         super.r();
         if (this.G0) {
             this.G0 = false;
-            shc shcVar = this.L0;
-            if (shcVar != null) {
-                shcVar.a(Boolean.FALSE);
+            vhc vhcVar = this.L0;
+            if (vhcVar != null) {
+                vhcVar.a(Boolean.FALSE);
             }
             z();
         }
@@ -126,12 +126,12 @@ public final class yc1 extends vqb {
         super.setMaxWidth(i);
     }
 
-    public void setOnEditing(shc shcVar) {
-        this.L0 = shcVar;
+    public void setOnEditing(vhc vhcVar) {
+        this.L0 = vhcVar;
     }
 
-    public void setOnSeek(shc shcVar) {
-        this.M0 = shcVar;
+    public void setOnSeek(vhc vhcVar) {
+        this.M0 = vhcVar;
     }
 
     public void setPendingProvider(vc1 vc1Var) {
@@ -146,14 +146,14 @@ public final class yc1 extends vqb {
         this.O0 = xc1Var;
     }
 
-    public void setSegments(ArrayList<ocb> arrayList) {
-        ArrayList<ocb> arrayList2 = this.D0;
+    public void setSegments(ArrayList<pcb> arrayList) {
+        ArrayList<pcb> arrayList2 = this.D0;
         if (arrayList != arrayList2) {
             arrayList2.clear();
             arrayList2.addAll(arrayList);
         }
-        ocb ocbVar = this.E0;
-        if (ocbVar != null && !arrayList2.contains(ocbVar) && !this.G0) {
+        pcb pcbVar = this.E0;
+        if (pcbVar != null && !arrayList2.contains(pcbVar) && !this.G0) {
             this.E0 = null;
         }
         z();
@@ -169,7 +169,7 @@ public final class yc1 extends vqb {
 
     @Override
     public final void t() {
-        vv3 editText = getEditText();
+        uv3 editText = getEditText();
         if (editText == null) {
             return;
         }
@@ -191,46 +191,46 @@ public final class yc1 extends vqb {
         this.D0.add(obj);
     }
 
-    public final ocb w(int i) {
+    public final pcb w(int i) {
         int indexOf;
         int i2;
-        ocb ocbVar = this.E0;
+        pcb pcbVar = this.E0;
         ArrayList arrayList = this.D0;
-        if (ocbVar == null) {
+        if (pcbVar == null) {
             indexOf = -1;
         } else {
-            indexOf = arrayList.indexOf(ocbVar);
+            indexOf = arrayList.indexOf(pcbVar);
         }
         if (indexOf >= 0 && (i2 = indexOf + i) >= 0 && i2 < arrayList.size()) {
-            ocb ocbVar2 = (ocb) arrayList.get(i2);
+            pcb pcbVar2 = (pcb) arrayList.get(i2);
             xc1 xc1Var = this.O0;
             if (xc1Var != null) {
-                long D = ((tc1) ((red) xc1Var).a).a.D();
-                long y = ((tc1) ((red) this.O0).a).a.y();
-                if (ocbVar2.b > D) {
-                    if (y > D && ocbVar2.a >= y) {
+                long D = ((tc1) ((sed) xc1Var).a).a.D();
+                long y = ((tc1) ((sed) this.O0).a).a.y();
+                if (pcbVar2.b > D) {
+                    if (y > D && pcbVar2.a >= y) {
                         return null;
                     }
                 } else {
                     return null;
                 }
             }
-            return ocbVar2;
+            return pcbVar2;
         }
         return null;
     }
 
     public final CharSequence x(int i) {
-        ocb ocbVar;
+        pcb pcbVar;
         if (this.G0) {
-            ocbVar = w(i);
+            pcbVar = w(i);
         } else {
-            ocbVar = null;
+            pcbVar = null;
         }
-        if (ocbVar == null) {
+        if (pcbVar == null) {
             return null;
         }
-        CharSequence charSequence = ocbVar.c;
+        CharSequence charSequence = pcbVar.c;
         if (charSequence == null) {
             return "";
         }
@@ -249,29 +249,29 @@ public final class yc1 extends vqb {
         int i4 = i;
         ArrayList arrayList2 = yc1Var.D0;
         if (!arrayList2.isEmpty() && i4 > 0 && i2 > 0) {
-            vv3 vv3Var = new vv3(yc1Var.getContext());
-            vv3Var.setLayoutParams(new ViewGroup.LayoutParams(-2, -2));
+            uv3 uv3Var = new uv3(yc1Var.getContext());
+            uv3Var.setLayoutParams(new ViewGroup.LayoutParams(-2, -2));
             int i5 = 0;
-            vv3Var.setBackgroundColor(0);
-            vv3Var.setPadding(gl.M(7.0f), gl.M(7.0f), gl.M(7.0f), gl.M(7.0f));
+            uv3Var.setBackgroundColor(0);
+            uv3Var.setPadding(gl.M(7.0f), gl.M(7.0f), gl.M(7.0f), gl.M(7.0f));
             if (yc1Var.getTypeface() != null) {
                 typeface = yc1Var.getTypeface().b();
             } else {
                 typeface = null;
             }
             if (typeface != null) {
-                vv3Var.setTypeface(typeface);
+                uv3Var.setTypeface(typeface);
             }
-            vv3Var.setTextSize(0, yc1Var.getTextSize());
-            vv3Var.setBreakStrategy(0);
+            uv3Var.setTextSize(0, yc1Var.getTextSize());
+            uv3Var.setBreakStrategy(0);
             if (yc1Var.getType() != 3) {
-                vv3Var.setFrameColor(-16777216);
+                uv3Var.setFrameColor(-16777216);
             }
-            vv3Var.setHorizontallyScrolling(false);
-            vv3Var.setMaxLines(3);
+            uv3Var.setHorizontallyScrolling(false);
+            uv3Var.setMaxLines(3);
             int i6 = yc1Var.I0;
             if (i6 > 0) {
-                vv3Var.setMaxWidth(i6);
+                uv3Var.setMaxWidth(i6);
             }
             float f4 = 2.0f;
             float width = (yc1Var.getWidth() / 2.0f) + yc1Var.getX();
@@ -279,8 +279,8 @@ public final class yc1 extends vqb {
             float scaleX = yc1Var.getScaleX();
             int i7 = 0;
             while (i7 < arrayList2.size()) {
-                ocb ocbVar = (ocb) arrayList2.get(i7);
-                CharSequence charSequence2 = ocbVar.c;
+                pcb pcbVar = (pcb) arrayList2.get(i7);
+                CharSequence charSequence2 = pcbVar.c;
                 if (charSequence2 == null) {
                     charSequence = "";
                 } else {
@@ -288,56 +288,56 @@ public final class yc1 extends vqb {
                 }
                 if (!charSequence.trim().isEmpty()) {
                     f = width;
-                    if (ocbVar.b > ocbVar.a) {
-                        vv3Var.setText(charSequence);
+                    if (pcbVar.b > pcbVar.a) {
+                        uv3Var.setText(charSequence);
                         int i8 = yc1Var.I0;
                         if (i8 > 0) {
                             i3 = View.MeasureSpec.makeMeasureSpec(i8, Integer.MIN_VALUE);
                         } else {
                             i3 = i5;
                         }
-                        vv3Var.measure(i3, i5);
-                        int measuredWidth = vv3Var.getMeasuredWidth() + 1;
-                        int measuredHeight = vv3Var.getMeasuredHeight();
+                        uv3Var.measure(i3, i5);
+                        int measuredWidth = uv3Var.getMeasuredWidth() + 1;
+                        int measuredHeight = uv3Var.getMeasuredHeight();
                         if (measuredWidth > 0 && measuredHeight > 0) {
-                            qjc qjcVar = new qjc();
-                            qjcVar.a = (byte) 11;
+                            tjc tjcVar = new tjc();
+                            tjcVar.a = (byte) 11;
                             f2 = f4;
                             f3 = height;
-                            qjcVar.V = ocbVar.a;
-                            qjcVar.W = ocbVar.b;
-                            int[] iArr2 = ocbVar.d;
+                            tjcVar.V = pcbVar.a;
+                            tjcVar.W = pcbVar.b;
+                            int[] iArr2 = pcbVar.d;
                             if (iArr2 == null) {
                                 iArr = null;
                             } else {
                                 iArr = (int[]) iArr2.clone();
                             }
-                            qjcVar.X = iArr;
-                            qjcVar.j = charSequence;
-                            qjcVar.b = (byte) yc1Var.getType();
-                            qjcVar.l = yc1Var.getSwatch().a;
-                            qjcVar.m = yc1Var.getTextSize();
-                            qjcVar.n = yc1Var.getTypeface();
-                            qjcVar.p = yc1Var.getAlign();
-                            qjcVar.q = measuredWidth;
-                            qjcVar.r = measuredHeight;
+                            tjcVar.X = iArr;
+                            tjcVar.j = charSequence;
+                            tjcVar.b = (byte) yc1Var.getType();
+                            tjcVar.l = yc1Var.getSwatch().a;
+                            tjcVar.m = yc1Var.getTextSize();
+                            tjcVar.n = yc1Var.getTypeface();
+                            tjcVar.p = yc1Var.getAlign();
+                            tjcVar.q = measuredWidth;
+                            tjcVar.r = measuredHeight;
                             float f5 = measuredWidth;
                             float f6 = f5 * scaleX;
                             float f7 = i4;
-                            qjcVar.f = f6 / f7;
+                            tjcVar.f = f6 / f7;
                             float f8 = measuredHeight;
                             float f9 = f8 * scaleX;
                             float f10 = i2;
-                            qjcVar.g = f9 / f10;
-                            qjcVar.c = (f - (f6 / f2)) / f7;
-                            qjcVar.d = (f3 - (f9 / f2)) / f10;
-                            qjcVar.e = (float) ((-yc1Var.getRotation()) * 0.017453292519943295d);
-                            qjcVar.y = f / f7;
-                            qjcVar.z = f3 / f10;
-                            qjcVar.w = f5 / f7;
-                            qjcVar.x = f8 / f10;
-                            qjcVar.v = scaleX;
-                            arrayList.add(qjcVar);
+                            tjcVar.g = f9 / f10;
+                            tjcVar.c = (f - (f6 / f2)) / f7;
+                            tjcVar.d = (f3 - (f9 / f2)) / f10;
+                            tjcVar.e = (float) ((-yc1Var.getRotation()) * 0.017453292519943295d);
+                            tjcVar.y = f / f7;
+                            tjcVar.z = f3 / f10;
+                            tjcVar.w = f5 / f7;
+                            tjcVar.x = f8 / f10;
+                            tjcVar.v = scaleX;
+                            arrayList.add(tjcVar);
                             i7++;
                             yc1Var = this;
                             i4 = i;
@@ -366,7 +366,7 @@ public final class yc1 extends vqb {
     public final void z() {
         wc1 wc1Var;
         int[] iArr;
-        ocb ocbVar;
+        pcb pcbVar;
         boolean z;
         if (!this.G0 && (wc1Var = this.J0) != null && !this.s) {
             long j = wc1Var.get();
@@ -375,22 +375,22 @@ public final class yc1 extends vqb {
                 ArrayList arrayList = this.D0;
                 iArr = null;
                 if (i < arrayList.size()) {
-                    ocbVar = (ocb) arrayList.get(i);
-                    if (j >= ocbVar.a && j < ocbVar.b) {
+                    pcbVar = (pcb) arrayList.get(i);
+                    if (j >= pcbVar.a && j < pcbVar.b) {
                         break;
                     }
                     i++;
                 } else {
-                    ocbVar = null;
+                    pcbVar = null;
                     break;
                 }
             }
             vc1 vc1Var = this.K0;
             if (vc1Var != null) {
-                if (ocbVar == null) {
-                    rcb rcbVar = (rcb) ((ng0) vc1Var).b;
-                    if (rcbVar.o && !rcbVar.h && !rcbVar.e(rcb.a(j))) {
-                        rcbVar.f();
+                if (pcbVar == null) {
+                    scb scbVar = (scb) ((ng0) vc1Var).b;
+                    if (scbVar.o && !scbVar.h && !scbVar.e(scb.a(j))) {
+                        scbVar.f();
                         z = true;
                         setLoading(z);
                     }
@@ -398,16 +398,16 @@ public final class yc1 extends vqb {
                 z = false;
                 setLoading(z);
             }
-            String str = (ocbVar == null || (str = ocbVar.c) == null) ? "" : "";
-            if (ocbVar != this.E0 || !TextUtils.equals(str, getText())) {
-                this.E0 = ocbVar;
+            String str = (pcbVar == null || (str = pcbVar.c) == null) ? "" : "";
+            if (pcbVar != this.E0 || !TextUtils.equals(str, getText())) {
+                this.E0 = pcbVar;
                 this.H0 = true;
                 setText(str);
                 this.H0 = false;
             }
-            vv3 editText = getEditText();
-            if (ocbVar != null) {
-                iArr = ocbVar.d;
+            uv3 editText = getEditText();
+            if (pcbVar != null) {
+                iArr = pcbVar.d;
             }
             editText.setSpokenWords(iArr);
             getEditText().A(j);

@@ -1,5 +1,17 @@
 package defpackage;
+public final class t9e implements hv7 {
+    public static final t9e a = new Object();
 
-import java.util.RandomAccess;
-public abstract class t9e extends k2e implements RandomAccess {
+    static {
+        psb.z(psb.q(rsd.class, psb.u(psb.q(rsd.class, psb.u(psb.q(rsd.class, new lqd(1)), 2)), 3)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            iv7 iv7Var = (iv7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
+    }
 }

@@ -35,30 +35,30 @@ public abstract class ck4 {
         return ((FingerprintManager) obj).isHardwareDetected();
     }
 
-    public static vn3 f(Object obj) {
+    public static un3 f(Object obj) {
         FingerprintManager.CryptoObject cryptoObject = (FingerprintManager.CryptoObject) obj;
         if (cryptoObject != null) {
             if (cryptoObject.getCipher() != null) {
-                return new vn3(cryptoObject.getCipher());
+                return new un3(cryptoObject.getCipher());
             }
             if (cryptoObject.getSignature() != null) {
-                return new vn3(cryptoObject.getSignature());
+                return new un3(cryptoObject.getSignature());
             }
             if (cryptoObject.getMac() != null) {
-                return new vn3(cryptoObject.getMac());
+                return new un3(cryptoObject.getMac());
             }
             return null;
         }
         return null;
     }
 
-    public static FingerprintManager.CryptoObject g(vn3 vn3Var) {
-        if (vn3Var == null) {
+    public static FingerprintManager.CryptoObject g(un3 un3Var) {
+        if (un3Var == null) {
             return null;
         }
-        Mac mac = (Mac) vn3Var.d;
-        Signature signature = (Signature) vn3Var.b;
-        Cipher cipher = (Cipher) vn3Var.c;
+        Mac mac = (Mac) un3Var.d;
+        Signature signature = (Signature) un3Var.b;
+        Cipher cipher = (Cipher) un3Var.c;
         if (cipher != null) {
             return new FingerprintManager.CryptoObject(cipher);
         }

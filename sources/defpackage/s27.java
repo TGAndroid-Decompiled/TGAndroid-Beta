@@ -1,4 +1,4 @@
 package defpackage;
 public interface s27 {
-    void a(b07 b07Var, int i);
+    Object m(b17 b17Var, a07 a07Var, int i);
 }

@@ -1,41 +1,37 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import android.animation.ValueAnimator;
 import android.widget.FrameLayout;
-public final class qza extends AnimatorListenerAdapter {
+public final class qza implements ValueAnimator.AnimatorUpdateListener {
     public final byte a;
-    public final sza b;
+    public final tza b;
 
-    public qza(sza szaVar, byte b) {
+    public qza(tza tzaVar, byte b) {
         this.a = b;
-        this.b = szaVar;
+        this.b = tzaVar;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        sza szaVar = this.b;
+        tza tzaVar = this.b;
         switch (b) {
             case 0:
-                szaVar.k0 = false;
+                tzaVar.z0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                tzaVar.d(tzaVar.b0);
                 return;
             case 1:
-                szaVar.k0 = false;
-                return;
-            case 2:
-                szaVar.P.setVisibility(4);
-                return;
-            case 3:
-                szaVar.z0 = szaVar.y0;
-                szaVar.d(szaVar.b0);
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                float x = m00.x((float) Math.pow((floatValue * 2.0f) - 2.0f, 2.0d), 0.075f, floatValue, 1.0f);
+                tzaVar.A0 = x;
+                FrameLayout frameLayout = tzaVar.b;
+                frameLayout.setScaleX(x);
+                frameLayout.setScaleY(tzaVar.A0);
+                tzaVar.invalidate();
                 return;
             default:
-                szaVar.A0 = 1.0f;
-                FrameLayout frameLayout = szaVar.b;
-                frameLayout.setScaleX(1.0f);
-                frameLayout.setScaleY(szaVar.A0);
-                szaVar.invalidate();
+                tzaVar.z0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                tzaVar.d(tzaVar.b0);
                 return;
         }
     }

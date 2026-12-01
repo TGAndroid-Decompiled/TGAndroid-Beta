@@ -1,39 +1,39 @@
 package defpackage;
 public final class ic1 implements Runnable {
     public final byte a;
-    public final kgb b;
+    public final lgb b;
 
-    public ic1(kgb kgbVar, byte b) {
+    public ic1(lgb lgbVar, byte b) {
         this.a = b;
-        this.b = kgbVar;
+        this.b = lgbVar;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        kgb kgbVar = this.b;
+        lgb lgbVar = this.b;
         switch (b) {
             case 0:
-                kgbVar.n();
+                lgbVar.n();
                 return;
             case 1:
-                kgbVar.K0 = false;
-                kgbVar.L0 = Integer.MIN_VALUE;
-                kgbVar.invalidate();
-                kgbVar.S0.setVisibility(0);
-                kgbVar.T0.setVisibility(0);
+                lgbVar.K0 = false;
+                lgbVar.L0 = Integer.MIN_VALUE;
+                lgbVar.invalidate();
+                lgbVar.S0.setVisibility(0);
+                lgbVar.T0.setVisibility(0);
                 return;
             default:
-                ugb ugbVar = kgbVar.S1;
-                jgb jgbVar = ugbVar.Y0;
-                if (jgbVar != null) {
-                    jgbVar.P = false;
-                    jgbVar.b();
-                    jgb jgbVar2 = ugbVar.Y0;
-                    jgbVar2.m(0L);
-                    nxb nxbVar = jgbVar2.G;
-                    if (nxbVar != null) {
-                        nxbVar.setProgress(0L);
+                vgb vgbVar = lgbVar.S1;
+                kgb kgbVar = vgbVar.Y0;
+                if (kgbVar != null) {
+                    kgbVar.P = false;
+                    kgbVar.b();
+                    kgb kgbVar2 = vgbVar.Y0;
+                    kgbVar2.m(0L);
+                    pxb pxbVar = kgbVar2.G;
+                    if (pxbVar != null) {
+                        pxbVar.setProgress(0L);
                         return;
                     }
                     return;

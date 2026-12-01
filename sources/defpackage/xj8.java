@@ -1,12 +1,20 @@
 package defpackage;
 
 import android.media.MediaRouter;
-public final class xj8 {
-    public final nz6 a;
-    public final MediaRouter.UserRouteInfo b;
+public final class xj8 extends dz6 {
+    public final MediaRouter.RouteInfo a;
 
-    public xj8(nz6 nz6Var, MediaRouter.UserRouteInfo userRouteInfo) {
-        this.a = nz6Var;
-        this.b = userRouteInfo;
+    public xj8(MediaRouter.RouteInfo routeInfo) {
+        this.a = routeInfo;
+    }
+
+    @Override
+    public final void f(int i) {
+        this.a.requestSetVolume(i);
+    }
+
+    @Override
+    public final void i(int i) {
+        this.a.requestUpdateVolume(i);
     }
 }

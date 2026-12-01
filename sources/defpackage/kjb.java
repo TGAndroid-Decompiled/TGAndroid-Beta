@@ -1,12 +1,21 @@
 package defpackage;
 
-import java.util.List;
-public interface kjb {
-    int h(long j);
+import android.animation.ValueAnimator;
+import android.text.StaticLayout;
+import org.telegram.ui.Components.EditTextBoldCursor;
+public final class kjb {
+    public final EditTextBoldCursor a;
+    public StaticLayout b;
+    public StaticLayout c;
+    public StaticLayout d;
+    public boolean e;
+    public boolean f;
+    public boolean g;
+    public float h;
+    public float i;
+    public ValueAnimator j;
 
-    long u(int i);
-
-    List w(long j);
-
-    int y();
+    public kjb(EditTextBoldCursor editTextBoldCursor) {
+        this.a = editTextBoldCursor;
+    }
 }

@@ -15,9 +15,9 @@ public final class sl2 {
         this.a = DesugarCollections.unmodifiableMap(hashMap);
     }
 
-    public static tr9 a(MediaFormat mediaFormat, Set set) {
-        tr9 tr9Var = new tr9((byte) 22);
-        HashMap hashMap = (HashMap) tr9Var.b;
+    public static vr9 a(MediaFormat mediaFormat, Set set) {
+        vr9 vr9Var = new vr9((byte) 22);
+        HashMap hashMap = (HashMap) vr9Var.b;
         Iterator it = set.iterator();
         while (it.hasNext()) {
             String str = (String) it.next();
@@ -52,7 +52,7 @@ public final class sl2 {
                 }
             }
         }
-        return tr9Var;
+        return vr9Var;
     }
 
     public final boolean equals(Object obj) {

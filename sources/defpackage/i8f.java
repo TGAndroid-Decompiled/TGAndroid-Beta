@@ -1,8 +1,21 @@
 package defpackage;
 
-import android.view.View;
-public abstract class i8f {
-    public static void a(View view, float f, float f2, float f3, float f4) {
-        view.setPadding(gl.M(f), gl.M(f2), gl.M(f3), gl.M(f4));
+import android.content.Context;
+import java.util.concurrent.atomic.AtomicLong;
+public final class i8f {
+    public final nc4 a;
+    public final AtomicLong b;
+
+    public i8f(Context context, byte b) {
+        switch (b) {
+            case 1:
+                this.b = new AtomicLong(-1L);
+                this.a = new w25(context, nc4.o, new opb("mlkit:vision"), v25.c);
+                return;
+            default:
+                this.b = new AtomicLong(-1L);
+                this.a = new w25(context, nc4.o, new opb("mlkit:natural_language"), v25.c);
+                return;
+        }
     }
 }

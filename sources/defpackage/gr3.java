@@ -1,38 +1,43 @@
 package defpackage;
+public final class gr3 implements Runnable {
+    public final byte a;
+    public final mr3 b;
 
-import android.content.Context;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import org.telegram.ui.Components.Premium.LimitPreviewView;
-public final class gr3 extends LinearLayout {
-    public final TextView a;
-    public final TextView b;
-    public final LimitPreviewView c;
-
-    public gr3(Context context, ysb ysbVar) {
-        super(context);
-        setOrientation(1);
-        setPadding(gl.M(6.0f), 0, gl.M(6.0f), 0);
-        TextView textView = new TextView(context);
-        this.a = textView;
-        et2.s(textView, 1, 15.0f);
-        aub.X(textView, ctb.G6, ysbVar);
-        addView(textView, uxe.q(-1, -2, 0.0f, 0, 16, 0, 16, 0));
-        TextView textView2 = new TextView(context);
-        this.b = textView2;
-        aub.X(textView2, ctb.y6, ysbVar);
-        textView2.setTextSize(1, 14.0f);
-        addView(textView2, uxe.q(-1, -2, 0.0f, 0, 16, 1, 16, 0));
-        LimitPreviewView limitPreviewView = new LimitPreviewView(context, 0, 10, 20, ysbVar);
-        this.c = limitPreviewView;
-        addView(limitPreviewView, uxe.q(-1, -2, 0.0f, 0, 0, 8, 0, 21));
+    public gr3(mr3 mr3Var, byte b) {
+        this.a = b;
+        this.b = mr3Var;
     }
 
-    public final void a(fr3 fr3Var) {
-        this.a.setText(fr3Var.a);
-        this.b.setText(fr3Var.b);
-        LimitPreviewView limitPreviewView = this.c;
-        limitPreviewView.w.setText(String.format("%d", Integer.valueOf(fr3Var.d)));
-        limitPreviewView.x.setText(String.format("%d", Integer.valueOf(fr3Var.c)));
+    @Override
+    public final void run() {
+        byte b = this.a;
+        mr3 mr3Var = this.b;
+        switch (b) {
+            case 0:
+                mr3Var.b();
+                return;
+            case 1:
+                mr3Var.e = false;
+                jr3 jr3Var = mr3Var.s;
+                if (jr3Var != null) {
+                    jr3Var.a(true);
+                    mr3Var.s = null;
+                }
+                lr3 lr3Var = mr3Var.n;
+                if (lr3Var != null) {
+                    lr3Var.a();
+                }
+                mr3Var.c = false;
+                mr3Var.d();
+                return;
+            default:
+                if (mr3Var.c && mr3Var.r != null) {
+                    mr3Var.n.b(2131624012, 3500, ue6.N0("VideoConvertFail"));
+                    mr3Var.c = false;
+                    mr3Var.d();
+                    return;
+                }
+                return;
+        }
     }
 }

@@ -1,65 +1,129 @@
 package defpackage;
 
-import org.telegram.messenger.MediaController;
-public final class z2a implements Runnable {
-    public final byte a;
-    public final e3a b;
+import android.app.Activity;
+import android.view.MotionEvent;
+import android.view.View;
+import android.widget.FrameLayout;
+import java.util.Locale;
+import org.telegram.ui.SecretMediaViewer;
+public final class z2a extends FrameLayout {
+    public float a;
+    public final boolean b;
+    public final boolean c;
+    public boolean d;
+    public int e;
+    public final vm4 f;
+    public final uua h;
+    public final pm n;
+    public final SecretMediaViewer r;
 
-    public z2a(e3a e3aVar, byte b) {
-        this.a = b;
-        this.b = e3aVar;
+    public z2a(SecretMediaViewer secretMediaViewer, Activity activity) {
+        super(activity);
+        this.r = secretMediaViewer;
+        this.a = 1.0f;
+        this.b = true;
+        this.c = true;
+        vm4 vm4Var = new vm4(0.0f);
+        this.f = vm4Var;
+        uua uuaVar = new uua(vm4Var);
+        uuaVar.m = pp1.j(0.0f, 750.0f, 1.0f);
+        uuaVar.b(new s10(this, (byte) 15));
+        this.h = uuaVar;
+        this.n = new pm("progress", (byte) 16);
+        setWillNotDraw(false);
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        e3a e3aVar = this.b;
-        switch (b) {
-            case 0:
-                z2a z2aVar = e3aVar.a0;
-                okc okcVar = e3aVar.x;
-                if (okcVar != null) {
-                    e3aVar.b0 = ((float) okcVar.S()) / ((float) e3aVar.x.U());
-                    d3a d3aVar = e3aVar.O;
-                    if (d3aVar != null) {
-                        d3aVar.Cc = (e3aVar.x.U() - e3aVar.x.S()) / 1000;
-                        e3aVar.O.W3();
-                        r3a seekBarWaveform = e3aVar.O.getSeekBarWaveform();
-                        if (seekBarWaveform != null) {
-                            float f = e3aVar.b0;
-                            seekBarWaveform.J = true;
-                            seekBarWaveform.K = f;
-                            yc2 yc2Var = seekBarWaveform.n;
-                            if (yc2Var != null) {
-                                yc2Var.invalidate();
-                            }
-                        }
-                    }
-                    if (e3aVar.x.c0()) {
-                        gl.r(z2aVar);
-                        gl.e3(z2aVar, 16L);
-                        return;
-                    }
-                    return;
-                }
-                return;
-            case 1:
-                e3aVar.c();
-                return;
-            case 2:
-                e3aVar.b();
-                return;
-            default:
-                if (e3aVar.d == null) {
-                    gl.d3(new z2a(e3aVar, (byte) 2));
-                    yc2 yc2Var2 = e3aVar.P;
-                    if (yc2Var2 != null) {
-                        yc2Var2.setVisibility(0);
-                        e3aVar.P.invalidate();
-                    }
-                }
-                MediaController.z().J0();
-                return;
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.f.a = 0.0f;
+        this.e = 0;
+    }
+
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        float f;
+        super.onLayout(z, i, i2, i3, i4);
+        SecretMediaViewer secretMediaViewer = this.r;
+        ng8 ng8Var = secretMediaViewer.E;
+        if (ng8Var != null) {
+            f = ((float) ng8Var.S()) / ((float) secretMediaViewer.E.U());
+        } else {
+            f = 0.0f;
         }
+        secretMediaViewer.P.h(false, f);
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        Locale locale;
+        String format;
+        this.d = true;
+        SecretMediaViewer secretMediaViewer = this.r;
+        ((FrameLayout.LayoutParams) secretMediaViewer.R.getLayoutParams()).rightMargin = gl.M(12.0f);
+        this.d = false;
+        super.onMeasure(i, i2);
+        ng8 ng8Var = secretMediaViewer.E;
+        long j = 0;
+        if (ng8Var != null) {
+            long U = ng8Var.U();
+            if (U != -9223372036854775807L) {
+                j = U;
+            }
+        }
+        long j2 = j / 1000;
+        long j3 = j2 / 60;
+        if (j3 > 60) {
+            locale = Locale.ROOT;
+            format = String.format(locale, "%02d:%02d:%02d", Long.valueOf(j3 / 60), Long.valueOf(j3 % 60), Long.valueOf(j2 % 60));
+        } else {
+            locale = Locale.ROOT;
+            format = String.format(locale, "%02d:%02d", Long.valueOf(j3), Long.valueOf(j2 % 60));
+        }
+        int ceil = (int) Math.ceil(secretMediaViewer.R.getPaint().measureText(String.format(locale, "%1$s / %1$s", format)));
+        uua uuaVar = this.h;
+        uuaVar.d();
+        int i3 = this.e;
+        vm4 vm4Var = this.f;
+        if (i3 != 0) {
+            float f = ceil;
+            if (vm4Var.a != f) {
+                uuaVar.m.i = f;
+                uuaVar.h();
+                this.e = ceil;
+            }
+        }
+        zkc zkcVar = secretMediaViewer.P;
+        int y = rw6.y(16.0f, getMeasuredWidth(), ceil);
+        int measuredHeight = getMeasuredHeight();
+        zkcVar.h = y;
+        zkcVar.i = measuredHeight;
+        View view = zkcVar.v;
+        if (view != null) {
+            view.invalidate();
+        }
+        vm4Var.a = ceil;
+        this.e = ceil;
+    }
+
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        if (this.a < 1.0f) {
+            return false;
+        }
+        SecretMediaViewer secretMediaViewer = this.r;
+        if (secretMediaViewer.P.e(motionEvent.getX() - gl.M(2.0f), motionEvent.getY(), motionEvent.getAction())) {
+            getParent().requestDisallowInterceptTouchEvent(true);
+            secretMediaViewer.Q.invalidate();
+        }
+        return true;
+    }
+
+    @Override
+    public final void requestLayout() {
+        if (this.d) {
+            return;
+        }
+        super.requestLayout();
     }
 }

@@ -1,7 +1,7 @@
 package defpackage;
 
 import org.telegram.tgnet.TLRPC;
-public final class kw0 implements shc {
+public final class kw0 implements vhc {
     public final byte a;
     public final ix0 b;
 

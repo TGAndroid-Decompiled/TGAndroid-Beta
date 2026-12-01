@@ -7,13 +7,13 @@ public final class ur1 extends FragmentContextView {
     public final byte X0;
     public final ov1 Y0;
 
-    public ur1(ov1 ov1Var, Context context, ov1 ov1Var2, ysb ysbVar, byte b) {
-        super(context, ov1Var2, null, true, ysbVar);
+    public ur1(ov1 ov1Var, Context context, ov1 ov1Var2, atb atbVar, byte b) {
+        super(context, ov1Var2, null, true, atbVar);
         this.X0 = b;
         switch (b) {
             case 1:
                 this.Y0 = ov1Var;
-                super(context, ov1Var2, null, false, ysbVar);
+                super(context, ov1Var2, null, false, atbVar);
                 return;
             default:
                 this.Y0 = ov1Var;

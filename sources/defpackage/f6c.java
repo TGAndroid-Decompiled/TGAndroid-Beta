@@ -1,33 +1,32 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-public final class f6c extends Drawable {
-    public Paint a;
-    public RectF b;
+import androidx.recyclerview.widget.RecyclerView;
+public final class f6c extends pc9 {
+    public final byte a;
+    public final q6c b;
 
-    @Override
-    public final void draw(Canvas canvas) {
-        RectF rectF = this.b;
-        rectF.set(getBounds());
-        rectF.inset(gl.M(1.0f), (rectF.height() - gl.M(28.0f)) / 2.0f);
-        canvas.drawRoundRect(rectF, gl.M(14.0f), gl.M(14.0f), this.a);
+    public f6c(q6c q6cVar, byte b) {
+        this.a = b;
+        this.b = q6cVar;
     }
 
     @Override
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-        this.a.setAlpha(i);
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        byte b = this.a;
+        q6c q6cVar = this.b;
+        switch (b) {
+            case 0:
+                if (q6cVar.i()) {
+                    q6cVar.j();
+                    return;
+                }
+                return;
+            default:
+                if (q6cVar.i()) {
+                    q6cVar.j();
+                    return;
+                }
+                return;
+        }
     }
 }

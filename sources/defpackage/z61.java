@@ -10,13 +10,13 @@ import android.view.View;
 import android.widget.FrameLayout;
 import android.widget.TextView;
 import java.util.HashSet;
-public final class z61 extends FrameLayout implements vsb {
+public final class z61 extends FrameLayout implements xsb {
     public float[] E;
     public final l71 F;
     public final hn a;
     public final TextView[] b;
     public final RectF c;
-    public final be6 d;
+    public final ae6 d;
     public Float e;
     public Float f;
     public final lm h;
@@ -33,7 +33,7 @@ public final class z61 extends FrameLayout implements vsb {
         this.F = l71Var;
         this.b = new TextView[3];
         this.c = new RectF();
-        this.d = new be6();
+        this.d = new ae6();
         q53 q53Var = q53.h;
         this.h = new lm(450L, this, q53Var);
         this.n = new lm(450L, this, q53Var);
@@ -46,36 +46,36 @@ public final class z61 extends FrameLayout implements vsb {
         hnVar.b(0.35f, 350L, q53Var);
         hnVar.setTypeface(gl.o());
         hnVar.setTextSize(gl.M(20.0f));
-        hnVar.setText(ve6.M0(2131744465, null));
+        hnVar.setText(ue6.M0(2131744463, null));
         hnVar.setGravity(17);
-        aub.U(hnVar, ctb.G6, null);
-        addView(hnVar, uxe.e(-2, 26, 49));
+        cub.U(hnVar, etb.G6, null);
+        addView(hnVar, vxe.e(-2, 26, 49));
         for (int i = 0; i < 3; i++) {
             this.b[i] = new TextView(context);
             this.b[i].setTextSize(1, 13.0f);
             this.b[i].setGravity(17);
             this.b[i].setPadding(gl.M(24.0f), 0, gl.M(24.0f), 0);
             if (i == 0) {
-                this.b[i].setText(ve6.M0(2131744464, null));
+                this.b[i].setText(ue6.M0(2131744462, null));
             } else if (i == 1) {
                 this.b[i].setAlpha(0.0f);
-                this.b[i].setText(ve6.M0(2131744462, null));
+                this.b[i].setText(ue6.M0(2131744460, null));
                 this.b[i].setVisibility(4);
             } else if (i == 2) {
-                this.b[i].setText(ve6.M0(2131744470, null));
+                this.b[i].setText(ue6.M0(2131744468, null));
                 this.b[i].setAlpha(0.0f);
                 this.b[i].setVisibility(4);
             }
-            aub.X(this.b[i], ctb.B6, null);
+            cub.X(this.b[i], etb.B6, null);
             View view = this.b[i];
             if (i == 2) {
                 f = 12.0f;
             } else {
                 f = -6.0f;
             }
-            addView(view, uxe.d(-2, -2.0f, 17, 0.0f, f, 0.0f, 0.0f));
+            addView(view, vxe.d(-2, -2.0f, 17, 0.0f, f, 0.0f, 0.0f));
         }
-        this.d.f(ctb.w0(null, ctb.z8, false), ctb.p1(0.2f, ctb.w0(null, ctb.B6, false)));
+        this.d.f(etb.w0(null, etb.z8, false), etb.p1(0.2f, etb.w0(null, etb.B6, false)));
         this.d.j(4.0f);
         this.d.setCallback(this);
     }
@@ -106,24 +106,24 @@ public final class z61 extends FrameLayout implements vsb {
 
     @Override
     public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(ctb.z8));
+        hashSet.add(Integer.valueOf(etb.z8));
     }
 
     public final void b(float f, float f2, boolean z) {
         String M0;
         if (z) {
-            M0 = ve6.M0(2131744465, null);
+            M0 = ue6.M0(2131744463, null);
         } else {
-            M0 = ve6.M0(2131744471, null);
+            M0 = ue6.M0(2131744469, null);
         }
         this.a.setText(M0);
         if (z) {
             int i = (f > 0.01f ? 1 : (f == 0.01f ? 0 : -1));
             TextView[] textViewArr = this.b;
             if (i < 0) {
-                textViewArr[1].setText(ve6.a0(null, null, 2131744461, l71.k0(f)));
+                textViewArr[1].setText(ue6.a0(null, null, 2131744459, l71.l0(f)));
             } else {
-                textViewArr[1].setText(ve6.a0(null, null, 2131744462, l71.k0(f)));
+                textViewArr[1].setText(ue6.a0(null, null, 2131744460, l71.l0(f)));
             }
             c(1);
         } else {
@@ -224,7 +224,7 @@ public final class z61 extends FrameLayout implements vsb {
                 }
             }).start();
         } else {
-            textView.animate().alpha(0.0f).translationY(gl.M(8.0f)).setListener(new fh4(textView)).setInterpolator(q53.h).setDuration(340L).setUpdateListener(new ValueAnimator.AnimatorUpdateListener(this) {
+            textView.animate().alpha(0.0f).translationY(gl.M(8.0f)).setListener(new eh4(textView)).setInterpolator(q53.h).setDuration(340L).setUpdateListener(new ValueAnimator.AnimatorUpdateListener(this) {
                 public final z61 b;
 
                 {
@@ -279,8 +279,8 @@ public final class z61 extends FrameLayout implements vsb {
             floatValue2 = f5.floatValue();
         }
         float e3 = this.n.e(false, floatValue2);
-        int i2 = ctb.z8;
-        int w0 = ctb.w0(null, i2, false);
+        int i2 = etb.z8;
+        int w0 = etb.w0(null, i2, false);
         Paint paint = this.s;
         paint.setColor(w0);
         paint.setAlpha((int) (paint.getAlpha() * alpha));
@@ -294,12 +294,12 @@ public final class z61 extends FrameLayout implements vsb {
         } else {
             rectF = rectF3;
         }
-        be6 be6Var = this.d;
-        be6Var.e(rectF);
-        be6Var.setAlpha((int) (255.0f * alpha * e));
-        be6Var.draw(canvas);
-        int i3 = ctb.h7;
-        int f7 = yn2.f(0.75f, ctb.w0(null, i3, false), ctb.w0(null, i2, false));
+        ae6 ae6Var = this.d;
+        ae6Var.e(rectF);
+        ae6Var.setAlpha((int) (255.0f * alpha * e));
+        ae6Var.draw(canvas);
+        int i3 = etb.h7;
+        int f7 = yn2.f(0.75f, etb.w0(null, i3, false), etb.w0(null, i2, false));
         Paint paint2 = this.x;
         paint2.setColor(f7);
         paint2.setAlpha((int) (paint2.getAlpha() * alpha));
@@ -317,7 +317,7 @@ public final class z61 extends FrameLayout implements vsb {
         } else {
             i = i3;
         }
-        int w02 = ctb.w0(null, i, false);
+        int w02 = etb.w0(null, i, false);
         Paint paint3 = this.w;
         paint3.setColor(w02);
         paint3.setAlpha((int) (paint3.getAlpha() * alpha));
@@ -368,13 +368,13 @@ public final class z61 extends FrameLayout implements vsb {
     @Override
     public final void updateColors() {
         try {
-            be6 be6Var = this.d;
-            if (be6Var != null) {
-                be6Var.f(ctb.w0(null, ctb.z8, false), ctb.p1(0.2f, ctb.w0(null, ctb.B6, false)));
+            ae6 ae6Var = this.d;
+            if (ae6Var != null) {
+                ae6Var.f(etb.w0(null, etb.z8, false), etb.p1(0.2f, etb.w0(null, etb.B6, false)));
                 invalidate();
             }
         } catch (Exception e) {
-            ae4.g(e, true);
+            zd4.g(e, true);
         }
     }
 }

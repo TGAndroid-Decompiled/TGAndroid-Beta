@@ -17,15 +17,15 @@ import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicReference;
 public final class ik4 {
     public static final Object k = new Object();
-    public static final os l = new uqa(0);
+    public static final os l = new vqa(0);
     public final Context a;
     public final String b;
     public final xk4 c;
     public final as2 d;
     public final AtomicBoolean e;
     public final AtomicBoolean f;
-    public final l56 g;
-    public final n19 h;
+    public final k56 g;
+    public final o19 h;
     public final CopyOnWriteArrayList i;
     public final CopyOnWriteArrayList j;
 
@@ -37,16 +37,16 @@ public final class ik4 {
         this.i = copyOnWriteArrayList;
         this.j = new CopyOnWriteArrayList();
         this.a = context;
-        w1f.f(str);
+        x1f.f(str);
         this.b = str;
         this.c = xk4Var;
         xa0 xa0Var = FirebaseInitProvider.a;
         Trace.beginSection("Firebase");
         Trace.beginSection("ComponentDiscovery");
-        ArrayList G = new u07(context, new tr9(ComponentDiscoveryService.class, (byte) 23), false, (byte) 16).G();
+        ArrayList G = new t07(context, new vr9(ComponentDiscoveryService.class, (byte) 23), false, (byte) 16).G();
         Trace.endSection();
         Trace.beginSection("Runtime");
-        pdc pdcVar = pdc.a;
+        rdc rdcVar = rdc.a;
         ArrayList arrayList = new ArrayList();
         ArrayList arrayList2 = new ArrayList();
         arrayList.addAll(G);
@@ -55,14 +55,14 @@ public final class ik4 {
         arrayList2.add(ir2.c(context, Context.class, new Class[0]));
         arrayList2.add(ir2.c(this, ik4.class, new Class[0]));
         arrayList2.add(ir2.c(xk4Var, xk4.class, new Class[0]));
-        wff wffVar = new wff((byte) 15);
+        xff xffVar = new xff((byte) 15);
         if ((Build.VERSION.SDK_INT >= 24 ? vh0.k(context) : true) && FirebaseInitProvider.b.get()) {
             arrayList2.add(ir2.c(xa0Var, xa0.class, new Class[0]));
         }
-        as2 as2Var = new as2(pdcVar, arrayList, arrayList2, wffVar);
+        as2 as2Var = new as2(rdcVar, arrayList, arrayList2, xffVar);
         this.d = as2Var;
         Trace.endSection();
-        this.g = new l56(new zr2(this, context, (byte) 2));
+        this.g = new k56(new zr2(this, context, (byte) 2));
         this.h = as2Var.c(nc3.class);
         fk4 fk4Var = new fk4(this);
         a();
@@ -124,8 +124,8 @@ public final class ik4 {
         }
         synchronized (k) {
             os osVar = l;
-            w1f.j("FirebaseApp name [DEFAULT] already exists!", !osVar.containsKey("[DEFAULT]"));
-            w1f.i(context, "Application context cannot be null.");
+            x1f.j("FirebaseApp name [DEFAULT] already exists!", !osVar.containsKey("[DEFAULT]"));
+            x1f.i(context, "Application context cannot be null.");
             ik4Var = new ik4(context, "[DEFAULT]", xk4Var);
             osVar.put("[DEFAULT]", ik4Var);
         }
@@ -134,7 +134,7 @@ public final class ik4 {
     }
 
     public final void a() {
-        w1f.j("FirebaseApp was deleted", !this.f.get());
+        x1f.j("FirebaseApp was deleted", !this.f.get());
     }
 
     public final Object b(Class cls) {
@@ -145,10 +145,10 @@ public final class ik4 {
     public final String d() {
         StringBuilder sb = new StringBuilder();
         a();
-        sb.append(kyd.b(this.b.getBytes(Charset.defaultCharset())));
+        sb.append(lyd.b(this.b.getBytes(Charset.defaultCharset())));
         sb.append("+");
         a();
-        sb.append(kyd.b(this.c.b.getBytes(Charset.defaultCharset())));
+        sb.append(lyd.b(this.c.b.getBytes(Charset.defaultCharset())));
         return sb.toString();
     }
 
@@ -213,9 +213,9 @@ public final class ik4 {
     }
 
     public final String toString() {
-        ap4 ap4Var = new ap4(this);
-        ap4Var.a(this.b, "name");
-        ap4Var.a(this.c, "options");
-        return ap4Var.toString();
+        zo4 zo4Var = new zo4(this);
+        zo4Var.a(this.b, "name");
+        zo4Var.a(this.c, "options");
+        return zo4Var.toString();
     }
 }

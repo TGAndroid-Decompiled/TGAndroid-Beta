@@ -1,17 +1,26 @@
 package defpackage;
-public final class lje implements gv7 {
-    public static final lje a = new Object();
-
-    static {
-        nsb.z(nsb.o(rhd.class, nsb.s(nsb.o(rhd.class, nsb.s(nsb.o(rhd.class, new ogd(1)), 2)), 3)));
+public abstract class lje {
+    public static oy2 a(oy2 oy2Var, py2 py2Var) {
+        py2Var.getClass();
+        if (uu5.a(oy2Var.getKey(), py2Var)) {
+            return oy2Var;
+        }
+        return null;
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            hv7 hv7Var = (hv7) obj2;
-            throw null;
+    public static qy2 b(oy2 oy2Var, py2 py2Var) {
+        py2Var.getClass();
+        if (uu5.a(oy2Var.getKey(), py2Var)) {
+            return c44.a;
         }
-        throw new ClassCastException();
+        return oy2Var;
+    }
+
+    public static qy2 c(oy2 oy2Var, qy2 qy2Var) {
+        qy2Var.getClass();
+        if (qy2Var == c44.a) {
+            return oy2Var;
+        }
+        return (qy2) qy2Var.fold(oy2Var, new ao2((byte) 1));
     }
 }

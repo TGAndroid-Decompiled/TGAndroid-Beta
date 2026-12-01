@@ -63,7 +63,7 @@ public final class ot2 extends bt2 {
             }
             this.f = unmodifiableSet;
         } catch (ClassCastException e) {
-            ae4.g(e, true);
+            zd4.g(e, true);
             this.f = this.d;
         }
     }

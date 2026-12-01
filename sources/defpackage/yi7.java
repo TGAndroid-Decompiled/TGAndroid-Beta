@@ -1,5 +1,5 @@
 package defpackage;
-public enum yi7 implements d19 {
+public enum yi7 implements e19 {
     UNKNOWN_OS(0),
     ANDROID(1),
     IOS(2),

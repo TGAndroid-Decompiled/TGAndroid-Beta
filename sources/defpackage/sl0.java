@@ -8,7 +8,7 @@ import android.graphics.Rect;
 import android.graphics.RectF;
 import android.graphics.RenderNode;
 import android.os.Build;
-public final class sl0 extends ezd {
+public final class sl0 extends fzd {
     public final float a = gl.O(0.55f);
     public final Outline b = new Outline();
     public final Rect c = new Rect();
@@ -44,20 +44,20 @@ public final class sl0 extends ezd {
     }
 
     @Override
-    public final void b(Canvas canvas, c25 c25Var) {
+    public final void b(Canvas canvas, b25 b25Var) {
         ul0 ul0Var = this.k;
         tl0 tl0Var = ul0Var.S;
         if (!this.d.hasDisplayList() || this.h) {
             e();
         }
-        int p1 = ctb.p1(this.d.getAlpha() * ul0Var.X, ul0Var.x);
+        int p1 = etb.p1(this.d.getAlpha() * ul0Var.X, ul0Var.x);
         int alpha = Color.alpha(p1);
         Paint paint = this.f;
         if (alpha != 0) {
             paint.setShadowLayer(ul0Var.V, 0.0f, ul0Var.W, p1);
             tl0Var.d(canvas, paint, ul0Var.U);
         }
-        int p12 = ctb.p1(this.d.getAlpha() * ul0Var.X, ul0Var.G);
+        int p12 = etb.p1(this.d.getAlpha() * ul0Var.X, ul0Var.G);
         if (Color.alpha(p12) != 0) {
             paint.setShadowLayer(this.a, 0.0f, 0.0f, p12);
             tl0Var.d(canvas, paint, ul0Var.U);

@@ -1,17 +1,47 @@
 package defpackage;
-public final class vae implements gv7 {
-    public static final vae a = new Object();
+public abstract class vae {
+    public static final gbe a;
 
     static {
-        nsb.z(nsb.p(tid.class, nsb.t(nsb.p(tid.class, nsb.t(nsb.p(tid.class, nsb.t(nsb.p(tid.class, nsb.t(nsb.p(tid.class, new mhd(1)), 2)), 3)), 4)), 5)));
+        gbe gbeVar;
+        if (eae.f && eae.e) {
+            gbeVar = new gbe((byte) 1);
+        } else {
+            gbeVar = new gbe((byte) 0);
+        }
+        a = gbeVar;
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            hv7 hv7Var = (hv7) obj2;
-            throw null;
+    public static int a(int i, int i2, byte[] bArr) {
+        int i3;
+        int i4 = bArr[i - 1];
+        int i5 = i2 - i;
+        if (i5 != 0) {
+            if (i5 != 1) {
+                if (i5 == 2) {
+                    int i6 = bArr[i];
+                    int i7 = bArr[i + 1];
+                    if (i4 > -12 || i6 > -65 || i7 > -65) {
+                        return -1;
+                    }
+                    i4 ^= i6 << 8;
+                    i3 = i7 << 16;
+                } else {
+                    a95.g();
+                    return 0;
+                }
+            } else {
+                int i8 = bArr[i];
+                if (i4 > -12 || i8 > -65) {
+                    return -1;
+                }
+                i3 = i8 << 8;
+            }
+            return i4 ^ i3;
+        } else if (i4 > -12) {
+            return -1;
+        } else {
+            return i4;
         }
-        throw new ClassCastException();
     }
 }

@@ -2,11 +2,11 @@ package defpackage;
 
 import android.view.View;
 import org.telegram.tgnet.TLRPC;
-public final class ub5 implements yq5 {
+public final class ub5 implements xq5 {
     public float a;
     public TLRPC.FileLocation b;
     public TLRPC.FileLocation c;
-    public jq5 d;
+    public iq5 d;
     public final long e;
     public final jc5 f;
 
@@ -16,31 +16,31 @@ public final class ub5 implements yq5 {
     }
 
     @Override
-    public final void H(float f) {
+    public final void I(float f) {
         this.f.h1.O(this.d, f);
         a(f);
     }
 
     @Override
-    public final void U(TLRPC.InputFile inputFile, TLRPC.InputFile inputFile2, double d, String str, TLRPC.PhotoSize photoSize, TLRPC.PhotoSize photoSize2, boolean z, TLRPC.VideoSize videoSize) {
+    public final void V(TLRPC.InputFile inputFile, TLRPC.InputFile inputFile2, double d, String str, TLRPC.PhotoSize photoSize, TLRPC.PhotoSize photoSize2, boolean z, TLRPC.VideoSize videoSize) {
         gl.d3(new mi1(this, inputFile, inputFile2, videoSize, d, str, photoSize2, photoSize, (byte) 3));
     }
 
     public final void a(float f) {
         this.a = f;
-        sb5 sb5Var = this.f.F1;
-        if (sb5Var != null) {
-            for (int i = 0; i < sb5Var.getChildCount(); i++) {
-                View childAt = sb5Var.getChildAt(i);
-                if (childAt instanceof af5) {
-                    af5 af5Var = (af5) childAt;
-                    if (af5Var.c()) {
-                        we5 we5Var = af5Var.y;
-                        we5Var.setProgress(f);
+        rb5 rb5Var = this.f.F1;
+        if (rb5Var != null) {
+            for (int i = 0; i < rb5Var.getChildCount(); i++) {
+                View childAt = rb5Var.getChildAt(i);
+                if (childAt instanceof ze5) {
+                    ze5 ze5Var = (ze5) childAt;
+                    if (ze5Var.c()) {
+                        ve5 ve5Var = ze5Var.y;
+                        ve5Var.setProgress(f);
                         if (f < 1.0f) {
-                            gl.U3(we5Var, true, 1.0f, true, true);
+                            gl.U3(ve5Var, true, 1.0f, true, true);
                         } else {
-                            gl.U3(we5Var, false, 1.0f, true, true);
+                            gl.U3(ve5Var, false, 1.0f, true, true);
                         }
                     }
                 }
@@ -54,7 +54,7 @@ public final class ub5 implements yq5 {
     }
 
     @Override
-    public final rh8 getCloseIntoObject() {
+    public final sh8 getCloseIntoObject() {
         return null;
     }
 
@@ -69,10 +69,10 @@ public final class ub5 implements yq5 {
     }
 
     @Override
-    public final void T() {
+    public final void U() {
     }
 
     @Override
-    public final void O(boolean z, boolean z2) {
+    public final void P(boolean z, boolean z2) {
     }
 }

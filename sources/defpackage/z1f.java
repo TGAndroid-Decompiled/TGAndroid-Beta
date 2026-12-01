@@ -1,17 +1,9 @@
 package defpackage;
-public final class z1f implements gv7 {
-    public static final z1f a = new Object();
-
-    static {
-        nsb.z(nsb.q(qsd.class, nsb.u(nsb.q(qsd.class, new kqd(1)), 2)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            hv7 hv7Var = (hv7) obj2;
-            throw null;
+public abstract class z1f {
+    public static void a(Object obj, String str) {
+        if (obj != null) {
+            return;
         }
-        throw new ClassCastException();
+        u5d.j(str);
     }
 }

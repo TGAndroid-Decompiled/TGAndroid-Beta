@@ -1,24 +1,121 @@
 package defpackage;
-public enum wsb {
-    DEFAULT(ctb.rg, ctb.sg, ctb.tg, ctb.Gg, ctb.Hg, ctb.Ig),
-    PRIMARY(ctb.ug, ctb.vg, ctb.wg, ctb.Jg, ctb.Kg, ctb.Lg),
-    DANGER(ctb.xg, ctb.yg, ctb.zg, ctb.Mg, ctb.Ng, ctb.Og),
-    SUCCESS(ctb.Ag, ctb.Bg, ctb.Cg, ctb.Pg, ctb.Qg, ctb.Rg),
-    DEFAULT_IN_TEXT(ctb.Dg, ctb.Eg, ctb.Fg, ctb.Sg, ctb.Tg, ctb.Ug);
-    
-    public final int a;
-    public final int b;
-    public final int c;
-    public final int d;
-    public final int e;
-    public final int f;
 
-    wsb(int i, int i2, int i3, int i4, int i5, int i6) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
-        this.d = i4;
-        this.e = i5;
-        this.f = i6;
+import android.content.res.ColorStateList;
+import android.graphics.Color;
+import android.graphics.Paint;
+import android.graphics.drawable.ColorDrawable;
+import android.graphics.drawable.RippleDrawable;
+import android.graphics.drawable.ShapeDrawable;
+import android.graphics.drawable.shapes.RectShape;
+import android.graphics.drawable.shapes.RoundRectShape;
+import android.util.StateSet;
+public abstract class wsb {
+    public static final int a = etb.d6;
+    public static float[] b;
+
+    public static float[] a(float... fArr) {
+        if (fArr.length == 0) {
+            return new float[]{0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f};
+        }
+        return fArr.length == 1 ? new float[]{gl.M(fArr[0]), gl.M(fArr[0]), gl.M(fArr[0]), gl.M(fArr[0]), gl.M(fArr[0]), gl.M(fArr[0]), gl.M(fArr[0]), gl.M(fArr[0])} : fArr.length == 2 ? new float[]{gl.M(fArr[0]), gl.M(fArr[0]), gl.M(fArr[0]), gl.M(fArr[0]), gl.M(fArr[1]), gl.M(fArr[1]), gl.M(fArr[1]), gl.M(fArr[1])} : fArr.length == 3 ? new float[]{gl.M(fArr[0]), gl.M(fArr[0]), gl.M(fArr[1]), gl.M(fArr[1]), gl.M(fArr[2]), gl.M(fArr[2]), gl.M(fArr[2]), gl.M(fArr[2])} : fArr.length < 8 ? new float[]{gl.M(fArr[0]), gl.M(fArr[0]), gl.M(fArr[1]), gl.M(fArr[1]), gl.M(fArr[2]), gl.M(fArr[2]), gl.M(fArr[3]), gl.M(fArr[3])} : new float[]{gl.M(fArr[0]), gl.M(fArr[1]), gl.M(fArr[2]), gl.M(fArr[3]), gl.M(fArr[4]), gl.M(fArr[5]), gl.M(fArr[6]), gl.M(fArr[7])};
+    }
+
+    public static int b(int i) {
+        float f;
+        float f2;
+        float f3;
+        float[] fArr = b;
+        if (fArr == null) {
+            fArr = new float[3];
+            b = fArr;
+        }
+        Color.colorToHSV(i, fArr);
+        float[] fArr2 = b;
+        float f4 = fArr2[1];
+        if (f4 > 0.01f) {
+            if (etb.I.o()) {
+                f2 = 0.25f;
+            } else {
+                f2 = -0.25f;
+            }
+            fArr2[1] = Math.min(1.0f, Math.max(0.0f, f4 + f2));
+            float[] fArr3 = b;
+            float f5 = fArr3[2];
+            if (etb.I.o()) {
+                f3 = 0.05f;
+            } else {
+                f3 = -0.05f;
+            }
+            fArr3[2] = Math.min(1.0f, Math.max(0.0f, f5 + f3));
+        } else {
+            float f6 = fArr2[2];
+            if (etb.I.o()) {
+                f = 0.1f;
+            } else {
+                f = -0.1f;
+            }
+            fArr2[2] = Math.min(1.0f, Math.max(0.0f, f6 + f));
+        }
+        return Color.HSVToColor(127, b);
+    }
+
+    public static rf0 c(fu9 fu9Var, int i) {
+        ColorStateList colorStateList = new ColorStateList(new int[][]{StateSet.WILD_CARD}, new int[]{i});
+        fu9 fu9Var2 = new fu9((byte) 1);
+        if (fu9.c == null) {
+            Paint paint = new Paint(1);
+            fu9.c = paint;
+            paint.setColor(-1);
+        }
+        fu9Var2.b = fu9.c;
+        return new RippleDrawable(colorStateList, fu9Var, fu9Var2);
+    }
+
+    public static rf0 d(int i, int i2, float... fArr) {
+        ShapeDrawable shapeDrawable;
+        ShapeDrawable shapeDrawable2;
+        if (i != 0) {
+            int i3 = 0;
+            while (true) {
+                if (i3 < Math.min(8, fArr.length)) {
+                    if (fArr[i3] > 0.0f) {
+                        ShapeDrawable shapeDrawable3 = new ShapeDrawable(new RoundRectShape(a(fArr), null, null));
+                        shapeDrawable3.getPaint().setColor(i);
+                        shapeDrawable = shapeDrawable3;
+                        break;
+                    }
+                    i3++;
+                } else {
+                    shapeDrawable = new ColorDrawable(i);
+                    break;
+                }
+            }
+        } else {
+            shapeDrawable = null;
+        }
+        int i4 = 0;
+        while (true) {
+            if (i4 < Math.min(8, fArr.length)) {
+                if (fArr[i4] > 0.0f) {
+                    shapeDrawable2 = new ShapeDrawable(new RoundRectShape(a(fArr), null, null));
+                    shapeDrawable2.getPaint().setColor(-1);
+                    break;
+                }
+                i4++;
+            } else {
+                shapeDrawable2 = new ShapeDrawable(new RectShape());
+                shapeDrawable2.getPaint().setColor(-1);
+                break;
+            }
+        }
+        return new RippleDrawable(new ColorStateList(new int[][]{StateSet.WILD_CARD}, new int[]{i2}), shapeDrawable, shapeDrawable2);
+    }
+
+    public static rf0 e(int i, float... fArr) {
+        return d(i, b(i), fArr);
+    }
+
+    public static rf0 f(int i, float... fArr) {
+        return e(etb.w0(null, i, false), fArr);
     }
 }

@@ -11,7 +11,7 @@ public final class t92 extends gm {
         super(-1L, (Paint.FontMetricsInt) null);
         Bitmap createBitmap = Bitmap.createBitmap(gl.M(24.0f), gl.M(24.0f), Bitmap.Config.ARGB_8888);
         this.a = createBitmap;
-        Drawable mutate = u92Var.getParentActivity().getResources().getDrawable(2131232778).mutate();
+        Drawable mutate = u92Var.getParentActivity().getResources().getDrawable(2131232779).mutate();
         mutate.setBounds(0, 0, gl.M(24.0f), gl.M(24.0f));
         mutate.draw(new Canvas(createBitmap));
     }

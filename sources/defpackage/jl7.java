@@ -1,5 +1,5 @@
 package defpackage;
-public final class jl7 implements t3a {
+public final class jl7 implements u3a {
     public final long a;
     public final kl7[] b;
     public final int c;
@@ -21,8 +21,8 @@ public final class jl7 implements t3a {
     }
 
     @Override
-    public final defpackage.s3a e(long r19) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.jl7.e(long):s3a");
+    public final defpackage.t3a e(long r19) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.jl7.e(long):t3a");
     }
 
     @Override

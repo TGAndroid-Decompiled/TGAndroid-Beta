@@ -1,33 +1,51 @@
 package defpackage;
-public final class tea extends alb implements hu4 {
-    public nt5 a;
-    public vea b;
-    public sea c;
-    public ik4 d;
-    public pea e;
-    public yfa f;
-    public byte h;
-    public final vea n;
-    public final pea r;
 
-    public tea(vea veaVar, pea peaVar, dy2 dy2Var) {
-        super(2, dy2Var);
-        this.n = veaVar;
-        this.r = peaVar;
+import android.content.Context;
+import android.content.pm.PackageInfo;
+import android.os.Build;
+public final class tea {
+    public static final tea a = new Object();
+    public static final th4 b;
+
+    static {
+        wz5 wz5Var = new wz5();
+        wz5Var.a(sea.class, e80.a);
+        wz5Var.a(yea.class, f80.a);
+        wz5Var.a(z73.class, c80.a);
+        wz5Var.a(rr.class, b80.a);
+        wz5Var.a(xj.class, a80.a);
+        wz5Var.a(ft8.class, d80.a);
+        wz5Var.d = true;
+        b = new th4(wz5Var, (byte) 12);
     }
 
-    @Override
-    public final dy2 create(Object obj, dy2 dy2Var) {
-        return new tea(this.n, this.r, dy2Var);
-    }
-
-    @Override
-    public final Object invoke(Object obj, Object obj2) {
-        return ((tea) create((yy2) obj, (dy2) obj2)).invokeSuspend(jec.a);
-    }
-
-    @Override
-    public final java.lang.Object invokeSuspend(java.lang.Object r19) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.tea.invokeSuspend(java.lang.Object):java.lang.Object");
+    public static rr a(ik4 ik4Var) {
+        String valueOf;
+        ik4Var.a();
+        Context context = ik4Var.a;
+        context.getClass();
+        String packageName = context.getPackageName();
+        PackageInfo packageInfo = context.getPackageManager().getPackageInfo(packageName, 0);
+        if (Build.VERSION.SDK_INT >= 28) {
+            valueOf = String.valueOf(packageInfo.getLongVersionCode());
+        } else {
+            valueOf = String.valueOf(packageInfo.versionCode);
+        }
+        String str = valueOf;
+        ik4Var.a();
+        String str2 = ik4Var.c.b;
+        str2.getClass();
+        Build.MODEL.getClass();
+        Build.VERSION.RELEASE.getClass();
+        packageName.getClass();
+        String str3 = packageInfo.versionName;
+        if (str3 == null) {
+            str3 = str;
+        }
+        Build.MANUFACTURER.getClass();
+        ik4Var.a();
+        ft8 f = t4.f(context);
+        ik4Var.a();
+        return new rr(str2, new xj(packageName, str3, str, f, t4.c(context)));
     }
 }

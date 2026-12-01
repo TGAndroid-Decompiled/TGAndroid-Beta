@@ -25,8 +25,8 @@ public final class re3 extends qe3 {
     public final int x;
     public final int y;
 
-    public re3(int r7, defpackage.w6c r8, int r9, defpackage.ne3 r10, int r11, java.lang.String r12, int r13, boolean r14) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.re3.<init>(int, w6c, int, ne3, int, java.lang.String, int, boolean):void");
+    public re3(int r7, defpackage.y6c r8, int r9, defpackage.ne3 r10, int r11, java.lang.String r12, int r13, boolean r14) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.re3.<init>(int, y6c, int, ne3, int, java.lang.String, int, boolean):void");
     }
 
     public static int c(re3 re3Var, re3 re3Var2) {

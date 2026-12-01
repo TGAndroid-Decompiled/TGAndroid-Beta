@@ -1,45 +1,61 @@
 package defpackage;
 
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLObject;
+import java.util.ArrayList;
+import java.util.Comparator;
 import org.telegram.tgnet.TLRPC;
-public final class p47 implements Runnable {
-    public final String a;
-    public final String b;
-    public final fg7 c;
-    public final vi7 d;
-    public final w47 e;
+public final class p47 implements Comparator {
+    public final ArrayList a;
+    public final ArrayList b;
 
-    public p47(w47 w47Var, String str, String str2, fg7 fg7Var, vi7 vi7Var) {
-        this.e = w47Var;
-        this.a = str;
-        this.b = str2;
-        this.c = fg7Var;
-        this.d = vi7Var;
+    public p47(ArrayList arrayList, ArrayList arrayList2) {
+        this.a = arrayList;
+        this.b = arrayList2;
+    }
+
+    public final int a(u47 u47Var) {
+        TLRPC.Document document = u47Var.a;
+        int i = 0;
+        int i2 = 0;
+        while (true) {
+            ArrayList arrayList = this.a;
+            if (i2 >= arrayList.size()) {
+                while (true) {
+                    ArrayList arrayList2 = this.b;
+                    if (i < Math.min(20, arrayList2.size())) {
+                        if (((TLRPC.Document) arrayList2.get(i)).id == document.id) {
+                            return (arrayList2.size() - i) + 1000000;
+                        }
+                        i++;
+                    } else {
+                        return -1;
+                    }
+                }
+            } else if (((TLRPC.Document) arrayList.get(i2)).id == document.id) {
+                return i2 + 2000000;
+            } else {
+                i2++;
+            }
+        }
     }
 
     @Override
-    public final void run() {
-        w47 w47Var = this.e;
-        if (w47Var.z0 == this) {
-            w47Var.z0 = null;
-            TLRPC.User user = w47Var.x0;
-            if (user == null && !w47Var.w0) {
-                String str = this.b;
-                w47Var.r0 = str;
-                fg7 fg7Var = this.c;
-                TLObject c2 = fg7Var.c2(str);
-                if (c2 instanceof TLRPC.User) {
-                    w47Var.R((TLRPC.User) c2);
-                    return;
+    public final int compare(Object obj, Object obj2) {
+        u47 u47Var = (u47) obj;
+        u47 u47Var2 = (u47) obj2;
+        boolean K2 = z77.K2(u47Var.a, true);
+        if (K2 == z77.K2(u47Var2.a, true)) {
+            int a = a(u47Var);
+            int a2 = a(u47Var2);
+            if (a <= a2) {
+                if (a >= a2) {
+                    return 0;
                 }
-                TLRPC.TL_contacts_resolveUsername tL_contacts_resolveUsername = new TLRPC.TL_contacts_resolveUsername();
-                tL_contacts_resolveUsername.username = w47Var.r0;
-                w47Var.u0 = ConnectionsManager.getInstance(w47Var.f).sendRequest(tL_contacts_resolveUsername, new mu0((Object) this, str, (Object) fg7Var, (Object) this.d, (byte) 9));
-            } else if (w47Var.w0) {
             } else {
-                w47Var.T(true, user, this.a, "");
+                return -1;
             }
+        } else if (K2) {
+            return -1;
         }
+        return 1;
     }
 }

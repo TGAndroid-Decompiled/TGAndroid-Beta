@@ -1,48 +1,27 @@
 package defpackage;
 
-import j$.util.Objects;
+import java.util.Arrays;
 public final class so5 implements ej7 {
-    public final int a;
+    public final byte[] a;
     public final String b;
     public final String c;
-    public final String d;
-    public final boolean e;
-    public final int f;
 
-    public so5(int i, String str, String str2, String str3, boolean z, int i2) {
-        boolean z2;
-        if (i2 != -1 && i2 <= 0) {
-            z2 = false;
-        } else {
-            z2 = true;
-        }
-        x1f.f(z2);
-        this.a = i;
+    public so5(byte[] bArr, String str, String str2) {
+        this.a = bArr;
         this.b = str;
         this.c = str2;
-        this.d = str3;
-        this.e = z;
-        this.f = i2;
-    }
-
-    public static defpackage.so5 d(java.util.Map r14) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.so5.d(java.util.Map):so5");
     }
 
     @Override
-    public final kq4 a() {
+    public final jq4 a() {
         return null;
     }
 
     @Override
-    public final void b(pw6 pw6Var) {
-        String str = this.c;
+    public final void b(ow6 ow6Var) {
+        String str = this.b;
         if (str != null) {
-            pw6Var.H = str;
-        }
-        String str2 = this.b;
-        if (str2 != null) {
-            pw6Var.F = str2;
+            ow6Var.a = str;
         }
     }
 
@@ -56,41 +35,16 @@ public final class so5 implements ej7 {
             return true;
         }
         if (obj != null && so5.class == obj.getClass()) {
-            so5 so5Var = (so5) obj;
-            if (this.a == so5Var.a && Objects.equals(this.b, so5Var.b) && Objects.equals(this.c, so5Var.c) && Objects.equals(this.d, so5Var.d) && this.e == so5Var.e && this.f == so5Var.f) {
-                return true;
-            }
+            return Arrays.equals(this.a, ((so5) obj).a);
         }
         return false;
     }
 
     public final int hashCode() {
-        int i;
-        int i2;
-        int i3 = (527 + this.a) * 31;
-        int i4 = 0;
-        String str = this.b;
-        if (str != null) {
-            i = str.hashCode();
-        } else {
-            i = 0;
-        }
-        int i5 = (i3 + i) * 31;
-        String str2 = this.c;
-        if (str2 != null) {
-            i2 = str2.hashCode();
-        } else {
-            i2 = 0;
-        }
-        int i6 = (i5 + i2) * 31;
-        String str3 = this.d;
-        if (str3 != null) {
-            i4 = str3.hashCode();
-        }
-        return ((((i6 + i4) * 31) + (this.e ? 1 : 0)) * 31) + this.f;
+        return Arrays.hashCode(this.a);
     }
 
     public final String toString() {
-        return "IcyHeaders: name=\"" + this.c + "\", genre=\"" + this.b + "\", bitrate=" + this.a + ", metadataInterval=" + this.f;
+        return nm9.k(psb.m("ICY: title=\"", this.b, "\", url=\"", this.c, "\", rawMetadata.length=\""), this.a.length, "\"");
     }
 }

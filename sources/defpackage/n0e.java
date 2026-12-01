@@ -1,17 +1,15 @@
 package defpackage;
-public final class n0e implements gv7 {
-    public static final n0e a = new Object();
+public abstract class n0e {
+    public static final h0e a;
+    public static final h0e b;
 
     static {
-        nsb.z(nsb.p(tid.class, nsb.t(nsb.p(tid.class, nsb.t(nsb.p(tid.class, nsb.t(nsb.p(tid.class, nsb.t(nsb.p(tid.class, new mhd(1)), 2)), 3)), 4)), 5)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            hv7 hv7Var = (hv7) obj2;
-            throw null;
+        h0e h0eVar = null;
+        try {
+            h0eVar = (h0e) Class.forName("com.google.protobuf.MapFieldSchemaFull").getDeclaredConstructor(null).newInstance(null);
+        } catch (Exception unused) {
         }
-        throw new ClassCastException();
+        a = h0eVar;
+        b = new Object();
     }
 }

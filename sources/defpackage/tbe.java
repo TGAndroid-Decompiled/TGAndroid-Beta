@@ -1,9 +1,9 @@
 package defpackage;
-public enum tbe implements kye {
-    MODE_UNKNOWN(0),
-    MODE_ACCURATE(1),
-    MODE_FAST(2),
-    MODE_SELFIE(3);
+public enum tbe implements lye {
+    LANDMARK_UNKNOWN(0),
+    LANDMARK_NONE(1),
+    LANDMARK_ALL(2),
+    LANDMARK_CONTOUR(3);
     
     public final byte a;
 

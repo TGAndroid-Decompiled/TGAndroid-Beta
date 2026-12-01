@@ -1,21 +1,47 @@
 package defpackage;
 
-import org.webrtc.NativeLifecycleLock;
-import org.webrtc.RtpReceiver;
-public final class nw9 implements NativeLifecycleLock.NativePointerRunnable, NativeLifecycleLock.NativeDisposer {
-    public final RtpReceiver a;
+import android.view.Surface;
+import java.util.concurrent.CopyOnWriteArrayList;
+import org.telegram.messenger.voip.VideoCapturerDevice;
+import org.webrtc.EglBase;
+import org.webrtc.SurfaceTextureHelper;
+public final class nw9 implements lw9 {
+    public final CopyOnWriteArrayList a = new CopyOnWriteArrayList();
+    public SurfaceTextureHelper b;
+    public Surface c;
 
-    public nw9(RtpReceiver rtpReceiver) {
-        this.a = rtpReceiver;
+    public nw9() {
+        EglBase.Context context;
+        EglBase eglBase = VideoCapturerDevice.getEglBase();
+        if (eglBase != null) {
+            context = eglBase.getEglBaseContext();
+        } else {
+            context = null;
+        }
+        SurfaceTextureHelper create = SurfaceTextureHelper.create("RtmpStreamTexture", context);
+        this.b = create;
+        if (create != null) {
+            this.c = new Surface(this.b.getSurfaceTexture());
+            this.b.startListening(new o01(this, (byte) 1));
+        }
     }
 
     @Override
-    public final void dispose(long j) {
-        RtpReceiver.f(this.a, j);
+    public final void a(int i, int i2) {
+        SurfaceTextureHelper surfaceTextureHelper = this.b;
+        if (surfaceTextureHelper != null) {
+            surfaceTextureHelper.setTextureSize(i, i2);
+            this.b.setFrameRotation(0);
+        }
     }
 
     @Override
-    public final void run(long j) {
-        RtpReceiver.e(this.a, j);
+    public final boolean b() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.nw9.b():boolean");
+    }
+
+    @Override
+    public final Surface getSurface() {
+        return this.c;
     }
 }

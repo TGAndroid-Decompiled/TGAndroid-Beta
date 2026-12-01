@@ -1,31 +1,29 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class zgb extends AnimatorListenerAdapter {
+import android.animation.ValueAnimator;
+public final class zgb implements ValueAnimator.AnimatorUpdateListener {
     public final byte a;
-    public final bhb b;
+    public final chb b;
 
-    public zgb(bhb bhbVar, byte b) {
+    public zgb(chb chbVar, byte b) {
         this.a = b;
-        this.b = bhbVar;
+        this.b = chbVar;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        bhb bhbVar = this.b;
+        chb chbVar = this.b;
         switch (b) {
             case 0:
-                nhb nhbVar = bhbVar.y0;
-                nhbVar.Y = 0.0f;
-                nhbVar.V();
+                ohb ohbVar = chbVar.y0;
+                ohbVar.Y = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                ohbVar.V();
                 return;
             default:
-                nhb nhbVar2 = bhbVar.y0;
-                nhbVar2.X = 0.0f;
-                nhbVar2.a0 = 0.0f;
-                nhbVar2.V();
+                ohb ohbVar2 = chbVar.y0;
+                ohbVar2.X = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                ohbVar2.V();
                 return;
         }
     }

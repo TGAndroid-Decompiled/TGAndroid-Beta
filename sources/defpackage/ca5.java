@@ -1,17 +1,17 @@
 package defpackage;
-public final class ca5 extends fd3 {
-    public final jc5 F;
+
+import androidx.recyclerview.widget.RecyclerView;
+public final class ca5 extends pc9 {
+    public final jc5 a;
 
     public ca5(jc5 jc5Var) {
-        this.F = jc5Var;
+        this.a = jc5Var;
     }
 
     @Override
-    public final void P(yc9 yc9Var) {
-        jc5 jc5Var = this.F;
-        jc5Var.F1.invalidate();
-        jc5Var.P3.invalidate();
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        jc5 jc5Var = this.a;
         jc5Var.b.invalidate();
-        jc5Var.A1();
+        jc5Var.P3.invalidate();
     }
 }

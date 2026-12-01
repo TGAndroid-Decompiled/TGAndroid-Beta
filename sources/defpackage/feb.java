@@ -1,114 +1,120 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.view.MotionEvent;
 import android.view.View;
-import android.widget.FrameLayout;
-import org.telegram.messenger.Utilities;
-public final class feb extends FrameLayout {
-    public final lm a;
-    public float b;
-    private final Path c;
-    public final yeb d;
+import android.widget.TextView;
+import androidx.recyclerview.widget.RecyclerView;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+public final class feb extends yx0 implements kr7 {
+    public final int h1;
+    public ArrayList i1;
+    public final TLRPC.InputPeer j1;
+    public final ub9 k1;
+    public final eeb l1;
+    public final TextView m1;
 
-    public feb(yeb yebVar, Context context) {
-        super(context);
-        this.d = yebVar;
-        this.a = new lm(250L, this, q53.h);
-        this.c = new Path();
-    }
-
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        float f;
-        float f2;
-        float paddingTop;
-        float y;
-        yeb yebVar = this.d;
-        View[] viewPages = yebVar.h1.getViewPages();
-        float f3 = 0.0f;
-        this.b = 0.0f;
-        int i = 0;
-        while (i < viewPages.length) {
-            View view = viewPages[i];
-            if (view != null) {
-                teb tebVar = (teb) view;
-                float i2 = Utilities.i(1.0f - Math.abs(tebVar.getTranslationX() / tebVar.getMeasuredWidth()), 1.0f, f3);
-                float f4 = this.b;
-                tb9 tb9Var = tebVar.f;
-                FrameLayout frameLayout = tebVar.e;
-                b86 b86Var = tebVar.h;
-                if (!b86Var.t && tebVar.a != 0) {
-                    f2 = f3;
-                } else {
-                    f2 = gl.q.y;
+    public feb(Context context, final int i, boolean z, TLRPC.InputPeer inputPeer, final vhc vhcVar, final atb atbVar) {
+        super(1, atbVar, context, false);
+        int i2;
+        G();
+        fg7.s1(i).O1().T();
+        this.h1 = i;
+        this.i1 = fg7.s1(i).O1().T;
+        this.j1 = inputPeer;
+        this.b = new ceb(this, context, atbVar);
+        ub9 ub9Var = new ub9(context, atbVar);
+        this.k1 = ub9Var;
+        int i3 = this.s0;
+        ub9Var.setPadding(i3, 0, i3, 0);
+        eeb eebVar = new eeb(this);
+        this.l1 = eebVar;
+        ub9Var.setAdapter(eebVar);
+        ub9Var.setLayoutManager(new a86());
+        this.b.addView(ub9Var, vxe.e(-1, -1, 119));
+        ub9Var.setOnItemClickListener(new ib9() {
+            @Override
+            public final void c(int i4, View view) {
+                if (i4 <= 1) {
+                    return;
                 }
-                for (int i3 = 0; i3 < tb9Var.getChildCount(); i3++) {
-                    View childAt = tb9Var.getChildAt(i3);
-                    if (b86Var.t) {
-                        float y2 = childAt.getY() + frameLayout.getPaddingTop();
-                        float alpha = childAt.getAlpha();
-                        if (y2 < f2) {
-                            f2 = gl.S1(f2, y2, alpha);
-                        }
-                    } else if (tebVar.a == 0) {
-                        if (!(childAt instanceof seb)) {
-                            f2 = Math.min(childAt.getY() + frameLayout.getPaddingTop(), f2);
-                        }
-                    } else {
-                        if ((childAt.getTag() instanceof Integer) && ((Integer) childAt.getTag()).intValue() == 33) {
-                            paddingTop = childAt.getBottom() + frameLayout.getPaddingTop();
-                            y = childAt.getTranslationY();
-                        } else if ((childAt.getTag() instanceof Integer) && ((Integer) childAt.getTag()).intValue() == 35) {
-                            paddingTop = frameLayout.getPaddingTop();
-                            y = childAt.getY();
-                        }
-                        f2 = y + paddingTop;
-                        break;
-                    }
+                feb febVar = feb.this;
+                TLRPC.InputPeer inputPeer2 = (TLRPC.InputPeer) febVar.i1.get(i4 - 2);
+                int i5 = (inputPeer2.channel_id > 0L ? 1 : (inputPeer2.channel_id == 0L ? 0 : -1));
+                vhc vhcVar2 = vhcVar;
+                if (i5 == 0 && inputPeer2.chat_id == 0) {
+                    vhcVar2.a(inputPeer2);
+                    febVar.dismiss();
+                    return;
                 }
-                this.b = (f2 * i2) + f4;
-                if (tebVar.getVisibility() == 0) {
-                    tebVar.k();
-                }
+                Context context2 = febVar.getContext();
+                atb atbVar2 = atbVar;
+                hd hdVar = new hd(3, atbVar2, context2);
+                hdVar.q(200L);
+                fg7.s1(i).O1().j(bh3.m(inputPeer2), new mq7(hdVar, vhcVar2, inputPeer2, (byte) 13), true, atbVar2);
+                febVar.dismiss();
             }
-            i++;
-            f3 = 0.0f;
-        }
-        if (this.b <= gl.m) {
-            f = 1.0f;
+        });
+        ub9Var.setOnScrollListener(new deb(this));
+        TextView textView = new TextView(getContext());
+        this.m1 = textView;
+        cub.X(textView, etb.G6, atbVar);
+        textView.setTextSize(1, 20.0f);
+        textView.setPadding(gl.M(22.0f) + this.s0, gl.M(2.0f), gl.M(22.0f) + this.s0, gl.M(14.0f));
+        cub.h(etb.h5, atbVar, textView);
+        textView.setTypeface(gl.o());
+        if (z) {
+            i2 = 2131744161;
         } else {
-            f = 0.0f;
+            i2 = 2131744162;
         }
-        float e = this.a.e(false, f);
-        float max = Math.max(gl.m, this.b) - (gl.m * e);
-        this.b = max;
-        RectF rectF = gl.P;
-        rectF.set(yebVar.s0, max, getWidth() - yebVar.s0, gl.M(8.0f) + getHeight());
-        float V1 = gl.V1(e, gl.M(14.0f), 0);
-        canvas.drawRoundRect(rectF, V1, V1, yebVar.H1);
-        canvas.save();
-        this.c.rewind();
-        this.c.addRoundRect(rectF, V1, V1, Path.Direction.CW);
-        canvas.clipPath(this.c);
-        super.dispatchDraw(canvas);
-        canvas.restore();
+        textView.setText(ue6.M0(i2, null));
+        this.b.addView(textView, vxe.c(-2.0f, -1));
     }
 
     @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        if (motionEvent.getAction() == 0 && motionEvent.getY() < this.b) {
-            this.d.dismiss();
+    public final boolean A() {
+        if (y0() > ((int) (gl.q.y * 0.5f))) {
             return true;
         }
-        return super.dispatchTouchEvent(motionEvent);
+        return false;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i2), 1073741824));
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        if (i == or7.d3) {
+            this.i1 = fg7.s1(this.h1).O1().T;
+            this.l1.f();
+        }
+    }
+
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        or7.f(this.h1).b(this, or7.d3);
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        or7.f(this.h1).n(this, or7.d3);
+    }
+
+    public final float y0() {
+        int S;
+        float measuredHeight = this.b.getMeasuredHeight();
+        int i = 0;
+        while (true) {
+            ub9 ub9Var = this.k1;
+            if (i < ub9Var.getChildCount()) {
+                View childAt = ub9Var.getChildAt(i);
+                if (childAt != null && (S = RecyclerView.S(childAt)) != -1 && S > 0) {
+                    measuredHeight = Math.min(gl.S1(measuredHeight, childAt.getY(), childAt.getAlpha()), measuredHeight);
+                }
+                i++;
+            } else {
+                return measuredHeight;
+            }
+        }
     }
 }

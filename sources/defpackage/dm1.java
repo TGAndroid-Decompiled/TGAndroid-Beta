@@ -6,7 +6,7 @@ import android.graphics.Matrix;
 import android.graphics.Paint;
 import android.graphics.Shader;
 import org.telegram.tgnet.TLRPC;
-public final class dm1 implements lhc {
+public final class dm1 implements ohc {
     public final byte a;
     public final ov1 b;
 
@@ -23,9 +23,9 @@ public final class dm1 implements lhc {
         switch (b) {
             case 0:
                 Bitmap bitmap = (Bitmap) obj;
-                d25 d25Var = ov1Var.R8;
-                d25Var.a((Bitmap) obj2);
-                fl0.d(d25Var, ov1Var.fragmentView);
+                c25 c25Var = ov1Var.R8;
+                c25Var.a((Bitmap) obj2);
+                fl0.d(c25Var, ov1Var.fragmentView);
                 ov1Var.S8.d();
                 return;
             case 1:
@@ -38,9 +38,9 @@ public final class dm1 implements lhc {
                 ov1Var.U8 = bitmapShader;
                 paint.setShader(bitmapShader);
                 ov1Var.W8 = new Matrix();
-                d25 d25Var2 = ov1Var.R8;
-                d25Var2.a((Bitmap) obj2);
-                fl0.d(d25Var2, ov1Var.fragmentView);
+                c25 c25Var2 = ov1Var.R8;
+                c25Var2.a((Bitmap) obj2);
+                fl0.d(c25Var2, ov1Var.fragmentView);
                 ov1Var.S8.d();
                 return;
             case 2:
@@ -57,20 +57,20 @@ public final class dm1 implements lhc {
                     Y = p31.Y();
                 }
                 if (bool.booleanValue()) {
-                    Y.I(2131623990, ve6.M0(2131747842, null), ve6.M0(2131747843, null)).j();
+                    Y.I(2131623990, ue6.M0(2131747840, null), ue6.M0(2131747841, null)).j();
                 } else {
                     Y.Z(tL_error).j();
                 }
                 if (z) {
-                    ov1Var.xd(true);
+                    ov1Var.yd(true);
                     return;
                 }
                 return;
             case 3:
-                ov1Var.y8((Integer) obj, (Boolean) obj2);
+                ov1Var.z8((Integer) obj, (Boolean) obj2);
                 return;
             default:
-                ov1Var.z8((Long) obj, (Boolean) obj2);
+                ov1Var.A8((Long) obj, (Boolean) obj2);
                 return;
         }
     }

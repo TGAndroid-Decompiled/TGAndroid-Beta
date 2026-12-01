@@ -41,7 +41,7 @@ public final class gi3 implements View.OnLongClickListener {
                         z4 = false;
                     }
                 }
-                if (yk3Var.y3() && yk3Var.F2()) {
+                if (yk3Var.z3() && yk3Var.G2()) {
                     z = true;
                 } else {
                     z = false;
@@ -54,7 +54,7 @@ public final class gi3 implements View.OnLongClickListener {
                         if (i4 < size) {
                             Object obj = arrayList2.get(i4);
                             i4++;
-                            if (((sr6) obj).b()) {
+                            if (((rr6) obj).b()) {
                                 z = false;
                             }
                         }
@@ -66,32 +66,32 @@ public final class gi3 implements View.OnLongClickListener {
                 } else {
                     z2 = false;
                 }
-                ix5 K = ix5.K(yk3Var, view);
+                hx5 K = hx5.K(yk3Var, view);
                 if (z2) {
-                    i = 2131745355;
+                    i = 2131745353;
                 } else {
-                    i = 2131745356;
+                    i = 2131745354;
                 }
-                K.l(2131232367, ve6.M0(i, null), new wh3(yk3Var, (byte) 22), z);
-                K.b(2131231515, ve6.M0(2131745303, null), new wh3(yk3Var, (byte) 23), false);
+                K.l(2131232367, ue6.M0(i, null), new wh3(yk3Var, (byte) 22), z);
+                K.b(2131231515, ue6.M0(2131745301, null), new wh3(yk3Var, (byte) 23), false);
                 if (z3) {
-                    i2 = 2131745234;
+                    i2 = 2131745232;
                 } else {
-                    i2 = 2131745579;
+                    i2 = 2131745577;
                 }
-                K.l(2131232085, ve6.M0(i2, null), new agc((byte) 15, yk3Var, z3), z4);
+                K.l(2131232085, ue6.M0(i2, null), new cgc((byte) 15, yk3Var, z3), z4);
                 K.c0();
                 return true;
             case 1:
                 yk3 yk3Var2 = this.b;
-                yk3Var2.J4(yk3Var2.K2, 104, true, true, null);
+                yk3Var2.K4(yk3Var2.K2, 104, true, true, null);
                 return true;
             case 2:
-                yk3Var.D4(view);
+                yk3Var.E4(view);
                 return true;
             default:
                 yk3Var.getContactsController().B();
-                yk3Var.e5();
+                yk3Var.f5();
                 return true;
         }
     }

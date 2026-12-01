@@ -1,6 +1,17 @@
 package defpackage;
-public interface m4f {
-    boolean zza(Class cls);
+public final class m4f implements hv7 {
+    public static final m4f a = new Object();
 
-    a7f zzb(Class cls);
+    static {
+        psb.z(psb.q(rsd.class, psb.u(psb.q(rsd.class, psb.u(psb.q(rsd.class, psb.u(psb.q(rsd.class, psb.u(psb.q(rsd.class, new lqd(1)), 2)), 3)), 4)), 5)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            iv7 iv7Var = (iv7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
+    }
 }

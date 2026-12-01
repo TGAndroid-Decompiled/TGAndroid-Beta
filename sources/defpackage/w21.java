@@ -18,7 +18,7 @@ public final class w21 extends GestureDetector.SimpleOnGestureListener {
         if (x11Var.s) {
             return false;
         }
-        um4 um4Var = l21.IN_OUT_OFFSET_Y;
+        tm4 tm4Var = l21.IN_OUT_OFFSET_Y;
         l21 l21Var = this.a;
         x11Var.w = l21Var.c(true);
         x11Var.x = l21Var.c(false);
@@ -40,9 +40,9 @@ public final class w21 extends GestureDetector.SimpleOnGestureListener {
         }
         float signum = Math.signum(f);
         l21 l21Var = this.a;
-        tua tuaVar = new tua(l21Var, tua.o, signum * l21Var.getWidth() * 2.0f);
+        uua uuaVar = new uua(l21Var, uua.o, signum * l21Var.getWidth() * 2.0f);
         if (!z) {
-            tuaVar.a(new yt3(this) {
+            uuaVar.a(new xt3(this) {
                 public final w21 b;
 
                 {
@@ -50,7 +50,7 @@ public final class w21 extends GestureDetector.SimpleOnGestureListener {
                 }
 
                 @Override
-                public final void a(tua tuaVar2, boolean z2, float f3, float f4) {
+                public final void a(uua uuaVar2, boolean z2, float f3, float f4) {
                     byte b = r2;
                     w21 w21Var = this.b;
                     switch (b) {
@@ -63,15 +63,15 @@ public final class w21 extends GestureDetector.SimpleOnGestureListener {
                     }
                 }
             });
-            tuaVar.b(new s10(l21Var, (byte) 2));
+            uuaVar.b(new s10(l21Var, (byte) 2));
         }
-        tuaVar.m.a(1.0f);
-        tuaVar.m.b(100.0f);
-        tuaVar.a = f;
-        tuaVar.h();
+        uuaVar.m.a(1.0f);
+        uuaVar.m.b(100.0f);
+        uuaVar.a = f;
+        uuaVar.h();
         if (z) {
-            tua tuaVar2 = new tua((Object) l21Var, (um4) tua.v, 0.0f);
-            tuaVar2.a(new yt3(this) {
+            uua uuaVar2 = new uua((Object) l21Var, (tm4) uua.v, 0.0f);
+            uuaVar2.a(new xt3(this) {
                 public final w21 b;
 
                 {
@@ -79,7 +79,7 @@ public final class w21 extends GestureDetector.SimpleOnGestureListener {
                 }
 
                 @Override
-                public final void a(tua tuaVar22, boolean z2, float f3, float f4) {
+                public final void a(uua uuaVar22, boolean z2, float f3, float f4) {
                     byte b = r2;
                     w21 w21Var = this.b;
                     switch (b) {
@@ -92,11 +92,11 @@ public final class w21 extends GestureDetector.SimpleOnGestureListener {
                     }
                 }
             });
-            tuaVar2.b(new Object());
-            tuaVar.m.a(1.0f);
-            tuaVar.m.b(10.0f);
-            tuaVar.a = f;
-            tuaVar2.h();
+            uuaVar2.b(new Object());
+            uuaVar.m.a(1.0f);
+            uuaVar.m.b(10.0f);
+            uuaVar.a = f;
+            uuaVar2.h();
         }
         x11Var.s = true;
         return true;

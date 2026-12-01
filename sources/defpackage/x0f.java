@@ -1,37 +1,17 @@
 package defpackage;
-public final class x0f extends lce {
-    private static final x0f zzb;
-    private int zzd;
-    private int zze;
+public final class x0f implements hv7 {
+    public static final x0f a = new Object();
 
     static {
-        ?? lceVar = new lce();
-        zzb = lceVar;
-        lce.k(x0f.class, lceVar);
-    }
-
-    public static x0f n() {
-        return zzb;
+        psb.z(psb.q(rsd.class, psb.u(psb.q(rsd.class, psb.u(psb.q(rsd.class, new lqd(1)), 2)), 3)));
     }
 
     @Override
-    public final Object d(int i) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 == 5) {
-                            return zzb;
-                        }
-                        throw null;
-                    }
-                    return new nae(zzb);
-                }
-                return new lce();
-            }
-            return new dle(zzb, "\u0004\u0001\u0000\u0001\u0001\u0001\u0001\u0000\u0000\u0000\u0001᠌\u0000", new Object[]{"zzd", "zze", g1e.i});
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            iv7 iv7Var = (iv7) obj2;
+            throw null;
         }
-        return (byte) 1;
+        throw new ClassCastException();
     }
 }

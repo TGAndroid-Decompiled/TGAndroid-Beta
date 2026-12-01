@@ -21,19 +21,19 @@ public final class wl1 implements Runnable {
         int i2;
         int i3;
         yc2 yc2Var;
-        a87 messageObject;
+        z77 messageObject;
         byte b = this.a;
         boolean z = this.c;
         ov1 ov1Var = this.b;
         switch (b) {
             case 0:
                 ov1Var.e = ov1Var.getMessagesController().M0(Long.valueOf(ov1Var.e.id));
-                if (ov1Var.X7()) {
+                if (ov1Var.Y7()) {
                     TLRPC.Chat chat = ov1Var.e;
                     if (chat.in_news || !ae2.r0(chat)) {
                         ov1Var.ub = false;
                         if (z && !ov1Var.e.in_news) {
-                            ov1Var.O4(true, false, true);
+                            ov1Var.P4(true, false, true);
                             return;
                         }
                         if (ov1Var.e.in_news) {
@@ -41,10 +41,10 @@ public final class wl1 implements Runnable {
                         } else {
                             i = 2131752490;
                         }
-                        ov1Var.Xb(i);
+                        ov1Var.Yb(i);
                     }
                 }
-                ov1Var.Nc(false);
+                ov1Var.Oc(false);
                 return;
             case 1:
                 if (z) {
@@ -56,13 +56,13 @@ public final class wl1 implements Runnable {
                 return;
             case 2:
                 ov1Var.getNotificationsController().G(ov1Var.l6, 0L, !z ? 1 : 0);
-                ov1Var.Nc(false);
+                ov1Var.Oc(false);
                 if (z) {
                     i2 = 2131752302;
                 } else {
                     i2 = 2131752380;
                 }
-                ov1Var.Xb(i2);
+                ov1Var.Yb(i2);
                 return;
             case 3:
                 ov1Var.getMessagesController().b(!z ? 1 : 0, 0, ov1Var.l6);
@@ -71,7 +71,7 @@ public final class wl1 implements Runnable {
                 } else {
                     i3 = 2131752425;
                 }
-                ov1Var.Xb(i3);
+                ov1Var.Yb(i3);
                 return;
             case 4:
                 jr1 jr1Var = ov1Var.A0;
@@ -87,7 +87,7 @@ public final class wl1 implements Runnable {
                 ov1Var.V3 = null;
                 return;
             default:
-                ov1Var.ed(0, z);
+                ov1Var.fd(0, z);
                 return;
         }
     }

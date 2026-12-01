@@ -1,12 +1,17 @@
 package defpackage;
+public final class iue implements hv7 {
+    public static final iue a = new Object();
 
-import android.content.SharedPreferences;
-public abstract class iue {
-    public static void a() {
-        SharedPreferences.Editor edit = fg7.e1().edit();
-        for (nj5 nj5Var : nj5.values()) {
-            edit.remove(nj5Var.a);
+    static {
+        psb.z(psb.q(rsd.class, psb.u(psb.q(rsd.class, new lqd(1)), 2)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            iv7 iv7Var = (iv7) obj2;
+            throw null;
         }
-        edit.apply();
+        throw new ClassCastException();
     }
 }

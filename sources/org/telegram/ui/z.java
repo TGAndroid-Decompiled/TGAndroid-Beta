@@ -23,7 +23,7 @@ public final class z extends FrameLayout {
         super.dispatchDraw(canvas);
         ov1 ov1Var = this.a.k4;
         if (ov1Var != null) {
-            ov1Var.h6();
+            ov1Var.i6();
             UndoView undoView = ov1Var.N3;
             if (undoView != null && undoView.getVisibility() == 0) {
                 canvas.save();
@@ -139,7 +139,7 @@ public final class z extends FrameLayout {
             }
             CheckBox checkBox = photoViewer.O0;
             if (checkBox != null) {
-                checkBox.post(new a78(this, (byte) 22));
+                checkBox.post(new f58(this, (byte) 25));
             }
         }
         if (photoViewer.T5) {

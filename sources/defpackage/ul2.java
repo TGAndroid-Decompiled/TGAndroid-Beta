@@ -21,7 +21,7 @@ public abstract class ul2 {
             c2 = 'L';
         }
         Object[] objArr = {str, valueOf, valueOf2, Character.valueOf(c2), Integer.valueOf(i4)};
-        String str2 = jhc.a;
+        String str2 = mhc.a;
         StringBuilder sb = new StringBuilder(String.format(Locale.US, "hvc1.%s%d.%X.%c%d", objArr));
         int length = iArr.length;
         while (length > 0 && iArr[length - 1] == 0) {
@@ -33,13 +33,13 @@ public abstract class ul2 {
         return sb.toString();
     }
 
-    public static Pair b(kq4 kq4Var) {
+    public static Pair b(jq4 jq4Var) {
         boolean z;
-        tl2 d2 = d(kq4Var);
+        tl2 d2 = d(jq4Var);
         if (d2 != null && (z = d2.c)) {
-            x1f.p(z);
+            y1f.p(z);
             Integer valueOf = Integer.valueOf(d2.a);
-            x1f.p(z);
+            y1f.p(z);
             return new Pair(valueOf, Integer.valueOf(d2.b));
         }
         return null;
@@ -49,13 +49,13 @@ public abstract class ul2 {
         throw new UnsupportedOperationException("Method not decompiled: defpackage.ul2.c(java.lang.String, java.lang.String[], en2):tl2");
     }
 
-    public static defpackage.tl2 d(defpackage.kq4 r33) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ul2.d(kq4):tl2");
+    public static defpackage.tl2 d(defpackage.jq4 r33) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ul2.d(jq4):tl2");
     }
 
-    public static boolean e(kq4 kq4Var) {
-        if (Objects.equals(kq4Var.t, "application/x-itut-t35")) {
-            for (byte[] bArr : kq4Var.w) {
+    public static boolean e(jq4 jq4Var) {
+        if (Objects.equals(jq4Var.t, "application/x-itut-t35")) {
+            for (byte[] bArr : jq4Var.w) {
                 int length = bArr.length;
                 byte[] bArr2 = d;
                 if (length >= bArr2.length) {

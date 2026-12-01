@@ -1,19 +1,43 @@
 package defpackage;
 
-import java.util.Comparator;
-public final class jc6 implements Comparator {
-    public final byte a;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.widget.LinearLayout;
+public final class jc6 extends LinearLayout {
+    public x4b a;
+    Path b;
+    public final nc6 c;
 
-    public jc6(byte b) {
-        this.a = b;
+    public jc6(nc6 nc6Var, Context context) {
+        super(context);
+        this.c = nc6Var;
+        this.b = new Path();
     }
 
     @Override
-    public final int compare(java.lang.Object r8, java.lang.Object r9) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.jc6.compare(java.lang.Object, java.lang.Object):int");
-    }
-
-    public jc6(fg7 fg7Var, byte b) {
-        this.a = b;
+    public final void dispatchDraw(Canvas canvas) {
+        if (this.c.a) {
+            this.b.rewind();
+            RectF rectF = gl.P;
+            rectF.set(0.0f, 0.0f, getWidth(), getHeight());
+            this.b.addRoundRect(rectF, gl.M(13.0f), gl.M(13.0f), Path.Direction.CW);
+            canvas.save();
+            canvas.clipPath(this.b);
+            x4b x4bVar = this.a;
+            if (x4bVar == null) {
+                x4bVar = new x4b(1, 250);
+                this.a = x4bVar;
+            }
+            x4bVar.f(0, 0, getWidth(), getHeight());
+            x4b x4bVar2 = this.a;
+            x4bVar2.h = 30.0f;
+            x4bVar2.d();
+            this.a.b(canvas, -1, 0.85f);
+            invalidate();
+            canvas.restore();
+        }
+        super.dispatchDraw(canvas);
     }
 }

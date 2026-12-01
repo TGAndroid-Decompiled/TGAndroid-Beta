@@ -2,7 +2,7 @@ package defpackage;
 
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-public final class nj4 extends soe {
+public final class nj4 extends toe {
     public final sj4 a;
 
     public nj4(sj4 sj4Var) {

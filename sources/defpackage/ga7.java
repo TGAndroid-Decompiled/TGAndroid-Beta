@@ -2,78 +2,116 @@ package defpackage;
 
 import android.content.Context;
 import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.tl.TL_stats;
-import org.telegram.ui.ActionBar.e;
-public final class ga7 extends f6b {
-    public final ha7 w;
+import android.view.ViewGroup;
+import org.telegram.tgnet.TLObject;
+public final class ga7 extends tb9 {
+    public final Context c;
+    public final ia7 d;
 
-    public ga7(ha7 ha7Var, Context context, int i, yf0 yf0Var, ysb ysbVar) {
-        super(context, i, yf0Var, ysbVar);
-        this.w = ha7Var;
+    public ga7(ia7 ia7Var, Context context) {
+        this.d = ia7Var;
+        this.c = context;
     }
 
     @Override
-    public final void c() {
-        int i;
+    public final void A(zc9 zc9Var) {
+        View view = zc9Var.a;
+        if (view instanceof rm6) {
+            ((rm6) view).a();
+        }
+    }
+
+    @Override
+    public final boolean D(zc9 zc9Var) {
+        if (zc9Var.f == 0) {
+            return ((rm6) zc9Var.a).getCurrentObject() instanceof TLObject;
+        }
+        return false;
+    }
+
+    @Override
+    public final int b() {
+        return this.d.R;
+    }
+
+    @Override
+    public final int d(int i) {
+        ia7 ia7Var = this.d;
+        if (ia7Var.S.contains(Integer.valueOf(i))) {
+            return 1;
+        }
+        if (i != ia7Var.I && i != ia7Var.P) {
+            if (i == ia7Var.L) {
+                return 3;
+            }
+            if (i == ia7Var.M) {
+                return 4;
+            }
+            if (i == ia7Var.O) {
+                return 5;
+            }
+            if (i == ia7Var.Q) {
+                return 6;
+            }
+            if (i == ia7Var.N) {
+                return 7;
+            }
+            return 0;
+        }
+        return 2;
+    }
+
+    @Override
+    public final void t(defpackage.zc9 r14, int r15) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ga7.t(zc9, int):void");
+    }
+
+    @Override
+    public final zc9 x(ViewGroup viewGroup, int i) {
+        View view;
         int i2;
-        int i3;
-        ja7 ja7Var = this.w.d;
-        if (this.r.c <= 0) {
-            performClick();
-            zf0 zf0Var = this.b;
-            if (zf0Var.u0.H) {
-                long selectedDate = zf0Var.getSelectedDate();
-                h6b h6bVar = this.r;
-                if (this.s == 4) {
-                    h6bVar.e = new gva(h6bVar.d, selectedDate);
-                    g(false);
-                } else if (h6bVar.g == null) {
+        ia7 ia7Var = this.d;
+        if (i != 0) {
+            Context context = this.c;
+            if (i != 1) {
+                if (i != 2) {
+                    if (i != 4) {
+                        if (i != 5) {
+                            if (i != 6) {
+                                if (i != 7) {
+                                    view = new zd6(context, gl.M(40.0f), gl.M(120.0f));
+                                }
+                            } else {
+                                view = new b44(context, 16);
+                                view.setLayoutParams(new lc9(-1, 16));
+                            }
+                        } else {
+                            view = new ha7(ia7Var, context);
+                            view.setLayoutParams(new lc9(-1, -2));
+                        }
+                    }
+                    if (i == 4) {
+                        i2 = 1;
+                    } else {
+                        i2 = 2;
+                    }
+                    yf0 yf0Var = new yf0(ia7Var.getResourceProvider());
+                    ia7Var.d0 = yf0Var;
+                    view = new fa7(this, this.c, i2, yf0Var, ia7Var.getResourceProvider());
                 } else {
-                    f();
-                    String str = this.r.g + "_" + selectedDate;
-                    cl1 cl1Var = (cl1) ja7Var.w.i(str);
-                    if (cl1Var != null) {
-                        this.r.e = cl1Var;
-                        g(false);
-                        return;
-                    }
-                    TL_stats.TL_loadAsyncGraph tL_loadAsyncGraph = new TL_stats.TL_loadAsyncGraph();
-                    tL_loadAsyncGraph.token = this.r.g;
-                    if (selectedDate != 0) {
-                        tL_loadAsyncGraph.x = selectedDate;
-                        tL_loadAsyncGraph.flags |= 1;
-                    }
-                    ?? obj = new Object();
-                    ja7Var.x = obj;
-                    ja7Var.f.getClass();
-                    obj.a = RecyclerView.S(this);
-                    zf0Var.u0.d(true, false);
-                    i = ((e) ja7Var).currentAccount;
-                    int sendRequest = ConnectionsManager.getInstance(i).sendRequest(tL_loadAsyncGraph, new l95(this, str, obj, (byte) 15), null, null, 0, ja7Var.a.stats_dc, 1, true);
-                    i2 = ((e) ja7Var).currentAccount;
-                    ConnectionsManager connectionsManager = ConnectionsManager.getInstance(i2);
-                    i3 = ((e) ja7Var).classGuid;
-                    connectionsManager.bindRequestToGuid(sendRequest, i3);
+                    li5 li5Var = new li5(this.c, etb.G6, 16, 11, false, ia7Var.getResourceProvider());
+                    li5Var.setHeight(43);
+                    view = li5Var;
                 }
+            } else {
+                ia7Var.getResourceProvider();
+                view = new pha(context, (nm9) null);
             }
+        } else {
+            rm6 rm6Var = new rm6(this.c, 6, 2, false, ia7Var.getResourceProvider());
+            rm6Var.setDividerColor(etb.d7);
+            view = rm6Var;
         }
-    }
-
-    @Override
-    public final void f() {
-        ja7 ja7Var = this.w.d;
-        u6b u6bVar = ja7Var.x;
-        if (u6bVar != null) {
-            u6bVar.b = true;
-        }
-        int childCount = ja7Var.f.getChildCount();
-        for (int i = 0; i < childCount; i++) {
-            View childAt = ja7Var.f.getChildAt(i);
-            if (childAt instanceof f6b) {
-                ((f6b) childAt).b.u0.d(false, true);
-            }
-        }
+        return new zc9(view);
     }
 }

@@ -1,46 +1,19 @@
 package defpackage;
-public final class s75 implements Runnable {
-    public final byte a;
-    public final boolean[] b;
-    public final u75 c;
-    public final fo7 d;
 
-    public s75(boolean[] zArr, u75 u75Var, fo7 fo7Var, byte b) {
-        this.a = b;
-        this.b = zArr;
-        this.c = u75Var;
-        this.d = fo7Var;
-    }
+import org.telegram.tgnet.tl.TL_wallet;
+public final class s75 {
+    public final String a;
+    public final String b;
+    public final String c;
+    public final String d;
+    public TL_wallet.tonConnectSession e;
+    public boolean f;
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        fo7 fo7Var = this.d;
-        u75 u75Var = this.c;
-        boolean[] zArr = this.b;
-        switch (b) {
-            case 0:
-                if (!zArr[0]) {
-                    if (u75Var.m) {
-                        gl.e3(this, 1000L);
-                        return;
-                    } else {
-                        fo7Var.dismiss();
-                        return;
-                    }
-                }
-                return;
-            default:
-                if (!zArr[0]) {
-                    if (u75Var.m) {
-                        gl.e3(this, 1000L);
-                        return;
-                    } else {
-                        fo7Var.dismiss();
-                        return;
-                    }
-                }
-                return;
-        }
+    public s75(TL_wallet.tonConnectSession tonconnectsession, String str, String str2, String str3, String str4) {
+        this.e = tonconnectsession;
+        this.a = str;
+        this.b = str2;
+        this.c = str3;
+        this.d = str4;
     }
 }

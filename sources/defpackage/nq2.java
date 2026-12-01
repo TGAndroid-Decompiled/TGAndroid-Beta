@@ -19,7 +19,7 @@ public final class nq2 extends n3 {
         int i = this.c;
         Object obj = this.b;
         oq2 oq2Var = this.d;
-        if (i != -1 && i < oq2Var.size() && p0f.a(obj, oq2Var.g(this.c))) {
+        if (i != -1 && i < oq2Var.size() && q0f.a(obj, oq2Var.g(this.c))) {
             return;
         }
         Object obj2 = oq2.w;

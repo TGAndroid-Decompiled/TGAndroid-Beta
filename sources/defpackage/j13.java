@@ -25,12 +25,12 @@ public final class j13 {
     public static final i13 h = new i13((byte) 0);
     public static final wz2 i = new wz2((byte) 3);
     public final AtomicInteger a = new AtomicInteger(0);
-    public final ef4 b;
+    public final df4 b;
     public final uc1 c;
     public final xz2 d;
 
-    public j13(ef4 ef4Var, uc1 uc1Var, xz2 xz2Var) {
-        this.b = ef4Var;
+    public j13(df4 df4Var, uc1 uc1Var, xz2 xz2Var) {
+        this.b = df4Var;
         this.c = uc1Var;
         this.d = xz2Var;
     }
@@ -92,24 +92,24 @@ public final class j13 {
 
     public final ArrayList c() {
         ArrayList arrayList = new ArrayList();
-        ef4 ef4Var = this.b;
-        arrayList.addAll(ef4.g(((File) ef4Var.f).listFiles()));
-        arrayList.addAll(ef4.g(((File) ef4Var.h).listFiles()));
+        df4 df4Var = this.b;
+        arrayList.addAll(df4.g(((File) df4Var.f).listFiles()));
+        arrayList.addAll(df4.g(((File) df4Var.h).listFiles()));
         i13 i13Var = h;
         Collections.sort(arrayList, i13Var);
-        List g2 = ef4.g(((File) ef4Var.e).listFiles());
+        List g2 = df4.g(((File) df4Var.e).listFiles());
         Collections.sort(g2, i13Var);
         arrayList.addAll(g2);
         return arrayList;
     }
 
     public final NavigableSet d() {
-        return new TreeSet(ef4.g(((File) this.b.d).list())).descendingSet();
+        return new TreeSet(df4.g(((File) this.b.d).list())).descendingSet();
     }
 
     public final void e(b13 b13Var, String str, boolean z) {
         String str2;
-        ef4 ef4Var = this.b;
+        df4 df4Var = this.b;
         int i2 = this.c.c().a.a;
         g.getClass();
         String N = h13.a.N(b13Var);
@@ -120,19 +120,19 @@ public final class j13 {
             str2 = "";
         }
         try {
-            g(ef4Var.b(str, sw6.o("event", format, str2)), N);
+            g(df4Var.b(str, rw6.o("event", format, str2)), N);
         } catch (IOException e2) {
             Log.w("FirebaseCrashlytics", "Could not persist event for session " + str, e2);
         }
         wz2 wz2Var = new wz2((byte) 4);
-        File file = new File((File) ef4Var.d, str);
+        File file = new File((File) df4Var.d, str);
         file.mkdirs();
-        List<File> g2 = ef4.g(file.listFiles(wz2Var));
+        List<File> g2 = df4.g(file.listFiles(wz2Var));
         Collections.sort(g2, new i13((byte) 1));
         int size = g2.size();
         for (File file2 : g2) {
             if (size > i2) {
-                ef4.f(file2);
+                df4.f(file2);
                 size--;
             } else {
                 return;

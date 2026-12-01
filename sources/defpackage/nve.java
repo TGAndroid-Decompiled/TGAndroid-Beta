@@ -1,17 +1,18 @@
 package defpackage;
-public final class nve implements gv7 {
-    public static final nve a = new Object();
 
-    static {
-        nsb.z(nsb.q(qsd.class, nsb.u(nsb.q(qsd.class, new kqd(1)), 2)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
+import java.util.ArrayList;
+public abstract class nve {
+    public static final Object a(Object obj, Object obj2) {
         if (obj == null) {
-            hv7 hv7Var = (hv7) obj2;
-            throw null;
+            return obj2;
         }
-        throw new ClassCastException();
+        if (obj instanceof ArrayList) {
+            ((ArrayList) obj).add(obj2);
+            return obj;
+        }
+        ArrayList arrayList = new ArrayList(4);
+        arrayList.add(obj);
+        arrayList.add(obj2);
+        return arrayList;
     }
 }

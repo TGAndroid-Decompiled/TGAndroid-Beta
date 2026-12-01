@@ -1,17 +1,20 @@
 package defpackage;
-public final class bke implements gv7 {
-    public static final bke a = new Object();
-
-    static {
-        nsb.z(nsb.o(rhd.class, nsb.s(nsb.o(rhd.class, new ogd(1)), 2)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            hv7 hv7Var = (hv7) obj2;
-            throw null;
+public abstract class bke {
+    public static final void a(qy2 qy2Var, Throwable th) {
+        try {
+            dk dkVar = (dk) qy2Var.get(pi5.b);
+            if (dkVar != null) {
+                dkVar.c(th);
+            } else {
+                wje.a(qy2Var, th);
+            }
+        } catch (Throwable th2) {
+            if (th != th2) {
+                RuntimeException runtimeException = new RuntimeException("Exception while trying to handle coroutine exception", th2);
+                iqe.a(runtimeException, th);
+                th = runtimeException;
+            }
+            wje.a(qy2Var, th);
         }
-        throw new ClassCastException();
     }
 }

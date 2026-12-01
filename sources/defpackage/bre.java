@@ -1,12 +1,17 @@
 package defpackage;
-public final class bre extends nae {
-    public final void c(use useVar) {
-        b();
-        nre.q((nre) this.b, (nte) useVar.a());
+public final class bre implements hv7 {
+    public static final bre a = new Object();
+
+    static {
+        psb.z(psb.q(rsd.class, psb.u(psb.q(rsd.class, psb.u(psb.q(rsd.class, psb.u(psb.q(rsd.class, psb.u(psb.q(rsd.class, psb.u(psb.q(rsd.class, psb.u(psb.q(rsd.class, new lqd(1)), 2)), 3)), 4)), 5)), 6)), 7)));
     }
 
-    public final void d(e1f e1fVar) {
-        b();
-        nre.s((nre) this.b, (m1f) e1fVar.a());
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            iv7 iv7Var = (iv7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

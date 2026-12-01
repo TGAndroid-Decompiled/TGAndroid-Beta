@@ -1,63 +1,43 @@
 package defpackage;
+
+import java.util.Arrays;
 public final class r44 {
-    public static final r44 E;
-    public static final r44[] F;
-    public static final r44 a;
-    public static final r44 b;
-    public static final r44 c;
-    public static final r44 d;
-    public static final r44 e;
-    public static final r44 f;
-    public static final r44 h;
-    public static final r44 n;
-    public static final r44 r;
-    public static final r44 s;
-    public static final r44 w;
-    public static final r44 x;
-    public static final r44 y;
+    public final v44 a;
+    public final byte[] b;
 
-    static {
-        ?? r0 = new Enum("ERROR_CORRECTION", 0);
-        a = r0;
-        ?? r1 = new Enum("CHARACTER_SET", 1);
-        b = r1;
-        Enum r3 = new Enum("DATA_MATRIX_SHAPE", 2);
-        Enum r5 = new Enum("DATA_MATRIX_COMPACT", 3);
-        Enum r7 = new Enum("MIN_SIZE", 4);
-        Enum r9 = new Enum("MAX_SIZE", 5);
-        ?? r11 = new Enum("MARGIN", 6);
-        c = r11;
-        ?? r13 = new Enum("PDF417_COMPACT", 7);
-        d = r13;
-        ?? r15 = new Enum("PDF417_COMPACTION", 8);
-        e = r15;
-        ?? r2 = new Enum("PDF417_DIMENSIONS", 9);
-        f = r2;
-        ?? r4 = new Enum("PDF417_AUTO_ECI", 10);
-        h = r4;
-        ?? r6 = new Enum("AZTEC_LAYERS", 11);
-        n = r6;
-        ?? r8 = new Enum("QR_VERSION", 12);
-        r = r8;
-        ?? r10 = new Enum("QR_MASK_PATTERN", 13);
-        s = r10;
-        ?? r12 = new Enum("QR_COMPACT", 14);
-        w = r12;
-        ?? r14 = new Enum("GS1_FORMAT", 15);
-        x = r14;
-        ?? r02 = new Enum("FORCE_CODE_SET", 16);
-        y = r02;
-        Enum r16 = new Enum("FORCE_C40", 17);
-        ?? r22 = new Enum("CODE128_COMPACT", 18);
-        E = r22;
-        F = new r44[]{r0, r1, r3, r5, r7, r9, r11, r13, r15, r2, r4, r6, r8, r10, r12, r14, r02, r16, r22};
+    public r44(v44 v44Var, byte[] bArr) {
+        if (v44Var != null) {
+            if (bArr != null) {
+                this.a = v44Var;
+                this.b = bArr;
+                return;
+            }
+            u5d.j("bytes is null");
+            throw null;
+        }
+        u5d.j("encoding is null");
+        throw null;
     }
 
-    public static r44 valueOf(String str) {
-        return (r44) Enum.valueOf(r44.class, str);
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof r44)) {
+            return false;
+        }
+        r44 r44Var = (r44) obj;
+        if (!this.a.equals(r44Var.a)) {
+            return false;
+        }
+        return Arrays.equals(this.b, r44Var.b);
     }
 
-    public static r44[] values() {
-        return (r44[]) F.clone();
+    public final int hashCode() {
+        return ((this.a.hashCode() ^ 1000003) * 1000003) ^ Arrays.hashCode(this.b);
+    }
+
+    public final String toString() {
+        return "EncodedPayload{encoding=" + this.a + ", bytes=[...]}";
     }
 }

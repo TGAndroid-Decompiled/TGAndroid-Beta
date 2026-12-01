@@ -1,26 +1,15 @@
 package defpackage;
+public final class n47 extends dp {
+    public final v47 g;
 
-import android.location.Location;
-import org.telegram.tgnet.TLRPC;
-public final class n47 implements jca {
-    public final w47 a;
-
-    public n47(w47 w47Var) {
-        this.a = w47Var;
+    public n47(v47 v47Var, m47 m47Var) {
+        super(m47Var);
+        this.g = v47Var;
     }
 
     @Override
-    public final void R() {
-        this.a.Q();
-    }
-
-    @Override
-    public final void V(Location location) {
-        w47 w47Var = this.a;
-        TLRPC.User user = w47Var.x0;
-        if (user != null && user.bot_inline_geo) {
-            w47Var.A0 = location;
-            w47Var.T(true, user, w47Var.s0, "");
-        }
+    public final void o() {
+        super.o();
+        this.g.A0 = null;
     }
 }

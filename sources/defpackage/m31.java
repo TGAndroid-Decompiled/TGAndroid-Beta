@@ -39,13 +39,13 @@ public final class m31 extends ClickableSpan {
                 return;
             case 4:
                 c52 c52Var = (c52) obj;
-                cwc.N0(c52Var.J, c52Var.c, c52Var.getContext());
+                dwc.O0(c52Var.J, c52Var.c, c52Var.getContext());
                 return;
             case 5:
-                wc5 wc5Var = (wc5) obj;
-                tc5 tc5Var = wc5Var.J;
-                if (tc5Var != null && (groupCallMessage = wc5Var.I) != null) {
-                    ((na5) tc5Var).a(groupCallMessage);
+                vc5 vc5Var = (vc5) obj;
+                sc5 sc5Var = vc5Var.J;
+                if (sc5Var != null && (groupCallMessage = vc5Var.I) != null) {
+                    ((ma5) sc5Var).a(groupCallMessage);
                     return;
                 }
                 return;
@@ -53,24 +53,24 @@ public final class m31 extends ClickableSpan {
                 ((ActionBarLayout) ((LaunchActivity) obj).N()).S(new PremiumPreviewFragment(0, "gift"));
                 return;
             case 7:
-                p76 p76Var = ((h76) obj).c;
-                on0.y0(p76Var.n1, p76Var.H0, p76Var.R1, null);
+                o76 o76Var = ((g76) obj).c;
+                on0.y0(o76Var.n1, o76Var.H0, o76Var.R1, null);
                 return;
             case 8:
-                ((kj6) obj).p(false);
+                ((jj6) obj).p(false);
                 return;
             case 9:
                 return;
             case 10:
-                ((kgb) obj).S1.T();
+                ((lgb) obj).S1.T();
                 return;
             case 11:
-                nzc nzcVar = (nzc) obj;
-                cwc.N0(nzc.d0(nzcVar), nzcVar.getResourceProvider(), nzcVar.getParentActivity());
+                pzc pzcVar = (pzc) obj;
+                dwc.O0(pzc.e0(pzcVar), pzcVar.getResourceProvider(), pzcVar.getParentActivity());
                 return;
             default:
-                d0d d0dVar = (d0d) obj;
-                cwc.N0(d0d.c0(d0dVar), d0dVar.getResourceProvider(), d0dVar.getParentActivity());
+                e0d e0dVar = (e0d) obj;
+                dwc.O0(e0d.d0(e0dVar), e0dVar.getResourceProvider(), e0dVar.getParentActivity());
                 return;
         }
     }
@@ -97,7 +97,7 @@ public final class m31 extends ClickableSpan {
                 textPaint.setUnderlineText(false);
                 return;
             case 4:
-                textPaint.setColor(ctb.v0(ctb.Fi, ((c52) obj).c));
+                textPaint.setColor(etb.v0(etb.Fi, ((c52) obj).c));
                 textPaint.setUnderlineText(false);
                 return;
             case 5:
@@ -109,10 +109,10 @@ public final class m31 extends ClickableSpan {
             case 7:
                 super.updateDrawState(textPaint);
                 textPaint.setUnderlineText(false);
-                int i = ctb.Xc;
-                p76 p76Var = ((h76) obj).c;
-                int i2 = p76.N2;
-                textPaint.setColor(ctb.v0(i, p76Var.H0));
+                int i = etb.Xc;
+                o76 o76Var = ((g76) obj).c;
+                int i2 = o76.N2;
+                textPaint.setColor(etb.v0(i, o76Var.H0));
                 return;
             case 8:
                 super.updateDrawState(textPaint);
@@ -121,7 +121,7 @@ public final class m31 extends ClickableSpan {
             case 9:
                 super.updateDrawState(textPaint);
                 textPaint.setUnderlineText(false);
-                Integer num = ((aq8) obj).l2;
+                Integer num = ((bq8) obj).l2;
                 if (num != null) {
                     textPaint.setColor(num.intValue());
                     return;
@@ -131,11 +131,11 @@ public final class m31 extends ClickableSpan {
                 textPaint.setUnderlineText(false);
                 return;
             case 11:
-                textPaint.setColor(((nzc) obj).getThemedColor(ctb.Fi));
+                textPaint.setColor(((pzc) obj).getThemedColor(etb.Fi));
                 textPaint.setUnderlineText(false);
                 return;
             default:
-                textPaint.setColor(((d0d) obj).getThemedColor(ctb.Fi));
+                textPaint.setColor(((e0d) obj).getThemedColor(etb.Fi));
                 textPaint.setUnderlineText(false);
                 return;
         }

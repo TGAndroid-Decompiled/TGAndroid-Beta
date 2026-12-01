@@ -1,36 +1,38 @@
 package defpackage;
-public final class qkb implements okb {
-    public static final v40 d = new v40((byte) 7);
-    public final Object a = new Object();
-    public volatile okb b;
-    public Object c;
 
-    public qkb(okb okbVar) {
-        this.b = okbVar;
+import java.io.Serializable;
+public final class qkb implements pkb, Serializable {
+    public final transient Object a = new Object();
+    public final pkb b;
+    public volatile transient boolean c;
+    public transient Object d;
+
+    public qkb(pkb pkbVar) {
+        this.b = pkbVar;
     }
 
     @Override
     public final Object get() {
-        okb okbVar = this.b;
-        v40 v40Var = d;
-        if (okbVar != v40Var) {
+        if (!this.c) {
             synchronized (this.a) {
-                if (this.b != v40Var) {
+                if (!this.c) {
                     Object obj = this.b.get();
-                    this.c = obj;
-                    this.b = v40Var;
+                    this.d = obj;
+                    this.c = true;
                     return obj;
                 }
             }
         }
-        return this.c;
+        return this.d;
     }
 
     public final String toString() {
-        Object obj = this.b;
+        Object obj;
         StringBuilder sb = new StringBuilder("Suppliers.memoize(");
-        if (obj == d) {
-            obj = "<supplier that returned " + this.c + ">";
+        if (this.c) {
+            obj = "<supplier that returned " + this.d + ">";
+        } else {
+            obj = this.b;
         }
         sb.append(obj);
         sb.append(")");

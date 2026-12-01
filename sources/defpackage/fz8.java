@@ -1,8 +1,8 @@
 package defpackage;
 
-import android.view.Choreographer;
-public abstract class fz8 {
-    public static void a(Runnable runnable) {
-        Choreographer.getInstance().postFrameCallback(new it4(runnable, (byte) 2));
-    }
+import java.io.Serializable;
+public interface fz8 {
+    void D();
+
+    void f(int i, Serializable serializable);
 }

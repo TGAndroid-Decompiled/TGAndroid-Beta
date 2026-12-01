@@ -25,7 +25,7 @@ public final class ib0 implements Runnable {
                         gl.u1(yb0Var.fragmentView);
                         return;
                     }
-                    yb0Var.k0(!yb0Var.a.w, true, false);
+                    yb0Var.l0(!yb0Var.a.w, true, false);
                     return;
                 }
                 return;

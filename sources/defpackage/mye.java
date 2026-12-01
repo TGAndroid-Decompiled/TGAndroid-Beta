@@ -1,30 +1,23 @@
 package defpackage;
 
-import android.os.Build;
-import android.util.Log;
+import java.util.AbstractList;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+import java.util.RandomAccess;
 public abstract class mye {
-    public static void a(Object obj, String str, String str2) {
-        String c = c(str);
-        if (Log.isLoggable(c, 3)) {
-            Log.d(c, String.format(str2, obj));
-        }
+    public static ArrayList a(Object... objArr) {
+        int length = objArr.length;
+        f2e.b(length, "arraySize");
+        ArrayList arrayList = new ArrayList(wve.d(length + 5 + (length / 10)));
+        Collections.addAll(arrayList, objArr);
+        return arrayList;
     }
 
-    public static void b(String str, String str2, Exception exc) {
-        String c = c(str);
-        if (Log.isLoggable(c, 6)) {
-            Log.e(c, str2, exc);
+    public static AbstractList b(List list, cu4 cu4Var) {
+        if (list instanceof RandomAccess) {
+            return new kb6(list, cu4Var);
         }
-    }
-
-    public static String c(String str) {
-        if (Build.VERSION.SDK_INT < 26) {
-            String concat = "TRuntime.".concat(str);
-            if (concat.length() > 23) {
-                return concat.substring(0, 23);
-            }
-            return concat;
-        }
-        return "TRuntime.".concat(str);
+        return new lb6(list, cu4Var);
     }
 }

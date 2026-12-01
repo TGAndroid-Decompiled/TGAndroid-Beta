@@ -1,4 +1,4 @@
 package defpackage;
 public interface ev3 {
-    void e();
+    void a(String str);
 }

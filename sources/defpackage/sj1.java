@@ -24,7 +24,7 @@ public final class sj1 extends LinearLayout {
     public final boolean[] w;
     public final wj1 x;
 
-    public sj1(wj1 wj1Var, Activity activity, int i, long j, int i2, bj1 bj1Var, ysb ysbVar) {
+    public sj1(wj1 wj1Var, Activity activity, int i, long j, int i2, bj1 bj1Var, atb atbVar) {
         super(activity);
         this.x = wj1Var;
         this.h = "";
@@ -38,21 +38,21 @@ public final class sj1 extends LinearLayout {
         setOrientation(1);
         setClipChildren(false);
         setClipToPadding(false);
-        oj1 oj1Var = new oj1(this, activity, ysbVar, wj1Var);
+        oj1 oj1Var = new oj1(this, activity, atbVar, wj1Var);
         this.b = oj1Var;
-        rj1 rj1Var = new rj1(this, activity, i, j, i2, ysbVar);
+        rj1 rj1Var = new rj1(this, activity, i, j, i2, atbVar);
         this.c = rj1Var;
         oj1Var.setAdapter(rj1Var);
-        wnc k = oj1Var.k(-2, true);
-        k15 k15Var = wj1Var.d1;
-        if (k15Var != null) {
-            k15Var.c(oj1Var);
+        aoc k = oj1Var.k(-2, true);
+        j15 j15Var = wj1Var.d1;
+        if (j15Var != null) {
+            j15Var.c(oj1Var);
         }
         yc ycVar = new yc((byte) 8, activity, this);
         this.d = ycVar;
         ycVar.setPadding(gl.M(4.0f), gl.M(4.0f), gl.M(4.0f), gl.M(4.0f));
-        ycVar.addView(k, uxe.e(-1, 48, 48));
-        addView(oj1Var, uxe.o(-1, -1));
+        ycVar.addView(k, vxe.e(-1, 48, 48));
+        addView(oj1Var, vxe.o(-1, -1));
         c(1);
         c(0);
     }
@@ -401,11 +401,11 @@ public final class sj1 extends LinearLayout {
                 View view = oj1Var.getViewPages()[i];
                 if (view instanceof qj1) {
                     qj1 qj1Var = (qj1) view;
-                    tec tecVar = qj1Var.a;
-                    tecVar.g3.O(true);
-                    if (tecVar.canScrollVertically(1)) {
-                        for (int i2 = 0; i2 < tecVar.getChildCount(); i2++) {
-                            if (!(tecVar.getChildAt(i2) instanceof sm4)) {
+                    vec vecVar = qj1Var.a;
+                    vecVar.g3.O(true);
+                    if (vecVar.canScrollVertically(1)) {
+                        for (int i2 = 0; i2 < vecVar.getChildCount(); i2++) {
+                            if (!(vecVar.getChildAt(i2) instanceof rm4)) {
                             }
                         }
                     }
@@ -455,7 +455,7 @@ public final class sj1 extends LinearLayout {
         this.x.s();
     }
 
-    public tb9 getCurrentListView() {
+    public ub9 getCurrentListView() {
         View currentView = this.b.getCurrentView();
         if (!(currentView instanceof qj1)) {
             return null;

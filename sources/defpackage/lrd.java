@@ -1,18 +1,27 @@
 package defpackage;
 
-import android.os.Build;
-import android.util.Log;
-import j$.util.Objects;
-public final class lrd extends ClassLoader {
-    @Override
-    public final Class loadClass(String str, boolean z) {
-        if (Objects.equals(str, "com.google.android.gms.iid.MessengerCompat")) {
-            if (Log.isLoggable("CloudMessengerCompat", 3) || (Build.VERSION.SDK_INT == 23 && Log.isLoggable("CloudMessengerCompat", 3))) {
-                Log.d("CloudMessengerCompat", "Using renamed FirebaseIidMessengerCompat class");
-                return rxd.class;
-            }
-            return rxd.class;
+import android.os.BadParcelableException;
+import android.os.Parcel;
+import android.os.Parcelable;
+public abstract class lrd {
+    public static final int a = 0;
+
+    static {
+        lrd.class.getClassLoader();
+    }
+
+    public static Parcelable a(Parcel parcel, Parcelable.Creator creator) {
+        if (parcel.readInt() == 0) {
+            return null;
         }
-        return super.loadClass(str, z);
+        return (Parcelable) creator.createFromParcel(parcel);
+    }
+
+    public static void b(Parcel parcel) {
+        int dataAvail = parcel.dataAvail();
+        if (dataAvail <= 0) {
+            return;
+        }
+        throw new BadParcelableException(nm9.j(dataAvail, "Parcel data not fully consumed, unread size: "));
     }
 }

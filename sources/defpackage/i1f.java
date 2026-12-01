@@ -1,31 +1,17 @@
 package defpackage;
+public final class i1f implements hv7 {
+    public static final i1f a = new Object();
 
-import j$.util.DesugarCollections;
-import java.util.List;
-public abstract class i1f {
-    public static final s1f a = new Object();
-    public static final g2f b = new Object();
+    static {
+        psb.z(psb.q(rsd.class, psb.u(psb.q(rsd.class, psb.u(psb.q(rsd.class, new lqd(1)), 2)), 3)));
+    }
 
-    public abstract void a(wxe wxeVar, wxe wxeVar2, long j);
-
-    public void b(long j, Object obj) {
-        Object unmodifiableList;
-        List list = (List) raf.l(obj, j);
-        if (list instanceof n1f) {
-            unmodifiableList = ((n1f) list).zze();
-        } else if (!s1f.c.isAssignableFrom(list.getClass())) {
-            if ((list instanceof g6f) && (list instanceof tze)) {
-                tze tzeVar = (tze) list;
-                if (tzeVar.zza()) {
-                    tzeVar.zzb();
-                    return;
-                }
-                return;
-            }
-            unmodifiableList = DesugarCollections.unmodifiableList(list);
-        } else {
-            return;
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            iv7 iv7Var = (iv7) obj2;
+            throw null;
         }
-        raf.d(j, obj, unmodifiableList);
+        throw new ClassCastException();
     }
 }

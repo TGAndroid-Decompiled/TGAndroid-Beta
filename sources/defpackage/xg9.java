@@ -1,5 +1,5 @@
 package defpackage;
-public final class xg9 implements shc {
+public final class xg9 implements vhc {
     public final byte a;
     public final ii9 b;
 

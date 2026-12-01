@@ -1,138 +1,72 @@
 package defpackage;
 
 import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.view.MotionEvent;
 import android.view.View;
-import android.view.ViewGroup;
-import java.util.ArrayList;
-import java.util.Timer;
-public final class gv5 extends sb9 {
-    public final Context c;
-    public ArrayList d = new ArrayList();
-    public ArrayList e = new ArrayList();
-    public Timer f;
-    public boolean h;
-    public final jv5 n;
+import android.widget.FrameLayout;
+public final class gv5 extends FrameLayout {
+    public final ul0 a;
+    private final Path b;
+    public final RectF c;
+    public float d;
+    public final iv5 e;
 
-    public gv5(jv5 jv5Var, Context context) {
-        this.n = jv5Var;
-        this.c = context;
+    public gv5(iv5 iv5Var, Context context) {
+        super(context);
+        this.e = iv5Var;
+        this.b = new Path();
+        this.c = new RectF();
+        this.d = -1.0f;
+        ul0 c = iv5Var.getBaseSimpleGlass().c.c(this, null, false);
+        c.q(izd.l(iv5Var.getResourceProvider()));
+        c.r(gl.M(6.0f));
+        this.a = c;
+        setWillNotDraw(false);
+        addView(iv5Var.e, vxe.c(-1.0f, -1));
     }
 
     @Override
-    public final void A(yc9 yc9Var) {
-        View view = yc9Var.a;
-        if (view instanceof ow5) {
-            ((ow5) view).a.getImageReceiver().c();
-        }
-    }
-
-    @Override
-    public final boolean D(yc9 yc9Var) {
-        if (yc9Var.f != 2) {
-            return true;
-        }
-        return false;
-    }
-
-    public final void E(String str) {
-        try {
-            Timer timer = this.f;
-            if (timer != null) {
-                timer.cancel();
-            }
-        } catch (Exception e) {
-            ae4.g(e, true);
-        }
-        if (str == null) {
-            this.d.clear();
-            this.e.clear();
-            f();
+    public final void dispatchDraw(Canvas canvas) {
+        float f = this.e.a.f;
+        if (f < 1.0f) {
             return;
         }
-        Timer timer2 = new Timer();
-        this.f = timer2;
-        timer2.schedule(new mz2(this, str, (byte) 1), 200L, 300L);
+        float min = Math.min(1.0f, f / gl.M(44.0f));
+        float M = (1.0f - min) * gl.M(24.0f);
+        RectF rectF = this.c;
+        rectF.set(M, 0.0f, getWidth() - M, f);
+        float min2 = Math.min(f / 2.0f, gl.M(22.0f));
+        int i = (Math.abs(min2 - this.d) > 0.5f ? 1 : (Math.abs(min2 - this.d) == 0.5f ? 0 : -1));
+        ul0 ul0Var = this.a;
+        if (i > 0) {
+            this.d = min2;
+            ul0Var.s(min2);
+        }
+        int M2 = gl.M(6.0f);
+        ul0Var.setBounds(((int) rectF.left) - M2, ((int) rectF.top) - M2, ((int) rectF.right) + M2, ((int) rectF.bottom) + M2);
+        ul0Var.setAlpha((int) (min * 255.0f));
+        ul0Var.draw(canvas);
+        canvas.save();
+        this.b.rewind();
+        this.b.addRoundRect(rectF, min2, min2, Path.Direction.CW);
+        canvas.clipPath(this.b);
+        super.dispatchDraw(canvas);
+        canvas.restore();
     }
 
     @Override
-    public final int b() {
-        if (this.h) {
-            return this.d.size();
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        if (motionEvent.getAction() == 0 && motionEvent.getY() > this.e.a.f) {
+            return false;
         }
-        return this.n.w.size() + 2;
+        return super.dispatchTouchEvent(motionEvent);
     }
 
     @Override
-    public final int d(int i) {
-        if (!this.h) {
-            if (i == 0) {
-                return 1;
-            }
-            if (i == 1) {
-                return 2;
-            }
-            return 0;
-        }
-        return 0;
-    }
-
-    @Override
-    public final void f() {
-        int i;
-        super.f();
-        jv5 jv5Var = this.n;
-        gv5 gv5Var = jv5Var.s;
-        if (gv5Var != null && !jv5Var.y) {
-            int b = gv5Var.b();
-            z7b z7bVar = jv5Var.r;
-            if (b == 2) {
-                i = 0;
-            } else {
-                i = 4;
-            }
-            z7bVar.setVisibility(i);
-        }
-    }
-
-    @Override
-    public final void t(yc9 yc9Var, int i) {
-        mw2 mw2Var;
-        CharSequence charSequence;
-        if (yc9Var.f == 0) {
-            ow5 ow5Var = (ow5) yc9Var.a;
-            boolean z = this.h;
-            jv5 jv5Var = this.n;
-            if (z) {
-                mw2Var = (mw2) this.d.get(i);
-                charSequence = (CharSequence) this.e.get(i);
-            } else {
-                mw2Var = (mw2) jv5Var.w.get(i - 2);
-                charSequence = null;
-            }
-            ow5Var.a(mw2Var, charSequence);
-            boolean containsKey = jv5Var.E.containsKey(mw2Var.b);
-            qh2 qh2Var = ow5Var.e;
-            if (qh2Var != null) {
-                qh2Var.a(containsKey, false);
-            }
-        }
-    }
-
-    @Override
-    public final yc9 x(ViewGroup viewGroup, int i) {
-        vpb vpbVar;
-        Context context = this.c;
-        if (i == 1) {
-            vpb vpbVar2 = new vpb(context);
-            int i2 = ctb.G6;
-            vpbVar2.g(i2, i2);
-            vpbVar2.u(ve6.M0(2131745147, null), "", false, 2131232373, false);
-            vpbVar = vpbVar2;
-        } else if (i == 2) {
-            vpbVar = new oha(context, (mm9) null);
-        } else {
-            vpbVar = new ow5(context, true);
-        }
-        return new yc9(vpbVar);
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(this.e.x, 1073741824));
     }
 }

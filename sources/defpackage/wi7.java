@@ -1,5 +1,5 @@
 package defpackage;
-public enum wi7 implements d19 {
+public enum wi7 implements e19 {
     UNKNOWN_EVENT(0),
     MESSAGE_DELIVERED(1),
     MESSAGE_OPEN(2);

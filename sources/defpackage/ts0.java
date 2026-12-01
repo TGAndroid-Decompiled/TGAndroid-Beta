@@ -34,7 +34,7 @@ public final class ts0 implements sc2 {
     }
 
     @Override
-    public final ri8 M1() {
+    public final si8 M1() {
         return null;
     }
 
@@ -74,7 +74,7 @@ public final class ts0 implements sc2 {
     }
 
     @Override
-    public final boolean U1(a87 a87Var) {
+    public final boolean U1(z77 z77Var) {
         return true;
     }
 
@@ -124,8 +124,8 @@ public final class ts0 implements sc2 {
     }
 
     @Override
-    public final boolean m1(a87 a87Var) {
-        return pp1.a(a87Var);
+    public final boolean m1(z77 z77Var) {
+        return pp1.a(z77Var);
     }
 
     @Override
@@ -139,7 +139,7 @@ public final class ts0 implements sc2 {
     }
 
     @Override
-    public final boolean n2(yc2 yc2Var, a87 a87Var) {
+    public final boolean n2(yc2 yc2Var, z77 z77Var) {
         return false;
     }
 
@@ -149,7 +149,7 @@ public final class ts0 implements sc2 {
     }
 
     @Override
-    public final frb p2() {
+    public final hrb p2() {
         return null;
     }
 
@@ -251,7 +251,7 @@ public final class ts0 implements sc2 {
     }
 
     @Override
-    public final void T(a87 a87Var) {
+    public final void T(z77 z77Var) {
     }
 
     @Override
@@ -271,7 +271,7 @@ public final class ts0 implements sc2 {
     }
 
     @Override
-    public final void e0(a87 a87Var) {
+    public final void e0(z77 z77Var) {
     }
 
     @Override
@@ -295,7 +295,7 @@ public final class ts0 implements sc2 {
     }
 
     @Override
-    public final void q1(x77 x77Var) {
+    public final void q1(w77 w77Var) {
     }
 
     @Override
@@ -323,7 +323,7 @@ public final class ts0 implements sc2 {
     }
 
     @Override
-    public final void P1(yc2 yc2Var, a88 a88Var) {
+    public final void P1(yc2 yc2Var, b88 b88Var) {
     }
 
     @Override
@@ -427,6 +427,6 @@ public final class ts0 implements sc2 {
     }
 
     @Override
-    public final void w1(a87 a87Var, String str, String str2, String str3, String str4, int i, int i2) {
+    public final void w1(z77 z77Var, String str, String str2, String str3, String str4, int i, int i2) {
     }
 }

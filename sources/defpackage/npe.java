@@ -1,17 +1,29 @@
 package defpackage;
-public final class npe implements gv7 {
-    public static final npe a = new Object();
 
-    static {
-        nsb.z(nsb.r(uud.class, nsb.v(nsb.r(uud.class, nsb.v(nsb.r(uud.class, new mtd(1)), 2)), 3)));
+import java.util.concurrent.TimeUnit;
+public abstract class npe {
+    public static final long a(long j) {
+        long j2 = (j << 1) + 1;
+        int i = jt3.d;
+        int i2 = lt3.a;
+        return j2;
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            hv7 hv7Var = (hv7) obj2;
-            throw null;
+    public static final long b(long j) {
+        long j2 = j << 1;
+        int i = jt3.d;
+        int i2 = lt3.a;
+        return j2;
+    }
+
+    public static final long c(int i, nt3 nt3Var) {
+        if (nt3Var.compareTo(nt3.SECONDS) <= 0) {
+            return b(TimeUnit.NANOSECONDS.convert(i, nt3Var.a));
         }
-        throw new ClassCastException();
+        return d(i, nt3Var);
+    }
+
+    public static final long d(long r5, defpackage.nt3 r7) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.npe.d(long, nt3):long");
     }
 }

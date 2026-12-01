@@ -1,36 +1,44 @@
 package defpackage;
 
-import android.view.animation.Interpolator;
-public abstract class o7d {
-    public final int a;
-    public float b;
-    public final Interpolator c;
-    public final short d;
+import android.view.WindowInsetsAnimation;
+import android.widget.FrameLayout;
+public final class o7d extends p7d {
+    public final WindowInsetsAnimation e;
 
-    public o7d(int i, Interpolator interpolator, long j) {
-        this.a = i;
-        this.c = interpolator;
-        this.d = (int) j;
+    public o7d(WindowInsetsAnimation windowInsetsAnimation) {
+        super(0, null, 0L);
+        this.e = windowInsetsAnimation;
     }
 
-    public long a() {
-        return this.d;
+    public static kt5 e(WindowInsetsAnimation.Bounds bounds) {
+        return kt5.c(bounds.getUpperBound());
     }
 
-    public float b() {
-        float f = this.b;
-        Interpolator interpolator = this.c;
-        if (interpolator != null) {
-            return interpolator.getInterpolation(f);
-        }
-        return f;
+    public static kt5 f(WindowInsetsAnimation.Bounds bounds) {
+        return kt5.c(bounds.getLowerBound());
     }
 
-    public int c() {
-        return this.a;
+    public static void g(FrameLayout frameLayout, d7d d7dVar) {
+        frameLayout.setWindowInsetsAnimationCallback(new n7d(d7dVar));
     }
 
-    public void d(float f) {
-        this.b = f;
+    @Override
+    public final long a() {
+        return this.e.getDurationMillis();
+    }
+
+    @Override
+    public final float b() {
+        return this.e.getInterpolatedFraction();
+    }
+
+    @Override
+    public final int c() {
+        return this.e.getTypeMask();
+    }
+
+    @Override
+    public final void d(float f) {
+        this.e.setFraction(f);
     }
 }

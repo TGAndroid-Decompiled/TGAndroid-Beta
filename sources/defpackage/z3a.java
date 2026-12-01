@@ -1,10 +1,10 @@
 package defpackage;
-public final class z3a {
-    public final long a;
-    public final int b;
+public interface z3a extends u3a {
+    long a();
 
-    public z3a(long j, int i) {
-        this.a = j;
-        this.b = i;
-    }
+    long b();
+
+    long f(long j);
+
+    int g();
 }

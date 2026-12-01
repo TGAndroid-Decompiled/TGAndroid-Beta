@@ -1,17 +1,22 @@
 package defpackage;
-public final class rmf {
-    public final boolean equals(Object obj) {
-        if (obj == this || (obj instanceof rmf)) {
-            return true;
-        }
-        return false;
+
+import java.util.concurrent.locks.AbstractOwnableSynchronizer;
+public final class rmf extends AbstractOwnableSynchronizer implements Runnable {
+    public final mbc a;
+
+    public rmf(mbc mbcVar) {
+        this.a = mbcVar;
     }
 
-    public final int hashCode() {
-        return -228219804;
+    public static void a(rmf rmfVar, Thread thread) {
+        rmfVar.setExclusiveOwnerThread(thread);
     }
 
     public final String toString() {
-        return "MLKitLoggingOptions{libraryName=common, enableFirelog=true, firelogEventType=1}";
+        return this.a.toString();
+    }
+
+    @Override
+    public final void run() {
     }
 }

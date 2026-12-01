@@ -21,17 +21,17 @@ public final class db1 implements SurfaceTexture.OnFrameAvailableListener {
                 ((CameraView.CameraGLThread) obj).updTex(surfaceTexture);
                 return;
             case 1:
-                ((rh4) obj).b(false, true, true);
+                ((qh4) obj).b(false, true, true);
                 return;
             case 2:
-                gu9 gu9Var = (gu9) obj;
-                synchronized (gu9Var.b) {
-                    gu9Var.m = true;
-                    gu9Var.b.notifyAll();
+                hu9 hu9Var = (hu9) obj;
+                synchronized (hu9Var.b) {
+                    hu9Var.m = true;
+                    hu9Var.b.notifyAll();
                 }
                 return;
             default:
-                SurfaceTextureHelper.d((SurfaceTextureHelper) obj, surfaceTexture);
+                ((SurfaceTextureHelper) obj).lambda$new$0(surfaceTexture);
                 return;
         }
     }

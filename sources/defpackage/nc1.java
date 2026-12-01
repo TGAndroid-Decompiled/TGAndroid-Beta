@@ -12,8 +12,8 @@ public final class nc1 {
     public final lm e;
     public final RectF f;
     public String g;
-    public spb h;
-    public spb i;
+    public upb h;
+    public upb i;
     public float j;
     public boolean k;
     public final oc1 l;
@@ -48,20 +48,20 @@ public final class nc1 {
     }
 
     public final void b(String str) {
-        spb spbVar;
+        upb upbVar;
         if (TextUtils.equals(str, this.g)) {
             return;
         }
         this.g = str;
         oc1 oc1Var = this.l;
         if (str == null) {
-            spbVar = null;
+            upbVar = null;
         } else {
-            spb spbVar2 = new spb(str, 14.0f, gl.o());
-            spbVar2.p = m00.d(110.0f, oc1Var.getWidth(), gl.M(40.0f));
-            spbVar = spbVar2;
+            upb upbVar2 = new upb(str, 14.0f, gl.o());
+            upbVar2.p = m00.d(110.0f, oc1Var.getWidth(), gl.M(40.0f));
+            upbVar = upbVar2;
         }
-        this.h = spbVar;
+        this.h = upbVar;
         oc1Var.invalidate();
     }
 }

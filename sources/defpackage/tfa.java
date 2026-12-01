@@ -1,57 +1,31 @@
 package defpackage;
+public final class tfa implements Runnable {
+    public final byte a;
+    public final ufa b;
 
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.SessionsActivity;
-public final class tfa implements ya1 {
-    public TLObject a = null;
-    public TLRPC.TL_error b = null;
-    public final SessionsActivity c;
-
-    public tfa(SessionsActivity sessionsActivity) {
-        this.c = sessionsActivity;
+    public tfa(ufa ufaVar, byte b) {
+        this.a = b;
+        this.b = ufaVar;
     }
 
     @Override
-    public final boolean I(String str, ra1 ra1Var) {
-        this.a = null;
-        this.b = null;
-        gl.e3(new os9(this, str, ra1Var, (byte) 17), 750L);
-        return true;
-    }
-
-    @Override
-    public final String V() {
-        return null;
-    }
-
-    @Override
-    public final void v(String str) {
-        TLObject tLObject = this.a;
-        if (tLObject instanceof TLRPC.TL_authorization) {
-            TLRPC.TL_authorization tL_authorization = (TLRPC.TL_authorization) tLObject;
-            boolean z = tL_authorization.password_pending;
-            SessionsActivity sessionsActivity = this.c;
-            if (z) {
-                sessionsActivity.e.add(0, tL_authorization);
-                sessionsActivity.V = 4;
-                sessionsActivity.o0(false);
-            } else {
-                sessionsActivity.d.add(0, tL_authorization);
-            }
-            sessionsActivity.q0();
-            sessionsActivity.a.f();
-            sessionsActivity.r.m(0L, this.a, 11);
-        } else if (this.b != null) {
-            gl.d3(new sfa(this, (byte) 0));
+    public final void run() {
+        String str;
+        byte b = this.a;
+        ufa ufaVar = this.b;
+        switch (b) {
+            case 0:
+                String str2 = ufaVar.b.text;
+                if (str2 != null && str2.equals("AUTH_TOKEN_EXCEPTION")) {
+                    str = ue6.M0(2131754704, null);
+                } else {
+                    str = ue6.M0(2131751062, null) + "\n" + ufaVar.b.text;
+                }
+                ij.r0(ufaVar.c, ue6.M0(2131753879, null), str, null);
+                return;
+            default:
+                ij.r0(ufaVar.c, ue6.M0(2131753879, null), ue6.M0(2131751062, null), null);
+                return;
         }
-    }
-
-    @Override
-    public final void onDismiss() {
-    }
-
-    @Override
-    public final void u0(rl7 rl7Var) {
     }
 }

@@ -1,71 +1,75 @@
 package defpackage;
 
-import android.os.Build;
-import android.view.WindowInsets;
-import android.view.WindowInsetsAnimation;
-import android.view.WindowInsetsAnimation$Callback;
-import j$.util.DesugarCollections;
-import java.util.ArrayList;
-import java.util.HashMap;
+import android.view.View;
+import android.view.ViewGroup;
+import android.view.animation.AccelerateInterpolator;
+import android.view.animation.DecelerateInterpolator;
+import android.view.animation.PathInterpolator;
 import java.util.List;
-public final class m7d extends WindowInsetsAnimation$Callback {
-    public final c7d a;
-    public List b;
-    public ArrayList c;
-    public final HashMap d;
+public final class m7d extends p7d {
+    public static final PathInterpolator e = new PathInterpolator(0.0f, 1.1f, 0.0f, 1.0f);
+    public static final da4 f = new da4((byte) 0);
+    public static final DecelerateInterpolator g = new DecelerateInterpolator(1.5f);
+    public static final AccelerateInterpolator h = new AccelerateInterpolator(1.5f);
 
-    public m7d(c7d c7dVar) {
-        super(0);
-        this.d = new HashMap();
-        this.a = c7dVar;
-    }
-
-    public final p7d a(WindowInsetsAnimation windowInsetsAnimation) {
-        HashMap hashMap = this.d;
-        p7d p7dVar = (p7d) hashMap.get(windowInsetsAnimation);
-        if (p7dVar == null) {
-            p7dVar = new p7d(0, null, 0L);
-            if (Build.VERSION.SDK_INT >= 30) {
-                p7dVar.a = new n7d(windowInsetsAnimation);
+    public static void e(View view, q7d q7dVar) {
+        d7d i = i(view);
+        if (i != null) {
+            i.b(q7dVar);
+        } else if (view instanceof ViewGroup) {
+            ViewGroup viewGroup = (ViewGroup) view;
+            for (int i2 = 0; i2 < viewGroup.getChildCount(); i2++) {
+                e(viewGroup.getChildAt(i2), q7dVar);
             }
-            hashMap.put(windowInsetsAnimation, p7dVar);
         }
-        return p7dVar;
     }
 
-    public final void onEnd(WindowInsetsAnimation windowInsetsAnimation) {
-        this.a.b(a(windowInsetsAnimation));
-        this.d.remove(windowInsetsAnimation);
-    }
-
-    public final void onPrepare(WindowInsetsAnimation windowInsetsAnimation) {
-        this.a.c(a(windowInsetsAnimation));
-    }
-
-    public final WindowInsets onProgress(WindowInsets windowInsets, List list) {
-        ArrayList arrayList = this.c;
-        if (arrayList == null) {
-            ArrayList arrayList2 = new ArrayList(list.size());
-            this.c = arrayList2;
-            this.b = DesugarCollections.unmodifiableList(arrayList2);
-        } else {
-            arrayList.clear();
+    public static void f(View view, q7d q7dVar, f8d f8dVar, boolean z) {
+        d7d i = i(view);
+        if (i != null) {
+            i.a = f8dVar;
+            if (!z) {
+                i.c(q7dVar);
+                z = true;
+            }
         }
-        for (int size = list.size() - 1; size >= 0; size--) {
-            WindowInsetsAnimation windowInsetsAnimation = (WindowInsetsAnimation) list.get(size);
-            p7d a = a(windowInsetsAnimation);
-            a.a.d(windowInsetsAnimation.getFraction());
-            this.c.add(a);
+        if (view instanceof ViewGroup) {
+            ViewGroup viewGroup = (ViewGroup) view;
+            for (int i2 = 0; i2 < viewGroup.getChildCount(); i2++) {
+                f(viewGroup.getChildAt(i2), q7dVar, f8dVar, z);
+            }
         }
-        e8d h = e8d.h(null, windowInsets);
-        this.a.d(h, this.b);
-        return h.g();
     }
 
-    public final WindowInsetsAnimation.Bounds onStart(WindowInsetsAnimation windowInsetsAnimation, WindowInsetsAnimation.Bounds bounds) {
-        whb e = this.a.e(a(windowInsetsAnimation), new whb(bounds));
-        e.getClass();
-        ae3.d();
-        return ae3.a(((lt5) e.b).d(), ((lt5) e.c).d());
+    public static void g(View view, f8d f8dVar, List list) {
+        d7d i = i(view);
+        if (i != null) {
+            i.d(f8dVar, list);
+        } else if (view instanceof ViewGroup) {
+            ViewGroup viewGroup = (ViewGroup) view;
+            for (int i2 = 0; i2 < viewGroup.getChildCount(); i2++) {
+                g(viewGroup.getChildAt(i2), f8dVar, list);
+            }
+        }
+    }
+
+    public static void h(View view, q7d q7dVar, xhb xhbVar) {
+        d7d i = i(view);
+        if (i != null) {
+            i.e(q7dVar, xhbVar);
+        } else if (view instanceof ViewGroup) {
+            ViewGroup viewGroup = (ViewGroup) view;
+            for (int i2 = 0; i2 < viewGroup.getChildCount(); i2++) {
+                h(viewGroup.getChildAt(i2), q7dVar, xhbVar);
+            }
+        }
+    }
+
+    public static d7d i(View view) {
+        Object tag = view.getTag(2131296700);
+        if (tag instanceof l7d) {
+            return ((l7d) tag).a;
+        }
+        return null;
     }
 }

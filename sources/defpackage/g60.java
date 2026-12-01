@@ -1,10 +1,10 @@
 package defpackage;
-public final class g60 implements gv7 {
+public final class g60 implements hv7 {
     public static final g60 a = new Object();
-    public static final qc4 b = qc4.c("profilingTrigger");
+    public static final pc4 b = pc4.c("profilingTrigger");
 
     @Override
     public final void a(Object obj, Object obj2) {
-        ((hv7) obj2).a(b, ((u80) ((k03) obj)).a);
+        ((iv7) obj2).a(b, ((u80) ((k03) obj)).a);
     }
 }

@@ -37,13 +37,13 @@ public final class dt0 implements RequestDelegate {
                 gl.d3(new uf2((dg2) obj3, tLObject, this.b, this.c, (String) obj2, (jc) obj));
                 return;
             case 2:
-                z37 z37Var = (z37) obj3;
-                z37Var.getClass();
-                gl.d3(new et0(z37Var, tL_error, tLObject, (TLRPC.TL_chatInviteImporter) obj2, this.c, this.b, (b47) obj));
+                y37 y37Var = (y37) obj3;
+                y37Var.getClass();
+                gl.d3(new et0(y37Var, tL_error, tLObject, (TLRPC.TL_chatInviteImporter) obj2, this.c, this.b, (a47) obj));
                 return;
             case 3:
                 fg7 fg7Var = (fg7) obj3;
-                gl6 gl6Var = (gl6) obj2;
+                fl6 fl6Var = (fl6) obj2;
                 bg7 bg7Var = (bg7) obj;
                 TLRPC.TL_channels_sendAsPeers tL_channels_sendAsPeers = null;
                 if (tLObject != null) {
@@ -53,16 +53,16 @@ public final class dt0 implements RequestDelegate {
                         tL_channels_sendAsPeers = tL_channels_sendAsPeers2;
                     }
                 }
-                gl.d3(new gt0(fg7Var, tL_channels_sendAsPeers, gl6Var, this.b, bg7Var, this.c, (byte) 4));
+                gl.d3(new gt0(fg7Var, tL_channels_sendAsPeers, fl6Var, this.b, bg7Var, this.c, (byte) 4));
                 return;
             case 4:
-                gl.d3(new gt0((dbb) obj3, tL_error, this.c, this.b, (shc) obj2, (ysb) obj));
+                gl.d3(new gt0((ebb) obj3, tL_error, this.c, this.b, (vhc) obj2, (atb) obj));
                 return;
             case 5:
-                gl.d3(new gt0((v3c) obj3, tLObject, this.c, this.b, (HashSet) obj2, (x30) obj));
+                gl.d3(new gt0((x3c) obj3, tLObject, this.c, this.b, (HashSet) obj2, (x30) obj));
                 return;
             default:
-                gl.d3(new et0((dac) obj3, (z9c) obj2, tLObject, this.c, tL_error, this.b, (HashSet) obj));
+                gl.d3(new et0((gac) obj3, (cac) obj2, tLObject, this.c, tL_error, this.b, (HashSet) obj));
                 return;
         }
     }
@@ -85,10 +85,10 @@ public final class dt0 implements RequestDelegate {
         this.f = jcVar;
     }
 
-    public dt0(fg7 fg7Var, gl6 gl6Var, long j, bg7 bg7Var, boolean z) {
+    public dt0(fg7 fg7Var, fl6 fl6Var, long j, bg7 bg7Var, boolean z) {
         this.a = (byte) 3;
         this.d = fg7Var;
-        this.e = gl6Var;
+        this.e = fl6Var;
         this.b = j;
         this.f = bg7Var;
         this.c = z;

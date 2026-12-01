@@ -11,7 +11,7 @@ public class h31 {
     public int a;
     public int b;
     public u11 c;
-    public tua d;
+    public uua d;
     public final l21 e;
     public final x11 f;
     public final e g;
@@ -91,10 +91,10 @@ public class h31 {
             return new h31();
         }
         if (eVar instanceof ov1) {
-            um4 um4Var = l21.IN_OUT_OFFSET_Y;
+            tm4 tm4Var = l21.IN_OUT_OFFSET_Y;
             l21Var.e(-2, 1);
         } else if (eVar instanceof yk3) {
-            um4 um4Var2 = l21.IN_OUT_OFFSET_Y;
+            tm4 tm4Var2 = l21.IN_OUT_OFFSET_Y;
             l21Var.e(-1, 0);
         }
         return new h31(eVar, eVar.getBulletinLayoutContainer(), l21Var, i);
@@ -117,7 +117,7 @@ public class h31 {
             if (x == this) {
                 x = null;
             }
-            WeakHashMap weakHashMap = lmc.a;
+            WeakHashMap weakHashMap = pmc.a;
             if (l21Var.isLaidOut() || this.u) {
                 l21Var.removeCallbacks(this.i);
                 if (z) {
@@ -218,18 +218,18 @@ public class h31 {
                             }
                             int i10 = h31Var2.p;
                             if (i10 != i9) {
-                                tua tuaVar = h31Var2.d;
-                                if (tuaVar != null && tuaVar.f) {
-                                    tuaVar.m.i = i9;
+                                uua uuaVar = h31Var2.d;
+                                if (uuaVar != null && uuaVar.f) {
+                                    uuaVar.m.i = i9;
                                 } else {
-                                    tua tuaVar2 = new tua(new wm4(i10));
-                                    uua uuaVar = new uua();
-                                    uuaVar.i = i9;
-                                    uuaVar.b(900.0f);
-                                    uuaVar.a(1.0f);
-                                    tuaVar2.m = uuaVar;
-                                    h31Var2.d = tuaVar2;
-                                    tuaVar2.b(new s10(h31Var2, (byte) 1));
+                                    uua uuaVar2 = new uua(new vm4(i10));
+                                    vua vuaVar = new vua();
+                                    vuaVar.i = i9;
+                                    vuaVar.b(900.0f);
+                                    vuaVar.a(1.0f);
+                                    uuaVar2.m = vuaVar;
+                                    h31Var2.d = uuaVar2;
+                                    uuaVar2.b(new s10(h31Var2, (byte) 1));
                                     h31Var2.d.a(new tw0(h31Var2, (byte) 1));
                                 }
                                 h31Var2.d.h();
@@ -246,7 +246,7 @@ public class h31 {
                 frameLayout.addView(x11Var);
                 return;
             }
-            qmb.g("Layout has incorrect parent");
+            rmb.g("Layout has incorrect parent");
         }
     }
 

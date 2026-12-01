@@ -1,19 +1,29 @@
 package defpackage;
 
-import org.webrtc.VideoFrame;
-public abstract class rrc {
-    public static final int[] a;
+import android.animation.ValueAnimator;
+public final class rrc implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final src b;
 
-    static {
-        int[] iArr = new int[VideoFrame.TextureBuffer.Type.values().length];
-        a = iArr;
-        try {
-            iArr[VideoFrame.TextureBuffer.Type.OES.ordinal()] = 1;
-        } catch (NoSuchFieldError unused) {
-        }
-        try {
-            a[VideoFrame.TextureBuffer.Type.RGB.ordinal()] = 2;
-        } catch (NoSuchFieldError unused2) {
+    public rrc(src srcVar, byte b) {
+        this.a = b;
+        this.b = srcVar;
+    }
+
+    @Override
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        src srcVar = this.b;
+        switch (b) {
+            case 0:
+                srcVar.getClass();
+                srcVar.R = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                srcVar.a(srcVar.S, srcVar.T);
+                return;
+            default:
+                srcVar.a0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                srcVar.invalidate();
+                return;
         }
     }
 }

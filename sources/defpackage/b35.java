@@ -1,4 +1,16 @@
 package defpackage;
-public interface b35 {
-    void onConnectionFailed(zt2 zt2Var);
+
+import java.util.Collections;
+import java.util.Set;
+import java.util.WeakHashMap;
+public abstract class b35 {
+    public static final Set a = Collections.newSetFromMap(new WeakHashMap());
+
+    public boolean a(fed fedVar) {
+        throw new UnsupportedOperationException();
+    }
+
+    public void b() {
+        throw new UnsupportedOperationException();
+    }
 }

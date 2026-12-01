@@ -1,151 +1,51 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Color;
-import android.graphics.ColorFilter;
-import android.graphics.LinearGradient;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.graphics.Shader;
-import android.graphics.drawable.Drawable;
-import android.util.SparseArray;
-import android.view.View;
-import java.util.ArrayList;
-public final class oq4 extends Drawable {
-    public static ilb j;
-    public static final int[] k = {7322096, 16766590, 13338331, 9367192, 16749490, 16478047};
-    public static final SparseArray l;
-    public final ilb a;
-    public LinearGradient b;
-    public int e;
-    public final Paint f;
-    public final Paint g;
-    public int[] h;
-    public final Matrix c = new Matrix();
-    public final ArrayList d = new ArrayList();
-    public int i = -1;
+import android.os.Bundle;
+public final class oq4 implements Runnable {
+    public final byte a;
+    public final y4c b;
 
-    static {
-        SparseArray sparseArray = new SparseArray();
-        l = sparseArray;
-        sparseArray.put(7322096, new int[]{-16687423, -11814913});
-        sparseArray.put(16766590, new int[]{-1419264, -9380});
-        sparseArray.put(13338331, new int[]{-6014789, -1737985});
-        sparseArray.put(9367192, new int[]{-15617007, -6823116});
-        sparseArray.put(16749490, new int[]{-1826470, -34407});
-        sparseArray.put(16478047, new int[]{-3795707, -36532});
-    }
-
-    public oq4(int i) {
-        ilb ilbVar = j;
-        if (ilbVar == null) {
-            ilbVar = jlb.g(2131624291, -1);
-            j = ilbVar;
-        }
-        ilb clone = ilbVar.clone();
-        SparseArray sparseArray = clone.r;
-        this.a = clone;
-        ArrayList arrayList = clone.a;
-        arrayList.add(arrayList.get(0));
-        Paint paint = new Paint(1);
-        this.g = paint;
-        Paint paint2 = new Paint(1);
-        this.f = paint2;
-        paint2.setStrokeWidth(gl.M(1.0f));
-        paint2.setStyle(Paint.Style.STROKE);
-        sparseArray.put(1, paint);
-        sparseArray.put(2, paint2);
-        b(i);
-    }
-
-    public static int a(int i, int i2) {
-        int abs = Math.abs(Color.red(i) - Color.red(i2));
-        return Math.abs(Color.blue(i) - Color.blue(i2)) + Math.abs(Color.green(i) - Color.green(i2)) + abs;
-    }
-
-    public final void b(int i) {
-        int[] iArr;
-        int i2 = this.i;
-        if (i2 == i && i2 == -1) {
-            return;
-        }
-        this.i = i;
-        int[] iArr2 = k;
-        int a = a(iArr2[0], i);
-        this.e = 0;
-        for (int i3 = 0; i3 < 6; i3++) {
-            int a2 = a(iArr2[i3], i);
-            if (a2 < a) {
-                this.e = i3;
-                a = a2;
-            }
-        }
-        int[] iArr3 = (int[]) l.get(iArr2[this.e]);
-        if (ctb.I.o()) {
-            iArr = new int[]{yn2.f(0.2f, iArr3[0], -1), yn2.f(0.2f, iArr3[1], -1)};
-        } else {
-            iArr = iArr3;
-        }
-        this.h = iArr;
-        Paint paint = new Paint(1);
-        LinearGradient linearGradient = new LinearGradient(0.0f, 100.0f, 0.0f, 0.0f, iArr, (float[]) null, Shader.TileMode.CLAMP);
-        this.b = linearGradient;
-        linearGradient.setLocalMatrix(this.c);
-        paint.setShader(this.b);
-        this.a.r.put(0, paint);
-        this.g.setColor(yn2.f(0.1f, iArr[1], -1));
-        this.f.setColor(yn2.f(0.1f, iArr[0], -16777216));
+    public oq4(y4c y4cVar, byte b) {
+        this.a = b;
+        this.b = y4cVar;
     }
 
     @Override
-    public final void draw(Canvas canvas) {
-        Matrix matrix = this.c;
-        matrix.reset();
-        matrix.setScale(1.0f, getBounds().height() / 100.0f);
-        this.b.setLocalMatrix(matrix);
-        Rect bounds = getBounds();
-        ilb ilbVar = this.a;
-        ilbVar.setBounds(bounds);
-        ilbVar.draw(canvas);
-    }
-
-    @Override
-    public final int getIntrinsicHeight() {
-        return gl.M(24.0f);
-    }
-
-    @Override
-    public final int getIntrinsicWidth() {
-        return gl.M(24.0f);
-    }
-
-    @Override
-    public final int getOpacity() {
-        return 0;
-    }
-
-    @Override
-    public final void invalidateSelf() {
-        super.invalidateSelf();
-        int i = 0;
-        while (true) {
-            ArrayList arrayList = this.d;
-            if (i < arrayList.size()) {
-                ((View) arrayList.get(i)).invalidate();
-                i++;
-            } else {
+    public final void run() {
+        byte b = this.a;
+        y4c y4cVar = this.b;
+        switch (b) {
+            case 0:
+                if (y4cVar.getParentLayout() != null) {
+                    y4cVar.I = true;
+                    Bundle bundle = new Bundle();
+                    bundle.putLong("chat_id", y4cVar.a);
+                    ov1 ov1Var = new ov1(bundle);
+                    ov1Var.Ia = true;
+                    y4cVar.presentFragment(ov1Var);
+                    return;
+                }
                 return;
-            }
+            case 1:
+                y4cVar.y0();
+                y4cVar.C0();
+                return;
+            case 2:
+                y4cVar.y0();
+                return;
+            case 3:
+                y4cVar.S0(true);
+                return;
+            case 4:
+                y4cVar.B0 = null;
+                y4cVar.Z0(true, false);
+                return;
+            case 5:
+                y4cVar.finishPreviewFragment();
+                return;
+            default:
+                y4cVar.O.postOnAnimation(new oq4(y4cVar, (byte) 2));
+                return;
         }
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-        this.a.setAlpha(i);
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

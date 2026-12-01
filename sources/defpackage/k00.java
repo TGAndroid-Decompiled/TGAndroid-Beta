@@ -28,16 +28,16 @@ public final class k00 implements AudioManager.OnAudioFocusChangeListener {
                             return;
                         }
                         n00Var.b(2);
-                        j84 j84Var = n00Var.c;
-                        if (j84Var != null) {
-                            j84Var.h.b(33, 1, 0).b();
+                        i84 i84Var = n00Var.c;
+                        if (i84Var != null) {
+                            i84Var.h.b(33, 1, 0).b();
                             return;
                         }
                         return;
                     }
-                    j84 j84Var2 = n00Var.c;
-                    if (j84Var2 != null) {
-                        j84Var2.h.b(33, -1, 0).b();
+                    i84 i84Var2 = n00Var.c;
+                    if (i84Var2 != null) {
+                        i84Var2.h.b(33, -1, 0).b();
                     }
                     n00Var.a();
                     n00Var.b(1);
@@ -46,9 +46,9 @@ public final class k00 implements AudioManager.OnAudioFocusChangeListener {
                     n00Var.b(4);
                     return;
                 } else {
-                    j84 j84Var3 = n00Var.c;
-                    if (j84Var3 != null) {
-                        j84Var3.h.b(33, 0, 0).b();
+                    i84 i84Var3 = n00Var.c;
+                    if (i84Var3 != null) {
+                        i84Var3.h.b(33, 0, 0).b();
                     }
                     n00Var.b(3);
                     return;

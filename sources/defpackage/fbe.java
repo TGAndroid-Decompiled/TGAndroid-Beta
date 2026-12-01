@@ -1,42 +1,30 @@
 package defpackage;
-public final class fbe {
-    public final byte a;
 
-    public static int a(long j, byte[] bArr, int i, int i2) {
-        int i3;
-        if (i2 != 0) {
-            if (i2 != 1) {
-                if (i2 == 2) {
-                    byte a = dae.a(j, bArr);
-                    byte a2 = dae.a(j + 1, bArr);
-                    fbe fbeVar = uae.a;
-                    if (i > -12 || a > -65 || a2 > -65) {
-                        return -1;
-                    }
-                    i ^= a << 8;
-                    i3 = a2 << 16;
-                } else {
-                    b95.g();
-                    return 0;
-                }
-            } else {
-                byte a3 = dae.a(j, bArr);
-                fbe fbeVar2 = uae.a;
-                if (i > -12 || a3 > -65) {
-                    return -1;
-                }
-                i3 = a3 << 8;
+import j$.util.concurrent.ConcurrentHashMap;
+import java.lang.ref.Reference;
+import java.lang.ref.ReferenceQueue;
+import java.util.List;
+public final class fbe extends hcf {
+    public final xhb a = new xhb((byte) 16);
+
+    @Override
+    public final void a(Exception exc) {
+        exc.printStackTrace();
+        xhb xhbVar = this.a;
+        ConcurrentHashMap concurrentHashMap = (ConcurrentHashMap) xhbVar.b;
+        ReferenceQueue referenceQueue = (ReferenceQueue) xhbVar.c;
+        for (Reference poll = referenceQueue.poll(); poll != null; poll = referenceQueue.poll()) {
+            concurrentHashMap.remove(poll);
+        }
+        List<Throwable> list = (List) concurrentHashMap.get(new uae(exc));
+        if (list == null) {
+            return;
+        }
+        synchronized (list) {
+            for (Throwable th : list) {
+                System.err.print("Suppressed: ");
+                th.printStackTrace();
             }
-            return i ^ i3;
         }
-        fbe fbeVar3 = uae.a;
-        if (i > -12) {
-            return -1;
-        }
-        return i;
-    }
-
-    public final boolean b(byte[] r22, int r23, int r24) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.fbe.b(byte[], int, int):boolean");
     }
 }

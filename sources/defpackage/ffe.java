@@ -1,17 +1,28 @@
 package defpackage;
-public final class ffe implements gv7 {
-    public static final ffe a = new Object();
+public final class ffe extends afc {
+    public boolean b;
+    public final Object c;
 
-    static {
-        nsb.z(nsb.p(tid.class, nsb.t(nsb.p(tid.class, nsb.t(nsb.p(tid.class, new mhd(1)), 2)), 3)));
+    public ffe(Object obj) {
+        super((byte) 12);
+        this.c = obj;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            hv7 hv7Var = (hv7) obj2;
-            throw null;
+    public final boolean hasNext() {
+        if (!this.b) {
+            return true;
         }
-        throw new ClassCastException();
+        return false;
+    }
+
+    @Override
+    public final Object next() {
+        if (!this.b) {
+            this.b = true;
+            return this.c;
+        }
+        a95.m();
+        return null;
     }
 }

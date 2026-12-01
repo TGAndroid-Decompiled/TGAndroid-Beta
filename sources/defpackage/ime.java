@@ -1,30 +1,22 @@
 package defpackage;
-public enum ime implements kye {
-    UNRECOGNIZED(0),
-    CODE_128(1),
-    CODE_39(2),
-    CODE_93(3),
-    CODABAR(4),
-    DATA_MATRIX(5),
-    EAN_13(6),
-    EAN_8(7),
-    ITF(8),
-    QR_CODE(9),
-    UPC_A(10),
-    UPC_E(11),
-    PDF417(12),
-    AZTEC(13),
-    DATABAR(14),
-    TEZ_CODE(16);
-    
-    public final byte a;
-
-    ime(int i) {
-        this.a = i;
-    }
+public final class ime implements hv7 {
+    public static final ime a = new Object();
+    public static final pc4 b = new pc4("maxMs", m00.n(psb.q(rsd.class, new lqd(1))));
+    public static final pc4 c = new pc4("minMs", m00.n(psb.q(rsd.class, new lqd(2))));
+    public static final pc4 d = new pc4("avgMs", m00.n(psb.q(rsd.class, new lqd(3))));
+    public static final pc4 e = new pc4("firstQuartileMs", m00.n(psb.q(rsd.class, new lqd(4))));
+    public static final pc4 f = new pc4("medianMs", m00.n(psb.q(rsd.class, new lqd(5))));
+    public static final pc4 g = new pc4("thirdQuartileMs", m00.n(psb.q(rsd.class, new lqd(6))));
 
     @Override
-    public final String toString() {
-        return "<" + ime.class.getName() + '@' + Integer.toHexString(System.identityHashCode(this)) + " number=" + ((int) this.a) + " name=" + name() + '>';
+    public final void a(Object obj, Object obj2) {
+        mdf mdfVar = (mdf) obj;
+        iv7 iv7Var = (iv7) obj2;
+        iv7Var.a(b, mdfVar.a);
+        iv7Var.a(c, mdfVar.b);
+        iv7Var.a(d, mdfVar.c);
+        iv7Var.a(e, mdfVar.d);
+        iv7Var.a(f, mdfVar.e);
+        iv7Var.a(g, mdfVar.f);
     }
 }

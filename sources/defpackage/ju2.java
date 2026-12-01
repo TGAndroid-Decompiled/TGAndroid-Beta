@@ -4,13 +4,13 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 public final class ju2 implements Runnable {
     public final byte a;
-    public final lhc b;
+    public final ohc b;
     public final TLObject c;
     public final TLRPC.TL_error d;
 
-    public ju2(lhc lhcVar, TLObject tLObject, TLRPC.TL_error tL_error, byte b) {
+    public ju2(ohc ohcVar, TLObject tLObject, TLRPC.TL_error tL_error, byte b) {
         this.a = b;
-        this.b = lhcVar;
+        this.b = ohcVar;
         this.c = tLObject;
         this.d = tL_error;
     }
@@ -21,10 +21,10 @@ public final class ju2 implements Runnable {
         byte b = this.a;
         TLRPC.TL_error tL_error = this.d;
         TLObject tLObject = this.c;
-        lhc lhcVar = this.b;
+        ohc ohcVar = this.b;
         switch (b) {
             case 0:
-                lhcVar.a(tLObject, tL_error);
+                ohcVar.a(tLObject, tL_error);
                 return;
             default:
                 if (tLObject instanceof TLRPC.TL_payments_starsRevenueStats) {
@@ -32,7 +32,7 @@ public final class ju2 implements Runnable {
                 } else {
                     tL_starsRevenueStatus = null;
                 }
-                lhcVar.a(tL_starsRevenueStatus, tL_error);
+                ohcVar.a(tL_starsRevenueStatus, tL_error);
                 return;
         }
     }

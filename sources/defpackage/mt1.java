@@ -1,7 +1,7 @@
 package defpackage;
 
 import android.app.Activity;
-public final class mt1 extends lj5 {
+public final class mt1 extends kj5 {
     public final ov1 X0;
 
     public mt1(ov1 ov1Var, Activity activity) {

@@ -1,66 +1,50 @@
 package defpackage;
 
-import java.util.Comparator;
-import java.util.List;
-public final class n26 implements Comparator {
+import android.telephony.PhoneNumberUtils;
+import j$.util.function.Predicate$CC;
+import java.util.function.Predicate;
+public final class n26 implements Predicate {
     public final byte a;
-    public final se6 b;
+    public final String b;
 
-    public n26(se6 se6Var, byte b) {
+    public n26(String str, byte b) {
         this.a = b;
-        this.b = se6Var;
+        this.b = str;
+    }
+
+    public final Predicate and(Predicate predicate) {
+        byte b = this.a;
+        return Predicate$CC.$default$and(this, predicate);
+    }
+
+    public final Predicate negate() {
+        byte b = this.a;
+        return Predicate$CC.$default$negate(this);
+    }
+
+    public final Predicate or(Predicate predicate) {
+        byte b = this.a;
+        return Predicate$CC.$default$or(this, predicate);
     }
 
     @Override
-    public final int compare(Object obj, Object obj2) {
+    public final boolean test(Object obj) {
         byte b = this.a;
-        se6 se6Var = this.b;
-        se6 se6Var2 = (se6) obj;
-        se6 se6Var3 = (se6) obj2;
+        String str = this.b;
+        String str2 = (String) obj;
         switch (b) {
             case 0:
-                if (se6Var2 != se6Var) {
-                    if (se6Var3 != se6Var) {
-                        int i = se6Var2.k;
-                        int i2 = se6Var3.k;
-                        if (i == i2) {
-                            return se6Var2.a.compareTo(se6Var3.a);
-                        }
-                        if (i <= i2) {
-                            if (i >= i2) {
-                                return 0;
-                            }
-                        }
-                    }
-                    return 1;
+                if (str2 == null || !str2.equals(str)) {
+                    return false;
                 }
-                return -1;
+                return true;
+            case 1:
+                return PhoneNumberUtils.compare(str, str2);
             default:
-                if (se6Var2 != se6Var) {
-                    if (se6Var3 != se6Var) {
-                        List list = dac.N;
-                        int indexOf = list.indexOf(se6Var2.f);
-                        int indexOf2 = list.indexOf(se6Var3.f);
-                        if (indexOf >= 0) {
-                            if (indexOf2 >= 0) {
-                                return indexOf - indexOf2;
-                            }
-                        } else if (indexOf2 < 0) {
-                            int i3 = se6Var2.k;
-                            int i4 = se6Var3.k;
-                            if (i3 == i4) {
-                                return se6Var2.a.compareTo(se6Var3.a);
-                            }
-                            if (i3 <= i4) {
-                                if (i3 >= i4) {
-                                    return 0;
-                                }
-                            }
-                        }
-                    }
-                    return 1;
+                if (str2 == null || !str2.equals(str)) {
+                    return false;
                 }
-                return -1;
+                return true;
         }
     }
 }

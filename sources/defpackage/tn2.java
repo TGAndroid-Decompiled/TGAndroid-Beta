@@ -22,26 +22,26 @@ public final class tn2 extends FrameLayout {
         textView.setTextColor(-1711276033);
         textView.setTextSize(1, 14.0f);
         textView.setTypeface(gl.o());
-        addView(textView, uxe.d(-2, -2.0f, 3, 8.0f, 0.0f, 8.0f, 0.0f));
+        addView(textView, vxe.d(-2, -2.0f, 3, 8.0f, 0.0f, 8.0f, 0.0f));
         qn2 qn2Var = new qn2(vn2Var, context);
         this.b = qn2Var;
-        addView(qn2Var, uxe.d(-1, -1.0f, 3, 0.0f, 16.0f, 78.0f, 0.0f));
+        addView(qn2Var, vxe.d(-1, -1.0f, 3, 0.0f, 16.0f, 78.0f, 0.0f));
         EditTextBoldCursor editTextBoldCursor = new EditTextBoldCursor(context);
         this.c = editTextBoldCursor;
         editTextBoldCursor.setTextSize(1, 16.0f);
-        editTextBoldCursor.setBackground(ctb.b0(gl.M(10.0f), 436207615));
+        editTextBoldCursor.setBackground(etb.b0(gl.M(10.0f), 436207615));
         editTextBoldCursor.setPadding(0, 0, 0, 0);
         editTextBoldCursor.setTextColor(-1);
         editTextBoldCursor.setGravity(17);
         editTextBoldCursor.setSingleLine();
         editTextBoldCursor.setImeOptions(6);
-        editTextBoldCursor.setImeActionLabel(ve6.M0(2131751311, null), 6);
+        editTextBoldCursor.setImeActionLabel(ue6.M0(2131751311, null), 6);
         editTextBoldCursor.setInputType(2);
         editTextBoldCursor.setTypeface(gl.o());
         editTextBoldCursor.addTextChangedListener(new cz(this));
         editTextBoldCursor.setOnFocusChangeListener(new ft0(this, (byte) 2));
         editTextBoldCursor.setOnEditorActionListener(new lh((byte) 2));
-        addView(editTextBoldCursor, uxe.e(72, 36, 85));
+        addView(editTextBoldCursor, vxe.e(72, 36, 85));
     }
 
     public final void a(int i) {
@@ -51,13 +51,13 @@ public final class tn2 extends FrameLayout {
         if (i != 0) {
             if (i != 1) {
                 if (i == 2) {
-                    textView.setText(ve6.M0(2131747386, null).toUpperCase());
+                    textView.setText(ue6.M0(2131747384, null).toUpperCase());
                 }
             } else {
-                textView.setText(ve6.M0(2131747385, null).toUpperCase());
+                textView.setText(ue6.M0(2131747383, null).toUpperCase());
             }
         } else {
-            textView.setText(ve6.M0(2131747383, null).toUpperCase());
+            textView.setText(ue6.M0(2131747381, null).toUpperCase());
         }
         b();
     }

@@ -8,20 +8,20 @@ public final class dk0 implements gz0 {
     public int c;
     public final Object d;
 
-    public dk0(il7 il7Var, kq4 kq4Var) {
-        m28 m28Var = il7Var.e;
-        this.d = m28Var;
-        m28Var.N(12);
-        int E = m28Var.E();
-        if ("audio/raw".equals(kq4Var.t)) {
-            int u = jhc.u(kq4Var.Q) * kq4Var.N;
+    public dk0(il7 il7Var, jq4 jq4Var) {
+        n28 n28Var = il7Var.e;
+        this.d = n28Var;
+        n28Var.N(12);
+        int E = n28Var.E();
+        if ("audio/raw".equals(jq4Var.t)) {
+            int u = mhc.u(jq4Var.Q) * jq4Var.N;
             if (E % u != 0) {
-                ald.f("BoxParsers", "Audio sample size mismatch. stsd sample size: " + u + ", stsz sample size: " + E);
+                bld.f("BoxParsers", "Audio sample size mismatch. stsd sample size: " + u + ", stsz sample size: " + E);
                 E = u;
             }
         }
         this.b = E == 0 ? -1 : E;
-        this.c = m28Var.E();
+        this.c = n28Var.E();
     }
 
     @Override
@@ -38,7 +38,7 @@ public final class dk0 implements gz0 {
     public final int c() {
         int i = this.b;
         if (i == -1) {
-            return ((m28) this.d).E();
+            return ((n28) this.d).E();
         }
         return i;
     }
@@ -88,7 +88,7 @@ public final class dk0 implements gz0 {
             }
             return i2;
         }
-        ue6.j(String.valueOf(i));
+        te6.i(String.valueOf(i));
         return 0;
     }
 

@@ -1,5 +1,5 @@
 package defpackage;
-public final class ea0 extends j94 {
+public final class ea0 extends i94 {
     public final Integer a;
 
     public ea0(Integer num) {
@@ -10,11 +10,11 @@ public final class ea0 extends j94 {
         if (obj == this) {
             return true;
         }
-        if (!(obj instanceof j94)) {
+        if (!(obj instanceof i94)) {
             return false;
         }
         Integer num = this.a;
-        ea0 ea0Var = (ea0) ((j94) obj);
+        ea0 ea0Var = (ea0) ((i94) obj);
         if (num == null) {
             if (ea0Var.a == null) {
                 return true;

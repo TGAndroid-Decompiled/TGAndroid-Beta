@@ -1,28 +1,61 @@
 package defpackage;
 
-import android.view.View;
-public final class tm8 implements View.OnClickListener {
-    public final byte a;
-    public final ix5 b;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+public final class tm8 implements Runnable {
+    public final byte a = 1;
+    public final an8 b;
+    public final boolean c;
+    public final TLRPC.PollAnswer d;
+    public final e e;
+    public final ArrayList f;
 
-    public tm8(ix5 ix5Var, byte b) {
-        this.a = b;
-        this.b = ix5Var;
+    public tm8(an8 an8Var, boolean z, TLRPC.PollAnswer pollAnswer, e eVar, ArrayList arrayList) {
+        this.b = an8Var;
+        this.c = z;
+        this.d = pollAnswer;
+        this.e = eVar;
+        this.f = arrayList;
     }
 
     @Override
-    public final void onClick(View view) {
+    public final void run() {
         byte b = this.a;
-        ix5 ix5Var = this.b;
+        ArrayList arrayList = this.f;
+        e eVar = this.e;
+        TLRPC.PollAnswer pollAnswer = this.d;
+        boolean z = this.c;
+        an8 an8Var = this.b;
         switch (b) {
             case 0:
-                h31.e();
-                ix5Var.s();
+                if (!z) {
+                    eVar.getSendMessagesHelper().v0(an8Var.I, null, null);
+                } else {
+                    arrayList.remove(pollAnswer);
+                    eVar.getSendMessagesHelper().v0(an8Var.I, arrayList, null);
+                }
+                an8Var.b(true);
                 return;
             default:
-                h31.e();
-                ix5Var.s();
+                if (!z) {
+                    ArrayList arrayList2 = new ArrayList(1);
+                    arrayList2.add(pollAnswer);
+                    eVar.getSendMessagesHelper().v0(an8Var.I, arrayList2, null);
+                } else {
+                    arrayList.add(pollAnswer);
+                    eVar.getSendMessagesHelper().v0(an8Var.I, arrayList, null);
+                }
+                an8Var.b(true);
                 return;
         }
+    }
+
+    public tm8(an8 an8Var, boolean z, e eVar, ArrayList arrayList, TLRPC.PollAnswer pollAnswer) {
+        this.b = an8Var;
+        this.c = z;
+        this.e = eVar;
+        this.f = arrayList;
+        this.d = pollAnswer;
     }
 }

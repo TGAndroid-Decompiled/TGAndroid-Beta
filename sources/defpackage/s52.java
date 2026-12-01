@@ -41,15 +41,15 @@ public final class s52 implements Runnable {
                 return;
             case 5:
                 boolean z6 = ChatAttachAlertPhotoLayout.J1;
-                kqa kqaVar = chatAttachAlertPhotoLayout.d.h2;
+                lqa lqaVar = chatAttachAlertPhotoLayout.d.h2;
                 ActionBarPopupWindow$ActionBarPopupWindowLayout popupLayout = chatAttachAlertPhotoLayout.N.getPopupLayout();
-                tqa menuOverlay = kqaVar.getMenuOverlay();
-                if (menuOverlay != null && kqaVar.c.a[0] != null && kqaVar.getTitlesAlpha() > 0.0f) {
-                    if (menuOverlay.e(kqaVar) && menuOverlay.I) {
+                uqa menuOverlay = lqaVar.getMenuOverlay();
+                if (menuOverlay != null && lqaVar.c.a[0] != null && lqaVar.getTitlesAlpha() > 0.0f) {
+                    if (menuOverlay.e(lqaVar) && menuOverlay.I) {
                         menuOverlay.a(true);
                         return;
                     } else {
-                        menuOverlay.f(kqaVar, null, popupLayout);
+                        menuOverlay.f(lqaVar, null, popupLayout);
                         return;
                     }
                 }

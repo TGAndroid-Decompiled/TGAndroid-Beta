@@ -3,7 +3,7 @@ package defpackage;
 import android.media.AudioDescriptor;
 import android.os.SystemClock;
 import android.view.View;
-public final class i00 implements fb6, ed, xtb, ytb, yl0, ku7 {
+public final class i00 implements fb6, ed, ztb, aub, yl0, lu7 {
     public final byte a;
 
     public i00(byte b) {
@@ -48,18 +48,18 @@ public final class i00 implements fb6, ed, xtb, ytb, yl0, ku7 {
                         long j2 = ((c10) qi2Var.e).f / i;
                         u40 u40Var = pb3Var.t;
                         u40Var.getClass();
-                        j = jhc.Z(u40Var.a.getSampleRate(), j2);
+                        j = mhc.Z(u40Var.a.getSampleRate(), j2);
                     } else {
                         j = -9223372036854775807L;
                     }
-                    pb3Var.n.A0(jhc.i0(j), ((c10) pb3Var.p.e).f, SystemClock.elapsedRealtime() - pb3Var.Z);
+                    pb3Var.n.A0(mhc.i0(j), ((c10) pb3Var.p.e).f, SystemClock.elapsedRealtime() - pb3Var.Z);
                     return;
                 }
                 return;
             case 3:
                 e40 e40Var2 = ((nb3) obj).a.n;
                 if (e40Var2 != null) {
-                    e40Var2.t(new qi5((byte) 14));
+                    e40Var2.t(new pi5((byte) 14));
                     return;
                 }
                 return;
@@ -90,7 +90,7 @@ public final class i00 implements fb6, ed, xtb, ytb, yl0, ku7 {
     }
 
     @Override
-    public final int l(ysb ysbVar, boolean z) {
+    public final int m(atb atbVar, boolean z) {
         float f;
         float f2;
         float f3;
@@ -110,106 +110,106 @@ public final class i00 implements fb6, ed, xtb, ytb, yl0, ku7 {
                 } else {
                     f = 0.76f;
                 }
-                int v0 = ctb.v0(ctb.d6, ysbVar);
+                int v0 = etb.v0(etb.d6, atbVar);
                 if (z) {
-                    return ctb.p1(0.9f, -15658735);
+                    return etb.p1(0.9f, -15658735);
                 }
-                return hzd.m(f, v0, -14145496);
+                return izd.m(f, v0, -14145496);
             case 11:
                 if (mb6.e(262144)) {
                     f2 = 0.85f;
                 } else {
                     f2 = 0.76f;
                 }
-                return ctb.p1(f2, ctb.v0(ctb.d6, ysbVar));
+                return etb.p1(f2, etb.v0(etb.d6, atbVar));
             case 12:
                 if (!mb6.e(256)) {
-                    return ctb.w0(null, ctb.G8, false);
+                    return etb.w0(null, etb.G8, false);
                 }
-                int w0 = ctb.w0(null, ctb.G8, false);
+                int w0 = etb.w0(null, etb.G8, false);
                 if (z) {
                     f3 = 0.85f;
                 } else {
                     f3 = 0.825f;
                 }
-                return ctb.p1(f3, w0);
+                return etb.p1(f3, w0);
             case 13:
                 if (mb6.e(262144)) {
                     f4 = 0.85f;
                 } else {
                     f4 = 0.76f;
                 }
-                return hzd.m(f4, ctb.v0(ctb.d6, ysbVar), ctb.v0(ctb.Je, ysbVar));
+                return izd.m(f4, etb.v0(etb.d6, atbVar), etb.v0(etb.Je, atbVar));
             case 14:
                 if (mb6.e(262144)) {
                     f5 = 0.85f;
                 } else {
                     f5 = 0.8f;
                 }
-                return hzd.m(f5, ctb.v0(ctb.a7, ysbVar), ctb.v0(ctb.d6, ysbVar));
+                return izd.m(f5, etb.v0(etb.a7, atbVar), etb.v0(etb.d6, atbVar));
             case 15:
                 if (mb6.e(262144)) {
                     f6 = 0.85f;
                 } else {
                     f6 = 0.76f;
                 }
-                return hzd.m(f6, ctb.v0(ctb.d6, ysbVar), ctb.v0(ctb.Ql, ysbVar));
+                return izd.m(f6, etb.v0(etb.d6, atbVar), etb.v0(etb.Ql, atbVar));
             case 16:
                 if (mb6.e(262144)) {
                     f7 = 0.85f;
                 } else {
                     f7 = 0.76f;
                 }
-                return hzd.m(f7, ctb.v0(ctb.d6, ysbVar), ctb.v0(ctb.Ql, ysbVar));
+                return izd.m(f7, etb.v0(etb.d6, atbVar), etb.v0(etb.Ql, atbVar));
             case 17:
                 return 855638016;
             case 18:
                 return 1073741824;
             case 19:
-                return ctb.p1(0.88f, ctb.v0(ctb.d6, ysbVar));
+                return etb.p1(0.88f, etb.v0(etb.d6, atbVar));
             case 20:
                 if (mb6.e(262144)) {
                     f8 = 0.85f;
                 } else {
                     f8 = 0.76f;
                 }
-                return ctb.p1(f8, ctb.v0(ctb.wj, ysbVar));
+                return etb.p1(f8, etb.v0(etb.wj, atbVar));
             case 21:
-                int v02 = ctb.v0(ctb.h5, ysbVar);
+                int v02 = etb.v0(etb.h5, atbVar);
                 if (z) {
                     f9 = 0.82f;
                 } else {
                     f9 = 0.78f;
                 }
-                return ctb.p1(f9, v02);
+                return etb.p1(f9, v02);
             case 22:
-                return ctb.p1(0.075f, -16777216);
+                return etb.p1(0.075f, -16777216);
             case 23:
-                int v03 = ctb.v0(ctb.G8, ysbVar);
+                int v03 = etb.v0(etb.G8, atbVar);
                 if (z) {
                     f10 = 0.85f;
                 } else {
                     f10 = 0.825f;
                 }
-                return ctb.p1(f10, v03);
+                return etb.p1(f10, v03);
             case 24:
                 if (mb6.e(262144)) {
                     f11 = 0.85f;
                 } else {
                     f11 = 0.76f;
                 }
-                return hzd.m(f11, ctb.v0(ctb.d6, ysbVar), ctb.v0(ctb.Pl, ysbVar));
+                return izd.m(f11, etb.v0(etb.d6, atbVar), etb.v0(etb.Pl, atbVar));
             case 25:
                 if (mb6.e(262144)) {
                     f12 = 0.85f;
                 } else {
                     f12 = 0.76f;
                 }
-                return ctb.p1(f12, ctb.v0(ctb.d6, ysbVar));
+                return etb.p1(f12, etb.v0(etb.d6, atbVar));
             case 26:
-                return ctb.p1(0.78f, ctb.v0(ctb.h5, ysbVar));
+                return etb.p1(0.78f, etb.v0(etb.h5, atbVar));
             case 27:
-                return ctb.p1(0.7f, ctb.v0(ctb.d6, ysbVar));
+                return etb.p1(0.7f, etb.v0(etb.d6, atbVar));
             default:
                 mb6.e(262144);
                 return 0;

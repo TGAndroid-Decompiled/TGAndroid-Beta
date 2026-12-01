@@ -3,7 +3,7 @@ package defpackage;
 import java.util.ArrayList;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-public final class vma implements k0a, rm6 {
+public final class vma implements l0a, qm6 {
     public final xma a;
 
     public vma(xma xmaVar) {
@@ -16,29 +16,29 @@ public final class vma implements k0a, rm6 {
     }
 
     @Override
-    public final gl6 G0() {
+    public final fl6 G0() {
         return null;
     }
 
     @Override
-    public final boolean a(sm6 sm6Var, boolean z) {
-        int intValue = ((Integer) sm6Var.getTag()).intValue();
+    public final boolean a(rm6 rm6Var, boolean z) {
+        int intValue = ((Integer) rm6Var.getTag()).intValue();
         xma xmaVar = this.a;
         TLObject E = xmaVar.E(intValue);
         if (E instanceof TLRPC.ChannelParticipant) {
             TLRPC.ChannelParticipant channelParticipant = (TLRPC.ChannelParticipant) E;
             TLRPC.TL_chatChannelParticipant tL_chatChannelParticipant = new TLRPC.TL_chatChannelParticipant();
             tL_chatChannelParticipant.channelParticipant = channelParticipant;
-            tL_chatChannelParticipant.user_id = a87.B1(channelParticipant.peer);
+            tL_chatChannelParticipant.user_id = z77.B1(channelParticipant.peer);
             tL_chatChannelParticipant.inviter_id = channelParticipant.inviter_id;
             tL_chatChannelParticipant.date = channelParticipant.date;
-            return xmaVar.s.G1.g(tL_chatChannelParticipant, true, !z, sm6Var);
+            return xmaVar.s.G1.g(tL_chatChannelParticipant, true, !z, rm6Var);
         }
         return false;
     }
 
     @Override
-    public final gl6 e1() {
+    public final fl6 e1() {
         return null;
     }
 
@@ -52,15 +52,15 @@ public final class vma implements k0a, rm6 {
             if (i2 == 0) {
                 int i3 = 0;
                 while (true) {
-                    eoa eoaVar = xmaVar.s;
-                    zma[] zmaVarArr = eoaVar.n0;
+                    foa foaVar = xmaVar.s;
+                    zma[] zmaVarArr = foaVar.n0;
                     if (i3 < zmaVarArr.length) {
                         zma zmaVar = zmaVarArr[i3];
                         if (zmaVar.F == 7) {
                             if (xmaVar.h == 0) {
                                 zmaVar.w.e(false, true);
                             } else {
-                                eoaVar.i(zmaVar.h, 0, null);
+                                foaVar.i(zmaVar.h, 0, null);
                             }
                         }
                         i3++;

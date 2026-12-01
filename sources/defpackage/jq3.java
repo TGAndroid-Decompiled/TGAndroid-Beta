@@ -1,28 +1,19 @@
 package defpackage;
 
-import android.view.DisplayCutout;
-public final class jq3 {
-    public final DisplayCutout a;
+import java.util.concurrent.ScheduledFuture;
+public final class jq3 implements kq3 {
+    public final ScheduledFuture a;
 
-    public jq3(DisplayCutout displayCutout) {
-        this.a = displayCutout;
+    public jq3(ScheduledFuture scheduledFuture) {
+        this.a = scheduledFuture;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && jq3.class == obj.getClass()) {
-            return this.a.equals(((jq3) obj).a);
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return this.a.hashCode();
+    @Override
+    public final void dispose() {
+        this.a.cancel(false);
     }
 
     public final String toString() {
-        return "DisplayCutoutCompat{" + this.a + "}";
+        return "DisposableFutureHandle[" + this.a + ']';
     }
 }

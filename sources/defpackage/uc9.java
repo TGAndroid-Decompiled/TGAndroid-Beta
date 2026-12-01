@@ -1,115 +1,51 @@
 package defpackage;
 
-import android.graphics.PointF;
 import android.util.Log;
-import android.view.View;
+import android.view.animation.Interpolator;
 import androidx.recyclerview.widget.RecyclerView;
-public abstract class uc9 {
-    public int a = -1;
-    public RecyclerView b;
-    public jc9 c;
-    public boolean d;
-    public boolean e;
-    public View f;
-    public final tc9 g;
-    public boolean h;
+public final class uc9 {
+    public int a;
+    public int b;
+    public int c;
+    public int d;
+    public Interpolator e;
+    public boolean f;
+    public int g;
 
-    public uc9() {
-        ?? obj = new Object();
-        obj.d = -1;
-        obj.f = false;
-        obj.g = 0;
-        obj.a = 0;
-        obj.b = 0;
-        obj.c = Integer.MIN_VALUE;
-        obj.e = null;
-        this.g = obj;
-    }
-
-    public static void b(PointF pointF) {
-        float f = pointF.x;
-        float f2 = pointF.y;
-        float sqrt = (float) Math.sqrt((f2 * f2) + (f * f));
-        pointF.x /= sqrt;
-        pointF.y /= sqrt;
-    }
-
-    public PointF a(int i) {
-        jc9 jc9Var = this.c;
-        if (jc9Var instanceof b86) {
-            return ((b86) jc9Var).D0(i);
-        }
-        Log.w("RecyclerView", "You should override computeScrollVectorForPosition when the LayoutManager does not implement " + b86.class.getCanonicalName());
-        return null;
-    }
-
-    public final void c(int i, int i2) {
-        PointF a;
-        RecyclerView recyclerView = this.b;
-        if (this.a == -1 || recyclerView == null) {
-            h();
-        }
-        if (this.d && this.f == null && this.c != null && (a = a(this.a)) != null) {
-            float f = a.x;
-            if (f != 0.0f || a.y != 0.0f) {
-                recyclerView.y0((int) Math.signum(f), (int) Math.signum(a.y), null);
+    public final void a(RecyclerView recyclerView) {
+        int i = this.d;
+        if (i >= 0) {
+            this.d = -1;
+            recyclerView.f0(i);
+            this.f = false;
+        } else if (this.f) {
+            Interpolator interpolator = this.e;
+            if (interpolator != null && this.c < 1) {
+                rmb.g("If you provide an interpolator, you must set a positive duration");
+                return;
             }
-        }
-        boolean z = false;
-        this.d = false;
-        View view = this.f;
-        tc9 tc9Var = this.g;
-        if (view != null) {
-            this.b.getClass();
-            if (RecyclerView.T(view) == this.a) {
-                View view2 = this.f;
-                vc9 vc9Var = recyclerView.v0;
-                g(view2, tc9Var);
-                tc9Var.a(recyclerView);
-                h();
-            } else {
-                Log.e("RecyclerView", "Passed over target position while smooth scrolling.");
-                this.f = null;
+            int i2 = this.c;
+            if (i2 >= 1) {
+                recyclerView.s0.b(this.a, this.b, i2, interpolator);
+                int i3 = this.g + 1;
+                this.g = i3;
+                if (i3 > 10) {
+                    Log.e("RecyclerView", "Smooth Scroll action is being updated too frequently. Make sure you are not changing it unless necessary");
+                }
+                this.f = false;
+                return;
             }
-        }
-        if (this.e) {
-            vc9 vc9Var2 = recyclerView.v0;
-            d(i, i2, tc9Var);
-            if (tc9Var.d >= 0) {
-                z = true;
-            }
-            tc9Var.a(recyclerView);
-            if (z && this.e) {
-                this.d = true;
-                recyclerView.s0.a();
-            }
+            rmb.g("Scroll duration must be a positive number");
+        } else {
+            this.g = 0;
         }
     }
 
-    public abstract void d(int i, int i2, tc9 tc9Var);
-
-    public abstract void f();
-
-    public abstract void g(View view, tc9 tc9Var);
-
-    public final void h() {
-        if (!this.e) {
-            return;
-        }
-        this.e = false;
-        f();
-        this.b.v0.a = -1;
-        this.f = null;
-        this.a = -1;
-        this.d = false;
-        jc9 jc9Var = this.c;
-        if (jc9Var.e == this) {
-            jc9Var.e = null;
-        }
-        this.c = null;
-        this.b = null;
-    }
-
-    public void e() {
+    public final void b(int i, int i2, int i3, Interpolator interpolator) {
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
+        this.e = interpolator;
+        this.f = true;
     }
 }

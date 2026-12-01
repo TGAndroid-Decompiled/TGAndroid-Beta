@@ -1,39 +1,25 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-public final class b05 extends wza {
-    public final byte u3 = 0;
-    public final zy0 v3;
+import android.view.ViewTreeObserver;
+public final class b05 extends ii9 {
+    public final ViewTreeObserver d0;
+    public final tz4 e0;
 
-    public b05(n05 n05Var, Context context, int i, long j, ysb ysbVar) {
-        super(context, i, j, ysbVar, null);
-        this.v3 = n05Var;
+    public b05(long j, String str, long j2, atb atbVar, ViewTreeObserver viewTreeObserver, tz4 tz4Var) {
+        super(j, str, j2, atbVar);
+        this.d0 = viewTreeObserver;
+        this.e0 = tz4Var;
     }
 
     @Override
-    public final int K() {
-        switch (this.u3) {
-            case 1:
-                return ((wza) this.v3).K();
-            default:
-                return super.K();
-        }
+    public final void onPause() {
+        super.onPause();
+        this.d0.removeOnPreDrawListener(this.e0);
     }
 
     @Override
-    public final p31 j() {
-        switch (this.u3) {
-            case 0:
-                n05 n05Var = (n05) this.v3;
-                return new p31(n05Var.c, n05Var.H0);
-            default:
-                return super.j();
-        }
-    }
-
-    public b05(wza wzaVar, Context context, int i, long j, ysb ysbVar, View view) {
-        super(context, i, j, ysbVar, view);
-        this.v3 = wzaVar;
+    public final void onResume() {
+        super.onResume();
+        this.d0.addOnPreDrawListener(this.e0);
     }
 }

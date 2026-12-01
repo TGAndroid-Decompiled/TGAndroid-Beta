@@ -1,6 +1,8 @@
 package defpackage;
-public interface ok5 {
-    q28 a(kk5 kk5Var, gk5 gk5Var);
 
-    q28 f();
+import android.net.Uri;
+public interface ok5 {
+    void a();
+
+    boolean b(Uri uri, dd ddVar, boolean z);
 }

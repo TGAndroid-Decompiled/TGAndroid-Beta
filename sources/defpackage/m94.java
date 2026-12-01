@@ -1,22 +1,10 @@
 package defpackage;
-public interface m94 extends f83 {
-    void b(int i, int i2, byte[] bArr);
+public interface m94 {
+    public static final rcf v = new rcf((byte) 19);
 
-    boolean c(byte[] bArr, int i, int i2, boolean z);
+    void B();
 
-    boolean d(byte[] bArr, int i, int i2, boolean z);
+    c7c c0(int i, int i2);
 
-    long e();
-
-    void g(int i);
-
-    long getLength();
-
-    long getPosition();
-
-    void k();
-
-    void n(int i);
-
-    void readFully(byte[] bArr, int i, int i2);
+    void f0(u3a u3aVar);
 }

@@ -1,5 +1,5 @@
 package defpackage;
-public final class rb implements thc {
+public final class rb implements whc {
     public final byte a;
 
     public rb(byte b) {

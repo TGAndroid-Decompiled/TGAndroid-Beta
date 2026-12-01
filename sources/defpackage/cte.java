@@ -1,17 +1,8 @@
 package defpackage;
-public final class cte implements gv7 {
-    public static final cte a = new Object();
 
-    static {
-        nsb.z(nsb.r(uud.class, nsb.v(nsb.r(uud.class, nsb.v(nsb.r(uud.class, nsb.v(nsb.r(uud.class, nsb.v(nsb.r(uud.class, new mtd(1)), 2)), 3)), 4)), 5)));
-    }
+import android.view.View;
+public abstract class cte {
+    public abstract View b(int i);
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            hv7 hv7Var = (hv7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
-    }
+    public abstract boolean c();
 }

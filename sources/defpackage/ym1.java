@@ -3,23 +3,23 @@ package defpackage;
 import java.util.ArrayList;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-public final class ym1 implements e89 {
+public final class ym1 implements f89 {
     public final byte a;
     public final ov1 b;
     public final boolean c;
-    public final a87 d;
+    public final z77 d;
 
-    public ym1(ov1 ov1Var, boolean z, a87 a87Var, byte b) {
+    public ym1(ov1 ov1Var, boolean z, z77 z77Var, byte b) {
         this.a = b;
         this.b = ov1Var;
         this.c = z;
-        this.d = a87Var;
+        this.d = z77Var;
     }
 
     @Override
     public final void h(long j, TLRPC.MessagePeerReaction messagePeerReaction) {
         byte b = this.a;
-        a87 a87Var = this.d;
+        z77 z77Var = this.d;
         boolean z = this.c;
         switch (b) {
             case 0:
@@ -27,7 +27,7 @@ public final class ym1 implements e89 {
                 ov1Var.getClass();
                 if (messagePeerReaction != null && messagePeerReaction.reaction != null && j != ov1Var.getUserConfig().e() && z) {
                     final ArrayList arrayList = new ArrayList(1);
-                    arrayList.add(a87Var);
+                    arrayList.add(z77Var);
                     TLObject b2 = ov1Var.getMessagesController().b2(j);
                     final ArrayList arrayList2 = new ArrayList(1);
                     arrayList2.add(b2);
@@ -35,7 +35,7 @@ public final class ym1 implements e89 {
                     TLRPC.TL_channels_getParticipant tL_channels_getParticipant = new TLRPC.TL_channels_getParticipant();
                     tL_channels_getParticipant.channel = fg7.i1(ov1Var.e);
                     tL_channels_getParticipant.participant = fg7.k1(b2);
-                    ov1Var.getConnectionsManager().sendRequestTyped(tL_channels_getParticipant, new hc((byte) 0), new lhc() {
+                    ov1Var.getConnectionsManager().sendRequestTyped(tL_channels_getParticipant, new hc((byte) 0), new ohc() {
                         @Override
                         public final void a(Object obj, Object obj2) {
                             switch (r5) {
@@ -72,7 +72,7 @@ public final class ym1 implements e89 {
                             }
                         }
                     });
-                    ov1Var.L5(true);
+                    ov1Var.M5(true);
                     return;
                 }
                 return;
@@ -81,7 +81,7 @@ public final class ym1 implements e89 {
                     final ov1 ov1Var2 = this.b;
                     if (j != ov1Var2.getUserConfig().e() && z) {
                         final ArrayList arrayList3 = new ArrayList(1);
-                        arrayList3.add(a87Var);
+                        arrayList3.add(z77Var);
                         TLObject b22 = ov1Var2.getMessagesController().b2(j);
                         final ArrayList arrayList4 = new ArrayList(1);
                         arrayList4.add(b22);
@@ -89,7 +89,7 @@ public final class ym1 implements e89 {
                         TLRPC.TL_channels_getParticipant tL_channels_getParticipant2 = new TLRPC.TL_channels_getParticipant();
                         tL_channels_getParticipant2.channel = fg7.i1(ov1Var2.e);
                         tL_channels_getParticipant2.participant = fg7.k1(b22);
-                        ov1Var2.getConnectionsManager().sendRequestTyped(tL_channels_getParticipant2, new hc((byte) 0), new lhc() {
+                        ov1Var2.getConnectionsManager().sendRequestTyped(tL_channels_getParticipant2, new hc((byte) 0), new ohc() {
                             @Override
                             public final void a(Object obj, Object obj2) {
                                 switch (r5) {
@@ -126,7 +126,7 @@ public final class ym1 implements e89 {
                                 }
                             }
                         });
-                        ov1Var2.L5(true);
+                        ov1Var2.M5(true);
                         return;
                     }
                     return;

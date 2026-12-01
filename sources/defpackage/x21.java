@@ -49,11 +49,11 @@ public final class x21 extends FrameLayout {
         float currentTimeMillis = (((float) (System.currentTimeMillis() - this.e)) * 0.45f) % 5400.0f;
         float max = Math.max(0.0f, ((1520.0f * currentTimeMillis) / 5400.0f) - 20.0f);
         for (int i2 = 0; i2 < 4; i2++) {
-            ea4 ea4Var = fj2.h;
-            ea4Var.getInterpolation((currentTimeMillis - (i2 * 1350)) / 667.0f);
-            max += ea4Var.getInterpolation((currentTimeMillis - (i + 667)) / 667.0f) * 250.0f;
+            da4 da4Var = fj2.h;
+            da4Var.getInterpolation((currentTimeMillis - (i2 * 1350)) / 667.0f);
+            max += da4Var.getInterpolation((currentTimeMillis - (i + 667)) / 667.0f) * 250.0f;
         }
-        int p1 = ctb.p1((1.0f - d) * 1.0f, -1);
+        int p1 = etb.p1((1.0f - d) * 1.0f, -1);
         Paint paint = this.c;
         paint.setColor(p1);
         canvas.drawArc(rectF, (-90.0f) - max, Math.max(0.02f, e) * (-360.0f), false, paint);

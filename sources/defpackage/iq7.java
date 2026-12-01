@@ -1,19 +1,32 @@
 package defpackage;
 
-import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
 public final class iq7 {
-    public final int a;
-    public final boolean b;
-    public final ArrayList c = new ArrayList();
-    public final ArrayList d = new ArrayList();
-    public int e = 1;
-    public int f = 10;
-    public boolean g;
-    public boolean h;
-    public boolean i;
+    public final long a;
+    public final TLRPC.TL_sponsoredMessage b;
+    public final String c;
+    public final String d;
+    public final String e;
+    public final String f;
+    public final String g;
+    public final String h;
+    public String i;
+    public boolean j;
+    public boolean k;
 
-    public iq7(int i, boolean z) {
-        this.a = i;
-        this.b = z;
+    public iq7(TLRPC.TL_sponsoredMessage tL_sponsoredMessage) {
+        long j = nld.d;
+        nld.d = 1 + j;
+        this.a = j;
+        this.b = tL_sponsoredMessage;
+        String str = tL_sponsoredMessage.title;
+        this.c = str == null ? "" : str;
+        String str2 = tL_sponsoredMessage.message;
+        this.d = str2 == null ? "" : str2;
+        String str3 = tL_sponsoredMessage.button_text;
+        this.e = str3 != null ? str3 : "";
+        this.f = tL_sponsoredMessage.url;
+        this.g = tL_sponsoredMessage.sponsor_info;
+        this.h = tL_sponsoredMessage.additional_info;
     }
 }

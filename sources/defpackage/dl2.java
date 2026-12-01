@@ -66,7 +66,7 @@ public abstract class dl2 extends LinearLayout {
                     }
                 }
                 float successProgress = rl2Var.getSuccessProgress();
-                int f = yn2.f(successProgress, yn2.f(rl2Var.getErrorProgress(), yn2.f(rl2Var.getFocusedProgress(), ctb.w0(null, ctb.k6, false), ctb.w0(null, ctb.l6, false)), ctb.w0(null, ctb.q7, false)), ctb.w0(null, ctb.i7, false));
+                int f = yn2.f(successProgress, yn2.f(rl2Var.getErrorProgress(), yn2.f(rl2Var.getFocusedProgress(), etb.w0(null, etb.k6, false), etb.w0(null, etb.l6, false)), etb.w0(null, etb.q7, false)), etb.w0(null, etb.i7, false));
                 Paint paint = this.a;
                 paint.setColor(f);
                 RectF rectF = gl.P;
@@ -130,7 +130,7 @@ public abstract class dl2 extends LinearLayout {
         while (true) {
             rl2[] rl2VarArr = this.f;
             if (i < rl2VarArr.length) {
-                sb.append(ob8.h(rl2VarArr[i].getText().toString(), false));
+                sb.append(pb8.h(rl2VarArr[i].getText().toString(), false));
                 i++;
             } else {
                 return sb.toString();

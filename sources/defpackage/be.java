@@ -4,15 +4,15 @@ public final class be implements Runnable {
     public final int b;
     public final long c;
     public final long d;
-    public final shc e;
+    public final vhc e;
     public final long f;
 
-    public be(int i, long j, long j2, shc shcVar, long j3, byte b) {
+    public be(int i, long j, long j2, vhc vhcVar, long j3, byte b) {
         this.a = b;
         this.b = i;
         this.c = j;
         this.d = j2;
-        this.e = shcVar;
+        this.e = vhcVar;
         this.f = j3;
     }
 

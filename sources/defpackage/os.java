@@ -8,7 +8,7 @@ import java.util.Set;
 import java.util.function.BiConsumer;
 import java.util.function.BiFunction;
 import java.util.function.Function;
-public final class os extends uqa implements Map, j$.util.Map {
+public final class os extends vqa implements Map, j$.util.Map {
     public ks d;
     public ms e;
     public is f;

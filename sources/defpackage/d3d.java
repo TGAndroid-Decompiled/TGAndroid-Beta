@@ -1,78 +1,74 @@
 package defpackage;
 
-import android.webkit.ValueCallback;
-import android.webkit.WebView;
-import java.io.File;
-import java.util.ArrayList;
-import org.telegram.ui.web.a;
-public final class d3d implements ValueCallback {
-    public final byte a;
-    public final Object b;
-    public final Object c;
-    public final Object d;
-    public final Object e;
+import android.net.Uri;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
+import java.util.Locale;
+public final class d3d extends c4 {
+    public static final Parcelable.Creator<d3d> CREATOR = new lbd((byte) 9);
+    public final int a;
+    public final Uri b;
+    public final int c;
+    public final int d;
 
-    public d3d(Object obj, Object obj2, Object obj3, Object obj4, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
-        this.d = obj3;
-        this.e = obj4;
+    public d3d(org.json.JSONObject r5) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.d3d.<init>(org.json.JSONObject):void");
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && (obj instanceof d3d)) {
+            d3d d3dVar = (d3d) obj;
+            if (s0f.a(this.b, d3dVar.b) && this.c == d3dVar.c && this.d == d3dVar.d) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.b, Integer.valueOf(this.c), Integer.valueOf(this.d)});
+    }
+
+    public final String toString() {
+        Locale locale = Locale.US;
+        String uri = this.b.toString();
+        StringBuilder o = et2.o("Image ", this.c, "x", this.d, " ");
+        o.append(uri);
+        return o.toString();
     }
 
     @Override
-    public final void onReceiveValue(Object obj) {
-        switch (this.a) {
-            case 0:
-                j3d j3dVar = (j3d) this.b;
-                yv0 yv0Var = (yv0) this.c;
-                File file = (File) this.d;
-                String str = (String) obj;
-                yv0Var.saveWebArchive(file.getAbsolutePath(), false, new d3d(j3dVar, yv0Var, file, (a) this.e, (byte) 1));
-                return;
-            case 1:
-                j3d j3dVar2 = (j3d) this.b;
-                File file2 = (File) this.d;
-                a aVar = (a) this.e;
-                String str2 = (String) obj;
-                ((yv0) this.c).evaluateJavascript(gl.w2(null, 2131624112).replace("$OPEN$", "false"), new Object());
-                try {
-                    d4d d4dVar = new d4d(file2);
-                    j3dVar2.b = d4dVar;
-                    if (!((ArrayList) d4dVar.c).isEmpty()) {
-                        aVar.a(((ul6) ((ArrayList) j3dVar2.b.c).get(0)).a());
-                        return;
-                    }
-                } catch (Exception e) {
-                    ae4.g(e, true);
-                }
-                aVar.a(null);
-                return;
-            default:
-                h4d h4dVar = (h4d) this.b;
-                WebView webView = (WebView) this.d;
-                fy5 fy5Var = (fy5) this.e;
-                String str3 = (String) obj;
-                gl.r((pxc) this.c);
-                synchronized (h4dVar.a) {
-                    if (!h4dVar.u && h4dVar.o == webView && h4dVar.p == fy5Var && !h4dVar.r) {
-                        if (!"true".equals(str3)) {
-                            ae4.d("WEB proxy: Base64 bridge installation failed; transport stopped");
-                            h4dVar.q();
-                            return;
-                        } else if (!h4dVar.j(webView)) {
-                            h4dVar.h();
-                            return;
-                        } else {
-                            h4dVar.s = false;
-                            h4dVar.r = true;
-                            ae4.b("WEB proxy: Base64 bridge ready");
-                            h4dVar.n(16, 0, new byte[]{1});
-                            return;
-                        }
-                    }
-                    return;
-                }
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = y3f.r(parcel, 20293);
+        y3f.q(parcel, 1, 4);
+        parcel.writeInt(this.a);
+        y3f.k(parcel, 2, this.b, i);
+        y3f.q(parcel, 3, 4);
+        parcel.writeInt(this.c);
+        y3f.q(parcel, 4, 4);
+        parcel.writeInt(this.d);
+        y3f.s(parcel, r);
+    }
+
+    public d3d(Uri uri, int i, int i2) {
+        this(1, uri, i, i2);
+        if (uri == null) {
+            te6.i("url cannot be null");
+            throw null;
+        } else if (i < 0 || i2 < 0) {
+            te6.i("width and height must not be negative");
+            throw null;
         }
+    }
+
+    public d3d(int i, Uri uri, int i2, int i3) {
+        this.a = i;
+        this.b = uri;
+        this.c = i2;
+        this.d = i3;
     }
 }

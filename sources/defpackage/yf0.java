@@ -39,7 +39,7 @@ public final class yf0 {
         gnVar2.q(false);
         gnVar2.setCallback(vtVar);
         gnVar2.N = 9999999;
-        this.g = vtVar.getContext().getResources().getDrawable(2131232877).mutate();
+        this.g = vtVar.getContext().getResources().getDrawable(2131232878).mutate();
     }
 
     public final void a(Canvas canvas, float f, float f2, float f3) {
@@ -56,7 +56,7 @@ public final class yf0 {
         float f4 = i2 * i;
         canvas.save();
         float f5 = 0.82f * f2;
-        canvas.translate(0.0f, of4.A(1.0f, vtVar.H, f5, -gl.M(1.0f)));
+        canvas.translate(0.0f, nf4.A(1.0f, vtVar.H, f5, -gl.M(1.0f)));
         canvas.translate(0.0f, (-gl.M(4.0f)) * f4);
         float S1 = gl.S1(1.0f, 0.86f, f4) * vtVar.H;
         canvas.scale(S1, S1, 0.0f, 0.0f);
@@ -65,10 +65,10 @@ public final class yf0 {
         canvas.restore();
         float d = ((lm) this.f).d(this.b);
         canvas.save();
-        canvas.translate(0.0f, sw6.B(1.0f, f4, gl.M(4.0f), (gl.M(14.0f) * f4) + ((1.0f - vtVar.H) * f5 * f4) + (-gl.M(1.0f))));
+        canvas.translate(0.0f, rw6.B(1.0f, f4, gl.M(4.0f), (gl.M(14.0f) * f4) + ((1.0f - vtVar.H) * f5 * f4) + (-gl.M(1.0f))));
         float S12 = gl.S1(1.15f, 0.9f, f4) * vtVar.H;
         canvas.scale(S12, S12, 0.0f, 0.0f);
-        gnVar2.u(yn2.f(d, this.a, ctb.w0(null, ctb.q7, false)));
+        gnVar2.u(yn2.f(d, this.a, etb.w0(null, etb.q7, false)));
         if (d > 0.0f) {
             if (this.c != textPaint.getColor()) {
                 int color = textPaint.getColor();
@@ -91,7 +91,7 @@ public final class yf0 {
         Canvas canvas;
         Paint paint = (Paint) this.g;
         RectF rectF = (RectF) this.f;
-        int v0 = ctb.v0(ctb.d6, (ysb) this.h);
+        int v0 = etb.v0(etb.d6, (atb) this.h);
         int i3 = (i + i2) << 10;
         if (i3 == this.a && !this.b) {
             if (v0 != this.c && (canvas = (Canvas) this.e) != null && ((Bitmap) this.d) != null) {
@@ -112,7 +112,7 @@ public final class yf0 {
         return (Bitmap) this.d;
     }
 
-    public yf0(ysb ysbVar) {
+    public yf0(atb atbVar) {
         this.f = new RectF();
         Paint paint = new Paint(1);
         this.g = paint;
@@ -120,6 +120,6 @@ public final class yf0 {
         this.b = true;
         paint.setColor(0);
         paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
-        this.h = ysbVar;
+        this.h = atbVar;
     }
 }

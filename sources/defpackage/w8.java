@@ -2,7 +2,7 @@ package defpackage;
 
 import android.view.View;
 import androidx.appcompat.view.menu.ActionMenuItemView;
-public final class w8 extends uq4 {
+public final class w8 extends tq4 {
     public final byte s = 1;
     public final View w;
 
@@ -12,7 +12,7 @@ public final class w8 extends uq4 {
     }
 
     @Override
-    public final opa b() {
+    public final ppa b() {
         y8 y8Var;
         byte b = this.s;
         View view = this.w;
@@ -34,14 +34,14 @@ public final class w8 extends uq4 {
 
     @Override
     public final boolean c() {
-        opa b;
+        ppa b;
         byte b2 = this.s;
         View view = this.w;
         switch (b2) {
             case 0:
                 ActionMenuItemView actionMenuItemView = (ActionMenuItemView) view;
-                j57 j57Var = actionMenuItemView.w;
-                if (j57Var != null && j57Var.a(actionMenuItemView.n) && (b = b()) != null && b.a()) {
+                i57 i57Var = actionMenuItemView.w;
+                if (i57Var != null && i57Var.a(actionMenuItemView.n) && (b = b()) != null && b.a()) {
                     return true;
                 }
                 return false;

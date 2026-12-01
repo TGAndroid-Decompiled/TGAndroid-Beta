@@ -1,5 +1,5 @@
 package defpackage;
-public class yma extends tb9 implements jbb {
+public class yma extends ub9 implements kbb {
     public int f3;
     public int g3;
     public int h3;

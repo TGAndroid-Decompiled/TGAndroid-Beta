@@ -1,5 +1,3 @@
 package defpackage;
-
-import java.util.RandomAccess;
-public abstract class pxe extends woe implements g6f, RandomAccess {
+public final class pxe extends oae {
 }

@@ -1,29 +1,41 @@
 package defpackage;
 
-import android.graphics.Canvas;
+import android.view.View;
 import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLRPC;
-public final class vl8 extends ol8 {
-    public final TLRPC.MessageMedia b;
+public final class vl8 implements View.OnAttachStateChangeListener {
+    public final byte a;
+    public final ImageReceiver b;
 
-    public vl8(TLRPC.MessageMedia messageMedia) {
-        this.b = messageMedia;
-        this.a.q0(gl.M(7.0f));
-        ImageReceiver imageReceiver = this.a;
-        TLRPC.GeoPoint geoPoint = messageMedia.geo;
-        if (geoPoint == null) {
-            imageReceiver.f();
-            return;
-        }
-        int min = Math.min(2, (int) Math.ceil(gl.p));
-        int i = b3d.i;
-        imageReceiver.a0(jq5.p(b3d.a(geoPoint.lat, geoPoint._long, geoPoint.access_hash, 38, 38, 13, min)), null, null, null, null, null, 0);
+    public vl8(ImageReceiver imageReceiver, byte b) {
+        this.a = b;
+        this.b = imageReceiver;
     }
 
     @Override
-    public final void c(Canvas canvas, int i, int i2) {
-        ImageReceiver imageReceiver = this.a;
-        imageReceiver.i0(0.0f, 0.0f, i, i2);
-        imageReceiver.h(canvas, null);
+    public final void onViewAttachedToWindow(View view) {
+        byte b = this.a;
+        ImageReceiver imageReceiver = this.b;
+        switch (b) {
+            case 0:
+                imageReceiver.I();
+                return;
+            default:
+                imageReceiver.I();
+                return;
+        }
+    }
+
+    @Override
+    public final void onViewDetachedFromWindow(View view) {
+        byte b = this.a;
+        ImageReceiver imageReceiver = this.b;
+        switch (b) {
+            case 0:
+                imageReceiver.K();
+                return;
+            default:
+                imageReceiver.K();
+                return;
+        }
     }
 }

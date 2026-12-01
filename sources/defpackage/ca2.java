@@ -16,10 +16,10 @@ public final class ca2 implements Runnable {
         ha2 ha2Var = this.b;
         switch (b) {
             case 0:
-                ha2Var.k0();
+                ha2Var.l0();
                 return;
             case 1:
-                ha2Var.j0();
+                ha2Var.k0();
                 return;
             case 2:
                 ha2Var.b.dismiss();
@@ -30,7 +30,7 @@ public final class ca2 implements Runnable {
                 return;
             default:
                 ha2Var.e.setImageDrawable(ha2Var.r);
-                ha2Var.c0.o(2131232055, ve6.M0(2131752169, "ChatSetPhotoOrVideo"), true);
+                ha2Var.c0.o(2131232055, ue6.M0(2131752169, "ChatSetPhotoOrVideo"), true);
                 TLRPC.User user = ha2Var.D0;
                 if (user != null) {
                     user.photo = null;
@@ -38,7 +38,7 @@ public final class ca2 implements Runnable {
                 }
                 ha2Var.P0 = true;
                 if (ha2Var.S0 == null) {
-                    ha2Var.S0 = new r69(2131623965, gl.M(50.0f), gl.M(50.0f), false, null);
+                    ha2Var.S0 = new t69(2131623965, gl.M(50.0f), gl.M(50.0f), false, null);
                 }
                 ha2Var.c0.e.setTranslationX(-gl.M(8.0f));
                 ha2Var.c0.e.setAnimation(ha2Var.S0);

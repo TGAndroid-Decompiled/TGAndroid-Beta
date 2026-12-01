@@ -14,13 +14,13 @@ import android.view.ViewConfiguration;
 import android.widget.FrameLayout;
 import org.telegram.ui.ActionBar.a;
 public abstract class d32 extends FrameLayout {
-    public static final ara c0 = new ara(new x22((byte) 2), new x22((byte) 3));
+    public static final bra c0 = new bra(new x22((byte) 2), new x22((byte) 3));
     public Runnable E;
     public Runnable F;
     public c32 G;
-    public tua H;
+    public uua H;
     public int I;
-    public cx4 J;
+    public bx4 J;
     public boolean K;
     public boolean L;
     public boolean M;
@@ -36,7 +36,7 @@ public abstract class d32 extends FrameLayout {
     public long W;
     public Object a;
     public float a0;
-    public final tq3 b;
+    public final sq3 b;
     public float b0;
     public boolean c;
     public boolean d;
@@ -46,7 +46,7 @@ public abstract class d32 extends FrameLayout {
     public float n;
     public float r;
     public boolean s;
-    public tua w;
+    public uua w;
     public boolean x;
     public yv0 y;
 
@@ -63,7 +63,7 @@ public abstract class d32 extends FrameLayout {
         this.T = false;
         this.U = gl.M(60.0f);
         this.V = true;
-        this.b = new tq3(context, new b32(this, ViewConfiguration.get(context).getScaledTouchSlop(), (byte) 0));
+        this.b = new sq3(context, new b32(this, ViewConfiguration.get(context).getScaledTouchSlop(), (byte) 0));
         Point point = gl.q;
         if (point.x > point.y) {
             f = 8.0f;
@@ -119,18 +119,18 @@ public abstract class d32 extends FrameLayout {
         if (canvas.isHardwareAccelerated()) {
             Object obj = this.a;
             if (obj != null) {
-                RenderNode h = cn0.h(obj);
-                h.setPosition(0, 0, getWidth(), getHeight());
-                recordingCanvas = h.beginRecording();
+                RenderNode g = cn0.g(obj);
+                g.setPosition(0, 0, getWidth(), getHeight());
+                recordingCanvas = g.beginRecording();
             } else {
                 recordingCanvas = canvas;
             }
             super.dispatchDraw(recordingCanvas);
             Object obj2 = this.a;
             if (obj2 != null) {
-                RenderNode h2 = cn0.h(obj2);
-                h2.endRecording();
-                canvas.drawRenderNode(h2);
+                RenderNode g2 = cn0.g(obj2);
+                g2.endRecording();
+                canvas.drawRenderNode(g2);
                 return;
             }
             return;
@@ -210,25 +210,25 @@ public abstract class d32 extends FrameLayout {
     }
 
     public final void e(float f, boolean z, Runnable runnable) {
-        tua tuaVar;
+        uua uuaVar;
         if (this.K && !z) {
             f = (-getOffsetY()) + getTopActionBarOffsetY();
         }
-        if (this.r != f && ((tuaVar = this.H) == null || ((float) tuaVar.m.i) != f)) {
+        if (this.r != f && ((uuaVar = this.H) == null || ((float) uuaVar.m.i) != f)) {
             this.n = f;
-            tua tuaVar2 = this.w;
-            if (tuaVar2 != null) {
-                tuaVar2.d();
+            uua uuaVar2 = this.w;
+            if (uuaVar2 != null) {
+                uuaVar2.d();
             }
-            tua tuaVar3 = this.H;
-            if (tuaVar3 != null) {
-                tuaVar3.d();
+            uua uuaVar3 = this.H;
+            if (uuaVar3 != null) {
+                uuaVar3.d();
             }
-            tua tuaVar4 = new tua(this, c0, f);
-            tuaVar4.m = pp1.j(f, 1200.0f, 1.0f);
-            tuaVar4.a(new j21(this, runnable, (byte) 2));
-            this.H = tuaVar4;
-            tuaVar4.h();
+            uua uuaVar4 = new uua(this, c0, f);
+            uuaVar4.m = pp1.j(f, 1200.0f, 1.0f);
+            uuaVar4.a(new j21(this, runnable, (byte) 2));
+            this.H = uuaVar4;
+            uuaVar4.h();
             return;
         }
         if (runnable != null) {
@@ -314,8 +314,8 @@ public abstract class d32 extends FrameLayout {
         }
     }
 
-    public void setIsKeyboardVisible(cx4 cx4Var) {
-        this.J = cx4Var;
+    public void setIsKeyboardVisible(bx4 bx4Var) {
+        this.J = bx4Var;
     }
 
     public void setOffsetY(final float f) {
@@ -324,9 +324,9 @@ public abstract class d32 extends FrameLayout {
             this.h = f;
             return;
         }
-        tua tuaVar = this.w;
-        if (tuaVar != null) {
-            tuaVar.d();
+        uua uuaVar = this.w;
+        if (uuaVar != null) {
+            uuaVar.d();
         }
         final float f2 = this.f;
         final float f3 = f - f2;
@@ -336,15 +336,15 @@ public abstract class d32 extends FrameLayout {
             z = false;
         }
         if (!this.s) {
-            tua tuaVar2 = this.w;
-            if (tuaVar2 != null) {
-                tuaVar2.d();
+            uua uuaVar2 = this.w;
+            if (uuaVar2 != null) {
+                uuaVar2.d();
             }
-            tua tuaVar3 = new tua(new wm4(f2));
-            tuaVar3.m = pp1.j(f, 1400.0f, 1.0f);
-            tuaVar3.b(new zt3() {
+            uua uuaVar3 = new uua(new vm4(f2));
+            uuaVar3.m = pp1.j(f, 1400.0f, 1.0f);
+            uuaVar3.b(new yt3() {
                 @Override
-                public final void a(tua tuaVar4, float f4, float f5) {
+                public final void a(uua uuaVar4, float f4, float f5) {
                     float f6;
                     d32 d32Var = d32.this;
                     d32Var.f = f4;
@@ -357,27 +357,27 @@ public abstract class d32 extends FrameLayout {
                         f6 = (f4 - f8) / f7;
                     }
                     if (z) {
-                        d32Var.r = aze.a(d32Var.r - (Math.max(0.0f, f7) * f6), (-d32Var.f) + d32Var.e, (d32Var.getHeight() - d32Var.f) + d32Var.e);
+                        d32Var.r = bze.a(d32Var.r - (Math.max(0.0f, f7) * f6), (-d32Var.f) + d32Var.e, (d32Var.getHeight() - d32Var.f) + d32Var.e);
                     }
-                    tua tuaVar5 = d32Var.H;
-                    if (tuaVar5 != null) {
-                        uua uuaVar = tuaVar5.m;
+                    uua uuaVar5 = d32Var.H;
+                    if (uuaVar5 != null) {
+                        vua vuaVar = uuaVar5.m;
                         float f9 = d32Var.e;
-                        if (((float) uuaVar.i) == (-f8) + f9) {
-                            uuaVar.i = (-f) + f9;
+                        if (((float) vuaVar.i) == (-f8) + f9) {
+                            vuaVar.i = (-f) + f9;
                         }
                     }
                     d32Var.c();
                 }
             });
-            tuaVar3.a(new a32(this, f, (byte) 0));
-            this.w = tuaVar3;
-            tuaVar3.h();
+            uuaVar3.a(new a32(this, f, (byte) 0));
+            this.w = uuaVar3;
+            uuaVar3.h();
             return;
         }
         this.f = f;
         if (z) {
-            this.r = aze.a(this.r - Math.max(0.0f, f3), (-this.f) + this.e, (getHeight() - this.f) + this.e);
+            this.r = bze.a(this.r - Math.max(0.0f, f3), (-this.f) + this.e, (getHeight() - this.f) + this.e);
         }
         c();
     }

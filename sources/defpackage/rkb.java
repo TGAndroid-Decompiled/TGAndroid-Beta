@@ -1,101 +1,39 @@
 package defpackage;
+public final class rkb implements pkb {
+    public static final v40 d = new v40((byte) 7);
+    public final Object a = new Object();
+    public volatile pkb b;
+    public Object c;
 
-import android.content.Context;
-import android.view.ActionMode;
-import android.view.Menu;
-import android.view.MenuInflater;
-import android.view.View;
-public final class rkb extends ActionMode {
-    public final Context a;
-    public final f9 b;
-
-    public rkb(Context context, f9 f9Var) {
-        this.a = context;
-        this.b = f9Var;
+    public rkb(pkb pkbVar) {
+        this.b = pkbVar;
     }
 
     @Override
-    public final void finish() {
-        this.b.b();
+    public final Object get() {
+        pkb pkbVar = this.b;
+        v40 v40Var = d;
+        if (pkbVar != v40Var) {
+            synchronized (this.a) {
+                if (this.b != v40Var) {
+                    Object obj = this.b.get();
+                    this.c = obj;
+                    this.b = v40Var;
+                    return obj;
+                }
+            }
+        }
+        return this.c;
     }
 
-    @Override
-    public final View getCustomView() {
-        return this.b.c();
-    }
-
-    @Override
-    public final Menu getMenu() {
-        return new i67(this.a, this.b.d());
-    }
-
-    @Override
-    public final MenuInflater getMenuInflater() {
-        return this.b.e();
-    }
-
-    @Override
-    public final CharSequence getSubtitle() {
-        return this.b.f();
-    }
-
-    @Override
-    public final Object getTag() {
-        return this.b.b;
-    }
-
-    @Override
-    public final CharSequence getTitle() {
-        return this.b.g();
-    }
-
-    @Override
-    public final boolean getTitleOptionalHint() {
-        return this.b.a;
-    }
-
-    @Override
-    public final void invalidate() {
-        this.b.h();
-    }
-
-    @Override
-    public final boolean isTitleOptional() {
-        return this.b.i();
-    }
-
-    @Override
-    public final void setCustomView(View view) {
-        this.b.l(view);
-    }
-
-    @Override
-    public final void setSubtitle(CharSequence charSequence) {
-        this.b.n(charSequence);
-    }
-
-    @Override
-    public final void setTag(Object obj) {
-        this.b.b = obj;
-    }
-
-    @Override
-    public final void setTitle(CharSequence charSequence) {
-        this.b.p(charSequence);
-    }
-
-    @Override
-    public final void setTitleOptionalHint(boolean z) {
-        this.b.q(z);
-    }
-
-    @Override
-    public final void setSubtitle(int i) {
-        this.b.m(i);
-    }
-
-    @Override
-    public final void setTitle(int i) {
-        this.b.o(i);
+    public final String toString() {
+        Object obj = this.b;
+        StringBuilder sb = new StringBuilder("Suppliers.memoize(");
+        if (obj == d) {
+            obj = "<supplier that returned " + this.c + ">";
+        }
+        sb.append(obj);
+        sb.append(")");
+        return sb.toString();
     }
 }

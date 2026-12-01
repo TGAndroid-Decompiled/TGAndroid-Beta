@@ -2,7 +2,7 @@ package defpackage;
 
 import android.content.Context;
 import android.view.MotionEvent;
-public final class it0 extends ry7 {
+public final class it0 extends sy7 {
     public final byte M;
     public final Object N;
 
@@ -33,15 +33,15 @@ public final class it0 extends ry7 {
                 return super.dispatchTouchEvent(motionEvent);
             default:
                 wj1 wj1Var = (wj1) obj;
-                tec tecVar = wj1Var.X0;
+                vec vecVar = wj1Var.X0;
                 jt0 jt0Var2 = wj1Var.O0;
                 if (jt0Var2 != null && !jt0Var2.isFocusable()) {
                     jt0Var2.setFocusable(true);
                     jt0Var2.setFocusableInTouchMode(true);
-                    int G12 = tecVar.G1(3);
-                    if (G12 >= 0 && G12 < tecVar.g3.E.size()) {
-                        tecVar.G0();
-                        tecVar.C0(G12);
+                    int G12 = vecVar.G1(3);
+                    if (G12 >= 0 && G12 < vecVar.g3.E.size()) {
+                        vecVar.G0();
+                        vecVar.C0(G12);
                     }
                     jt0Var2.requestFocus();
                 }

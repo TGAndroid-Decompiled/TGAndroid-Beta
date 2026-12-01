@@ -1,7 +1,4 @@
 package defpackage;
-
-import java.io.Serializable;
-public final class uhd extends shd implements Serializable, bpd {
-    public transient oq2 c;
-    public transient int d;
+public abstract class uhd extends n9d implements yhd {
+    public static final int b = 0;
 }

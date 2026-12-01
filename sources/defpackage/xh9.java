@@ -8,14 +8,14 @@ public final class xh9 extends a8 {
     public long a0;
     public vh9 b0;
 
-    public xh9(int i, ysb ysbVar, Context context) {
-        super(0, ysbVar, context, false, false);
+    public xh9(int i, atb atbVar, Context context) {
+        super(0, atbVar, context, false, false);
         this.W = i;
         setPadding(gl.M(18.0f), 0, gl.M(18.0f), 0);
-        int i2 = ctb.E8;
-        int i3 = ctb.F8;
+        int i2 = etb.E8;
+        int i3 = etb.F8;
         c(i2, i3);
-        g(ctb.v0(i3, ysbVar), PorterDuff.Mode.SRC_IN);
+        g(etb.v0(i3, atbVar), PorterDuff.Mode.SRC_IN);
         this.c.setTranslationX(gl.M(2.0f));
         a(2);
         setBackground(null);

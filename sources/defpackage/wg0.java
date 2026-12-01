@@ -4,35 +4,35 @@ import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.Paint;
 import android.widget.FrameLayout;
-public abstract class wg0 extends FrameLayout implements dz7 {
-    public final ysb a;
-    public final tb9 b;
-    public final b86 c;
+public abstract class wg0 extends FrameLayout implements ez7 {
+    public final atb a;
+    public final ub9 b;
+    public final a86 c;
 
-    public wg0(Context context, ysb ysbVar) {
+    public wg0(Context context, atb atbVar) {
         super(context);
-        this.a = ysbVar;
-        tb9 tb9Var = new tb9(context, ysbVar);
-        this.b = tb9Var;
-        tb9Var.setNestedScrollingEnabled(true);
-        tb9Var.setAdapter(a());
-        b86 b86Var = new b86(1, false);
-        this.c = b86Var;
-        tb9Var.setLayoutManager(b86Var);
-        tb9Var.setClipToPadding(false);
-        addView(tb9Var, uxe.c(-1.0f, -1));
+        this.a = atbVar;
+        ub9 ub9Var = new ub9(context, atbVar);
+        this.b = ub9Var;
+        ub9Var.setNestedScrollingEnabled(true);
+        ub9Var.setAdapter(a());
+        a86 a86Var = new a86(1, false);
+        this.c = a86Var;
+        ub9Var.setLayoutManager(a86Var);
+        ub9Var.setClipToPadding(false);
+        addView(ub9Var, vxe.c(-1.0f, -1));
     }
 
-    public bc9 a() {
+    public cc9 a() {
         return new zx0(this, (byte) 2);
     }
 
     @Override
     public final void dispatchDraw(Canvas canvas) {
         super.dispatchDraw(canvas);
-        Paint U0 = ctb.U0("paintDivider", this.a);
+        Paint U0 = etb.U0("paintDivider", this.a);
         if (U0 == null) {
-            U0 = ctb.j0;
+            U0 = etb.j0;
         }
         canvas.drawLine(0.0f, getMeasuredHeight() - 1, getMeasuredWidth(), getMeasuredHeight() - 1, U0);
     }
@@ -40,9 +40,9 @@ public abstract class wg0 extends FrameLayout implements dz7 {
     @Override
     public void setOffset(float f) {
         if (Math.abs(f / getMeasuredWidth()) == 1.0f) {
-            tb9 tb9Var = this.b;
-            if (tb9Var.L(0) == null || tb9Var.L(0).a.getTop() != tb9Var.getPaddingTop()) {
-                tb9Var.z0(0);
+            ub9 ub9Var = this.b;
+            if (ub9Var.L(0) == null || ub9Var.L(0).a.getTop() != ub9Var.getPaddingTop()) {
+                ub9Var.z0(0);
             }
         }
     }

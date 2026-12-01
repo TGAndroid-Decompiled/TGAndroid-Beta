@@ -1,98 +1,89 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Matrix;
-import android.graphics.Path;
-import android.graphics.RectF;
+import java.lang.reflect.Array;
 import java.util.ArrayList;
-public class hva extends zf0 {
-    public final Matrix E1;
-    public final float[] F1;
-    Path G1;
-    public boolean[] H1;
-    public float[] I1;
+import java.util.Arrays;
+public final class hva extends cl1 {
+    public long[] l;
+    public long[][] m;
+    public int n;
 
-    public hva(Context context) {
-        super(context, null);
-        this.E1 = new Matrix();
-        this.F1 = new float[2];
-        this.G1 = new Path();
-        this.x0 = true;
-        this.y0 = true;
-        this.e = false;
+    public hva(cl1 cl1Var, long j) {
+        this.d = new ArrayList();
+        this.e = 0L;
+        this.f = Long.MAX_VALUE;
+        this.g = 0.0f;
+        this.h = 0.0f;
+        this.i = 0;
+        this.j = 0;
+        int binarySearch = Arrays.binarySearch(cl1Var.a, j);
+        int i = binarySearch - 4;
+        int i2 = binarySearch + 4;
+        if (i < 0) {
+            i2 += -i;
+            i = 0;
+        }
+        long[] jArr = cl1Var.a;
+        if (i2 > jArr.length - 1) {
+            i -= i2 - jArr.length;
+            i2 = jArr.length - 1;
+        }
+        i = i < 0 ? 0 : i;
+        int i3 = (i2 - i) + 1;
+        this.a = new long[i3];
+        this.b = new float[i3];
+        this.d = new ArrayList();
+        for (int i4 = 0; i4 < cl1Var.d.size(); i4++) {
+            bl1 bl1Var = new bl1();
+            bl1Var.a = new long[i3];
+            bl1Var.c = ((bl1) cl1Var.d.get(i4)).c;
+            bl1Var.d = ((bl1) cl1Var.d.get(i4)).d;
+            bl1Var.g = ((bl1) cl1Var.d.get(i4)).g;
+            bl1Var.h = ((bl1) cl1Var.d.get(i4)).h;
+            bl1Var.i = ((bl1) cl1Var.d.get(i4)).i;
+            this.d.add(bl1Var);
+        }
+        int i5 = 0;
+        while (i <= i2) {
+            this.a[i5] = cl1Var.a[i];
+            for (int i6 = 0; i6 < this.d.size(); i6++) {
+                ((bl1) this.d.get(i6)).a[i5] = ((bl1) cl1Var.d.get(i6)).a[i];
+            }
+            i5++;
+            i++;
+        }
+        this.k = 86400000L;
+        e();
     }
 
     @Override
-    public iva h(bl1 bl1Var) {
-        return new iva(bl1Var);
-    }
-
-    public final int M(float f, float f2) {
-        RectF rectF = this.I0;
-        float centerX = rectF.centerX();
-        float centerY = rectF.centerY() + gl.M(16.0f);
-        if (f >= centerX) {
-            if (f2 <= centerY) {
-                return 0;
+    public final void e() {
+        super.e();
+        this.n = 0;
+        int length = this.b.length;
+        int size = this.d.size();
+        int max = Math.max(1, Math.round(length / 140.0f));
+        int i = length / max;
+        this.m = (long[][]) Array.newInstance(Long.TYPE, size, i);
+        long[] jArr = new long[size];
+        for (int i2 = 0; i2 < length; i2++) {
+            for (int i3 = 0; i3 < size; i3++) {
+                long j = ((bl1) this.d.get(i3)).a[i2];
+                if (j > jArr[i3]) {
+                    jArr[i3] = j;
+                }
             }
-            if (f2 >= centerY) {
-                return 1;
+            if (i2 % max == 0) {
+                for (int i4 = 0; i4 < size; i4++) {
+                    this.m[i4][this.n] = jArr[i4];
+                    jArr[i4] = 0;
+                }
+                int i5 = this.n + 1;
+                this.n = i5;
+                if (i5 >= i) {
+                    return;
+                }
             }
         }
-        if (f < centerX && f2 >= centerY) {
-            return 2;
-        }
-        return 3;
-    }
-
-    @Override
-    public float getMinDistance() {
-        return 0.1f;
-    }
-
-    @Override
-    public void k(android.graphics.Canvas r46) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.hva.k(android.graphics.Canvas):void");
-    }
-
-    @Override
-    public void n(android.graphics.Canvas r28) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.hva.n(android.graphics.Canvas):void");
-    }
-
-    @Override
-    public void onDraw(Canvas canvas) {
-        F();
-        k(canvas);
-        i(canvas);
-        ArrayList arrayList = this.b;
-        this.n0 = arrayList.size();
-        int i = 0;
-        while (true) {
-            this.o0 = i;
-            int i2 = this.o0;
-            if (i2 < this.n0) {
-                l(canvas, (fl1) arrayList.get(i2));
-                p(canvas, (fl1) arrayList.get(this.o0));
-                i = this.o0 + 1;
-            } else {
-                j(canvas);
-                m(canvas);
-                o(canvas);
-                super.onDraw(canvas);
-                return;
-            }
-        }
-    }
-
-    @Override
-    public void q(defpackage.c8c r21) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.hva.q(c8c):void");
-    }
-
-    @Override
-    public final long r(int i, int i2) {
-        return 100L;
     }
 }

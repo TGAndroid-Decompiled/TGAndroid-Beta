@@ -8,10 +8,10 @@ import android.widget.TextView;
 import java.util.HashSet;
 import org.telegram.tgnet.tl.TL_stories;
 import org.telegram.ui.ActionBar.e;
-public final class di1 extends FrameLayout implements vsb {
-    public final u78 a;
+public final class di1 extends FrameLayout implements xsb {
+    public final v78 a;
     public final ci1 b;
-    public final dra c;
+    public final era c;
     public final TextView d;
     public final TextView e;
     public final LinearLayout f;
@@ -19,26 +19,26 @@ public final class di1 extends FrameLayout implements vsb {
 
     public di1(ki1 ki1Var, Activity activity) {
         super(activity);
-        ysb ysbVar;
+        atb atbVar;
         int i;
-        ysb ysbVar2;
+        atb atbVar2;
         float f;
         float f2;
         int i2;
         int i3;
         this.h = ki1Var;
         Context context = getContext();
-        ysbVar = ((e) ki1Var).resourceProvider;
-        u78 u78Var = new u78(context, ysbVar);
-        this.a = u78Var;
-        u78Var.setProgressToGradient(1.0f);
-        u78Var.G = true;
-        addView(u78Var, uxe.e(-1, -1, 119));
+        atbVar = ((e) ki1Var).resourceProvider;
+        v78 v78Var = new v78(context, atbVar);
+        this.a = v78Var;
+        v78Var.setProgressToGradient(1.0f);
+        v78Var.G = true;
+        addView(v78Var, vxe.e(-1, -1, 119));
         Context context2 = getContext();
         i = ((e) ki1Var).currentAccount;
         long j = ki1Var.a;
-        ysbVar2 = ((e) ki1Var).resourceProvider;
-        ci1 ci1Var = new ci1(this, context2, i, j, ysbVar2);
+        atbVar2 = ((e) ki1Var).resourceProvider;
+        ci1 ci1Var = new ci1(this, context2, i, j, atbVar2);
         this.b = ci1Var;
         boolean z = ki1Var.d;
         if (z) {
@@ -52,22 +52,22 @@ public final class di1 extends FrameLayout implements vsb {
         } else {
             f2 = 0.0f;
         }
-        addView(ci1Var, uxe.d(-1, f3, 80, 0.0f, 0.0f, 0.0f, f2));
-        if (ki1Var instanceof ef5) {
-            dra draVar = new dra(getContext());
-            this.c = draVar;
-            draVar.setGravity(19);
-            int i4 = ctb.A8;
-            draVar.setTextColor(ki1Var.getThemedColor(i4));
-            draVar.setTypeface(gl.o());
-            draVar.l(ve6.M0(2131752524, null), false);
-            draVar.setAlpha(0.0f);
+        addView(ci1Var, vxe.d(-1, f3, 80, 0.0f, 0.0f, 0.0f, f2));
+        if (ki1Var instanceof df5) {
+            era eraVar = new era(getContext());
+            this.c = eraVar;
+            eraVar.setGravity(19);
+            int i4 = etb.A8;
+            eraVar.setTextColor(ki1Var.getThemedColor(i4));
+            eraVar.setTypeface(gl.o());
+            eraVar.l(ue6.M0(2131752524, null), false);
+            eraVar.setAlpha(0.0f);
             a();
-            addView(draVar, uxe.d(-1, -2.0f, 80, 72.0f, 0.0f, 0.0f, 16.0f));
+            addView(eraVar, vxe.d(-1, -2.0f, 80, 72.0f, 0.0f, 0.0f, 16.0f));
             LinearLayout linearLayout = new LinearLayout(activity);
             this.f = linearLayout;
             linearLayout.setOrientation(0);
-            linearLayout.setBackground(ctb.g0(ctb.p1(0.065f, -16777216), -16777216));
+            linearLayout.setBackground(etb.g0(etb.p1(0.065f, -16777216), -16777216));
             linearLayout.setGravity(17);
             linearLayout.setPadding(gl.M(4.0f), gl.M(4.0f), gl.M(4.0f), gl.M(4.0f));
             TextView textView = new TextView(activity);
@@ -89,11 +89,11 @@ public final class di1 extends FrameLayout implements vsb {
             } else {
                 i3 = 0;
             }
-            textView.setText(gl.T2(ve6.G(i3, "BoostingGroupBoostCount", new Object[0])));
-            textView2.setText(ve6.M0(2131753338, null));
+            textView.setText(gl.T2(ue6.G(i3, "BoostingGroupBoostCount", new Object[0])));
+            textView2.setText(ue6.M0(2131753338, null));
             linearLayout.addView(textView);
-            linearLayout.addView(textView2, uxe.k(3.0f, 0.0f, 0.0f, 0.0f, -2, -2));
-            addView(linearLayout, uxe.e(-1, -2, 80));
+            linearLayout.addView(textView2, vxe.k(3.0f, 0.0f, 0.0f, 0.0f, -2, -2));
+            addView(linearLayout, vxe.e(-1, -2, 80));
         }
     }
 
@@ -112,8 +112,8 @@ public final class di1 extends FrameLayout implements vsb {
         } else {
             i = 20;
         }
-        dra draVar = this.c;
-        draVar.setTextSize(i);
+        era eraVar = this.c;
+        eraVar.setTextSize(i);
         if (gl.P1()) {
             f = -2.0f;
         } else {
@@ -122,29 +122,29 @@ public final class di1 extends FrameLayout implements vsb {
             }
             f = i2;
         }
-        draVar.setTranslationY(gl.M(f));
+        eraVar.setTranslationY(gl.M(f));
     }
 
     @Override
     public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(ctb.A8));
+        hashSet.add(Integer.valueOf(etb.A8));
     }
 
     @Override
     public final void updateColors() {
         int themedColor;
-        dra draVar = this.c;
-        if (draVar != null) {
+        era eraVar = this.c;
+        if (eraVar != null) {
             ki1 ki1Var = this.h;
             int i = -1;
             if (ki1Var.d && ki1Var.s != -1) {
                 themedColor = -1;
             } else {
-                themedColor = ki1Var.getThemedColor(ctb.A8);
+                themedColor = ki1Var.getThemedColor(etb.A8);
             }
-            draVar.setTextColor(themedColor);
+            eraVar.setTextColor(themedColor);
             if (ki1Var.d && ki1Var.s == -1) {
-                i = ki1Var.getThemedColor(ctb.A8);
+                i = ki1Var.getThemedColor(etb.A8);
             }
             this.e.setTextColor(i);
         }

@@ -1,39 +1,77 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class pia implements wm3 {
-    public final ija a;
+import android.text.Editable;
+import android.text.TextUtils;
+import android.text.TextWatcher;
+public final class pia implements TextWatcher {
+    public final byte a;
+    public final jja b;
 
-    public pia(ija ijaVar) {
-        this.a = ijaVar;
+    public pia(jja jjaVar, byte b) {
+        this.a = b;
+        this.b = jjaVar;
     }
 
     @Override
-    public final void a(gl6 gl6Var, ArrayList arrayList) {
-        int i = 0;
-        while (i < arrayList.size()) {
-            TLObject tLObject = ((xm3) arrayList.get(i)).a;
-            if ((tLObject instanceof TLRPC.Chat) && !ae2.B((TLRPC.Chat) tLObject)) {
-                arrayList.remove(i);
-                i--;
-            }
-            i++;
+    public final void afterTextChanged(Editable editable) {
+        switch (this.a) {
+            case 0:
+                gl.d3(new n0a(this, (byte) 23));
+                return;
+            default:
+                jja jjaVar = this.b;
+                cja cjaVar = jjaVar.B1;
+                a8b a8bVar = jjaVar.H1;
+                ps4 ps4Var = jjaVar.p2;
+                if (!TextUtils.isEmpty(ps4Var.r.getText())) {
+                    jjaVar.y0(false);
+                }
+                if (jjaVar.r2) {
+                    String obj = ps4Var.r.getText().toString();
+                    if (obj.length() != 0) {
+                        if (a8bVar != null) {
+                            a8bVar.d.setText(ue6.M0(2131747888, null));
+                        }
+                    } else if (jjaVar.w1.getAdapter() != cjaVar) {
+                        int C0 = jjaVar.C0();
+                        a8bVar.d.setText(ue6.M0(2131747888, null));
+                        a8bVar.e(false, true);
+                        jjaVar.y0(false);
+                        cjaVar.f();
+                        if (C0 > 0) {
+                            jjaVar.y1.g1(0, -C0);
+                        }
+                    }
+                    gja gjaVar = jjaVar.D1;
+                    if (gjaVar != null) {
+                        gjaVar.E(obj);
+                        return;
+                    }
+                    return;
+                }
+                return;
         }
-        ija ijaVar = this.a;
-        ijaVar.v2 = arrayList;
-        for (int i2 = 0; i2 < ijaVar.v2.size(); i2++) {
-            xm3 xm3Var = (xm3) ijaVar.v2.get(i2);
-            TLObject tLObject2 = xm3Var.a;
-            if (tLObject2 instanceof TLRPC.User) {
-                fg7.s1(ijaVar.a).i4((TLRPC.User) xm3Var.a, true, false);
-            } else if (tLObject2 instanceof TLRPC.Chat) {
-                fg7.s1(ijaVar.a).a4((TLRPC.Chat) xm3Var.a, true);
-            } else if (tLObject2 instanceof TLRPC.EncryptedChat) {
-                fg7.s1(ijaVar.a).f4((TLRPC.EncryptedChat) xm3Var.a, true);
-            }
-        }
-        ijaVar.D1.f();
+    }
+
+    @Override
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
+    }
+
+    @Override
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
+    }
+
+    private final void a(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void b(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void c(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void d(int i, int i2, int i3, CharSequence charSequence) {
     }
 }

@@ -23,7 +23,7 @@ public final class wk1 {
             b();
             return;
         }
-        ue6.j("Must be true");
+        te6.i("Must be true");
         throw null;
     }
 

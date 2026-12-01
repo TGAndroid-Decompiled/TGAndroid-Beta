@@ -12,7 +12,7 @@ import java.util.logging.Logger;
 public abstract class b4 implements bb6 {
     public static final boolean d = Boolean.parseBoolean(System.getProperty("guava.concurrent.generate_cancellation_cause", "false"));
     public static final Logger e = Logger.getLogger(b4.class.getName());
-    public static final xvd f;
+    public static final yvd f;
     public static final Object h;
     public volatile Object a;
     public volatile w3 b;
@@ -385,7 +385,7 @@ public abstract class b4 implements bb6 {
                 str = "Exception thrown from implementation: " + e2.getClass();
             }
             if (str != null && !str.isEmpty()) {
-                yo8.z("PENDING, info=[", str, "]", sb);
+                zo8.z("PENDING, info=[", str, "]", sb);
             } else if (isDone()) {
                 a(sb);
             } else {
@@ -412,9 +412,9 @@ public abstract class b4 implements bb6 {
             if (a4Var2 != a4Var) {
                 a4 a4Var3 = new a4();
                 do {
-                    xvd xvdVar = f;
-                    xvdVar.d(a4Var3, a4Var2);
-                    if (xvdVar.c(this, a4Var2, a4Var3)) {
+                    yvd yvdVar = f;
+                    yvdVar.d(a4Var3, a4Var2);
+                    if (yvdVar.c(this, a4Var2, a4Var3)) {
                         do {
                             LockSupport.park(this);
                             if (!Thread.interrupted()) {

@@ -1,85 +1,25 @@
 package defpackage;
 
-import java.util.Arrays;
-import java.util.List;
-import java.util.Map;
-public abstract class n77 {
-    public static final char[] a;
-
-    static {
-        char[] cArr = new char[80];
-        a = cArr;
-        Arrays.fill(cArr, ' ');
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stories;
+public final class n77 extends TLRPC.TL_messageMediaStory {
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.user_id = inputSerializedData.readInt64(z);
+        this.id = inputSerializedData.readInt32(z);
+        this.storyItem = TL_stories.StoryItem.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.via_mention = inputSerializedData.readBool(z);
+        this.peer = fg7.s1(dgc.t0).y1(this.user_id);
     }
 
-    public static void a(int i, StringBuilder sb) {
-        while (i > 0) {
-            int i2 = 80;
-            if (i <= 80) {
-                i2 = i;
-            }
-            sb.append(a, 0, i2);
-            i -= i2;
-        }
-    }
-
-    public static void b(StringBuilder sb, int i, String str, Object obj) {
-        if (obj instanceof List) {
-            for (Object obj2 : (List) obj) {
-                b(sb, i, str, obj2);
-            }
-        } else if (obj instanceof Map) {
-            for (Map.Entry entry : ((Map) obj).entrySet()) {
-                b(sb, i, str, entry);
-            }
-        } else {
-            sb.append('\n');
-            a(i, sb);
-            if (!str.isEmpty()) {
-                StringBuilder sb2 = new StringBuilder();
-                sb2.append(Character.toLowerCase(str.charAt(0)));
-                for (int i2 = 1; i2 < str.length(); i2++) {
-                    char charAt = str.charAt(i2);
-                    if (Character.isUpperCase(charAt)) {
-                        sb2.append("_");
-                    }
-                    sb2.append(Character.toLowerCase(charAt));
-                }
-                str = sb2.toString();
-            }
-            sb.append(str);
-            if (obj instanceof String) {
-                sb.append(": \"");
-                z51 z51Var = z51.c;
-                sb.append(t5f.a(new z51(((String) obj).getBytes(qu5.a))));
-                sb.append('\"');
-            } else if (obj instanceof z51) {
-                sb.append(": \"");
-                sb.append(t5f.a((z51) obj));
-                sb.append('\"');
-            } else if (obj instanceof yw4) {
-                sb.append(" {");
-                c((yw4) obj, sb, i + 2);
-                sb.append("\n");
-                a(i, sb);
-                sb.append("}");
-            } else if (obj instanceof Map.Entry) {
-                sb.append(" {");
-                Map.Entry entry2 = (Map.Entry) obj;
-                int i3 = i + 2;
-                b(sb, i3, "key", entry2.getKey());
-                b(sb, i3, "value", entry2.getValue());
-                sb.append("\n");
-                a(i, sb);
-                sb.append("}");
-            } else {
-                sb.append(": ");
-                sb.append(obj);
-            }
-        }
-    }
-
-    public static void c(defpackage.yw4 r21, java.lang.StringBuilder r22, int r23) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.n77.c(yw4, java.lang.StringBuilder, int):void");
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-946147811);
+        outputSerializedData.writeInt64(this.user_id);
+        outputSerializedData.writeInt32(this.id);
+        this.storyItem.serializeToStream(outputSerializedData);
+        outputSerializedData.writeBool(this.via_mention);
     }
 }

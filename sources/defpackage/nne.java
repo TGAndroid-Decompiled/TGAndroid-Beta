@@ -1,17 +1,24 @@
 package defpackage;
-public final class nne implements gv7 {
-    public static final nne a = new Object();
 
-    static {
-        nsb.z(nsb.o(rhd.class, nsb.s(nsb.o(rhd.class, nsb.s(nsb.o(rhd.class, new ogd(1)), 2)), 3)));
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class nne extends c4 {
+    public static final Parcelable.Creator<nne> CREATOR = new a9e((byte) 27);
+    public final int a;
+    public final int b;
+
+    public nne(int i, int i2) {
+        this.a = i;
+        this.b = i2;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            hv7 hv7Var = (hv7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = y3f.r(parcel, 20293);
+        y3f.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        y3f.q(parcel, 3, 4);
+        parcel.writeInt(this.b);
+        y3f.s(parcel, r);
     }
 }

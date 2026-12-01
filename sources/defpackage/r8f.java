@@ -1,34 +1,17 @@
 package defpackage;
-public final class r8f implements n19 {
-    public final byte a;
-    public final iac b;
+public final class r8f implements hv7 {
+    public static final r8f a = new Object();
 
-    public r8f(iac iacVar, byte b) {
-        this.a = b;
-        this.b = iacVar;
+    static {
+        psb.z(psb.q(rsd.class, psb.u(psb.q(rsd.class, new lqd(1)), 2)));
     }
 
     @Override
-    public final Object get() {
-        byte b = this.a;
-        iac iacVar = this.b;
-        switch (b) {
-            case 0:
-                return iacVar.a("FIREBASE_ML_SDK", new w44("json"), q9f.y);
-            case 1:
-                return iacVar.a("FIREBASE_ML_SDK", new w44("proto"), dk7.x);
-            case 2:
-                return iacVar.a("FIREBASE_ML_SDK", new w44("json"), lof.y);
-            case 3:
-                return iacVar.a("FIREBASE_ML_SDK", new w44("proto"), qcf.E);
-            case 4:
-                return iacVar.a("FIREBASE_ML_SDK", new w44("json"), qi5.E);
-            case 5:
-                return iacVar.a("FIREBASE_ML_SDK", new w44("proto"), tk2.E);
-            case 6:
-                return iacVar.a("FIREBASE_ML_SDK", new w44("json"), mge.y);
-            default:
-                return iacVar.a("FIREBASE_ML_SDK", new w44("proto"), dk7.E);
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            iv7 iv7Var = (iv7) obj2;
+            throw null;
         }
+        throw new ClassCastException();
     }
 }

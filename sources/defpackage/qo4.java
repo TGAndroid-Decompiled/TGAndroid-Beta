@@ -1,20 +1,15 @@
 package defpackage;
-public final class qo4 extends ey2 {
-    public Object a;
-    public int b;
-    public final ro4 c;
-    public Object d;
-    public no4 e;
+public final class qo4 implements lo4 {
+    public final sed a;
+    public final d93 b;
 
-    public qo4(ro4 ro4Var, dy2 dy2Var) {
-        super(dy2Var);
-        this.c = ro4Var;
+    public qo4(sed sedVar, d93 d93Var) {
+        this.a = sedVar;
+        this.b = d93Var;
     }
 
     @Override
-    public final Object invokeSuspend(Object obj) {
-        this.a = obj;
-        this.b |= Integer.MIN_VALUE;
-        return this.c.k(null, this);
+    public final java.lang.Object k(defpackage.mo4 r9, defpackage.dy2 r10) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.qo4.k(mo4, dy2):java.lang.Object");
     }
 }

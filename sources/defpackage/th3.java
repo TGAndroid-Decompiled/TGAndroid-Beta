@@ -15,7 +15,7 @@ import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.a;
 public final class th3 extends FrameLayout {
-    public dra E;
+    public era E;
     public long F;
     public boolean G;
     public boolean H;
@@ -26,10 +26,10 @@ public final class th3 extends FrameLayout {
     public float M;
     public float N;
     public boolean O;
-    public final qbb P;
+    public final sbb P;
     public float Q;
     public float R;
-    public w69 S;
+    public y69 S;
     public mh3 T;
     public final float U;
     public boolean V;
@@ -55,15 +55,15 @@ public final class th3 extends FrameLayout {
         super(context);
         boolean z;
         this.c0 = nj3Var;
-        this.n = new bc0((ysb) null);
+        this.n = new bc0((atb) null);
         ImageReceiver imageReceiver = new ImageReceiver(this);
         this.r = imageReceiver;
         ImageReceiver imageReceiver2 = new ImageReceiver(this);
         this.s = imageReceiver2;
-        this.w = new bc0((ysb) null);
+        this.w = new bc0((atb) null);
         this.x = true;
-        qbb qbbVar = new qbb(null, true);
-        this.P = qbbVar;
+        sbb sbbVar = new sbb(null, true);
+        this.P = sbbVar;
         this.Q = 1.0f;
         this.R = 1.0f;
         this.U = 1.0f;
@@ -73,8 +73,8 @@ public final class th3 extends FrameLayout {
         } else {
             z = false;
         }
-        qbbVar.o = z;
-        qbbVar.D = true;
+        sbbVar.o = z;
+        sbbVar.D = true;
         imageReceiver.K0 = true;
         imageReceiver.A1 = true;
         FrameLayout frameLayout = new FrameLayout(getContext());
@@ -84,7 +84,7 @@ public final class th3 extends FrameLayout {
             setClipChildren(false);
         }
         b();
-        addView(frameLayout, uxe.c(-2.0f, -1));
+        addView(frameLayout, vxe.c(-2.0f, -1));
         imageReceiver.q0(gl.M(48.0f) / 2);
         imageReceiver2.q0(gl.M(48.0f) / 2);
     }
@@ -100,17 +100,17 @@ public final class th3 extends FrameLayout {
 
     public final void b() {
         int textColor;
-        dra draVar = new dra(getContext());
-        this.E = draVar;
-        draVar.setTypeface(gl.o());
+        era eraVar = new era(getContext());
+        this.E = eraVar;
+        eraVar.setTypeface(gl.o());
         this.E.setGravity(17);
         this.E.setTextSize(11);
-        dra draVar2 = this.E;
+        era eraVar2 = this.E;
         textColor = this.c0.getTextColor();
-        draVar2.setTextColor(textColor);
-        nr7.i(this.E);
+        eraVar2.setTextColor(textColor);
+        or7.i(this.E);
         this.E.setMaxLines(1);
-        this.y.addView(this.E, uxe.d(-1, -2.0f, 0, 1.0f, 0.0f, 1.0f, 0.0f));
+        this.y.addView(this.E, vxe.d(-1, -2.0f, 0, 1.0f, 0.0f, 1.0f, 0.0f));
         this.r.q0(gl.M(48.0f) / 2);
         this.s.q0(gl.M(48.0f) / 2);
     }
@@ -121,23 +121,23 @@ public final class th3 extends FrameLayout {
         Paint paint = nj3Var.I;
         int i2 = nj3Var.b;
         Paint paint2 = nj3Var.H;
-        dbb dbbVar = nj3Var.s;
+        ebb ebbVar = nj3Var.s;
         Drawable drawable = nj3Var.c;
-        if (this.G && !dbbVar.J(this.F) && Utilities.x(dbbVar.E(this.F))) {
+        if (this.G && !ebbVar.J(this.F) && Utilities.x(ebbVar.E(this.F))) {
             float M = f + gl.M(16.0f);
             float M2 = f2 + gl.M(16.0f);
-            paint2.setColor(ctb.p1(f3, nj3Var.f(ctb.Yl)));
+            paint2.setColor(etb.p1(f3, nj3Var.f(etb.Yl)));
             if (i2 == 0) {
-                paint.setColor(ctb.p1(f3, nj3Var.f(ctb.s8)));
+                paint.setColor(etb.p1(f3, nj3Var.f(etb.s8)));
             } else {
-                paint.setColor(ctb.p1(f3, nj3Var.f(ctb.M8)));
+                paint.setColor(etb.p1(f3, nj3Var.f(etb.M8)));
             }
             canvas.drawCircle(M, M2, gl.M(11.0f), paint);
             canvas.drawCircle(M, M2, gl.M(9.0f), paint2);
             if (i2 == 0) {
-                i = ctb.s8;
+                i = etb.s8;
             } else {
-                i = ctb.M8;
+                i = etb.M8;
             }
             int f4 = nj3Var.f(i);
             if (f4 != nj3Var.e) {
@@ -280,11 +280,11 @@ public final class th3 extends FrameLayout {
     @Override
     public void setPressed(boolean z) {
         super.setPressed(z);
-        qbb qbbVar = this.P;
-        if (z && qbbVar.H == null) {
-            qbbVar.H = new h51(this, 1.5f, 5.0f);
+        sbb sbbVar = this.P;
+        if (z && sbbVar.H == null) {
+            sbbVar.H = new h51(this, 1.5f, 5.0f);
         }
-        h51 h51Var = qbbVar.H;
+        h51 h51Var = sbbVar.H;
         if (h51Var != null) {
             h51Var.c(z);
         }

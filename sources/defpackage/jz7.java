@@ -1,154 +1,196 @@
 package defpackage;
 
+import android.animation.ValueAnimator;
 import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
 import android.graphics.RectF;
 import android.graphics.drawable.Drawable;
 import android.view.View;
+import java.util.ArrayList;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.messenger.Utilities;
 public final class jz7 extends View {
-    public long E;
-    public float F;
-    public final int[] G;
-    public final float H;
-    public final iz7 a;
+    public final int a;
     public final RectF b;
-    private final Path c;
-    public final w4b d;
-    public final lm e;
-    public final lm f;
-    public final gn h;
-    public final Paint n;
-    public final Paint r;
-    public final Drawable s;
-    public final vib w;
-    public int x;
-    public boolean y;
+    public final gn c;
+    public final hz7 d;
+    public final ArrayList e;
+    public final int[] f;
+    public final ArrayList h;
+    public float n;
+    public ValueAnimator r;
+    public boolean s;
 
-    public jz7(Context context, iz7 iz7Var, nl0 nl0Var) {
+    public jz7(Context context, int i) {
         super(context);
         this.b = new RectF();
-        this.c = new Path();
-        q53 q53Var = q53.h;
-        this.e = new lm(320L, this, q53Var);
-        this.f = new lm(320L, this, q53Var);
-        Paint paint = new Paint(1);
-        this.n = paint;
-        Paint paint2 = new Paint(1);
-        this.r = paint2;
-        this.G = new int[2];
-        this.H = 1.0f;
-        this.a = iz7Var;
-        f4f.a(this);
-        this.s = context.getResources().getDrawable(2131232774).mutate();
-        vib vibVar = new vib();
-        this.w = vibVar;
-        vibVar.a = nl0Var;
-        vibVar.a();
-        gn gnVar = new gn(false, true, true);
-        this.h = gnVar;
-        gnVar.u(-9866632);
-        gnVar.w(gl.M(9.0f));
+        q53 q53Var = q53.f;
+        gn gnVar = new gn(false, false, false);
+        this.c = gnVar;
+        this.e = new ArrayList();
+        this.f = new int[]{2131624216, 2131624217, 2131624218, 2131624219, 2131624220};
+        this.h = new ArrayList();
+        this.s = true;
+        this.a = i;
         gnVar.setCallback(this);
+        gnVar.r(false, true);
+        gnVar.w(gl.M(40.0f));
         gnVar.x(gl.o1("fonts/num.otf"));
-        gnVar.K = true;
-        paint.setColor(-14670806);
-        paint2.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
-        zn2 zn2Var = new zn2(2131232774, 0);
-        zn2Var.I = 1.8f;
-        zn2Var.J = 1.8f;
-        setCount(0);
-        this.d = new w4b(1, 50);
+        gnVar.s(gl.M(12.0f), gl.M(3.5f), 0);
+        gnVar.N = gl.q.x;
+        gnVar.u(-1);
+        gnVar.b = 17;
+        this.d = new hz7(this, (byte) 0);
+    }
+
+    public final void a(float f, hz7 hz7Var) {
+        ValueAnimator valueAnimator = this.r;
+        if (valueAnimator != null) {
+            this.r = null;
+            valueAnimator.cancel();
+        }
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(this.n, f);
+        this.r = ofFloat;
+        ofFloat.addUpdateListener(new ws7(this, (byte) 1));
+        this.r.addListener(new mm4(this, f, hz7Var, (byte) 2));
+        this.r.setInterpolator(q53.h);
+        this.r.setDuration(320L);
+        this.r.start();
+    }
+
+    public final void b() {
+        this.s = true;
+        gl.r(this.d);
+        this.c.t("", true, true);
+        invalidate();
+        a(0.0f, new hz7(this, (byte) 1));
+    }
+
+    public final void c(kz7 kz7Var) {
+        this.b.set(kz7Var.getX() - getX(), kz7Var.getY() - getY(), (kz7Var.getX() - getX()) + kz7Var.getWidth(), (kz7Var.getY() - getY()) + kz7Var.getHeight());
     }
 
     @Override
     public final void dispatchDraw(Canvas canvas) {
-        boolean z;
-        float M = gl.M(38.0f);
-        float d = this.e.d(this.y);
-        if (this.x > 0) {
-            z = true;
-        } else {
-            z = false;
+        float f;
+        float f2;
+        RectF rectF;
+        int i;
+        jz7 jz7Var = this;
+        Canvas canvas2 = canvas;
+        float f3 = 1.0f;
+        float S1 = gl.S1(1.0f, 1.8f, jz7Var.n);
+        float f4 = 90.0f;
+        int M = (int) (gl.M(90.0f) * S1);
+        boolean z = false;
+        int i2 = 0;
+        while (true) {
+            ArrayList arrayList = jz7Var.e;
+            int size = arrayList.size();
+            f = 255.0f;
+            f2 = 2.0f;
+            rectF = jz7Var.b;
+            if (i2 >= size) {
+                break;
+            }
+            t69 t69Var = (t69) arrayList.get(i2);
+            if (t69Var.b0 >= t69Var.e[0]) {
+                arrayList.remove(i2);
+                i2--;
+            } else {
+                float f5 = M / 2.0f;
+                t69Var.setBounds((int) (((gl.M(15.0f) * S1) + rectF.left) - f5), (int) (rectF.centerY() - f5), (int) et2.i(gl.M(15.0f), S1, rectF.left, f5), (int) (rectF.centerY() + f5));
+                t69Var.setAlpha((int) (jz7Var.n * 255.0f));
+                t69Var.draw(canvas2);
+            }
+            i2++;
         }
-        float d2 = this.f.d(z);
-        RectF rectF = this.b;
-        rectF.set((getWidth() - M) / 2.0f, (getHeight() - M) / 2.0f, (getWidth() + M) / 2.0f, (getHeight() + M) / 2.0f);
-        int f = yn2.f(d, -14670806, -548067);
-        Paint paint = this.n;
-        paint.setColor(f);
-        vib vibVar = this.w;
-        vibVar.setBounds((int) rectF.left, (int) rectF.top, (int) rectF.right, (int) rectF.bottom);
-        vibVar.g.setColor(f);
-        vibVar.invalidateSelf();
-        vibVar.draw(canvas);
-        int M2 = gl.M(20.0f);
-        Drawable drawable = this.s;
-        drawable.setBounds((getWidth() - M2) / 2, (getHeight() - M2) / 2, (getWidth() + M2) / 2, (getHeight() + M2) / 2);
-        drawable.draw(canvas);
-        canvas.save();
-        this.c.rewind();
-        this.c.addRoundRect(rectF, rectF.height() / 2.0f, rectF.height() / 2.0f, Path.Direction.CW);
-        canvas.clipPath(this.c);
-        float S1 = gl.S1(5.0f, 15.0f, d);
-        w4b w4bVar = this.d;
-        w4bVar.h = S1;
-        w4bVar.g(rectF);
-        w4bVar.d();
-        w4bVar.b(canvas, -1, gl.S1(0.5f, 1.0f, d));
-        invalidate();
-        canvas.restore();
-        if (d2 > 0.0f) {
-            gn gnVar = this.h;
-            float max = Math.max(gl.M(12.0f), gnVar.c() + gl.M(6.0f));
-            float i = gnVar.i() * this.H * d2;
-            canvas.save();
-            RectF rectF2 = gl.P;
-            rectF2.set(getWidth() - max, 0.0f, getWidth(), gl.M(13.0f));
-            canvas.scale(i, i, rectF2.centerX(), rectF2.centerY());
-            rectF2.inset(-gl.M(2.0f), -gl.M(2.0f));
-            canvas.drawRoundRect(rectF2, rectF2.height() / 2.0f, rectF2.height() / 2.0f, this.r);
-            rectF2.set(getWidth() - max, 0.0f, getWidth(), gl.M(13.0f));
-            canvas.drawRoundRect(rectF2, rectF2.height() / 2.0f, rectF2.height() / 2.0f, paint);
-            canvas.translate(((max - gnVar.c()) / 2.0f) + rectF2.left, gl.M(6.33f));
-            gnVar.u(yn2.f(d, -9866632, -1));
-            gnVar.draw(canvas);
-            canvas.restore();
+        canvas2.save();
+        canvas2.translate(rectF.centerX(), rectF.top - gl.M(1.0f));
+        int i3 = 0;
+        while (true) {
+            ArrayList arrayList2 = jz7Var.h;
+            if (i3 < arrayList2.size()) {
+                iz7 iz7Var = (iz7) arrayList2.get(i3);
+                float f6 = iz7Var.c;
+                float f7 = iz7Var.b;
+                ImageReceiver imageReceiver = iz7Var.f;
+                float e = iz7Var.i.e(z, f3);
+                float d = iz7Var.j.d(iz7Var.h);
+                float f8 = f4;
+                float M2 = gl.M(23.0f) + iz7Var.g.c;
+                float M3 = gl.M(18.0f);
+                float f9 = f;
+                float f10 = f2;
+                float f11 = f3;
+                float S12 = gl.S1(0.0f, gl.S1(f3, 0.0f, d), Utilities.l(Math.min(gl.y1(e, f3, 0.85f), gl.y1(e, 0.0f, 0.12f))));
+                Paint paint = iz7Var.e;
+                int i4 = (int) (S12 * f9);
+                paint.setAlpha(i4);
+                t69 t69Var2 = iz7Var.d;
+                if (t69Var2 != null) {
+                    t69Var2.setAlpha(i4);
+                }
+                imageReceiver.setAlpha(S12);
+                canvas2.save();
+                double d2 = e;
+                float sin = (float) Math.sin(Math.pow(d2, 0.44999998807907104d) * 3.141592653589793d * 3.0d);
+                float f12 = (f7 * f10) - f11;
+                canvas2.translate(gl.M(4.0f) * f12, 0.0f);
+                float f13 = 1.5f * ((f6 * f10) - f11);
+                canvas2.rotate(f13);
+                int i5 = i3;
+                canvas2.translate(0.0f, ((float) Math.pow(d2, 0.800000011920929d)) * (-gl.M(200.0f)));
+                canvas2.translate(gl.M(5.0f) * sin * ((float) Math.pow(d2, 0.5d)), 0.0f);
+                canvas2.rotate(((float) (Math.sin((Math.pow(d2, 0.44999998807907104d) - 0.15000000596046448d) * 3.141592653589793d * 3.0d) * Utilities.l((float) Math.pow(d2, 0.20000000298023224d)))) * (-6.0f));
+                float S13 = gl.S1(0.4f, f11, S12);
+                canvas2.scale(S13, S13);
+                canvas2.translate((-M2) / f10, (-M3) / f10);
+                float f14 = M3 / f10;
+                canvas2.drawRoundRect(0.0f, 0.0f, M2, M3, f14, f14, paint);
+                imageReceiver.h(canvas2, null);
+                Canvas canvas3 = canvas2;
+                iz7Var.g.c(gl.M(18.0f), f14, S12, -1, canvas3);
+                canvas2 = canvas3;
+                canvas2.restore();
+                if (t69Var2 != null) {
+                    canvas2.save();
+                    canvas2.translate(gl.M(4.0f) * f12, 0.0f);
+                    canvas2.rotate(f13);
+                    canvas2.translate(0.0f, (-gl.M(200.0f)) * ((float) Math.pow(d2, 0.800000011920929d)));
+                    canvas2.translate(sin * gl.M(5.0f) * ((float) Math.pow(d2, 0.5d)), 0.0f);
+                    int M4 = gl.M(f8);
+                    int i6 = (-M4) / 2;
+                    int i7 = M4 / 2;
+                    t69Var2.setBounds(i6, gl.M(8.0f) + i6, i7, gl.M(8.0f) + i7);
+                    t69Var2.draw(canvas2);
+                    canvas2.restore();
+                }
+                if (e < 1.0f && d < 1.0f) {
+                    i = i5;
+                } else {
+                    ((iz7) arrayList2.get(i5)).f.K();
+                    arrayList2.remove(i5);
+                    i = i5 - 1;
+                }
+                i3 = i + 1;
+                jz7Var = this;
+                f4 = f8;
+                f = f9;
+                f2 = f10;
+                f3 = 1.0f;
+                z = false;
+            } else {
+                canvas2.restore();
+                return;
+            }
         }
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        this.a.c(this);
-    }
-
-    public void setCount(int i) {
-        this.x = i;
-        gn gnVar = this.h;
-        if (i > 50000) {
-            gnVar.t(gl.p0(i, 0), true, true);
-        } else {
-            gnVar.t(ve6.E(i, ','), true, true);
-        }
-        invalidate();
-        requestLayout();
-    }
-
-    public void setFilled(boolean z) {
-        if (this.y == z) {
-            return;
-        }
-        this.y = z;
-        invalidate();
     }
 
     @Override
     public final boolean verifyDrawable(Drawable drawable) {
-        if (this.h != drawable && !super.verifyDrawable(drawable)) {
+        if (drawable != this.c && !super.verifyDrawable(drawable)) {
             return false;
         }
         return true;

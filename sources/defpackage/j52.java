@@ -16,7 +16,7 @@ public final class j52 implements su2 {
         p52 p52Var = this.b;
         switch (b) {
             case 0:
-                p52Var.h0((n35) obj);
+                p52Var.h0((m35) obj);
                 return;
             default:
                 p52Var.o0((Location) obj);

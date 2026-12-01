@@ -1,3 +1,3 @@
 package defpackage;
-public abstract class mj8 {
+public final class mj8 extends Exception {
 }

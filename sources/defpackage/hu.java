@@ -13,6 +13,6 @@ public final class hu extends xo {
     public final int i(int i) {
         lu luVar = this.c;
         ArrayList<TL_iv.PageBlock> arrayList = luVar.s.items;
-        return ((s77) luVar.w.b.get(arrayList.get((arrayList.size() - i) - 1))).i;
+        return ((r77) luVar.w.b.get(arrayList.get((arrayList.size() - i) - 1))).i;
     }
 }

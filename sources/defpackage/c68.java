@@ -1,31 +1,51 @@
 package defpackage;
 
-import android.os.Bundle;
 import android.os.Parcel;
 import android.os.Parcelable;
-import com.google.android.gms.identity.intents.model.UserAddress;
-public final class c68 extends c4 {
-    public static final Parcelable.Creator<c68> CREATOR = new efd((byte) 4);
-    public String a;
-    public pd1 b;
-    public UserAddress c;
-    public l78 d;
-    public String e;
-    public Bundle f;
-    public String h;
-    public Bundle n;
+import java.util.Arrays;
+public class c68 extends c4 {
+    public static final Parcelable.Creator<c68> CREATOR = new ase((byte) 7);
+    public final int a;
+    public final Float b;
+
+    public c68(int i, Float f) {
+        boolean z = true;
+        if (i != 1 && (f == null || f.floatValue() < 0.0f)) {
+            z = false;
+        }
+        x1f.a("Invalid PatternItem: type=" + i + " length=" + f, z);
+        this.a = i;
+        this.b = f;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof c68)) {
+            return false;
+        }
+        c68 c68Var = (c68) obj;
+        if (this.a == c68Var.a && s0f.a(this.b, c68Var.b)) {
+            return true;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Integer.valueOf(this.a), this.b});
+    }
+
+    public String toString() {
+        return "[PatternItem: type=" + this.a + " length=" + this.b + "]";
+    }
 
     @Override
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = x3f.r(parcel, 20293);
-        x3f.l(parcel, 1, this.a);
-        x3f.k(parcel, 2, this.b, i);
-        x3f.k(parcel, 3, this.c, i);
-        x3f.k(parcel, 4, this.d, i);
-        x3f.l(parcel, 5, this.e);
-        x3f.b(parcel, 6, this.f);
-        x3f.l(parcel, 7, this.h);
-        x3f.b(parcel, 8, this.n);
-        x3f.s(parcel, r);
+        int r = y3f.r(parcel, 20293);
+        y3f.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        y3f.e(parcel, 3, this.b);
+        y3f.s(parcel, r);
     }
 }

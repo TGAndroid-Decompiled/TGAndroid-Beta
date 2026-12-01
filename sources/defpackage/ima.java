@@ -2,17 +2,17 @@ package defpackage;
 
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
-public final class ima implements zja {
-    public final eoa a;
+public final class ima implements aka {
+    public final foa a;
 
-    public ima(eoa eoaVar) {
-        this.a = eoaVar;
+    public ima(foa foaVar) {
+        this.a = foaVar;
     }
 
     @Override
-    public final void a(TLRPC.WebPage webPage, a87 a87Var) {
-        eoa eoaVar = this.a;
-        sw3.D0(eoaVar.y1, a87Var, eoaVar.u1, webPage.site_name, webPage.description, webPage.url, webPage.embed_url, webPage.embed_width, webPage.embed_height, -1, false);
+    public final void a(TLRPC.WebPage webPage, z77 z77Var) {
+        foa foaVar = this.a;
+        rw3.D0(foaVar.y1, z77Var, foaVar.u1, webPage.site_name, webPage.description, webPage.url, webPage.embed_url, webPage.embed_width, webPage.embed_height, -1, false);
     }
 
     @Override
@@ -22,19 +22,19 @@ public final class ima implements zja {
 
     @Override
     public final void c(String str, boolean z) {
-        eoa eoaVar = this.a;
-        e eVar = eoaVar.y1;
+        foa foaVar = this.a;
+        e eVar = foaVar.y1;
         if (z) {
-            yx0 i = yo8.i(eVar.getParentActivity(), false, 1, null);
+            yx0 i = zo8.i(eVar.getParentActivity(), false, 1, null);
             i.O = str;
             i.P = false;
-            CharSequence[] charSequenceArr = {ve6.M0(2131747536, "Open"), ve6.M0(2131751724, "Copy")};
+            CharSequence[] charSequenceArr = {ue6.M0(2131747534, "Open"), ue6.M0(2131751724, "Copy")};
             nh nhVar = new nh(this, str, (byte) 13);
             i.L = charSequenceArr;
             i.K = nhVar;
             eVar.showDialog(i);
             return;
         }
-        eoaVar.Y0(str);
+        foaVar.Y0(str);
     }
 }

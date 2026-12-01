@@ -1,11 +1,12 @@
 package defpackage;
 public final class pra {
-    public float a;
-    public float b;
-    public boolean c;
+    public static final pra b;
+    public final hm4 a = new hm4((byte) 0);
 
-    public pra(float f, float f2) {
-        this.a = f;
-        this.b = f2;
+    static {
+        pra praVar = new pra();
+        synchronized (pra.class) {
+            b = praVar;
+        }
     }
 }

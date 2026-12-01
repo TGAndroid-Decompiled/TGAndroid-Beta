@@ -1,42 +1,38 @@
 package defpackage;
-public final class p9d extends bbd {
-    public final byte h;
-    public final Object n;
 
-    public p9d(Object obj, byte b) {
-        this.h = b;
-        this.n = obj;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.RemoteException;
+import java.util.ArrayList;
+public final class p9d extends cbd {
+    public final IBinder h;
+    public final rda n;
+
+    public p9d(rda rdaVar, IBinder iBinder) {
+        this.h = iBinder;
+        this.n = rdaVar;
     }
 
     @Override
     public final void b() {
-        switch (this.h) {
-            case 0:
-                q9d q9dVar = (q9d) ((qda) this.n).b;
-                q9dVar.b.b("unlinkToDeath", new Object[0]);
-                q9dVar.n.asBinder().unlinkToDeath(q9dVar.k, 0);
-                q9dVar.n = null;
-                q9dVar.g = false;
-                return;
-            default:
-                synchronized (((q9d) this.n).f) {
-                    if (((q9d) this.n).l.get() > 0 && ((q9d) this.n).l.decrementAndGet() > 0) {
-                        ((q9d) this.n).b.b("Leaving the connection open for other ongoing calls.", new Object[0]);
-                        return;
-                    }
-                    q9d q9dVar2 = (q9d) this.n;
-                    if (q9dVar2.n != null) {
-                        q9dVar2.b.b("Unbind from service.", new Object[0]);
-                        q9d q9dVar3 = (q9d) this.n;
-                        q9dVar3.a.unbindService(q9dVar3.m);
-                        q9dVar2 = (q9d) this.n;
-                        q9dVar2.g = false;
-                        q9dVar2.n = null;
-                        q9dVar2.m = null;
-                    }
-                    q9dVar2.e();
-                    return;
-                }
+        r9d r9dVar = (r9d) this.n.b;
+        r9dVar.n = (IInterface) r9dVar.i.a(this.h);
+        abd abdVar = r9dVar.b;
+        int i = 0;
+        abdVar.b("linkToDeath", new Object[0]);
+        try {
+            r9dVar.n.asBinder().linkToDeath(r9dVar.k, 0);
+        } catch (RemoteException e) {
+            abdVar.a(e, "linkToDeath failed", new Object[0]);
         }
+        r9dVar.g = false;
+        ArrayList arrayList = r9dVar.d;
+        int size = arrayList.size();
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            ((Runnable) obj).run();
+        }
+        r9dVar.d.clear();
     }
 }

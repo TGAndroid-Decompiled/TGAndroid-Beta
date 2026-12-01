@@ -1,7 +1,7 @@
 package defpackage;
 
 import android.view.View;
-public final class pn2 extends pnc {
+public final class pn2 extends tnc {
     public final byte a;
     public final Object b;
 
@@ -70,12 +70,12 @@ public final class pn2 extends pnc {
             case 3:
                 return (View) ((fo7) obj).i1.get(i);
             default:
-                q88 q88Var = (q88) obj;
+                r88 r88Var = (r88) obj;
                 if (i == 1) {
-                    return q88Var.h;
+                    return r88Var.h;
                 }
                 if (i == 0) {
-                    return q88Var.n;
+                    return r88Var.n;
                 }
                 return null;
         }
@@ -108,11 +108,11 @@ public final class pn2 extends pnc {
             case 0:
                 if (i != 1) {
                     if (i != 2) {
-                        return ve6.M0(2131747388, null).toUpperCase();
+                        return ue6.M0(2131747386, null).toUpperCase();
                     }
-                    return ve6.M0(2131747387, null).toUpperCase();
+                    return ue6.M0(2131747385, null).toUpperCase();
                 }
-                return ve6.M0(2131747382, null).toUpperCase();
+                return ue6.M0(2131747380, null).toUpperCase();
             case 1:
             default:
                 return super.g(i);
@@ -123,13 +123,13 @@ public final class pn2 extends pnc {
                             if (i != 3) {
                                 return "";
                             }
-                            return ve6.M0(2131748041, null);
+                            return ue6.M0(2131748041, null);
                         }
-                        return ve6.M0(2131748039, null);
+                        return ue6.M0(2131748039, null);
                     }
-                    return ve6.M0(2131748042, null);
+                    return ue6.M0(2131748042, null);
                 }
-                return ve6.M0(2131748043, null);
+                return ue6.M0(2131748043, null);
         }
     }
 

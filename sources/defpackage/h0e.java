@@ -1,17 +1,25 @@
 package defpackage;
-public final class h0e implements gv7 {
-    public static final h0e a = new Object();
 
-    static {
-        nsb.z(nsb.p(tid.class, nsb.t(nsb.p(tid.class, new mhd(1)), 2)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            hv7 hv7Var = (hv7) obj2;
-            throw null;
+import java.util.LinkedHashMap;
+public final class h0e {
+    public static uzd a(Object obj, Object obj2) {
+        uzd uzdVar = (uzd) obj;
+        uzd uzdVar2 = (uzd) obj2;
+        if (!uzdVar2.isEmpty()) {
+            if (!uzdVar.a) {
+                if (uzdVar.isEmpty()) {
+                    uzdVar = new uzd();
+                } else {
+                    ?? linkedHashMap = new LinkedHashMap(uzdVar);
+                    linkedHashMap.a = true;
+                    uzdVar = linkedHashMap;
+                }
+            }
+            uzdVar.b();
+            if (!uzdVar2.isEmpty()) {
+                uzdVar.putAll(uzdVar2);
+            }
         }
-        throw new ClassCastException();
+        return uzdVar;
     }
 }

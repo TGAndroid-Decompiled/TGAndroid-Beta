@@ -91,7 +91,7 @@ public final class d {
         if (audioRecorderNative != null && audioRecorderNative.g(byteBuffer, i) != 0) {
             return;
         }
-        qmb.g("Native Opus encoding failed");
+        rmb.g("Native Opus encoding failed");
     }
 
     public final void c() {
@@ -114,9 +114,9 @@ public final class d {
             int read = this.p.read(byteBuffer, byteBuffer.capacity());
             if (read > 0) {
                 byteBuffer.limit(read);
-                zsc zscVar = m8f.a;
-                if (zscVar != null && read > 0) {
-                    zscVar.o(byteBuffer, read, 48000, 2);
+                btc btcVar = n8f.a;
+                if (btcVar != null && read > 0) {
+                    btcVar.o(byteBuffer, read, 48000, 2);
                 }
                 int i = read / 2;
                 long j = 0;
@@ -149,9 +149,9 @@ public final class d {
                                     long j5 = r30Var.j();
                                     double d2 = d;
                                     if (d2 >= 0.0d) {
-                                        MediaController mediaController = ((yq6) r30Var.f.b).a;
+                                        MediaController mediaController = ((xq6) r30Var.f.b).a;
                                         mediaController.l1 = j5;
-                                        nr7.f(mediaController.i1).k(nr7.k2, Integer.valueOf(mediaController.h1), Double.valueOf(d2 / 2.0d));
+                                        or7.f(mediaController.i1).k(or7.k2, Integer.valueOf(mediaController.h1), Double.valueOf(d2 / 2.0d));
                                     }
                                 }
                             }

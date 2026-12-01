@@ -11,36 +11,36 @@ import org.telegram.tgnet.RequestDelegate;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
-public final class bna extends sb9 {
+public final class bna extends tb9 {
     public final Context c;
-    public bca e;
+    public vba e;
     public int n;
     public final byte r;
     public int s;
-    public final eoa w;
+    public final foa w;
     public ArrayList d = new ArrayList();
     public ArrayList f = new ArrayList();
     public int h = 0;
 
-    public bna(eoa eoaVar, Context context, int i) {
-        this.w = eoaVar;
+    public bna(foa foaVar, Context context, int i) {
+        this.w = foaVar;
         this.c = context;
         this.r = i;
     }
 
     @Override
-    public final boolean D(yc9 yc9Var) {
+    public final boolean D(zc9 zc9Var) {
         if (this.f.size() + this.d.size() != 0) {
             return true;
         }
         return false;
     }
 
-    public final a87 E(int i) {
+    public final z77 E(int i) {
         if (i < this.d.size()) {
-            return (a87) this.d.get(i);
+            return (z77) this.d.get(i);
         }
-        return (a87) this.f.get(i - this.d.size());
+        return (z77) this.f.get(i - this.d.size());
     }
 
     public final void F(final int i, long j, long j2, final String str) {
@@ -93,11 +93,11 @@ public final class bna extends sb9 {
                                 TLRPC.Message message = messages_messages.messages.get(i5);
                                 int i6 = i;
                                 if (i6 == 0 || message.id <= i6) {
-                                    arrayList.add(new a87(bnaVar.w.y1.getCurrentAccount(), message, false, true));
+                                    arrayList.add(new z77(bnaVar.w.y1.getCurrentAccount(), message, false, true));
                                 }
                             }
                         }
-                        gl.d3(new qka((byte) 2, i4, str, bnaVar, arrayList));
+                        gl.d3(new dka(bnaVar, i4, arrayList, str, (byte) 3));
                     }
                 }, 2);
                 eVar.getConnectionsManager().bindRequestToGuid(this.h, eVar.getClassGuid());
@@ -110,9 +110,9 @@ public final class bna extends sb9 {
     }
 
     public final void G(String str, boolean z) {
-        bca bcaVar = this.e;
-        if (bcaVar != null) {
-            gl.r(bcaVar);
+        vba vbaVar = this.e;
+        if (vbaVar != null) {
+            gl.r(vbaVar);
             this.e = null;
         }
         if (!this.d.isEmpty() || !this.f.isEmpty()) {
@@ -122,13 +122,13 @@ public final class bna extends sb9 {
         }
         boolean isEmpty = TextUtils.isEmpty(str);
         int i = 0;
-        eoa eoaVar = this.w;
+        foa foaVar = this.w;
         if (isEmpty) {
             if (!this.d.isEmpty() || !this.f.isEmpty() || this.s != 0) {
                 this.d.clear();
                 this.f.clear();
                 if (this.h != 0) {
-                    eoaVar.y1.getConnectionsManager().cancelRequest(this.h, true);
+                    foaVar.y1.getConnectionsManager().cancelRequest(this.h, true);
                     this.h = 0;
                     this.s--;
                     return;
@@ -138,7 +138,7 @@ public final class bna extends sb9 {
             return;
         }
         while (true) {
-            zma[] zmaVarArr = eoaVar.n0;
+            zma[] zmaVarArr = foaVar.n0;
             if (i < zmaVarArr.length) {
                 zma zmaVar = zmaVarArr[i];
                 if (zmaVar.F == this.r) {
@@ -146,9 +146,9 @@ public final class bna extends sb9 {
                 }
                 i++;
             } else {
-                bca bcaVar2 = new bca(this, str, (byte) 11);
-                this.e = bcaVar2;
-                gl.e3(bcaVar2, 300L);
+                vba vbaVar2 = new vba(this, str, (byte) 12);
+                this.e = vbaVar2;
+                gl.e3(vbaVar2, 300L);
                 return;
             }
         }
@@ -170,31 +170,31 @@ public final class bna extends sb9 {
     }
 
     @Override
-    public final void t(yc9 yc9Var, int i) {
+    public final void t(zc9 zc9Var, int i) {
         boolean z;
         char c;
         boolean z2;
         char c2;
         boolean z3;
         char c3;
-        View view = yc9Var.a;
-        eoa eoaVar = this.w;
-        long j = eoaVar.m1;
-        SparseArray[] sparseArrayArr = eoaVar.c1;
+        View view = zc9Var.a;
+        foa foaVar = this.w;
+        long j = foaVar.m1;
+        SparseArray[] sparseArrayArr = foaVar.c1;
         boolean z4 = false;
         byte b = this.r;
         if (b == 1) {
-            if (view instanceof xja) {
-                xja xjaVar = (xja) view;
-                a87 E = E(i);
+            if (view instanceof yja) {
+                yja yjaVar = (yja) view;
+                z77 E = E(i);
                 if (i != b() - 1) {
                     z3 = true;
                 } else {
                     z3 = false;
                 }
-                xjaVar.c(E, z3);
-                if (eoaVar.F1) {
-                    if (a87.B0(E.k) == j) {
+                yjaVar.c(E, z3);
+                if (foaVar.F1) {
+                    if (z77.B0(E.k) == j) {
                         c3 = 0;
                     } else {
                         c3 = 1;
@@ -202,26 +202,26 @@ public final class bna extends sb9 {
                     if (sparseArrayArr[c3].indexOfKey(E.e1()) >= 0) {
                         z4 = true;
                     }
-                    xjaVar.b(z4, !eoaVar.e1);
+                    yjaVar.b(z4, !foaVar.e1);
                     return;
                 }
-                xjaVar.b(false, !eoaVar.e1);
+                yjaVar.b(false, !foaVar.e1);
             }
         } else if (b == 3) {
-            if (view instanceof aka) {
-                aka akaVar = (aka) view;
-                a87 E2 = E(i);
+            if (view instanceof bka) {
+                bka bkaVar = (bka) view;
+                z77 E2 = E(i);
                 if (i != b() - 1) {
                     z2 = true;
                 } else {
                     z2 = false;
                 }
-                akaVar.E = z2;
-                akaVar.e();
-                akaVar.c0 = E2;
-                akaVar.requestLayout();
-                if (eoaVar.F1) {
-                    if (a87.B0(E2.k) == j) {
+                bkaVar.E = z2;
+                bkaVar.e();
+                bkaVar.c0 = E2;
+                bkaVar.requestLayout();
+                if (foaVar.F1) {
+                    if (z77.B0(E2.k) == j) {
                         c2 = 0;
                     } else {
                         c2 = 1;
@@ -229,22 +229,22 @@ public final class bna extends sb9 {
                     if (sparseArrayArr[c2].indexOfKey(E2.e1()) >= 0) {
                         z4 = true;
                     }
-                    akaVar.f(z4, !eoaVar.e1);
+                    bkaVar.f(z4, !foaVar.e1);
                     return;
                 }
-                akaVar.f(false, !eoaVar.e1);
+                bkaVar.f(false, !foaVar.e1);
             }
-        } else if (b == 4 && (view instanceof tja)) {
-            tja tjaVar = (tja) view;
-            a87 E3 = E(i);
+        } else if (b == 4 && (view instanceof uja)) {
+            uja ujaVar = (uja) view;
+            z77 E3 = E(i);
             if (i != b() - 1) {
                 z = true;
             } else {
                 z = false;
             }
-            tjaVar.f(E3, z);
-            if (eoaVar.F1) {
-                if (a87.B0(E3.k) == j) {
+            ujaVar.f(E3, z);
+            if (foaVar.F1) {
+                if (z77.B0(E3.k) == j) {
                     c = 0;
                 } else {
                     c = 1;
@@ -252,30 +252,30 @@ public final class bna extends sb9 {
                 if (sparseArrayArr[c].indexOfKey(E3.e1()) >= 0) {
                     z4 = true;
                 }
-                tjaVar.e(z4, !eoaVar.e1);
+                ujaVar.e(z4, !foaVar.e1);
                 return;
             }
-            tjaVar.e(false, !eoaVar.e1);
+            ujaVar.e(false, !foaVar.e1);
         }
     }
 
     @Override
-    public final yc9 x(ViewGroup viewGroup, int i) {
-        FrameLayout ui4Var;
-        eoa eoaVar = this.w;
-        ysb ysbVar = eoaVar.I1;
+    public final zc9 x(ViewGroup viewGroup, int i) {
+        FrameLayout ti4Var;
+        foa foaVar = this.w;
+        atb atbVar = foaVar.I1;
         Context context = this.c;
         byte b = this.r;
         if (b == 1) {
-            ui4Var = new xja(0, ysbVar, context);
+            ti4Var = new yja(0, atbVar, context);
         } else if (b == 4) {
-            ui4Var = new ui4(this, context, ysbVar, (byte) 1);
+            ti4Var = new ti4(this, context, atbVar, (byte) 1);
         } else {
-            aka akaVar = new aka(0, ysbVar, context);
-            akaVar.setDelegate(eoaVar.W1);
-            ui4Var = akaVar;
+            bka bkaVar = new bka(0, atbVar, context);
+            bkaVar.setDelegate(foaVar.W1);
+            ti4Var = bkaVar;
         }
-        ui4Var.setLayoutParams(new kc9(-1, -2));
-        return new yc9(ui4Var);
+        ti4Var.setLayoutParams(new lc9(-1, -2));
+        return new zc9(ti4Var);
     }
 }

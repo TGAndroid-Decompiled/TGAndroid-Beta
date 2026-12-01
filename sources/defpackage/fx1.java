@@ -64,27 +64,27 @@ public final class fx1 extends Property {
             case 0:
                 View view = (View) obj;
                 chatActivityEnterView.F = ((Float) obj2).floatValue();
-                chatActivityEnterView.s2();
+                chatActivityEnterView.t2();
                 return;
             case 1:
                 View view2 = (View) obj;
                 chatActivityEnterView.n = ((Float) obj2).floatValue();
-                chatActivityEnterView.x2();
+                chatActivityEnterView.y2();
                 return;
             case 2:
                 View view3 = (View) obj;
                 chatActivityEnterView.y = ((Float) obj2).floatValue();
-                chatActivityEnterView.s2();
+                chatActivityEnterView.t2();
                 return;
             case 3:
                 View view4 = (View) obj;
                 chatActivityEnterView.H = ((Float) obj2).floatValue();
-                chatActivityEnterView.B2();
+                chatActivityEnterView.C2();
                 return;
             default:
                 View view5 = (View) obj;
                 chatActivityEnterView.h = ((Float) obj2).floatValue();
-                chatActivityEnterView.x2();
+                chatActivityEnterView.y2();
                 return;
         }
     }

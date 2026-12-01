@@ -26,7 +26,7 @@ public final class wh0 {
         this.c = sb;
         this.b = str;
         int i = 2;
-        w1f.c(str.length() <= 23, "tag \"%s\" is longer than the %d character maximum", str, 23);
+        x1f.c(str.length() <= 23, "tag \"%s\" is longer than the %d character maximum", str, 23);
         while (i <= 7 && !Log.isLoggable(this.b, i)) {
             i++;
         }

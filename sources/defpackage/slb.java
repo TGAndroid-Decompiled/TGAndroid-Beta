@@ -1,78 +1,46 @@
 package defpackage;
 
-import android.content.BroadcastReceiver;
-import android.content.Context;
-import android.content.Intent;
-import android.content.IntentFilter;
-import android.net.Uri;
-import android.os.Build;
-import android.util.Log;
-import com.google.firebase.messaging.FirebaseMessaging;
-public final class slb extends BroadcastReceiver {
-    public final byte a = 0;
-    public Context b;
-    public Object c;
+import java.nio.ByteBuffer;
+public final class slb extends h2 {
+    public static final li4 f;
+    public static final li4 h;
+    public long[] e;
 
-    public slb(k9f k9fVar) {
-        this.c = k9fVar;
-    }
-
-    public final void a() {
-        if (Log.isLoggable("FirebaseMessaging", 3) || (Build.VERSION.SDK_INT == 23 && Log.isLoggable("FirebaseMessaging", 3))) {
-            Log.d("FirebaseMessaging", "Connectivity change received registered");
-        }
-        IntentFilter intentFilter = new IntentFilter("android.net.conn.CONNECTIVITY_CHANGE");
-        as0 as0Var = (as0) this.c;
-        if (as0Var != null) {
-            Context context = ((FirebaseMessaging) as0Var.d).b;
-            this.b = context;
-            context.registerReceiver(this, intentFilter);
-        }
-    }
-
-    public final synchronized void b() {
-        Context context = this.b;
-        if (context != null) {
-            context.unregisterReceiver(this);
-        }
-        this.b = null;
+    static {
+        aa4 aa4Var = new aa4(slb.class, "SyncSampleBox.java");
+        aa4Var.e(aa4Var.d("getSampleNumber", "com.coremedia.iso.boxes.SyncSampleBox", "", "", "[J"));
+        f = aa4Var.e(aa4Var.d("toString", "com.coremedia.iso.boxes.SyncSampleBox", "", "", "java.lang.String"));
+        h = aa4Var.e(aa4Var.d("setSampleNumber", "com.coremedia.iso.boxes.SyncSampleBox", "[J", "sampleNumber", "void"));
     }
 
     @Override
-    public final void onReceive(Context context, Intent intent) {
-        String str = null;
-        switch (this.a) {
-            case 0:
-                as0 as0Var = (as0) this.c;
-                if (as0Var != null && as0Var.a()) {
-                    if (Log.isLoggable("FirebaseMessaging", 3) || (Build.VERSION.SDK_INT == 23 && Log.isLoggable("FirebaseMessaging", 3))) {
-                        Log.d("FirebaseMessaging", "Connectivity changed. Starting background sync.");
-                    }
-                    as0 as0Var2 = (as0) this.c;
-                    Object obj = as0Var2.d;
-                    FirebaseMessaging.b(as0Var2, 0L);
-                    Context context2 = this.b;
-                    if (context2 != null) {
-                        context2.unregisterReceiver(this);
-                    }
-                    this.c = null;
-                    return;
-                }
-                return;
-            default:
-                Uri data = intent.getData();
-                if (data != null) {
-                    str = data.getSchemeSpecificPart();
-                }
-                if ("com.google.android.gms".equals(str)) {
-                    ((k9f) this.c).a();
-                    b();
-                    return;
-                }
-                return;
+    public final void _parseDetails(ByteBuffer byteBuffer) {
+        f(byteBuffer);
+        int a = f1e.a(xve.g(byteBuffer));
+        this.e = new long[a];
+        for (int i = 0; i < a; i++) {
+            this.e[i] = xve.g(byteBuffer);
         }
     }
 
-    public slb() {
+    @Override
+    public final void getContent(ByteBuffer byteBuffer) {
+        i(byteBuffer);
+        byteBuffer.putInt(this.e.length);
+        for (long j : this.e) {
+            byteBuffer.putInt((int) j);
+        }
+    }
+
+    @Override
+    public final long getContentSize() {
+        return (this.e.length << 2) + 8;
+    }
+
+    public final String toString() {
+        e4d b = aa4.b(f, this, this);
+        ug9.a().getClass();
+        ug9.b(b);
+        return nm9.k(new StringBuilder("SyncSampleBox[entryCount="), this.e.length, "]");
     }
 }

@@ -5,7 +5,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
-public final class s32 extends sb9 {
+public final class s32 extends tb9 {
     public final Context c;
     public ArrayList d = new ArrayList();
     public ArrayList e = new ArrayList();
@@ -19,8 +19,8 @@ public final class s32 extends sb9 {
     }
 
     @Override
-    public final boolean D(yc9 yc9Var) {
-        if (yc9Var.f == 0) {
+    public final boolean D(zc9 zc9Var) {
+        if (zc9Var.f == 0) {
             return true;
         }
         return false;
@@ -57,11 +57,11 @@ public final class s32 extends sb9 {
     }
 
     @Override
-    public final void t(yc9 yc9Var, int i) {
+    public final void t(zc9 zc9Var, int i) {
         boolean z;
         TLRPC.User user;
-        if (yc9Var.f == 0) {
-            v32 v32Var = (v32) yc9Var.a;
+        if (zc9Var.f == 0) {
+            v32 v32Var = (v32) zc9Var.a;
             if (i != b() - 2) {
                 z = true;
             } else {
@@ -92,7 +92,7 @@ public final class s32 extends sb9 {
     }
 
     @Override
-    public final yc9 x(ViewGroup viewGroup, int i) {
+    public final zc9 x(ViewGroup viewGroup, int i) {
         View v32Var;
         Context context = this.c;
         if (i != 0) {
@@ -101,12 +101,12 @@ public final class s32 extends sb9 {
                 v32Var.setTag(-33024);
             } else {
                 v32Var = new View(context);
-                v32Var.setLayoutParams(new kc9(-1, gl.M(56.0f)));
+                v32Var.setLayoutParams(new lc9(-1, gl.M(56.0f)));
                 v32Var.setTag(-33024);
             }
         } else {
             v32Var = new v32(context, this.n.c);
         }
-        return new yc9(v32Var);
+        return new zc9(v32Var);
     }
 }

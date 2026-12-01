@@ -43,7 +43,7 @@ public final class i12 implements gv0 {
     @Override
     public final boolean h() {
         int i = this.e.N2;
-        ov6 d0 = ov6.d0(i);
+        nv6 d0 = nv6.d0(i);
         long j = this.d;
         if (!d0.l(j) && !fg7.s1(i).T3.contains(Long.valueOf(j))) {
             return false;
@@ -94,7 +94,7 @@ public final class i12 implements gv0 {
         if (z) {
             hd hdVar = new hd(3, null, j22Var.getContext());
             hdVar.q(150L);
-            i2b.v(i, false).X(null, inputInvoice, (TLRPC.TL_payments_paymentFormStars) tLObject, new tc(hdVar, (byte) 4), new gy1(e32Var, str, (byte) 3));
+            j2b.v(i, false).X(null, inputInvoice, (TLRPC.TL_payments_paymentFormStars) tLObject, new tc(hdVar, (byte) 4), new gy1(e32Var, str, (byte) 3));
             gl.u1(e32Var);
             return;
         }
@@ -108,11 +108,11 @@ public final class i12 implements gv0 {
         if (pVar != null) {
             e32Var.V();
             gl.u1(e32Var);
-            sy7 sy7Var = new sy7(eVar.getParentActivity());
-            sy7Var.show();
-            pVar.a1 = new he(sy7Var, e32Var, str, (byte) 21);
+            ty7 ty7Var = new ty7(eVar.getParentActivity());
+            ty7Var.show();
+            pVar.a1 = new he(ty7Var, e32Var, str, (byte) 21);
             pVar.Z0 = j22Var.a;
-            sy7Var.c(pVar);
+            ty7Var.c(pVar);
         }
     }
 
@@ -147,7 +147,7 @@ public final class i12 implements gv0 {
                 } else {
                     i3 = 385875967;
                 }
-                hnVar.setBackground(ctb.g0(i, i3));
+                hnVar.setBackground(etb.g0(i, i3));
                 float f4 = 0.0f;
                 float f5 = 1.0f;
                 if (j22Var.H2 != z) {
@@ -223,7 +223,7 @@ public final class i12 implements gv0 {
     public final void u(int i, int i2, boolean z) {
         int i3;
         j22 j22Var = this.e;
-        ysb ysbVar = j22Var.a;
+        atb atbVar = j22Var.a;
         if (z) {
             i = -1;
         }
@@ -242,12 +242,12 @@ public final class i12 implements gv0 {
         } else {
             i3 = 0;
         }
-        dw0Var.c(dw0Var.a, i3, ysbVar);
+        dw0Var.c(dw0Var.a, i3, atbVar);
         j22Var.b1 = z;
         if (z) {
             i5 = i2;
         }
-        dw0Var.c(dw0Var.b, i5, ysbVar);
+        dw0Var.c(dw0Var.b, i5, atbVar);
         ValueAnimator duration = ValueAnimator.ofFloat(0.0f, 1.0f).setDuration(200L);
         duration.setInterpolator(q53.f);
         duration.addUpdateListener(new x02(this, i4, i2, e32Var, z, dw0Var));
@@ -262,7 +262,7 @@ public final class i12 implements gv0 {
             e eVar = j22Var.k1;
             if (eVar instanceof ov1) {
                 as1 as1Var = ((ov1) eVar).a0;
-                as1Var.setFieldText("@" + ogc.p(user) + " " + str);
+                as1Var.setFieldText("@" + rgc.p(user) + " " + str);
             }
             j22Var.W(true);
             return;
@@ -277,10 +277,10 @@ public final class i12 implements gv0 {
         bundle.putBoolean("allowChannels", arrayList.contains("channels"));
         bundle.putBoolean("allowBots", arrayList.contains("bots"));
         yk3 yk3Var = new yk3(bundle);
-        sy7 sy7Var = new sy7(j22Var.getContext());
-        yk3Var.E2 = new nt((Object) this, (Object) user, (Object) sy7Var, str, (byte) 5);
-        sy7Var.show();
-        sy7Var.c(yk3Var);
+        ty7 ty7Var = new ty7(j22Var.getContext());
+        yk3Var.E2 = new nt((Object) this, (Object) user, (Object) ty7Var, str, (byte) 5);
+        ty7Var.show();
+        ty7Var.c(yk3Var);
     }
 
     @Override

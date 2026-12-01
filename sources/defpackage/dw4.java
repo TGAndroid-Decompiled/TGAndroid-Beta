@@ -1,10 +1,24 @@
 package defpackage;
-public final class dw4 {
-    public lv4 a;
-    public final sr6 b;
+public final class dw4 implements Runnable {
+    public final byte a;
+    public final gw4 b;
 
-    public dw4(lv4 lv4Var, sr6 sr6Var) {
-        this.a = lv4Var;
-        this.b = sr6Var;
+    public dw4(gw4 gw4Var, byte b) {
+        this.a = b;
+        this.b = gw4Var;
+    }
+
+    @Override
+    public final void run() {
+        byte b = this.a;
+        gw4 gw4Var = this.b;
+        switch (b) {
+            case 0:
+                gw4Var.dismiss();
+                return;
+            default:
+                gw4Var.z0();
+                return;
+        }
     }
 }

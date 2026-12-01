@@ -23,7 +23,7 @@ public final class gc5 extends Drawable {
         int centerX = getBounds().centerX();
         int centerY = getBounds().centerY();
         View view = this.e;
-        if (view instanceof dra) {
+        if (view instanceof era) {
             M = gl.M(1.0f) + centerY;
             centerX -= gl.M(3.0f);
         } else {

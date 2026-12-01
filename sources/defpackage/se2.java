@@ -6,7 +6,7 @@ import android.view.ViewGroup;
 import android.widget.FrameLayout;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
-public final class se2 extends sb9 {
+public final class se2 extends tb9 {
     public final Context c;
     public boolean d;
     public final te2 e;
@@ -20,17 +20,17 @@ public final class se2 extends sb9 {
     }
 
     @Override
-    public final boolean D(yc9 yc9Var) {
+    public final boolean D(zc9 zc9Var) {
         TLRPC.Chat chat;
-        int i = yc9Var.f;
+        int i = zc9Var.f;
         te2 te2Var = this.e;
         TLRPC.TL_chatBannedRights tL_chatBannedRights = te2Var.Q;
         int i2 = te2Var.E;
         TLRPC.TL_chatAdminRights tL_chatAdminRights = te2Var.O;
-        if (!te2Var.x.creator || ((i2 != 0 && (i2 != 2 || !te2Var.L)) || i != 4 || yc9Var.b() != te2Var.f0)) {
+        if (!te2Var.x.creator || ((i2 != 0 && (i2 != 2 || !te2Var.L)) || i != 4 || zc9Var.b() != te2Var.f0)) {
             if (te2Var.J) {
                 if ((i2 == 0 || i2 == 2) && i == 4) {
-                    int b = yc9Var.b();
+                    int b = zc9Var.b();
                     if (b == te2Var.X) {
                         if (!tL_chatAdminRights.add_admins && ((chat = te2Var.x) == null || !chat.creator)) {
                             return false;
@@ -317,60 +317,60 @@ public final class se2 extends sb9 {
     }
 
     @Override
-    public final void t(defpackage.yc9 r33, int r34) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.se2.t(yc9, int):void");
+    public final void t(defpackage.zc9 r33, int r34) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.se2.t(zc9, int):void");
     }
 
     @Override
-    public final yc9 x(ViewGroup viewGroup, int i) {
-        View xfcVar;
-        View mi5Var;
+    public final zc9 x(ViewGroup viewGroup, int i) {
+        View zfcVar;
+        View li5Var;
         int i2;
         int i3;
-        ysb ysbVar;
+        atb atbVar;
         Context context = this.c;
         te2 te2Var = this.e;
         switch (i) {
             case 0:
-                xfcVar = new xfc(context, null);
-                aub.h(ctb.d6, null, xfcVar);
+                zfcVar = new zfc(context, null);
+                cub.h(etb.d6, null, zfcVar);
                 break;
             case 1:
-                xfcVar = new lqb(context);
+                zfcVar = new nqb(context);
                 break;
             case 2:
             default:
-                xfcVar = new trb(context);
-                aub.h(ctb.d6, null, xfcVar);
+                zfcVar = new vrb(context);
+                cub.h(etb.d6, null, zfcVar);
                 break;
             case 3:
-                mi5Var = new mi5(this.c, ctb.L6, 21, 15, true, null);
-                aub.h(ctb.d6, null, mi5Var);
-                xfcVar = mi5Var;
+                li5Var = new li5(this.c, etb.L6, 21, 15, true, null);
+                cub.h(etb.d6, null, li5Var);
+                zfcVar = li5Var;
                 break;
             case 4:
             case 9:
-                xfcVar = new ypb(context);
-                aub.h(ctb.d6, null, xfcVar);
+                zfcVar = new aqb(context);
+                cub.h(etb.d6, null, zfcVar);
                 break;
             case 5:
-                xfcVar = new oha(context, (mm9) null);
+                zfcVar = new pha(context, (nm9) null);
                 break;
             case 6:
-                xfcVar = new fqb(null, context, false);
-                aub.h(ctb.d6, null, xfcVar);
+                zfcVar = new hqb(null, context, false);
+                cub.h(etb.d6, null, zfcVar);
                 break;
             case 7:
-                om8 om8Var = new om8(context, 0, null, null);
-                aub.h(ctb.d6, null, om8Var);
-                om8Var.c(new b7(this, (byte) 12));
-                xfcVar = om8Var;
+                pm8 pm8Var = new pm8(context, 0, null, null);
+                cub.h(etb.d6, null, pm8Var);
+                pm8Var.c(new b7(this, (byte) 12));
+                zfcVar = pm8Var;
                 break;
             case 8:
                 FrameLayout frameLayout = new FrameLayout(context);
                 te2Var.d = frameLayout;
-                int i4 = ctb.a7;
-                aub.h(i4, null, frameLayout);
+                int i4 = etb.a7;
+                cub.h(i4, null, frameLayout);
                 te2Var.e = new FrameLayout(context);
                 hn hnVar = new hn(context, true, false, false);
                 te2Var.f = hnVar;
@@ -379,58 +379,58 @@ public final class se2 extends sb9 {
                 te2Var.f.setTextSize(gl.M(14.0f));
                 te2Var.f.setGravity(17);
                 hn hnVar2 = te2Var.f;
-                StringBuilder sb = new StringBuilder(ve6.M0(2131754452, null));
+                StringBuilder sb = new StringBuilder(ue6.M0(2131754452, null));
                 sb.append(" ");
                 if (te2Var.L) {
                     i2 = 2131754451;
                 } else {
                     i2 = 2131754450;
                 }
-                sb.append(ve6.M0(i2, null));
+                sb.append(ue6.M0(i2, null));
                 hnVar2.setText(sb.toString());
-                te2Var.e.addView(te2Var.f, uxe.e(-2, -2, 17));
-                te2Var.e.setBackground(usb.f(ctb.Fi, 4.0f));
+                te2Var.e.addView(te2Var.f, vxe.e(-2, -2, 17));
+                te2Var.e.setBackground(wsb.f(etb.Fi, 4.0f));
                 te2Var.e.setOnClickListener(new f91(this, (byte) 14));
-                te2Var.d.addView(te2Var.e, uxe.d(-1, 48.0f, 119, 14.0f, 28.0f, 14.0f, 14.0f));
-                te2Var.d.setLayoutParams(new kc9(-1, -2));
+                te2Var.d.addView(te2Var.e, vxe.d(-1, 48.0f, 119, 14.0f, 28.0f, 14.0f, 14.0f));
+                te2Var.d.setLayoutParams(new lc9(-1, -2));
                 View view = new View(context);
-                aub.h(i4, null, view);
+                cub.h(i4, null, view);
                 te2Var.d.setClipChildren(false);
                 te2Var.d.setClipToPadding(false);
-                te2Var.d.addView(view, uxe.d(-1, 800.0f, 87, 0.0f, 0.0f, 0.0f, -800.0f));
-                xfcVar = te2Var.d;
+                te2Var.d.addView(view, vxe.d(-1, 800.0f, 87, 0.0f, 0.0f, 0.0f, -800.0f));
+                zfcVar = te2Var.d;
                 break;
             case 10:
                 vh2 vh2Var = new vh2(this.c, 4, 21, false, te2Var.getResourceProvider());
                 vh2Var.setPad(1);
                 vh2Var.getCheckBoxRound().setDrawBackgroundAsArc(14);
-                vh2Var.getCheckBoxRound().b(ctb.V6, ctb.g7, ctb.k7);
+                vh2Var.getCheckBoxRound().b(etb.V6, etb.g7, etb.k7);
                 vh2Var.setEnabled(true);
-                aub.h(ctb.d6, null, vh2Var);
-                xfcVar = vh2Var;
+                cub.h(etb.d6, null, vh2Var);
+                zfcVar = vh2Var;
                 break;
             case 11:
                 i3 = ((e) te2Var).currentAccount;
-                ysbVar = ((e) te2Var).resourceProvider;
-                mi5Var = new vob(i3, -te2Var.s, ysbVar, this.c);
-                xfcVar = mi5Var;
+                atbVar = ((e) te2Var).resourceProvider;
+                li5Var = new wob(i3, -te2Var.s, atbVar, this.c);
+                zfcVar = li5Var;
                 break;
         }
-        return new yc9(xfcVar);
+        return new zc9(zfcVar);
     }
 
     @Override
-    public final void y(yc9 yc9Var) {
-        int b = yc9Var.b();
+    public final void y(zc9 zc9Var) {
+        int b = zc9Var.b();
         te2 te2Var = this.e;
         if (b == te2Var.v0) {
-            te2Var.q0(yc9Var.a);
+            te2Var.r0(zc9Var.a);
         }
     }
 
     @Override
-    public final void z(yc9 yc9Var) {
-        int b = yc9Var.b();
+    public final void z(zc9 zc9Var) {
+        int b = zc9Var.b();
         te2 te2Var = this.e;
         if (b == te2Var.w0 && te2Var.getParentActivity() != null) {
             gl.u1(te2Var.getParentActivity().getCurrentFocus());

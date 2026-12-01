@@ -1,34 +1,18 @@
 package defpackage;
-public final class yfa {
-    public final xga a;
-    public final xga b;
+public final class yfa extends ey2 {
+    public Object a;
+    public final zfa b;
+    public int c;
 
-    public yfa(xga xgaVar, xga xgaVar2) {
-        xgaVar.getClass();
-        xgaVar2.getClass();
-        this.a = xgaVar;
-        this.b = xgaVar2;
+    public yfa(zfa zfaVar, ey2 ey2Var) {
+        super(ey2Var);
+        this.b = zfaVar;
     }
 
-    public final double a() {
-        Double d = this.a.d();
-        if (d != null) {
-            double doubleValue = d.doubleValue();
-            if (0.0d <= doubleValue && doubleValue <= 1.0d) {
-                return doubleValue;
-            }
-        }
-        Double d2 = this.b.d();
-        if (d2 != null) {
-            double doubleValue2 = d2.doubleValue();
-            if (0.0d <= doubleValue2 && doubleValue2 <= 1.0d) {
-                return doubleValue2;
-            }
-        }
-        return 1.0d;
-    }
-
-    public final java.lang.Object b(defpackage.ey2 r6) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.yfa.b(ey2):java.lang.Object");
+    @Override
+    public final Object invokeSuspend(Object obj) {
+        this.a = obj;
+        this.c |= Integer.MIN_VALUE;
+        return this.b.b(this);
     }
 }

@@ -2,7 +2,7 @@ package defpackage;
 
 import org.telegram.ui.Components.ChatActivityEnterView;
 import org.telegram.ui.Components.l;
-public final class ux1 implements ma9, gj {
+public final class ux1 implements na9, gj {
     public final ChatActivityEnterView a;
 
     public ux1(ChatActivityEnterView chatActivityEnterView) {
@@ -17,10 +17,10 @@ public final class ux1 implements ma9, gj {
             lVar.invalidate();
         }
         if (!z) {
-            itc itcVar = chatActivityEnterView.S1;
-            if (itcVar != null) {
-                na9 na9Var = chatActivityEnterView.i1;
-                itcVar.c(Math.round(Math.max(1.0f, (na9Var.w - na9Var.s) * na9Var.r)));
+            ktc ktcVar = chatActivityEnterView.S1;
+            if (ktcVar != null) {
+                oa9 oa9Var = chatActivityEnterView.i1;
+                ktcVar.c(Math.round(Math.max(1.0f, (oa9Var.w - oa9Var.s) * oa9Var.r)));
             }
             gl.r(jcVar);
             gl.e3(jcVar, 300L);
@@ -31,9 +31,9 @@ public final class ux1 implements ma9, gj {
     public final void y(int i, int i2, boolean z) {
         ChatActivityEnterView chatActivityEnterView = this.a;
         chatActivityEnterView.F1(z, i, i2, 0L, true);
-        aa7 aa7Var = chatActivityEnterView.M0;
-        if (aa7Var != null) {
-            aa7Var.g();
+        z97 z97Var = chatActivityEnterView.M0;
+        if (z97Var != null) {
+            z97Var.g();
             chatActivityEnterView.M0 = null;
         }
     }

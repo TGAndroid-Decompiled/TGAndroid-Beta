@@ -1,44 +1,43 @@
 package defpackage;
 
-import android.view.DisplayCutout;
 import android.view.WindowInsets;
-import j$.util.Objects;
 public class x7d extends w7d {
-    public x7d(e8d e8dVar, WindowInsets windowInsets) {
-        super(e8dVar, windowInsets);
+    public kt5 n;
+
+    public x7d(f8d f8dVar, WindowInsets windowInsets) {
+        super(f8dVar, windowInsets);
+        this.n = null;
     }
 
     @Override
-    public e8d a() {
-        return e8d.h(null, this.c.consumeDisplayCutout());
+    public f8d b() {
+        return f8d.h(null, this.c.consumeStableInsets());
     }
 
     @Override
-    public jq3 e() {
-        DisplayCutout displayCutout = this.c.getDisplayCutout();
-        if (displayCutout == null) {
-            return null;
-        }
-        return new jq3(displayCutout);
+    public f8d c() {
+        return f8d.h(null, this.c.consumeSystemWindowInsets());
     }
 
     @Override
-    public boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    public final kt5 i() {
+        kt5 kt5Var = this.n;
+        if (kt5Var == null) {
+            WindowInsets windowInsets = this.c;
+            kt5 b = kt5.b(windowInsets.getStableInsetLeft(), windowInsets.getStableInsetTop(), windowInsets.getStableInsetRight(), windowInsets.getStableInsetBottom());
+            this.n = b;
+            return b;
         }
-        if (!(obj instanceof x7d)) {
-            return false;
-        }
-        x7d x7dVar = (x7d) obj;
-        if (Objects.equals(this.c, x7dVar.c) && Objects.equals(this.g, x7dVar.g) && v7d.B(this.h, x7dVar.h)) {
-            return true;
-        }
-        return false;
+        return kt5Var;
     }
 
     @Override
-    public int hashCode() {
-        return this.c.hashCode();
+    public boolean n() {
+        return this.c.isConsumed();
+    }
+
+    @Override
+    public void s(kt5 kt5Var) {
+        this.n = kt5Var;
     }
 }

@@ -4,7 +4,7 @@ import android.text.SpannableStringBuilder;
 import android.view.KeyEvent;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stories;
-public final class n92 implements shc {
+public final class n92 implements vhc {
     public final byte a;
     public final u92 b;
 
@@ -16,7 +16,7 @@ public final class n92 implements shc {
     @Override
     public final void a(Object obj) {
         gm[] gmVarArr;
-        zpb zpbVar;
+        bqb bqbVar;
         long j;
         byte b = this.a;
         u92 u92Var = this.b;
@@ -24,14 +24,14 @@ public final class n92 implements shc {
             case 0:
                 u92Var.X = (TL_stories.TL_premium_boostsStatus) obj;
                 if (!u92Var.I.keySet().equals(u92Var.K.keySet())) {
-                    u92Var.d0(false);
+                    u92Var.e0(false);
                     return;
                 }
                 return;
             case 1:
                 Boolean bool = (Boolean) obj;
                 m92 m92Var = u92Var.b0;
-                if (!u92Var.f0()) {
+                if (!u92Var.g0()) {
                     int editTextSelectionEnd = u92Var.h.getEditTextSelectionEnd();
                     SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(u92Var.h.getText());
                     for (gm gmVar : (gm[]) spannableStringBuilder.getSpans(0, spannableStringBuilder.length(), gm.class)) {
@@ -39,8 +39,8 @@ public final class n92 implements shc {
                             u92Var.I.remove(Long.valueOf(gmVar.documentId));
                             u92Var.J.remove(Long.valueOf(gmVar.documentId));
                             u92Var.b.A(Long.valueOf(gmVar.documentId));
-                            if (gmVar.documentId == -1 && (zpbVar = u92Var.r) != null) {
-                                zpbVar.setChecked(false);
+                            if (gmVar.documentId == -1 && (bqbVar = u92Var.r) != null) {
+                                bqbVar.setChecked(false);
                                 u92Var.h.setMaxLength(u92Var.O);
                             }
                             if (bool.booleanValue()) {
@@ -49,9 +49,9 @@ public final class n92 implements shc {
                                 gl.e3(m92Var, 350L);
                                 return;
                             }
-                            gmVar.setRemoved(new mi7(u92Var, gmVar, editTextSelectionEnd, (byte) 17));
-                            u92Var.b0(gmVar);
-                            u92Var.d0(false);
+                            gmVar.setRemoved(new li7(u92Var, gmVar, editTextSelectionEnd, (byte) 17));
+                            u92Var.c0(gmVar);
+                            u92Var.e0(false);
                             return;
                         }
                     }

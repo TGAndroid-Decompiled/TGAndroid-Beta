@@ -1,51 +1,168 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-public final class scb extends edc {
-    public static final int c = 0;
-    public as2 b;
+import j$.util.DesugarCollections;
+import java.io.Closeable;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Iterator;
+import java.util.Set;
+import java.util.TreeMap;
+import org.telegram.ui.Dictation.DictationAsr;
+public final class scb {
+    public static un3 A;
+    public static final long[] y = {30000, 90000};
+    public static String z;
+    public final String b;
+    public final qcb c;
+    public final Runnable e;
+    public un3 f;
+    public int g;
+    public boolean h;
+    public long l;
+    public long m;
+    public ocb n;
+    public boolean o;
+    public boolean p;
+    public boolean q;
+    public boolean r;
+    public ncb t;
+    public rc1 u;
+    public float v;
+    public cn1 w;
+    public qxa x;
+    public final Set a = DesugarCollections.synchronizedSet(new HashSet());
+    public int d = -1;
+    public final TreeMap i = new TreeMap();
+    public final HashMap j = new HashMap();
+    public long k = Long.MAX_VALUE;
+    public final ArrayList s = new ArrayList();
 
-    static {
-        edc.h(new edc());
-    }
-
-    @Override
-    public final void a(tb9 tb9Var, View view, fdc fdcVar) {
-        boolean z;
-        ioa ioaVar = (ioa) view;
-        if (fdcVar != null && fdcVar.h) {
-            z = true;
+    public scb(qcb qcbVar, long j, long j2, Runnable runnable) {
+        this.c = qcbVar;
+        this.e = runnable;
+        this.l = j;
+        this.m = j2;
+        String str = qcbVar.o() + "|" + j;
+        this.b = str;
+        if (str.equals(z)) {
+            this.f = A;
         } else {
-            z = false;
+            new Thread(new x30(this, j, j2, qcbVar, (byte) 16), "StoryCaptions").start();
         }
-        ioaVar.l(z, false);
     }
 
-    @Override
-    public final void b(View view, fdc fdcVar, boolean z, oec oecVar, tec tecVar) {
-        ioa ioaVar = (ioa) view;
-        ioaVar.k(fdcVar.w, (a87) fdcVar.H, false);
-        ioaVar.i(fdcVar.e, false);
-        ioaVar.l(fdcVar.h, false);
+    public static int a(long j) {
+        return (int) (Math.max(0L, j) / 30000);
     }
 
-    @Override
-    public final View d(Context context, tb9 tb9Var, int i, ysb ysbVar) {
-        if (this.b == null) {
-            this.b = new as2(context, ysbVar);
+    public static float[] b(defpackage.qcb r39, long r40, long r42, long[] r44, defpackage.scb r45) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.scb.b(qcb, long, long, long[], scb):float[]");
+    }
+
+    public static long d(int[] iArr, int i) {
+        return iArr[((i + 1) << 2) + 2] - iArr[(i << 2) + 3];
+    }
+
+    public static int g(int i, int i2, float[] fArr) {
+        int max = Math.max(0, i);
+        int min = Math.min(fArr.length, i2);
+        int max2 = Math.max(0, Math.min(fArr.length, (max + min) / 2));
+        double d = Double.MAX_VALUE;
+        while (true) {
+            int i3 = max + 1600;
+            if (i3 <= min) {
+                double d2 = 0.0d;
+                for (int i4 = max; i4 < i3; i4++) {
+                    float f = fArr[i4];
+                    d2 += f * f;
+                }
+                if (d2 < d) {
+                    max2 = max + 800;
+                    d = d2;
+                }
+                max += 800;
+            } else {
+                return max2;
+            }
         }
-        ioa ioaVar = new ioa(context, this.b, i);
-        ioaVar.x0 = true;
-        ioaVar.e0 = true;
-        return ioaVar;
     }
 
-    @Override
-    public final boolean e(fdc fdcVar, fdc fdcVar2) {
-        if (fdcVar.r == fdcVar2.r && fdcVar.e == fdcVar2.e && fdcVar.C == fdcVar2.C) {
+    public static float k(float[] fArr, float[] fArr2, int i, int i2) {
+        return (fArr[i2 + 1] - fArr[i]) - fArr2[i];
+    }
+
+    public final void c() {
+        int i;
+        Closeable[] closeableArr;
+        this.h = true;
+        i();
+        synchronized (this.a) {
+            closeableArr = (Closeable[]) this.a.toArray(new Closeable[0]);
+        }
+        for (Closeable closeable : closeableArr) {
+            try {
+                closeable.close();
+            } catch (Throwable unused) {
+            }
+        }
+    }
+
+    public final boolean e(int i) {
+        mcb mcbVar = (mcb) this.i.get(Integer.valueOf(i));
+        if ((mcbVar != null && mcbVar.c) || i * 30000 >= this.k) {
             return true;
         }
         return false;
+    }
+
+    public final void f() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.scb.f():void");
+    }
+
+    public final void h(long j, long j2, ncb ncbVar) {
+        this.t = ncbVar;
+        if (this.f != null) {
+            this.l = j;
+            this.m = j2;
+            this.o = true;
+            this.r = false;
+            ArrayList arrayList = this.s;
+            if (!arrayList.isEmpty()) {
+                ncbVar.a(arrayList);
+            }
+            f();
+        }
+    }
+
+    public final void i() {
+        this.g++;
+        cn1 cn1Var = this.w;
+        if (cn1Var != null) {
+            cn1Var.run();
+            this.w = null;
+        }
+        Iterator it = this.i.values().iterator();
+        while (it.hasNext()) {
+            if (!((mcb) it.next()).c) {
+                it.remove();
+            }
+        }
+        this.p = false;
+        this.o = false;
+        j();
+        this.t = null;
+    }
+
+    public final void j() {
+        qxa qxaVar = this.x;
+        if (qxaVar != null) {
+            DictationAsr.W(qxaVar);
+            this.x = null;
+            ncb ncbVar = this.t;
+            if (ncbVar != null) {
+                ncbVar.c(0L, 0L, false);
+            }
+        }
     }
 }

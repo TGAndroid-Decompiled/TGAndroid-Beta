@@ -1,54 +1,81 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Locale;
-public final class urf extends c4 {
-    public static final Parcelable.Creator<urf> CREATOR = new eqf((byte) 14);
-    public final dse a;
-    public final long b;
-    public final int c;
-    public final String d;
-    public final ege e;
-    public final boolean f;
-    public final int h;
-    public final int n;
-    public final String r;
+import android.text.TextUtils;
+import com.google.android.gms.cast.CastDevice;
+import j$.util.DesugarCollections;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+public final class urf {
+    public static final oh6 n = new oh6("SessionFlowSummary", null);
+    public static final String o = "21.4.0";
+    public static long p = System.currentTimeMillis();
+    public final wx2 a;
+    public final List b;
+    public final List c;
+    public final List d;
+    public final Map e;
+    public final qge f;
+    public final String g;
+    public final long h;
+    public final long i;
+    public ae1 j;
+    public String k;
+    public String l;
+    public String m;
 
-    public urf(dse dseVar, long j, int i, String str, ege egeVar, boolean z, int i2, int i3, String str2) {
-        this.a = dseVar;
-        this.b = j;
-        this.c = i;
-        this.d = str;
-        this.e = egeVar;
-        this.f = z;
-        this.h = i2;
-        this.n = i3;
-        this.r = str2;
+    public urf(qge qgeVar, String str) {
+        r9f r9fVar = r9f.F;
+        wx2 wx2Var = new wx2((byte) 2);
+        wx2Var.c = r9fVar;
+        this.a = wx2Var;
+        this.b = DesugarCollections.synchronizedList(new ArrayList());
+        this.c = DesugarCollections.synchronizedList(new ArrayList());
+        this.d = DesugarCollections.synchronizedList(new ArrayList());
+        this.e = DesugarCollections.synchronizedMap(new HashMap());
+        this.f = qgeVar;
+        this.g = str;
+        this.h = System.currentTimeMillis();
+        long j = p;
+        p = 1 + j;
+        this.i = j;
     }
 
-    public final String toString() {
-        Locale locale = Locale.US;
-        return "UsageInfo[documentId=" + this.a + ", timestamp=" + this.b + ", usageType=" + this.c + ", status=" + this.n + "]";
+    public final void a(ae1 ae1Var) {
+        if (ae1Var == null) {
+            b(2);
+            return;
+        }
+        x1f.e("Must be called from the main thread.");
+        CastDevice castDevice = ae1Var.k;
+        if (castDevice == null) {
+            b(3);
+            return;
+        }
+        this.j = ae1Var;
+        String str = this.l;
+        String str2 = castDevice.x;
+        if (str == null) {
+            this.l = str2;
+            this.m = castDevice.e;
+            ae1Var.e();
+        } else if (!TextUtils.equals(str, str2)) {
+            b(5);
+        }
     }
 
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = x3f.r(parcel, 20293);
-        x3f.k(parcel, 1, this.a, i);
-        x3f.q(parcel, 2, 8);
-        parcel.writeLong(this.b);
-        x3f.q(parcel, 3, 4);
-        parcel.writeInt(this.c);
-        x3f.l(parcel, 4, this.d);
-        x3f.k(parcel, 5, this.e, i);
-        x3f.q(parcel, 6, 4);
-        parcel.writeInt(this.f ? 1 : 0);
-        x3f.q(parcel, 7, 4);
-        parcel.writeInt(this.h);
-        x3f.q(parcel, 8, 4);
-        parcel.writeInt(this.n);
-        x3f.l(parcel, 9, this.r);
-        x3f.s(parcel, r);
+    public final void b(int i) {
+        Integer valueOf = Integer.valueOf(i - 1);
+        Map map = this.e;
+        mgd mgdVar = (mgd) map.get(valueOf);
+        if (mgdVar == null) {
+            mgd mgdVar2 = new mgd(new o00(i));
+            mgdVar2.c = this.h;
+            map.put(valueOf, mgdVar2);
+            return;
+        }
+        mgdVar.d.incrementAndGet();
+        mgdVar.b = System.currentTimeMillis();
     }
 }

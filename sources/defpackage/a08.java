@@ -1,8 +1,6 @@
 package defpackage;
 
-import android.graphics.fonts.Font;
+import java.util.ArrayList;
 public final class a08 {
-    public Font a;
-    public String b;
-    public String c;
+    public ArrayList a;
 }

@@ -62,10 +62,10 @@ public final class sy0 extends View {
     public final RectF f0;
     private final Path g0;
     public final OverScroller h;
-    public spb h0;
+    public upb h0;
     public boolean i0;
     public rf0 j0;
-    public vn3 k0;
+    public un3 k0;
     public final int n;
     public final int r;
     public int s;
@@ -91,9 +91,9 @@ public final class sy0 extends View {
         this.r = viewConfiguration.getScaledMinimumFlingVelocity();
         oy0 oy0Var = new oy0(this, this);
         this.w = oy0Var;
-        lmc.l(this, oy0Var);
+        pmc.l(this, oy0Var);
         setImportantForAccessibility(2);
-        dmc.i(this, new ng0(this, (byte) 16));
+        hmc.i(this, new ng0(this, (byte) 16));
     }
 
     public static void g(ViewGroup viewGroup, float f, final y0 y0Var) {
@@ -312,7 +312,7 @@ public final class sy0 extends View {
                 this.g0.addRoundRect(rectF3, y, y, Path.Direction.CW);
                 canvas2.save();
                 canvas2.clipPath(this.g0);
-                float B = sw6.B(1.0f, this.e, gl.M(50.0f), rectF3.top);
+                float B = rw6.B(1.0f, this.e, gl.M(50.0f), rectF3.top);
                 rectF2.set(rectF3.left, B, rectF3.right, gl.M(50.0f) + B);
                 this.a.setupTab(this.c);
                 this.c.a(y, this.e, 1.0f, canvas, rectF2);
@@ -499,7 +499,7 @@ public final class sy0 extends View {
         int i12 = i6;
         canvas3.save();
         if (this.k0 == null) {
-            this.k0 = new vn3((byte) 8);
+            this.k0 = new un3((byte) 8);
         }
         RectF rectF6 = gl.P;
         rectF6.set(0.0f, 0.0f, width, f23);
@@ -507,16 +507,16 @@ public final class sy0 extends View {
         canvas3.restore();
         canvas3.restore();
         if (this.h0 == null) {
-            this.h0 = new spb(ve6.M0(2131753084, null), 14.0f, gl.o());
+            this.h0 = new upb(ue6.M0(2131753084, null), 14.0f, gl.o());
         }
-        if (this.j0 == null || this.i0 != ctb.I.o()) {
-            boolean o = ctb.I.o();
+        if (this.j0 == null || this.i0 != etb.I.o()) {
+            boolean o = etb.I.o();
             this.i0 = o;
             if (o) {
-                i0 = ctb.i0(64, 64, 64, 64, 553648127, 872415231, 872415231);
+                i0 = etb.i0(64, 64, 64, 64, 553648127, 872415231, 872415231);
                 this.j0 = i0;
             } else {
-                i0 = ctb.i0(64, 64, 64, 64, 771751936, 1140850688, 1140850688);
+                i0 = etb.i0(64, 64, 64, 64, 771751936, 1140850688, 1140850688);
                 this.j0 = i0;
             }
             i0.setCallback(this);
@@ -612,7 +612,7 @@ public final class sy0 extends View {
             this.O = bitmapShader;
             paint.setShader(bitmapShader);
             ColorMatrix colorMatrix = new ColorMatrix();
-            if (ctb.I.o()) {
+            if (etb.I.o()) {
                 f = 0.08f;
             } else {
                 f = 0.25f;

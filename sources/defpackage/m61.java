@@ -1,5 +1,5 @@
 package defpackage;
-public final class m61 implements n06 {
+public final class m61 implements m06 {
     public final byte a;
     public final p61 b;
     public final g61 c;
@@ -24,7 +24,7 @@ public final class m61 implements n06 {
             default:
                 if (i == 4) {
                     p61Var.d.remove(g61Var);
-                    p61Var.Y();
+                    p61Var.Z();
                 } else {
                     g61Var.b = i;
                     gl.W3(p61Var.b);

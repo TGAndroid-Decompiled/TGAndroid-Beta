@@ -1,17 +1,15 @@
 package defpackage;
-public final class yxe implements gv7 {
-    public static final yxe a = new Object();
-
-    static {
-        nsb.z(nsb.q(qsd.class, nsb.u(nsb.q(qsd.class, nsb.u(nsb.q(qsd.class, nsb.u(nsb.q(qsd.class, new kqd(1)), 2)), 3)), 4)));
+public abstract class yxe {
+    public static j56 a(qt4 qt4Var) {
+        pi5 pi5Var = pi5.d;
+        ?? obj = new Object();
+        obj.a = qt4Var;
+        obj.b = pi5Var;
+        return obj;
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            hv7 hv7Var = (hv7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public static wlb b(qt4 qt4Var) {
+        qt4Var.getClass();
+        return new wlb(qt4Var);
     }
 }

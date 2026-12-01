@@ -1,23 +1,28 @@
 package defpackage;
 
-import android.media.VolumeProvider;
-public final class ntc extends VolumeProvider {
-    public final xz3 a;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.animation.ValueAnimator;
+import java.security.SecureRandom;
+import org.telegram.messenger.Utilities;
+public final class ntc extends AnimatorListenerAdapter {
+    public final otc a;
 
-    public ntc(xz3 xz3Var, int i, int i2, int i3, String str) {
-        super(i, i2, i3, str);
-        this.a = xz3Var;
+    public ntc(otc otcVar) {
+        this.a = otcVar;
     }
 
     @Override
-    public final void onAdjustVolume(int i) {
-        xz3 xz3Var = this.a;
-        ((q25) ((vn3) xz3Var.f).d).a.post(new o25(xz3Var, i, (byte) 1));
-    }
-
-    @Override
-    public final void onSetVolumeTo(int i) {
-        xz3 xz3Var = this.a;
-        ((q25) ((vn3) xz3Var.f).d).a.post(new o25(xz3Var, i, (byte) 0));
+    public final void onAnimationEnd(Animator animator, boolean z) {
+        otc otcVar = this.a;
+        otcVar.e = otcVar.c;
+        otcVar.f = otcVar.d;
+        SecureRandom secureRandom = Utilities.b;
+        otcVar.c = gl.M(12.0f) + secureRandom.nextInt(gl.M(16.0f));
+        otcVar.d = gl.M(12.0f) + secureRandom.nextInt(gl.M(16.0f));
+        ValueAnimator valueAnimator = otcVar.b;
+        if (valueAnimator != null) {
+            valueAnimator.start();
+        }
     }
 }

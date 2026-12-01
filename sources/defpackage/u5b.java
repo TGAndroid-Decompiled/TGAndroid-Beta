@@ -1,22 +1,60 @@
 package defpackage;
 
-import android.content.Context;
-public final class u5b extends tb9 {
-    public int f3;
-    public final v6b g3;
+import android.view.View;
+import android.widget.FrameLayout;
+public final class u5b extends tnc {
+    public final boolean a;
+    public final boolean b;
+    public final boolean c;
+    public final FrameLayout d;
+    public final w6b e;
 
-    public u5b(v6b v6bVar, Context context) {
-        super(context, null);
-        this.g3 = v6bVar;
+    public u5b(w6b w6bVar, boolean z, boolean z2, boolean z3, FrameLayout frameLayout) {
+        this.e = w6bVar;
+        this.a = z;
+        this.b = z2;
+        this.c = z3;
+        this.d = frameLayout;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        a6b a6bVar;
-        super.onMeasure(i, i2);
-        if (this.f3 != getMeasuredHeight() && (a6bVar = this.g3.X) != null) {
-            a6bVar.f();
+    public final View d(int i) {
+        w6b w6bVar = this.e;
+        if (w6bVar.o0) {
+            return w6bVar.j0;
         }
-        this.f3 = getMeasuredHeight();
+        if (this.a) {
+            if (i != 0) {
+                i--;
+            }
+            return this.d;
+        }
+        if (this.b) {
+            if (i == 0) {
+                return w6bVar.j0;
+            }
+            i--;
+        }
+        if (this.c && i == 0) {
+            return w6bVar.k0;
+        }
+        return this.d;
+    }
+
+    @Override
+    public final int e() {
+        if (this.e.o0) {
+            return 1;
+        }
+        return (this.a ? 1 : 0) + (this.b ? 1 : 0) + (this.c ? 1 : 0);
+    }
+
+    @Override
+    public final int h(int i) {
+        return i;
+    }
+
+    @Override
+    public final void b(View view, int i, int i2) {
     }
 }

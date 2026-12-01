@@ -24,17 +24,17 @@ public final class mh3 extends co2 {
         nj3 nj3Var = this.H;
         int i3 = nj3Var.b;
         if (i3 == 0) {
-            i = ctb.s8;
+            i = etb.s8;
         } else {
-            i = ctb.M8;
+            i = etb.M8;
         }
         int f = nj3Var.f(i);
         if (this.E != f) {
             this.E = f;
             if (i3 == 0) {
-                i2 = ctb.A8;
+                i2 = etb.A8;
             } else {
-                i2 = ctb.P8;
+                i2 = etb.P8;
             }
             int f2 = yn2.f(0.1f, nj3Var.f(i2), f);
             PorterDuff.Mode mode = PorterDuff.Mode.MULTIPLY;

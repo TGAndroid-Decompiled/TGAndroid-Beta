@@ -4,7 +4,7 @@ import java.util.concurrent.RejectedExecutionException;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.locks.LockSupport;
 import sun.misc.Unsafe;
-public final class gc3 extends l64 implements Runnable {
+public final class gc3 extends k64 implements Runnable {
     private static volatile Thread _thread;
     private static volatile int debugStatus;
     public static final gc3 w;
@@ -12,9 +12,9 @@ public final class gc3 extends l64 implements Runnable {
 
     static {
         Long l;
-        ?? l64Var = new l64();
-        w = l64Var;
-        l64Var.g(false);
+        ?? k64Var = new k64();
+        w = k64Var;
+        k64Var.g(false);
         try {
             l = Long.getLong("kotlinx.coroutines.DefaultExecutor.keepAlive", 1000L);
         } catch (SecurityException unused) {
@@ -24,7 +24,7 @@ public final class gc3 extends l64 implements Runnable {
     }
 
     @Override
-    public final lq3 a(long j, qxb qxbVar, qy2 qy2Var) {
+    public final kq3 a(long j, sxb sxbVar, qy2 qy2Var) {
         long j2 = 0;
         if (j > 0) {
             if (j >= 9223372036854L) {
@@ -35,11 +35,11 @@ public final class gc3 extends l64 implements Runnable {
         }
         if (j2 < 4611686018427387903L) {
             long nanoTime = System.nanoTime();
-            i64 i64Var = new i64(j2 + nanoTime, qxbVar);
-            p(nanoTime, i64Var);
-            return i64Var;
+            h64 h64Var = new h64(j2 + nanoTime, sxbVar);
+            p(nanoTime, h64Var);
+            return h64Var;
         }
-        return vq7.a;
+        return wq7.a;
     }
 
     @Override
@@ -72,7 +72,7 @@ public final class gc3 extends l64 implements Runnable {
     }
 
     @Override
-    public final void o(long j, j64 j64Var) {
+    public final void o(long j, i64 i64Var) {
         throw new RejectedExecutionException("DefaultExecutor was shut down. This error indicates that Dispatchers.shutdown() was invoked prior to completion of exiting coroutines, leaving coroutines in incomplete state. Please refer to Dispatchers.shutdown documentation for more details");
     }
 
@@ -89,8 +89,8 @@ public final class gc3 extends l64 implements Runnable {
         }
         debugStatus = 3;
         Unsafe unsafe = dx.a;
-        unsafe.putObjectVolatile(this, l64.r, (Object) null);
-        unsafe.putObjectVolatile(this, l64.h, (Object) null);
+        unsafe.putObjectVolatile(this, k64.r, (Object) null);
+        unsafe.putObjectVolatile(this, k64.h, (Object) null);
         notifyAll();
     }
 
@@ -99,7 +99,7 @@ public final class gc3 extends l64 implements Runnable {
         boolean z;
         boolean z2;
         boolean n;
-        fwb.a.set(this);
+        hwb.a.set(this);
         try {
             synchronized (this) {
                 int i = debugStatus;

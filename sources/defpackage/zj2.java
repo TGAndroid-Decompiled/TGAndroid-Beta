@@ -1,5 +1,5 @@
 package defpackage;
-public final class zj2 implements xra {
+public final class zj2 implements yra {
     public final xj2 a;
     public final bk2 b;
 
@@ -9,14 +9,14 @@ public final class zj2 implements xra {
     }
 
     @Override
-    public final void j(int i) {
+    public final void l(int i) {
         bk2 bk2Var = this.b;
         bk2Var.p1 = i;
         bk2Var.z0(true);
     }
 
     @Override
-    public final void m() {
+    public final void n() {
         int measuredHeight = this.b.j1.getMeasuredHeight();
         xj2 xj2Var = this.a;
         xj2Var.z(0 - xj2Var.getScrollX(), measuredHeight - xj2Var.getScrollY(), false);

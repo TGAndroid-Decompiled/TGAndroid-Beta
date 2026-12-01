@@ -2,7 +2,7 @@ package defpackage;
 
 import androidx.appcompat.widget.ActionBarContextView;
 import java.util.ArrayList;
-public final class oc3 implements foc {
+public final class oc3 implements joc {
     public static final int[] d = {8, 13, 11, 2, 0, 1, 7};
     public boolean a;
     public byte b;
@@ -47,15 +47,15 @@ public final class oc3 implements foc {
         super/*android.view.ViewGroup*/.setVisibility(this.b);
     }
 
-    public final kq4 e(kq4 kq4Var) {
+    public final jq4 e(jq4 jq4Var) {
         String str;
-        if (this.a && ((lof) this.c).i(kq4Var)) {
-            jq4 a = kq4Var.a();
-            String str2 = kq4Var.l;
+        if (this.a && ((mof) this.c).i(jq4Var)) {
+            iq4 a = jq4Var.a();
+            String str2 = jq4Var.l;
             a.s = pj7.n("application/x-media3-cues");
-            a.T = ((lof) this.c).B(kq4Var);
+            a.T = ((mof) this.c).B(jq4Var);
             StringBuilder sb = new StringBuilder();
-            sb.append(kq4Var.t);
+            sb.append(jq4Var.t);
             if (str2 != null) {
                 str = " ".concat(str2);
             } else {
@@ -64,8 +64,8 @@ public final class oc3 implements foc {
             sb.append(str);
             a.k = sb.toString();
             a.x = Long.MAX_VALUE;
-            return new kq4(a);
+            return new jq4(a);
         }
-        return kq4Var;
+        return jq4Var;
     }
 }

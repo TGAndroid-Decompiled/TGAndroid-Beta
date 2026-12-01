@@ -1,66 +1,52 @@
 package defpackage;
-public interface pk8 {
-    void A(int i, qk8 qk8Var, qk8 qk8Var2);
 
-    void B(rw6 rw6Var);
+import android.os.Bundle;
+import java.util.ArrayList;
+public final class pk8 {
+    public static final pk8 b = new ok8().b();
+    public static final String c;
+    public final jm4 a;
 
-    void C(rw6 rw6Var);
+    static {
+        String str = mhc.a;
+        c = "0";
+    }
 
-    void D(cxb cxbVar, int i);
+    public pk8(jm4 jm4Var) {
+        this.a = jm4Var;
+    }
 
-    void E(l74 l74Var);
+    public final boolean a(int i) {
+        return this.a.a.get(i);
+    }
 
-    void F(l74 l74Var);
+    public final Bundle b() {
+        Bundle bundle = new Bundle();
+        ArrayList<Integer> arrayList = new ArrayList<>();
+        int i = 0;
+        while (true) {
+            jm4 jm4Var = this.a;
+            if (i < jm4Var.a.size()) {
+                arrayList.add(Integer.valueOf(jm4Var.a(i)));
+                i++;
+            } else {
+                bundle.putIntegerArrayList(c, arrayList);
+                return bundle;
+            }
+        }
+    }
 
-    void G(ce9 ce9Var);
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof pk8)) {
+            return false;
+        }
+        return this.a.equals(((pk8) obj).a);
+    }
 
-    void H(int i, boolean z);
-
-    void J(ck8 ck8Var);
-
-    void K(nk8 nk8Var);
-
-    void L(gj7 gj7Var);
-
-    void M(int i, int i2);
-
-    void P(boolean z);
-
-    void a(klc klcVar);
-
-    void b(int i);
-
-    void c(ok8 ok8Var);
-
-    void d(boolean z);
-
-    void e(int i);
-
-    void f(int i);
-
-    void g(int i);
-
-    void i(boolean z);
-
-    void l(a00 a00Var);
-
-    void m(f7c f7cVar);
-
-    void o(boolean z);
-
-    void onRenderedFirstFrame();
-
-    void p(int i, boolean z);
-
-    void q(float f);
-
-    void r(int i, jw6 jw6Var);
-
-    void t(int i);
-
-    void v(boolean z);
-
-    void x(t53 t53Var);
-
-    void z(i7c i7cVar);
+    public final int hashCode() {
+        return this.a.hashCode();
+    }
 }

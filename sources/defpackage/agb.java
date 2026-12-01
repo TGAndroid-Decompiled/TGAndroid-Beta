@@ -1,76 +1,43 @@
 package defpackage;
 
-import android.app.Activity;
-import android.app.Dialog;
-import org.telegram.ui.ActionBar.e;
-public final class agb extends e {
-    public final byte a;
-    public final ugb b;
+import android.content.Context;
+import org.telegram.messenger.Utilities;
+public final class agb extends it3 {
+    public final vgb c0;
 
-    public agb(ugb ugbVar, byte b) {
-        super(null);
-        this.a = b;
-        switch (b) {
-            case 1:
-                this.b = ugbVar;
-                super(null);
-                this.currentAccount = ugbVar.c;
-                return;
-            default:
-                this.b = ugbVar;
-                return;
+    public agb(vgb vgbVar, Context context, boolean z) {
+        super(context, z);
+        this.c0 = vgbVar;
+    }
+
+    @Override
+    public final void k0(boolean z) {
+        vgb vgbVar = this.c0;
+        vgbVar.p1.b(vgbVar.d1.getText());
+        vgbVar.p1.a(false, z, vgbVar.l0);
+    }
+
+    @Override
+    public final void receivedAmplitude(double d) {
+        ma9 ma9Var = this.c0.P0;
+        if (ma9Var != null) {
+            ma9Var.h0 = Utilities.i((float) (d / 1800.0d), 1.0f, 0.0f);
         }
     }
 
     @Override
-    public final Activity getParentActivity() {
-        byte b = this.a;
-        ugb ugbVar = this.b;
-        switch (b) {
-            case 0:
-                return ugbVar.b;
-            default:
-                return ugbVar.b;
+    public final void toggleDual() {
+        int i;
+        super.toggleDual();
+        vgb vgbVar = this.c0;
+        vgbVar.G0.setValue(isDual());
+        uyb uybVar = vgbVar.G0;
+        if (isDual()) {
+            i = 2131754882;
+        } else {
+            i = 2131754883;
         }
-    }
-
-    @Override
-    public final ysb getResourceProvider() {
-        byte b = this.a;
-        ugb ugbVar = this.b;
-        switch (b) {
-            case 0:
-                return new bv0(ugbVar.a, (byte) 8);
-            default:
-                return new bv0(ugbVar.a, (byte) 9);
-        }
-    }
-
-    @Override
-    public final boolean isLightStatusBar() {
-        byte b = this.a;
-        return false;
-    }
-
-    @Override
-    public final boolean presentFragment(e eVar) {
-        switch (this.a) {
-            case 0:
-                this.b.T();
-                return false;
-            default:
-                return super.presentFragment(eVar);
-        }
-    }
-
-    @Override
-    public final Dialog showDialog(Dialog dialog) {
-        switch (this.a) {
-            case 1:
-                dialog.show();
-                return dialog;
-            default:
-                return super.showDialog(dialog);
-        }
+        uybVar.setContentDescription(ue6.M0(i, null));
+        vgbVar.e0(vgbVar.B());
     }
 }

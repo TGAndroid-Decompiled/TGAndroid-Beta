@@ -1,75 +1,20 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.app.Activity;
+import android.content.Context;
 import android.graphics.RectF;
-import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.ProfileActivity;
-public final class pv8 extends AnimatorListenerAdapter {
-    public final byte a;
-    public final boolean b;
-    public final ProfileActivity c;
+public final class pv8 extends lqa {
+    public final ProfileActivity Q0;
 
-    public pv8(ProfileActivity profileActivity, boolean z, byte b) {
-        this.a = b;
-        this.c = profileActivity;
-        this.b = z;
+    public pv8(ProfileActivity profileActivity, Context context, atb atbVar) {
+        super(context, atbVar);
+        this.Q0 = profileActivity;
     }
 
     @Override
-    public final void onAnimationCancel(Animator animator) {
-        switch (this.a) {
-            case 1:
-                this.c.g0 = null;
-                return;
-            default:
-                super.onAnimationCancel(animator);
-                return;
-        }
-    }
-
-    @Override
-    public final void onAnimationEnd(Animator animator) {
-        int i;
-        we5 we5Var;
-        byte b = this.a;
-        boolean z = this.b;
-        ProfileActivity profileActivity = this.c;
-        switch (b) {
-            case 0:
-                RectF rectF = ProfileActivity.Z6;
-                profileActivity.f4(z);
-                profileActivity.Y.setClickable(true);
-                if (z) {
-                    rqa rqaVar = profileActivity.U0;
-                    if (rqaVar.G.getWidth() != 0 && !rqaVar.e.isFocused()) {
-                        rqaVar.e.requestFocus();
-                        gl.F3(rqaVar.e);
-                    }
-                }
-                profileActivity.N2(true);
-                profileActivity.W1 = null;
-                profileActivity.fragmentView.invalidate();
-                if (z) {
-                    profileActivity.Y4 = true;
-                    profileActivity.i3();
-                    Activity parentActivity = profileActivity.getParentActivity();
-                    i = ((e) profileActivity).classGuid;
-                    gl.W2(parentActivity, i);
-                    profileActivity.P.setPreventMoving(false);
-                    return;
-                }
-                return;
-            default:
-                if (profileActivity.g0 != null && (we5Var = profileActivity.h0) != null) {
-                    if (!z) {
-                        we5Var.setVisibility(4);
-                    }
-                    profileActivity.g0 = null;
-                    return;
-                }
-                return;
-        }
+    public final void v(int i, float f, float f2, z94 z94Var) {
+        super.v(i, f, f2, z94Var);
+        RectF rectF = ProfileActivity.Z6;
+        this.Q0.S3();
     }
 }

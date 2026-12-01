@@ -1,20 +1,28 @@
 package defpackage;
 
-import android.os.Bundle;
-import android.os.Parcel;
-import android.os.Parcelable;
-public abstract class mjd {
-    public static final int a = 0;
+import java.io.Serializable;
+public final class mjd extends n3 implements Serializable {
+    public final Object b;
+    public final m3 c;
 
-    static {
-        mjd.class.getClassLoader();
+    public mjd(Object obj, m3 m3Var) {
+        super((byte) 2, false);
+        this.b = obj;
+        this.c = m3Var;
     }
 
-    public static Parcelable a(Parcel parcel) {
-        Parcelable.Creator creator = Bundle.CREATOR;
-        if (parcel.readInt() == 0) {
-            return null;
-        }
-        return (Parcelable) creator.createFromParcel(parcel);
+    @Override
+    public final Object getKey() {
+        return this.b;
+    }
+
+    @Override
+    public final Object getValue() {
+        return this.c;
+    }
+
+    @Override
+    public final Object setValue(Object obj) {
+        throw new UnsupportedOperationException();
     }
 }

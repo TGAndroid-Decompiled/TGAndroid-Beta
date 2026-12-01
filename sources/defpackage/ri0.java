@@ -12,16 +12,16 @@ public final class ri0 {
     }
 
     public final String toString() {
-        qld qldVar;
+        rld rldVar;
         int i = this.a;
-        int i2 = grd.a;
-        atd atdVar = qld.c;
+        int i2 = hrd.a;
+        btd btdVar = rld.c;
         Integer valueOf = Integer.valueOf(i);
-        if (!atdVar.containsKey(valueOf)) {
-            qldVar = qld.RESPONSE_CODE_UNSPECIFIED;
+        if (!btdVar.containsKey(valueOf)) {
+            rldVar = rld.RESPONSE_CODE_UNSPECIFIED;
         } else {
-            qldVar = (qld) atdVar.get(valueOf);
+            rldVar = (rld) btdVar.get(valueOf);
         }
-        return of4.r("Response Code: ", qldVar.toString(), ", Debug Message: ", this.c);
+        return nf4.r("Response Code: ", rldVar.toString(), ", Debug Message: ", this.c);
     }
 }

@@ -42,7 +42,7 @@ public final class dy extends AnimatorListenerAdapter {
 
     @Override
     public final void onAnimationEnd(Animator animator) {
-        tua tuaVar;
+        uua uuaVar;
         byte b = this.a;
         j22 j22Var = this.b;
         switch (b) {
@@ -53,7 +53,7 @@ public final class dy extends AnimatorListenerAdapter {
                     j22Var.E = (byte) 0;
                     gl.d3(new c1(this, (byte) 28));
                 }
-                nr7.e().k(100, 512);
+                or7.e().k(100, 512);
                 return;
             case 1:
                 if (j22Var.A3 == animator) {
@@ -63,7 +63,7 @@ public final class dy extends AnimatorListenerAdapter {
                 return;
             default:
                 AnimatorSet animatorSet2 = j22Var.y;
-                if (animatorSet2 != null && animatorSet2.equals(animator) && (tuaVar = j22Var.R3) != null && !tuaVar.f) {
+                if (animatorSet2 != null && animatorSet2.equals(animator) && (uuaVar = j22Var.R3) != null && !uuaVar.f) {
                     co1 co1Var = j22Var.T3;
                     j22Var.T3 = null;
                     if (co1Var != null) {

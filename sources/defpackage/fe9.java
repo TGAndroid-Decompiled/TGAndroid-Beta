@@ -1,29 +1,35 @@
 package defpackage;
-public final class fe9 extends bs5 {
-    public final transient tr5 d;
-    public final transient ge9 e;
 
-    public fe9(tr5 tr5Var, ge9 ge9Var) {
-        this.d = tr5Var;
-        this.e = ge9Var;
+import java.util.Map;
+public final class fe9 extends as5 {
+    public final transient sr5 d;
+    public final transient Object[] e;
+    public final transient boolean f;
+    public final transient int h;
+
+    public fe9(sr5 sr5Var, Object[] objArr, int i, int i2) {
+        this.d = sr5Var;
+        this.e = objArr;
+        this.f = i;
+        this.h = i2;
     }
 
     @Override
     public final boolean contains(Object obj) {
-        if (this.d.get(obj) != null) {
-            return true;
+        if (obj instanceof Map.Entry) {
+            Map.Entry entry = (Map.Entry) obj;
+            Object key = entry.getKey();
+            Object value = entry.getValue();
+            if (value != null && value.equals(this.d.get(key))) {
+                return true;
+            }
         }
         return false;
     }
 
     @Override
-    public final pr5 h() {
-        return this.e;
-    }
-
-    @Override
     public final int i(int i, Object[] objArr) {
-        return this.e.i(i, objArr);
+        return h().i(i, objArr);
     }
 
     @Override
@@ -32,12 +38,17 @@ public final class fe9 extends bs5 {
     }
 
     @Override
-    public final yec iterator() {
-        return this.e.listIterator(0);
+    public final afc iterator() {
+        return h().listIterator(0);
+    }
+
+    @Override
+    public final or5 r() {
+        return new ee9(this);
     }
 
     @Override
     public final int size() {
-        return this.d.size();
+        return this.h;
     }
 }

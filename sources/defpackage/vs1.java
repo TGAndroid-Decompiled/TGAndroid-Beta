@@ -2,7 +2,7 @@ package defpackage;
 
 import android.graphics.Canvas;
 import android.graphics.RectF;
-public final class vs1 implements x89 {
+public final class vs1 implements z89 {
     public final ov1 a;
 
     public vs1(ov1 ov1Var) {
@@ -10,8 +10,8 @@ public final class vs1 implements x89 {
     }
 
     @Override
-    public final void j(android.view.View r23, defpackage.m99 r24, boolean r25, boolean r26) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.vs1.j(android.view.View, m99, boolean, boolean):void");
+    public final void j(android.view.View r23, defpackage.o99 r24, boolean r25, boolean r26) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.vs1.j(android.view.View, o99, boolean, boolean):void");
     }
 
     @Override

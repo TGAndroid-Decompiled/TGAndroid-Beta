@@ -33,34 +33,34 @@ public final class gt implements Runnable {
                 HttpGetFileTask.a((HttpGetFileTask) obj, f);
                 return;
             case 3:
-                us8 us8Var = (us8) obj;
+                vs8 vs8Var = (vs8) obj;
                 int i = (f > 0.0f ? 1 : (f == 0.0f ? 0 : -1));
-                mpc mpcVar = us8Var.c;
-                int i2 = mpcVar.x;
+                ppc ppcVar = vs8Var.c;
+                int i2 = ppcVar.x;
                 if (i > 0) {
                     if (i2 < 2) {
-                        mpcVar.c(i2 + 1, true);
+                        ppcVar.c(i2 + 1, true);
                     }
                 } else if (i2 > 0) {
-                    mpcVar.c(i2 - 1, true);
+                    ppcVar.c(i2 - 1, true);
                 }
-                us8Var.b = false;
+                vs8Var.b = false;
                 return;
             case 4:
-                xv9 xv9Var = ((mv9) obj).a;
-                if (xv9Var.t0 != f) {
-                    xv9Var.t0 = f;
-                    xv9Var.r();
-                    xv9Var.f.requestLayout();
+                yv9 yv9Var = ((nv9) obj).a;
+                if (yv9Var.t0 != f) {
+                    yv9Var.t0 = f;
+                    yv9Var.r();
+                    yv9Var.f.requestLayout();
                     return;
                 }
                 return;
             default:
-                lw9 lw9Var = (lw9) obj;
-                lw9Var.i = f;
-                z74 z74Var = lw9Var.f;
-                if (z74Var != null) {
-                    z74Var.R(f);
+                mw9 mw9Var = (mw9) obj;
+                mw9Var.i = f;
+                y74 y74Var = mw9Var.f;
+                if (y74Var != null) {
+                    y74Var.R(f);
                     return;
                 }
                 return;

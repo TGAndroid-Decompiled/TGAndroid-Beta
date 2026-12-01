@@ -51,9 +51,9 @@ public final class ia2 implements RequestDelegate {
                                         }
                                         jbVar.a(chat, z);
                                         arrayList.add(jbVar);
-                                        wa2Var2.y.addView(jbVar, uxe.o(-1, 72));
+                                        wa2Var2.y.addView(jbVar, vxe.o(-1, 72));
                                     }
-                                    wa2Var2.g0();
+                                    wa2Var2.h0();
                                     return;
                                 }
                                 return;
@@ -99,9 +99,9 @@ public final class ia2 implements RequestDelegate {
                                         }
                                         jbVar.a(chat, z);
                                         arrayList.add(jbVar);
-                                        wa2Var2.y.addView(jbVar, uxe.o(-1, 72));
+                                        wa2Var2.y.addView(jbVar, vxe.o(-1, 72));
                                     }
-                                    wa2Var2.g0();
+                                    wa2Var2.h0();
                                     return;
                                 }
                                 return;

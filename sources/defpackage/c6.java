@@ -12,12 +12,12 @@ public final class c6 extends f6 {
     }
 
     @Override
-    public final void e(qf9 qf9Var) {
+    public final void e(rf9 rf9Var) {
         byte b = this.d;
         FrameLayout frameLayout = this.e;
         switch (b) {
             case 0:
-                super.e(qf9Var);
+                super.e(rf9Var);
                 float totalVisibility = getTotalVisibility();
                 b6 b6Var = ((h20) frameLayout).G0;
                 if (b6Var != null) {
@@ -26,14 +26,14 @@ public final class c6 extends f6 {
                 }
                 return;
             default:
-                super.e(qf9Var);
+                super.e(rf9Var);
                 ((nj3) frameLayout).invalidate();
                 return;
         }
     }
 
-    public c6(h20 h20Var, Context context, ysb ysbVar, wj4 wj4Var) {
-        super(context, ysbVar, wj4Var);
+    public c6(h20 h20Var, Context context, atb atbVar, wj4 wj4Var) {
+        super(context, atbVar, wj4Var);
         this.e = h20Var;
     }
 }

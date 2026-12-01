@@ -1,7 +1,7 @@
 package defpackage;
 
 import java.util.Calendar;
-public final class an0 implements ku7 {
+public final class an0 implements lu7 {
     public final byte a;
     public final long b;
     public final Calendar c;
@@ -23,24 +23,24 @@ public final class an0 implements ku7 {
         switch (b) {
             case 0:
                 if (i == 0) {
-                    return ve6.M0(2131748277, "MessageScheduleToday");
+                    return ue6.M0(2131748277, "MessageScheduleToday");
                 }
                 long j2 = (i * 86400000) + j;
                 calendar.setTimeInMillis(j2);
                 if (calendar.get(1) == i2) {
-                    return ve6.D0().v0().format(j2);
+                    return ue6.D0().v0().format(j2);
                 }
-                return ve6.D0().x0().format(j2);
+                return ue6.D0().x0().format(j2);
             default:
                 if (i == 0) {
-                    return ve6.M0(2131748277, null);
+                    return ue6.M0(2131748277, null);
                 }
                 long j3 = (i * 86400000) + j;
                 calendar.setTimeInMillis(j3);
                 if (calendar.get(1) == i2) {
-                    return ve6.D0().z0().format(j3) + " " + ve6.D0().v0().format(j3);
+                    return ue6.D0().z0().format(j3) + " " + ue6.D0().v0().format(j3);
                 }
-                return ve6.D0().x0().format(j3);
+                return ue6.D0().x0().format(j3);
         }
     }
 }

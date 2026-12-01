@@ -1,14 +1,17 @@
 package defpackage;
+public final class j2e implements hv7 {
+    public static final j2e a = new Object();
 
-import j$.util.DesugarCollections;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
-public abstract class j2e {
-    public static List a(List list) {
-        if (list == null) {
-            return Collections.EMPTY_LIST;
+    static {
+        psb.z(psb.o(shd.class, new pgd(1)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            iv7 iv7Var = (iv7) obj2;
+            throw null;
         }
-        return DesugarCollections.unmodifiableList(new ArrayList(list));
+        throw new ClassCastException();
     }
 }

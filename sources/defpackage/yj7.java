@@ -1,7 +1,7 @@
 package defpackage;
 
 import java.util.Arrays;
-public final class yj7 extends xo5 {
+public final class yj7 extends wo5 {
     public final int b;
     public final int c;
     public final int d;

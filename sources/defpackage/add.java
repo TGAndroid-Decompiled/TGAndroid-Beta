@@ -1,3 +1,3 @@
 package defpackage;
-public final class add extends n9d {
+public final class add extends o9d {
 }

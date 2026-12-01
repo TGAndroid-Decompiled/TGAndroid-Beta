@@ -7,11 +7,11 @@ public final class oh9 extends a8 {
     public long a0;
     public mh9 b0;
 
-    public oh9(int i, ysb ysbVar, Context context) {
-        super(0, ysbVar, context, false, false);
+    public oh9(int i, atb atbVar, Context context) {
+        super(0, atbVar, context, false, false);
         this.W = i;
         setPadding(gl.M(18.0f), 0, gl.M(18.0f), 0);
-        c(ctb.E8, ctb.F8);
+        c(etb.E8, etb.F8);
         setIconColor(-1);
         this.c.setTranslationX(gl.M(2.0f));
         this.c.setScaleX(1.2f);

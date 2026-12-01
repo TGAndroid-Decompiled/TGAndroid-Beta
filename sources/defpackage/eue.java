@@ -1,35 +1,17 @@
 package defpackage;
-public final class eue extends lce {
-    private static final eue zzb;
+public final class eue implements hv7 {
+    public static final eue a = new Object();
 
     static {
-        ?? lceVar = new lce();
-        zzb = lceVar;
-        lce.k(eue.class, lceVar);
-    }
-
-    public static eue n() {
-        return zzb;
+        psb.z(psb.q(rsd.class, psb.u(psb.q(rsd.class, psb.u(psb.q(rsd.class, new lqd(1)), 2)), 3)));
     }
 
     @Override
-    public final Object d(int i) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 == 5) {
-                            return zzb;
-                        }
-                        throw null;
-                    }
-                    return new nae(zzb);
-                }
-                return new lce();
-            }
-            return new dle(zzb, "\u0004\u0000", null);
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            iv7 iv7Var = (iv7) obj2;
+            throw null;
         }
-        return (byte) 1;
+        throw new ClassCastException();
     }
 }

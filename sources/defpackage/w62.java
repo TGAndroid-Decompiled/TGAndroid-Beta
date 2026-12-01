@@ -13,13 +13,13 @@ public final class w62 {
     public Object g;
     public final Object h;
 
-    public w62(Context context, fo3 fo3Var) {
+    public w62(Context context, eo3 eo3Var) {
         this.b = -1;
         this.c = -1;
         this.d = -1;
         this.h = new int[]{Integer.MAX_VALUE, 0};
         this.e = context;
-        this.f = fo3Var;
+        this.f = eo3Var;
     }
 
     public static float b(int i, int i2, float[] fArr) {

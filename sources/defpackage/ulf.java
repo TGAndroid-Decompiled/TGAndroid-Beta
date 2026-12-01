@@ -1,22 +1,12 @@
 package defpackage;
 public final class ulf {
-    public static final ulf c;
-    public static final ulf d;
-    public final boolean a;
-    public final RuntimeException b;
+    public final vff a;
+    public final Long b;
+    public final wmf c;
 
-    static {
-        if (cmf.d) {
-            d = null;
-            c = null;
-            return;
-        }
-        d = new ulf(false, null);
-        c = new ulf(true, null);
-    }
-
-    public ulf(boolean z, RuntimeException runtimeException) {
-        this.a = z;
-        this.b = runtimeException;
+    public ulf(nxd nxdVar) {
+        this.a = (vff) nxdVar.b;
+        this.b = (Long) nxdVar.c;
+        this.c = (wmf) nxdVar.d;
     }
 }

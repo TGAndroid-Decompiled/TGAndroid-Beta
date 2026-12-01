@@ -1,17 +1,28 @@
 package defpackage;
-public final class tye implements gv7 {
-    public static final tye a = new Object();
-
-    static {
-        nsb.z(nsb.q(qsd.class, nsb.u(nsb.q(qsd.class, nsb.u(nsb.q(qsd.class, nsb.u(nsb.q(qsd.class, nsb.u(nsb.q(qsd.class, nsb.u(nsb.q(qsd.class, new kqd(1)), 2)), 3)), 4)), 5)), 6)));
+public abstract class tye {
+    public static long[] a(long[]... jArr) {
+        boolean z;
+        long j = 0;
+        for (long[] jArr2 : jArr) {
+            j += jArr2.length;
+        }
+        int i = (int) j;
+        if (j == i) {
+            z = true;
+        } else {
+            z = false;
+        }
+        y1f.d(j, "the total number of elements (%s) in the arrays must fit in an int", z);
+        long[] jArr3 = new long[i];
+        int i2 = 0;
+        for (long[] jArr4 : jArr) {
+            System.arraycopy(jArr4, 0, jArr3, i2, jArr4.length);
+            i2 += jArr4.length;
+        }
+        return jArr3;
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            hv7 hv7Var = (hv7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public static int b(long j) {
+        return (int) (j ^ (j >>> 32));
     }
 }

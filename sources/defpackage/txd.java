@@ -1,13 +1,15 @@
 package defpackage;
-public final class txd {
-    public final s3e a;
-    public final x64 b;
-    public final hef c;
 
-    public txd(s3e s3eVar, x64 x64Var) {
-        hef c = tff.c();
-        this.a = s3eVar;
-        this.b = x64Var;
-        this.c = c;
+import java.lang.ref.PhantomReference;
+import java.lang.ref.ReferenceQueue;
+import java.util.Set;
+public final class txd extends PhantomReference {
+    public final Set a;
+    public final rv b;
+
+    public txd(rj2 rj2Var, ReferenceQueue referenceQueue, Set set, rv rvVar) {
+        super(rj2Var, referenceQueue);
+        this.a = set;
+        this.b = rvVar;
     }
 }

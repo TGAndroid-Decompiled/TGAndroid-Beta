@@ -1,15 +1,9 @@
 package defpackage;
-public final class llc extends i33 {
-    public final m28 b;
-    public final m28 c;
-    public int d;
-    public boolean e;
-    public boolean f;
-    public int g;
+public final class llc extends Exception {
+    public final jq4 a;
 
-    public llc(a7c a7cVar) {
-        super(a7cVar);
-        this.b = new m28(kld.a);
-        this.c = new m28(4);
+    public llc(Exception exc, jq4 jq4Var) {
+        super(exc);
+        this.a = jq4Var;
     }
 }

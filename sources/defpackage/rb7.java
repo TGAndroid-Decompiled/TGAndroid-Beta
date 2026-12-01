@@ -29,9 +29,9 @@ public final class rb7 implements Runnable {
                 return;
             default:
                 fg7 fg7Var = this.b;
-                gl6 gl6Var = fg7Var.R;
+                fl6 fl6Var = fg7Var.R;
                 long j2 = this.c;
-                TLRPC.Dialog dialog = (TLRPC.Dialog) gl6Var.f(j2);
+                TLRPC.Dialog dialog = (TLRPC.Dialog) fl6Var.f(j2);
                 int i2 = this.e;
                 if (dialog != null) {
                     int i3 = dialog.unread_count;

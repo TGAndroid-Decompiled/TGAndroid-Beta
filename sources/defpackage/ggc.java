@@ -1,57 +1,39 @@
 package defpackage;
 
 import android.content.Context;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.ImageView;
-import android.widget.TextView;
-public final class ggc extends edc {
-    public static final int b = 0;
+import android.text.Editable;
+import org.telegram.ui.UserInfoActivity;
+public final class ggc extends hv3 {
+    public final byte F;
+    public final UserInfoActivity G;
 
-    static {
-        edc.h(new edc());
+    public ggc(UserInfoActivity userInfoActivity, Context context, String str, int i, atb atbVar) {
+        super(context, str, true, false, i, atbVar);
+        this.F = (byte) 2;
+        this.G = userInfoActivity;
     }
 
     @Override
-    public final void b(View view, fdc fdcVar, boolean z, oec oecVar, tec tecVar) {
-        float f;
-        hgc hgcVar = (hgc) view;
-        int i = fdcVar.k;
-        CharSequence charSequence = fdcVar.m;
-        CharSequence charSequence2 = fdcVar.n;
-        boolean z2 = fdcVar.r;
-        boolean z3 = fdcVar.s;
-        int i2 = fdcVar.A;
-        TextView textView = hgcVar.e;
-        hgcVar.h = z2;
-        hgcVar.n = z3;
-        hgcVar.b.setImageResource(i);
-        ImageView imageView = hgcVar.f;
-        int i3 = 8;
-        if (i2 != 0) {
-            imageView.setVisibility(0);
-            imageView.setImageResource(i2);
-        } else {
-            imageView.setVisibility(8);
+    public final void b(Editable editable) {
+        byte b = this.F;
+        UserInfoActivity userInfoActivity = this.G;
+        switch (b) {
+            case 0:
+                userInfoActivity.f0(true);
+                return;
+            case 1:
+                userInfoActivity.f0(true);
+                return;
+            default:
+                userInfoActivity.f0(true);
+                userInfoActivity.j0();
+                return;
         }
-        hgcVar.d.setText(charSequence);
-        textView.setText(charSequence2);
-        if (!TextUtils.isEmpty(charSequence2)) {
-            i3 = 0;
-        }
-        textView.setVisibility(i3);
-        if (TextUtils.isEmpty(charSequence2)) {
-            f = 15.0f;
-        } else {
-            f = 10.0f;
-        }
-        int M = gl.M(f);
-        hgcVar.c.setPadding(0, M, 0, M);
-        hgcVar.updateColors();
     }
 
-    @Override
-    public final View d(Context context, tb9 tb9Var, int i, ysb ysbVar) {
-        return new hgc(context, ysbVar);
+    public ggc(UserInfoActivity userInfoActivity, Context context, String str, atb atbVar, byte b) {
+        super(context, str, false, false, -1, atbVar);
+        this.F = b;
+        this.G = userInfoActivity;
     }
 }

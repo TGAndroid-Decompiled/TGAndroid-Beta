@@ -17,7 +17,7 @@ public final class t83 {
     public final byte h;
 
     static {
-        kw6.a("media3.datasource");
+        jw6.a("media3.datasource");
     }
 
     public t83(Uri uri, int i2, byte[] bArr, Map map, long j, long j2, String str, int i3) {
@@ -29,14 +29,14 @@ public final class t83 {
         } else {
             z = false;
         }
-        x1f.f(z);
+        y1f.f(z);
         if (j >= 0) {
             z2 = true;
         } else {
             z2 = false;
         }
-        x1f.f(z2);
-        x1f.f((j2 > 0 || j2 == -1) ? true : z3);
+        y1f.f(z2);
+        y1f.f((j2 > 0 || j2 == -1) ? true : z3);
         uri.getClass();
         this.a = uri;
         this.b = i2;
@@ -85,7 +85,7 @@ public final class t83 {
                 if (b == 3) {
                     str = "HEAD";
                 } else {
-                    qmb.c();
+                    rmb.c();
                     return null;
                 }
             } else {
@@ -104,7 +104,7 @@ public final class t83 {
         sb.append(", ");
         sb.append(this.g);
         sb.append(", ");
-        return mm9.k(sb, this.h, "]");
+        return nm9.k(sb, this.h, "]");
     }
 
     public t83(long j, Uri uri) {

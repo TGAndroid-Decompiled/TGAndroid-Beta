@@ -1,40 +1,42 @@
 package defpackage;
-public enum d1c extends v1c {
+public enum d1c extends x1c {
     public d1c() {
-        super("AfterDoctypePublicKeyword", 54);
+        super("DoctypeName", 52);
     }
 
     @Override
-    public final void c(fzb fzbVar, wk1 wk1Var) {
-        char d = wk1Var.d();
-        if (d != '\t' && d != '\n' && d != '\f' && d != '\r' && d != ' ') {
-            if (d != '\"') {
-                if (d != '\'') {
-                    qzb qzbVar = v1c.a;
-                    if (d != '>') {
-                        if (d != 65535) {
-                            fzbVar.m(this);
-                            fzbVar.c = v1c.D0;
-                            return;
-                        }
-                        fzbVar.l(this);
-                        fzbVar.j();
-                        fzbVar.c = qzbVar;
-                        return;
-                    }
-                    fzbVar.m(this);
-                    fzbVar.j();
-                    fzbVar.c = qzbVar;
-                    return;
-                }
-                fzbVar.m(this);
-                fzbVar.c = v1c.v0;
-                return;
-            }
-            fzbVar.m(this);
-            fzbVar.c = v1c.u0;
+    public final void c(hzb hzbVar, wk1 wk1Var) {
+        yyb yybVar = hzbVar.m;
+        if (wk1Var.o()) {
+            yybVar.e.append(wk1Var.e());
             return;
         }
-        fzbVar.c = v1c.t0;
+        char d = wk1Var.d();
+        if (d != 0) {
+            if (d != ' ') {
+                szb szbVar = x1c.a;
+                if (d != '>') {
+                    if (d != 65535) {
+                        if (d != '\t' && d != '\n' && d != '\f' && d != '\r') {
+                            yybVar.e.append(d);
+                            return;
+                        }
+                    } else {
+                        hzbVar.l(this);
+                        hzbVar.j();
+                        hzbVar.c = szbVar;
+                        return;
+                    }
+                } else {
+                    hzbVar.j();
+                    hzbVar.c = szbVar;
+                    return;
+                }
+            }
+            hzbVar.c = x1c.r0;
+            return;
+        }
+        hzbVar.m(this);
+        yybVar.e.append((char) 65533);
     }
 }

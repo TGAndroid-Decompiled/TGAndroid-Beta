@@ -1,16 +1,17 @@
 package defpackage;
-public abstract class azd {
-    public static boolean a(int i, int i2) {
-        if ((i & i2) != 0) {
-            return true;
-        }
-        return false;
+public final class azd implements hv7 {
+    public static final azd a = new Object();
+
+    static {
+        psb.z(psb.o(shd.class, psb.s(psb.o(shd.class, psb.s(psb.o(shd.class, new pgd(1)), 2)), 3)));
     }
 
-    public static int b(int i, int i2, boolean z) {
-        if (z) {
-            return i | i2;
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            iv7 iv7Var = (iv7) obj2;
+            throw null;
         }
-        return i & (~i2);
+        throw new ClassCastException();
     }
 }

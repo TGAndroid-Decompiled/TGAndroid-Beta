@@ -45,7 +45,7 @@ public final class r73 implements View.OnClickListener {
         Object obj6 = this.c;
         switch (b) {
             case 0:
-                ((DataAutoDownloadActivity) obj6).n0((wpb) obj5, (wpb[]) obj4, this.b, (cp6[]) obj3, (zpb[]) obj2, (AnimatorSet[]) obj, view);
+                ((DataAutoDownloadActivity) obj6).o0((ypb) obj5, (ypb[]) obj4, this.b, (bp6[]) obj3, (bqb[]) obj2, (AnimatorSet[]) obj, view);
                 return;
             case 1:
                 TLRPC.TL_messages_requestUrlAuth tL_messages_requestUrlAuth = (TLRPC.TL_messages_requestUrlAuth) obj5;
@@ -81,7 +81,7 @@ public final class r73 implements View.OnClickListener {
                 o51 o51Var2 = (o51) obj6;
                 TL_stars.StarsSubscription starsSubscription = (TL_stars.StarsSubscription) obj5;
                 yx0[] yx0VarArr = (yx0[]) obj4;
-                ysb ysbVar = (ysb) obj3;
+                atb atbVar = (atb) obj3;
                 boolean[] zArr2 = (boolean[]) obj2;
                 Activity activity = (Activity) obj;
                 if (!o51Var2.R) {
@@ -90,11 +90,11 @@ public final class r73 implements View.OnClickListener {
                         TLRPC.TL_messages_checkChatInvite tL_messages_checkChatInvite = new TLRPC.TL_messages_checkChatInvite();
                         tL_messages_checkChatInvite.hash = starsSubscription.chat_invite_hash;
                         int i2 = this.b;
-                        ConnectionsManager.getInstance(i2).sendRequest(tL_messages_checkChatInvite, new qu0(o51Var2, yx0VarArr, ysbVar, i2, tL_messages_checkChatInvite));
+                        ConnectionsManager.getInstance(i2).sendRequest(tL_messages_checkChatInvite, new qu0(o51Var2, yx0VarArr, atbVar, i2, tL_messages_checkChatInvite));
                         return;
                     } else if (starsSubscription.invoice_slug != null) {
                         zArr2[0] = true;
-                        y01.t(activity, Uri.parse("https://t.me/$" + starsSubscription.invoice_slug), true, false, false, new p3b(o51Var2), null, false, true, false, false);
+                        y01.t(activity, Uri.parse("https://t.me/$" + starsSubscription.invoice_slug), true, false, false, new q3b(o51Var2), null, false, true, false, false);
                         return;
                     } else {
                         return;
@@ -104,13 +104,13 @@ public final class r73 implements View.OnClickListener {
             default:
                 boolean[] zArr3 = (boolean[]) obj6;
                 wo7[] wo7VarArr = (wo7[]) obj5;
-                ysb ysbVar2 = (ysb) obj4;
-                rua ruaVar = (rua) obj3;
+                atb atbVar2 = (atb) obj4;
+                sua suaVar = (sua) obj3;
                 TL_wallet.walletTransaction wallettransaction = (TL_wallet.walletTransaction) obj2;
                 String str = (String) obj;
                 if (!zArr3[0]) {
                     zArr3[0] = true;
-                    zu0 zu0Var = new zu0(zArr3, wo7VarArr, ysbVar2, ruaVar, (byte) 17);
+                    zu0 zu0Var = new zu0(zArr3, wo7VarArr, atbVar2, suaVar, (byte) 17);
                     if (wallettransaction.comment_encrypted_preparing) {
                         zu0Var.a(wallettransaction.comment, null);
                         return;
@@ -125,31 +125,31 @@ public final class r73 implements View.OnClickListener {
         }
     }
 
-    public r73(o51 o51Var, TL_stars.StarsSubscription starsSubscription, int i, yx0[] yx0VarArr, ysb ysbVar, boolean[] zArr, Activity activity) {
+    public r73(o51 o51Var, TL_stars.StarsSubscription starsSubscription, int i, yx0[] yx0VarArr, atb atbVar, boolean[] zArr, Activity activity) {
         this.c = o51Var;
         this.d = starsSubscription;
         this.b = i;
         this.e = yx0VarArr;
-        this.f = ysbVar;
+        this.f = atbVar;
         this.h = zArr;
         this.n = activity;
     }
 
-    public r73(DataAutoDownloadActivity dataAutoDownloadActivity, wpb wpbVar, wpb[] wpbVarArr, int i, cp6[] cp6VarArr, zpb[] zpbVarArr, AnimatorSet[] animatorSetArr) {
+    public r73(DataAutoDownloadActivity dataAutoDownloadActivity, ypb ypbVar, ypb[] ypbVarArr, int i, bp6[] bp6VarArr, bqb[] bqbVarArr, AnimatorSet[] animatorSetArr) {
         this.c = dataAutoDownloadActivity;
-        this.d = wpbVar;
-        this.e = wpbVarArr;
+        this.d = ypbVar;
+        this.e = ypbVarArr;
         this.b = i;
-        this.f = cp6VarArr;
-        this.h = zpbVarArr;
+        this.f = bp6VarArr;
+        this.h = bqbVarArr;
         this.n = animatorSetArr;
     }
 
-    public r73(boolean[] zArr, wo7[] wo7VarArr, ysb ysbVar, rua ruaVar, TL_wallet.walletTransaction wallettransaction, int i, String str) {
+    public r73(boolean[] zArr, wo7[] wo7VarArr, atb atbVar, sua suaVar, TL_wallet.walletTransaction wallettransaction, int i, String str) {
         this.c = zArr;
         this.d = wo7VarArr;
-        this.e = ysbVar;
-        this.f = ruaVar;
+        this.e = atbVar;
+        this.f = suaVar;
         this.h = wallettransaction;
         this.b = i;
         this.n = str;

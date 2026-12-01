@@ -1,20 +1,16 @@
 package defpackage;
+
+import java.util.ArrayList;
 public final class d84 {
-    public final j84 a;
+    public final ArrayList a;
+    public final qpa b;
+    public final int c;
+    public final long d;
 
-    public d84(j84 j84Var) {
-        this.a = j84Var;
-    }
-
-    public final void a() {
-        j84 j84Var = this.a;
-        if (!j84Var.M) {
-            if (j84Var.U) {
-                j84Var.T.getClass();
-            } else if (!j84Var.k0) {
-                return;
-            }
-        }
-        j84Var.h.h(2);
+    public d84(ArrayList arrayList, qpa qpaVar, int i, long j) {
+        this.a = arrayList;
+        this.b = qpaVar;
+        this.c = i;
+        this.d = j;
     }
 }

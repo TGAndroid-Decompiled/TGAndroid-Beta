@@ -24,44 +24,44 @@ public final class if1 extends FrameLayout {
         t96 t96Var = new t96(activity, null);
         this.a = t96Var;
         t96Var.setTextSize(1, 15.0f);
-        int i2 = ctb.F6;
-        aub.X(t96Var, i2, null);
-        if (ve6.a0) {
+        int i2 = etb.F6;
+        cub.X(t96Var, i2, null);
+        if (ue6.a0) {
             i = 5;
         } else {
             i = 3;
         }
         t96Var.setGravity(i);
-        int i3 = ctb.J6;
-        aub.G(t96Var, i3, null);
-        int i4 = ctb.K6;
-        aub.C(t96Var, i4, null);
+        int i3 = etb.J6;
+        cub.G(t96Var, i3, null);
+        int i4 = etb.K6;
+        cub.C(t96Var, i4, null);
         t96Var.setPadding(gl.M(3.0f), 0, gl.M(3.0f), 0);
         hf1 hf1Var = new hf1((byte) 0, activity, this);
         jf1Var.H = hf1Var;
         this.b = hf1Var;
         hf1Var.setTextSize(1, 15.0f);
-        aub.X(hf1Var, i2, null);
-        hf1Var.setGravity(ve6.a0 ? 5 : 3);
-        aub.G(hf1Var, i3, null);
-        aub.C(hf1Var, i4, null);
+        cub.X(hf1Var, i2, null);
+        hf1Var.setGravity(ue6.a0 ? 5 : 3);
+        cub.G(hf1Var, i3, null);
+        cub.C(hf1Var, i4, null);
         hf1Var.setPadding(gl.M(3.0f), 0, gl.M(3.0f), 0);
-        addView(t96Var, uxe.e(-1, -2, 48));
-        addView(hf1Var, uxe.e(-1, -2, 48));
+        addView(t96Var, vxe.e(-1, -2, 48));
+        addView(hf1Var, vxe.e(-1, -2, 48));
         if (jf1Var.y != 0) {
-            String M0 = ve6.M0(2131752911, null);
+            String M0 = ue6.M0(2131752911, null);
             SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(M0);
             int indexOf = M0.indexOf(42);
             int lastIndexOf = M0.lastIndexOf(42);
             if (indexOf != -1 && lastIndexOf != -1 && indexOf != lastIndexOf) {
                 spannableStringBuilder.replace(lastIndexOf, lastIndexOf + 1, (CharSequence) "");
                 spannableStringBuilder.replace(indexOf, indexOf + 1, (CharSequence) "");
-                spannableStringBuilder.setSpan(new jdc("https://fragment.com", (urb) null), indexOf, lastIndexOf - 1, 33);
+                spannableStringBuilder.setSpan(new ldc("https://fragment.com", (wrb) null), indexOf, lastIndexOf - 1, 33);
             }
             t96Var.setText(spannableStringBuilder);
             return;
         }
-        t96Var.setText(gl.T2(ve6.M0(2131743307, null)));
+        t96Var.setText(gl.T2(ue6.M0(2131743305, null)));
     }
 
     public final void a() {

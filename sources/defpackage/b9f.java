@@ -1,31 +1,17 @@
 package defpackage;
+public final class b9f implements hv7 {
+    public static final b9f a = new Object();
 
-import android.content.Context;
-public final class b9f implements x7f {
-    public final l56 a;
-    public final p6f b;
-
-    public b9f(Context context, p6f p6fVar) {
-        this.b = p6fVar;
-        c61 c61Var = c61.e;
-        kac.b(context);
-        iac c = kac.a().c(c61Var);
-        if (c61.d.contains(new w44("json"))) {
-            new l56(new r8f(c, (byte) 0));
-        }
-        this.a = new l56(new r8f(c, (byte) 1));
+    static {
+        psb.z(psb.q(rsd.class, psb.u(psb.q(rsd.class, new lqd(1)), 2)));
     }
 
     @Override
-    public final void a(px pxVar) {
-        z90 z90Var;
-        this.b.getClass();
-        jac jacVar = (jac) this.a.get();
-        if (pxVar.b) {
-            z90Var = z90.a(pxVar.k());
-        } else {
-            z90Var = new z90(null, pxVar.k(), gr8.b, null);
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            iv7 iv7Var = (iv7) obj2;
+            throw null;
         }
-        jacVar.a(z90Var, new qmb((byte) 21));
+        throw new ClassCastException();
     }
 }

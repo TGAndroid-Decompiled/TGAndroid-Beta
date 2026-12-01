@@ -6,12 +6,12 @@ public final class c83 extends ey2 {
     public Serializable a;
     public Iterator b;
     public Object c;
-    public final jpf d;
+    public final kpf d;
     public int e;
 
-    public c83(jpf jpfVar, ey2 ey2Var) {
+    public c83(kpf kpfVar, ey2 ey2Var) {
         super(ey2Var);
-        this.d = jpfVar;
+        this.d = kpfVar;
     }
 
     @Override

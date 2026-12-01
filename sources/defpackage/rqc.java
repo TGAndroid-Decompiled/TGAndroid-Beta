@@ -1,32 +1,49 @@
 package defpackage;
 
 import org.telegram.messenger.voip.VoIPService;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-public final class rqc implements Runnable {
+public final class rqc implements RequestDelegate {
     public final byte a;
     public final VoIPService b;
-    public final TLRPC.TL_error c;
 
-    public rqc(VoIPService voIPService, TLRPC.TL_error tL_error, byte b) {
+    public rqc(VoIPService voIPService, byte b) {
         this.a = b;
         this.b = voIPService;
-        this.c = tL_error;
     }
 
     @Override
-    public final void run() {
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
         byte b = this.a;
-        TLRPC.TL_error tL_error = this.c;
         VoIPService voIPService = this.b;
         switch (b) {
             case 0:
-                voIPService.lambda$startGroupCall$31(tL_error);
+                voIPService.lambda$startGroupCheckShortpoll$65(tLObject, tL_error);
                 return;
             case 1:
-                voIPService.lambda$startScreenCapture$62(tL_error);
+                voIPService.lambda$startOutgoingCall$7(tLObject, tL_error);
+                return;
+            case 2:
+                voIPService.lambda$acceptIncomingCall$99(tLObject, tL_error);
+                return;
+            case 3:
+                voIPService.lambda$declineIncomingCall$102(tLObject, tL_error);
+                return;
+            case 4:
+                voIPService.lambda$processAcceptedCall$23(tLObject, tL_error);
+                return;
+            case 5:
+                voIPService.lambda$startGroupCall$26(tLObject, tL_error);
+                return;
+            case 6:
+                voIPService.lambda$stopScreenCapture$15(tLObject, tL_error);
+                return;
+            case 7:
+                voIPService.lambda$hangUp$4(tLObject, tL_error);
                 return;
             default:
-                voIPService.lambda$startGroupCall$25(tL_error);
+                voIPService.lambda$hangUp$5(tLObject, tL_error);
                 return;
         }
     }

@@ -1,45 +1,38 @@
 package defpackage;
-public abstract class bpf implements Cloneable {
-    public final cpf a;
-    public cpf b;
+public final class bpf implements lqf {
+    public static final bpf b = new bpf((byte) 0);
+    public final byte a;
 
-    public bpf(cpf cpfVar) {
-        this.a = cpfVar;
-        if (!cpfVar.g()) {
-            this.b = (cpf) cpfVar.h(4, null);
-        } else {
-            ue6.j("Default instance must be immutable.");
-            throw null;
+    public bpf(byte b2) {
+        this.a = b2;
+    }
+
+    @Override
+    public final arf zzb(Class cls) {
+        switch (this.a) {
+            case 0:
+                if (dpf.class.isAssignableFrom(cls)) {
+                    try {
+                        return (arf) dpf.k(cls.asSubclass(dpf.class)).h(3, null);
+                    } catch (Exception e) {
+                        nic.g("Unable to get message info for ".concat(cls.getName()), e);
+                        return null;
+                    }
+                }
+                te6.i("Unsupported message type: ".concat(cls.getName()));
+                return null;
+            default:
+                throw new IllegalStateException("This should never be called.");
         }
     }
 
-    public final defpackage.cpf a() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.bpf.a():cpf");
-    }
-
-    public final cpf b() {
-        boolean g = this.b.g();
-        cpf cpfVar = this.b;
-        if (!g) {
-            return cpfVar;
+    @Override
+    public final boolean zzc(Class cls) {
+        switch (this.a) {
+            case 0:
+                return dpf.class.isAssignableFrom(cls);
+            default:
+                return false;
         }
-        cpfVar.getClass();
-        xqf.c.a(cpfVar.getClass()).a(cpfVar);
-        cpfVar.d();
-        return this.b;
-    }
-
-    public final void c() {
-        if (!this.b.g()) {
-            cpf cpfVar = (cpf) this.a.h(4, null);
-            xqf.c.a(cpfVar.getClass()).c(cpfVar, this.b);
-            this.b = cpfVar;
-        }
-    }
-
-    public final Object clone() {
-        bpf bpfVar = (bpf) this.a.h(5, null);
-        bpfVar.b = b();
-        return bpfVar;
     }
 }

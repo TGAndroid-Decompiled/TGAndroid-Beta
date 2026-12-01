@@ -3,7 +3,7 @@ package defpackage;
 import android.graphics.Bitmap;
 import android.graphics.drawable.BitmapDrawable;
 import org.telegram.messenger.MediaController;
-public final class g10 implements lhc {
+public final class g10 implements ohc {
     public final byte a;
     public final s20 b;
 

@@ -1,34 +1,34 @@
 package defpackage;
 
-import j$.util.Objects;
-import java.util.Set;
-public final class fcd implements qg0 {
-    public final t25 a;
-    public final go b;
-    public xl5 c;
-    public Set d;
-    public boolean e;
-    public final d35 f;
+import java.util.Arrays;
+public final class fcd {
+    public final go a;
+    public final ga4 b;
 
-    public fcd(d35 d35Var, t25 t25Var, go goVar) {
-        Objects.requireNonNull(d35Var);
-        this.f = d35Var;
-        this.c = null;
-        this.d = null;
-        this.e = false;
-        this.a = t25Var;
-        this.b = goVar;
+    public fcd(go goVar, ga4 ga4Var) {
+        this.a = goVar;
+        this.b = ga4Var;
     }
 
-    @Override
-    public final void a(zt2 zt2Var) {
-        this.f.y.post(new dwd((Object) this, (Object) zt2Var, false, (byte) 12));
-    }
-
-    public final void b(zt2 zt2Var) {
-        dcd dcdVar = (dcd) this.f.s.get(this.b);
-        if (dcdVar != null) {
-            dcdVar.k(zt2Var);
+    public final boolean equals(Object obj) {
+        if (obj instanceof fcd) {
+            fcd fcdVar = (fcd) obj;
+            if (s0f.a(this.a, fcdVar.a) && s0f.a(this.b, fcdVar.b)) {
+                return true;
+            }
+            return false;
         }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b});
+    }
+
+    public final String toString() {
+        zo4 zo4Var = new zo4(this);
+        zo4Var.a(this.a, "key");
+        zo4Var.a(this.b, "feature");
+        return zo4Var.toString();
     }
 }

@@ -37,11 +37,11 @@ public final class kd7 implements Runnable {
         ta2 ta2Var = (ta2) this.c;
         va2 va2Var = ta2Var.a;
         AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, va2Var.o2, va2Var.getContext());
-        String M0 = ve6.M0(2131743319, null);
+        String M0 = ue6.M0(2131743317, null);
         hd hdVar = alertDialog$Builder.a;
         hdVar.S = M0;
-        hdVar.U = ve6.M0(2131743320, null);
-        alertDialog$Builder.j(ve6.M0(2131747550, null), new ah(ta2Var, (TLRPC.TL_username) this.d, this.b, (byte) 6));
+        hdVar.U = ue6.M0(2131743318, null);
+        alertDialog$Builder.j(ue6.M0(2131747548, null), new ah(ta2Var, (TLRPC.TL_username) this.d, this.b, (byte) 6));
         alertDialog$Builder.o();
     }
 
@@ -73,7 +73,7 @@ public final class kd7 implements Runnable {
             }
             TLRPC.Dialog dialog = (TLRPC.Dialog) arrayList.get(i2);
             if (dialog != null) {
-                ot7 notificationsController = yk3Var.getNotificationsController();
+                pt7 notificationsController = yk3Var.getNotificationsController();
                 long j = dialog.id;
                 if (z) {
                     i = 3;
@@ -88,9 +88,9 @@ public final class kd7 implements Runnable {
         o21 o21Var = new o21(yk3Var.getParentActivity(), null);
         TextView textView = o21Var.b;
         if (z) {
-            G = ve6.G(i3, "NotificationsMutedHintChats", new Object[0]);
+            G = ue6.G(i3, "NotificationsMutedHintChats", new Object[0]);
         } else {
-            G = ve6.G(i3, "NotificationsUnmutedHintChats", new Object[0]);
+            G = ue6.G(i3, "NotificationsUnmutedHintChats", new Object[0]);
         }
         textView.setText(G);
         if (z) {
@@ -106,46 +106,46 @@ public final class kd7 implements Runnable {
     }
 
     private final void f() {
-        lf4 lf4Var;
-        vd4 vd4Var = (vd4) this.c;
+        kf4 kf4Var;
+        ud4 ud4Var = (ud4) this.c;
         boolean z = this.b;
         String str = (String) this.d;
         if (!z) {
-            lf4Var = (lf4) vd4Var.h.get(str);
+            kf4Var = (kf4) ud4Var.h.get(str);
         } else {
-            lf4Var = (lf4) vd4Var.n.get(str);
+            kf4Var = (kf4) ud4Var.n.get(str);
         }
-        vd4Var.y.remove(str);
-        if (lf4Var != null) {
-            vd4Var.n.remove(str);
-            vd4Var.e.remove(lf4Var);
-            vd4Var.f.remove(lf4Var);
-            if (lf4Var.m != 3) {
-                lf4Var.m = (byte) 2;
-                Utilities.d.c(new hf4(lf4Var, (byte) 1));
-                String str2 = lf4Var.l;
+        ud4Var.y.remove(str);
+        if (kf4Var != null) {
+            ud4Var.n.remove(str);
+            ud4Var.e.remove(kf4Var);
+            ud4Var.f.remove(kf4Var);
+            if (kf4Var.m != 3) {
+                kf4Var.m = (byte) 2;
+                Utilities.d.c(new gf4(kf4Var, (byte) 1));
+                String str2 = kf4Var.l;
                 if (str2 == null) {
                     Set set = d70.a;
                 } else {
                     d70.a.remove(str2);
                 }
-                lf4Var.o.a();
-                lf4Var.b();
+                kf4Var.o.a();
+                kf4Var.b();
             }
         }
     }
 
     private final void g() {
-        ((pp4) this.c).U0((mp4) this.d, !this.b);
+        ((op4) this.c).U0((lp4) this.d, !this.b);
     }
 
     private final void h() {
-        yv4 yv4Var = (yv4) this.c;
+        xv4 xv4Var = (xv4) this.c;
         TLObject tLObject = (TLObject) this.d;
-        ArrayList arrayList = yv4Var.c;
+        ArrayList arrayList = xv4Var.c;
         if (tLObject instanceof TLRPC.messages_BotResults) {
             TLRPC.messages_BotResults messages_botresults = (TLRPC.messages_BotResults) tLObject;
-            yv4Var.h = messages_botresults.next_offset;
+            xv4Var.h = messages_botresults.next_offset;
             if (this.b) {
                 arrayList.clear();
             }
@@ -163,61 +163,61 @@ public final class kd7 implements Runnable {
                     }
                 }
             }
-            yv4Var.d = false;
-            yv4Var.F(false);
-            yv4Var.f();
+            xv4Var.d = false;
+            xv4Var.F(false);
+            xv4Var.f();
         }
     }
 
     private final void i() {
-        o65 o65Var = (o65) this.c;
+        n65 n65Var = (n65) this.c;
         u02 u02Var = (u02) this.d;
         boolean z = this.b;
-        if (!o65Var.b) {
+        if (!n65Var.b) {
             try {
-                if (u02Var.b == ((j65) u02Var.c).l()) {
-                    zte.b = o65Var;
+                if (u02Var.b == ((i65) u02Var.c).l()) {
+                    aue.b = n65Var;
                     LaunchActivity launchActivity = LaunchActivity.H1;
                     if (launchActivity != null && !launchActivity.isFinishing() && !launchActivity.isDestroyed() && !launchActivity.u().P()) {
-                        o65Var.e = launchActivity;
+                        n65Var.e = launchActivity;
                         try {
                             if (z) {
-                                o65Var.a();
+                                n65Var.a();
                             } else if (Build.VERSION.SDK_INT >= 30) {
-                                o65Var.d();
+                                n65Var.d();
                             } else {
-                                o65Var.b();
+                                n65Var.b();
                             }
                             return;
                         } catch (Exception e) {
-                            ae4.g(e, true);
-                            o65Var.a();
+                            zd4.g(e, true);
+                            n65Var.a();
                             return;
                         }
                     }
-                    o65Var.c("AUTH_UNAVAILABLE");
+                    n65Var.c("AUTH_UNAVAILABLE");
                     return;
                 }
-                o65Var.c("STORAGE_CANCELED");
+                n65Var.c("STORAGE_CANCELED");
             } catch (Exception e2) {
-                ae4.g(e2, true);
-                o65Var.c("AUTH_UNAVAILABLE");
+                zd4.g(e2, true);
+                n65Var.c("AUTH_UNAVAILABLE");
             }
         }
     }
 
     private final void j() {
-        ld5 ld5Var = (ld5) this.c;
-        ld5 ld5Var2 = (ld5) this.d;
+        kd5 kd5Var = (kd5) this.c;
+        kd5 kd5Var2 = (kd5) this.d;
         if (this.b) {
-            ld5Var.y.removeView(ld5Var2);
+            kd5Var.y.removeView(kd5Var2);
         }
-        ld5Var2.setVisibility(8);
-        ld5Var.A0 = null;
+        kd5Var2.setVisibility(8);
+        kd5Var.A0 = null;
     }
 
     private final void k() {
-        iq5 iq5Var = (iq5) this.c;
+        hq5 hq5Var = (hq5) this.c;
         ImageReceiver imageReceiver = (ImageReceiver) this.d;
         int i = 0;
         while (true) {
@@ -232,17 +232,17 @@ public final class kd7 implements Runnable {
                     int A = imageReceiver.A(i2);
                     if (A != 0) {
                         if (i == 0) {
-                            HashMap hashMap = iq5Var.l;
-                            SparseArray sparseArray = iq5Var.m;
+                            HashMap hashMap = hq5Var.l;
+                            SparseArray sparseArray = hq5Var.m;
                             String str = (String) sparseArray.get(A);
                             if (str != null) {
-                                gq5 gq5Var = (gq5) hashMap.get(str);
-                                if (gq5Var != null) {
-                                    ArrayList arrayList = gq5Var.c;
+                                fq5 fq5Var = (fq5) hashMap.get(str);
+                                if (fq5Var != null) {
+                                    ArrayList arrayList = fq5Var.c;
                                     int indexOf = arrayList.indexOf(imageReceiver);
                                     if (indexOf >= 0) {
                                         arrayList.remove(indexOf);
-                                        gq5Var.d.remove(indexOf);
+                                        fq5Var.d.remove(indexOf);
                                     }
                                     if (arrayList.isEmpty()) {
                                         hashMap.remove(str);
@@ -251,9 +251,9 @@ public final class kd7 implements Runnable {
                                 sparseArray.remove(A);
                             }
                         }
-                        wp5 wp5Var = (wp5) iq5Var.k.get(A);
-                        if (wp5Var != null) {
-                            wp5Var.b(imageReceiver);
+                        vp5 vp5Var = (vp5) hq5Var.k.get(A);
+                        if (vp5Var != null) {
+                            vp5Var.b(imageReceiver);
                         }
                     }
                     i++;
@@ -271,7 +271,7 @@ public final class kd7 implements Runnable {
         languageSelectActivity.getClass();
         ((hd) this.d).dismiss();
         if (!this.b) {
-            gl.e3(new m26(languageSelectActivity, (byte) 2), 10L);
+            gl.e3(new l26(languageSelectActivity, (byte) 2), 10L);
         }
     }
 
@@ -297,12 +297,12 @@ public final class kd7 implements Runnable {
         if (wh0Var != null) {
             ((ApplicationLoaderImpl) a.a).getClass();
             if (!zh0.e().j) {
-                if (this.b || wh0Var2 == null || (vja.R(wh0Var.b, wh0Var2.b) && wh0Var.a > wh0Var2.a)) {
+                if (this.b || wh0Var2 == null || (wja.R(wh0Var.b, wh0Var2.b) && wh0Var.a > wh0Var2.a)) {
                     ((ApplicationLoaderImpl) a.a).getClass();
                     try {
-                        new mfc(launchActivity, wh0Var).show();
+                        new ofc(launchActivity, wh0Var).show();
                     } catch (Exception e2) {
-                        ae4.g(e2, true);
+                        zd4.g(e2, true);
                     }
                 }
             }

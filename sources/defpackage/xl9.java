@@ -1,52 +1,32 @@
 package defpackage;
-
-import android.text.SpannableString;
-import android.text.TextUtils;
-import org.telegram.tgnet.tl.TL_iv;
 public final class xl9 implements Runnable {
     public final byte a;
-    public final dr9 b;
+    public final in9 b;
+    public final int c;
 
-    public xl9(dr9 dr9Var, byte b) {
+    public xl9(in9 in9Var, int i, byte b) {
         this.a = b;
-        this.b = dr9Var;
+        this.b = in9Var;
+        this.c = i;
     }
 
     @Override
     public final void run() {
-        switch (this.a) {
+        byte b = this.a;
+        int i = this.c;
+        in9 in9Var = this.b;
+        switch (b) {
             case 0:
-                this.b.w();
+                in9Var.k4(i);
+                return;
+            case 1:
+                in9Var.j4(i);
+                return;
+            case 2:
+                in9Var.l4(i);
                 return;
             default:
-                dr9 dr9Var = this.b;
-                dr9Var.H = null;
-                xk0 xk0Var = dr9Var.y;
-                if (xk0Var != null) {
-                    TL_iv.PageBlock pageBlock = xk0Var.b;
-                    if ((pageBlock instanceof TL_iv.pageBlockPreformatted) && !TextUtils.isEmpty(((TL_iv.pageBlockPreformatted) pageBlock).language)) {
-                        String obj = dr9Var.f.getText().toString();
-                        if (!obj.equals(dr9Var.I)) {
-                            xk0 xk0Var2 = dr9Var.y;
-                            String str = ((TL_iv.pageBlockPreformatted) xk0Var2.b).language;
-                            int i = dr9Var.J + 1;
-                            dr9Var.J = i;
-                            cq2 cq2Var = new cq2(dr9Var, i, xk0Var2, obj, (byte) 6);
-                            nr8 nr8Var = pl2.a;
-                            SpannableString spannableString = new SpannableString(obj);
-                            String b = nr8.b(str);
-                            if (!b.isEmpty() && spannableString.length() != 0) {
-                                pl2.a.d(spannableString.toString(), b, new r82(spannableString, cq2Var, (byte) 8));
-                                return;
-                            } else {
-                                gl.d3(new kb2(cq2Var, spannableString, (byte) 19));
-                                return;
-                            }
-                        }
-                        return;
-                    }
-                    return;
-                }
+                in9Var.scrollBy(0, i);
                 return;
         }
     }

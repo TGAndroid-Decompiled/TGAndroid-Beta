@@ -4,12 +4,12 @@ import android.content.Context;
 import android.view.MotionEvent;
 import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
 import org.telegram.ui.PhotoViewer;
-public final class f62 extends tb9 {
+public final class f62 extends ub9 {
     public final byte f3;
     public final ChatAttachAlertPhotoLayout g3;
 
-    public f62(ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout, Context context, ysb ysbVar, byte b) {
-        super(context, ysbVar);
+    public f62(ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout, Context context, atb atbVar, byte b) {
+        super(context, atbVar);
         this.f3 = b;
         this.g3 = chatAttachAlertPhotoLayout;
     }

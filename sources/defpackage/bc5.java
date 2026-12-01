@@ -2,7 +2,7 @@ package defpackage;
 
 import android.view.View;
 import org.telegram.ui.LaunchActivity;
-public final class bc5 extends af5 {
+public final class bc5 extends ze5 {
     public final ec5 h0;
 
     public bc5(ec5 ec5Var, LaunchActivity launchActivity) {
@@ -11,10 +11,10 @@ public final class bc5 extends af5 {
     }
 
     @Override
-    public final void d(af5 af5Var) {
+    public final void d(ze5 ze5Var) {
         jc5 jc5Var = this.h0.N;
         jc5 jc5Var2 = jc5.o5;
-        jc5Var.v1(af5Var);
+        jc5Var.v1(ze5Var);
     }
 
     @Override

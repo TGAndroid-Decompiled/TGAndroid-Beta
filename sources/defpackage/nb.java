@@ -1,7 +1,7 @@
 package defpackage;
 
 import org.telegram.tgnet.TLRPC;
-public final class nb implements shc {
+public final class nb implements vhc {
     public final byte a;
     public final bc b;
 
@@ -20,11 +20,11 @@ public final class nb implements shc {
                 return;
             case 1:
                 bcVar.b0.commission_permille = ((Integer) obj).intValue();
-                bcVar.K0();
+                bcVar.L0();
                 return;
             default:
                 bcVar.b0.duration_months = ((Integer) bcVar.d0.get(((Integer) obj).intValue())).intValue();
-                bcVar.K0();
+                bcVar.L0();
                 return;
         }
     }

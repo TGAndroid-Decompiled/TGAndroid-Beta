@@ -1,31 +1,36 @@
 package defpackage;
 
+import android.view.View;
 import android.view.WindowInsets;
-public final class a8d extends z7d {
-    public static final e8d s;
+public class a8d extends z7d {
+    public static final f8d r;
 
     static {
         WindowInsets windowInsets;
         windowInsets = WindowInsets.CONSUMED;
-        s = e8d.h(null, windowInsets);
+        r = f8d.h(null, windowInsets);
     }
 
-    public a8d(e8d e8dVar, WindowInsets windowInsets) {
-        super(e8dVar, windowInsets);
-    }
-
-    @Override
-    public lt5 f(int i) {
-        return lt5.c(this.c.getInsets(d8d.a(i)));
+    public a8d(f8d f8dVar, WindowInsets windowInsets) {
+        super(f8dVar, windowInsets);
     }
 
     @Override
-    public lt5 g(int i) {
-        return lt5.c(this.c.getInsetsIgnoringVisibility(d8d.a(i)));
+    public kt5 f(int i) {
+        return kt5.c(this.c.getInsets(d8d.a(i)));
+    }
+
+    @Override
+    public kt5 g(int i) {
+        return kt5.c(this.c.getInsetsIgnoringVisibility(d8d.a(i)));
     }
 
     @Override
     public boolean p(int i) {
         return this.c.isVisible(d8d.a(i));
+    }
+
+    @Override
+    public final void d(View view) {
     }
 }

@@ -9,7 +9,7 @@ public abstract class pj7 {
     public static final Pattern b = Pattern.compile("^mp4a\\.([a-zA-Z0-9]{2})(?:\\.([0-9]{1,2}))?$");
 
     public static boolean a(String str, String str2) {
-        c59 f;
+        e59 f;
         int a2;
         if (str == null) {
             return false;
@@ -177,7 +177,7 @@ public abstract class pj7 {
 
     public static String b(String str, String str2) {
         if (str != null && str2 != null) {
-            String[] e0 = jhc.e0(str);
+            String[] e0 = mhc.e0(str);
             StringBuilder sb = new StringBuilder();
             for (String str3 : e0) {
                 if (str2.equals(d(str3))) {
@@ -195,7 +195,7 @@ public abstract class pj7 {
     }
 
     public static int c(String str, String str2) {
-        c59 f;
+        e59 f;
         str.getClass();
         char c = 65535;
         switch (str.hashCode()) {
@@ -314,10 +314,10 @@ public abstract class pj7 {
     }
 
     public static String d(String str) {
-        c59 f;
+        e59 f;
         String str2 = null;
         if (str != null) {
-            String c = gxd.c(str.trim());
+            String c = hxd.c(str.trim());
             if (!c.startsWith("avc1") && !c.startsWith("avc3")) {
                 if (!c.startsWith("hev1") && !c.startsWith("hvc1")) {
                     if (!c.startsWith("vvc1") && !c.startsWith("vvi1")) {
@@ -379,7 +379,7 @@ public abstract class pj7 {
                                                             ArrayList arrayList = a;
                                                             if (arrayList.size() > 0) {
                                                                 arrayList.get(0).getClass();
-                                                                kic.d();
+                                                                nic.d();
                                                                 return null;
                                                             }
                                                         } else {
@@ -485,7 +485,7 @@ public abstract class pj7 {
         return "video/mp4v-es";
     }
 
-    public static c59 f(String str) {
+    public static e59 f(String str) {
         int i;
         Matcher matcher = b.matcher(str);
         if (matcher.matches()) {
@@ -499,7 +499,7 @@ public abstract class pj7 {
                 } else {
                     i = 0;
                 }
-                return new c59(parseInt, i, (byte) 2);
+                return new e59(parseInt, i, (byte) 2);
             } catch (NumberFormatException unused) {
                 return null;
             }
@@ -538,7 +538,7 @@ public abstract class pj7 {
                     return -1;
                 }
                 arrayList.get(0).getClass();
-                kic.d();
+                nic.d();
                 return 0;
             }
             return 5;
@@ -588,7 +588,7 @@ public abstract class pj7 {
         if (str == null) {
             return null;
         }
-        String c = gxd.c(str);
+        String c = hxd.c(str);
         c.getClass();
         char c2 = 65535;
         switch (c.hashCode()) {

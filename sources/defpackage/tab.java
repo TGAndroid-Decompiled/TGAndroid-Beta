@@ -1,33 +1,113 @@
 package defpackage;
-public final class tab implements Runnable {
-    public final byte a;
-    public final wab b;
 
-    public tab(wab wabVar, byte b) {
-        this.a = b;
-        this.b = wabVar;
+import java.util.ArrayList;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.tl.TL_stories;
+public final class tab {
+    public final int a;
+    public final long b;
+    public final boolean c;
+    public boolean d;
+    public boolean e;
+    public boolean f;
+    public final ArrayList g = new ArrayList();
+    public final ArrayList h = new ArrayList();
+    public boolean i;
+    public final ebb j;
+
+    public tab(int i, long j, ebb ebbVar) {
+        boolean z;
+        this.j = ebbVar;
+        this.a = i;
+        this.b = j;
+        if (j == dgc.h(i).e()) {
+            z = true;
+        } else {
+            z = false;
+        }
+        this.c = z;
+        d();
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        wab wabVar = this.b;
-        switch (b) {
-            case 0:
-                wabVar.u = false;
-                wabVar.w = true;
-                nr7.f(wabVar.c).k(330, wabVar, Boolean.FALSE);
+    public final boolean a() {
+        if ((this.c || this.j.h(this.b)) && this.f && this.h.size() < fg7.s1(this.a).l4.A.f()) {
+            return true;
+        }
+        return false;
+    }
+
+    public final yab b(int i) {
+        int i2 = 0;
+        while (true) {
+            ArrayList arrayList = this.h;
+            if (i2 < arrayList.size()) {
+                yab yabVar = (yab) arrayList.get(i2);
+                if (i == yabVar.a) {
+                    return yabVar;
+                }
+                i2++;
+            } else {
+                return null;
+            }
+        }
+    }
+
+    public final int c(int i) {
+        int i2 = 0;
+        while (true) {
+            ArrayList arrayList = this.h;
+            if (i2 < arrayList.size()) {
+                if (i == ((yab) arrayList.get(i2)).a) {
+                    return i2;
+                }
+                i2++;
+            } else {
+                return -1;
+            }
+        }
+    }
+
+    public final void d() {
+        if (!this.e && !this.f) {
+            this.e = true;
+            boolean z = this.d;
+            long j = this.b;
+            int i = this.a;
+            if (!z) {
+                vi7 a0 = vi7.a0(i);
+                a0.a.c(new ft6(a0, j, new mu8(this, (byte) 1), (byte) 15));
                 return;
-            case 1:
-                wabVar.z = false;
-                return;
-            case 2:
-                wabVar.k.clear();
-                wabVar.d(true);
-                return;
-            default:
-                nr7.f(wabVar.c).k(330, wabVar);
-                return;
+            }
+            TL_stories.TL_getAlbums tL_getAlbums = new TL_stories.TL_getAlbums();
+            tL_getAlbums.peer = fg7.s1(i).j1(j);
+            ConnectionsManager.getInstance(i).sendRequest(tL_getAlbums, new su9(this, (byte) 11));
+        }
+    }
+
+    public final void e() {
+        TL_stories.TL_reorderAlbums tL_reorderAlbums = new TL_stories.TL_reorderAlbums();
+        int i = this.a;
+        tL_reorderAlbums.peer = fg7.s1(i).j1(this.b);
+        tL_reorderAlbums.order = new ArrayList<>();
+        ArrayList arrayList = this.h;
+        int size = arrayList.size();
+        int i2 = 0;
+        while (i2 < size) {
+            Object obj = arrayList.get(i2);
+            i2++;
+            tL_reorderAlbums.order.add(Integer.valueOf(((yab) obj).a));
+        }
+        ConnectionsManager.getInstance(i).sendRequest(tL_reorderAlbums, null);
+    }
+
+    public final void f(boolean z) {
+        int i = this.a;
+        vi7 a0 = vi7.a0(i);
+        zp3 zp3Var = a0.a;
+        long j = this.b;
+        zp3Var.c(new di7(a0, j, this.h, (byte) 3));
+        if (z) {
+            or7.f(i).k(or7.k3, Long.valueOf(j), this);
         }
     }
 }

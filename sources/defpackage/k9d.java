@@ -1,215 +1,162 @@
 package defpackage;
 
-import j$.util.Objects;
-import java.util.Arrays;
-public abstract class k9d {
-    public static final int[] a = {1, 2, 2, 2, 2, 3, 3, 4, 4, 5, 6, 6, 6, 7, 8, 8};
-    public static final int[] b = {-1, 8000, 16000, 32000, -1, -1, 11025, 22050, 44100, -1, -1, 12000, 24000, 48000, -1, -1};
-    public static final int[] c = {64, 112, 128, 192, 224, 256, 384, 448, 512, 640, 768, 896, 1024, 1152, 1280, 1536, 1920, 2048, 2304, 2560, 2688, 2816, 2823, 2944, 3072, 3840, 4096, 6144, 7680};
-    public static final int[] d = {8000, 16000, 32000, 64000, 128000, 22050, 44100, 88200, 176400, 352800, 12000, 24000, 48000, 96000, 192000, 384000};
-    public static final int[] e = {5, 8, 10, 12};
-    public static final int[] f = {6, 9, 12, 15};
-    public static final int[] g = {2, 4, 6, 8};
-    public static final int[] h = {9, 11, 13, 16};
-    public static final int[] i = {5, 8, 10, 12};
+import android.animation.AnimatorSet;
+import android.animation.ObjectAnimator;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+public final class k9d extends View {
+    public int E;
+    public float F;
+    public boolean G;
+    public boolean H;
+    public float I;
+    public float J;
+    public float K;
+    public AnimatorSet L;
+    public j9d M;
+    public boolean N;
+    public final f20 O;
+    public final Drawable a;
+    public final Drawable b;
+    public final Drawable c;
+    public final Drawable d;
+    public final Drawable e;
+    public final Drawable f;
+    public int h;
+    public int n;
+    public int r;
+    public int s;
+    public int w;
+    public int x;
+    public int y;
 
-    public static int a(byte[] r7) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.k9d.a(byte[]):int");
+    public k9d(Context context) {
+        super(context);
+        this.N = true;
+        this.O = new f20(this);
+        this.a = context.getResources().getDrawable(2131232893);
+        this.b = context.getResources().getDrawable(2131232894);
+        this.c = context.getResources().getDrawable(2131232897);
+        this.d = context.getResources().getDrawable(2131232898);
+        this.e = context.getResources().getDrawable(2131232895);
+        this.f = context.getResources().getDrawable(2131232896);
     }
 
-    public static int b(int i2) {
-        if (i2 != 2147385345 && i2 != -25230976 && i2 != 536864768 && i2 != -14745368) {
-            if (i2 != 1683496997 && i2 != 622876772) {
-                if (i2 != 1078008818 && i2 != -233094848) {
-                    if (i2 != 1908687592 && i2 != -398277519) {
-                        return 0;
-                    }
-                    return 4;
-                }
-                return 3;
-            }
-            return 2;
-        }
-        return 1;
-    }
-
-    public static ne1 c(byte[] bArr) {
-        byte[] bArr2;
-        byte b2 = bArr[0];
-        if (b2 != Byte.MAX_VALUE && b2 != 100 && b2 != 64 && b2 != 113) {
-            byte[] copyOf = Arrays.copyOf(bArr, bArr.length);
-            byte b3 = copyOf[0];
-            if (b3 == -2 || b3 == -1 || b3 == 37 || b3 == -14 || b3 == -24) {
-                for (int i2 = 0; i2 < copyOf.length - 1; i2 += 2) {
-                    byte b4 = copyOf[i2];
-                    int i3 = i2 + 1;
-                    copyOf[i2] = copyOf[i3];
-                    copyOf[i3] = b4;
-                }
-            }
-            ne1 ne1Var = new ne1(copyOf.length, copyOf);
-            if (copyOf[0] == 31) {
-                ne1 ne1Var2 = new ne1(copyOf.length, copyOf);
-                while (ne1Var2.b() >= 16) {
-                    ne1Var2.n(2);
-                    int f2 = ne1Var2.f(14) & 16383;
-                    int min = Math.min(8 - ne1Var.d, 14);
-                    int i4 = ne1Var.d;
-                    int i5 = (8 - i4) - min;
-                    int i6 = (65280 >> i4) | ((1 << i5) - 1);
-                    byte[] bArr3 = ne1Var.b;
-                    int i7 = ne1Var.c;
-                    byte b5 = (byte) (bArr3[i7] & i6);
-                    bArr3[i7] = b5;
-                    int i8 = 14 - min;
-                    bArr3[i7] = (byte) (b5 | ((f2 >>> i8) << i5));
-                    int i9 = i7 + 1;
-                    while (true) {
-                        bArr2 = ne1Var.b;
-                        if (i8 > 8) {
-                            bArr2[i9] = (byte) (f2 >>> (i8 - 8));
-                            i8 -= 8;
-                            i9++;
-                        }
-                    }
-                    int i10 = 8 - i8;
-                    byte b6 = (byte) (bArr2[i9] & ((1 << i10) - 1));
-                    bArr2[i9] = b6;
-                    bArr2[i9] = (byte) (b6 | ((f2 & ((1 << i8) - 1)) << i10));
-                    ne1Var.n(14);
-                    ne1Var.a();
-                }
-            }
-            ne1Var.j(copyOf.length, copyOf);
-            return ne1Var;
-        }
-        return new ne1(bArr.length, bArr);
-    }
-
-    public static int d(int i2) {
-        int i3;
-        if ((i2 & 1) != 0) {
-            i3 = 1;
-        } else {
-            i3 = 0;
-        }
-        if ((i2 & 2) != 0) {
-            i3 += 2;
-        }
-        if ((i2 & 4) != 0) {
-            i3 += 2;
-        }
-        if ((i2 & 8) != 0) {
-            i3++;
-        }
-        if ((i2 & 16) != 0) {
-            i3++;
-        }
-        if ((i2 & 32) != 0) {
-            i3 += 2;
-        }
-        if ((i2 & 64) != 0) {
-            i3 += 2;
-        }
-        if ((i2 & 128) != 0) {
-            i3++;
-        }
-        if ((i2 & 256) != 0) {
-            i3++;
-        }
-        if ((i2 & 512) != 0) {
-            i3 += 2;
-        }
-        if ((i2 & 1024) != 0) {
-            i3 += 2;
-        }
-        if ((i2 & 2048) != 0) {
-            i3 += 2;
-        }
-        if ((i2 & 4096) != 0) {
-            i3++;
-        }
-        if ((i2 & 8192) != 0) {
-            i3 += 2;
-        }
-        if ((i2 & 16384) != 0) {
-            i3++;
-        }
-        if ((i2 & 32768) != 0) {
-            return i3 + 2;
-        }
-        return i3;
-    }
-
-    public static boolean e(String str) {
-        if (!Objects.equals(str, "audio/vnd.dts") && !Objects.equals(str, "audio/vnd.dts.hd")) {
+    public final boolean a(float f) {
+        if (f < 0.0f || f > 1.0f) {
             return false;
         }
+        AnimatorSet animatorSet = this.L;
+        if (animatorSet != null) {
+            animatorSet.cancel();
+        }
+        this.K = f;
+        AnimatorSet animatorSet2 = new AnimatorSet();
+        this.L = animatorSet2;
+        animatorSet2.playTogether(ObjectAnimator.ofFloat(this, this.O, f));
+        this.L.setDuration(180L);
+        this.L.addListener(new ixc(this, (byte) 5));
+        this.L.start();
         return true;
     }
 
-    public static defpackage.ht3 f(byte[] r27) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.k9d.f(byte[]):ht3");
+    public final void b(boolean r3, float r4) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.k9d.b(boolean, float):void");
     }
 
-    public static int g(ne1 ne1Var, int[] iArr) {
-        int i2 = 0;
-        for (int i3 = 0; i3 < 3 && ne1Var.e(); i3++) {
-            i2++;
+    public float getZoom() {
+        if (this.L != null) {
+            return this.K;
         }
-        int i4 = 0;
-        for (int i5 = 0; i5 < i2; i5++) {
-            i4 += 1 << iArr[i5];
-        }
-        return ne1Var.f(iArr[i2]) + i4;
+        return this.F;
     }
 
-    public static kq4 h(m94 m94Var, int i2, kq4 kq4Var) {
-        int i3;
-        m28 m28Var = new m28(i2);
-        if (m94Var.d(m28Var.a, 0, i2, true)) {
-            m94Var.k();
-            int i4 = m28Var.i();
-            if (b(i4) == 1) {
-                if (m28Var.a() >= 10) {
-                    byte[] bArr = new byte[10];
-                    m28Var.k(0, 10, bArr);
-                    int a2 = a(bArr);
-                    if (a2 > 0 && m28Var.c >= a2 + 4) {
-                        m28Var.N(a2);
-                        i4 = m28Var.i();
-                    }
-                }
-            }
-            if (b(i4) == 2 && m28Var.a() >= 7) {
-                int i5 = m28Var.b;
-                byte[] bArr2 = new byte[7];
-                m28Var.k(0, 7, bArr2);
-                m28Var.N(i5);
-                ne1 c2 = c(bArr2);
-                c2.n(42);
-                if (c2.e()) {
-                    i3 = 12;
-                } else {
-                    i3 = 8;
-                }
-                int f2 = c2.f(i3) + 1;
-                if (f2 > 0 && m28Var.a() >= f2) {
-                    byte[] bArr3 = new byte[f2];
-                    m28Var.k(0, f2, bArr3);
-                    String str = f(bArr3).a;
-                    if (str == null) {
-                        str = "audio/vnd.dts.hd";
-                    }
-                    if (Objects.equals(kq4Var.t, str)) {
-                        return kq4Var;
-                    }
-                    jq4 a3 = kq4Var.a();
-                    a3.s = pj7.n(str);
-                    return new kq4(a3);
-                }
-            }
+    @Override
+    public final void onDraw(Canvas canvas) {
+        boolean z;
+        Drawable drawable;
+        int measuredWidth = getMeasuredWidth() / 2;
+        int measuredHeight = getMeasuredHeight() / 2;
+        if (getMeasuredWidth() > getMeasuredHeight()) {
+            z = true;
+        } else {
+            z = false;
         }
-        return kq4Var;
+        if (z) {
+            this.h = gl.M(41.0f);
+            this.n = measuredHeight;
+            this.r = getMeasuredWidth() - gl.M(41.0f);
+            this.s = measuredHeight;
+            this.w = gl.M(18.0f) + this.h;
+            this.x = measuredHeight;
+            this.y = this.r - gl.M(18.0f);
+            this.E = measuredHeight;
+        } else {
+            this.h = measuredWidth;
+            this.n = gl.M(41.0f);
+            this.r = measuredWidth;
+            this.s = getMeasuredHeight() - gl.M(41.0f);
+            this.w = measuredWidth;
+            this.x = gl.M(18.0f) + this.n;
+            this.y = measuredWidth;
+            this.E = this.s - gl.M(18.0f);
+        }
+        int M = this.h - gl.M(7.0f);
+        int M2 = this.n - gl.M(7.0f);
+        int M3 = gl.M(7.0f) + this.h;
+        int M4 = gl.M(7.0f) + this.n;
+        Drawable drawable2 = this.a;
+        drawable2.setBounds(M, M2, M3, M4);
+        drawable2.draw(canvas);
+        int M5 = this.r - gl.M(7.0f);
+        int M6 = this.s - gl.M(7.0f);
+        int M7 = gl.M(7.0f) + this.r;
+        int M8 = gl.M(7.0f) + this.s;
+        Drawable drawable3 = this.b;
+        drawable3.setBounds(M5, M6, M7, M8);
+        drawable3.draw(canvas);
+        int i = this.y;
+        int i2 = this.w;
+        int i3 = this.E;
+        int i4 = this.x;
+        float f = this.F;
+        int i5 = (int) (((i - i2) * f) + i2);
+        int i6 = (int) (((i3 - i4) * f) + i4);
+        Drawable drawable4 = this.c;
+        Drawable drawable5 = this.d;
+        if (z) {
+            drawable4.setBounds(i2, i4 - gl.M(3.0f), this.y, gl.M(3.0f) + this.x);
+            drawable5.setBounds(this.w, this.x - gl.M(3.0f), i5, gl.M(3.0f) + this.x);
+        } else {
+            drawable4.setBounds(i4, 0, i3, gl.M(6.0f));
+            drawable5.setBounds(this.x, 0, i6, gl.M(6.0f));
+            canvas.save();
+            canvas.rotate(90.0f);
+            canvas.translate(0.0f, (-this.w) - gl.M(3.0f));
+        }
+        drawable4.draw(canvas);
+        drawable5.draw(canvas);
+        if (!z) {
+            canvas.restore();
+        }
+        if (this.H) {
+            drawable = this.f;
+        } else {
+            drawable = this.e;
+        }
+        int intrinsicWidth = drawable.getIntrinsicWidth() / 2;
+        drawable.setBounds(i5 - intrinsicWidth, i6 - intrinsicWidth, i5 + intrinsicWidth, i6 + intrinsicWidth);
+        drawable.draw(canvas);
+    }
+
+    @Override
+    public final boolean onTouchEvent(android.view.MotionEvent r14) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.k9d.onTouchEvent(android.view.MotionEvent):boolean");
+    }
+
+    public void setDelegate(j9d j9dVar) {
+        this.M = j9dVar;
     }
 }

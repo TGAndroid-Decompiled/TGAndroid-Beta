@@ -1,23 +1,29 @@
 package defpackage;
+public final class ge9 extends as5 {
+    public final transient sr5 d;
+    public final transient he9 e;
 
-import j$.util.Objects;
-public final class ge9 extends pr5 {
-    public final transient Object[] c;
-    public final transient boolean d;
-    public final transient int e;
-
-    public ge9(int i, int i2, Object[] objArr) {
-        this.c = objArr;
-        this.d = i;
-        this.e = i2;
+    public ge9(sr5 sr5Var, he9 he9Var) {
+        this.d = sr5Var;
+        this.e = he9Var;
     }
 
     @Override
-    public final Object get(int i) {
-        x1f.j(i, this.e);
-        Object obj = this.c[(i << 1) + (this.d ? 1 : 0)];
-        Objects.requireNonNull(obj);
-        return obj;
+    public final boolean contains(Object obj) {
+        if (this.d.get(obj) != null) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final or5 h() {
+        return this.e;
+    }
+
+    @Override
+    public final int i(int i, Object[] objArr) {
+        return this.e.i(i, objArr);
     }
 
     @Override
@@ -26,7 +32,12 @@ public final class ge9 extends pr5 {
     }
 
     @Override
+    public final afc iterator() {
+        return this.e.listIterator(0);
+    }
+
+    @Override
     public final int size() {
-        return this.e;
+        return this.d.size();
     }
 }

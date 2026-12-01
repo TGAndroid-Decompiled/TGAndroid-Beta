@@ -12,16 +12,16 @@ public final class eo2 {
     public static final String l;
     public static final String m;
     public static final String n;
-    public final eea a;
+    public final fea a;
     public final int b;
     public final int c;
     public final Bundle d;
-    public final lr5 e;
+    public final kr5 e;
     public final boolean f;
     public final Object g;
 
     static {
-        String str = jhc.a;
+        String str = mhc.a;
         h = "0";
         i = "1";
         j = "2";
@@ -31,13 +31,13 @@ public final class eo2 {
         n = "9";
     }
 
-    public eo2(eea eeaVar, int i2, int i3, Bundle bundle, boolean z, lr5 lr5Var, Object obj) {
-        this.a = eeaVar;
+    public eo2(fea feaVar, int i2, int i3, Bundle bundle, boolean z, kr5 kr5Var, Object obj) {
+        this.a = feaVar;
         this.b = i2;
         this.c = i3;
         this.d = new Bundle(bundle);
         this.f = z;
-        this.e = lr5Var;
+        this.e = kr5Var;
         this.g = obj;
     }
 
@@ -50,20 +50,20 @@ public final class eo2 {
         return false;
     }
 
-    public static eo2 c(eea eeaVar) {
+    public static eo2 c(fea feaVar) {
         int i2;
-        String str = eeaVar.b;
-        Bundle bundle = eeaVar.c;
+        String str = feaVar.b;
+        Bundle bundle = feaVar.c;
         boolean z = true;
         int i3 = 0;
         if (str.startsWith("androidx.media3.session.PLAYER_COMMAND_")) {
             int parseInt = Integer.parseInt(str.substring(39));
             Object g = g(h(parseInt), bundle);
             do2 do2Var = new do2();
-            if (((eea) do2Var.d) != null) {
+            if (((fea) do2Var.d) != null) {
                 z = false;
             }
-            x1f.e("sessionCommand is already set. Only one of sessionCommand and playerCommand should be set.", z);
+            y1f.e("sessionCommand is already set. Only one of sessionCommand and playerCommand should be set.", z);
             do2Var.a = parseInt;
             do2Var.g = k(h(parseInt), g);
             return do2Var.a();
@@ -76,35 +76,35 @@ public final class eo2 {
         }
         Object g2 = g(i2, bundle);
         do2 do2Var2 = new do2();
-        eea eeaVar2 = new eea(parseInt2);
+        fea feaVar2 = new fea(parseInt2);
         if (do2Var2.a != -1) {
             z = false;
         }
-        x1f.e("playerCommands is already set. Only one of sessionCommand and playerCommand should be set.", z);
-        do2Var2.d = eeaVar2;
-        if (eeaVar2.a == 40010) {
+        y1f.e("playerCommands is already set. Only one of sessionCommand and playerCommand should be set.", z);
+        do2Var2.d = feaVar2;
+        if (feaVar2.a == 40010) {
             i3 = 5;
         }
         do2Var2.g = k(i3, g2);
         return do2Var2.a();
     }
 
-    public static ce9 f(List list) {
+    public static de9 f(List list) {
         int b;
         if (list.isEmpty()) {
-            nr5 nr5Var = pr5.b;
-            return ce9.e;
+            mr5 mr5Var = or5.b;
+            return de9.e;
         }
         int i2 = -1;
         int i3 = -1;
         for (int i4 = 0; i4 < list.size(); i4++) {
             eo2 eo2Var = (eo2) list.get(i4);
             boolean z = eo2Var.f;
-            lr5 lr5Var = eo2Var.e;
+            kr5 kr5Var = eo2Var.e;
             if (z && eo2Var.a()) {
                 int i5 = 0;
                 while (true) {
-                    if (i5 < lr5Var.b && (b = lr5Var.b(i5)) != 6) {
+                    if (i5 < kr5Var.b && (b = kr5Var.b(i5)) != 6) {
                         if (i2 == -1 && b == 2) {
                             i2 = i4;
                             break;
@@ -118,7 +118,7 @@ public final class eo2 {
                 }
             }
         }
-        mr5 p = pr5.p();
+        lr5 p = or5.p();
         if (i2 != -1) {
             p.c(((eo2) list.get(i2)).d(2));
         }
@@ -150,19 +150,19 @@ public final class eo2 {
             case 5:
                 Bundle bundle2 = bundle.getBundle("androidx.media3.session.CUSTOM_COMMAND_PARAMETER");
                 bundle2.getClass();
-                return i79.a(bundle2);
+                return k79.a(bundle2);
             case 6:
                 Bundle bundle3 = bundle.getBundle("androidx.media3.session.CUSTOM_COMMAND_PARAMETER");
                 bundle3.getClass();
-                return jw6.a(10, bundle3);
+                return iw6.a(10, bundle3);
             case 7:
                 Bundle bundle4 = bundle.getBundle("androidx.media3.session.CUSTOM_COMMAND_PARAMETER");
                 bundle4.getClass();
-                return rw6.b(10, bundle4);
+                return qw6.b(10, bundle4);
             case 8:
                 Bundle bundle5 = bundle.getBundle("androidx.media3.session.CUSTOM_COMMAND_PARAMETER");
                 bundle5.getClass();
-                return f7c.b(bundle5);
+                return h7c.b(bundle5);
             default:
                 return null;
         }
@@ -218,31 +218,31 @@ public final class eo2 {
                 if (obj instanceof Integer) {
                     obj = Long.valueOf(((Integer) obj).longValue());
                 }
-                x1f.e("Parameter has incorrect type.", obj instanceof Long);
+                y1f.e("Parameter has incorrect type.", obj instanceof Long);
                 return obj;
             case 2:
-                x1f.e("Parameter has incorrect type.", obj instanceof Integer);
+                y1f.e("Parameter has incorrect type.", obj instanceof Integer);
                 return obj;
             case 3:
-                x1f.e("Parameter has incorrect type.", obj instanceof Boolean);
+                y1f.e("Parameter has incorrect type.", obj instanceof Boolean);
                 return obj;
             case 4:
                 if (obj instanceof Double) {
                     obj = Float.valueOf(((Double) obj).floatValue());
                 }
-                x1f.e("Parameter has incorrect type.", obj instanceof Float);
+                y1f.e("Parameter has incorrect type.", obj instanceof Float);
                 return obj;
             case 5:
-                x1f.e("Parameter has incorrect type.", obj instanceof i79);
+                y1f.e("Parameter has incorrect type.", obj instanceof k79);
                 return obj;
             case 6:
-                x1f.e("Parameter has incorrect type.", obj instanceof jw6);
+                y1f.e("Parameter has incorrect type.", obj instanceof iw6);
                 return obj;
             case 7:
-                x1f.e("Parameter has incorrect type.", obj instanceof rw6);
+                y1f.e("Parameter has incorrect type.", obj instanceof qw6);
                 return obj;
             case 8:
-                x1f.e("Parameter has incorrect type.", obj instanceof f7c);
+                y1f.e("Parameter has incorrect type.", obj instanceof h7c);
                 return obj;
             default:
                 return null;
@@ -251,9 +251,9 @@ public final class eo2 {
 
     public final boolean a() {
         Object obj = this.g;
-        eea eeaVar = this.a;
-        if (eeaVar != null) {
-            int i2 = eeaVar.a;
+        fea feaVar = this.a;
+        if (feaVar != null) {
+            int i2 = feaVar.a;
             if (i2 == 0) {
                 return true;
             }
@@ -300,28 +300,28 @@ public final class eo2 {
     public final eo2 d(int i2) {
         String str;
         Bundle bundle = this.d;
-        eea eeaVar = this.a;
-        if (eeaVar != null && eeaVar.a == 0) {
-            lr5 lr5Var = new lr5(new int[]{i2}, 1);
-            if (this.e.equals(lr5Var)) {
+        fea feaVar = this.a;
+        if (feaVar != null && feaVar.a == 0) {
+            kr5 kr5Var = new kr5(new int[]{i2}, 1);
+            if (this.e.equals(kr5Var)) {
                 return this;
             }
-            return new eo2(this.a, this.b, this.c, new Bundle(bundle), this.f, lr5Var, this.g);
+            return new eo2(this.a, this.b, this.c, new Bundle(bundle), this.f, kr5Var, this.g);
         }
         Bundle bundle2 = Bundle.EMPTY;
         if (this.g != null) {
             bundle2 = new Bundle();
             l("androidx.media3.session.CUSTOM_COMMAND_PARAMETER", 10, bundle2);
         }
-        if (eeaVar != null) {
-            str = "androidx.media3.session.SESSION_COMMAND_" + eeaVar.a;
+        if (feaVar != null) {
+            str = "androidx.media3.session.SESSION_COMMAND_" + feaVar.a;
         } else {
             str = "androidx.media3.session.PLAYER_COMMAND_" + this.b;
         }
-        return new eo2(new eea(str, bundle2), -1, this.c, bundle, this.f, new lr5(new int[]{i2}, 1), null);
+        return new eo2(new fea(str, bundle2), -1, this.c, bundle, this.f, new kr5(new int[]{i2}, 1), null);
     }
 
-    public final void e(rk8 rk8Var) {
+    public final void e(tk8 tk8Var) {
         if (this.f) {
             Object obj = this.g;
             int i2 = this.b;
@@ -332,68 +332,68 @@ public final class eo2 {
                             switch (i2) {
                                 case 1:
                                     if (obj != null) {
-                                        rk8Var.V(((Boolean) obj).booleanValue());
+                                        tk8Var.V(((Boolean) obj).booleanValue());
                                         return;
                                     } else {
-                                        rk8Var.V(!rk8Var.s());
+                                        tk8Var.V(!tk8Var.s());
                                         return;
                                     }
                                 case 2:
-                                    rk8Var.a();
+                                    tk8Var.a();
                                     return;
                                 case 3:
-                                    rk8Var.stop();
+                                    tk8Var.stop();
                                     return;
                                 case 4:
-                                    rk8Var.E();
+                                    tk8Var.E();
                                     return;
                                 case 5:
                                     if (obj != null) {
-                                        rk8Var.d(((Long) obj).longValue());
+                                        tk8Var.d(((Long) obj).longValue());
                                         return;
                                     }
                                     return;
                                 case 6:
-                                    rk8Var.C();
+                                    tk8Var.C();
                                     return;
                                 case 7:
-                                    rk8Var.S();
+                                    tk8Var.S();
                                     return;
                                 case 8:
-                                    rk8Var.d0();
+                                    tk8Var.d0();
                                     return;
                                 case 9:
-                                    rk8Var.J0();
+                                    tk8Var.J0();
                                     return;
                                 case 10:
                                     if (obj != null) {
-                                        rk8Var.W(((Integer) obj).intValue());
+                                        tk8Var.W(((Integer) obj).intValue());
                                         return;
                                     }
                                     return;
                                 case 11:
-                                    rk8Var.L0();
+                                    tk8Var.L0();
                                     return;
                                 case 12:
-                                    rk8Var.K0();
+                                    tk8Var.K0();
                                     return;
                                 case 13:
                                     if (obj != null) {
-                                        rk8Var.e(((Float) obj).floatValue());
+                                        tk8Var.e(((Float) obj).floatValue());
                                         return;
                                     }
                                     return;
                                 case 14:
                                     if (obj != null) {
-                                        rk8Var.v(((Boolean) obj).booleanValue());
+                                        tk8Var.v(((Boolean) obj).booleanValue());
                                         return;
                                     } else {
-                                        rk8Var.v(!rk8Var.F0());
+                                        tk8Var.v(!tk8Var.F0());
                                         return;
                                     }
                                 case 15:
                                     if (obj != null) {
-                                        rk8Var.n0(((Integer) obj).intValue());
+                                        tk8Var.n0(((Integer) obj).intValue());
                                         return;
                                     }
                                     return;
@@ -401,20 +401,20 @@ public final class eo2 {
                                     return;
                             }
                         } else if (obj != null) {
-                            rk8Var.q0((jw6) obj);
+                            tk8Var.q0((iw6) obj);
                         }
                     } else if (obj != null) {
-                        rk8Var.M((f7c) obj);
+                        tk8Var.M((h7c) obj);
                     }
                 } else if (obj != null) {
-                    rk8Var.R(((Float) obj).floatValue());
-                } else if (rk8Var.D() == 0.0f) {
-                    rk8Var.a0();
+                    tk8Var.R(((Float) obj).floatValue());
+                } else if (tk8Var.D() == 0.0f) {
+                    tk8Var.a0();
                 } else {
-                    rk8Var.C0();
+                    tk8Var.C0();
                 }
             } else if (obj != null) {
-                rk8Var.j0((rw6) obj);
+                tk8Var.j0((qw6) obj);
             }
         }
     }
@@ -439,9 +439,9 @@ public final class eo2 {
 
     public final Bundle j(int i2) {
         Bundle bundle = new Bundle();
-        eea eeaVar = this.a;
-        if (eeaVar != null) {
-            bundle.putBundle(h, eeaVar.a());
+        fea feaVar = this.a;
+        if (feaVar != null) {
+            bundle.putBundle(h, feaVar.a());
         }
         int i3 = this.b;
         if (i3 != -1) {
@@ -459,9 +459,9 @@ public final class eo2 {
         if (!z) {
             bundle.putBoolean(l, z);
         }
-        lr5 lr5Var = this.e;
-        if (lr5Var.b != 1 || lr5Var.b(0) != 6) {
-            bundle.putIntArray(m, Arrays.copyOfRange(lr5Var.a, 0, lr5Var.b));
+        kr5 kr5Var = this.e;
+        if (kr5Var.b != 1 || kr5Var.b(0) != 6) {
+            bundle.putIntArray(m, Arrays.copyOfRange(kr5Var.a, 0, kr5Var.b));
         }
         if (this.g != null) {
             l(n, i2, bundle);
@@ -471,9 +471,9 @@ public final class eo2 {
 
     public final void l(String str, int i2, Bundle bundle) {
         int h2;
-        eea eeaVar = this.a;
-        if (eeaVar != null) {
-            if (eeaVar.a == 40010) {
+        fea feaVar = this.a;
+        if (feaVar != null) {
+            if (feaVar.a == 40010) {
                 h2 = 5;
             } else {
                 h2 = 0;
@@ -496,16 +496,16 @@ public final class eo2 {
                 bundle.putFloat(str, ((Float) obj).floatValue());
                 return;
             case 5:
-                bundle.putBundle(str, ((i79) obj).c());
+                bundle.putBundle(str, ((k79) obj).c());
                 return;
             case 6:
-                bundle.putBundle(str, ((jw6) obj).b(i2, false));
+                bundle.putBundle(str, ((iw6) obj).b(i2, false));
                 return;
             case 7:
-                bundle.putBundle(str, ((rw6) obj).c(i2));
+                bundle.putBundle(str, ((qw6) obj).c(i2));
                 return;
             case 8:
-                bundle.putBundle(str, ((f7c) obj).c());
+                bundle.putBundle(str, ((h7c) obj).c());
                 return;
             default:
                 return;

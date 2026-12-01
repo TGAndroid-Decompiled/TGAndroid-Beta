@@ -1,31 +1,26 @@
 package defpackage;
 
-import org.telegram.tgnet.tl.TL_feed;
-public final class mp7 implements Runnable {
+import android.animation.ValueAnimator;
+public final class mp7 implements ValueAnimator.AnimatorUpdateListener {
     public final byte a;
-    public final gq7 b;
-    public final dq7 c;
+    public final hq7 b;
 
-    public mp7(gq7 gq7Var, dq7 dq7Var, byte b) {
+    public mp7(hq7 hq7Var, byte b) {
         this.a = b;
-        this.b = gq7Var;
-        this.c = dq7Var;
+        this.b = hq7Var;
     }
 
     @Override
-    public final void run() {
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        dq7 dq7Var = this.c;
-        gq7 gq7Var = this.b;
+        hq7 hq7Var = this.b;
         switch (b) {
             case 0:
-                gq7Var.L0(dq7Var);
+                hq7Var.E = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                hq7Var.v1();
                 return;
             default:
-                dq7Var.u = null;
-                TL_feed.TL_feed_readFeed tL_feed_readFeed = new TL_feed.TL_feed_readFeed();
-                tL_feed_readFeed.max_position = dq7Var.t;
-                gq7Var.getConnectionsManager().sendRequest(tL_feed_readFeed, new lp7(gq7Var, (byte) 1));
+                hq7Var.O0();
                 return;
         }
     }

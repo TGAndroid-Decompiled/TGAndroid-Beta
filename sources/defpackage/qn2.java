@@ -51,7 +51,7 @@ public final class qn2 extends View {
     public final void b(float f) {
         int argb;
         float M = gl.M(6.0f);
-        float a = aze.a(((f - M) + (gl.M(13.0f) - (this.b.getStrokeWidth() / 2.0f))) / (getWidth() - (M * 2.0f)), 0.0f, 1.0f);
+        float a = bze.a(((f - M) + (gl.M(13.0f) - (this.b.getStrokeWidth() / 2.0f))) / (getWidth() - (M * 2.0f)), 0.0f, 1.0f);
         byte b = this.c;
         vn2 vn2Var = this.e;
         if (b != 1) {
@@ -95,7 +95,7 @@ public final class qn2 extends View {
         float strokeWidth = M2 - (paint.getStrokeWidth() / 2.0f);
         float max = Math.max(M + strokeWidth, (((getWidth() - (2.0f * M)) * f) + M) - strokeWidth);
         canvas.drawCircle(max, height, M2, paint);
-        nz7.G1(max, height, strokeWidth, this.d, canvas);
+        oz7.G1(max, height, strokeWidth, this.d, canvas);
     }
 
     @Override

@@ -1,92 +1,199 @@
 package defpackage;
 
+import android.animation.ValueAnimator;
 import android.content.Context;
+import android.graphics.Canvas;
 import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
 import android.graphics.RectF;
-import android.graphics.drawable.ColorDrawable;
-import android.graphics.drawable.Drawable;
-public final class va8 {
-    public final Paint a;
-    public final Paint b;
-    public final Paint c;
-    public final Drawable d;
-    public final Drawable e;
-    public final ColorDrawable f;
-    public final dp g = new dp((byte) 1);
-    public final RectF h = new RectF();
-    public final RectF i = new RectF();
-    public final RectF j = new RectF();
-    public final RectF k = new RectF();
-    public final Paint l = new Paint();
-    public final Drawable m;
-    public final Drawable n;
-    public final Drawable o;
-    public final Drawable p;
-    public final Drawable q;
-    public final Drawable r;
-    public final Drawable s;
-    public final r69 t;
-    public final r69 u;
+import android.text.TextUtils;
+import android.view.MotionEvent;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.messenger.Utilities;
+public final class va8 extends FrameLayout {
+    public final wb0 a;
+    public final pf0 b;
+    public final TextView[] c;
+    public y69 d;
+    public final xa8 e;
+    public Paint f;
+    public float h;
+    public boolean n;
+    public boolean r;
+    public ValueAnimator s;
 
-    public va8(Context context) {
-        this.m = context.getDrawable(2131231764);
-        this.o = context.getDrawable(2131231750);
-        this.n = context.getDrawable(2131231761);
-        Drawable drawable = context.getDrawable(2131231751);
-        this.p = drawable;
-        drawable.setColorFilter(new PorterDuffColorFilter(-53704, PorterDuff.Mode.MULTIPLY));
-        this.q = context.getDrawable(2131231756);
-        this.r = context.getDrawable(2131231903);
-        this.s = context.getDrawable(2131232116);
-        this.u = new r69(2131624089, gl.M(28.0f), gl.M(28.0f), true, null);
-        r69 r69Var = new r69(2131624089, gl.M(28.0f), gl.M(28.0f), true, null);
-        this.t = r69Var;
-        r69Var.I(20, false, true);
-        r69Var.stop();
-        Paint paint = new Paint(1);
-        this.a = paint;
-        paint.setColor(1442840575);
-        Paint paint2 = new Paint(1);
-        this.b = paint2;
-        paint2.setColor(-1);
-        int o = yn2.o(-16777216, 102);
-        this.d = context.getDrawable(2131232741);
-        this.e = context.getDrawable(2131232740);
-        Paint paint3 = new Paint();
-        this.c = paint3;
-        paint3.setColor(o);
-        this.f = new ColorDrawable(yn2.f(0.1f, -16777216, -1));
+    public va8(Context context, xa8 xa8Var) {
+        super(context);
+        this.c = new TextView[2];
+        this.e = xa8Var;
+        wb0 wb0Var = new wb0((byte) 8, context, this);
+        this.a = wb0Var;
+        wb0Var.setRoundRadius(gl.M(16.0f));
+        addView(wb0Var, vxe.d(32, 32.0f, 0, 12.0f, 2.0f, 0.0f, 0.0f));
+        setClipChildren(false);
+        pf0 pf0Var = new pf0(context, (byte) 3);
+        this.b = pf0Var;
+        pf0Var.setTextSize(14);
+        pf0Var.setTypeface(gl.o());
+        pf0Var.setMaxLines(1);
+        pf0Var.setEllipsizeByGradient(gl.M(4.0f));
+        pf0Var.setPivotX(0.0f);
+        or7.i(pf0Var);
+        addView(pf0Var, vxe.d(-2, -2.0f, 0, 54.0f, 0.0f, 86.0f, 0.0f));
+        for (int i = 0; i < 2; i++) {
+            this.c[i] = new TextView(context);
+            this.c[i].setTextSize(1, 12.0f);
+            this.c[i].setMaxLines(1);
+            this.c[i].setSingleLine(true);
+            this.c[i].setEllipsize(TextUtils.TruncateAt.MIDDLE);
+            this.c[i].setTextColor(-1);
+            this.c[i].setPadding(gl.M(3.0f), 0, gl.M(3.0f), gl.M(1.0f));
+            addView(this.c[i], vxe.d(-2, -2.0f, 0, 51.0f, 18.0f, 83.0f, 0.0f));
+        }
+        this.b.setTextColor(-1);
     }
 
-    public final void a(boolean z, boolean z2) {
-        int i;
-        int i2 = 20;
-        r69 r69Var = this.u;
-        if (!z2) {
-            if (z) {
-                i = 20;
+    public final void a(float f, Canvas canvas, RectF rectF, boolean z) {
+        boolean z2;
+        float f2;
+        boolean z3;
+        float i;
+        dbb dbbVar;
+        xa8 xa8Var = this.e;
+        if ((xa8Var != null && xa8Var.b != null) || this.h != 0.0f) {
+            if (xa8Var != null && (dbbVar = xa8Var.b) != null && !dbbVar.J) {
+                this.h = 1.0f;
+                f2 = dbbVar.h;
+                if (!this.n) {
+                    this.n = true;
+                }
+                z2 = false;
             } else {
-                i = 0;
+                if (this.n) {
+                    this.n = false;
+                    if (this.d.f < 0.2f) {
+                        z3 = true;
+                    } else {
+                        z3 = false;
+                    }
+                    this.r = z3;
+                }
+                if (!this.r) {
+                    this.h = Utilities.i(this.h - ((1000.0f / gl.r) / 300.0f), 1.0f, 0.0f);
+                }
+                z2 = true;
+                f2 = 1.0f;
             }
-            r69Var.I(i, false, false);
-            if (!z) {
-                i2 = 0;
+            y69 y69Var = this.d;
+            wb0 wb0Var = this.a;
+            if (y69Var == null) {
+                y69 y69Var2 = new y69(wb0Var);
+                this.d = y69Var2;
+                y69Var2.d(null, true, false);
             }
-            r69Var.K(i2);
-        } else if (z) {
-            if (r69Var.b0 > 20) {
-                r69Var.I(0, false, false);
+            this.d.q = 0;
+            ImageReceiver imageReceiver = wb0Var.getImageReceiver();
+            float B = rw6.B(1.0f, this.h, gl.M(6.0f), gl.M(3.0f));
+            this.d.f((int) (rectF.left - B), (int) (rectF.top - B), (int) (rectF.right + B), (int) (rectF.bottom + B));
+            y69 y69Var3 = this.d;
+            if (z2) {
+                i = 1.0f;
+            } else {
+                i = Utilities.i(f2, 1.0f, 0.0f);
             }
-            r69Var.K(20);
-            r69Var.start();
-        } else {
-            int i3 = r69Var.b0;
-            if (i3 != 0 && i3 < 43) {
-                r69Var.K(43);
-                r69Var.start();
+            y69Var3.e(true, i);
+            if (this.r && z2 && this.d.f >= 0.9f) {
+                this.h = Utilities.i(this.h - ((1000.0f / gl.r) / 300.0f), 1.0f, 0.0f);
+            }
+            if (z) {
+                if (f != 1.0f) {
+                    Paint t = vbb.t(imageReceiver, false);
+                    t.setAlpha((int) (this.h * 255.0f));
+                    y69 y69Var4 = this.d;
+                    y69Var4.r = t;
+                    y69Var4.a(canvas);
+                }
+                if (this.f == null) {
+                    Paint paint = new Paint(1);
+                    this.f = paint;
+                    paint.setColor(-1);
+                    this.f.setStrokeWidth(gl.M(2.0f));
+                    this.f.setStyle(Paint.Style.STROKE);
+                    this.f.setStrokeCap(Paint.Cap.ROUND);
+                }
+                this.f.setAlpha((int) (255.0f * f * this.h));
+                y69 y69Var5 = this.d;
+                y69Var5.r = this.f;
+                y69Var5.a(canvas);
             }
         }
+    }
+
+    public final void b(CharSequence charSequence, boolean z) {
+        ValueAnimator valueAnimator = this.s;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+            this.s = null;
+        }
+        TextView[] textViewArr = this.c;
+        if (z) {
+            textViewArr[1].setOnClickListener(null);
+            textViewArr[1].setText(textViewArr[0].getText());
+            textViewArr[1].setVisibility(0);
+            textViewArr[1].setAlpha(1.0f);
+            textViewArr[1].setTranslationY(0.0f);
+            textViewArr[0].setText(charSequence);
+            textViewArr[0].setVisibility(0);
+            textViewArr[0].setAlpha(0.0f);
+            textViewArr[0].setTranslationY(-gl.M(4.0f));
+            ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+            this.s = ofFloat;
+            ofFloat.addUpdateListener(new ws7(this, (byte) 5));
+            this.s.addListener(new ua8(this, (byte) 0));
+            this.s.setInterpolator(q53.h);
+            this.s.setDuration(340L);
+            this.s.start();
+            return;
+        }
+        textViewArr[0].setVisibility(0);
+        textViewArr[0].setAlpha(1.0f);
+        textViewArr[0].setText(charSequence);
+        textViewArr[1].setVisibility(8);
+        textViewArr[1].setAlpha(0.0f);
+    }
+
+    @Override
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        if (!isEnabled()) {
+            return false;
+        }
+        return super.dispatchTouchEvent(motionEvent);
+    }
+
+    public void setOnSubtitleClick(View.OnClickListener onClickListener) {
+        boolean z;
+        rf0 f0;
+        TextView[] textViewArr = this.c;
+        textViewArr[0].setOnClickListener(onClickListener);
+        TextView textView = textViewArr[0];
+        if (onClickListener != null) {
+            z = true;
+        } else {
+            z = false;
+        }
+        textView.setClickable(z);
+        TextView textView2 = textViewArr[0];
+        if (onClickListener == null) {
+            f0 = null;
+        } else {
+            f0 = etb.f0(822083583, 7, -1);
+        }
+        textView2.setBackground(f0);
+    }
+
+    public void setSubtitle(CharSequence charSequence) {
+        b(charSequence, false);
     }
 }

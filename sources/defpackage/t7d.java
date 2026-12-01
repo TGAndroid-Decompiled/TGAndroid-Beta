@@ -1,11 +1,11 @@
 package defpackage;
-public final class t7d extends s7d {
+public class t7d extends s7d {
     public t7d() {
     }
 
     @Override
-    public void c(int i, lt5 lt5Var) {
-        this.c.setInsets(d8d.a(i), lt5Var.d());
+    public void c(int i, kt5 kt5Var) {
+        this.c.setInsets(d8d.a(i), kt5Var.d());
     }
 
     @Override
@@ -13,7 +13,7 @@ public final class t7d extends s7d {
         this.c.setVisible(d8d.a(i), z);
     }
 
-    public t7d(e8d e8dVar) {
-        super(e8dVar);
+    public t7d(f8d f8dVar) {
+        super(f8dVar);
     }
 }

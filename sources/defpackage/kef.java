@@ -1,12 +1,3 @@
 package defpackage;
-public abstract class kef {
-    public static boolean a(Object obj, Object obj2) {
-        if (obj != obj2) {
-            if (obj == null || !obj.equals(obj2)) {
-                return false;
-            }
-            return true;
-        }
-        return true;
-    }
+public final class kef extends cpf {
 }

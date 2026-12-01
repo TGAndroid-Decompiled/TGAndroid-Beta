@@ -1,7 +1,7 @@
 package defpackage;
 
 import android.text.style.CharacterStyle;
-public final class dn1 implements lhc {
+public final class dn1 implements ohc {
     public final byte a;
     public final Object b;
     public final Object c;

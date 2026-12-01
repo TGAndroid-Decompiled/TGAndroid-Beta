@@ -1,151 +1,148 @@
 package defpackage;
 
-import java.util.ArrayList;
-public final class j67 implements u53 {
-    public static final ns2 b = new ns2(new p51(new b41((byte) 14), co7.b), new p51(new b41((byte) 15), co7.c));
-    public final ArrayList a = new ArrayList();
+import java.util.List;
+public final class j67 implements k84 {
+    public final k84 a;
+    public final y6c b;
 
-    @Override
-    public final long a(long j) {
-        int i = 0;
-        long j2 = -9223372036854775807L;
-        while (true) {
-            ArrayList arrayList = this.a;
-            if (i >= arrayList.size()) {
-                break;
-            }
-            long j3 = ((v53) arrayList.get(i)).b;
-            long j4 = ((v53) arrayList.get(i)).d;
-            if (j < j3) {
-                if (j2 == -9223372036854775807L) {
-                    j2 = j3;
-                } else {
-                    j2 = Math.min(j2, j3);
-                }
-            } else {
-                if (j < j4) {
-                    if (j2 == -9223372036854775807L) {
-                        j2 = j4;
-                    } else {
-                        j2 = Math.min(j2, j4);
-                    }
-                }
-                i++;
-            }
-        }
-        if (j2 != -9223372036854775807L) {
-            return j2;
-        }
-        return Long.MIN_VALUE;
+    public j67(k84 k84Var, y6c y6cVar) {
+        this.a = k84Var;
+        this.b = y6cVar;
     }
 
     @Override
-    public final boolean b(v53 v53Var, long j) {
-        boolean z;
-        boolean z2;
-        boolean z3;
-        long j2 = v53Var.b;
-        if (j2 != -9223372036854775807L) {
-            z = true;
-        } else {
-            z = false;
-        }
-        x1f.f(z);
-        if (v53Var.c != -9223372036854775807L) {
-            z2 = true;
-        } else {
-            z2 = false;
-        }
-        x1f.f(z2);
-        if (j2 <= j && j < v53Var.d) {
-            z3 = true;
-        } else {
-            z3 = false;
-        }
-        ArrayList arrayList = this.a;
-        for (int size = arrayList.size() - 1; size >= 0; size--) {
-            if (j2 >= ((v53) arrayList.get(size)).b) {
-                arrayList.add(size + 1, v53Var);
-                return z3;
-            }
-        }
-        arrayList.add(0, v53Var);
-        return z3;
+    public final boolean a(int i, long j) {
+        return this.a.a(i, j);
     }
 
     @Override
-    public final pr5 c(long j) {
-        ArrayList arrayList = this.a;
-        if (!arrayList.isEmpty()) {
-            if (j >= ((v53) arrayList.get(0)).b) {
-                ArrayList arrayList2 = new ArrayList();
-                for (int i = 0; i < arrayList.size(); i++) {
-                    v53 v53Var = (v53) arrayList.get(i);
-                    if (j >= v53Var.b && j < v53Var.d) {
-                        arrayList2.add(v53Var);
-                    }
-                    if (j < v53Var.b) {
-                        break;
-                    }
-                }
-                ce9 w = pr5.w(b, arrayList2);
-                mr5 p = pr5.p();
-                for (int i2 = 0; i2 < w.d; i2++) {
-                    p.d(((v53) w.get(i2)).a);
-                }
-                return p.f();
-            }
-        }
-        nr5 nr5Var = pr5.b;
-        return ce9.e;
+    public final void b(long j, long j2, long j3, List list, lp6[] lp6VarArr) {
+        this.a.b(j, j2, j3, list, lp6VarArr);
     }
 
     @Override
-    public final void clear() {
-        this.a.clear();
+    public final y6c c() {
+        return this.b;
     }
 
     @Override
-    public final long d(long j) {
-        ArrayList arrayList = this.a;
-        if (!arrayList.isEmpty()) {
-            if (j >= ((v53) arrayList.get(0)).b) {
-                long j2 = ((v53) arrayList.get(0)).b;
-                for (int i = 0; i < arrayList.size(); i++) {
-                    long j3 = ((v53) arrayList.get(i)).b;
-                    long j4 = ((v53) arrayList.get(i)).d;
-                    if (j4 <= j) {
-                        j2 = Math.max(j2, j4);
-                    } else if (j3 > j) {
-                        break;
-                    } else {
-                        j2 = Math.max(j2, j3);
-                    }
-                }
-                return j2;
-            }
-            return -9223372036854775807L;
-        }
-        return -9223372036854775807L;
+    public final int d() {
+        return this.a.d();
     }
 
     @Override
-    public final void e(long j) {
-        int i = 0;
-        while (true) {
-            ArrayList arrayList = this.a;
-            if (i < arrayList.size()) {
-                int i2 = (j > ((v53) arrayList.get(i)).b ? 1 : (j == ((v53) arrayList.get(i)).b ? 0 : -1));
-                if (i2 > 0 && j > ((v53) arrayList.get(i)).d) {
-                    arrayList.remove(i);
-                    i--;
-                } else if (i2 < 0) {
-                    return;
-                }
-                i++;
-            } else {
-                return;
-            }
+    public final int e(jq4 jq4Var) {
+        return this.a.u(this.b.a(jq4Var));
+    }
+
+    @Override
+    public final void enable() {
+        this.a.enable();
+    }
+
+    public final boolean equals(Object obj) {
+        if (v(obj) && (obj instanceof j67)) {
+            return this.b.equals(((j67) obj).b);
         }
+        return false;
+    }
+
+    @Override
+    public final void f() {
+        this.a.f();
+    }
+
+    @Override
+    public final boolean g(long j, ti2 ti2Var, List list) {
+        return this.a.g(j, ti2Var, list);
+    }
+
+    @Override
+    public final void h(boolean z) {
+        this.a.h(z);
+    }
+
+    public final int hashCode() {
+        return this.b.hashCode() + (this.a.hashCode() * 31);
+    }
+
+    @Override
+    public final jq4 i(int i) {
+        return this.b.d[this.a.j(i)];
+    }
+
+    @Override
+    public final int j(int i) {
+        return this.a.j(i);
+    }
+
+    @Override
+    public final int k(long j, List list) {
+        return this.a.k(j, list);
+    }
+
+    @Override
+    public final void l() {
+        this.a.l();
+    }
+
+    @Override
+    public final int length() {
+        return this.a.length();
+    }
+
+    @Override
+    public final int m() {
+        return this.a.m();
+    }
+
+    @Override
+    public final jq4 n() {
+        return this.b.d[this.a.m()];
+    }
+
+    @Override
+    public final int o() {
+        return this.a.o();
+    }
+
+    @Override
+    public final boolean p(int i, long j) {
+        return this.a.p(i, j);
+    }
+
+    @Override
+    public final void q(float f) {
+        this.a.q(f);
+    }
+
+    @Override
+    public final Object r() {
+        return this.a.r();
+    }
+
+    @Override
+    public final void s() {
+        this.a.s();
+    }
+
+    @Override
+    public final void t() {
+        this.a.t();
+    }
+
+    @Override
+    public final int u(int i) {
+        return this.a.u(i);
+    }
+
+    public final boolean v(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof j67)) {
+            return false;
+        }
+        return this.a.equals(((j67) obj).a);
     }
 }

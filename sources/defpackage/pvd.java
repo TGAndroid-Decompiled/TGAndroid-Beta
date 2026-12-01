@@ -1,9 +1,17 @@
 package defpackage;
-public abstract class pvd {
-    public static final byte a(char c) {
-        if (c < '~') {
-            return lk1.b[c];
+public final class pvd implements hv7 {
+    public static final pvd a = new Object();
+
+    static {
+        psb.z(psb.o(shd.class, psb.s(psb.o(shd.class, psb.s(psb.o(shd.class, new pgd(1)), 2)), 3)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            iv7 iv7Var = (iv7) obj2;
+            throw null;
         }
-        return (byte) 0;
+        throw new ClassCastException();
     }
 }

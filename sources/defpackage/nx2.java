@@ -27,7 +27,7 @@ public final class nx2 implements View.OnClickListener {
                         tx2Var.Q(vx2Var.a0, vx2Var.i);
                     }
                 } else if (((Integer) arrayList.get(intValue)).intValue() == 2) {
-                    ov6.d0(vx2Var.r).d(2, vx2Var.b0, vx2Var.W, (int) (System.currentTimeMillis() / 1000), this.b);
+                    nv6.d0(vx2Var.r).d(2, vx2Var.b0, vx2Var.W, (int) (System.currentTimeMillis() / 1000), this.b);
                 } else if (((Integer) arrayList.get(intValue)).intValue() == 3) {
                     TLRPC.Document document = vx2Var.W;
                     Object obj = vx2Var.b0;
@@ -38,7 +38,7 @@ public final class nx2 implements View.OnClickListener {
                     }
                     ij.J(vx2Var.w, tx2Var2.a(), new nt((Object) tx2Var2, (Object) document, obj, str, (byte) 8));
                 } else if (((Integer) arrayList.get(intValue)).intValue() == 4) {
-                    ov6.d0(vx2Var.r).d(0, vx2Var.b0, vx2Var.W, (int) (System.currentTimeMillis() / 1000), true);
+                    nv6.d0(vx2Var.r).d(0, vx2Var.b0, vx2Var.W, (int) (System.currentTimeMillis() / 1000), true);
                 } else if (((Integer) arrayList.get(intValue)).intValue() == 5) {
                     vx2Var.l.K(vx2Var.X);
                 } else if (((Integer) arrayList.get(intValue)).intValue() == 7) {

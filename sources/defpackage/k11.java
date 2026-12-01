@@ -1,7 +1,7 @@
 package defpackage;
 
 import java.util.concurrent.atomic.AtomicReferenceFieldUpdater;
-public final class k11 implements utc {
+public final class k11 implements wtc {
     public Object a = n11.p;
     public jb1 b;
     public final l11 c;
@@ -11,14 +11,14 @@ public final class k11 implements utc {
     }
 
     @Override
-    public final void a(b4a b4aVar, int i) {
+    public final void a(c4a c4aVar, int i) {
         jb1 jb1Var = this.b;
         if (jb1Var != null) {
-            jb1Var.a(b4aVar, i);
+            jb1Var.a(c4aVar, i);
         }
     }
 
-    public final Object b(oo4 oo4Var) {
+    public final Object b(no4 no4Var) {
         ek1 ek1Var;
         ek1 ek1Var2;
         Object obj = this.a;
@@ -34,7 +34,7 @@ public final class k11 implements utc {
                     if (k == null) {
                         z = false;
                     } else {
-                        int i = jva.a;
+                        int i = kva.a;
                         throw k;
                     }
                 } else {
@@ -62,7 +62,7 @@ public final class k11 implements utc {
                             }
                             ek1Var3 = ek1Var;
                         } else if (C == n11.n) {
-                            jb1 a = a1e.a(sve.a(oo4Var));
+                            jb1 a = b1e.a(tve.a(no4Var));
                             try {
                                 this.b = a;
                                 Object C2 = l11Var.C(ek1Var, i2, andIncrement, this);
@@ -102,17 +102,17 @@ public final class k11 implements utc {
                                                     ek1Var2 = ek1Var4;
                                                 }
                                                 C2 = l11Var.C(ek1Var2, i3, andIncrement2, this);
-                                                b4a b4aVar = ek1Var2;
+                                                c4a c4aVar = ek1Var2;
                                                 if (C2 == n11.m) {
-                                                    a(b4aVar, i3);
+                                                    a(c4aVar, i3);
                                                     break;
                                                 } else if (C2 == n11.o) {
                                                     if (andIncrement2 < l11Var.o()) {
-                                                        b4aVar.b();
+                                                        c4aVar.b();
                                                     }
-                                                    ek1Var4 = b4aVar;
+                                                    ek1Var4 = c4aVar;
                                                 } else if (C2 != n11.n) {
-                                                    b4aVar.b();
+                                                    c4aVar.b();
                                                 } else {
                                                     throw new IllegalStateException("unexpected");
                                                 }
@@ -135,7 +135,7 @@ public final class k11 implements utc {
                             this.a = C;
                         }
                     } else {
-                        qmb.g("unreachable");
+                        rmb.g("unreachable");
                         return null;
                     }
                 }

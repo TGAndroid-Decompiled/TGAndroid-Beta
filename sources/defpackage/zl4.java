@@ -1,34 +1,26 @@
 package defpackage;
+public final class zl4 extends hq {
+    public static final zl4 e;
 
-import android.content.Context;
-import android.view.View;
-public final class zl4 extends View {
-    public final byte a;
-    public final byte b;
-
-    public zl4(Context context, int i, byte b) {
-        super(context);
-        this.a = b;
-        switch (b) {
-            case 1:
-                this.b = i;
-                super(context);
-                return;
-            default:
-                this.b = i;
-                return;
+    static {
+        int[] iArr = new int[288];
+        int i = 0;
+        while (i < 144) {
+            iArr[i] = 8;
+            i++;
         }
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        switch (this.a) {
-            case 0:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(gl.M(this.b), 1073741824));
-                return;
-            default:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(gl.M(this.b), 1073741824));
-                return;
+        while (i < 256) {
+            iArr[i] = 9;
+            i++;
         }
+        while (i < 280) {
+            iArr[i] = 7;
+            i++;
+        }
+        while (i < 288) {
+            iArr[i] = 8;
+            i++;
+        }
+        e = new hq(iArr);
     }
 }

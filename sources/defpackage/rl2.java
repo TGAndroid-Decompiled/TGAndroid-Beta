@@ -13,18 +13,18 @@ import android.view.MotionEvent;
 import android.view.ViewGroup;
 import org.telegram.ui.Components.EditTextBoldCursor;
 public abstract class rl2 extends EditTextBoldCursor {
-    public static final ara e2;
-    public static final ara f2;
-    public static final ara g2;
-    public static final ara h2;
+    public static final bra e2;
+    public static final bra f2;
+    public static final bra g2;
+    public static final bra h2;
     public float N1;
     public float O1;
     public float P1;
     public float Q1;
-    public tua R1;
-    public tua S1;
-    public tua T1;
-    public tua U1;
+    public uua R1;
+    public uua S1;
+    public uua T1;
+    public uua U1;
     public boolean V1;
     public float W1;
     public float X1;
@@ -36,32 +36,32 @@ public abstract class rl2 extends EditTextBoldCursor {
     public boolean d2;
 
     static {
-        ara araVar = new ara(new x22((byte) 17), new x22((byte) 18));
-        araVar.c = 100.0f;
-        e2 = araVar;
-        ara araVar2 = new ara(new x22((byte) 19), new x22((byte) 20));
-        araVar2.c = 100.0f;
-        f2 = araVar2;
-        ara araVar3 = new ara(new x22((byte) 21), new x22((byte) 22));
-        araVar3.c = 100.0f;
-        g2 = araVar3;
-        ara araVar4 = new ara(new x22((byte) 23), new x22((byte) 24));
-        araVar4.c = 100.0f;
-        h2 = araVar4;
+        bra braVar = new bra(new x22((byte) 17), new x22((byte) 18));
+        braVar.c = 100.0f;
+        e2 = braVar;
+        bra braVar2 = new bra(new x22((byte) 19), new x22((byte) 20));
+        braVar2.c = 100.0f;
+        f2 = braVar2;
+        bra braVar3 = new bra(new x22((byte) 21), new x22((byte) 22));
+        braVar3.c = 100.0f;
+        g2 = braVar3;
+        bra braVar4 = new bra(new x22((byte) 23), new x22((byte) 24));
+        braVar4.c = 100.0f;
+        h2 = braVar4;
     }
 
-    public static void C(tua tuaVar, float f) {
-        uua uuaVar = tuaVar.m;
-        if (uuaVar != null && f == ((float) uuaVar.i)) {
+    public static void C(uua uuaVar, float f) {
+        vua vuaVar = uuaVar.m;
+        if (vuaVar != null && f == ((float) vuaVar.i)) {
             return;
         }
-        tuaVar.d();
-        uua uuaVar2 = new uua(f);
-        uuaVar2.b(400.0f);
-        uuaVar2.a(1.0f);
-        uuaVar2.i = f;
-        tuaVar.m = uuaVar2;
-        tuaVar.h();
+        uuaVar.d();
+        vua vuaVar2 = new vua(f);
+        vuaVar2.b(400.0f);
+        vuaVar2.a(1.0f);
+        vuaVar2.i = f;
+        uuaVar.m = vuaVar2;
+        uuaVar.h();
     }
 
     public final void A(float f) {
@@ -74,16 +74,16 @@ public abstract class rl2 extends EditTextBoldCursor {
 
     public final void D(float f) {
         C(this.T1, f * 100.0f);
-        tua tuaVar = this.U1;
-        tuaVar.d();
+        uua uuaVar = this.U1;
+        uuaVar.d();
         if (f != 0.0f) {
-            uua j = pp1.j(1.0f, 500.0f, 0.75f);
+            vua j = pp1.j(1.0f, 500.0f, 0.75f);
             j.i = 100.0d;
-            tuaVar.m = j;
-            tuaVar.b = 100.0f;
-            tuaVar.c = true;
-            tuaVar.a = 4000.0f;
-            tuaVar.h();
+            uuaVar.m = j;
+            uuaVar.b = 100.0f;
+            uuaVar.c = true;
+            uuaVar.a = 4000.0f;
+            uuaVar.h();
             return;
         }
         this.Q1 = 1.0f;

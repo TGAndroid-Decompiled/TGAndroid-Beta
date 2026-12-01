@@ -1,321 +1,60 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.BitmapShader;
-import android.graphics.ColorFilter;
-import android.graphics.ColorMatrix;
-import android.graphics.ColorMatrixColorFilter;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.Shader;
-import android.graphics.drawable.BitmapDrawable;
-import android.graphics.drawable.Drawable;
-import android.text.TextPaint;
-import android.util.SparseIntArray;
-public final class tub implements ysb {
-    public ysb a;
-    public final SparseIntArray b = new SparseIntArray();
-    public final Paint c = new Paint(3);
-    public final Paint d = new Paint(3);
-    public final Paint e;
-    public final TextPaint f;
-    public final TextPaint g;
-    public final TextPaint h;
-    public Bitmap i;
-    public BitmapShader j;
-    public Matrix k;
-    public final svb l;
-    public final svb m;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import android.widget.FrameLayout;
+public final class tub extends FrameLayout {
+    public final byte a;
+    public final RectF b;
+    public final uvb c;
 
-    public tub(svb svbVar) {
-        this.m = svbVar;
-        this.l = svbVar;
-        Paint paint = new Paint(3);
-        this.e = paint;
-        TextPaint textPaint = new TextPaint();
-        this.f = textPaint;
-        TextPaint textPaint2 = new TextPaint();
-        this.g = textPaint2;
-        TextPaint textPaint3 = new TextPaint();
-        this.h = textPaint3;
-        textPaint.setTextSize(gl.M(Math.max(16, vja.S0) - 2));
-        textPaint2.setTextSize(gl.M(Math.max(16, vja.S0) - 2));
-        textPaint3.setTextSize(gl.M(15.0f));
-        textPaint3.setTypeface(gl.o());
-        paint.setColor(352321536);
-    }
-
-    public final void a(Drawable drawable, Drawable drawable2, Float f) {
-        Bitmap bitmap;
-        float f2;
-        float f3;
-        float f4;
-        float f5;
-        int i = ctb.cd;
-        int i2 = i(i);
-        int i3 = i(ctb.dd);
-        if (drawable == null) {
-            drawable = drawable2;
-        }
-        boolean z = drawable instanceof tk7;
-        TextPaint textPaint = this.g;
-        TextPaint textPaint2 = this.f;
-        if ((z || (drawable instanceof BitmapDrawable)) && vja.o() != 0 && mb6.e(32)) {
-            if (z) {
-                bitmap = ((tk7) drawable).k;
-            } else if (drawable instanceof BitmapDrawable) {
-                bitmap = ((BitmapDrawable) drawable).getBitmap();
-            } else {
-                bitmap = null;
-            }
-            if (this.i != bitmap) {
-                this.i = bitmap;
-                Bitmap bitmap2 = this.i;
-                Shader.TileMode tileMode = Shader.TileMode.CLAMP;
-                this.j = new BitmapShader(bitmap2, tileMode, tileMode);
-                if (this.k == null) {
-                    this.k = new Matrix();
-                }
-            }
-            textPaint2.setColor(-1);
-            textPaint.setColor(-1);
-            textPaint2.linkColor = -1;
-            this.h.setColor(-1);
-        } else {
-            this.i = null;
-            this.j = null;
-            int i4 = ctb.Zc;
-            textPaint2.setColor(i(i4));
-            textPaint.setColor(i(i4));
-            textPaint2.linkColor = i(ctb.ad);
-        }
-        Paint paint = this.c;
-        paint.setColor(i2);
-        Paint paint2 = this.d;
-        paint2.setColor(i3);
-        if (this.j != null && (this.b.indexOfKey(i) < 0 || z || (drawable instanceof BitmapDrawable))) {
-            ColorMatrix colorMatrix = new ColorMatrix();
-            if (z) {
-                float f6 = -0.06f;
-                if (((tk7) drawable).q >= 0.0f) {
-                    colorMatrix.setSaturation(1.6f);
-                    if (b()) {
-                        f5 = 0.97f;
-                    } else {
-                        f5 = 0.92f;
-                    }
-                    gl.m2(colorMatrix, f5);
-                    if (b()) {
-                        f6 = 0.12f;
-                    }
-                    gl.h(colorMatrix, f6);
-                } else {
-                    colorMatrix.setSaturation(1.1f);
-                    if (b()) {
-                        f4 = 0.4f;
-                    } else {
-                        f4 = 0.8f;
-                    }
-                    gl.m2(colorMatrix, f4);
-                    if (b()) {
-                        f6 = 0.08f;
-                    }
-                    gl.h(colorMatrix, f6);
-                }
-            } else {
-                colorMatrix.setSaturation(1.6f);
-                if (b()) {
-                    f2 = 0.9f;
-                } else {
-                    f2 = 0.84f;
-                }
-                gl.m2(colorMatrix, f2);
-                if (b()) {
-                    f3 = -0.04f;
-                } else {
-                    f3 = 0.06f;
-                }
-                gl.h(colorMatrix, f3);
-            }
-            if (z) {
-                float f7 = ((tk7) drawable).q;
-                if (f != null) {
-                    f7 = f.floatValue();
-                }
-                if (f7 >= 0.0f) {
-                    colorMatrix.setSaturation(1.8f);
-                    gl.m2(colorMatrix, 0.97f);
-                    gl.h(colorMatrix, 0.03f);
-                } else {
-                    colorMatrix.setSaturation(0.5f);
-                    gl.m2(colorMatrix, 0.35f);
-                    gl.h(colorMatrix, 0.03f);
-                }
-            } else {
-                colorMatrix.setSaturation(1.6f);
-                gl.m2(colorMatrix, 0.97f);
-                gl.h(colorMatrix, 0.06f);
-            }
-            paint.setShader(this.j);
-            paint.setColorFilter(new ColorMatrixColorFilter(colorMatrix));
-            paint.setAlpha(255);
-            paint2.setShader(this.j);
-            ColorMatrix colorMatrix2 = new ColorMatrix(colorMatrix);
-            gl.m2(colorMatrix2, 0.85f);
-            paint2.setColorFilter(new ColorMatrixColorFilter(colorMatrix2));
-            paint2.setAlpha(255);
-            return;
-        }
-        paint.setColorFilter(null);
-        paint.setShader(null);
-        paint2.setColorFilter(null);
-        paint2.setShader(null);
-    }
-
-    @Override
-    public final boolean b() {
-        kvb kvbVar = this.m.r1;
-        if (kvbVar != null) {
-            return kvbVar.b();
-        }
-        kvb kvbVar2 = this.l.r1;
-        if (kvbVar2 != null) {
-            return kvbVar2.b();
-        }
-        ysb ysbVar = this.a;
-        if (ysbVar != null) {
-            return ysbVar.b();
-        }
-        return ctb.I.o();
-    }
-
-    @Override
-    public final void c(float f, float f2, int i, int i2) {
-        BitmapShader bitmapShader;
-        Bitmap bitmap = this.i;
-        if (bitmap != null && (bitmapShader = this.j) != null) {
-            ctb.r(bitmap, bitmapShader, this.k, i, i2, f, f2);
-        } else {
-            ctb.q(f, f2, i, i2);
-        }
-    }
-
-    @Override
-    public final ColorFilter d() {
-        return ctb.v3;
-    }
-
-    @Override
-    public final Paint e(String str) {
-        str.getClass();
-        char c = 65535;
-        switch (str.hashCode()) {
-            case -1490966183:
-                if (str.equals("paintChatActionText2")) {
-                    c = 0;
-                    break;
-                }
-                break;
-            case 561929466:
-                if (str.equals("paintChatActionBackground")) {
-                    c = 1;
-                    break;
-                }
-                break;
-            case 1712385955:
-                if (str.equals("paintChatBotButton")) {
-                    c = 2;
-                    break;
-                }
-                break;
-            case 1790254137:
-                if (str.equals("paintChatActionBackgroundDarken")) {
-                    c = 3;
-                    break;
-                }
-                break;
-            case 1897339317:
-                if (str.equals("paintChatActionBackgroundSelected")) {
-                    c = 4;
-                    break;
-                }
-                break;
-            case 2030114297:
-                if (str.equals("paintChatActionText")) {
-                    c = 5;
-                    break;
-                }
-                break;
-        }
-        switch (c) {
-            case 0:
-                return this.g;
+    public tub(uvb uvbVar, Context context, byte b) {
+        super(context);
+        this.a = b;
+        switch (b) {
             case 1:
-                return this.c;
-            case 2:
-                return this.h;
-            case 3:
-                return this.e;
-            case 4:
-                return this.d;
-            case 5:
-                return this.f;
+                this.c = uvbVar;
+                super(context);
+                this.b = new RectF();
+                return;
             default:
-                ysb ysbVar = this.a;
-                if (ysbVar != null) {
-                    return ysbVar.e(str);
+                this.c = uvbVar;
+                this.b = new RectF();
+                return;
+        }
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        byte b = this.a;
+        uvb uvbVar = this.c;
+        RectF rectF = this.b;
+        switch (b) {
+            case 0:
+                rectF.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
+                tub tubVar = uvbVar.F0;
+                kvb kvbVar = uvbVar.z0;
+                vub vubVar = uvbVar.a;
+                etb.s(tubVar, kvbVar, vubVar);
+                canvas.drawRoundRect(rectF, getMeasuredHeight() / 2, getMeasuredHeight() / 2, vubVar.e("paintChatActionBackground"));
+                if (etb.b1()) {
+                    canvas.drawRoundRect(rectF, getMeasuredHeight() / 2, getMeasuredHeight() / 2, vubVar.e("paintChatActionBackgroundDarken"));
+                    return;
                 }
-                return ctb.T0(str);
+                return;
+            default:
+                rectF.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
+                tub tubVar2 = uvbVar.G0;
+                kvb kvbVar2 = uvbVar.z0;
+                vub vubVar2 = uvbVar.a;
+                etb.s(tubVar2, kvbVar2, vubVar2);
+                canvas.drawRoundRect(rectF, getMeasuredHeight() / 2, getMeasuredHeight() / 2, vubVar2.e("paintChatActionBackground"));
+                if (etb.b1()) {
+                    canvas.drawRoundRect(rectF, getMeasuredHeight() / 2, getMeasuredHeight() / 2, vubVar2.e("paintChatActionBackgroundDarken"));
+                    return;
+                }
+                return;
         }
-    }
-
-    @Override
-    public final boolean f() {
-        return vja.D0;
-    }
-
-    @Override
-    public final int g(int i) {
-        return i(i);
-    }
-
-    @Override
-    public final Drawable getDrawable(String str) {
-        ysb ysbVar = this.a;
-        if (ysbVar != null) {
-            return ysbVar.getDrawable(str);
-        }
-        return ctb.P0(str);
-    }
-
-    @Override
-    public final boolean h() {
-        ysb ysbVar = this.a;
-        if (ysbVar != null) {
-            return ysbVar.h();
-        }
-        return ctb.b1();
-    }
-
-    @Override
-    public final int i(int i) {
-        ysb ysbVar = this.a;
-        if (ysbVar != null) {
-            return ysbVar.i(i);
-        }
-        return ctb.w0(null, i, false);
-    }
-
-    @Override
-    public final int k(int i) {
-        ysb ysbVar = this.a;
-        if (ysbVar != null) {
-            return ysbVar.k(i);
-        }
-        return i(i);
-    }
-
-    @Override
-    public final void j(int i, int i2) {
     }
 }

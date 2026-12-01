@@ -7,13 +7,13 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 import java.util.ArrayList;
 public final class i92 extends LinearLayout {
-    public final ysb a;
+    public final atb a;
     public final TextView b;
     public final ArrayList c;
     public final ArrayList d;
 
-    public i92(android.app.Activity r24, android.view.View r25, int r26, defpackage.ysb r27) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.i92.<init>(android.app.Activity, android.view.View, int, ysb):void");
+    public i92(android.app.Activity r24, android.view.View r25, int r26, defpackage.atb r27) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.i92.<init>(android.app.Activity, android.view.View, int, atb):void");
     }
 
     public void setStatusText(CharSequence charSequence) {
@@ -34,7 +34,7 @@ public final class i92 extends LinearLayout {
         while (true) {
             ArrayList arrayList2 = this.d;
             if (i2 < arrayList2.size()) {
-                ((ImageView) arrayList2.get(i2)).setColorFilter(new PorterDuffColorFilter(ctb.v0(ctb.Zc, this.a), PorterDuff.Mode.MULTIPLY));
+                ((ImageView) arrayList2.get(i2)).setColorFilter(new PorterDuffColorFilter(etb.v0(etb.Zc, this.a), PorterDuff.Mode.MULTIPLY));
                 i2++;
             } else {
                 return;

@@ -1,42 +1,42 @@
 package defpackage;
-public enum a1c extends v1c {
+public enum a1c extends x1c {
     public a1c() {
-        super("BeforeDoctypeName", 51);
+        super("CommentEndBang", 49);
     }
 
     @Override
-    public final void c(fzb fzbVar, wk1 wk1Var) {
-        wyb wybVar = fzbVar.m;
-        boolean o = wk1Var.o();
-        b1c b1cVar = v1c.q0;
-        if (o) {
-            wybVar.s();
-            fzbVar.c = b1cVar;
-            return;
-        }
+    public final void c(hzb hzbVar, wk1 wk1Var) {
+        xyb xybVar = hzbVar.n;
         char d = wk1Var.d();
+        w0c w0cVar = x1c.k0;
         if (d != 0) {
-            if (d != ' ') {
-                if (d != 65535) {
-                    if (d != '\t' && d != '\n' && d != '\f' && d != '\r') {
-                        wybVar.s();
-                        wybVar.e.append(d);
-                        fzbVar.c = b1cVar;
+            if (d != '-') {
+                szb szbVar = x1c.a;
+                if (d != '>') {
+                    if (d != 65535) {
+                        StringBuilder sb = xybVar.e;
+                        sb.append("--!");
+                        sb.append(d);
+                        hzbVar.c = w0cVar;
                         return;
                     }
+                    hzbVar.l(this);
+                    hzbVar.i();
+                    hzbVar.c = szbVar;
                     return;
                 }
-                fzbVar.l(this);
-                wybVar.s();
-                fzbVar.j();
-                fzbVar.c = v1c.a;
+                hzbVar.i();
+                hzbVar.c = szbVar;
                 return;
             }
+            xybVar.e.append("--!");
+            hzbVar.c = x1c.l0;
             return;
         }
-        fzbVar.m(this);
-        wybVar.s();
-        wybVar.e.append((char) 65533);
-        fzbVar.c = b1cVar;
+        hzbVar.m(this);
+        StringBuilder sb2 = xybVar.e;
+        sb2.append("--!");
+        sb2.append((char) 65533);
+        hzbVar.c = w0cVar;
     }
 }

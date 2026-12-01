@@ -1,8 +1,8 @@
 package defpackage;
 
 import android.animation.ValueAnimator;
-import android.widget.TextView;
-public final class c38 implements ValueAnimator.AnimatorUpdateListener {
+import org.telegram.ui.Components.EditTextBoldCursor;
+public final class c38 implements Runnable {
     public final byte a;
     public final o38 b;
 
@@ -12,27 +12,26 @@ public final class c38 implements ValueAnimator.AnimatorUpdateListener {
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+    public final void run() {
         byte b = this.a;
         o38 o38Var = this.b;
         switch (b) {
             case 0:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                o38Var.b0 = floatValue;
-                o38Var.h(floatValue);
-                o38Var.setAlpha(o38Var.b0);
+                EditTextBoldCursor editTextBoldCursor = o38Var.r;
+                if (!o38Var.Q && o38Var.isAttachedToWindow() && o38Var.y.getVisibility() != 0 && editTextBoldCursor != null) {
+                    editTextBoldCursor.requestFocus();
+                    gl.F3(editTextBoldCursor);
+                    return;
+                }
                 return;
             default:
-                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                b6 b6Var = o38Var.e;
-                b6Var.setScaleX(gl.S1(0.8f, 1.0f, floatValue2));
-                b6Var.setScaleY(gl.S1(0.8f, 1.0f, floatValue2));
-                b6Var.setAlpha(gl.S1(0.0f, 1.0f, floatValue2));
-                TextView textView = o38Var.x;
-                textView.setScaleX(gl.S1(1.0f, 0.9f, floatValue2));
-                textView.setScaleY(gl.S1(1.0f, 0.9f, floatValue2));
-                textView.setAlpha(gl.S1(1.0f, 0.0f, floatValue2));
-                o38Var.s.setAlpha(gl.S1(0.0f, 1.0f, floatValue2));
+                ValueAnimator ofFloat = ValueAnimator.ofFloat(o38Var.b0, 0.0f);
+                o38Var.T = ofFloat;
+                ofFloat.addUpdateListener(new d38(o38Var, (byte) 0));
+                ofFloat.addListener(new fd5(o38Var, (byte) 25));
+                ofFloat.setDuration(420L);
+                ofFloat.setInterpolator(q53.h);
+                ofFloat.start();
                 return;
         }
     }

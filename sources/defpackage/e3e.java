@@ -1,17 +1,15 @@
 package defpackage;
-public final class e3e implements gv7 {
-    public static final e3e a = new Object();
+public abstract class e3e {
+    public static final x2e a;
+    public static final x2e b;
 
     static {
-        nsb.z(nsb.p(tid.class, nsb.t(nsb.p(tid.class, nsb.t(nsb.p(tid.class, nsb.t(nsb.p(tid.class, nsb.t(nsb.p(tid.class, nsb.t(nsb.p(tid.class, nsb.t(nsb.p(tid.class, new mhd(1)), 2)), 3)), 4)), 5)), 6)), 7)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            hv7 hv7Var = (hv7) obj2;
-            throw null;
+        x2e x2eVar = null;
+        try {
+            x2eVar = (x2e) Class.forName("com.google.protobuf.NewInstanceSchemaFull").getDeclaredConstructor(null).newInstance(null);
+        } catch (Exception unused) {
         }
-        throw new ClassCastException();
+        a = x2eVar;
+        b = new Object();
     }
 }

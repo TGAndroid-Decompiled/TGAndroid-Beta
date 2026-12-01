@@ -1,24 +1,29 @@
 package defpackage;
-public final class db4 implements Runnable {
-    public final byte a;
-    public final nb4 b;
 
-    public db4(nb4 nb4Var, byte b) {
-        this.a = b;
-        this.b = nb4Var;
+import android.graphics.drawable.Drawable;
+import org.telegram.messenger.ImageReceiver;
+public final class db4 implements qb4, nq5 {
+    public final mb4 a;
+
+    public db4(mb4 mb4Var) {
+        this.a = mb4Var;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        nb4 nb4Var = this.b;
-        switch (b) {
-            case 0:
-                nb4Var.s();
-                return;
-            default:
-                nb4Var.requestLayout();
-                return;
+    public final void b0(ImageReceiver imageReceiver, boolean z, boolean z2, boolean z3) {
+        if (z && !z2) {
+            mb4 mb4Var = this.a;
+            if (mb4Var.S >= 1.0f) {
+                mb4Var.post(new cb4(mb4Var, (byte) 1));
+            }
         }
+    }
+
+    @Override
+    public final void L(ImageReceiver imageReceiver) {
+    }
+
+    @Override
+    public final void B0(int i, Drawable drawable) {
     }
 }

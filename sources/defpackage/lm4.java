@@ -1,27 +1,47 @@
 package defpackage;
-public final class lm4 implements Runnable {
-    public final byte a;
-    public final qm4 b;
-    public final km9 c;
 
-    public lm4(qm4 qm4Var, km9 km9Var, byte b) {
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Matrix;
+import android.view.View;
+public final class lm4 extends View {
+    public final byte a;
+    public final pm4 b;
+
+    public lm4(pm4 pm4Var, Context context, byte b) {
+        super(context);
         this.a = b;
-        this.b = qm4Var;
-        this.c = km9Var;
+        this.b = pm4Var;
     }
 
     @Override
-    public final void run() {
+    public final void dispatchDraw(Canvas canvas) {
         byte b = this.a;
-        km9 km9Var = this.c;
-        qm4 qm4Var = this.b;
-        qm4Var.getClass();
+        pm4 pm4Var = this.b;
         switch (b) {
             case 0:
-                gl.e3(new lm4(qm4Var, km9Var, (byte) 1), 320L);
+                pm4Var.q.reset();
+                pm4Var.b(canvas, true);
                 return;
             default:
-                km9Var.a(new dl3(qm4Var, (byte) 9));
+                Matrix matrix = pm4Var.q;
+                matrix.reset();
+                matrix.postTranslate(-getX(), (-getY()) + gl.m);
+                matrix.postScale(1.0f / getScaleX(), 1.0f / getScaleY(), getPivotX(), getPivotY());
+                pm4Var.b(canvas, false);
+                return;
+        }
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        switch (this.a) {
+            case 0:
+                super.onMeasure(i, i2);
+                this.b.g();
+                return;
+            default:
+                super.onMeasure(i, i2);
                 return;
         }
     }

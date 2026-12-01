@@ -1,150 +1,59 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.text.SpannableStringBuilder;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import java.math.BigDecimal;
-import java.math.RoundingMode;
-import java.text.DecimalFormat;
-import java.text.DecimalFormatSymbols;
-import java.util.Locale;
-import org.telegram.tgnet.tl.TL_wallet;
-import org.telegram.ui.Wallet.c;
-public abstract class g0d {
-    public static DecimalFormat a;
-    public static DecimalFormat b;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+public final class g0d extends Drawable {
+    public final Paint a = new Paint(1);
+    public final boolean b;
+    public final int c;
 
-    public static FrameLayout a(Context context, int i, String str, String str2, ysb ysbVar) {
-        FrameLayout frameLayout = new FrameLayout(context);
-        ImageView imageView = new ImageView(context);
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        imageView.setImageResource(i);
-        int i2 = ctb.G6;
-        aub.s(imageView, i2, ysbVar, PorterDuff.Mode.SRC_IN);
-        frameLayout.addView(imageView, uxe.d(28, 28.0f, 51, 0.0f, 2.0f, 0.0f, 0.0f));
-        LinearLayout linearLayout = new LinearLayout(context);
-        linearLayout.setOrientation(1);
-        frameLayout.addView(linearLayout, uxe.d(-1, -2.0f, 55, 44.0f, 0.0f, 0.0f, 0.0f));
-        TextView textView = new TextView(context);
-        yo8.v(textView, 1, 15.0f);
-        aub.X(textView, i2, ysbVar);
-        textView.setText(str);
-        TextView m = yo8.m(linearLayout, textView, uxe.k(0.0f, 0.0f, 0.0f, 2.0f, -1, -2), context);
-        m.setTextSize(1, 14.0f);
-        aub.X(m, ctb.y6, ysbVar);
-        m.setText(str2);
-        linearLayout.addView(m, uxe.o(-1, -2));
-        return frameLayout;
+    public g0d(int i, boolean z) {
+        this.b = z;
+        this.c = i;
     }
 
-    public static String b(double d) {
-        if (a == null) {
-            DecimalFormat decimalFormat = new DecimalFormat("0.#", new DecimalFormatSymbols(Locale.US));
-            a = decimalFormat;
-            decimalFormat.setRoundingMode(RoundingMode.HALF_UP);
+    @Override
+    public final void draw(Canvas canvas) {
+        Rect bounds = getBounds();
+        float exactCenterX = bounds.exactCenterX();
+        float exactCenterY = bounds.exactCenterY();
+        float min = Math.min(bounds.width(), bounds.height()) / 2.0f;
+        Paint paint = this.a;
+        paint.setColor(-1);
+        canvas.drawCircle(exactCenterX, exactCenterY, min, paint);
+        paint.setColor(this.c);
+        float f = 0.5927778f * min;
+        float f2 = min * 0.14833334f;
+        canvas.drawRoundRect(exactCenterX - f, exactCenterY - f2, exactCenterX + f, exactCenterY + f2, f2, f2, paint);
+        if (this.b) {
+            canvas.drawRoundRect(exactCenterX - f2, exactCenterY - f, exactCenterX + f2, exactCenterY + f, f2, f2, paint);
         }
-        return a.format(Math.max(0.0d, d) * 100.0d) + "%";
     }
 
-    public static SpannableStringBuilder c(long j) {
-        if (j >= 1000000000) {
-            return c.p("Grams", ve6.E(BigDecimal.valueOf(j, 9).setScale(0, RoundingMode.HALF_UP).longValue(), ','), 2131749253);
-        }
-        return c.w(j, false);
+    @Override
+    public final int getIntrinsicHeight() {
+        return gl.M(18.0f);
     }
 
-    public static String d(long j) {
-        if (b == null) {
-            DecimalFormat decimalFormat = new DecimalFormat("#,##0.##", new DecimalFormatSymbols(Locale.US));
-            b = decimalFormat;
-            decimalFormat.setRoundingMode(RoundingMode.DOWN);
-        }
-        return b.format(BigDecimal.valueOf(j, 9));
+    @Override
+    public final int getIntrinsicWidth() {
+        return gl.M(18.0f);
     }
 
-    public static SpannableStringBuilder e(String str, boolean z) {
-        int i;
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("G ");
-        if (z) {
-            i = 2131231962;
-        } else {
-            i = 2131232846;
-        }
-        zn2 zn2Var = new zn2(i, 2);
-        zn2Var.d = z;
-        zn2Var.c(gl.M(16.0f));
-        spannableStringBuilder.setSpan(zn2Var, 0, 1, 33);
-        spannableStringBuilder.append((CharSequence) str);
-        return spannableStringBuilder;
+    @Override
+    public final int getOpacity() {
+        return -3;
     }
 
-    public static ImageView f(Context context, int i) {
-        ImageView imageView = new ImageView(context);
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        imageView.setImageResource(2131231130);
-        imageView.setColorFilter(-1);
-        imageView.setBackground(ctb.L(gl.M(i), -11154873, -14175180));
-        return imageView;
+    @Override
+    public final void setAlpha(int i) {
+        this.a.setAlpha(i);
     }
 
-    public static LinearLayout g(int i, ysb ysbVar, Context context) {
-        LinearLayout i2 = mm9.i(context, 1);
-        i2.setPadding(gl.M(8.0f), 0, gl.M(8.0f), 0);
-        i2.addView(new ixc(110, context, false), uxe.t(110, 110, 1, 0, 16, 0, 8));
-        TextView textView = new TextView(context);
-        textView.setGravity(17);
-        et2.s(textView, 1, 24.0f);
-        yo8.x(textView, ctb.G6, ysbVar, null, i);
-        i2.addView(textView, uxe.k(8.0f, 0.0f, 8.0f, 24.0f, -1, -2));
-        return i2;
-    }
-
-    public static void h(Context context, int i, ysb ysbVar, juc jucVar) {
-        double d;
-        CharSequence f2;
-        yx0 h = mm9.h(1, ysbVar, context, false);
-        TL_wallet.walletStakingInfo b2 = f65.c(i).b();
-        if (b2 != null) {
-            d = b2.apr;
-        } else {
-            d = 0.0d;
-        }
-        String b3 = b(d);
-        LinearLayout g = g(2131742581, ysbVar, context);
-        g.addView(a(context, 2131232501, ve6.M0(2131742603, null), ve6.a0(null, null, 2131742602, b3), ysbVar), uxe.k(16.0f, 0.0f, 16.0f, 18.0f, -1, -2));
-        g.addView(a(context, 2131231831, ve6.M0(2131742601, null), ve6.M0(2131742600, null), ysbVar), uxe.k(16.0f, 0.0f, 16.0f, 8.0f, -1, -2));
-        o51 i2 = nsb.i(24, ysbVar, context, true);
-        if (jucVar != null) {
-            f2 = ve6.M0(2131742604, null);
-        } else {
-            f2 = wza.f2(ve6.M0(2131743535, null));
-        }
-        i2.i(f2, false, true);
-        i2.setOnClickListener(new gnb(h, jucVar, (byte) 24));
-        g.addView(i2, uxe.t(-1, 48, 55, 8, 24, 8, 12));
-        h.N = g;
-        h.show();
-    }
-
-    public static SpannableStringBuilder i(int i, String str, boolean z) {
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("S");
-        zn2 zn2Var = new zn2(2, new f0d(i, z));
-        zn2Var.d = false;
-        zn2Var.c(gl.M(18.0f));
-        zn2Var.F = gl.M(23.67f);
-        spannableStringBuilder.setSpan(zn2Var, 0, 1, 33);
-        spannableStringBuilder.append((CharSequence) str);
-        return spannableStringBuilder;
-    }
-
-    public static long j(double d, long j) {
-        if (j <= 0 || d <= 0.0d || Double.isInfinite(d)) {
-            return 0L;
-        }
-        return BigDecimal.valueOf(j).multiply(BigDecimal.valueOf(d)).setScale(0, RoundingMode.HALF_UP).longValue();
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

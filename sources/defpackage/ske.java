@@ -1,23 +1,12 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class ske extends c4 {
-    public static final Parcelable.Creator<ske> CREATOR = new z8e((byte) 16);
-    public final int a;
-    public final String b;
+import j$.util.concurrent.ConcurrentHashMap;
+public final class ske {
+    public static final ske c = new ske();
+    public final ConcurrentHashMap b = new ConcurrentHashMap();
+    public final l25 a = new l25((byte) 2);
 
-    public ske(int i, String str) {
-        this.a = i;
-        this.b = str;
-    }
-
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = x3f.r(parcel, 20293);
-        x3f.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        x3f.l(parcel, 3, this.b);
-        x3f.s(parcel, r);
+    public final defpackage.kle a(java.lang.Class r39) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ske.a(java.lang.Class):kle");
     }
 }

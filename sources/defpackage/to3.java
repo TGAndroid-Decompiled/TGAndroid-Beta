@@ -1,28 +1,31 @@
 package defpackage;
 
-import java.util.Locale;
-public final class to3 {
-    public final String a;
-    public final float b;
-    public final boolean c;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.TimeUnit;
+public final class to3 implements Runnable {
+    public final byte a;
+    public final CountDownLatch b;
 
-    public to3(String str, float f, boolean z) {
-        this.a = str;
-        this.b = f;
-        this.c = z;
+    public to3(CountDownLatch countDownLatch, byte b) {
+        this.a = b;
+        this.b = countDownLatch;
     }
 
-    public final String toString() {
-        String str;
-        StringBuilder sb = new StringBuilder();
-        sb.append(this.a);
-        sb.append(String.format(Locale.US, " %.2f", Float.valueOf(this.b)));
-        if (this.c) {
-            str = " sure";
-        } else {
-            str = "";
+    @Override
+    public final void run() {
+        byte b = this.a;
+        CountDownLatch countDownLatch = this.b;
+        switch (b) {
+            case 0:
+                try {
+                    countDownLatch.await(20000L, TimeUnit.MILLISECONDS);
+                    return;
+                } catch (InterruptedException unused) {
+                    return;
+                }
+            default:
+                countDownLatch.countDown();
+                return;
         }
-        sb.append(str);
-        return sb.toString();
     }
 }

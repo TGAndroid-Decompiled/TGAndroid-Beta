@@ -1,64 +1,52 @@
 package defpackage;
-
-import java.util.ArrayList;
-import java.util.HashSet;
-import org.telegram.tgnet.TLRPC;
-public final class keb implements shc {
+public final class keb implements Runnable {
     public final byte a;
-    public final teb b;
+    public final ueb b;
 
-    public keb(teb tebVar, byte b) {
+    public keb(ueb uebVar, byte b) {
         this.a = b;
-        this.b = tebVar;
+        this.b = uebVar;
     }
 
     @Override
-    public final void a(Object obj) {
+    public final void run() {
         byte b = this.a;
-        teb tebVar = this.b;
+        ueb uebVar = this.b;
         switch (b) {
             case 0:
-                yeb yebVar = tebVar.a0;
-                yebVar.i1 = (TLRPC.InputPeer) obj;
-                HashSet hashSet = yebVar.q1;
-                hashSet.clear();
-                if (yebVar.A1 && yebVar.w1) {
-                    yebVar.w1 = false;
-                }
-                shc shcVar = yebVar.M1;
-                if (shcVar != null) {
-                    shcVar.a(yebVar.i1);
-                }
-                efb efbVar = yebVar.N1;
-                if (efbVar != null) {
-                    efbVar.a(new HashSet(hashSet));
-                }
-                tebVar.h(true);
+                uebVar.V = false;
                 return;
             case 1:
-                yeb yebVar2 = tebVar.a0;
-                int i = yeb.T1;
-                yebVar2.B0(new web(5, yebVar2.a, (ArrayList) obj), new ja8(yebVar2, (byte) 1), false);
+                zeb zebVar = uebVar.a0;
+                h31.h(zebVar.c);
+                super/*yx0*/.dismiss();
                 return;
             case 2:
-                yeb yebVar3 = tebVar.a0;
-                HashSet hashSet2 = yebVar3.q1;
-                hashSet2.add(Integer.valueOf(((xab) obj).a));
-                tebVar.h(true);
-                efb efbVar2 = yebVar3.N1;
-                if (efbVar2 != null) {
-                    efbVar2.a(new HashSet(hashSet2));
-                    return;
-                }
+                uebVar.w.setLoading(false);
+                zeb zebVar2 = uebVar.a0;
+                zebVar2.A0();
+                zebVar2.h1.E(0);
+                return;
+            case 3:
+                zeb zebVar3 = uebVar.a0;
+                zebVar3.C1 = 6;
+                zebVar3.h1.E(1);
+                return;
+            case 4:
+                uebVar.n.g(2);
+                uebVar.f.forceLayout();
+                uebVar.k();
                 return;
             default:
-                String str = (String) obj;
-                if (str != null && str.isEmpty()) {
-                    str = null;
+                int i = uebVar.a;
+                zeb zebVar4 = uebVar.a0;
+                if (i == 0) {
+                    zebVar4.dismiss();
+                    return;
+                } else {
+                    zebVar4.onBackPressed();
+                    return;
                 }
-                tebVar.J = str;
-                tebVar.h(false);
-                return;
         }
     }
 }

@@ -1,11 +1,15 @@
 package defpackage;
-public abstract class pud {
-    public static final ha4 a;
-    public static final ha4[] b;
+public final class pud {
+    public static final pud a;
+    public static final pud[] b;
 
     static {
-        ha4 ha4Var = new ha4("register", -1, 1L, true);
-        a = ha4Var;
-        b = new ha4[]{ha4Var, new ha4("unregister", -1, 1L, true)};
+        ?? r0 = new Enum("DEFAULT", 0);
+        a = r0;
+        b = new pud[]{r0, new Enum("SIGNED", 1), new Enum("FIXED", 2)};
+    }
+
+    public static pud[] values() {
+        return (pud[]) b.clone();
     }
 }

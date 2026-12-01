@@ -1,3 +1,5 @@
 package defpackage;
-public final class ds6 extends cs6 {
+
+import android.support.v4.media.session.a;
+public final class ds6 extends a {
 }

@@ -1,11 +1,15 @@
 package defpackage;
-public final class vtd {
-    public static final vtd b = new vtd(new utd("Failure occurred while trying to finish a future.", (byte) 0));
-    public static final vtd c = new vtd(new utd("Failure.exception is unexpectedly null.", (byte) 1));
-    public final Throwable a;
+public final class vtd extends Throwable {
+    public final byte a;
 
-    public vtd(Throwable th) {
-        th.getClass();
-        this.a = th;
+    public vtd(String str, byte b) {
+        super(str);
+        this.a = b;
+    }
+
+    @Override
+    public final Throwable fillInStackTrace() {
+        byte b = this.a;
+        return this;
     }
 }

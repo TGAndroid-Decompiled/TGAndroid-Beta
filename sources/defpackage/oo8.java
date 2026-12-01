@@ -1,31 +1,18 @@
 package defpackage;
+public final class oo8 implements u83 {
+    public final u83 a;
 
-import android.content.Context;
-import android.content.SharedPreferences;
-public final class oo8 extends d26 implements rt4 {
-    public final byte b;
-    public final Context c;
-    public final Object d;
-
-    public oo8(byte b, Context context, Object obj) {
-        super(0);
-        this.b = b;
-        this.c = context;
-        this.d = obj;
+    public oo8(u83 u83Var) {
+        this.a = u83Var;
     }
 
     @Override
-    public final Object invoke() {
-        byte b = this.b;
-        Object obj = this.d;
-        Context context = this.c;
-        switch (b) {
-            case 0:
-                return ine.a(context, ((String) ((m56) obj).a).concat(".preferences_pb"));
-            default:
-                SharedPreferences sharedPreferences = context.getSharedPreferences((String) obj, 0);
-                sharedPreferences.getClass();
-                return sharedPreferences;
-        }
+    public final Object a(gu4 gu4Var, ey2 ey2Var) {
+        return this.a.a(new no8(gu4Var, null, (byte) 0), ey2Var);
+    }
+
+    @Override
+    public final lo4 getData() {
+        return this.a.getData();
     }
 }

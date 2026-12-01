@@ -1,49 +1,86 @@
 package defpackage;
 
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Rect;
 import android.graphics.SurfaceTexture;
-import org.telegram.messenger.voip.VideoCapturerDevice;
-import org.webrtc.EglBase;
-import org.webrtc.EglRenderer;
-import org.webrtc.GlRectDrawer;
-import org.webrtc.VideoFrame;
-import org.webrtc.VideoSink;
-public final class yi8 implements VideoSink {
-    public final EglRenderer a;
-    public SurfaceTexture b;
-    public boolean c;
+import android.view.View;
+import java.util.ArrayList;
+import org.telegram.ui.LaunchActivity;
+public interface yi8 {
+    boolean B();
 
-    public yi8(bj8 bj8Var) {
-        EglRenderer eglRenderer = new EglRenderer("pip-egl");
-        this.a = eglRenderer;
-        eglRenderer.init(VideoCapturerDevice.getEglBase().getEglBaseContext(), EglBase.CONFIG_PLAIN, new GlRectDrawer());
-        bj8Var.setSurfaceTextureListener(new xu5(this, (byte) 1));
-        SurfaceTexture surfaceTexture = bj8Var.getSurfaceTexture();
-        if (surfaceTexture != null && bj8Var.a != null) {
-            int width = bj8Var.getWidth();
-            int height = bj8Var.getHeight();
-            if (!this.c && this.b != surfaceTexture) {
-                this.b = surfaceTexture;
-                if (width > 0 && height > 0) {
-                    eglRenderer.setLayoutAspectRatio(width / height);
-                }
-                eglRenderer.createEglSurface(surfaceTexture);
-            }
-        }
-    }
+    boolean B0();
 
-    public final void a() {
-        if (this.c) {
-            return;
-        }
-        this.c = true;
-        this.a.release();
-        this.b = null;
-    }
+    boolean C(boolean z, float f, x3a x3aVar);
 
-    @Override
-    public final void onFrame(VideoFrame videoFrame) {
-        if (!this.c) {
-            this.a.onFrame(videoFrame);
-        }
-    }
+    boolean D();
+
+    void D0(int i);
+
+    void E(Rect rect);
+
+    View F(LaunchActivity launchActivity);
+
+    void G(View view);
+
+    void K(View view);
+
+    View L();
+
+    boolean M();
+
+    void N(dj8 dj8Var);
+
+    int O();
+
+    void Q();
+
+    int R();
+
+    void S(float f);
+
+    boolean T();
+
+    boolean U();
+
+    tk8 Y();
+
+    void b();
+
+    boolean b0();
+
+    void d(long j);
+
+    void d0();
+
+    boolean g();
+
+    void g0(View view);
+
+    long getDuration();
+
+    void j();
+
+    long k();
+
+    void l(View view);
+
+    void m0();
+
+    int n0();
+
+    float o0();
+
+    int p();
+
+    void r(SurfaceTexture surfaceTexture, Bitmap bitmap);
+
+    void t0(int i, ArrayList arrayList);
+
+    boolean u();
+
+    void w0(Canvas canvas, int i, int i2);
+
+    boolean y0();
 }

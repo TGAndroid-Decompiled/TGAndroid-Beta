@@ -29,7 +29,7 @@ public final class nb7 implements Runnable {
                         int i = sharedPreferences.getInt("count", 0);
                         SerializedData serializedData = new SerializedData(tL_auth_loggedOut.getObjectSize());
                         tL_auth_loggedOut.serializeToStream(serializedData);
-                        sharedPreferences.edit().putString(mm9.j(i, "log_out_token_"), Utilities.f(serializedData.toByteArray())).putInt("count", i + 1).apply();
+                        sharedPreferences.edit().putString(nm9.j(i, "log_out_token_"), Utilities.f(serializedData.toByteArray())).putInt("count", i + 1).apply();
                         BackupAgent.a();
                         return;
                     }
@@ -41,14 +41,14 @@ public final class nb7 implements Runnable {
                     TLRPC.TL_help_passportConfig tL_help_passportConfig = (TLRPC.TL_help_passportConfig) tLObject;
                     String str = tL_help_passportConfig.countries_langs.data;
                     int i2 = tL_help_passportConfig.hash;
-                    vja.g0 = null;
-                    vja.f0 = str;
-                    vja.h0 = i2;
-                    vja.x();
-                    vja.n();
+                    wja.g0 = null;
+                    wja.f0 = str;
+                    wja.h0 = i2;
+                    wja.x();
+                    wja.n();
                     return;
                 }
-                vja.n();
+                wja.n();
                 return;
         }
     }

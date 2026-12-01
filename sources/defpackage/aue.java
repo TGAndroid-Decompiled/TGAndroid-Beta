@@ -1,16 +1,5 @@
 package defpackage;
 public abstract class aue {
-    public static int a(int i) {
-        return (int) (Integer.rotateLeft((int) (i * (-862048943)), 15) * 461845907);
-    }
-
-    public static int b(Object obj) {
-        int hashCode;
-        if (obj == null) {
-            hashCode = 0;
-        } else {
-            hashCode = obj.hashCode();
-        }
-        return a(hashCode);
-    }
+    public static int a = 22336;
+    public static n65 b;
 }

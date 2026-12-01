@@ -22,10 +22,10 @@ public final class hz implements Runnable {
     public final Object e;
     public final Object f;
 
-    public hz(nca ncaVar, a87 a87Var, TLRPC.Message message, long j, int i) {
+    public hz(oca ocaVar, z77 z77Var, TLRPC.Message message, long j, int i) {
         this.a = (byte) 11;
-        this.d = ncaVar;
-        this.e = a87Var;
+        this.d = ocaVar;
+        this.e = z77Var;
         this.f = message;
         this.b = j;
         this.c = i;
@@ -40,7 +40,7 @@ public final class hz implements Runnable {
         ArrayList arrayList2 = (ArrayList) this.f;
         int i = this.c;
         long j = this.b;
-        gl6 gl6Var = vi7Var.K;
+        fl6 fl6Var = vi7Var.K;
         SQLitePreparedStatement sQLitePreparedStatement = null;
         try {
             try {
@@ -67,7 +67,7 @@ public final class hz implements Runnable {
                     executeFast.bindInteger(2, 0);
                     executeFast.bindLong(3, n);
                     executeFast.step();
-                    gl6Var.l(n);
+                    fl6Var.l(n);
                 }
             } else if (arrayList2 != null) {
                 int size2 = arrayList2.size();
@@ -83,7 +83,7 @@ public final class hz implements Runnable {
                     executeFast.bindInteger(2, 0);
                     executeFast.bindLong(3, m);
                     executeFast.step();
-                    gl6Var.l(m);
+                    fl6Var.l(m);
                 }
             } else {
                 executeFast.requery();
@@ -145,11 +145,11 @@ public final class hz implements Runnable {
 
     private final void c() {
         TL_stories.StoryItem storyItem;
-        dbb dbbVar = (dbb) this.d;
+        ebb ebbVar = (ebb) this.d;
         TLObject tLObject = (TLObject) this.e;
         String str = (String) this.f;
-        int i = dbbVar.a;
-        HashSet hashSet = dbbVar.t;
+        int i = ebbVar.a;
+        HashSet hashSet = ebbVar.t;
         int i2 = this.c;
         if (tLObject != null) {
             TL_stories.TL_stories_stories tL_stories_stories = (TL_stories.TL_stories_stories) tLObject;
@@ -163,14 +163,14 @@ public final class hz implements Runnable {
             }
         }
         storyItem = null;
-        dbbVar.W.remove(str);
+        ebbVar.W.remove(str);
         long j = this.b;
         if (storyItem != null) {
             storyItem.dialogId = j;
             TL_stories.TL_updateStory tL_updateStory = new TL_stories.TL_updateStory();
             tL_updateStory.peer = fg7.s1(i).y1(j);
             tL_updateStory.story = storyItem;
-            dbbVar.b0(tL_updateStory);
+            ebbVar.b0(tL_updateStory);
             return;
         }
         Iterator it = hashSet.iterator();
@@ -185,55 +185,55 @@ public final class hz implements Runnable {
             }
         }
         hashSet.add(str);
-        dbbVar.l.edit().putStringSet("unsupported_stories_checked", hashSet).apply();
+        ebbVar.l.edit().putStringSet("unsupported_stories_checked", hashSet).apply();
     }
 
     private final void d() {
         String str;
         String str2;
-        gpb gpbVar = (gpb) this.d;
+        ipb ipbVar = (ipb) this.d;
         ArrayList arrayList = (ArrayList) this.e;
         ArrayList arrayList2 = (ArrayList) this.f;
-        gl6 gl6Var = gpbVar.l;
-        gl6 gl6Var2 = gpbVar.k;
-        gl6 gl6Var3 = gpbVar.j;
-        if (this.c == gpbVar.c) {
+        fl6 fl6Var = ipbVar.l;
+        fl6 fl6Var2 = ipbVar.k;
+        fl6 fl6Var3 = ipbVar.j;
+        if (this.c == ipbVar.c) {
             long j = this.b;
-            gl6Var3.k(j, arrayList);
-            gl6Var2.k(j, arrayList2);
-            ArrayList arrayList3 = (ArrayList) gl6Var.f(j);
-            gl6Var.l(j);
-            if (j == gpbVar.d) {
-                v07 v07Var = gpbVar.b;
+            fl6Var3.k(j, arrayList);
+            fl6Var2.k(j, arrayList2);
+            ArrayList arrayList3 = (ArrayList) fl6Var.f(j);
+            fl6Var.l(j);
+            if (j == ipbVar.d) {
+                u07 u07Var = ipbVar.b;
                 if (j != 0) {
-                    ArrayList arrayList4 = (ArrayList) gl6Var3.f(j);
-                    ArrayList arrayList5 = (ArrayList) gl6Var2.f(j);
+                    ArrayList arrayList4 = (ArrayList) fl6Var3.f(j);
+                    ArrayList arrayList5 = (ArrayList) fl6Var2.f(j);
                     if (arrayList4 != null && !arrayList4.isEmpty() && arrayList5 != null) {
-                        v07Var.u0(arrayList5);
-                        i07 i07Var = (i07) v07Var.b;
+                        u07Var.u0(arrayList5);
+                        h07 h07Var = (h07) u07Var.b;
                         if (bh3.D(j)) {
-                            TLRPC.User user = (TLRPC.User) gpbVar.h.f(j);
+                            TLRPC.User user = (TLRPC.User) ipbVar.h.f(j);
                             if (user != null) {
                                 str2 = pw2.m(0, user.first_name, user.last_name);
                             } else {
                                 str2 = "DELETED USER";
                             }
-                            i07Var.a.setQueueTitle(str2);
+                            h07Var.a.setQueueTitle(str2);
                         } else {
-                            TLRPC.Chat chat = (TLRPC.Chat) gpbVar.i.f(-j);
+                            TLRPC.Chat chat = (TLRPC.Chat) ipbVar.i.f(-j);
                             if (chat != null) {
                                 str = chat.title;
                             } else {
                                 str = "DELETED CHAT";
                             }
-                            i07Var.a.setQueueTitle(str);
+                            h07Var.a.setQueueTitle(str);
                         }
-                        a87 a87Var = (a87) arrayList4.get(0);
-                        tq3 tq3Var = new tq3();
-                        tq3Var.Q((long) (a87Var.L0() * 1000.0d));
-                        tq3Var.R("android.media.metadata.ARTIST", a87Var.w1(true));
-                        tq3Var.R("android.media.metadata.TITLE", a87Var.y1(true));
-                        v07Var.s0(new MediaMetadataCompat((Bundle) tq3Var.a));
+                        z77 z77Var = (z77) arrayList4.get(0);
+                        sq3 sq3Var = new sq3();
+                        sq3Var.Q((long) (z77Var.L0() * 1000.0d));
+                        sq3Var.R("android.media.metadata.ARTIST", z77Var.w1(true));
+                        sq3Var.R("android.media.metadata.TITLE", z77Var.y1(true));
+                        u07Var.s0(new MediaMetadataCompat((Bundle) sq3Var.a));
                     }
                 }
             }
@@ -259,22 +259,22 @@ public final class hz implements Runnable {
         this.f = runnable;
     }
 
-    public hz(uwa uwaVar, TL_stars.TL_starGiftUnique tL_starGiftUnique, long j, String str, int i) {
+    public hz(vwa vwaVar, TL_stars.TL_starGiftUnique tL_starGiftUnique, long j, String str, int i) {
         this.a = (byte) 9;
-        this.d = uwaVar;
+        this.d = vwaVar;
         this.e = tL_starGiftUnique;
         this.b = j;
         this.f = str;
         this.c = i;
     }
 
-    public hz(Context context, int i, zx4 zx4Var, long j, tz4 tz4Var) {
+    public hz(Context context, int i, yx4 yx4Var, long j, sz4 sz4Var) {
         this.a = (byte) 0;
         this.d = context;
         this.c = i;
-        this.e = zx4Var;
+        this.e = yx4Var;
         this.b = j;
-        this.f = tz4Var;
+        this.f = sz4Var;
     }
 
     public hz(Object obj, int i, long j, Object obj2, Object obj3, byte b) {

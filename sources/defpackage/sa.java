@@ -56,7 +56,7 @@ public final class sa implements Comparator {
             case 6:
                 return ((od0) obj2).b - ((od0) obj).b;
             case 7:
-                return Integer.compare(((kq4) obj2).k, ((kq4) obj).k);
+                return Integer.compare(((jq4) obj2).k, ((jq4) obj).k);
             case 8:
                 hh0 hh0Var = (hh0) obj;
                 hh0 hh0Var2 = (hh0) obj2;
@@ -103,13 +103,13 @@ public final class sa implements Comparator {
             case 19:
                 return ((Integer) obj2).compareTo((Integer) obj);
             case 20:
-                return ((a87) obj).e1() - ((a87) obj2).e1();
+                return ((z77) obj).e1() - ((z77) obj2).e1();
             case 21:
-                return ((a87) obj2).e1() - ((a87) obj).e1();
+                return ((z77) obj2).e1() - ((z77) obj).e1();
             case 22:
-                return ((a87) obj2).e1() - ((a87) obj).e1();
+                return ((z77) obj2).e1() - ((z77) obj).e1();
             case 23:
-                return ((yc9) obj2).a.getTop() - ((yc9) obj).a.getTop();
+                return ((zc9) obj2).a.getTop() - ((zc9) obj).a.getTop();
             case 24:
                 xc2 xc2Var = (xc2) obj;
                 xc2 xc2Var2 = (xc2) obj2;
@@ -129,25 +129,25 @@ public final class sa implements Comparator {
             case 26:
                 TLObject tLObject = (TLObject) obj;
                 TLObject tLObject2 = (TLObject) obj2;
-                int j0 = eh2.j0(tLObject);
-                int j02 = eh2.j0(tLObject2);
-                if (j0 > j02) {
+                int k0 = eh2.k0(tLObject);
+                int k02 = eh2.k0(tLObject2);
+                if (k0 > k02) {
                     return 1;
                 }
-                if (j0 < j02) {
+                if (k0 < k02) {
                     return -1;
                 }
                 if (!(tLObject instanceof TLRPC.ChannelParticipant) || !(tLObject2 instanceof TLRPC.ChannelParticipant)) {
                     return 0;
                 }
-                return (int) (a87.B1(((TLRPC.ChannelParticipant) tLObject).peer) - a87.B1(((TLRPC.ChannelParticipant) tLObject2).peer));
+                return (int) (z77.B1(((TLRPC.ChannelParticipant) tLObject).peer) - z77.B1(((TLRPC.ChannelParticipant) tLObject2).peer));
             case 27:
-                int j03 = eh2.j0((TLObject) obj);
-                int j04 = eh2.j0((TLObject) obj2);
-                if (j03 > j04) {
+                int k03 = eh2.k0((TLObject) obj);
+                int k04 = eh2.k0((TLObject) obj2);
+                if (k03 > k04) {
                     return 1;
                 }
-                if (j03 >= j04) {
+                if (k03 >= k04) {
                     return 0;
                 }
                 return -1;

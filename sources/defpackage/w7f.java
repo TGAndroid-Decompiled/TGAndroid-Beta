@@ -1,17 +1,21 @@
 package defpackage;
-public final class w7f implements gv7 {
-    public static final w7f a = new Object();
-
-    static {
-        nsb.z(nsb.q(qsd.class, nsb.u(nsb.q(qsd.class, new kqd(1)), 2)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            hv7 hv7Var = (hv7) obj2;
-            throw null;
+public abstract class w7f {
+    public static final Object a(dz9 dz9Var, dz9 dz9Var2, gu4 gu4Var) {
+        Object br2Var;
+        Object C;
+        try {
+            wcc.a(2, gu4Var);
+            br2Var = gu4Var.invoke(dz9Var2, dz9Var);
+        } catch (Throwable th) {
+            br2Var = new br2(th, false);
         }
-        throw new ClassCastException();
+        zy2 zy2Var = zy2.a;
+        if (br2Var != zy2Var && (C = dz9Var.C(br2Var)) != wkd.b) {
+            if (!(C instanceof br2)) {
+                return wkd.a(C);
+            }
+            throw ((br2) C).a;
+        }
+        return zy2Var;
     }
 }

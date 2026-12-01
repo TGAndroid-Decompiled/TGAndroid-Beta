@@ -64,7 +64,7 @@ public abstract class i33 {
         this.a = bundle;
     }
 
-    public i33(i4d i4dVar, String str, qi5 qi5Var) {
-        this.a = i4dVar;
+    public i33(k4d k4dVar, String str, pi5 pi5Var) {
+        this.a = k4dVar;
     }
 }

@@ -23,10 +23,10 @@ public final class ai3 implements Runnable {
         yk3 yk3Var = this.b;
         switch (b) {
             case 0:
-                yk3Var.c4(tL_attachMenuBot, launchActivity);
+                yk3Var.d4(tL_attachMenuBot, launchActivity);
                 return;
             default:
-                yk3Var.a4(tL_attachMenuBot, launchActivity);
+                yk3Var.b4(tL_attachMenuBot, launchActivity);
                 return;
         }
     }

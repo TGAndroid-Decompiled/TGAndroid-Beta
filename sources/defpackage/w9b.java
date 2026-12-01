@@ -1,10 +1,10 @@
 package defpackage;
 
-import android.view.View;
-import org.telegram.ui.Components.EditTextBoldCursor;
-public final class w9b extends EditTextBoldCursor {
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(gl.M(50.0f), 1073741824));
-    }
+import java.util.ArrayList;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.ActionBar.e;
+public final class w9b extends AlertDialog$Builder {
+    public ArrayList c;
+    public boolean d;
+    public e e;
 }

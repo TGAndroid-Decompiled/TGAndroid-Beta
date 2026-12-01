@@ -17,8 +17,8 @@ public final class um extends Drawable.ConstantState {
     public boolean F;
     public boolean G;
     public int[][] H;
-    public gl6 I;
-    public jta J;
+    public fl6 I;
+    public kta J;
     public final xm a;
     public Resources b;
     public int c;
@@ -142,8 +142,8 @@ public final class um extends Drawable.ConstantState {
             return;
         }
         this.H = new int[this.g.length];
-        this.I = new gl6();
-        this.J = new jta();
+        this.I = new fl6();
+        this.J = new kta();
     }
 
     public final int a(Drawable drawable) {
@@ -269,11 +269,11 @@ public final class um extends Drawable.ConstantState {
         if (i < 0) {
             return 0;
         }
-        jta jtaVar = this.J;
+        kta ktaVar = this.J;
         Integer num = 0;
-        jtaVar.getClass();
-        int a = xr3.a(jtaVar.c, i, jtaVar.a);
-        if (a >= 0 && (obj = jtaVar.b[a]) != qnd.a) {
+        ktaVar.getClass();
+        int a = wr3.a(ktaVar.c, i, ktaVar.a);
+        if (a >= 0 && (obj = ktaVar.b[a]) != rnd.a) {
             num = obj;
         }
         return num.intValue();

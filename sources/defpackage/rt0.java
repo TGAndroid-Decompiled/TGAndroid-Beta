@@ -13,12 +13,12 @@ public final class rt0 implements RequestDelegate {
     public final Object d;
     public final Object e;
 
-    public rt0(hd hdVar, long j, k5 k5Var, ni7 ni7Var) {
+    public rt0(hd hdVar, long j, k5 k5Var, mi7 mi7Var) {
         this.a = (byte) 2;
         this.d = hdVar;
         this.b = j;
         this.c = k5Var;
-        this.e = ni7Var;
+        this.e = mi7Var;
     }
 
     @Override
@@ -29,13 +29,13 @@ public final class rt0 implements RequestDelegate {
         Object obj3 = this.c;
         switch (b) {
             case 0:
-                gl.d3(new od7((wt0) obj3, (hd) obj2, tLObject, this.b, (shc) obj));
+                gl.d3(new od7((wt0) obj3, (hd) obj2, tLObject, this.b, (vhc) obj));
                 return;
             case 1:
-                gl.d3(new bn1((e) obj3, tLObject, (lf7) obj2, tL_error, (px3) obj, this.b, (byte) 2));
+                gl.d3(new bn1((e) obj3, tLObject, (lf7) obj2, tL_error, (zw3) obj, this.b, (byte) 2));
                 return;
             case 2:
-                gl.d3(new od7((hd) obj2, tLObject, this.b, (k5) obj3, (ni7) obj, (byte) 8));
+                gl.d3(new od7((hd) obj2, tLObject, this.b, (k5) obj3, (mi7) obj, (byte) 8));
                 return;
             case 3:
                 gl.d3(new od7((fg7) obj3, tLObject, this.b, (TLRPC.messages_SavedReactionTags) obj2, (TLRPC.TL_messages_getSavedReactionTags) obj, (byte) 11));
@@ -53,33 +53,33 @@ public final class rt0 implements RequestDelegate {
                     }
                     fg7Var.W3(tL_messages_affectedHistory.pts, -1, tL_messages_affectedHistory.pts_count);
                     vi7 messagesStorage = fg7Var.getMessagesStorage();
-                    messagesStorage.a.c(new xh7(messagesStorage, j, (byte) 4));
+                    messagesStorage.a.c(new wh7(messagesStorage, j, (byte) 4));
                     return;
                 }
                 return;
             case 5:
-                gl.d3(new bn1((wza) obj3, tLObject, (String) obj2, (TL_stars.InputSavedStarGift) obj, tL_error, this.b, (byte) 4));
+                gl.d3(new bn1((xza) obj3, tLObject, (String) obj2, (TL_stars.InputSavedStarGift) obj, tL_error, this.b, (byte) 4));
                 return;
             case 6:
-                gl.d3(new od7((i2b) obj3, tLObject, (a87) obj2, this.b, (Runnable) obj, (byte) 17));
+                gl.d3(new od7((j2b) obj3, tLObject, (z77) obj2, this.b, (Runnable) obj, (byte) 17));
                 return;
             default:
-                v3c v3cVar = (v3c) obj3;
+                x3c x3cVar = (x3c) obj3;
                 e eVar = (e) obj2;
                 ArrayList arrayList = (ArrayList) obj;
-                v3cVar.getClass();
+                x3cVar.getClass();
                 if (tL_error != null) {
                     boolean equals = "PINNED_TOO_MUCH".equals(tL_error.text);
                     long j2 = this.b;
                     if (equals) {
                         if (eVar != null) {
-                            v3cVar.a(j2, arrayList, true);
-                            gl.d3(new yf2(v3cVar, eVar, (byte) 14));
+                            x3cVar.a(j2, arrayList, true);
+                            gl.d3(new yf2(x3cVar, eVar, (byte) 14));
                             return;
                         }
                         return;
                     } else if ("PINNED_TOPIC_NOT_MODIFIED".equals(tL_error.text)) {
-                        gl.d3(new gq2((Object) v3cVar, j2, false, (byte) 4));
+                        gl.d3(new gq2((Object) x3cVar, j2, false, (byte) 4));
                         return;
                     } else {
                         return;

@@ -1,22 +1,6 @@
 package defpackage;
-public final class jqb {
-    public static final String d;
-    public static final String e;
-    public static final String f;
-    public final int a;
-    public final int b;
-    public final int c;
-
-    static {
-        String str = jhc.a;
-        d = "0";
-        e = "1";
-        f = "2";
-    }
-
-    public jqb(int i, int i2, int i3) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
-    }
+public abstract class jqb {
+    public static final z31 a = new z31((tk2) null, false);
+    public static final z31 b = new z31((tk2) null, true);
+    public static final z31 c = new z31(tk2.d, false);
 }

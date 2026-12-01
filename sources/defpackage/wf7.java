@@ -6,7 +6,7 @@ public final class wf7 {
     public final boolean a;
     public final int b;
     public final ArrayList c = new ArrayList();
-    public final gl6 d = new gl6();
+    public final fl6 d = new fl6();
 
     public wf7(int i, int i2) {
         this.a = i;
@@ -38,7 +38,7 @@ public final class wf7 {
             }
             return wf7Var;
         } catch (Exception e) {
-            ae4.g(e, true);
+            zd4.g(e, true);
             return null;
         }
     }

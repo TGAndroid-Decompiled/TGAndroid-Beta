@@ -1,5 +1,5 @@
 package defpackage;
-public final class vi0 implements t3a {
+public final class vi0 implements u3a {
     public final xi0 a;
     public final long b;
     public final long c;
@@ -27,9 +27,9 @@ public final class vi0 implements t3a {
     }
 
     @Override
-    public final s3a e(long j) {
-        v3a v3aVar = new v3a(j, wi0.a(this.a.d(j), 0L, this.c, this.d, this.e, this.f));
-        return new s3a(v3aVar, v3aVar);
+    public final t3a e(long j) {
+        w3a w3aVar = new w3a(j, wi0.a(this.a.d(j), 0L, this.c, this.d, this.e, this.f));
+        return new t3a(w3aVar, w3aVar);
     }
 
     @Override

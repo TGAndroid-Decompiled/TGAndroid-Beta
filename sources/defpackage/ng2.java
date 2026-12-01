@@ -22,7 +22,7 @@ public final class ng2 implements qe2 {
 
     @Override
     public final void a(TLRPC.User user) {
-        this.f.v0(user);
+        this.f.w0(user);
     }
 
     @Override
@@ -41,7 +41,7 @@ public final class ng2 implements qe2 {
                 }
                 TLObject tLObject = (TLObject) arrayList.get(i3);
                 if (tLObject instanceof TLRPC.ChannelParticipant) {
-                    if (a87.B1(((TLRPC.ChannelParticipant) tLObject).peer) == j) {
+                    if (z77.B1(((TLRPC.ChannelParticipant) tLObject).peer) == j) {
                         if (i == 1) {
                             tL_channelParticipant = new TLRPC.TL_channelParticipantAdmin();
                         } else {
@@ -78,7 +78,7 @@ public final class ng2 implements qe2 {
                     if (indexOf >= 0) {
                         eh2Var.r.participants.participants.set(indexOf, tL_chatParticipant);
                     }
-                    eh2Var.t0();
+                    eh2Var.u0();
                 }
                 i3++;
             }
@@ -86,7 +86,7 @@ public final class ng2 implements qe2 {
                 this.e[0] = true;
             }
         } else if (i2 == 1 && i == 0) {
-            eh2Var.y0(j);
+            eh2Var.z0(j);
         }
     }
 }

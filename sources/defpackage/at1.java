@@ -24,8 +24,8 @@ public final class at1 extends FrameLayout {
             canvas.save();
             canvas.clipRect(0, 0, getMeasuredWidth(), gl.M(48.0f));
         }
-        dra[] draVarArr = ov1Var.S2;
-        if (view != draVarArr[0] && view != draVarArr[1]) {
+        era[] eraVarArr = ov1Var.S2;
+        if (view != eraVarArr[0] && view != eraVarArr[1]) {
             boolean drawChild = super.drawChild(canvas, view, j);
             if (view == ov1Var.O2) {
                 canvas.restore();

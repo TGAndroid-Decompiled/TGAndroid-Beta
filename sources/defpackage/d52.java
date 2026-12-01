@@ -4,18 +4,18 @@ import org.telegram.ui.ActionBar.a;
 public final class d52 {
     public static final pm i = new pm("headerAlpha", (byte) 9);
     public final a a;
-    public final kqa b;
-    public final tr9 c;
+    public final lqa b;
+    public final vr9 c;
     public float d;
     public float e;
     public boolean f;
     public boolean g = true;
     public boolean h = true;
 
-    public d52(a aVar, kqa kqaVar, tr9 tr9Var) {
+    public d52(a aVar, lqa lqaVar, vr9 vr9Var) {
         this.a = aVar;
-        this.b = kqaVar;
-        this.c = tr9Var;
+        this.b = lqaVar;
+        this.c = vr9Var;
         a();
     }
 
@@ -43,12 +43,12 @@ public final class d52 {
             i2 = 4;
         }
         aVar.setVisibility(i2);
-        kqa kqaVar = this.b;
-        kqaVar.setAlpha(f2);
+        lqa lqaVar = this.b;
+        lqaVar.setAlpha(f2);
         if (f2 > 0.0f) {
             i3 = 0;
         }
-        kqaVar.setVisibility(i3);
+        lqaVar.setVisibility(i3);
     }
 
     public final void b(float f) {

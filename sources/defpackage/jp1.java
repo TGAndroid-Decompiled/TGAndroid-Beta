@@ -1,5 +1,5 @@
 package defpackage;
-public final class jp1 implements khc {
+public final class jp1 implements nhc {
     public final byte a;
     public final Object b;
     public final Object c;

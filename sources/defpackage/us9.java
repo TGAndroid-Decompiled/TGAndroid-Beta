@@ -1,15 +1,5 @@
 package defpackage;
 
-import android.media.MediaCodec;
-import java.nio.ByteBuffer;
-public final class us9 {
-    public final boolean a;
-    public final ByteBuffer b;
-    public final MediaCodec.BufferInfo c;
-
-    public us9(boolean z, ByteBuffer byteBuffer, MediaCodec.BufferInfo bufferInfo) {
-        this.a = z;
-        this.b = byteBuffer;
-        this.c = bufferInfo;
-    }
+import java.io.IOException;
+public final class us9 extends IOException {
 }

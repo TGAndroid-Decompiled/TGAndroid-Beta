@@ -5,23 +5,23 @@ import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.HashSet;
 import org.telegram.tgnet.tl.TL_stars;
-public final class ch9 implements qhc {
+public final class ch9 implements thc {
     public final byte a;
     public final ii9 b;
-    public final tec[] c;
+    public final vec[] c;
 
-    public ch9(ii9 ii9Var, tec[] tecVarArr, byte b) {
+    public ch9(ii9 ii9Var, vec[] vecVarArr, byte b) {
         this.a = b;
         this.b = ii9Var;
-        this.c = tecVarArr;
+        this.c = vecVarArr;
     }
 
     @Override
-    public final void k(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
+    public final void f(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
         byte b = this.a;
-        tec[] tecVarArr = this.c;
+        vec[] vecVarArr = this.c;
         ii9 ii9Var = this.b;
-        fdc fdcVar = (fdc) obj;
+        hdc hdcVar = (hdc) obj;
         View view = (View) obj2;
         Integer num = (Integer) number;
         Float f = (Float) serializable;
@@ -29,7 +29,7 @@ public final class ch9 implements qhc {
         switch (b) {
             case 0:
                 ii9Var.getClass();
-                int i = ((TL_stars.starGiftAttributeBackdrop) fdcVar.H).backdrop_id;
+                int i = ((TL_stars.starGiftAttributeBackdrop) hdcVar.H).backdrop_id;
                 zh9 zh9Var = ii9Var.e;
                 boolean contains = zh9Var.l.contains(Integer.valueOf(i));
                 HashSet hashSet = zh9Var.l;
@@ -53,15 +53,15 @@ public final class ch9 implements qhc {
                     hashSet.remove(Integer.valueOf(i));
                 }
                 zh9Var.p();
-                tec tecVar = tecVarArr[0];
-                if (tecVar != null) {
-                    tecVar.g3.O(true);
+                vec vecVar = vecVarArr[0];
+                if (vecVar != null) {
+                    vecVar.g3.O(true);
                     return;
                 }
                 return;
             case 1:
                 ii9Var.getClass();
-                long j = ((TL_stars.starGiftAttributeModel) fdcVar.H).document.id;
+                long j = ((TL_stars.starGiftAttributeModel) hdcVar.H).document.id;
                 zh9 zh9Var2 = ii9Var.e;
                 boolean contains2 = zh9Var2.k.contains(Long.valueOf(j));
                 HashSet hashSet2 = zh9Var2.k;
@@ -85,18 +85,18 @@ public final class ch9 implements qhc {
                     hashSet2.remove(Long.valueOf(j));
                 }
                 zh9Var2.p();
-                tec tecVar2 = tecVarArr[0];
-                if (tecVar2 != null) {
-                    tecVar2.g3.O(true);
+                vec vecVar2 = vecVarArr[0];
+                if (vecVar2 != null) {
+                    vecVar2.g3.O(true);
                     return;
                 }
                 return;
             case 2:
-                ii9Var.k0(tecVarArr, fdcVar, view);
+                ii9Var.l0(vecVarArr, hdcVar, view);
                 return;
             default:
                 ii9Var.getClass();
-                long j3 = ((TL_stars.starGiftAttributePattern) fdcVar.H).document.id;
+                long j3 = ((TL_stars.starGiftAttributePattern) hdcVar.H).document.id;
                 zh9 zh9Var3 = ii9Var.e;
                 boolean contains3 = zh9Var3.m.contains(Long.valueOf(j3));
                 HashSet hashSet3 = zh9Var3.m;
@@ -120,9 +120,9 @@ public final class ch9 implements qhc {
                     hashSet3.remove(Long.valueOf(j3));
                 }
                 zh9Var3.p();
-                tec tecVar3 = tecVarArr[0];
-                if (tecVar3 != null) {
-                    tecVar3.g3.O(true);
+                vec vecVar3 = vecVarArr[0];
+                if (vecVar3 != null) {
+                    vecVar3.g3.O(true);
                     return;
                 }
                 return;

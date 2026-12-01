@@ -2,7 +2,7 @@ package defpackage;
 
 import j$.util.Objects;
 import java.util.ArrayList;
-public final class ia extends soe {
+public final class ia extends toe {
     public final byte a = 0;
     public ArrayList b;
     public ArrayList c;
@@ -38,9 +38,9 @@ public final class ia extends soe {
                 }
                 return jaVar.equals(jaVar2);
             default:
-                n5c n5cVar = (n5c) this.b.get(i);
-                n5c n5cVar2 = (n5c) this.c.get(i2);
-                if (n5cVar.a != n5cVar2.a || !Objects.equals(n5cVar.b, n5cVar2.b)) {
+                p5c p5cVar = (p5c) this.b.get(i);
+                p5c p5cVar2 = (p5c) this.c.get(i2);
+                if (p5cVar.a != p5cVar2.a || !Objects.equals(p5cVar.b, p5cVar2.b)) {
                     return false;
                 }
                 return true;

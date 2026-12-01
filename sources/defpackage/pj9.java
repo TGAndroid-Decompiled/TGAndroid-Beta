@@ -14,10 +14,10 @@ public final class pj9 implements TextWatcher {
         qj9 qj9Var = this.a;
         if (qj9Var.Z1 != null) {
             qj9Var.Z1 = null;
-            qj9Var.W1.i(ve6.M0(2131754044, null), true, true);
-            oec oecVar = qj9Var.Q1;
-            if (oecVar != null) {
-                oecVar.O(true);
+            qj9Var.W1.i(ue6.M0(2131754044, null), true, true);
+            qec qecVar = qj9Var.Q1;
+            if (qecVar != null) {
+                qecVar.O(true);
             }
         }
         qj9Var.T0();

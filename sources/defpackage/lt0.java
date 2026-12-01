@@ -9,7 +9,7 @@ import org.telegram.ui.ActionBar.e;
 public final class lt0 extends FrameLayout {
     public final int a;
     public final ArrayList b;
-    public final tec c;
+    public final vec c;
     public String d;
     public boolean e;
     public boolean f;
@@ -20,8 +20,8 @@ public final class lt0 extends FrameLayout {
     public lt0(mt0 mt0Var, Context context, int i) {
         super(context);
         int i2;
-        ysb ysbVar;
-        k15 k15Var;
+        atb atbVar;
+        j15 j15Var;
         this.r = mt0Var;
         this.b = new ArrayList();
         this.d = "";
@@ -33,18 +33,18 @@ public final class lt0 extends FrameLayout {
         int classGuid = mt0Var.getClassGuid();
         c cVar = new c(this, (byte) 18);
         ng0 ng0Var = new ng0(this, (byte) 13);
-        ysbVar = ((e) mt0Var).resourceProvider;
-        tec tecVar = new tec(context, i2, classGuid, true, cVar, ng0Var, null, ysbVar);
-        this.c = tecVar;
-        tecVar.y1(gl.M(12.0f), gl.M(16.0f), false);
-        tecVar.g3.r = false;
-        tecVar.setCaptureSectionsDecoratorAllowed(true);
-        tecVar.setClipToPadding(false);
-        tecVar.setOverScrollMode(0);
-        addView(tecVar, uxe.c(-1.0f, -1));
-        k15Var = ((e) mt0Var).glassEngine;
-        k15Var.b(tecVar);
-        tecVar.j(new y(this, (byte) 8));
+        atbVar = ((e) mt0Var).resourceProvider;
+        vec vecVar = new vec(context, i2, classGuid, true, cVar, ng0Var, null, atbVar);
+        this.c = vecVar;
+        vecVar.y1(gl.M(12.0f), gl.M(16.0f), false);
+        vecVar.g3.r = false;
+        vecVar.setCaptureSectionsDecoratorAllowed(true);
+        vecVar.setClipToPadding(false);
+        vecVar.setOverScrollMode(0);
+        addView(vecVar, vxe.c(-1.0f, -1));
+        j15Var = ((e) mt0Var).glassEngine;
+        j15Var.b(vecVar);
+        vecVar.j(new y(this, (byte) 8));
     }
 
     public final void a() {

@@ -4,101 +4,79 @@ import android.content.Context;
 import android.text.TextUtils;
 import android.view.View;
 import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
 import android.widget.TextView;
-import java.util.HashSet;
-public final class nga extends LinearLayout implements vsb {
-    public final ysb a;
-    public final x87 b;
-    public final FrameLayout c;
-    public final ImageView d;
-    public final TextView e;
-    public final TextView f;
-    public final TextView h;
-    public boolean n;
-    public boolean r;
+public final class nga extends gdc {
+    static {
+        gdc.h(new gdc());
+    }
 
-    public nga(Context context, ysb ysbVar) {
-        super(context);
-        this.n = true;
-        this.a = ysbVar;
-        setOrientation(0);
-        FrameLayout frameLayout = new FrameLayout(context);
-        this.c = frameLayout;
-        x87 x87Var = new x87((byte) 1);
-        this.b = x87Var;
-        frameLayout.setBackground(x87Var);
-        ImageView imageView = new ImageView(context);
-        this.d = imageView;
-        imageView.setScaleType(ImageView.ScaleType.FIT_CENTER);
-        frameLayout.addView(imageView, uxe.e(24, 24, 17));
-        LinearLayout i = mm9.i(context, 1);
-        TextView textView = new TextView(context);
-        this.e = textView;
-        textView.setTextSize(1, 16.0f);
-        TextView m = yo8.m(i, textView, uxe.k(0.0f, 0.0f, 0.0f, 0.0f, -1, -2), context);
-        this.f = m;
-        m.setTextSize(1, 13.0f);
-        TextView m2 = yo8.m(i, m, uxe.k(0.0f, 4.0f, 0.0f, 0.0f, -1, -2), context);
-        this.h = m2;
-        m2.setTextSize(1, 16.0f);
-        if (ve6.a0) {
-            addView(m2, uxe.t(-2, -2, 16, 20, 0, 0, 0));
-            addView(i, uxe.q(0, -2, 1.0f, 23, 20, 0, 18, 0));
-            addView(frameLayout, uxe.t(28, 28, 21, 0, 0, 18, 0));
-        } else {
-            addView(frameLayout, uxe.t(28, 28, 19, 18, 0, 0, 0));
-            addView(i, uxe.q(0, -2, 1.0f, 23, 18, 0, 20, 0));
-            addView(m2, uxe.t(-2, -2, 16, 0, 0, 20, 0));
-        }
-        updateColors();
+    public static hdc i(int i, int i2, int i3, int i4, CharSequence charSequence, CharSequence charSequence2, CharSequence charSequence3) {
+        hdc L = hdc.L(nga.class);
+        L.d = i;
+        L.k = i4;
+        L.m = charSequence;
+        L.n = charSequence2;
+        L.o = charSequence3;
+        L.C = (i3 << 32) | (i2 & 4294967295L);
+        return L;
     }
 
     @Override
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(ctb.G6));
-        hashSet.add(Integer.valueOf(ctb.y6));
-        hashSet.add(Integer.valueOf(ctb.n6));
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        float f;
-        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824);
-        if (this.r) {
-            f = 60.0f;
-        } else {
-            f = 50.0f;
-        }
-        super.onMeasure(makeMeasureSpec, View.MeasureSpec.makeMeasureSpec(gl.M(f), 1073741824));
-    }
-
-    public void setValue(CharSequence charSequence) {
+    public final void b(View view, hdc hdcVar, boolean z, qec qecVar, vec vecVar) {
+        boolean z2;
         int i;
-        if (!TextUtils.isEmpty(charSequence)) {
+        float f;
+        long j = hdcVar.C;
+        int i2 = (int) j;
+        int i3 = (int) (j >>> 32);
+        oga ogaVar = (oga) view;
+        int i4 = hdcVar.k;
+        CharSequence charSequence = hdcVar.m;
+        CharSequence charSequence2 = hdcVar.n;
+        CharSequence charSequence3 = hdcVar.o;
+        TextView textView = ogaVar.e;
+        TextView textView2 = ogaVar.f;
+        int i5 = 0;
+        if (i2 == 0 && i3 == 0) {
+            z2 = false;
+        } else {
+            z2 = true;
+        }
+        ogaVar.n = z2;
+        FrameLayout frameLayout = ogaVar.c;
+        if (i4 != 0) {
             i = 0;
         } else {
             i = 8;
         }
-        TextView textView = this.h;
-        textView.setVisibility(i);
+        frameLayout.setVisibility(i);
+        float f2 = 0.0f;
+        if (i4 == 0) {
+            f = gl.M(2.0f);
+        } else {
+            f = 0.0f;
+        }
+        textView.setTranslationX(f);
+        if (i4 == 0) {
+            f2 = gl.M(2.0f);
+        }
+        textView2.setTranslationX(f2);
+        ogaVar.b.b(i2, i3);
+        ogaVar.d.setImageResource(i4);
         textView.setText(charSequence);
+        boolean isEmpty = TextUtils.isEmpty(charSequence2);
+        ogaVar.r = !isEmpty;
+        if (isEmpty) {
+            i5 = 8;
+        }
+        textView2.setVisibility(i5);
+        textView2.setText(charSequence2);
+        ogaVar.setValue(charSequence3);
+        ogaVar.updateColors();
     }
 
     @Override
-    public final void updateColors() {
-        boolean z;
-        int i = ctb.G6;
-        ysb ysbVar = this.a;
-        this.e.setTextColor(ctb.v0(i, ysbVar));
-        this.f.setTextColor(ctb.v0(ctb.y6, ysbVar));
-        this.h.setTextColor(ctb.v0(ctb.n6, ysbVar));
-        if (this.n && (ysbVar == null ? ctb.I.o() : ysbVar.b())) {
-            z = true;
-        } else {
-            z = false;
-        }
-        this.b.b = z;
+    public final View d(Context context, ub9 ub9Var, int i, atb atbVar) {
+        return new oga(context, atbVar);
     }
 }

@@ -4,12 +4,12 @@ import android.content.Context;
 import android.view.ActionMode;
 import android.view.Menu;
 import java.util.ArrayList;
-public final class w72 extends om8 {
+public final class w72 extends pm8 {
     public final int G;
     public final c30 H;
 
-    public w72(c30 c30Var, Context context, int i, ysb ysbVar, int i2) {
-        super(context, i, null, ysbVar);
+    public w72(c30 c30Var, Context context, int i, atb atbVar, int i2) {
+        super(context, i, null, atbVar);
         this.H = c30Var;
         this.G = i2;
     }
@@ -20,7 +20,7 @@ public final class w72 extends om8 {
         if (!b82Var.J && this.G == 11 && bzVar.isFocused() && bzVar.hasSelection()) {
             Menu menu = actionMode.getMenu();
             if (menu.findItem(16908321) != null) {
-                ov1.D6(menu, ((ov1) b82Var.d.k1).h, false, true, true, true);
+                ov1.E6(menu, ((ov1) b82Var.d.k1).h, false, true, true, true);
             }
         }
     }
@@ -32,9 +32,9 @@ public final class w72 extends om8 {
     }
 
     @Override
-    public final void k(om8 om8Var) {
+    public final void k(pm8 pm8Var) {
         q53 q53Var = b82.E1;
-        ((b82) this.H.e).q0(om8Var);
+        ((b82) this.H.e).q0(pm8Var);
     }
 
     @Override

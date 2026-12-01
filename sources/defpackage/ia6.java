@@ -30,13 +30,13 @@ public final class ia6 extends y1 {
     }
 
     @Override
-    public final tl2 h(uq3 uq3Var) {
-        if (uq3Var.h) {
+    public final tl2 h(tq3 tq3Var) {
+        if (tq3Var.h) {
             this.b = true;
             this.c = 0;
         } else if (this.b) {
             this.c++;
         }
-        return tl2.a(uq3Var.b);
+        return tl2.a(tq3Var.b);
     }
 }

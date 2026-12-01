@@ -1,7 +1,7 @@
 package defpackage;
 
 import org.telegram.tgnet.tl.TL_account;
-public final class xh3 implements shc {
+public final class xh3 implements vhc {
     public final byte a;
     public final yk3 b;
 
@@ -17,10 +17,10 @@ public final class xh3 implements shc {
         switch (b) {
             case 0:
                 yk3Var.Q1 = (Long) obj;
-                yk3Var.p5();
+                yk3Var.q5();
                 return;
             default:
-                yk3Var.p4((TL_account.TL_birthday) obj);
+                yk3Var.q4((TL_account.TL_birthday) obj);
                 return;
         }
     }

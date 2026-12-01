@@ -10,7 +10,7 @@ import j$.util.Objects;
 import java.io.File;
 public final class tc1 {
     public final sc1 a;
-    public final rcb b;
+    public final scb b;
     public uc1 c;
     public Runnable d;
     public oc1 e;
@@ -22,7 +22,7 @@ public final class tc1 {
 
     public tc1(File file, sc1 sc1Var) {
         this.a = sc1Var;
-        this.b = new rcb(new ap4(file.getAbsolutePath(), file, (byte) 29), sc1Var.D(), sc1Var.y(), new gs0(this, (byte) 22));
+        this.b = new scb(new zo4(file.getAbsolutePath(), file, (byte) 29), sc1Var.D(), sc1Var.y(), new gs0(this, (byte) 22));
     }
 
     public static void e(View view, float[] fArr) {
@@ -42,7 +42,7 @@ public final class tc1 {
 
     public static void g(yc1 yc1Var, float[] fArr) {
         float extendedPaddingTop;
-        vv3 editText = yc1Var.getEditText();
+        uv3 editText = yc1Var.getEditText();
         Layout layout = editText.getLayout();
         if (layout != null && layout.getLineCount() > 0) {
             extendedPaddingTop = editText.getBaseline() - layout.getLineBaseline(0);
@@ -62,14 +62,14 @@ public final class tc1 {
         sc1 sc1Var = this.a;
         yc1 m = sc1Var.m();
         m.setLoading(true);
-        rcb rcbVar = this.b;
-        Objects.requireNonNull(rcbVar);
-        m.setPendingProvider(new ng0(rcbVar, (byte) 29));
+        scb scbVar = this.b;
+        Objects.requireNonNull(scbVar);
+        m.setPendingProvider(new ng0(scbVar, (byte) 29));
         sc1Var.F(m);
-        rcbVar.i();
-        rcbVar.n = new qc1(sc1Var, (byte) 0);
-        rcbVar.u = new rc1(new TextPaint(m.getEditText().getPaint()), (byte) 0);
-        rcbVar.v = m.getLineWidth() * 0.96f;
+        scbVar.i();
+        scbVar.n = new qc1(sc1Var, (byte) 0);
+        scbVar.u = new rc1(new TextPaint(m.getEditText().getPaint()), (byte) 0);
+        scbVar.v = m.getLineWidth() * 0.96f;
         uc1 uc1Var = this.c;
         if (uc1Var != null) {
             uc1Var.e();
@@ -77,16 +77,16 @@ public final class tc1 {
         }
         Context context = m.getContext();
         FrameLayout j = sc1Var.j();
-        ysb l = sc1Var.l();
-        vn3 vn3Var = rcbVar.f;
-        if (vn3Var == null) {
+        atb l = sc1Var.l();
+        un3 un3Var = scbVar.f;
+        if (un3Var == null) {
             t = "";
         } else {
-            t = io3.t(vn3Var.u());
+            t = ho3.t(un3Var.u());
         }
         uc1 uc1Var2 = new uc1(context, j, l, t, new l31(this, m, (byte) 15));
         this.c = uc1Var2;
-        this.b.h(sc1Var.D(), sc1Var.y(), new v07(this, uc1Var2, m, (byte) 14));
+        this.b.h(sc1Var.D(), sc1Var.y(), new u07(this, uc1Var2, m, (byte) 14));
     }
 
     public final void b(yc1 yc1Var) {
@@ -94,7 +94,7 @@ public final class tc1 {
         yc1Var.setPositionProvider(new qc1(sc1Var, (byte) 1));
         yc1Var.setOnEditing(new y0(this, yc1Var, (byte) 12));
         yc1Var.setOnSeek(new wf2(sc1Var, (byte) 13));
-        yc1Var.setRangeProvider(new red(this));
+        yc1Var.setRangeProvider(new sed(this));
     }
 
     public final boolean c() {
@@ -140,7 +140,7 @@ public final class tc1 {
         if (oc1Var2 == null) {
             oc1 oc1Var3 = new oc1(yc1Var.getContext());
             this.e = oc1Var3;
-            oc1Var3.setOnClick(new shc(this) {
+            oc1Var3.setOnClick(new vhc(this) {
                 public final tc1 b;
 
                 {
@@ -149,7 +149,7 @@ public final class tc1 {
 
                 @Override
                 public final void a(Object obj) {
-                    ocb ocbVar;
+                    pcb pcbVar;
                     char c;
                     String charSequence;
                     boolean z;
@@ -167,14 +167,14 @@ public final class tc1 {
                                 tc1.g(yc1Var2, fArr);
                                 String str = null;
                                 if (yc1Var2.G0) {
-                                    ocbVar = yc1Var2.w(intValue);
+                                    pcbVar = yc1Var2.w(intValue);
                                 } else {
-                                    ocbVar = null;
+                                    pcbVar = null;
                                 }
-                                if (ocbVar != null) {
-                                    yc1Var2.E0 = ocbVar;
+                                if (pcbVar != null) {
+                                    yc1Var2.E0 = pcbVar;
                                     yc1Var2.H0 = true;
-                                    CharSequence charSequence3 = ocbVar.c;
+                                    CharSequence charSequence3 = pcbVar.c;
                                     String str2 = "";
                                     if (charSequence3 == null) {
                                         charSequence3 = "";
@@ -182,14 +182,14 @@ public final class tc1 {
                                     yc1Var2.setText(charSequence3);
                                     yc1Var2.H0 = false;
                                     yc1Var2.getEditText().setSelection(yc1Var2.getEditText().length());
-                                    shc shcVar = yc1Var2.M0;
-                                    if (shcVar != null) {
+                                    vhc vhcVar = yc1Var2.M0;
+                                    if (vhcVar != null) {
                                         xc1 xc1Var = yc1Var2.O0;
-                                        long j = ocbVar.a;
+                                        long j = pcbVar.a;
                                         if (xc1Var != null) {
-                                            j = Math.max(j, ((tc1) ((red) xc1Var).a).a.D());
+                                            j = Math.max(j, ((tc1) ((sed) xc1Var).a).a.D());
                                         }
-                                        shcVar.a(Long.valueOf(j));
+                                        vhcVar.a(Long.valueOf(j));
                                     }
                                     oc1 oc1Var4 = tc1Var.e;
                                     float f = fArr[0];
@@ -209,9 +209,9 @@ public final class tc1 {
                                     }
                                     nc1 nc1Var = nc1VarArr[c];
                                     for (nc1 nc1Var2 : nc1VarArr) {
-                                        spb spbVar = nc1Var2.h;
-                                        nc1Var2.i = spbVar;
-                                        if (spbVar != null) {
+                                        upb upbVar = nc1Var2.h;
+                                        nc1Var2.i = upbVar;
+                                        if (upbVar != null) {
                                             z = true;
                                         } else {
                                             z = false;
@@ -262,7 +262,7 @@ public final class tc1 {
                     }
                 }
             });
-            this.e.setOnSwitchProgress(new shc(this) {
+            this.e.setOnSwitchProgress(new vhc(this) {
                 public final tc1 b;
 
                 {
@@ -271,7 +271,7 @@ public final class tc1 {
 
                 @Override
                 public final void a(Object obj) {
-                    ocb ocbVar;
+                    pcb pcbVar;
                     char c;
                     String charSequence;
                     boolean z;
@@ -289,14 +289,14 @@ public final class tc1 {
                                 tc1.g(yc1Var2, fArr);
                                 String str = null;
                                 if (yc1Var2.G0) {
-                                    ocbVar = yc1Var2.w(intValue);
+                                    pcbVar = yc1Var2.w(intValue);
                                 } else {
-                                    ocbVar = null;
+                                    pcbVar = null;
                                 }
-                                if (ocbVar != null) {
-                                    yc1Var2.E0 = ocbVar;
+                                if (pcbVar != null) {
+                                    yc1Var2.E0 = pcbVar;
                                     yc1Var2.H0 = true;
-                                    CharSequence charSequence3 = ocbVar.c;
+                                    CharSequence charSequence3 = pcbVar.c;
                                     String str2 = "";
                                     if (charSequence3 == null) {
                                         charSequence3 = "";
@@ -304,14 +304,14 @@ public final class tc1 {
                                     yc1Var2.setText(charSequence3);
                                     yc1Var2.H0 = false;
                                     yc1Var2.getEditText().setSelection(yc1Var2.getEditText().length());
-                                    shc shcVar = yc1Var2.M0;
-                                    if (shcVar != null) {
+                                    vhc vhcVar = yc1Var2.M0;
+                                    if (vhcVar != null) {
                                         xc1 xc1Var = yc1Var2.O0;
-                                        long j = ocbVar.a;
+                                        long j = pcbVar.a;
                                         if (xc1Var != null) {
-                                            j = Math.max(j, ((tc1) ((red) xc1Var).a).a.D());
+                                            j = Math.max(j, ((tc1) ((sed) xc1Var).a).a.D());
                                         }
-                                        shcVar.a(Long.valueOf(j));
+                                        vhcVar.a(Long.valueOf(j));
                                     }
                                     oc1 oc1Var4 = tc1Var.e;
                                     float f = fArr[0];
@@ -331,9 +331,9 @@ public final class tc1 {
                                     }
                                     nc1 nc1Var = nc1VarArr[c];
                                     for (nc1 nc1Var2 : nc1VarArr) {
-                                        spb spbVar = nc1Var2.h;
-                                        nc1Var2.i = spbVar;
-                                        if (spbVar != null) {
+                                        upb upbVar = nc1Var2.h;
+                                        nc1Var2.i = upbVar;
+                                        if (upbVar != null) {
                                             z = true;
                                         } else {
                                             z = false;
@@ -384,7 +384,7 @@ public final class tc1 {
                     }
                 }
             });
-            this.a.t().addView(this.e, uxe.c(-1.0f, -1));
+            this.a.t().addView(this.e, vxe.c(-1.0f, -1));
         }
         this.e.setVisibility(0);
         p1Var.run();

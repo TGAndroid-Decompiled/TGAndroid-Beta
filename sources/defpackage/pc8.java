@@ -2,84 +2,181 @@ package defpackage;
 
 import android.content.Context;
 import android.graphics.Bitmap;
-import android.graphics.Point;
+import android.graphics.Canvas;
+import android.graphics.Paint;
 import android.graphics.drawable.BitmapDrawable;
-import android.net.Uri;
-import android.view.MotionEvent;
-import android.view.View;
 import android.widget.FrameLayout;
-import org.telegram.ui.ActionBar.e;
-public final class pc8 extends e {
-    public Bitmap a;
-    public BitmapDrawable b;
-    public zq5 c;
-    public oc8 d;
-    public boolean e;
-    public boolean f;
+public final class pc8 extends FrameLayout {
+    public int E;
+    public int F;
+    public int G;
+    public boolean H;
+    public final qc8 I;
+    public final Paint a;
+    public final Paint b;
+    public final Paint c;
+    public float d;
+    public float e;
+    public float f;
+    public float h;
+    public byte n;
+    public float r;
+    public float s;
+    public int w;
+    public int x;
+    public int y;
 
-    @Override
-    public final View createView(Context context) {
-        this.actionBar.setBackgroundColor(-13421773);
-        this.actionBar.K(-12763843, false);
-        this.actionBar.setTitleColor(-1);
-        this.actionBar.L(-1, false);
-        this.actionBar.setBackButtonImage(2131231246);
-        this.actionBar.setAllowOverlayTitle(true);
-        this.actionBar.setTitle(ve6.M0(2131751655, null));
-        this.actionBar.setActionBarMenuOnItemClick(new ev5(this, (byte) 19));
-        this.actionBar.x().h(1, 2131231248, gl.M(56.0f), ve6.M0(2131751311, null));
-        oc8 oc8Var = new oc8(this, context);
-        this.d = oc8Var;
-        this.fragmentView = oc8Var;
-        oc8Var.H = getArguments().getBoolean("freeform", false);
-        this.fragmentView.setLayoutParams(new FrameLayout.LayoutParams(-1, -1));
-        return this.fragmentView;
-    }
-
-    @Override
-    public final boolean isSwipeBackEnabled(MotionEvent motionEvent) {
-        return false;
-    }
-
-    @Override
-    public final boolean onFragmentCreate() {
-        int max;
-        if (this.a == null) {
-            String string = getArguments().getString("photoPath");
-            Uri uri = (Uri) getArguments().getParcelable("photoUri");
-            if (string == null) {
-                if (uri == null) {
-                    return false;
-                }
-            } else if (!pp1.t(string)) {
-                return false;
-            }
-            if (gl.P1()) {
-                max = gl.M(520.0f);
-            } else {
-                Point point = gl.q;
-                max = Math.max(point.x, point.y);
-            }
-            float f = max;
-            Bitmap G = iq5.G(string, uri, f, f, true);
-            this.a = G;
-            if (G == null) {
-                return false;
-            }
-        }
-        this.b = new BitmapDrawable(this.a);
-        super.onFragmentCreate();
-        return true;
-    }
-
-    @Override
-    public final void onFragmentDestroy() {
-        super.onFragmentDestroy();
-        Bitmap bitmap = this.a;
-        if (bitmap != null && !this.e) {
-            bitmap.recycle();
-            this.a = null;
-        }
+    public pc8(qc8 qc8Var, Context context) {
+        super(context);
+        this.I = qc8Var;
+        this.a = null;
         this.b = null;
+        this.c = null;
+        this.d = 600.0f;
+        this.e = 600.0f;
+        this.f = -1.0f;
+        this.h = -1.0f;
+        this.n = (byte) 0;
+        this.r = 0.0f;
+        this.s = 0.0f;
+        Paint paint = new Paint();
+        this.a = paint;
+        paint.setColor(1073412858);
+        this.a.setStrokeWidth(gl.M(2.0f));
+        this.a.setStyle(Paint.Style.STROKE);
+        Paint paint2 = new Paint();
+        this.b = paint2;
+        paint2.setColor(-1);
+        Paint paint3 = new Paint();
+        this.c = paint3;
+        paint3.setColor(-939524096);
+        setBackgroundColor(-13421773);
+        setOnTouchListener(new a7(this, (byte) 13));
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        int i;
+        int i2;
+        qc8 qc8Var = this.I;
+        BitmapDrawable bitmapDrawable = qc8Var.b;
+        if (bitmapDrawable != null) {
+            try {
+                int i3 = this.y;
+                int i4 = this.E;
+                bitmapDrawable.setBounds(i3, i4, this.w + i3, this.x + i4);
+                qc8Var.b.draw(canvas);
+            } catch (Throwable th) {
+                zd4.g(th, true);
+            }
+        }
+        canvas.drawRect(this.y, this.E, i + this.w, this.h, this.c);
+        float f = this.h;
+        canvas.drawRect(this.y, f, this.f, f + this.e, this.c);
+        float f2 = this.h;
+        canvas.drawRect(this.f + this.d, f2, this.y + this.w, f2 + this.e, this.c);
+        canvas.drawRect(this.y, this.h + this.e, i2 + this.w, this.E + this.x, this.c);
+        float f3 = this.f;
+        float f4 = this.h;
+        canvas.drawRect(f3, f4, f3 + this.d, f4 + this.e, this.a);
+        int M = gl.M(1.0f);
+        float f5 = M;
+        float f6 = this.f + f5;
+        float f7 = M * 3;
+        canvas.drawRect(f6, this.h + f5, f6 + gl.M(20.0f), this.h + f7, this.b);
+        float f8 = this.f;
+        float f9 = this.h + f5;
+        canvas.drawRect(f8 + f5, f9, f8 + f7, f9 + gl.M(20.0f), this.b);
+        float M2 = ((this.f + this.d) - f5) - gl.M(20.0f);
+        float f10 = this.h;
+        canvas.drawRect(M2, f10 + f5, (this.f + this.d) - f5, f10 + f7, this.b);
+        float f11 = this.f + this.d;
+        float f12 = this.h + f5;
+        canvas.drawRect(f11 - f7, f12, f11 - f5, f12 + gl.M(20.0f), this.b);
+        canvas.drawRect(this.f + f5, ((this.h + this.e) - f5) - gl.M(20.0f), this.f + f7, (this.h + this.e) - f5, this.b);
+        float f13 = this.f + f5;
+        canvas.drawRect(f13, (this.h + this.e) - f7, f13 + gl.M(20.0f), (this.h + this.e) - f5, this.b);
+        float M3 = ((this.f + this.d) - f5) - gl.M(20.0f);
+        float f14 = this.h + this.e;
+        canvas.drawRect(M3, f14 - f7, (this.f + this.d) - f5, f14 - f5, this.b);
+        canvas.drawRect((this.f + this.d) - f7, ((this.h + this.e) - f5) - gl.M(20.0f), (this.f + this.d) - f5, (this.h + this.e) - f5, this.b);
+        for (int i5 = 1; i5 < 3; i5++) {
+            float f15 = this.f;
+            float f16 = i5;
+            float f17 = (this.d / 3.0f) * f16;
+            float f18 = this.h;
+            canvas.drawRect(f17 + f15, f18 + f5, f15 + f5 + f17, (f18 + this.e) - f5, this.b);
+            float f19 = this.f;
+            float B = m00.B(this.e, 3.0f, f16, this.h);
+            canvas.drawRect(f19 + f5, B, (f19 - f5) + this.d, B + f5, this.b);
+        }
+    }
+
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        qc8 qc8Var;
+        Bitmap bitmap;
+        float f;
+        int i5;
+        int i6;
+        super.onLayout(z, i, i2, i3, i4);
+        this.F = (i3 - i) - gl.M(28.0f);
+        int M = (i4 - i2) - gl.M(28.0f);
+        this.G = M;
+        if (this.F != 0 && M != 0 && (bitmap = (qc8Var = this.I).a) != null) {
+            float f2 = this.f - this.y;
+            float f3 = this.w;
+            float f4 = f2 / f3;
+            float f5 = this.h - this.E;
+            float f6 = this.x;
+            float f7 = f5 / f6;
+            float f8 = this.d / f3;
+            float f9 = this.e / f6;
+            float width = bitmap.getWidth();
+            float height = qc8Var.a.getHeight();
+            int i7 = this.F;
+            float f10 = i7 / width;
+            int i8 = this.G;
+            if (f10 > i8 / height) {
+                this.x = i8;
+                this.w = (int) Math.ceil(width * f);
+            } else {
+                this.w = i7;
+                this.x = (int) Math.ceil(height * f10);
+            }
+            this.y = gl.M(14.0f) + ((this.F - this.w) / 2);
+            int M2 = gl.M(14.0f) + ((this.G - this.x) / 2);
+            this.E = M2;
+            if (this.f == -1.0f && this.h == -1.0f) {
+                if (this.H) {
+                    this.h = M2;
+                    this.f = this.y;
+                    this.d = this.w;
+                    this.e = this.x;
+                } else {
+                    if (this.w > this.x) {
+                        this.h = M2;
+                        this.f = gl.M(14.0f) + ((this.F - i6) / 2);
+                        float f11 = this.x;
+                        this.d = f11;
+                        this.e = f11;
+                    } else {
+                        this.f = this.y;
+                        this.h = gl.M(14.0f) + ((this.G - i5) / 2);
+                        float f12 = this.w;
+                        this.d = f12;
+                        this.e = f12;
+                    }
+                }
+            } else {
+                float f13 = this.w;
+                this.f = (f4 * f13) + this.y;
+                float f14 = this.x;
+                this.h = (f7 * f14) + M2;
+                this.d = f8 * f13;
+                this.e = f9 * f14;
+            }
+            invalidate();
+        }
     }
 }

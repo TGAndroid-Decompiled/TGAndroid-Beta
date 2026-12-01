@@ -1,5 +1,5 @@
 package defpackage;
-public final class sp extends uq4 {
+public final class sp extends tq4 {
     public final bq s;
     public final eq w;
 
@@ -10,7 +10,7 @@ public final class sp extends uq4 {
     }
 
     @Override
-    public final opa b() {
+    public final ppa b() {
         return this.s;
     }
 

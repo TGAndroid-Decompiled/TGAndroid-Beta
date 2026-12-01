@@ -10,7 +10,7 @@ import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-public class yg3 extends gr4 implements DialogInterface.OnCancelListener, DialogInterface.OnDismissListener {
+public class yg3 extends fr4 implements DialogInterface.OnCancelListener, DialogInterface.OnDismissListener {
     public Handler l0;
     public boolean u0;
     public Dialog w0;
@@ -25,7 +25,7 @@ public class yg3 extends gr4 implements DialogInterface.OnCancelListener, Dialog
     public boolean r0 = true;
     public boolean s0 = true;
     public int t0 = -1;
-    public final tr9 v0 = new tr9(this, (byte) 29);
+    public final vr9 v0 = new vr9(this, (byte) 29);
     public boolean A0 = false;
 
     @Override
@@ -141,14 +141,14 @@ public class yg3 extends gr4 implements DialogInterface.OnCancelListener, Dialog
         }
         this.x0 = true;
         if (this.t0 >= 0) {
-            js4 p = p();
+            is4 p = p();
             int i = this.t0;
             if (i >= 0) {
-                p.y(new hs4(p, i), true);
+                p.y(new gs4(p, i), true);
                 this.t0 = -1;
                 return;
             }
-            ue6.j(mm9.j(i, "Bad id: "));
+            te6.i(nm9.j(i, "Bad id: "));
             return;
         }
         ud0 ud0Var = new ud0(p());
@@ -158,21 +158,21 @@ public class yg3 extends gr4 implements DialogInterface.OnCancelListener, Dialog
     }
 
     public Dialog P() {
-        if (js4.K(3)) {
+        if (is4.K(3)) {
             Log.d("FragmentManager", "onCreateDialog called for DialogFragment " + this);
         }
         return new ur2(K(), this.q0);
     }
 
     @Override
-    public final bte h() {
+    public final cte h() {
         return new xg3(this, new xg3(this));
     }
 
     @Override
     public final void onDismiss(DialogInterface dialogInterface) {
         if (!this.x0) {
-            if (js4.K(3)) {
+            if (is4.K(3)) {
                 Log.d("FragmentManager", "onDismiss called for DialogFragment " + this);
             }
             O(true);
@@ -191,30 +191,30 @@ public class yg3 extends gr4 implements DialogInterface.OnCancelListener, Dialog
         cn7 cn7Var = this.f0;
         cn7Var.getClass();
         cn7.a("observeForever");
-        tr9 tr9Var = this.v0;
-        yc6 yc6Var = new yc6(cn7Var, tr9Var);
-        hx9 hx9Var = cn7Var.b;
-        ex9 h = hx9Var.h(tr9Var);
+        vr9 vr9Var = this.v0;
+        xc6 xc6Var = new xc6(cn7Var, vr9Var);
+        ix9 ix9Var = cn7Var.b;
+        fx9 h = ix9Var.h(vr9Var);
         if (h != null) {
             obj = h.b;
         } else {
-            ex9 ex9Var = new ex9(tr9Var, yc6Var);
-            hx9Var.d++;
-            ex9 ex9Var2 = hx9Var.b;
-            if (ex9Var2 == null) {
-                hx9Var.a = ex9Var;
-                hx9Var.b = ex9Var;
+            fx9 fx9Var = new fx9(vr9Var, xc6Var);
+            ix9Var.d++;
+            fx9 fx9Var2 = ix9Var.b;
+            if (fx9Var2 == null) {
+                ix9Var.a = fx9Var;
+                ix9Var.b = fx9Var;
             } else {
-                ex9Var2.c = ex9Var;
-                ex9Var.d = ex9Var2;
-                hx9Var.b = ex9Var;
+                fx9Var2.c = fx9Var;
+                fx9Var.d = fx9Var2;
+                ix9Var.b = fx9Var;
             }
             obj = null;
         }
-        yc6 yc6Var2 = (yc6) obj;
-        if (!(yc6Var2 instanceof xc6)) {
-            if (yc6Var2 == null) {
-                yc6Var.a(true);
+        xc6 xc6Var2 = (xc6) obj;
+        if (!(xc6Var2 instanceof wc6)) {
+            if (xc6Var2 == null) {
+                xc6Var.a(true);
             }
             if (!this.z0) {
                 this.y0 = false;
@@ -222,7 +222,7 @@ public class yg3 extends gr4 implements DialogInterface.OnCancelListener, Dialog
             }
             return;
         }
-        ue6.j("Cannot add the same observer with different lifecycles");
+        te6.i("Cannot add the same observer with different lifecycles");
     }
 
     @Override

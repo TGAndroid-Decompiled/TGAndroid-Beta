@@ -1,56 +1,26 @@
 package defpackage;
+public final class bsf extends ohf {
+    public final transient Object[] h;
+    public final transient boolean n;
+    public final transient boolean r;
 
-import java.util.HashSet;
-import java.util.Iterator;
-public final class bsf {
-    public final ae1 a;
-
-    public bsf(ae1 ae1Var) {
-        this.a = ae1Var;
+    public bsf(int i, Object[] objArr) {
+        super((byte) 2);
+        this.h = objArr;
+        this.n = i;
+        this.r = true;
     }
 
-    public final void a() {
-        Iterator it = new HashSet(this.a.d).iterator();
-        while (it.hasNext()) {
-            ((bsf) it.next()).a();
-        }
+    @Override
+    public final Object get(int i) {
+        ecf.a(i, this.r ? 1 : 0);
+        Object obj = this.h[(i << 1) + (this.n ? 1 : 0)];
+        obj.getClass();
+        return obj;
     }
 
-    public final void b(int i) {
-        ae1 ae1Var = this.a;
-        ae1.g(ae1Var, i);
-        ae1Var.d(i);
-        Iterator it = new HashSet(ae1Var.d).iterator();
-        while (it.hasNext()) {
-            ((bsf) it.next()).b(i);
-        }
-    }
-
-    public final void c() {
-        Iterator it = new HashSet(this.a.d).iterator();
-        while (it.hasNext()) {
-            ((bsf) it.next()).c();
-        }
-    }
-
-    public final void d() {
-        Iterator it = new HashSet(this.a.d).iterator();
-        while (it.hasNext()) {
-            ((bsf) it.next()).d();
-        }
-    }
-
-    public final void e() {
-        Iterator it = new HashSet(this.a.d).iterator();
-        while (it.hasNext()) {
-            ((bsf) it.next()).e();
-        }
-    }
-
-    public final void f() {
-        Iterator it = new HashSet(this.a.d).iterator();
-        while (it.hasNext()) {
-            ((bsf) it.next()).f();
-        }
+    @Override
+    public final int size() {
+        return this.r ? 1 : 0;
     }
 }

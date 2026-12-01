@@ -1,4 +1,11 @@
 package defpackage;
-public interface zt3 {
-    void a(tua tuaVar, float f, float f2);
+
+import dalvik.system.DelegateLastClassLoader;
+public abstract class zt3 {
+    public static DelegateLastClassLoader a(ClassLoader classLoader, String str) {
+        return new DelegateLastClassLoader(str, classLoader);
+    }
+
+    public static void b() {
+    }
 }

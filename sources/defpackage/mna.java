@@ -33,7 +33,7 @@ public final class mna extends yc2 {
         return false;
     }
 
-    public mna(Context context, int i, boolean z, v07 v07Var, ysb ysbVar) {
-        super(context, i, z, v07Var, ysbVar);
+    public mna(Context context, int i, boolean z, u07 u07Var, atb atbVar) {
+        super(context, i, z, u07Var, atbVar);
     }
 }

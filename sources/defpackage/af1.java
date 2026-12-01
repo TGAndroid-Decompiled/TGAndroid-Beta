@@ -3,7 +3,7 @@ package defpackage;
 import android.view.View;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
-public final class af1 implements hb9 {
+public final class af1 implements ib9 {
     public final jf1 a;
 
     public af1(jf1 jf1Var) {
@@ -23,35 +23,35 @@ public final class af1 implements hb9 {
             if (tL_username != null && !ff1Var.r) {
                 if (tL_username.editable && jf1Var.y == 0) {
                     jf1Var.b.C0(0);
-                    jf1Var.c0(true);
+                    jf1Var.d0(true);
                     return;
                 }
                 AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, jf1Var.getResourceProvider(), jf1Var.getParentActivity());
                 if (tL_username.active) {
-                    i2 = 2131743311;
+                    i2 = 2131743309;
                 } else {
-                    i2 = 2131743318;
+                    i2 = 2131743316;
                 }
-                String M0 = ve6.M0(i2, null);
+                String M0 = ue6.M0(i2, null);
                 hd hdVar = alertDialog$Builder.a;
                 hdVar.S = M0;
                 if (tL_username.active) {
-                    i3 = 2131743309;
+                    i3 = 2131743307;
                 } else {
-                    i3 = 2131743316;
+                    i3 = 2131743314;
                 }
-                hdVar.U = ve6.M0(i3, null);
+                hdVar.U = ue6.M0(i3, null);
                 if (tL_username.active) {
                     i4 = 2131749071;
                 } else {
-                    i4 = 2131745073;
+                    i4 = 2131745071;
                 }
-                alertDialog$Builder.j(ve6.M0(i4, null), new zm(this, tL_username, i, view, (byte) 2));
-                alertDialog$Builder.g(ve6.M0(2131752562, null), new cn0((byte) 20));
+                alertDialog$Builder.j(ue6.M0(i4, null), new zm(this, tL_username, i, view, (byte) 2));
+                alertDialog$Builder.g(ue6.M0(2131752562, null), new cn0((byte) 20));
                 alertDialog$Builder.o();
             }
         } else if (view instanceof df1) {
-            jf1Var.c0(true);
+            jf1Var.d0(true);
         }
     }
 }

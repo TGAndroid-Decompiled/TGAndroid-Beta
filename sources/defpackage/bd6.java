@@ -1,51 +1,19 @@
 package defpackage;
-public final class bd6 implements Runnable {
-    public final byte a;
-    public final dd6 b;
 
-    public bd6(dd6 dd6Var, byte b) {
+import org.telegram.tgnet.RequestDelegate;
+public final class bd6 implements RequestDelegate {
+    public final byte a;
+    public final cd6 b;
+    public final int c;
+
+    public bd6(cd6 cd6Var, int i, byte b) {
         this.a = b;
-        this.b = dd6Var;
+        this.b = cd6Var;
+        this.c = i;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        dd6 dd6Var = this.b;
-        switch (b) {
-            case 0:
-                dd6Var.u();
-                nr7.f(dd6Var.e).k(176, Long.valueOf(dd6Var.s.id));
-                dd6Var.E(true);
-                return;
-            case 1:
-                dd6Var.A();
-                return;
-            case 2:
-                dd6Var.B();
-                return;
-            case 3:
-                nr7.f(dd6Var.e).k(176, Long.valueOf(dd6Var.j()));
-                return;
-            case 4:
-            case 7:
-                dd6Var.G();
-                return;
-            case 5:
-                dd6Var.B();
-                return;
-            case 6:
-                if (!dd6Var.w) {
-                    dd6Var.x();
-                    return;
-                }
-                return;
-            case 8:
-                dd6Var.A();
-                return;
-            default:
-                dd6Var.f();
-                return;
-        }
+    public final void run(org.telegram.tgnet.TLObject r13, org.telegram.tgnet.TLRPC.TL_error r14) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.bd6.run(org.telegram.tgnet.TLObject, org.telegram.tgnet.TLRPC$TL_error):void");
     }
 }

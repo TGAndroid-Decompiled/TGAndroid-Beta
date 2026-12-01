@@ -1,45 +1,71 @@
 package defpackage;
 
-import java.util.ArrayList;
+import android.content.Context;
+import org.telegram.ui.Dictation.DictationAsr;
 public final class wn3 {
-    public final yn3 a;
-    public final tn3 b;
-    public final String c;
-    public final af d;
-    public volatile int[] g;
-    public int i;
-    public boolean j;
-    public volatile boolean k;
-    public volatile boolean l;
-    public volatile String n;
-    public ap3 o;
-    public final StringBuilder e = new StringBuilder();
-    public final ArrayList f = new ArrayList();
-    public String h = "";
-    public volatile int m = -1;
+    public boolean a;
+    public boolean b;
+    public long c;
+    public final Object d;
+    public final Object e;
+    public Object f;
+    public Object g;
+    public Object h;
 
-    public wn3(yn3 yn3Var, vn3 vn3Var, af afVar) {
-        this.a = yn3Var;
-        this.b = (tn3) vn3Var.b;
-        this.c = (String) vn3Var.c;
-        this.d = afVar;
+    public wn3(Context context, bkc bkcVar) {
+        this.d = context.getApplicationContext();
+        this.e = bkcVar;
+        this.c = 15000L;
+        this.h = new ckc();
+        this.g = ylb.a;
     }
 
-    public final void a(java.lang.String r13) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.wn3.a(java.lang.String):void");
-    }
-
-    public final void b(Runnable runnable) {
-        String sb = this.e.toString();
-        String str = this.h;
-        boolean z = this.j;
-        int i = this.i;
-        ArrayList arrayList = this.f;
-        int size = arrayList.size();
-        int[] iArr = new int[size];
-        for (int i2 = 0; i2 < size; i2++) {
-            iArr[i2] = ((Integer) arrayList.get(i2)).intValue();
+    public static wn3 c(un3 un3Var, xb6 xb6Var) {
+        int i;
+        long nativeSessionNew;
+        sn3 sn3Var = (sn3) un3Var.b;
+        long h = DictationAsr.h(sn3Var);
+        if (h == 0) {
+            return null;
         }
-        gl.d3(new ct(this, iArr, sb, str, z, i, runnable));
+        wn3 wn3Var = new wn3(un3Var, xb6Var);
+        String a = sn3Var.a((String) un3Var.c);
+        String str = a.split(",")[0];
+        if (wja.o() == 0) {
+            i = 2;
+        } else {
+            i = 4;
+        }
+        nativeSessionNew = DictationAsr.nativeSessionNew(h, a, str, i);
+        wn3Var.c = nativeSessionNew;
+        if (nativeSessionNew == 0) {
+            DictationAsr.V(sn3Var);
+            return null;
+        }
+        return wn3Var;
+    }
+
+    public final void a() {
+        String nativeSessionFinish;
+        long j = this.c;
+        if (j != 0) {
+            nativeSessionFinish = DictationAsr.nativeSessionFinish(j);
+            b(nativeSessionFinish);
+            DictationAsr.nativeSessionFree(this.c);
+            this.c = 0L;
+            DictationAsr.V((sn3) this.e);
+        }
+    }
+
+    public final void b(java.lang.String r18) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.wn3.b(java.lang.String):void");
+    }
+
+    public wn3(un3 un3Var, xb6 xb6Var) {
+        this.g = new StringBuilder();
+        this.h = "";
+        this.d = un3Var;
+        this.e = (sn3) un3Var.b;
+        this.f = xb6Var;
     }
 }

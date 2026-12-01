@@ -1,17 +1,33 @@
 package defpackage;
-public final class b7f implements gv7 {
-    public static final b7f a = new Object();
+public final class b7f {
+    public final zne a;
+    public final String b;
+    public final Object[] c;
+    public final int d;
 
-    static {
-        nsb.z(nsb.q(qsd.class, nsb.u(nsb.q(qsd.class, new kqd(1)), 2)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            hv7 hv7Var = (hv7) obj2;
-            throw null;
+    public b7f(zne zneVar, String str, Object[] objArr) {
+        this.a = zneVar;
+        this.b = str;
+        this.c = objArr;
+        char charAt = str.charAt(0);
+        if (charAt < 55296) {
+            this.d = charAt;
+            return;
         }
-        throw new ClassCastException();
+        int i = charAt & 8191;
+        int i2 = 13;
+        int i3 = 1;
+        while (true) {
+            int i4 = i3 + 1;
+            char charAt2 = str.charAt(i3);
+            if (charAt2 >= 55296) {
+                i |= (charAt2 & 8191) << i2;
+                i2 += 13;
+                i3 = i4;
+            } else {
+                this.d = i | (charAt2 << i2);
+                return;
+            }
+        }
     }
 }

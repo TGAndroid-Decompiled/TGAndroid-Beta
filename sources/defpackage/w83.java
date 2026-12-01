@@ -3,7 +3,7 @@ public final class w83 extends ey2 {
     public Object a;
     public Object b;
     public Object c;
-    public id9 d;
+    public jd9 d;
     public u93 e;
     public Object f;
     public final x83 h;

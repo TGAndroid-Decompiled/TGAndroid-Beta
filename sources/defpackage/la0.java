@@ -10,7 +10,7 @@ public final class la0 {
     public Object h;
     public Object i;
 
-    public final void a(defpackage.db0 r47, int r48) {
+    public final void a(defpackage.db0 r45, int r46) {
         throw new UnsupportedOperationException("Method not decompiled: defpackage.la0.a(db0, int):void");
     }
 }

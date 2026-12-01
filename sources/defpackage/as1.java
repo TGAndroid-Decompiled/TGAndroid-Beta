@@ -12,8 +12,8 @@ public final class as1 extends ChatActivityEnterView {
     public int a8;
     public final ov1 b8;
 
-    public as1(ov1 ov1Var, Activity activity, vra vraVar, ov1 ov1Var2, boolean z, ysb ysbVar) {
-        super(activity, vraVar, ov1Var2, z, ysbVar);
+    public as1(ov1 ov1Var, Activity activity, wra wraVar, ov1 ov1Var2, boolean z, atb atbVar) {
+        super(activity, wraVar, ov1Var2, z, atbVar);
         this.b8 = ov1Var;
     }
 
@@ -28,11 +28,11 @@ public final class as1 extends ChatActivityEnterView {
         }
     }
 
-    public final void W2() {
+    public final void X2() {
         q53 q53Var;
         q53 q53Var2;
         ov1 ov1Var = this.b8;
-        if (!ov1.z3(ov1Var).C() && !ov1Var.a8()) {
+        if (!ov1.A3(ov1Var).C() && !ov1Var.b8()) {
             int backgroundTop = getBackgroundTop();
             int i = ov1Var.d0;
             if (i != 0 && backgroundTop != i && this.Y7 == ov1Var.m1.getMeasuredHeight()) {
@@ -70,8 +70,8 @@ public final class as1 extends ChatActivityEnterView {
                                 if (view2 != null && view2.getVisibility() == 0) {
                                     as1Var.v2.setTranslationY(((1.0f - as1Var.getTopViewEnterProgress()) * as1Var.v2.getLayoutParams().height) + floatValue);
                                 } else {
-                                    ov1Var2.M7();
-                                    ov1Var2.O7();
+                                    ov1Var2.N7();
+                                    ov1Var2.P7();
                                 }
                                 as1Var.n2.invalidate();
                                 as1Var.invalidate();
@@ -94,8 +94,8 @@ public final class as1 extends ChatActivityEnterView {
                 if (!ov1Var.N9) {
                     ov1Var.O9.start();
                 }
-                ov1Var.M7();
-                ov1Var.O7();
+                ov1Var.N7();
+                ov1Var.P7();
                 ov1Var.d0 = 0;
             } else if (this.Y7 != ov1Var.m1.getMeasuredHeight()) {
                 ov1Var.d0 = 0;
@@ -125,8 +125,8 @@ public final class as1 extends ChatActivityEnterView {
                                 if (view2 != null && view2.getVisibility() == 0) {
                                     as1Var.v2.setTranslationY(((1.0f - as1Var.getTopViewEnterProgress()) * as1Var.v2.getLayoutParams().height) + floatValue);
                                 } else {
-                                    ov1Var2.M7();
-                                    ov1Var2.O7();
+                                    ov1Var2.N7();
+                                    ov1Var2.P7();
                                 }
                                 as1Var.n2.invalidate();
                                 as1Var.invalidate();
@@ -177,7 +177,7 @@ public final class as1 extends ChatActivityEnterView {
 
     @Override
     public final void f1(float f) {
-        this.b8.B5();
+        this.b8.C5();
     }
 
     @Override
@@ -186,7 +186,7 @@ public final class as1 extends ChatActivityEnterView {
         if (ov1Var.a0 != null) {
             if (ov1Var.A0 != null) {
                 if (ov1Var.db <= 0.0f) {
-                    if (ov1.B3(ov1Var) != null && ov1.C3(ov1Var).C()) {
+                    if (ov1.C3(ov1Var) != null && ov1.D3(ov1Var).C()) {
                         return;
                     }
                 } else {
@@ -230,7 +230,7 @@ public final class as1 extends ChatActivityEnterView {
         boolean z;
         super.setVisibility(i);
         ov1 ov1Var = this.b8;
-        pqf pqfVar = ov1Var.Bd;
+        qqf qqfVar = ov1Var.Bd;
         boolean z2 = false;
         if (i == 0) {
             z = true;
@@ -240,7 +240,7 @@ public final class as1 extends ChatActivityEnterView {
         if (getMeasuredWidth() > 0 && !ov1Var.rd) {
             z2 = true;
         }
-        pqfVar.s(1, z, z2);
+        qqfVar.s(1, z, z2);
     }
 
     @Override

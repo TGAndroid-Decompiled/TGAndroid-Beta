@@ -46,18 +46,18 @@ public final class bq extends wa6 implements dq {
         s();
         mpVar.setInputMethodMode(2);
         h();
-        dt3 dt3Var = this.c;
-        dt3Var.setChoiceMode(1);
-        vp.d(dt3Var, i);
-        vp.c(dt3Var, i2);
+        ct3 ct3Var = this.c;
+        ct3Var.setChoiceMode(1);
+        vp.d(ct3Var, i);
+        vp.c(ct3Var, i2);
         eq eqVar = this.X;
         int selectedItemPosition = eqVar.getSelectedItemPosition();
-        dt3 dt3Var2 = this.c;
-        if (mpVar.isShowing() && dt3Var2 != null) {
-            dt3Var2.setListSelectionHidden(false);
-            dt3Var2.setSelection(selectedItemPosition);
-            if (dt3Var2.getChoiceMode() != 0) {
-                dt3Var2.setItemChecked(selectedItemPosition, true);
+        ct3 ct3Var2 = this.c;
+        if (mpVar.isShowing() && ct3Var2 != null) {
+            ct3Var2.setListSelectionHidden(false);
+            ct3Var2.setSelection(selectedItemPosition);
+            if (ct3Var2.getChoiceMode() != 0) {
+                ct3Var2.setItemChecked(selectedItemPosition, true);
             }
         }
         if (!isShowing && (viewTreeObserver = eqVar.getViewTreeObserver()) != null) {
@@ -82,7 +82,7 @@ public final class bq extends wa6 implements dq {
         Rect rect = eqVar.n;
         if (background != null) {
             background.getPadding(rect);
-            if (ioc.a(eqVar)) {
+            if (moc.a(eqVar)) {
                 i = rect.right;
             } else {
                 i = -rect.left;
@@ -108,7 +108,7 @@ public final class bq extends wa6 implements dq {
         } else {
             r(i3);
         }
-        if (ioc.a(eqVar)) {
+        if (moc.a(eqVar)) {
             i2 = (((width - paddingRight) - this.e) - this.W) + i;
         } else {
             i2 = paddingLeft + this.W + i;

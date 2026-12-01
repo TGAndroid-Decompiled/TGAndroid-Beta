@@ -14,7 +14,7 @@ import org.webrtc.EncodedImage;
 import org.webrtc.ThreadUtils;
 import org.webrtc.VideoDecoder;
 import org.webrtc.VideoFrame;
-class AndroidVideoDecoder implements VideoDecoder, VideoSink {
+public class AndroidVideoDecoder implements VideoDecoder, VideoSink {
     private static final int DEQUEUE_INPUT_TIMEOUT_US = 500000;
     private static final int DEQUEUE_OUTPUT_BUFFER_TIMEOUT_US = 100000;
     private static final int MEDIA_CODEC_RELEASE_TIMEOUT_MS = 5000;
@@ -76,7 +76,7 @@ class AndroidVideoDecoder implements VideoDecoder, VideoSink {
             this.frameInfos = new LinkedBlockingDeque();
             return;
         }
-        ue6.j(mm9.j(i, "Unsupported color format: "));
+        te6.i(nm9.j(i, "Unsupported color format: "));
         throw null;
     }
 
@@ -95,7 +95,7 @@ class AndroidVideoDecoder implements VideoDecoder, VideoSink {
             int i10 = i * i2;
             int i11 = i8 * i7;
             int i12 = i10 + i11;
-            int z = sw6.z(i8, i2, 2, i10);
+            int z = rw6.z(i8, i2, 2, i10);
             int i13 = z + i11;
             VideoFrame.I420Buffer allocateI420Buffer = allocateI420Buffer(i3, i4);
             try {
@@ -126,7 +126,7 @@ class AndroidVideoDecoder implements VideoDecoder, VideoSink {
                 return allocateI420Buffer;
             }
         }
-        i27.c(mm9.j(i, "Stride is not divisible by two: "));
+        h27.c(nm9.j(i, "Stride is not divisible by two: "));
         return null;
     }
 

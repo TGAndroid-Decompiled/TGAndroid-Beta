@@ -3,12 +3,12 @@ package defpackage;
 import android.content.Context;
 import android.text.TextUtils;
 import org.telegram.ui.ActionBar.e;
-public final class yla extends j1a {
-    public final eoa J;
+public final class yla extends k1a {
+    public final foa J;
 
-    public yla(eoa eoaVar, Context context, e eVar, int i, long j, ysb ysbVar) {
-        super(context, eVar, i, j, ysbVar);
-        this.J = eoaVar;
+    public yla(foa foaVar, Context context, e eVar, int i, long j, atb atbVar) {
+        super(context, eVar, i, j, atbVar);
+        this.J = foaVar;
     }
 
     @Override
@@ -22,38 +22,38 @@ public final class yla extends j1a {
     }
 
     @Override
-    public final boolean f(m99 m99Var) {
+    public final boolean f(o99 o99Var) {
         boolean z;
         mma mmaVar;
         boolean z2;
-        eoa eoaVar = this.J;
-        r7 r7Var = eoaVar.q0;
+        foa foaVar = this.J;
+        r7 r7Var = foaVar.q0;
         if (r7Var == null) {
             return false;
         }
-        eoaVar.Z0 = m99Var;
+        foaVar.Z0 = o99Var;
         String obj = r7Var.getSearchField().getText().toString();
-        if (obj.length() == 0 && eoaVar.Z0 == null) {
+        if (obj.length() == 0 && foaVar.Z0 == null) {
             z = false;
         } else {
             z = true;
         }
-        eoaVar.X0 = z;
-        eoaVar.z1(false);
-        int i = eoaVar.n0[0].F;
+        foaVar.X0 = z;
+        foaVar.z1(false);
+        int i = foaVar.n0[0].F;
         if (i == 11) {
-            qna qnaVar = eoaVar.V;
-            if (qnaVar != null) {
-                qnaVar.E(eoaVar.Z0, obj);
+            rna rnaVar = foaVar.V;
+            if (rnaVar != null) {
+                rnaVar.E(foaVar.Z0, obj);
             }
             gl.u1(r7Var.getSearchField());
             return true;
         }
-        if (i == 12 && (mmaVar = eoaVar.W) != null) {
+        if (i == 12 && (mmaVar = foaVar.W) != null) {
             vv1 vv1Var = mmaVar.a;
             ms1 ms1Var = vv1Var.D1;
             if (ms1Var != null) {
-                ms1Var.e(m99Var, true);
+                ms1Var.e(o99Var, true);
             }
             if (TextUtils.isEmpty(vv1Var.I3) && vv1Var.F3 == null) {
                 z2 = false;
@@ -62,8 +62,8 @@ public final class yla extends j1a {
             }
             vv1Var.H3 = z2;
             vv1Var.r0 = z2;
-            vv1Var.Nc(false);
-            vv1Var.od();
+            vv1Var.Oc(false);
+            vv1Var.pd();
         }
         return true;
     }
@@ -74,40 +74,40 @@ public final class yla extends j1a {
         int i;
         int i2;
         super.h(z);
-        eoa eoaVar = this.J;
-        yla ylaVar = eoaVar.M0;
-        if (eoaVar.Y0 && ((eoaVar.getSelectedTab() == 11 || eoaVar.getSelectedTab() == 12) && ylaVar.a())) {
+        foa foaVar = this.J;
+        yla ylaVar = foaVar.M0;
+        if (foaVar.Y0 && ((foaVar.getSelectedTab() == 11 || foaVar.getSelectedTab() == 12) && ylaVar.a())) {
             z2 = true;
         } else {
             z2 = false;
         }
         g(z2);
-        r7 r7Var = eoaVar.p0;
+        r7 r7Var = foaVar.p0;
         if (r7Var != null) {
-            if (a() && eoaVar.y1.getUserConfig().p()) {
+            if (a() && foaVar.y1.getUserConfig().p()) {
                 i2 = 2131232451;
             } else {
-                i2 = 2131232505;
+                i2 = 2131232506;
             }
-            u69 u69Var = r7Var.y;
-            if (u69Var != null && r7Var.E != i2) {
+            w69 w69Var = r7Var.y;
+            if (w69Var != null && r7Var.E != i2) {
                 if (z) {
                     r7Var.E = i2;
-                    gl.M3(u69Var, i2);
+                    gl.M3(w69Var, i2);
                 } else {
                     r7Var.E = i2;
-                    u69Var.setImageResource(i2);
+                    w69Var.setImageResource(i2);
                 }
             }
         }
-        r7 r7Var2 = eoaVar.q0;
+        r7 r7Var2 = foaVar.q0;
         if (r7Var2 != null) {
-            if (ylaVar != null && ylaVar.a() && eoaVar.getSelectedTab() == 11) {
-                i = 2131745588;
+            if (ylaVar != null && ylaVar.a() && foaVar.getSelectedTab() == 11) {
+                i = 2131745586;
             } else {
-                i = 2131745556;
+                i = 2131745554;
             }
-            r7Var2.setSearchFieldHint(ve6.M0(i, null));
+            r7Var2.setSearchFieldHint(ue6.M0(i, null));
         }
     }
 }

@@ -1,4 +1,6 @@
 package defpackage;
+
+import com.google.android.gms.common.api.Status;
 public interface bb8 {
-    Object J(dj9 dj9Var);
+    void a(Status status);
 }

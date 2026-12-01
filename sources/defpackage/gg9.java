@@ -3,11 +3,11 @@ package defpackage;
 import android.content.Context;
 import android.text.Editable;
 import android.text.TextUtils;
-public final class gg9 extends iv3 {
+public final class gg9 extends hv3 {
     public final hg9 F;
 
-    public gg9(hg9 hg9Var, Context context, ysb ysbVar) {
-        super(context, "", true, false, 1024, ysbVar);
+    public gg9(hg9 hg9Var, Context context, atb atbVar) {
+        super(context, "", true, false, 1024, atbVar);
         this.F = hg9Var;
     }
 

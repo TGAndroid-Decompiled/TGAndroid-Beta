@@ -1,77 +1,87 @@
 package defpackage;
 
-import android.text.Editable;
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.graphics.Canvas;
 import android.text.TextUtils;
-import android.text.TextWatcher;
-public final class oia implements TextWatcher {
-    public final byte a;
-    public final ija b;
+import android.widget.FrameLayout;
+public final class oia extends tv3 {
+    public boolean d0;
+    public int e0;
+    public int f0;
+    public ValueAnimator g0;
+    public final jja h0;
 
-    public oia(ija ijaVar, byte b) {
-        this.a = b;
-        this.b = ijaVar;
+    public oia(jja jjaVar, Context context, via viaVar, atb atbVar) {
+        super(context, viaVar, null, 1, true, atbVar);
+        this.h0 = jjaVar;
     }
 
     @Override
-    public final void afterTextChanged(Editable editable) {
-        switch (this.a) {
-            case 0:
-                gl.d3(new w0a(this, (byte) 21));
-                return;
-            default:
-                ija ijaVar = this.b;
-                bja bjaVar = ijaVar.B1;
-                z7b z7bVar = ijaVar.H1;
-                qs4 qs4Var = ijaVar.p2;
-                if (!TextUtils.isEmpty(qs4Var.r.getText())) {
-                    ijaVar.y0(false);
-                }
-                if (ijaVar.r2) {
-                    String obj = qs4Var.r.getText().toString();
-                    if (obj.length() != 0) {
-                        if (z7bVar != null) {
-                            z7bVar.d.setText(ve6.M0(2131747890, null));
-                        }
-                    } else if (ijaVar.w1.getAdapter() != bjaVar) {
-                        int C0 = ijaVar.C0();
-                        z7bVar.d.setText(ve6.M0(2131747890, null));
-                        z7bVar.e(false, true);
-                        ijaVar.y0(false);
-                        bjaVar.f();
-                        if (C0 > 0) {
-                            ijaVar.y1.g1(0, -C0);
-                        }
-                    }
-                    fja fjaVar = ijaVar.D1;
-                    if (fjaVar != null) {
-                        fjaVar.E(obj);
-                        return;
-                    }
-                    return;
-                }
-                return;
+    public final void c() {
+        this.h0.O0();
+    }
+
+    @Override
+    public final void dispatchDraw(Canvas canvas) {
+        if (this.d0) {
+            fv3 editText = this.h0.j1.getEditText();
+            editText.setOffsetY(editText.getOffsetY() - ((this.f0 - editText.getScrollY()) + (this.e0 - editText.getMeasuredHeight())));
+            ValueAnimator ofFloat = ValueAnimator.ofFloat(editText.getOffsetY(), 0.0f);
+            ofFloat.addUpdateListener(new nia(editText, (byte) 0));
+            ValueAnimator valueAnimator = this.g0;
+            if (valueAnimator != null) {
+                valueAnimator.cancel();
+            }
+            this.g0 = ofFloat;
+            ofFloat.setDuration(200L);
+            ofFloat.setInterpolator(q53.f);
+            ofFloat.start();
+            this.d0 = false;
+        }
+        super.dispatchDraw(canvas);
+    }
+
+    @Override
+    public final void g() {
+        super.g();
+        w34 emojiView = getEmojiView();
+        jja jjaVar = this.h0;
+        if (emojiView != null) {
+            emojiView.x0 = false;
+            emojiView.x2 = false;
+            emojiView.setShouldDrawBackground(false);
+            emojiView.setBottomInset(jjaVar.x2.d);
+        }
+        FrameLayout frameLayout = jjaVar.T1;
+        if (frameLayout != null) {
+            frameLayout.bringToFront();
+        }
+        mia miaVar = jjaVar.i1;
+        if (miaVar != null) {
+            miaVar.bringToFront();
+        }
+        mia miaVar2 = jjaVar.l1;
+        if (miaVar2 != null) {
+            miaVar2.bringToFront();
         }
     }
 
     @Override
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        byte b = this.a;
-    }
-
-    @Override
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        byte b = this.a;
-    }
-
-    private final void a(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void b(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void c(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void d(int i, int i2, int i3, CharSequence charSequence) {
+    public final void t(int i, int i2) {
+        jja jjaVar = this.h0;
+        mia miaVar = jjaVar.i1;
+        if (!TextUtils.isEmpty(getEditText().getText())) {
+            this.d0 = true;
+            this.e0 = getEditText().getMeasuredHeight();
+            this.f0 = getEditText().getScrollY();
+            invalidate();
+        } else {
+            getEditText().animate().cancel();
+            getEditText().setOffsetY(0.0f);
+            this.d0 = false;
+        }
+        jjaVar.m2 = miaVar.getTop() + jjaVar.l2;
+        miaVar.invalidate();
     }
 }

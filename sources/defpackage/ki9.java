@@ -7,7 +7,7 @@ public enum ki9 implements Parcelable {
     RESIDENT_KEY_PREFERRED("preferred"),
     RESIDENT_KEY_REQUIRED("required");
     
-    public static final Parcelable.Creator<ki9> CREATOR = new ujd((byte) 5);
+    public static final Parcelable.Creator<ki9> CREATOR = new vjd((byte) 5);
     public final String a;
 
     ki9(String str) {
@@ -21,7 +21,7 @@ public enum ki9 implements Parcelable {
                 return ki9Var;
             }
         }
-        throw new Exception(sw6.o("Resident key requirement ", str, " not supported"));
+        throw new Exception(rw6.o("Resident key requirement ", str, " not supported"));
     }
 
     @Override

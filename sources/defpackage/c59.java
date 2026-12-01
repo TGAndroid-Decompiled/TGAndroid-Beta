@@ -1,53 +1,41 @@
 package defpackage;
-public class c59 {
-    public static final c59 d = new c59(0, 0, (byte) 0);
-    public final byte a;
-    public int b;
-    public int c;
+public final class c59 {
+    public final Class a;
+    public final Class b;
 
-    public c59(int i, int i2, byte b) {
-        this.a = b;
-        this.b = i;
-        this.c = i2;
+    public c59(Class cls, Class cls2) {
+        this.a = cls;
+        this.b = cls2;
     }
 
-    public final int a() {
-        int i = this.c;
-        if (i != 2) {
-            if (i != 5) {
-                if (i != 29) {
-                    if (i != 42) {
-                        if (i != 22) {
-                            if (i != 23) {
-                                return 0;
-                            }
-                            return 15;
-                        }
-                        return 1073741824;
-                    }
-                    return 16;
-                }
-                return 12;
-            }
-            return 11;
+    public static c59 a(Class cls) {
+        return new c59(b59.class, cls);
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        return 10;
+        if (obj != null && c59.class == obj.getClass()) {
+            c59 c59Var = (c59) obj;
+            if (this.b.equals(c59Var.b)) {
+                return this.a.equals(c59Var.a);
+            }
+            return false;
+        }
+        return false;
     }
 
-    public final int b() {
-        return this.b | this.c;
+    public final int hashCode() {
+        return this.a.hashCode() + (this.b.hashCode() * 31);
     }
 
     public final String toString() {
-        switch (this.a) {
-            case 0:
-                StringBuilder sb = new StringBuilder(c59.class.getSimpleName());
-                sb.append("[position = ");
-                sb.append(this.b);
-                sb.append(", length = ");
-                return mm9.k(sb, this.c, "]");
-            default:
-                return super.toString();
+        Class cls = this.b;
+        Class cls2 = this.a;
+        if (cls2 == b59.class) {
+            return cls.getName();
         }
+        return "@" + cls2.getName() + " " + cls.getName();
     }
 }

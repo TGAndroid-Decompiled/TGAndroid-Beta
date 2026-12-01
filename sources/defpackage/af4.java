@@ -1,21 +1,22 @@
 package defpackage;
 public final class af4 extends ey2 {
-    public cf4 a;
-    public je4 b;
-    public boolean c;
-    public Object d;
-    public final cf4 e;
-    public int f;
+    public bf4 a;
+    public Object b;
+    public Object c;
+    public mf4 d;
+    public Object e;
+    public final bf4 f;
+    public int h;
 
-    public af4(cf4 cf4Var, ey2 ey2Var) {
+    public af4(bf4 bf4Var, ey2 ey2Var) {
         super(ey2Var);
-        this.e = cf4Var;
+        this.f = bf4Var;
     }
 
     @Override
     public final Object invokeSuspend(Object obj) {
-        this.d = obj;
-        this.f |= Integer.MIN_VALUE;
-        return this.e.a(null, this);
+        this.e = obj;
+        this.h |= Integer.MIN_VALUE;
+        return this.f.b(null, this);
     }
 }

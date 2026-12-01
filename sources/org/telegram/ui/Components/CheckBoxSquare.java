@@ -21,34 +21,34 @@ public class CheckBoxSquare extends View {
     public int s;
     public int w;
     public int x;
-    public final ysb y;
+    public final atb y;
 
-    public CheckBoxSquare(ysb ysbVar, Context context, boolean z) {
+    public CheckBoxSquare(atb atbVar, Context context, boolean z) {
         super(context);
         int i;
         int i2;
         int i3;
-        this.y = ysbVar;
-        if (ctb.o0 == null) {
-            ctb.Q(context);
+        this.y = atbVar;
+        if (etb.o0 == null) {
+            etb.Q(context);
         }
         boolean z2 = this.r;
         if (z2) {
-            i = ctb.y5;
+            i = etb.y5;
         } else {
-            i = ctb.Y6;
+            i = etb.Y6;
         }
         this.s = i;
         if (z2) {
-            i2 = ctb.w5;
+            i2 = etb.w5;
         } else {
-            i2 = ctb.W6;
+            i2 = etb.W6;
         }
         this.w = i2;
         if (z2) {
-            i3 = ctb.x5;
+            i3 = etb.x5;
         } else {
-            i3 = ctb.X6;
+            i3 = etb.X6;
         }
         this.x = i3;
         this.a = new RectF();
@@ -109,46 +109,46 @@ public class CheckBoxSquare extends View {
             return;
         }
         int i2 = this.s;
-        ysb ysbVar = this.y;
-        int v0 = ctb.v0(i2, ysbVar);
-        int v02 = ctb.v0(this.w, ysbVar);
+        atb atbVar = this.y;
+        int v0 = etb.v0(i2, atbVar);
+        int v02 = etb.v0(this.w, atbVar);
         float f3 = this.d;
         if (f3 <= 0.5f) {
             f2 = f3 / 0.5f;
-            ctb.o0.setColor(Color.rgb(Color.red(v0) + ((int) ((Color.red(v02) - Color.red(v0)) * f2)), Color.green(v0) + ((int) ((Color.green(v02) - Color.green(v0)) * f2)), Color.blue(v0) + ((int) ((Color.blue(v02) - Color.blue(v0)) * f2))));
+            etb.o0.setColor(Color.rgb(Color.red(v0) + ((int) ((Color.red(v02) - Color.red(v0)) * f2)), Color.green(v0) + ((int) ((Color.green(v02) - Color.green(v0)) * f2)), Color.blue(v0) + ((int) ((Color.blue(v02) - Color.blue(v0)) * f2))));
             f = f2;
         } else {
-            ctb.o0.setColor(v02);
+            etb.o0.setColor(v02);
             f = 2.0f - (f3 / 0.5f);
             f2 = 1.0f;
         }
         if (this.n) {
-            Paint paint = ctb.o0;
+            Paint paint = etb.o0;
             if (this.r) {
-                i = ctb.z5;
+                i = etb.z5;
             } else {
-                i = ctb.Z6;
+                i = etb.Z6;
             }
-            paint.setColor(ctb.v0(i, ysbVar));
+            paint.setColor(etb.v0(i, atbVar));
         }
         float M = gl.M(1.0f) * f;
         RectF rectF = this.a;
         rectF.set(M, M, gl.M(18.0f) - M, gl.M(18.0f) - M);
         Bitmap bitmap = this.b;
         bitmap.eraseColor(0);
-        Paint paint2 = ctb.o0;
+        Paint paint2 = etb.o0;
         Canvas canvas2 = this.c;
         canvas2.drawRoundRect(rectF, gl.M(4.0f), gl.M(4.0f), paint2);
         if (f2 != 1.0f) {
             float min = Math.min(gl.M(7.0f), (gl.M(7.0f) * f2) + M);
             rectF.set(gl.M(1.33f) + min, gl.M(1.33f) + min, gl.M(16.66f) - min, gl.M(16.66f) - min);
-            canvas2.drawRoundRect(rectF, gl.M(3.0f), gl.M(3.0f), ctb.m0);
+            canvas2.drawRoundRect(rectF, gl.M(3.0f), gl.M(3.0f), etb.m0);
         }
         if (this.d > 0.5f) {
-            ctb.n0.setColor(ctb.v0(this.x, ysbVar));
+            etb.n0.setColor(etb.v0(this.x, atbVar));
             float f4 = 1.0f - f;
-            canvas2.drawLine(gl.M(7.0f), (int) gl.O(13.0f), (int) (gl.M(7.0f) - (gl.M(3.0f) * f4)), (int) (gl.O(13.0f) - (gl.M(3.0f) * f4)), ctb.n0);
-            canvas2.drawLine((int) gl.O(7.0f), (int) gl.O(13.0f), (int) ((gl.M(7.0f) * f4) + gl.O(7.0f)), (int) (gl.O(13.0f) - (gl.M(7.0f) * f4)), ctb.n0);
+            canvas2.drawLine(gl.M(7.0f), (int) gl.O(13.0f), (int) (gl.M(7.0f) - (gl.M(3.0f) * f4)), (int) (gl.O(13.0f) - (gl.M(3.0f) * f4)), etb.n0);
+            canvas2.drawLine((int) gl.O(7.0f), (int) gl.O(13.0f), (int) ((gl.M(7.0f) * f4) + gl.O(7.0f)), (int) (gl.O(13.0f) - (gl.M(7.0f) * f4)), etb.n0);
         }
         canvas.drawBitmap(bitmap, 0.0f, 0.0f, (Paint) null);
     }

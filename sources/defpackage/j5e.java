@@ -1,17 +1,143 @@
 package defpackage;
-public final class j5e implements gv7 {
-    public static final j5e a = new Object();
+
+import java.io.Serializable;
+import java.util.Iterator;
+import java.util.Locale;
+public class j5e implements Iterable, Serializable {
+    public static final j5e c = new j5e(rde.b);
+    public int a = 0;
+    public final byte[] b;
 
     static {
-        nsb.z(nsb.p(tid.class, nsb.t(nsb.p(tid.class, nsb.t(nsb.p(tid.class, nsb.t(nsb.p(tid.class, nsb.t(nsb.p(tid.class, nsb.t(nsb.p(tid.class, nsb.t(nsb.p(tid.class, nsb.t(nsb.p(tid.class, nsb.t(nsb.p(tid.class, new mhd(1)), 2)), 3)), 4)), 5)), 6)), 7)), 8)), 9)));
+        int i = n2e.a;
+    }
+
+    public j5e(byte[] bArr) {
+        bArr.getClass();
+        this.b = bArr;
+    }
+
+    public static int k(int i, int i2, int i3) {
+        int i4 = i2 - i;
+        if ((i | i2 | i4 | (i3 - i2)) < 0) {
+            if (i >= 0) {
+                if (i2 < i) {
+                    dt3.g(m00.h(i, i2, "Beginning index larger than ending index: ", ", "));
+                    return 0;
+                }
+                dt3.g(m00.h(i2, i3, "End index: ", " >= "));
+                return 0;
+            }
+            dt3.g(nf4.o(i, "Beginning index: ", " < 0"));
+            return 0;
+        }
+        return i4;
+    }
+
+    public static j5e l(int i, int i2, byte[] bArr) {
+        k(i, i + i2, bArr.length);
+        byte[] bArr2 = new byte[i2];
+        System.arraycopy(bArr, i, bArr2, 0, i2);
+        return new j5e(bArr2);
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj != this) {
+            if ((obj instanceof j5e) && j() == ((j5e) obj).j()) {
+                if (j() != 0) {
+                    if (obj instanceof j5e) {
+                        j5e j5eVar = (j5e) obj;
+                        int i = this.a;
+                        int i2 = j5eVar.a;
+                        if (i == 0 || i2 == 0 || i == i2) {
+                            int j = j();
+                            if (j <= j5eVar.j()) {
+                                if (j <= j5eVar.j()) {
+                                    byte[] bArr = j5eVar.b;
+                                    int i3 = 0;
+                                    int i4 = 0;
+                                    while (i3 < j) {
+                                        if (this.b[i3] == bArr[i4]) {
+                                            i3++;
+                                            i4++;
+                                        }
+                                    }
+                                    return true;
+                                }
+                                te6.i(m00.h(j, j5eVar.j(), "Ran off end of other: 0, ", ", "));
+                                return false;
+                            }
+                            u5d.c(j, j());
+                            return false;
+                        }
+                    } else {
+                        return obj.equals(this);
+                    }
+                } else {
+                    return true;
+                }
+            }
+            return false;
+        }
+        return true;
+    }
+
+    public byte h(int i) {
+        return this.b[i];
+    }
+
+    public final int hashCode() {
+        int i = this.a;
+        if (i == 0) {
+            int j = j();
+            int i2 = j;
+            for (int i3 = 0; i3 < j; i3++) {
+                i2 = (i2 * 31) + this.b[i3];
+            }
+            if (i2 == 0) {
+                i2 = 1;
+            }
+            this.a = i2;
+            return i2;
+        }
+        return i;
+    }
+
+    public byte i(int i) {
+        return this.b[i];
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            hv7 hv7Var = (hv7) obj2;
-            throw null;
+    public final Iterator iterator() {
+        return new w51(this);
+    }
+
+    public int j() {
+        return this.b.length;
+    }
+
+    public final String toString() {
+        j5e o4eVar;
+        String concat;
+        Locale locale = Locale.ROOT;
+        String hexString = Integer.toHexString(System.identityHashCode(this));
+        int j = j();
+        if (j() <= 50) {
+            concat = ucf.a(this);
+        } else {
+            int k = k(0, 47, j());
+            if (k == 0) {
+                o4eVar = c;
+            } else {
+                o4eVar = new o4e(k, this.b);
+            }
+            concat = ucf.a(o4eVar).concat("...");
         }
-        throw new ClassCastException();
+        StringBuilder sb = new StringBuilder("<ByteString@");
+        sb.append(hexString);
+        sb.append(" size=");
+        sb.append(j);
+        sb.append(" contents=\"");
+        return m00.k(sb, concat, "\">");
     }
 }

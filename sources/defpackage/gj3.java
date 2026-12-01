@@ -17,7 +17,7 @@ public final class gj3 extends ChatActivityEnterView {
     public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
         if (motionEvent.getAction() == 0) {
             yk3 yk3Var = this.Y7;
-            gl.W2(yk3Var.getParentActivity(), yk3.h2(yk3Var));
+            gl.W2(yk3Var.getParentActivity(), yk3.i2(yk3Var));
         }
         return super.dispatchTouchEvent(motionEvent);
     }
@@ -26,8 +26,8 @@ public final class gj3 extends ChatActivityEnterView {
     public final void f1(float f) {
         yk3 yk3Var = this.Y7;
         yk3Var.A1.setInputBubbleHeight(f);
-        yk3Var.N2();
         yk3Var.O2();
+        yk3Var.P2();
     }
 
     @Override

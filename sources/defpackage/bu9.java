@@ -1,20 +1,11 @@
 package defpackage;
-public final class bu9 {
-    public final int a;
-    public final long b;
-    public final long c;
-    public final char d;
-    public final boolean e;
-    public final boolean f;
-    public final boolean g;
+public enum bu9 {
+    P480(480),
+    P360(360);
+    
+    public final short a;
 
-    public bu9(int i, long j, long j2, long j3, boolean z, boolean z2, boolean z3) {
+    bu9(int i) {
         this.a = i;
-        this.b = j;
-        this.c = j2;
-        this.d = (int) j3;
-        this.e = z;
-        this.f = z2;
-        this.g = z3;
     }
 }

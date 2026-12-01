@@ -4,11 +4,11 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_wallet;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Wallet.c;
-public final class fe7 implements lhc {
+public final class fe7 implements ohc {
     public final byte a = 0;
     public final boolean b;
     public final long c;
-    public final jr7 d;
+    public final kr7 d;
     public final Object e;
     public final Object f;
 
@@ -26,10 +26,10 @@ public final class fe7 implements lhc {
         Object obj3 = this.f;
         boolean z = this.b;
         Object obj4 = this.e;
-        jr7 jr7Var = this.d;
+        kr7 kr7Var = this.d;
         switch (b) {
             case 0:
-                fg7 fg7Var = (fg7) jr7Var;
+                fg7 fg7Var = (fg7) kr7Var;
                 e eVar = (e) obj4;
                 TLRPC.TL_messages_editChatDefaultBannedRights tL_messages_editChatDefaultBannedRights = (TLRPC.TL_messages_editChatDefaultBannedRights) obj3;
                 TLRPC.Updates updates = (TLRPC.Updates) obj;
@@ -42,29 +42,29 @@ public final class fe7 implements lhc {
                 ij.c0(fg7Var.currentAccount, tL_error, eVar, tL_messages_editChatDefaultBannedRights, Boolean.valueOf(z));
                 return;
             default:
-                nzc nzcVar = (nzc) jr7Var;
+                pzc pzcVar = (pzc) kr7Var;
                 String str = (String) obj4;
                 c cVar = (c) obj3;
                 TL_wallet.walletTransaction wallettransaction = (TL_wallet.walletTransaction) obj;
                 String str2 = (String) obj2;
                 if (str2 != null) {
-                    nzcVar.e0.setLoading(false);
-                    p31.b0(nzcVar).f0(str2, false);
+                    pzcVar.e0.setLoading(false);
+                    p31.b0(pzcVar).f0(str2, false);
                     return;
                 }
-                wallettransaction.peer = c.h(nzcVar.f, nzcVar.h, nzcVar.n);
+                wallettransaction.peer = c.h(pzcVar.f, pzcVar.h, pzcVar.n);
                 wallettransaction.comment = str;
                 wallettransaction.comment_encrypted = z;
-                wallettransaction.date = nzcVar.getConnectionsManager().getCurrentTime();
-                gl.u1(nzcVar.I);
-                cwc.K0(nzcVar.getParentActivity(), nzcVar.getCurrentAccount(), wallettransaction, new ezc(nzcVar, cVar, this.c, (byte) 1), new czc(nzcVar, (byte) 4), nzcVar.m0(), null, nzcVar.getResourceProvider());
-                gl.e3(new azc(nzcVar, (byte) 3), 1000L);
+                wallettransaction.date = pzcVar.getConnectionsManager().getCurrentTime();
+                gl.u1(pzcVar.I);
+                dwc.L0(pzcVar.getParentActivity(), pzcVar.getCurrentAccount(), wallettransaction, new gzc(pzcVar, cVar, this.c, (byte) 1), new ezc(pzcVar, (byte) 4), pzcVar.n0(), null, pzcVar.getResourceProvider());
+                gl.e3(new czc(pzcVar, (byte) 3), 1000L);
                 return;
         }
     }
 
-    public fe7(nzc nzcVar, String str, boolean z, c cVar, long j) {
-        this.d = nzcVar;
+    public fe7(pzc pzcVar, String str, boolean z, c cVar, long j) {
+        this.d = pzcVar;
         this.e = str;
         this.b = z;
         this.f = cVar;

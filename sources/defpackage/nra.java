@@ -1,50 +1,23 @@
 package defpackage;
-public final class nra extends bs5 {
-    public final transient Object d;
-
-    public nra(Object obj) {
-        obj.getClass();
-        this.d = obj;
+public final class nra implements u3a {
+    @Override
+    public final boolean c() {
+        return true;
     }
 
     @Override
-    public final boolean contains(Object obj) {
-        return this.d.equals(obj);
-    }
-
-    @Override
-    public final pr5 h() {
-        return pr5.u(this.d);
-    }
-
-    @Override
-    public final int hashCode() {
-        return this.d.hashCode();
-    }
-
-    @Override
-    public final int i(int i, Object[] objArr) {
-        objArr[i] = this.d;
-        return i + 1;
-    }
-
-    @Override
-    public final boolean m() {
+    public final boolean d() {
         return false;
     }
 
     @Override
-    public final yec iterator() {
-        return new tx5(this.d);
+    public final t3a e(long j) {
+        w3a w3aVar = new w3a(j, 0L);
+        return new t3a(w3aVar, w3aVar);
     }
 
     @Override
-    public final int size() {
-        return 1;
-    }
-
-    @Override
-    public final String toString() {
-        return "[" + this.d.toString() + ']';
+    public final long h() {
+        return -9223372036854775807L;
     }
 }

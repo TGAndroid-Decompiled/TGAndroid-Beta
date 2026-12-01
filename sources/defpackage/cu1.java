@@ -22,7 +22,7 @@ import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.l;
 import org.telegram.ui.Components.r;
-public final class cu1 extends vra {
+public final class cu1 extends wra {
     public long A0;
     public boolean B0;
     public ColorDrawable C0;
@@ -42,15 +42,15 @@ public final class cu1 extends vra {
     public float y0;
     public float z0;
 
-    public cu1(ov1 ov1Var, Context context, xn5 xn5Var) {
-        super(context, xn5Var);
+    public cu1(ov1 ov1Var, Context context, wn5 wn5Var) {
+        super(context, wn5Var);
         this.D0 = ov1Var;
         this.m0 = 0;
         this.p0 = new ArrayList();
         this.q0 = new ArrayList();
         this.r0 = new ArrayList();
         this.s0 = new ArrayList();
-        this.v0 = new zl5(this) {
+        this.v0 = new yl5(this) {
             public final cu1 b;
 
             {
@@ -58,9 +58,9 @@ public final class cu1 extends vra {
             }
 
             @Override
-            public final void a(tjb tjbVar, RectF rectF) {
+            public final void a(ujb ujbVar, RectF rectF) {
                 byte b = r2;
-                tjbVar.b = true;
+                ujbVar.b = true;
             }
 
             @Override
@@ -80,7 +80,7 @@ public final class cu1 extends vra {
                             jr1 jr1Var = ov1Var2.A0;
                             if (i < childCount) {
                                 View childAt = jr1Var.getChildAt(i);
-                                if (!ov1Var2.Wa(childAt, rectF)) {
+                                if (!ov1Var2.Xa(childAt, rectF)) {
                                     if (childAt instanceof yc2) {
                                         canvas.save();
                                         canvas.translate(childAt.getX(), childAt.getY());
@@ -131,7 +131,7 @@ public final class cu1 extends vra {
                             int i2 = (int) ((1.0f - f) * 255.0f);
                             int i3 = (int) (255.0f * f);
                             if (f > 0.0f) {
-                                canvas.drawRect(rectF2, ctb.l0(ctb.p1(f * 0.85f, ov1Var3.getThemedColor(ctb.d6))));
+                                canvas.drawRect(rectF2, etb.l0(etb.p1(f * 0.85f, ov1Var3.getThemedColor(etb.d6))));
                             }
                             fl0.b(cu1Var.v0, canvas, rectF, ov1Var3.A0, cu1Var, i2);
                             eu euVar = ov1Var3.a4;
@@ -156,7 +156,7 @@ public final class cu1 extends vra {
                 }
             }
         };
-        this.w0 = new zl5(this) {
+        this.w0 = new yl5(this) {
             public final cu1 b;
 
             {
@@ -164,9 +164,9 @@ public final class cu1 extends vra {
             }
 
             @Override
-            public final void a(tjb tjbVar, RectF rectF) {
+            public final void a(ujb ujbVar, RectF rectF) {
                 byte b = r2;
-                tjbVar.b = true;
+                ujbVar.b = true;
             }
 
             @Override
@@ -186,7 +186,7 @@ public final class cu1 extends vra {
                             jr1 jr1Var = ov1Var2.A0;
                             if (i < childCount) {
                                 View childAt = jr1Var.getChildAt(i);
-                                if (!ov1Var2.Wa(childAt, rectF)) {
+                                if (!ov1Var2.Xa(childAt, rectF)) {
                                     if (childAt instanceof yc2) {
                                         canvas.save();
                                         canvas.translate(childAt.getX(), childAt.getY());
@@ -237,7 +237,7 @@ public final class cu1 extends vra {
                             int i2 = (int) ((1.0f - f) * 255.0f);
                             int i3 = (int) (255.0f * f);
                             if (f > 0.0f) {
-                                canvas.drawRect(rectF2, ctb.l0(ctb.p1(f * 0.85f, ov1Var3.getThemedColor(ctb.d6))));
+                                canvas.drawRect(rectF2, etb.l0(etb.p1(f * 0.85f, ov1Var3.getThemedColor(etb.d6))));
                             }
                             fl0.b(cu1Var.v0, canvas, rectF, ov1Var3.A0, cu1Var, i2);
                             eu euVar = ov1Var3.a4;
@@ -283,13 +283,13 @@ public final class cu1 extends vra {
             }
             us1Var.setTranslationY(i);
         }
-        lj5 lj5Var = ov1Var.L1;
-        if (lj5Var != null) {
-            lj5Var.setTranslationY(0.0f);
+        kj5 kj5Var = ov1Var.L1;
+        if (kj5Var != null) {
+            kj5Var.setTranslationY(0.0f);
         }
-        lj5 lj5Var2 = ov1Var.K1;
-        if (lj5Var2 != null) {
-            lj5Var2.setTranslationY(0.0f);
+        kj5 kj5Var2 = ov1Var.K1;
+        if (kj5Var2 != null) {
+            kj5Var2.setTranslationY(0.0f);
         }
         ov1Var.f1.setTranslationY(0.0f);
         ov1Var.R.setTranslationY(0.0f);
@@ -308,7 +308,7 @@ public final class cu1 extends vra {
             hl0Var.d.invalidate();
         }
         ov1Var.setFragmentPanTranslationOffset(0);
-        ov1Var.M7();
+        ov1Var.N7();
     }
 
     @Override
@@ -336,13 +336,13 @@ public final class cu1 extends vra {
         boolean z;
         boolean z2;
         ov1 ov1Var = this.D0;
-        r0d r0dVar = ov1Var.Y;
+        s0d s0dVar = ov1Var.Y;
         if (drawable instanceof tk7) {
             ((tk7) drawable).o();
         }
-        c25 c = r0dVar.c(drawable);
-        float B = gl.B(r0dVar.b(c));
-        float B2 = gl.B(r0dVar.a(c));
+        b25 c = s0dVar.c(drawable);
+        float B = gl.B(s0dVar.b(c));
+        float B2 = gl.B(s0dVar.a(c));
         int i = 0;
         if (B <= 0.721f) {
             z = true;
@@ -357,9 +357,9 @@ public final class cu1 extends vra {
         }
         ov1Var.xc = z2;
         ov1Var.N.a = c;
-        h25 h25Var = ov1Var.J;
-        if (h25Var != null) {
-            Iterator it = h25Var.w.iterator();
+        g25 g25Var = ov1Var.J;
+        if (g25Var != null) {
+            Iterator it = g25Var.w.iterator();
             while (it.hasNext()) {
                 sl0 sl0Var = ((ul0) it.next()).h0;
                 if (sl0Var != null) {
@@ -367,9 +367,9 @@ public final class cu1 extends vra {
                 }
             }
         }
-        h25 h25Var2 = ov1Var.K;
-        if (h25Var2 != null) {
-            Iterator it2 = h25Var2.w.iterator();
+        g25 g25Var2 = ov1Var.K;
+        if (g25Var2 != null) {
+            Iterator it2 = g25Var2.w.iterator();
             while (it2.hasNext()) {
                 sl0 sl0Var2 = ((ul0) it2.next()).h0;
                 if (sl0Var2 != null) {
@@ -379,8 +379,8 @@ public final class cu1 extends vra {
         }
         xz1 xz1Var = ov1Var.Z;
         if (xz1Var != null) {
-            if (ov1Var.S7()) {
-                i = ov1Var.getThemedColor(ctb.va);
+            if (ov1Var.T7()) {
+                i = ov1Var.getThemedColor(etb.va);
             }
             xz1Var.setOverlayColor(i);
             ov1Var.Z.invalidate();
@@ -451,7 +451,7 @@ public final class cu1 extends vra {
     public final boolean a0(View view) {
         if (view != this.M) {
             ov1 ov1Var = this.D0;
-            if (view != ov1Var.N2 && view != ov1Var.F1 && view != ov1Var.L9 && view != ov1Var.Z && view != ov1Var.Z3 && view != ov1Var.n0 && !(view instanceof tqa)) {
+            if (view != ov1Var.N2 && view != ov1Var.F1 && view != ov1Var.L9 && view != ov1Var.Z && view != ov1Var.Z3 && view != ov1Var.n0 && !(view instanceof uqa)) {
                 return false;
             }
             return true;
@@ -528,9 +528,9 @@ public final class cu1 extends vra {
     public final boolean drawChild(Canvas canvas, View view, long j) {
         float f;
         ov1 ov1Var = this.D0;
-        q5c q5cVar = ov1Var.n0;
-        if (view != q5cVar && view != this.M && view != ov1Var.Z && !(view instanceof tqa) && q5cVar != null) {
-            f = q5cVar.getProgress() * ov1Var.n0.getContentWidth();
+        s5c s5cVar = ov1Var.n0;
+        if (view != s5cVar && view != this.M && view != ov1Var.Z && !(view instanceof uqa) && s5cVar != null) {
+            f = s5cVar.getProgress() * ov1Var.n0.getContentWidth();
         } else {
             f = 0.0f;
         }
@@ -554,7 +554,7 @@ public final class cu1 extends vra {
     }
 
     public Drawable getCompactBackground() {
-        int themedColor = this.D0.getThemedColor(ctb.ua);
+        int themedColor = this.D0.getThemedColor(etb.ua);
         ColorDrawable colorDrawable = this.C0;
         if (colorDrawable == null || colorDrawable.getColor() != themedColor) {
             this.C0 = new ColorDrawable(themedColor);
@@ -578,7 +578,7 @@ public final class cu1 extends vra {
     @Override
     public Drawable getNewDrawable() {
         ov1 ov1Var = this.D0;
-        if (ov1Var.S7()) {
+        if (ov1Var.T7()) {
             return getCompactBackground();
         }
         Drawable l = ov1Var.Da.l();
@@ -608,20 +608,20 @@ public final class cu1 extends vra {
 
     @Override
     public final void onAttachedToWindow() {
-        xn5 xn5Var;
-        xn5 xn5Var2;
-        xn5 xn5Var3;
+        wn5 wn5Var;
+        wn5 wn5Var2;
+        wn5 wn5Var3;
         jr1 jr1Var;
         super.onAttachedToWindow();
         ov1 ov1Var = this.D0;
         if (!ov1Var.ob) {
-            xn5Var = ((e) ov1Var).parentLayout;
-            if (xn5Var != null) {
-                xn5Var2 = ((e) ov1Var).parentLayout;
-                if (((ActionBarLayout) xn5Var2).b) {
+            wn5Var = ((e) ov1Var).parentLayout;
+            if (wn5Var != null) {
+                wn5Var2 = ((e) ov1Var).parentLayout;
+                if (((ActionBarLayout) wn5Var2).b) {
                     gb gbVar = this.I;
-                    xn5Var3 = ((e) ov1Var).parentLayout;
-                    gbVar.b = (FrameLayout) xn5Var3.getView().getParent().getParent().getParent().getParent();
+                    wn5Var3 = ((e) ov1Var).parentLayout;
+                    gbVar.b = (FrameLayout) wn5Var3.getView().getParent().getParent().getParent().getParent();
                 }
             }
         } else {
@@ -629,9 +629,9 @@ public final class cu1 extends vra {
         }
         this.I.c();
         ov1Var.a0.setAdjustPanLayoutHelper(this.I);
-        a87 a87Var = MediaController.z().v0;
-        if (a87Var != null && ((a87Var.g4() || a87.K4(a87Var.k)) && a87Var.T == 0 && a87.B0(a87Var.k) == ov1Var.l6)) {
-            MediaController.z().s0(ov1Var.d6(false), ov1Var.M8, ov1Var.K8, true);
+        z77 z77Var = MediaController.z().v0;
+        if (z77Var != null && ((z77Var.g4() || z77.K4(z77Var.k)) && z77Var.T == 0 && z77.B0(z77Var.k) == ov1Var.l6)) {
+            MediaController.z().s0(ov1Var.e6(false), ov1Var.M8, ov1Var.K8, true);
         }
         de2 de2Var = ov1Var.oa;
         if (de2Var != null) {
@@ -640,7 +640,7 @@ public final class cu1 extends vra {
             if (vlVar != null && (jr1Var = de2Var.b0) != null) {
                 vlVar.b(jr1Var);
             }
-            nr7.f(de2Var.f0).b(de2Var, 2);
+            or7.f(de2Var.f0).b(de2Var, 2);
         }
         ov1Var.Wa.i();
     }
@@ -653,7 +653,7 @@ public final class cu1 extends vra {
         ov1 ov1Var = this.D0;
         de2 de2Var = ov1Var.oa;
         if (de2Var != null) {
-            nr7.f(de2Var.f0).n(de2Var, 2);
+            or7.f(de2Var.f0).n(de2Var, 2);
             de2Var.G.K();
             vl vlVar = de2Var.l0;
             if (vlVar != null && (jr1Var = de2Var.b0) != null) {
@@ -709,8 +709,8 @@ public final class cu1 extends vra {
     public final void setPadding(int i, int i2, int i3, int i4) {
         ov1 ov1Var = this.D0;
         ov1Var.U9 = i2;
-        ov1Var.M7();
-        ov1Var.O7();
+        ov1Var.N7();
+        ov1Var.P7();
     }
 
     @Override

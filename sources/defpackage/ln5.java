@@ -1,11 +1,11 @@
 package defpackage;
 
-import android.os.IInterface;
-import android.support.v4.media.session.PlaybackStateCompat;
-public interface ln5 extends IInterface {
-    void N(PlaybackStateCompat playbackStateCompat);
+import android.os.IBinder;
+public final class ln5 implements nn5 {
+    public IBinder a;
 
-    void g(int i);
-
-    void i(int i);
+    @Override
+    public final IBinder asBinder() {
+        return this.a;
+    }
 }

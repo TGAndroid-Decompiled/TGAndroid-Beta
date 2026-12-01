@@ -60,7 +60,7 @@ public final class s6 implements View.OnClickListener {
                 }
                 m7 m7Var = r7Var.Q;
                 if (m7Var != null) {
-                    m7Var.m(((Integer) view.getTag()).intValue());
+                    m7Var.k(((Integer) view.getTag()).intValue());
                     return;
                 }
                 return;
@@ -83,7 +83,7 @@ public final class s6 implements View.OnClickListener {
                 }
                 m7 m7Var2 = r7Var.Q;
                 if (m7Var2 != null) {
-                    m7Var2.m(((Integer) view.getTag()).intValue());
+                    m7Var2.k(((Integer) view.getTag()).intValue());
                     return;
                 }
                 return;
@@ -95,7 +95,7 @@ public final class s6 implements View.OnClickListener {
                 }
                 m7 m7Var3 = r7Var.Q;
                 if (m7Var3 != null) {
-                    m7Var3.m(((Integer) view.getTag()).intValue());
+                    m7Var3.k(((Integer) view.getTag()).intValue());
                     return;
                 }
                 return;

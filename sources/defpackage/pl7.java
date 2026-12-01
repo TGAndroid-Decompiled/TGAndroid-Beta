@@ -19,8 +19,8 @@ public final class pl7 {
             return false;
         }
         this.a = i2;
-        this.b = hld.a[3 - i3];
-        int i8 = hld.b[i5];
+        this.b = ild.a[3 - i3];
+        int i8 = ild.b[i5];
         this.d = i8;
         byte b = 2;
         if (i2 == 2) {
@@ -37,7 +37,7 @@ public final class pl7 {
                 if (i3 == 3) {
                     i10 = 384;
                 } else {
-                    ze8.d();
+                    af8.d();
                     return false;
                 }
             }
@@ -47,29 +47,29 @@ public final class pl7 {
         this.g = i10;
         if (i3 == 3) {
             if (i2 == 3) {
-                i7 = hld.c[i4 - 1];
+                i7 = ild.c[i4 - 1];
             } else {
-                i7 = hld.d[i4 - 1];
+                i7 = ild.d[i4 - 1];
             }
             this.f = i7;
-            this.c = sw6.z(i7, 12, i8, i9) << 2;
+            this.c = rw6.z(i7, 12, i8, i9) << 2;
         } else {
             int i11 = 144;
             if (i2 == 3) {
                 if (i3 == 2) {
-                    i6 = hld.e[i4 - 1];
+                    i6 = ild.e[i4 - 1];
                 } else {
-                    i6 = hld.f[i4 - 1];
+                    i6 = ild.f[i4 - 1];
                 }
                 this.f = i6;
-                this.c = sw6.z(i6, 144, i8, i9);
+                this.c = rw6.z(i6, 144, i8, i9);
             } else {
-                int i12 = hld.g[i4 - 1];
+                int i12 = ild.g[i4 - 1];
                 this.f = i12;
                 if (i3 == 1) {
                     i11 = 72;
                 }
-                this.c = sw6.z(i11, i12, i8, i9);
+                this.c = rw6.z(i11, i12, i8, i9);
             }
         }
         if (((i >> 6) & 3) == 3) {

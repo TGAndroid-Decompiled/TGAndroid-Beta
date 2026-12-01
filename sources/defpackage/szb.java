@@ -1,16 +1,11 @@
 package defpackage;
-public enum szb extends v1c {
+public enum szb extends x1c {
     public szb() {
-        super("ScriptDataEscapeStartDash", 20);
+        super("Data", 0);
     }
 
     @Override
-    public final void c(fzb fzbVar, wk1 wk1Var) {
-        if (wk1Var.m('-')) {
-            fzbVar.f('-');
-            fzbVar.a(v1c.N);
-            return;
-        }
-        fzbVar.c = v1c.f;
+    public final void c(defpackage.hzb r7, defpackage.wk1 r8) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.szb.c(hzb, wk1):void");
     }
 }

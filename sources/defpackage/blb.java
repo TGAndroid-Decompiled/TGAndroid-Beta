@@ -1,12 +1,23 @@
 package defpackage;
-public final class blb {
-    public final float a;
-    public final float b;
-    public final float c;
+public abstract class blb extends ey2 implements qu4 {
+    private final int arity;
 
-    public blb(float f, float f2, float f3) {
-        this.a = f;
-        this.b = f2;
-        this.c = f3;
+    public blb(int i, dy2 dy2Var) {
+        super(dy2Var);
+        this.arity = i;
+    }
+
+    @Override
+    public int getArity() {
+        return this.arity;
+    }
+
+    @Override
+    public String toString() {
+        if (getCompletion() == null) {
+            md9.a.getClass();
+            return nd9.a(this);
+        }
+        return super.toString();
     }
 }

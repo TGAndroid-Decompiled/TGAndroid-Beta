@@ -9,47 +9,47 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
 import org.telegram.tgnet.TLRPC;
-public final class ii1 extends FrameLayout implements vsb {
+public final class ii1 extends FrameLayout implements xsb {
     public final int a;
-    public final ysb b;
+    public final atb b;
     public final ArrayList c;
-    public final stb d;
-    public final sm4 e;
+    public final utb d;
+    public final rm4 e;
     public boolean f;
     public final gi1 h;
     public boolean n;
-    public shc r;
+    public vhc r;
     public String s;
     public TLRPC.WallPaper w;
     public final HashMap x;
     public final HashMap y;
 
-    public ii1(int i, ysb ysbVar, Activity activity) {
+    public ii1(int i, atb atbVar, Activity activity) {
         super(activity);
         this.c = new ArrayList();
         this.x = new HashMap();
         this.y = new HashMap();
         this.a = i;
-        this.b = ysbVar;
-        sm4 sm4Var = new sm4(getContext(), ysbVar);
-        this.e = sm4Var;
-        sm4Var.setViewType(14);
-        sm4Var.setVisibility(0);
-        addView(sm4Var, uxe.d(-1, 104.0f, 8388611, 16.0f, 13.0f, 16.0f, 6.0f));
-        stb stbVar = new stb(activity, ysbVar, (byte) 2);
-        this.d = stbVar;
-        stbVar.setClipToPadding(false);
-        stbVar.setPadding(gl.M(16.0f), gl.M(13.0f), gl.M(16.0f), gl.M(6.0f));
+        this.b = atbVar;
+        rm4 rm4Var = new rm4(getContext(), atbVar);
+        this.e = rm4Var;
+        rm4Var.setViewType(14);
+        rm4Var.setVisibility(0);
+        addView(rm4Var, vxe.d(-1, 104.0f, 8388611, 16.0f, 13.0f, 16.0f, 6.0f));
+        utb utbVar = new utb(activity, atbVar, (byte) 2);
+        this.d = utbVar;
+        utbVar.setClipToPadding(false);
+        utbVar.setPadding(gl.M(16.0f), gl.M(13.0f), gl.M(16.0f), gl.M(6.0f));
         getContext();
-        b86 b86Var = new b86();
-        b86Var.i1(0);
-        stbVar.setLayoutManager(b86Var);
-        stbVar.setAlpha(0.0f);
-        gi1 gi1Var = new gi1(this, i, ysbVar);
+        a86 a86Var = new a86();
+        a86Var.i1(0);
+        utbVar.setLayoutManager(a86Var);
+        utbVar.setAlpha(0.0f);
+        gi1 gi1Var = new gi1(this, i, atbVar);
         this.h = gi1Var;
-        stbVar.setAdapter(gi1Var);
-        addView(stbVar, uxe.c(130.0f, -1));
-        stbVar.setOnItemClickListener(new u(this, (byte) 8));
+        utbVar.setAdapter(gi1Var);
+        addView(utbVar, vxe.c(130.0f, -1));
+        utbVar.setOnItemClickListener(new u(this, (byte) 8));
         dg2 e = dg2.e(i);
         e.k(true);
         e.k(false);
@@ -57,9 +57,9 @@ public final class ii1 extends FrameLayout implements vsb {
         e.j(false);
         e.o(new hi1(this, i), true);
         if (!this.n) {
-            gl.U3(sm4Var, true, 1.0f, true, false);
+            gl.U3(rm4Var, true, 1.0f, true, false);
         } else {
-            gl.U3(sm4Var, false, 1.0f, true, false);
+            gl.U3(rm4Var, false, 1.0f, true, false);
         }
     }
 
@@ -85,14 +85,14 @@ public final class ii1 extends FrameLayout implements vsb {
             }
             i2++;
         }
-        stb stbVar = this.d;
-        if (i >= 0 && !z && (stbVar.getLayoutManager() instanceof b86)) {
-            ((b86) stbVar.getLayoutManager()).g1(i, (gl.q.x - gl.M(83.0f)) / 2);
+        utb utbVar = this.d;
+        if (i >= 0 && !z && (utbVar.getLayoutManager() instanceof a86)) {
+            ((a86) utbVar.getLayoutManager()).g1(i, (gl.q.x - gl.M(83.0f)) / 2);
         }
-        for (int i3 = 0; i3 < stbVar.getChildCount(); i3++) {
-            View childAt = stbVar.getChildAt(i3);
-            if ((childAt instanceof cwb) && (S = RecyclerView.S(childAt)) >= 0 && S < arrayList.size()) {
-                ((cwb) childAt).h(((qf2) arrayList.get(S)).d, true);
+        for (int i3 = 0; i3 < utbVar.getChildCount(); i3++) {
+            View childAt = utbVar.getChildAt(i3);
+            if ((childAt instanceof ewb) && (S = RecyclerView.S(childAt)) >= 0 && S < arrayList.size()) {
+                ((ewb) childAt).h(((qf2) arrayList.get(S)).d, true);
             }
         }
     }
@@ -108,14 +108,14 @@ public final class ii1 extends FrameLayout implements vsb {
         if (this.w != null) {
             ArrayList arrayList = this.c;
             if ((arrayList.isEmpty() || ((qf2) arrayList.get(0)).a.a) && this.f) {
-                arrayList.add(0, new qf2(n04.a(this.a)));
+                arrayList.add(0, new qf2(m04.a(this.a)));
                 this.h.f();
             }
         }
     }
 
-    public void setOnEmoticonSelected(shc shcVar) {
-        this.r = shcVar;
+    public void setOnEmoticonSelected(vhc vhcVar) {
+        this.r = vhcVar;
     }
 
     public void setWithRemovedStub(boolean z) {
@@ -126,11 +126,11 @@ public final class ii1 extends FrameLayout implements vsb {
     public final void updateColors() {
         ?? r0;
         gi1 gi1Var;
-        ysb ysbVar = this.b;
-        if (ysbVar != null) {
-            r0 = ysbVar.b();
+        atb atbVar = this.b;
+        if (atbVar != null) {
+            r0 = atbVar.b();
         } else {
-            r0 = ctb.I.o();
+            r0 = etb.I.o();
         }
         int i = 0;
         boolean z = false;
@@ -146,9 +146,9 @@ public final class ii1 extends FrameLayout implements vsb {
             }
             i++;
         }
-        stb stbVar = this.d;
-        if (stbVar != null) {
-            gl.e0(stbVar, new ei1(this, (byte) 0));
+        utb utbVar = this.d;
+        if (utbVar != null) {
+            gl.e0(utbVar, new ei1(this, (byte) 0));
             if (z && (gi1Var = this.h) != null) {
                 gi1Var.f();
             }

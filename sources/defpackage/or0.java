@@ -14,42 +14,42 @@ public final class or0 extends LinearLayout {
     public final Object d;
     public final Object e;
 
-    public or0(int i, ysb ysbVar, Context context) {
+    public or0(int i, atb atbVar, Context context) {
         super(context);
         setOrientation(1);
         FrameLayout frameLayout = new FrameLayout(context);
         frameLayout.setClipChildren(false);
         frameLayout.setClipToPadding(false);
-        s3b s3bVar = new s3b(context, 70, 0);
-        frameLayout.addView(s3bVar, uxe.c(-1.0f, -1));
-        hv4 hv4Var = new hv4(context, 1, 2);
-        this.c = hv4Var;
-        xu4 xu4Var = hv4Var.b;
-        xu4Var.z = ctb.Wk;
-        xu4Var.A = ctb.Xk;
-        xu4Var.b();
-        hv4Var.setStarParticlesView(s3bVar);
-        frameLayout.addView(hv4Var, uxe.d(170, 170.0f, 17, 0.0f, 32.0f, 0.0f, 24.0f));
-        hv4Var.setPaused(false);
-        a4b a4bVar = new a4b(i, ysbVar, context);
-        this.d = a4bVar;
-        f4f.a(a4bVar);
-        a4bVar.setOnClickListener(new mxa(this, (byte) 5));
-        frameLayout.addView(a4bVar, uxe.d(-2, -2.0f, 53, 0.0f, 0.0f, 0.0f, 0.0f));
-        addView(frameLayout, uxe.c(150.0f, -1));
+        t3b t3bVar = new t3b(context, 70, 0);
+        frameLayout.addView(t3bVar, vxe.c(-1.0f, -1));
+        gv4 gv4Var = new gv4(context, 1, 2);
+        this.c = gv4Var;
+        wu4 wu4Var = gv4Var.b;
+        wu4Var.z = etb.Wk;
+        wu4Var.A = etb.Xk;
+        wu4Var.b();
+        gv4Var.setStarParticlesView(t3bVar);
+        frameLayout.addView(gv4Var, vxe.d(170, 170.0f, 17, 0.0f, 32.0f, 0.0f, 24.0f));
+        gv4Var.setPaused(false);
+        b4b b4bVar = new b4b(i, atbVar, context);
+        this.d = b4bVar;
+        g4f.a(b4bVar);
+        b4bVar.setOnClickListener(new nxa(this, (byte) 5));
+        frameLayout.addView(b4bVar, vxe.d(-2, -2.0f, 53, 0.0f, 0.0f, 0.0f, 0.0f));
+        addView(frameLayout, vxe.c(150.0f, -1));
         TextView textView = new TextView(context);
         this.b = textView;
         et2.s(textView, 1, 20.0f);
-        int i2 = ctb.j5;
-        aub.X(textView, i2, ysbVar);
+        int i2 = etb.j5;
+        cub.X(textView, i2, atbVar);
         textView.setGravity(17);
-        addView(textView, uxe.t(-2, -2, 1, 0, 2, 0, 0));
+        addView(textView, vxe.t(-2, -2, 1, 0, 2, 0, 0));
         TextView textView2 = new TextView(context);
         this.e = textView2;
         textView2.setTextSize(1, 14.0f);
-        aub.X(textView2, i2, ysbVar);
+        cub.X(textView2, i2, atbVar);
         textView2.setGravity(17);
-        addView(textView2, uxe.t(-2, -2, 1, 0, 9, 0, 18));
+        addView(textView2, vxe.t(-2, -2, 1, 0, 9, 0, 18));
     }
 
     @Override
@@ -59,11 +59,11 @@ public final class or0 extends LinearLayout {
                 lm lmVar = (lm) this.e;
                 super.dispatchDraw(canvas);
                 Paint paint = (Paint) this.d;
-                paint.setColor(ctb.v0(ctb.a7, (ysb) this.b));
-                tb9 tb9Var = (tb9) this.c;
+                paint.setColor(etb.v0(etb.a7, (atb) this.b));
+                ub9 ub9Var = (ub9) this.c;
                 float f = 1.0f;
-                if (tb9Var != null) {
-                    if (!tb9Var.canScrollVertically(1)) {
+                if (ub9Var != null) {
+                    if (!ub9Var.canScrollVertically(1)) {
                         f = 0.0f;
                     }
                     paint.setAlpha((int) (lmVar.e(false, f) * 255.0f));
@@ -83,7 +83,7 @@ public final class or0 extends LinearLayout {
         setOrientation(1);
         FrameLayout frameLayout = new FrameLayout(context);
         this.d = frameLayout;
-        addView(frameLayout, uxe.r(-1, -2, 1));
+        addView(frameLayout, vxe.r(-1, -2, 1));
         frameLayout.setClipChildren(false);
         setClipChildren(false);
         TextView textView = new TextView(context);
@@ -91,56 +91,56 @@ public final class or0 extends LinearLayout {
         textView.setTextSize(1, 22.0f);
         textView.setTypeface(gl.o());
         textView.setGravity(1);
-        addView(textView, uxe.q(-2, -2, 0.0f, 1, 16, 20, 16, 0));
+        addView(textView, vxe.q(-2, -2, 0.0f, 1, 16, 20, 16, 0));
         t96 t96Var = new t96(context, null);
         this.c = t96Var;
         t96Var.setTextSize(1, 14.0f);
         t96Var.setLineSpacing(gl.M(2.0f), 1.0f);
         t96Var.setGravity(1);
-        addView(t96Var, uxe.q(-1, -2, 0.0f, 1, 24, 7, 24, 0));
+        addView(t96Var, vxe.q(-1, -2, 0.0f, 1, 24, 7, 24, 0));
         FrameLayout frameLayout2 = new FrameLayout(context);
         this.e = frameLayout2;
-        addView(frameLayout2, uxe.r(-1, -2, 1));
+        addView(frameLayout2, vxe.r(-1, -2, 1));
         frameLayout2.setClipChildren(false);
     }
 
-    public or0(Context context, ysb ysbVar) {
+    public or0(Context context, atb atbVar) {
         super(context);
         setPadding(gl.M(24.0f), gl.M(21.0f), gl.M(24.0f), gl.M(21.0f));
         setOrientation(1);
         TextView textView = new TextView(context);
         this.b = textView;
-        int i = ctb.y6;
-        aub.X(textView, i, ysbVar);
+        int i = etb.y6;
+        cub.X(textView, i, atbVar);
         textView.setTextSize(1, 14.0f);
         textView.setGravity(17);
         textView.setTextAlignment(4);
-        addView(textView, uxe.k(0.0f, 0.0f, 0.0f, 19.0f, -1, -2));
-        tb tbVar = new tb(context, true, ysbVar, (byte) 2);
+        addView(textView, vxe.k(0.0f, 0.0f, 0.0f, 19.0f, -1, -2));
+        tb tbVar = new tb(context, true, atbVar, (byte) 2);
         this.c = tbVar;
         tbVar.setMinWidth(gl.M(200.0f));
-        tbVar.i(ve6.M0(2131746436, null), false, true);
-        addView(tbVar, uxe.r(-2, 44, 17));
-        t8 t8Var = new t8(context, ysbVar);
+        tbVar.i(ue6.M0(2131746434, null), false, true);
+        addView(tbVar, vxe.r(-2, 44, 17));
+        t8 t8Var = new t8(context, atbVar);
         this.d = t8Var;
-        aub.X(t8Var, i, ysbVar);
-        t8Var.setText(ve6.M0(2131746422, null));
+        cub.X(t8Var, i, atbVar);
+        t8Var.setText(ue6.M0(2131746420, null));
         t8Var.setTextSize(1, 14.0f);
         t8Var.setTextAlignment(4);
         t8Var.setGravity(17);
         t8Var.setTypeface(gl.o());
-        addView(t8Var, uxe.t(165, -2, 17, 0, 17, 0, 12));
-        o51 o51Var = new o51(ysbVar, context, false);
+        addView(t8Var, vxe.t(165, -2, 17, 0, 17, 0, 12));
+        o51 o51Var = new o51(atbVar, context, false);
         this.e = o51Var;
         o51Var.setMinWidth(gl.M(200.0f));
-        addView(o51Var, uxe.r(-2, 44, 17));
+        addView(o51Var, vxe.r(-2, 44, 17));
     }
 
-    public or0(Context context, ysb ysbVar, tb9 tb9Var) {
+    public or0(Context context, atb atbVar, ub9 ub9Var) {
         super(context);
         this.d = new Paint(1);
         this.e = new lm(this);
-        this.b = ysbVar;
-        this.c = tb9Var;
+        this.b = atbVar;
+        this.c = ub9Var;
     }
 }

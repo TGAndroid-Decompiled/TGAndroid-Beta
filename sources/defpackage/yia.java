@@ -1,6 +1,10 @@
 package defpackage;
-public interface yia {
-    boolean G();
 
-    void w();
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class yia {
+    public final TLRPC.TL_dialog a = new TLRPC.TL_dialog();
+    public TLObject b;
+    public int c;
+    public CharSequence d;
 }

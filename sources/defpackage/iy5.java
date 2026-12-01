@@ -1,53 +1,49 @@
 package defpackage;
 
-import java.util.concurrent.CancellationException;
-public final class iy5 extends CancellationException {
-    public final transient hy5 a;
+import sun.misc.Unsafe;
+public class iy5 extends uy5 {
+    public final boolean d;
 
-    public iy5(String str, Throwable th, hy5 hy5Var) {
-        super(str);
-        this.a = hy5Var;
-        if (th != null) {
-            initCause(th);
-        }
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj != this) {
-            if (obj instanceof iy5) {
-                iy5 iy5Var = (iy5) obj;
-                if (!vu5.a(iy5Var.getMessage(), getMessage()) || !vu5.a(iy5Var.a, this.a) || !vu5.a(iy5Var.getCause(), getCause())) {
-                    return false;
-                }
-                return true;
-            }
-            return false;
-        }
-        return true;
-    }
-
-    @Override
-    public final Throwable fillInStackTrace() {
-        setStackTrace(new StackTraceElement[0]);
-        return this;
-    }
-
-    public final int hashCode() {
-        int i;
-        String message = getMessage();
-        message.getClass();
-        int hashCode = (this.a.hashCode() + (message.hashCode() * 31)) * 31;
-        Throwable cause = getCause();
-        if (cause != null) {
-            i = cause.hashCode();
+    public iy5() {
+        super(true);
+        ai2 ai2Var;
+        ai2 ai2Var2;
+        boolean z = true;
+        y(null);
+        Unsafe unsafe = dx.a;
+        long j = uy5.a;
+        zh2 zh2Var = (zh2) unsafe.getObjectVolatile(this, j);
+        if (zh2Var instanceof ai2) {
+            ai2Var = (ai2) zh2Var;
         } else {
-            i = 0;
+            ai2Var = null;
         }
-        return hashCode + i;
+        if (ai2Var != null) {
+            uy5 j2 = ai2Var.j();
+            while (!j2.s()) {
+                zh2 zh2Var2 = (zh2) dx.a.getObjectVolatile(j2, j);
+                if (zh2Var2 instanceof ai2) {
+                    ai2Var2 = (ai2) zh2Var2;
+                } else {
+                    ai2Var2 = null;
+                }
+                if (ai2Var2 != null) {
+                    j2 = ai2Var2.j();
+                }
+            }
+            this.d = z;
+        }
+        z = false;
+        this.d = z;
     }
 
     @Override
-    public final String toString() {
-        return super.toString() + "; job=" + this.a;
+    public final boolean s() {
+        return this.d;
+    }
+
+    @Override
+    public final boolean t() {
+        return true;
     }
 }

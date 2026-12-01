@@ -29,7 +29,7 @@ public final class bk2 extends yx0 {
     public int u1;
 
     public bk2(Activity activity, TLRPC.Chat chat) {
-        super(1, (ysb) null, (Context) activity, false);
+        super(1, (atb) null, (Context) activity, false);
         int i;
         ArrayList arrayList = new ArrayList();
         this.i1 = arrayList;
@@ -59,10 +59,10 @@ public final class bk2 extends yx0 {
             this.o1 = (byte) 3;
             this.p1 = 3;
         }
-        Drawable mutate = activity.getResources().getDrawable(2131232747).mutate();
+        Drawable mutate = activity.getResources().getDrawable(2131232748).mutate();
         this.h1 = mutate;
-        int i3 = ctb.h5;
-        mutate.setColorFilter(new PorterDuffColorFilter(ctb.v0(i3, this.H0), PorterDuff.Mode.MULTIPLY));
+        int i3 = etb.h5;
+        mutate.setColorFilter(new PorterDuffColorFilter(etb.v0(i3, this.H0), PorterDuff.Mode.MULTIPLY));
         xj2 xj2Var = new xj2(this, activity);
         xj2Var.setFillViewport(true);
         xj2Var.setWillNotDraw(false);
@@ -73,47 +73,47 @@ public final class bk2 extends yx0 {
         yj2 yj2Var = new yj2(this, activity);
         this.j1 = yj2Var;
         yj2Var.setOrientation(1);
-        xj2Var.addView(yj2Var, uxe.x(-1, -2, 80));
+        xj2Var.addView(yj2Var, vxe.x(-1, -2, 80));
         this.N = yj2Var;
-        bgc.h(this.a).e();
+        dgc.h(this.a).e();
         fg7.s1(this.a);
         ?? imageView = new ImageView(activity);
         imageView.setAutoRepeat(false);
         imageView.f(2131624323, 120, 120, null);
         imageView.setPadding(0, gl.M(20.0f), 0, 0);
         imageView.d();
-        yj2Var.addView((View) imageView, uxe.t(160, 160, 49, 17, 0, 17, 0));
+        yj2Var.addView((View) imageView, vxe.t(160, 160, 49, 17, 0, 17, 0));
         TextView textView = new TextView(activity);
-        yo8.v(textView, 1, 24.0f);
-        yo8.x(textView, ctb.j5, null, null, 2131753854);
-        yj2Var.addView(textView, uxe.t(-2, -2, 49, 17, 18, 17, 0));
+        zo8.v(textView, 1, 24.0f);
+        zo8.x(textView, etb.j5, null, null, 2131753854);
+        yj2Var.addView(textView, vxe.t(-2, -2, 49, 17, 18, 17, 0));
         TextView textView2 = new TextView(activity);
         textView2.setTextSize(1, 14.0f);
-        aub.X(textView2, ctb.r5, null);
+        cub.X(textView2, etb.r5, null);
         textView2.setGravity(1);
         if (ae2.T(chat) && !chat.megagroup) {
-            textView2.setText(ve6.M0(2131753856, null));
+            textView2.setText(ue6.M0(2131753856, null));
         } else {
-            textView2.setText(ve6.M0(2131753855, null));
+            textView2.setText(ue6.M0(2131753855, null));
         }
-        yj2Var.addView(textView2, uxe.t(-2, -2, 49, 30, 22, 30, 20));
-        yra yraVar = new yra(activity, null);
-        yraVar.setCallback(new zj2(this, xj2Var));
-        yraVar.b(i2, null, ve6.M0(2131753834, null), ve6.M0(2131753864, null), ve6.M0(2131753863, null), ve6.M0(2131753865, null));
-        yj2Var.addView(yraVar, uxe.k(0.0f, 8.0f, 0.0f, 0.0f, -1, -2));
+        yj2Var.addView(textView2, vxe.t(-2, -2, 49, 30, 22, 30, 20));
+        zra zraVar = new zra(activity, null);
+        zraVar.setCallback(new zj2(this, xj2Var));
+        zraVar.b(i2, null, ue6.M0(2131753834, null), ue6.M0(2131753864, null), ue6.M0(2131753863, null), ue6.M0(2131753865, null));
+        yj2Var.addView(zraVar, vxe.k(0.0f, 8.0f, 0.0f, 0.0f, -1, -2));
         FrameLayout frameLayout = new FrameLayout(activity);
-        co2 co2Var = new co2(new ColorDrawable(ctb.v0(ctb.a7, this.H0)), ctb.W0(activity, 2131231236, ctb.b7));
+        co2 co2Var = new co2(new ColorDrawable(etb.v0(etb.a7, this.H0)), etb.W0(activity, 2131231236, etb.b7));
         co2Var.x = true;
         frameLayout.setBackgroundDrawable(co2Var);
         arrayList.add(co2Var);
-        yj2Var.addView(frameLayout, uxe.o(-1, -2));
-        lqb lqbVar = new lqb(activity, null);
-        lqbVar.setText(ve6.M0(2131753837, null));
-        frameLayout.addView(lqbVar);
+        yj2Var.addView(frameLayout, vxe.o(-1, -2));
+        nqb nqbVar = new nqb(activity, null);
+        nqbVar.setText(ue6.M0(2131753837, null));
+        frameLayout.addView(nqbVar);
         ak2 ak2Var = new ak2(activity);
         this.k1 = ak2Var;
-        aub.h(i3, null, ak2Var);
-        ak2Var.setText(ve6.M0(2131753830, null));
+        cub.h(i3, null, ak2Var);
+        ak2Var.setText(ue6.M0(2131753830, null));
         ak2Var.a.setOnClickListener(new f91(this, (byte) 15));
         frameLayout.addView(ak2Var);
         z0(false);
@@ -129,28 +129,28 @@ public final class bk2 extends yx0 {
         ArrayList arrayList = this.i1;
         try {
             super.l0();
-            int v0 = ctb.v0(ctb.a7, this.H0);
-            int v02 = ctb.v0(ctb.b7, this.H0);
+            int v0 = etb.v0(etb.a7, this.H0);
+            int v02 = etb.v0(etb.b7, this.H0);
             if (v0 != this.t1 || v02 != this.u1) {
                 this.t1 = v0;
                 this.u1 = v02;
                 for (int i = 0; i < arrayList.size(); i++) {
                     co2 co2Var = (co2) arrayList.get(i);
-                    ctb.z1(co2Var, v0, false);
+                    etb.z1(co2Var, v0, false);
                     if (co2Var.b != null) {
-                        ctb.z1(co2Var, v02, true);
+                        etb.z1(co2Var, v02, true);
                     }
                     co2Var.invalidateSelf();
                 }
             }
-            int v03 = ctb.v0(ctb.h5, this.H0);
+            int v03 = etb.v0(etb.h5, this.H0);
             Drawable drawable = this.h1;
             if (drawable != null && v03 != this.s1) {
                 this.s1 = v03;
                 drawable.setColorFilter(new PorterDuffColorFilter(v03, PorterDuff.Mode.MULTIPLY));
             }
         } catch (Exception e) {
-            ae4.g(e, true);
+            zd4.g(e, true);
         }
     }
 

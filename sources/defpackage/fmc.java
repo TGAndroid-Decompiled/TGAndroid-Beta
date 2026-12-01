@@ -1,12 +1,18 @@
 package defpackage;
 
 import android.view.View;
+import android.view.WindowInsets;
 public abstract class fmc {
-    public static int a(View view) {
-        return view.getImportantForAutofill();
+    public static WindowInsets a(View view, WindowInsets windowInsets) {
+        int i = rmc.a;
+        return view.dispatchApplyWindowInsets(windowInsets);
     }
 
-    public static void b(View view, int i) {
-        view.setImportantForAutofill(i);
+    public static WindowInsets b(View view, WindowInsets windowInsets) {
+        return view.onApplyWindowInsets(windowInsets);
+    }
+
+    public static void c(View view) {
+        view.requestApplyInsets();
     }
 }

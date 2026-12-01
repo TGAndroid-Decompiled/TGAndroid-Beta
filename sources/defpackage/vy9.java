@@ -1,21 +1,36 @@
 package defpackage;
 
 import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
-public abstract class vy9 {
-    public final String a;
+public final class vy9 extends wy9 {
+    public final TLRPC.Chat b;
 
-    public vy9(String str) {
-        this.a = str;
+    public vy9(String str, TLRPC.Chat chat) {
+        super(str);
+        this.b = chat;
     }
 
-    public String a() {
-        return ve6.M0(2131743190, null);
+    @Override
+    public final String a() {
+        return ue6.M0(2131754814, null);
     }
 
-    public abstract String b();
+    @Override
+    public final String b() {
+        return this.b.title;
+    }
 
-    public abstract void c(e eVar);
+    @Override
+    public final void c(e eVar) {
+        eVar.presentFragment(ov1.ga(-this.b.id));
+    }
 
-    public abstract void d(ImageReceiver imageReceiver);
+    @Override
+    public final void d(ImageReceiver imageReceiver) {
+        bc0 bc0Var = new bc0((atb) null);
+        TLRPC.Chat chat = this.b;
+        bc0Var.p(chat);
+        imageReceiver.U(chat, bc0Var, null);
+    }
 }

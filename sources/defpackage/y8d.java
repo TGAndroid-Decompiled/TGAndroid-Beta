@@ -1,71 +1,96 @@
 package defpackage;
 
-import java.util.concurrent.atomic.AtomicIntegerFieldUpdater;
-import java.util.concurrent.atomic.AtomicReferenceArray;
-import sun.misc.Unsafe;
-public final class y8d {
-    public static final AtomicIntegerFieldUpdater b;
-    public static final AtomicIntegerFieldUpdater c;
-    public static final long d;
-    public static final long e;
-    public static final long f;
-    public static final long g;
-    public final AtomicReferenceArray a = new AtomicReferenceArray(128);
-    private volatile int blockingTasksInBuffer$volatile;
-    private volatile int consumerIndex$volatile;
-    private volatile Object lastScheduledTask$volatile;
-    private volatile int producerIndex$volatile;
+import android.content.ComponentName;
+import android.content.Context;
+import android.content.Intent;
+import android.content.ServiceConnection;
+import android.os.IBinder;
+import android.util.Log;
+import com.google.android.gms.tasks.Task;
+import java.util.ArrayDeque;
+import java.util.concurrent.ScheduledThreadPoolExecutor;
+import java.util.concurrent.TimeUnit;
+public final class y8d implements ServiceConnection {
+    public final Context a;
+    public final Intent b;
+    public final ScheduledThreadPoolExecutor c;
+    public final ArrayDeque d;
+    public w8d e;
+    public boolean f;
 
-    static {
-        Unsafe unsafe = dx.a;
-        f = unsafe.objectFieldOffset(y8d.class.getDeclaredField("lastScheduledTask$volatile"));
-        b = AtomicIntegerFieldUpdater.newUpdater(y8d.class, "producerIndex$volatile");
-        g = unsafe.objectFieldOffset(y8d.class.getDeclaredField("producerIndex$volatile"));
-        e = unsafe.objectFieldOffset(y8d.class.getDeclaredField("consumerIndex$volatile"));
-        c = AtomicIntegerFieldUpdater.newUpdater(y8d.class, "blockingTasksInBuffer$volatile");
-        d = unsafe.objectFieldOffset(y8d.class.getDeclaredField("blockingTasksInBuffer$volatile"));
+    public y8d(Context context) {
+        ScheduledThreadPoolExecutor scheduledThreadPoolExecutor = new ScheduledThreadPoolExecutor(1, new su7("Firebase-FirebaseInstanceIdServiceConnection"));
+        scheduledThreadPoolExecutor.setKeepAliveTime(40L, TimeUnit.SECONDS);
+        scheduledThreadPoolExecutor.allowCoreThreadTimeOut(true);
+        this.d = new ArrayDeque();
+        this.f = false;
+        Context applicationContext = context.getApplicationContext();
+        this.a = applicationContext;
+        this.b = new Intent("com.google.firebase.MESSAGING_EVENT").setPackage(applicationContext.getPackageName());
+        this.c = scheduledThreadPoolExecutor;
     }
 
-    public final int a() {
-        return dx.a.getIntVolatile(this, g) - dx.a.getIntVolatile(this, e);
-    }
-
-    public final yob b() {
-        yob yobVar;
-        while (true) {
-            Unsafe unsafe = dx.a;
-            long j = e;
-            int intVolatile = unsafe.getIntVolatile(this, j);
-            if (intVolatile - unsafe.getIntVolatile(this, g) == 0) {
-                return null;
+    public final synchronized void a() {
+        if (Log.isLoggable("FirebaseMessaging", 3)) {
+            Log.d("FirebaseMessaging", "flush queue called");
+        }
+        while (!this.d.isEmpty()) {
+            if (Log.isLoggable("FirebaseMessaging", 3)) {
+                Log.d("FirebaseMessaging", "found intent to be delivered");
             }
-            int i = intVolatile & 127;
-            y8d y8dVar = this;
-            if (unsafe.compareAndSwapInt(y8dVar, j, intVolatile, intVolatile + 1) && (yobVar = (yob) y8dVar.a.getAndSet(i, null)) != null) {
-                if (yobVar.b) {
-                    c.decrementAndGet(y8dVar);
+            w8d w8dVar = this.e;
+            if (w8dVar != null && w8dVar.isBinderAlive()) {
+                if (Log.isLoggable("FirebaseMessaging", 3)) {
+                    Log.d("FirebaseMessaging", "binder is alive, sending the intent.");
                 }
-                return yobVar;
+                this.e.a((x8d) this.d.poll());
+            } else {
+                c();
+                return;
             }
-            this = y8dVar;
         }
     }
 
-    public final yob c(int i, boolean z) {
-        int i2 = i & 127;
-        AtomicReferenceArray atomicReferenceArray = this.a;
-        yob yobVar = (yob) atomicReferenceArray.get(i2);
-        if (yobVar == null || yobVar.b != z) {
-            return null;
+    public final synchronized Task b(Intent intent) {
+        x8d x8dVar;
+        if (Log.isLoggable("FirebaseMessaging", 3)) {
+            Log.d("FirebaseMessaging", "new intent queued in the bind-strategy delivery");
         }
-        while (!atomicReferenceArray.compareAndSet(i2, yobVar, null)) {
-            if (atomicReferenceArray.get(i2) != yobVar) {
-                return null;
+        x8dVar = new x8d(intent);
+        ScheduledThreadPoolExecutor scheduledThreadPoolExecutor = this.c;
+        x8dVar.b.getTask().addOnCompleteListener(scheduledThreadPoolExecutor, new lyb(scheduledThreadPoolExecutor.schedule(new g4d(x8dVar, (byte) 4), 20L, TimeUnit.SECONDS), (byte) 26));
+        this.d.add(x8dVar);
+        a();
+        return x8dVar.b.getTask();
+    }
+
+    public final void c() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.y8d.c():void");
+    }
+
+    @Override
+    public final synchronized void onServiceConnected(ComponentName componentName, IBinder iBinder) {
+        if (Log.isLoggable("FirebaseMessaging", 3)) {
+            Log.d("FirebaseMessaging", "onServiceConnected: " + componentName);
+        }
+        this.f = false;
+        if (!(iBinder instanceof w8d)) {
+            Log.e("FirebaseMessaging", "Invalid service connection: " + iBinder);
+            ArrayDeque arrayDeque = this.d;
+            while (!arrayDeque.isEmpty()) {
+                ((x8d) arrayDeque.poll()).b.trySetResult(null);
             }
+            return;
         }
-        if (z) {
-            c.decrementAndGet(this);
+        this.e = (w8d) iBinder;
+        a();
+    }
+
+    @Override
+    public final void onServiceDisconnected(ComponentName componentName) {
+        if (Log.isLoggable("FirebaseMessaging", 3)) {
+            Log.d("FirebaseMessaging", "onServiceDisconnected: " + componentName);
         }
-        return yobVar;
+        a();
     }
 }

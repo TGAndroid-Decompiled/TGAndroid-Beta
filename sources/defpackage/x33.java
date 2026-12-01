@@ -22,7 +22,7 @@ public final class x33 implements Runnable {
                     l33Var.a(new w23(new i1((byte) 26), th.getMessage()));
                     return;
                 } else {
-                    vu5.e("callback");
+                    uu5.e("callback");
                     throw null;
                 }
             default:
@@ -31,7 +31,7 @@ public final class x33 implements Runnable {
                     l33Var2.a(new y13(th.getMessage(), (byte) 2));
                     return;
                 } else {
-                    vu5.e("callback");
+                    uu5.e("callback");
                     throw null;
                 }
         }

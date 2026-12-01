@@ -1,11 +1,17 @@
 package defpackage;
-public enum qzb extends v1c {
+public enum qzb extends x1c {
     public qzb() {
-        super("Data", 0);
+        super("ScriptDataEndTagOpen", 17);
     }
 
     @Override
-    public final void c(defpackage.fzb r7, defpackage.wk1 r8) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.qzb.c(fzb, wk1):void");
+    public final void c(hzb hzbVar, wk1 wk1Var) {
+        if (wk1Var.o()) {
+            hzbVar.d(false);
+            hzbVar.c = x1c.I;
+            return;
+        }
+        hzbVar.h("</");
+        hzbVar.c = x1c.f;
     }
 }

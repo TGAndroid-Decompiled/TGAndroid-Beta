@@ -17,7 +17,7 @@ import java.util.concurrent.atomic.AtomicInteger;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stars;
 import org.telegram.ui.Stories.ProfileStoriesView;
-public final class wg implements mu7, qu2, ed, OnFailureListener, z29, hhb, lv6, mi0 {
+public final class wg implements nu7, qu2, ed, OnFailureListener, a39, ihb, kv6, mi0 {
     public final Object a;
     public final Object b;
     public final Object c;
@@ -34,12 +34,31 @@ public final class wg implements mu7, qu2, ed, OnFailureListener, z29, hhb, lv6,
 
     @Override
     public final void a(ri0 ri0Var, List list) {
-        gl.d3(new ce7((gk6) this.a, ri0Var, list, (String) this.b, (TLRPC.TL_inputStorePaymentAuthCode) this.c, (TLRPC.TL_payments_canPurchaseStore) this.d, (f95) this.e, (byte) 13));
+        gl.d3(new ce7((fk6) this.a, ri0Var, list, (String) this.b, (TLRPC.TL_inputStorePaymentAuthCode) this.c, (TLRPC.TL_payments_canPurchaseStore) this.d, (e95) this.e, (byte) 13));
     }
 
     @Override
-    public final void b(ri0 ri0Var, List list) {
-        gl.d3(new ce7((i2b) this.a, list, (xx4) this.b, (TLRPC.TL_inputStorePaymentStarsGift) this.c, (TL_stars.TL_starsGiftOption) this.d, ri0Var, (Activity) this.e, (byte) 19));
+    public final void b(String str, ArrayList arrayList) {
+        TLRPC.TL_availableReaction tL_availableReaction;
+        i6a i6aVar = (i6a) this.a;
+        LinkedHashSet linkedHashSet = (LinkedHashSet) this.b;
+        HashMap hashMap = (HashMap) this.c;
+        ArrayList arrayList2 = (ArrayList) this.d;
+        Runnable runnable = (Runnable) this.e;
+        for (int i = 0; i < arrayList.size(); i++) {
+            try {
+                if (((jv6) arrayList.get(i)).a.startsWith("animated_")) {
+                    linkedHashSet.add(Long.valueOf(Long.parseLong(((jv6) arrayList.get(i)).a.substring(9))));
+                } else {
+                    int i2 = i6aVar.a0;
+                    if ((i2 == 1 || i2 == 11 || i2 == 2) && (tL_availableReaction = (TLRPC.TL_availableReaction) hashMap.get(((jv6) arrayList.get(i)).a)) != null) {
+                        arrayList2.add(o99.c(tL_availableReaction));
+                    }
+                }
+            } catch (Exception unused) {
+            }
+        }
+        runnable.run();
     }
 
     @Override
@@ -50,7 +69,7 @@ public final class wg implements mu7, qu2, ed, OnFailureListener, z29, hhb, lv6,
         AtomicInteger atomicInteger = (AtomicInteger) this.d;
         jc7 jc7Var = (jc7) this.e;
         if (ri0Var.a == 0) {
-            ae4.b("BillingController.launchBillingFlow, consumed " + purchase.b() + ": OK");
+            zd4.b("BillingController.launchBillingFlow, consumed " + purchase.b() + ": OK");
             arrayList.add(str);
             if (atomicInteger.get() == arrayList.size()) {
                 jc7Var.run();
@@ -58,7 +77,7 @@ public final class wg implements mu7, qu2, ed, OnFailureListener, z29, hhb, lv6,
             }
             return;
         }
-        ae4.b("BillingController.launchBillingFlow, consumed " + purchase.b() + ": " + ri0Var.a + " " + ri0Var.c);
+        zd4.b("BillingController.launchBillingFlow, consumed " + purchase.b() + ": " + ri0Var.a + " " + ri0Var.c);
         arrayList.add(null);
         if (atomicInteger.get() == arrayList.size()) {
             jc7Var.run();
@@ -66,44 +85,25 @@ public final class wg implements mu7, qu2, ed, OnFailureListener, z29, hhb, lv6,
     }
 
     @Override
-    public final void e(ou7 ou7Var, int i) {
-        ij.c((o51) this.a, (ou7) this.b, (ou7) this.c, (ou7) this.d, (ou7) this.e);
+    public final void e(pu7 pu7Var, int i) {
+        ij.c((o51) this.a, (pu7) this.b, (pu7) this.c, (pu7) this.d, (pu7) this.e);
     }
 
     @Override
-    public final void f(String str, ArrayList arrayList) {
-        TLRPC.TL_availableReaction tL_availableReaction;
-        h6a h6aVar = (h6a) this.a;
-        LinkedHashSet linkedHashSet = (LinkedHashSet) this.b;
-        HashMap hashMap = (HashMap) this.c;
-        ArrayList arrayList2 = (ArrayList) this.d;
-        Runnable runnable = (Runnable) this.e;
-        for (int i = 0; i < arrayList.size(); i++) {
-            try {
-                if (((kv6) arrayList.get(i)).a.startsWith("animated_")) {
-                    linkedHashSet.add(Long.valueOf(Long.parseLong(((kv6) arrayList.get(i)).a.substring(9))));
-                } else {
-                    int i2 = h6aVar.a0;
-                    if ((i2 == 1 || i2 == 11 || i2 == 2) && (tL_availableReaction = (TLRPC.TL_availableReaction) hashMap.get(((kv6) arrayList.get(i)).a)) != null) {
-                        arrayList2.add(m99.c(tL_availableReaction));
-                    }
-                }
-            } catch (Exception unused) {
-            }
-        }
-        runnable.run();
+    public final void f(ri0 ri0Var, List list) {
+        gl.d3(new ce7((j2b) this.a, list, (wx4) this.b, (TLRPC.TL_inputStorePaymentStarsGift) this.c, (TL_stars.TL_starsGiftOption) this.d, ri0Var, (Activity) this.e, (byte) 19));
     }
 
     @Override
     public final void h(float f, Canvas canvas, RectF rectF, boolean z) {
-        mi4 mi4Var = (mi4) this.a;
+        li4 li4Var = (li4) this.a;
         RectF rectF2 = (RectF) this.b;
-        a09 a09Var = (a09) this.c;
+        b09 b09Var = (b09) this.c;
         RectF rectF3 = (RectF) this.d;
-        a09 a09Var2 = (a09) this.e;
-        RectF rectF4 = a09Var.m;
+        b09 b09Var2 = (b09) this.e;
+        RectF rectF4 = b09Var.m;
         rectF2.set(rectF4);
-        RectF rectF5 = a09Var2.m;
+        RectF rectF5 = b09Var2.m;
         rectF3.set(rectF5);
         rectF4.set(rectF);
         try {
@@ -116,25 +116,25 @@ public final class wg implements mu7, qu2, ed, OnFailureListener, z29, hhb, lv6,
         } catch (Exception unused) {
         }
         int i = ProfileStoriesView.t0;
-        ((dv8) mi4Var.b).a(canvas, a09Var, a09Var2);
+        ((ev8) li4Var.b).a(canvas, b09Var, b09Var2);
         rectF4.set(rectF2);
         rectF5.set(rectF3);
     }
 
     @Override
     public final void onFailure(Exception exc) {
-        px4 px4Var = (px4) this.a;
-        lx4 lx4Var = (lx4) this.b;
+        ox4 ox4Var = (ox4) this.a;
+        kx4 kx4Var = (kx4) this.b;
         l33 l33Var = (l33) this.c;
         Executor executor = (Executor) this.d;
         CancellationSignal cancellationSignal = (CancellationSignal) this.e;
         exc.getClass();
         CredentialProviderPlayServicesImpl.Companion.getClass();
-        px4Var.getClass();
-        for (o33 o33Var : px4Var.a) {
+        ox4Var.getClass();
+        for (o33 o33Var : ox4Var.a) {
         }
         Log.w("GetCredentialController", "Pre-u credman get flow failed; retrying with gis flow");
-        new t33(lx4Var.e).g(px4Var, cancellationSignal, executor, l33Var);
+        new t33(kx4Var.e).g(ox4Var, cancellationSignal, executor, l33Var);
     }
 
     @Override
@@ -142,7 +142,7 @@ public final class wg implements mu7, qu2, ed, OnFailureListener, z29, hhb, lv6,
         ky0 ky0Var = (ky0) this.a;
         ((boolean[]) this.b)[0] = true;
         ky0Var.h(ky0Var.x, (jy0) this.c, true);
-        ((shc) this.d).a(Boolean.TRUE);
+        ((vhc) this.d).a(Boolean.TRUE);
         ((hd[]) this.e)[0].dismiss();
     }
 }

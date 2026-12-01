@@ -19,7 +19,7 @@ public final class hz2 {
     public final boolean E;
     public boolean F;
     public View G;
-    public final ysb I;
+    public final atb I;
     public boolean a;
     public Paint d;
     public boolean g;
@@ -43,14 +43,14 @@ public final class hz2 {
     public TextPaint e = new TextPaint(1);
     public final RectF f = new RectF();
     public float l = 1.0f;
-    public int v = ctb.jg;
-    public int w = ctb.kg;
+    public int v = etb.jg;
+    public int w = etb.kg;
     public int z = 17;
     public byte H = 0;
 
-    public hz2(View view, boolean z, ysb ysbVar) {
+    public hz2(View view, boolean z, atb atbVar) {
         this.G = view;
-        this.I = ysbVar;
+        this.I = atbVar;
         this.E = z;
         if (z) {
             Paint paint = new Paint(1);
@@ -72,9 +72,9 @@ public final class hz2 {
         boolean z2 = true;
         if (b != 1 && b != 2) {
             int i = this.v;
-            ysb ysbVar = this.I;
-            int v0 = ctb.v0(i, ysbVar);
-            int v02 = ctb.v0(this.w, ysbVar);
+            atb atbVar = this.I;
+            int v0 = etb.v0(i, atbVar);
+            int v02 = etb.v0(this.w, atbVar);
             if (this.u != v0) {
                 this.u = v0;
                 this.e.setColor(v0);
@@ -99,7 +99,7 @@ public final class hz2 {
                 if (i3 == i4) {
                     A = i3;
                 } else {
-                    A = of4.A(1.0f, f3, i4, i3 * f3);
+                    A = nf4.A(1.0f, f3, i4, i3 * f3);
                 }
                 e(A);
                 if (this.j) {
@@ -129,9 +129,9 @@ public final class hz2 {
                 if (this.E && (paint = this.d) != null) {
                     float f7 = gl.p * 11.5f;
                     canvas.drawRoundRect(rectF, f7, f7, paint);
-                    if (this.g && ctb.b1()) {
+                    if (this.g && etb.b1()) {
                         float f8 = 11.5f * gl.p;
-                        canvas.drawRoundRect(rectF, f8, f8, ctb.h2);
+                        canvas.drawRoundRect(rectF, f8, f8, etb.h2);
                     }
                 }
                 if (z) {
@@ -149,7 +149,7 @@ public final class hz2 {
                     if (!z2) {
                         M4 = -M4;
                     }
-                    canvas.translate(f9, of4.A(1.0f, f3, M4, M3));
+                    canvas.translate(f9, nf4.A(1.0f, f3, M4, M3));
                     this.e.setAlpha((int) (f3 * 255.0f));
                     this.q.draw(canvas);
                     canvas.restore();
@@ -161,7 +161,7 @@ public final class hz2 {
                     if (!z2) {
                         M6 = -M6;
                     }
-                    canvas.translate(f10, of4.A(1.0f, f3, M6, M5));
+                    canvas.translate(f10, nf4.A(1.0f, f3, M6, M5));
                     this.e.setAlpha((int) (f3 * 255.0f));
                     this.n.draw(canvas);
                     canvas.restore();
@@ -226,9 +226,9 @@ public final class hz2 {
             }
             float f3 = gl.p * 11.5f;
             canvas.drawRoundRect(rectF, f3, f3, this.d);
-            if (this.g && ctb.b1()) {
+            if (this.g && etb.b1()) {
                 float f4 = 11.5f * gl.p;
-                canvas.drawRoundRect(rectF, f4, f4, ctb.h2);
+                canvas.drawRoundRect(rectF, f4, f4, etb.h2);
             }
             if (z) {
                 canvas.restore();

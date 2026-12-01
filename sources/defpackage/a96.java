@@ -1,5 +1,11 @@
 package defpackage;
-public final class a96 implements Runnable {
+
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.PasskeysActivity;
+public final class a96 implements ohc {
     public final byte a;
     public final i96 b;
     public final String c;
@@ -11,44 +17,38 @@ public final class a96 implements Runnable {
     }
 
     @Override
-    public final void run() {
+    public final void a(Object obj, Object obj2) {
         byte b = this.a;
         String str = this.c;
         i96 i96Var = this.b;
         switch (b) {
             case 0:
-                if ("disable".equalsIgnoreCase(str)) {
-                    i96Var.x("disablePasscodeRow");
-                }
-                if ("change".equalsIgnoreCase(str)) {
-                    i96Var.x("changePasscodeRow");
-                }
-                if ("auto-lock".equalsIgnoreCase(str)) {
-                    i96Var.x("autoLockRow");
-                }
-                if ("fingerprint".equalsIgnoreCase(str)) {
-                    i96Var.x("fingerprintRow");
-                    return;
-                }
-                return;
-            case 1:
-                i96Var.w(str);
-                return;
-            case 2:
-                if ("disable".equalsIgnoreCase(str)) {
-                    i96Var.x("turnPasswordOffRow");
-                }
-                if ("change".equalsIgnoreCase(str)) {
-                    i96Var.x("changePasswordRow");
-                }
-                if ("change-email".equalsIgnoreCase(str)) {
-                    i96Var.x("emailRow");
+                TL_account.Passkeys passkeys = (TL_account.Passkeys) obj;
+                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
+                i96Var.c();
+                if (passkeys != null) {
+                    i96Var.u(new PasskeysActivity(passkeys.passkeys), false);
+                    if ("create".equalsIgnoreCase(str)) {
+                        i96Var.x("addPasskeyRow");
+                        return;
+                    }
                     return;
                 }
                 return;
             default:
-                if (i96Var.a()) {
-                    i96Var.w(str);
+                s75 s75Var = (s75) obj;
+                String str2 = (String) obj2;
+                i96Var.c();
+                if (s75Var == null) {
+                    if (str2 == null) {
+                        str2 = ue6.M0(2131742553, null);
+                    }
+                    p31.c0(str2);
+                    return;
+                }
+                e S = LaunchActivity.S();
+                if (S != null && S.getContext() != null) {
+                    x75.D(S.getContext(), i96Var.b, s75Var, null, S.getResourceProvider(), null, new z86(i96Var, str, (byte) 1));
                     return;
                 }
                 return;

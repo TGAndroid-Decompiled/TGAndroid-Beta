@@ -1,20 +1,13 @@
 package defpackage;
-
-import android.view.View;
-public final class a56 implements View.OnLayoutChangeListener {
-    public boolean a;
+public final class a56 extends rl4 {
+    @Override
+    public final void b() {
+        setVisibility(8);
+    }
 
     @Override
-    public final void onLayoutChange(View view, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8) {
-        boolean z;
-        if (i4 - i2 > i3 - i) {
-            z = true;
-        } else {
-            z = false;
-        }
-        if (z != this.a) {
-            gl.d3(new pn3(this, (byte) 22));
-            this.a = z;
-        }
+    public final void c(boolean z) {
+        setVisibility(0);
+        super.c(z);
     }
 }

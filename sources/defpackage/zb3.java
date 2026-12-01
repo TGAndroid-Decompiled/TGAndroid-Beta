@@ -15,17 +15,17 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 import java.util.UUID;
-public final class zb3 implements rs3 {
+public final class zb3 implements qs3 {
     public final List a;
-    public final k74 b;
+    public final j74 b;
     public final ni2 c;
-    public final tr9 d;
+    public final vr9 d;
     public final boolean e;
     public final boolean f;
     public final HashMap g;
     public final iy2 h;
-    public final qcf i;
-    public final wk8 j;
+    public final rcf i;
+    public final yk8 j;
     public final wj4 k;
     public final UUID l;
     public final Looper m;
@@ -35,19 +35,19 @@ public final class zb3 implements rs3 {
     public int q;
     public HandlerThread r;
     public xb3 s;
-    public nt4 t;
-    public qs3 u;
+    public mt4 t;
+    public ps3 u;
     public byte[] v;
     public byte[] w;
-    public i74 x;
-    public mi4 y;
-    public j74 z;
+    public h74 x;
+    public li4 y;
+    public i74 z;
 
-    public zb3(UUID uuid, k74 k74Var, ni2 ni2Var, tr9 tr9Var, List list, boolean z, boolean z2, byte[] bArr, HashMap hashMap, wj4 wj4Var, Looper looper, qcf qcfVar, wk8 wk8Var) {
+    public zb3(UUID uuid, j74 j74Var, ni2 ni2Var, vr9 vr9Var, List list, boolean z, boolean z2, byte[] bArr, HashMap hashMap, wj4 wj4Var, Looper looper, rcf rcfVar, yk8 yk8Var) {
         this.l = uuid;
         this.c = ni2Var;
-        this.d = tr9Var;
-        this.b = k74Var;
+        this.d = vr9Var;
+        this.b = j74Var;
         this.e = z;
         this.f = z2;
         if (bArr != null) {
@@ -60,8 +60,8 @@ public final class zb3 implements rs3 {
         this.g = hashMap;
         this.k = wj4Var;
         this.h = new iy2();
-        this.i = qcfVar;
-        this.j = wk8Var;
+        this.i = rcfVar;
+        this.j = yk8Var;
         this.p = (byte) 2;
         this.m = looper;
         this.n = new d1(this, looper, (byte) 2);
@@ -81,11 +81,11 @@ public final class zb3 implements rs3 {
     }
 
     @Override
-    public final void c(us3 us3Var) {
+    public final void c(ts3 ts3Var) {
         p();
         int i = this.q;
         if (i <= 0) {
-            ald.c("DefaultDrmSession", "release() called on a session that's already fully released.");
+            bld.c("DefaultDrmSession", "release() called on a session that's already fully released.");
             return;
         }
         int i2 = i - 1;
@@ -93,7 +93,7 @@ public final class zb3 implements rs3 {
         if (i2 == 0) {
             this.p = (byte) 0;
             d1 d1Var = this.n;
-            String str = jhc.a;
+            String str = mhc.a;
             d1Var.removeCallbacksAndMessages(null);
             this.s.b();
             this.s = null;
@@ -112,15 +112,15 @@ public final class zb3 implements rs3 {
                 this.v = null;
             }
         }
-        if (us3Var != null) {
-            this.h.i(us3Var);
-            if (this.h.h(us3Var) == 0) {
-                us3Var.e();
+        if (ts3Var != null) {
+            this.h.i(ts3Var);
+            if (this.h.h(ts3Var) == 0) {
+                ts3Var.e();
             }
         }
-        tr9 tr9Var = this.d;
+        vr9 vr9Var = this.d;
         int i3 = this.q;
-        cc3 cc3Var = (cc3) tr9Var.b;
+        cc3 cc3Var = (cc3) vr9Var.b;
         if (i3 == 1 && cc3Var.F > 0 && cc3Var.w != -9223372036854775807L) {
             cc3Var.E.add(this);
             Handler handler = cc3Var.K;
@@ -142,13 +142,13 @@ public final class zb3 implements rs3 {
                 if (!hashSet.isEmpty()) {
                     zb3 zb3Var = (zb3) hashSet.iterator().next();
                     ni2Var.c = zb3Var;
-                    j74 d = zb3Var.b.d();
+                    i74 d = zb3Var.b.d();
                     zb3Var.z = d;
                     xb3 xb3Var = zb3Var.s;
-                    String str2 = jhc.a;
+                    String str2 = mhc.a;
                     d.getClass();
                     xb3Var.getClass();
-                    xb3Var.obtainMessage(1, new yb3(pd6.h.getAndIncrement(), true, SystemClock.elapsedRealtime(), d)).sendToTarget();
+                    xb3Var.obtainMessage(1, new yb3(od6.h.getAndIncrement(), true, SystemClock.elapsedRealtime(), d)).sendToTarget();
                 }
             }
             if (cc3Var.w != -9223372036854775807L) {
@@ -162,24 +162,24 @@ public final class zb3 implements rs3 {
     }
 
     @Override
-    public final void d(us3 us3Var) {
+    public final void d(ts3 ts3Var) {
         int i;
         p();
         boolean z = false;
         if (this.q < 0) {
-            ald.c("DefaultDrmSession", "Session reference count less than zero: " + this.q);
+            bld.c("DefaultDrmSession", "Session reference count less than zero: " + this.q);
             this.q = 0;
         }
-        if (us3Var != null) {
+        if (ts3Var != null) {
             iy2 iy2Var = this.h;
             synchronized (iy2Var.a) {
                 ArrayList arrayList = new ArrayList(iy2Var.d);
-                arrayList.add(us3Var);
+                arrayList.add(ts3Var);
                 iy2Var.d = DesugarCollections.unmodifiableList(arrayList);
-                Integer num = (Integer) iy2Var.b.get(us3Var);
+                Integer num = (Integer) iy2Var.b.get(ts3Var);
                 if (num == null) {
                     HashSet hashSet = new HashSet(iy2Var.c);
-                    hashSet.add(us3Var);
+                    hashSet.add(ts3Var);
                     iy2Var.c = DesugarCollections.unmodifiableSet(hashSet);
                 }
                 HashMap hashMap = iy2Var.b;
@@ -188,7 +188,7 @@ public final class zb3 implements rs3 {
                 } else {
                     i = 1;
                 }
-                hashMap.put(us3Var, Integer.valueOf(i));
+                hashMap.put(ts3Var, Integer.valueOf(i));
             }
         }
         int i2 = this.q + 1;
@@ -197,7 +197,7 @@ public final class zb3 implements rs3 {
             if (this.p == 2) {
                 z = true;
             }
-            x1f.p(z);
+            y1f.p(z);
             HandlerThread handlerThread = new HandlerThread("ExoPlayer:DrmRequestHandler");
             this.r = handlerThread;
             handlerThread.start();
@@ -205,8 +205,8 @@ public final class zb3 implements rs3 {
             if (n()) {
                 j(true);
             }
-        } else if (us3Var != null && k() && this.h.h(us3Var) == 1) {
-            us3Var.c(this.p);
+        } else if (ts3Var != null && k() && this.h.h(ts3Var) == 1) {
+            ts3Var.c(this.p);
         }
         cc3 cc3Var = (cc3) this.d.b;
         if (cc3Var.w != -9223372036854775807L) {
@@ -232,7 +232,7 @@ public final class zb3 implements rs3 {
     }
 
     @Override
-    public final qs3 g() {
+    public final ps3 g() {
         p();
         if (this.p == 1) {
             return this.u;
@@ -241,19 +241,19 @@ public final class zb3 implements rs3 {
     }
 
     @Override
-    public final nt4 h() {
+    public final mt4 h() {
         p();
         return this.t;
     }
 
     public final void i(ru2 ru2Var) {
-        Set<us3> set;
+        Set<ts3> set;
         iy2 iy2Var = this.h;
         synchronized (iy2Var.a) {
             set = iy2Var.c;
         }
-        for (us3 us3Var : set) {
-            ru2Var.accept(us3Var);
+        for (ts3 ts3Var : set) {
+            ru2Var.accept(ts3Var);
         }
     }
 
@@ -271,25 +271,25 @@ public final class zb3 implements rs3 {
 
     public final void l(int i, Throwable th) {
         int i2;
-        Set<us3> set;
+        Set<ts3> set;
         if (th instanceof MediaDrm.MediaDrmStateException) {
-            i2 = jhc.A(jhc.B(((MediaDrm.MediaDrmStateException) th).getDiagnosticInfo()));
+            i2 = mhc.A(mhc.B(((MediaDrm.MediaDrmStateException) th).getDiagnosticInfo()));
         } else {
             if (!(th instanceof MediaDrmResetException)) {
-                if (!(th instanceof NotProvisionedException) && !ipe.b(th)) {
+                if (!(th instanceof NotProvisionedException) && !jpe.b(th)) {
                     if (th instanceof DeniedByServerException) {
                         i2 = 6007;
-                    } else if (th instanceof jfc) {
+                    } else if (th instanceof lfc) {
                         i2 = 6001;
                     } else if (th instanceof ac3) {
                         i2 = 6003;
-                    } else if (th instanceof w06) {
+                    } else if (th instanceof v06) {
                         i2 = 6008;
                     } else if (i != 1) {
                         if (i == 2) {
                             i2 = 6004;
                         } else if (i != 3) {
-                            ze8.d();
+                            af8.d();
                             return;
                         }
                     }
@@ -298,22 +298,22 @@ public final class zb3 implements rs3 {
             }
             i2 = 6006;
         }
-        this.u = new qs3(i2, th);
-        ald.d("DefaultDrmSession", "DRM session error", th);
+        this.u = new ps3(i2, th);
+        bld.d("DefaultDrmSession", "DRM session error", th);
         if (th instanceof Exception) {
             iy2 iy2Var = this.h;
             synchronized (iy2Var.a) {
                 set = iy2Var.c;
             }
-            for (us3 us3Var : set) {
-                us3Var.d((Exception) th);
+            for (ts3 ts3Var : set) {
+                ts3Var.d((Exception) th);
             }
         } else if (th instanceof Error) {
-            if (!ipe.c(th) && !ipe.b(th)) {
+            if (!jpe.c(th) && !jpe.b(th)) {
                 throw ((Error) th);
             }
         } else {
-            et3.f("Unexpected Throwable subclass", th);
+            dt3.f("Unexpected Throwable subclass", th);
             return;
         }
         if (this.p != 4) {
@@ -323,7 +323,7 @@ public final class zb3 implements rs3 {
 
     public final void m(Throwable th, boolean z) {
         int i;
-        if (!(th instanceof NotProvisionedException) && !ipe.b(th)) {
+        if (!(th instanceof NotProvisionedException) && !jpe.b(th)) {
             if (z) {
                 i = 1;
             } else {
@@ -342,19 +342,19 @@ public final class zb3 implements rs3 {
     public final void o(int i, boolean z, byte[] bArr) {
         try {
             synchronized (this.o) {
-                this.y = new mi4((byte) 10);
+                this.y = new li4((byte) 10);
                 List list = this.a;
                 if (list != null) {
-                    pr5.q(list);
+                    or5.q(list);
                 }
             }
-            i74 u = this.b.u(bArr, this.a, i, this.g);
+            h74 u = this.b.u(bArr, this.a, i, this.g);
             this.x = u;
             xb3 xb3Var = this.s;
-            String str = jhc.a;
+            String str = mhc.a;
             u.getClass();
             xb3Var.getClass();
-            xb3Var.obtainMessage(2, new yb3(pd6.h.getAndIncrement(), z, SystemClock.elapsedRealtime(), u)).sendToTarget();
+            xb3Var.obtainMessage(2, new yb3(od6.h.getAndIncrement(), z, SystemClock.elapsedRealtime(), u)).sendToTarget();
         } catch (Exception | NoSuchMethodError e) {
             m(e, true);
         }
@@ -364,7 +364,7 @@ public final class zb3 implements rs3 {
         Thread currentThread = Thread.currentThread();
         Looper looper = this.m;
         if (currentThread != looper.getThread()) {
-            ald.g("DefaultDrmSession", "DefaultDrmSession accessed on the wrong thread.\nCurrent thread: " + Thread.currentThread().getName() + "\nExpected thread: " + looper.getThread().getName(), new IllegalStateException());
+            bld.g("DefaultDrmSession", "DefaultDrmSession accessed on the wrong thread.\nCurrent thread: " + Thread.currentThread().getName() + "\nExpected thread: " + looper.getThread().getName(), new IllegalStateException());
         }
     }
 }

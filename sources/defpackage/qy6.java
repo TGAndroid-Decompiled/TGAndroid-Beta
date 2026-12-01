@@ -1,30 +1,86 @@
 package defpackage;
 
-import android.view.View;
-public final class qy6 implements View.OnClickListener {
-    public final byte a;
-    public final az6 b;
+import android.graphics.Bitmap;
+import android.net.Uri;
+import android.os.AsyncTask;
+import android.support.v4.media.MediaDescriptionCompat;
+import android.util.Log;
+import j$.util.Objects;
+import java.io.BufferedInputStream;
+import java.io.InputStream;
+import java.net.URL;
+import java.net.URLConnection;
+public final class qy6 extends AsyncTask {
+    public final Bitmap a;
+    public final Uri b;
+    public int c;
+    public final zy6 d;
 
-    public qy6(az6 az6Var, byte b) {
-        this.a = b;
-        this.b = az6Var;
+    public qy6(zy6 zy6Var) {
+        Bitmap bitmap;
+        this.d = zy6Var;
+        MediaDescriptionCompat mediaDescriptionCompat = zy6Var.c0;
+        if (mediaDescriptionCompat == null) {
+            bitmap = null;
+        } else {
+            bitmap = mediaDescriptionCompat.e;
+        }
+        if (bitmap != null && bitmap.isRecycled()) {
+            Log.w("MediaRouteCtrlDialog", "Can't fetch the given art bitmap because it's already recycled.");
+            bitmap = null;
+        }
+        this.a = bitmap;
+        MediaDescriptionCompat mediaDescriptionCompat2 = zy6Var.c0;
+        this.b = mediaDescriptionCompat2 != null ? mediaDescriptionCompat2.f : null;
+    }
+
+    public final BufferedInputStream a(Uri uri) {
+        InputStream openInputStream;
+        String lowerCase = uri.getScheme().toLowerCase();
+        if (!"android.resource".equals(lowerCase) && !"content".equals(lowerCase) && !"file".equals(lowerCase)) {
+            URLConnection openConnection = new URL(uri.toString()).openConnection();
+            openConnection.setConnectTimeout(30000);
+            openConnection.setReadTimeout(30000);
+            openInputStream = openConnection.getInputStream();
+        } else {
+            openInputStream = this.d.E.getContentResolver().openInputStream(uri);
+        }
+        if (openInputStream == null) {
+            return null;
+        }
+        return new BufferedInputStream(openInputStream);
     }
 
     @Override
-    public final void onClick(View view) {
-        byte b = this.a;
-        az6 az6Var = this.b;
-        switch (b) {
-            case 0:
-                az6Var.dismiss();
-                return;
-            default:
-                if (az6Var.r.g()) {
-                    az6Var.f.getClass();
-                    pz6.j(2);
-                }
-                az6Var.dismiss();
-                return;
+    public final java.lang.Object doInBackground(java.lang.Object[] r10) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.qy6.doInBackground(java.lang.Object[]):java.lang.Object");
+    }
+
+    @Override
+    public final void onPostExecute(Object obj) {
+        Bitmap bitmap = (Bitmap) obj;
+        zy6 zy6Var = this.d;
+        zy6Var.d0 = null;
+        Bitmap bitmap2 = zy6Var.e0;
+        Bitmap bitmap3 = this.a;
+        boolean equals = Objects.equals(bitmap2, bitmap3);
+        Uri uri = this.b;
+        if (equals && Objects.equals(zy6Var.f0, uri)) {
+            return;
         }
+        zy6Var.e0 = bitmap3;
+        zy6Var.h0 = bitmap;
+        zy6Var.f0 = uri;
+        zy6Var.i0 = this.c;
+        zy6Var.g0 = true;
+        zy6Var.k();
+    }
+
+    @Override
+    public final void onPreExecute() {
+        zy6 zy6Var = this.d;
+        zy6Var.g0 = false;
+        zy6Var.h0 = null;
+        zy6Var.i0 = 0;
     }
 }

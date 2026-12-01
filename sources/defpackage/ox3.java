@@ -24,7 +24,7 @@ public final class ox3 implements tx2 {
     }
 
     @Override
-    public final ix5 J(ViewGroup viewGroup) {
+    public final hx5 J(ViewGroup viewGroup) {
         return null;
     }
 
@@ -109,13 +109,29 @@ public final class ox3 implements tx2 {
     }
 
     @Override
-    public final a87 x() {
+    public final z77 x() {
         return null;
     }
 
     @Override
     public final boolean y() {
         return false;
+    }
+
+    @Override
+    public final void N() {
+    }
+
+    @Override
+    public final void P() {
+    }
+
+    @Override
+    public final void p() {
+    }
+
+    @Override
+    public final void q() {
     }
 
     @Override
@@ -127,15 +143,7 @@ public final class ox3 implements tx2 {
     }
 
     @Override
-    public final void K(gca gcaVar) {
-    }
-
-    @Override
-    public final void N() {
-    }
-
-    @Override
-    public final void P() {
+    public final void K(hca hcaVar) {
     }
 
     @Override
@@ -152,14 +160,6 @@ public final class ox3 implements tx2 {
 
     @Override
     public final void o(TLRPC.Document document) {
-    }
-
-    @Override
-    public final void p() {
-    }
-
-    @Override
-    public final void q() {
     }
 
     @Override

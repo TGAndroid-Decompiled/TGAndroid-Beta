@@ -1,46 +1,63 @@
 package defpackage;
 
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.graphics.Typeface;
-import android.text.TextPaint;
-import android.view.View;
-public final class e6b {
-    public final rm4 a;
-    public s76 b;
-    public final int c;
-    public final f6b d;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.view.Window;
+public final class e6b extends AnimatorListenerAdapter {
+    public final byte a;
+    public final g6b b;
 
-    public e6b(f6b f6bVar, int i) {
-        this.d = f6bVar;
-        this.c = i;
-        ?? view = new View(f6bVar.getContext());
-        view.c = true;
-        TextPaint textPaint = new TextPaint(1);
-        view.e = textPaint;
-        view.f = new Paint(1);
-        Paint paint = new Paint(1);
-        view.h = paint;
-        Paint paint2 = new Paint(1);
-        view.n = paint2;
-        view.x = gl.M(35.0f);
-        view.y = gl.M(22.0f);
-        view.E = gl.M(8.0f);
-        view.F = gl.M(3.5f);
-        view.G = new RectF();
-        view.H = 0.0f;
-        textPaint.setTextSize(gl.M(14.0f));
-        textPaint.setTextAlign(Paint.Align.CENTER);
-        textPaint.setTypeface(Typeface.create("sans-serif-medium", 0));
-        paint.setStrokeWidth(gl.O(1.5f));
-        Paint.Style style = Paint.Style.STROKE;
-        paint.setStyle(style);
-        paint2.setStyle(style);
-        paint2.setStrokeCap(Paint.Cap.ROUND);
-        paint2.setStrokeWidth(gl.M(2.0f));
-        this.a = view;
-        view.setPadding(gl.M(16.0f), 0, gl.M(16.0f), 0);
-        f6bVar.h.addView(view);
-        f6bVar.n.add(this);
+    public e6b(g6b g6bVar, byte b) {
+        this.a = b;
+        this.b = g6bVar;
+    }
+
+    @Override
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        g6b g6bVar = this.b;
+        switch (b) {
+            case 0:
+                zf0 zf0Var = g6bVar.b;
+                zf0Var.setVisibility(4);
+                zf0Var.K = false;
+                zf0 zf0Var2 = g6bVar.c;
+                zf0Var2.K = true;
+                zf0Var.z0 = (byte) 0;
+                zf0Var2.z0 = (byte) 0;
+                Window window = g6bVar.a;
+                if (window != null) {
+                    window.clearFlags(16);
+                    return;
+                }
+                return;
+            case 1:
+                zf0 zf0Var3 = g6bVar.c;
+                zf0Var3.setVisibility(4);
+                zf0 zf0Var4 = g6bVar.b;
+                zf0Var4.z0 = (byte) 0;
+                zf0Var3.z0 = (byte) 0;
+                zf0Var4.K = true;
+                zf0Var3.K = false;
+                if (!(zf0Var4 instanceof iva)) {
+                    zf0Var4.v0 = true;
+                    zf0Var4.x((zf0Var4.H0 * zf0Var4.h0.k) - zf0.l1);
+                    zf0Var4.c(true);
+                    zf0Var4.invalidate();
+                } else {
+                    zf0Var4.v0 = false;
+                    zf0Var4.d();
+                }
+                Window window2 = g6bVar.a;
+                if (window2 != null) {
+                    window2.clearFlags(16);
+                    return;
+                }
+                return;
+            default:
+                g6bVar.b.z0 = (byte) 0;
+                g6bVar.e.setVisibility(8);
+                return;
+        }
     }
 }

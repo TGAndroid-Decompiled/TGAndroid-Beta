@@ -1,22 +1,12 @@
 package defpackage;
 
-import com.google.android.gms.tasks.TaskCompletionSource;
-public final class gvd extends jxe {
-    public final TaskCompletionSource b;
-    public final nwd c;
-
-    public gvd(TaskCompletionSource taskCompletionSource, nwd nwdVar) {
-        this.b = taskCompletionSource;
-        this.c = nwdVar;
+import java.io.IOException;
+public final class gvd extends IOException {
+    public static gvd a() {
+        return new IOException("While parsing a protocol message, the input ended unexpectedly in the middle of a field.  This could mean either that the input has been truncated or that an embedded message misreported its own length.");
     }
 
-    @Override
-    public final void t(fge fgeVar) {
-        q5f.a(fgeVar.a, null, this.b);
-    }
-
-    @Override
-    public final void zze() {
-        this.c.T();
+    public static gvd b() {
+        return new IOException("Failed to parse the message.");
     }
 }

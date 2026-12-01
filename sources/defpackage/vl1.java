@@ -25,23 +25,23 @@ public final class vl1 implements Runnable {
                     ov1Var.getMessagesController().M4(str, ov1Var.f);
                     return;
                 } else {
-                    ov1Var.getSendMessagesHelper().q0(lca.b("/start", ov1Var.l6, null, null, null, false, null, null, null, true, 0, 0, null, false));
+                    ov1Var.getSendMessagesHelper().q0(mca.b("/start", ov1Var.l6, null, null, null, false, null, null, null, true, 0, 0, null, false));
                     return;
                 }
             case 1:
-                this.b.Aa(this.c);
+                this.b.Ba(this.c);
                 return;
             case 2:
-                this.b.U8(this.c);
+                this.b.V8(this.c);
                 return;
             case 3:
-                this.b.ra(this.c, false);
+                this.b.sa(this.c, false);
                 return;
             case 4:
                 ov1 ov1Var2 = this.b;
                 String str2 = this.c;
                 ov1Var2.getClass();
-                ov1Var2.presentFragment(new nzc(str2));
+                ov1Var2.presentFragment(new pzc(str2));
                 return;
             case 5:
                 ov1 ov1Var3 = this.b;
@@ -61,10 +61,10 @@ public final class vl1 implements Runnable {
             case 7:
                 ov1 ov1Var4 = this.b;
                 gl.g(this.c);
-                p31.b0(ov1Var4).i(ve6.M0(2131747014, null)).j();
+                p31.b0(ov1Var4).i(ue6.M0(2131747012, null)).j();
                 return;
             case 8:
-                this.b.V8(this.c);
+                this.b.W8(this.c);
                 return;
             case 9:
                 y01.u(this.b.getParentActivity(), "tel:".concat(this.c));
@@ -72,7 +72,7 @@ public final class vl1 implements Runnable {
             case 10:
                 ov1 ov1Var5 = this.b;
                 gl.g(this.c);
-                p31.b0(ov1Var5).i(ve6.M0(2131747014, null)).j();
+                p31.b0(ov1Var5).i(ue6.M0(2131747012, null)).j();
                 return;
             default:
                 y01.u(this.b.getParentActivity(), "https://fragment.com/username/".concat(this.c));

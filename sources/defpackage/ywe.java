@@ -1,10 +1,3 @@
 package defpackage;
-
-import java.util.logging.Logger;
-public abstract class ywe {
-    public static final int a = 0;
-
-    static {
-        Logger.getLogger(ywe.class.getName());
-    }
+public final class ywe extends o9d implements r6f {
 }

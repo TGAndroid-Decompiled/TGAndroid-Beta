@@ -29,7 +29,7 @@ public final class x53 implements Runnable {
                 if (currencyrates != null && currencyrates.rates != null) {
                     try {
                         InputStream open = a.b.getAssets().open("currencies.json");
-                        String str2 = jhc.a;
+                        String str2 = mhc.a;
                         JSONObject jSONObject = new JSONObject(new String(v51.b(open), zk1.a));
                         ArrayList<TL_wallet.currencyRate> arrayList = currencyrates.rates;
                         int size = arrayList.size();
@@ -86,7 +86,7 @@ public final class x53 implements Runnable {
                         b = 1;
                     } catch (Exception e) {
                         b = 1;
-                        ae4.g(e, true);
+                        zd4.g(e, true);
                     }
                 } else {
                     b = 1;

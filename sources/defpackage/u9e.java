@@ -1,3 +1,5 @@
 package defpackage;
-public final class u9e extends n9d {
+
+import java.util.RandomAccess;
+public abstract class u9e extends l2e implements RandomAccess {
 }

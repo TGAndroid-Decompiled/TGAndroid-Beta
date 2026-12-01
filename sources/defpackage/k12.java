@@ -23,7 +23,7 @@ public final class k12 implements TextWatcher {
         int i;
         boolean z3;
         j22 j22Var = this.d;
-        ysb ysbVar = j22Var.a;
+        atb atbVar = j22Var.a;
         hn hnVar = j22Var.A0;
         j12 j12Var = j22Var.Y1;
         int i2 = j22Var.N2;
@@ -40,7 +40,7 @@ public final class k12 implements TextWatcher {
             for (ImageSpan imageSpan : (ImageSpan[]) editable.getSpans(0, editable.length(), ImageSpan.class)) {
                 editable.removeSpan(imageSpan);
             }
-            zw3.l(editable, j12Var.getEditText().getPaint().getFontMetricsInt(), false);
+            yw3.l(editable, j12Var.getEditText().getPaint().getFontMetricsInt(), false);
             this.a = false;
         }
         int codePointCount = Character.codePointCount(editable, 0, editable.length());
@@ -58,7 +58,7 @@ public final class k12 implements TextWatcher {
                 i = -9999;
             }
             long j = i;
-            String E = ve6.E(j, ',');
+            String E = ue6.E(j, ',');
             if (hnVar2.getVisibility() == 0) {
                 z3 = true;
             } else {
@@ -74,13 +74,13 @@ public final class k12 implements TextWatcher {
             hnVar2.animate().setListener(null).cancel();
             hnVar2.animate().alpha(1.0f).scaleX(1.0f).scaleY(1.0f).setDuration(100L).start();
             if (i < 0) {
-                aub.U(hnVar2, ctb.p7, ysbVar);
+                cub.U(hnVar2, etb.p7, atbVar);
                 z2 = false;
             } else {
-                aub.U(hnVar2, ctb.y6, ysbVar);
+                cub.U(hnVar2, etb.y6, atbVar);
                 z2 = true;
             }
-            hnVar.c(ve6.E(j, ','), false, true);
+            hnVar.c(ue6.E(j, ','), false, true);
             hnVar.setAlpha(1.0f);
         } else {
             hnVar2.animate().alpha(0.0f).scaleX(0.5f).scaleY(0.5f).setDuration(100L).setListener(new n81(this, (byte) 14));
@@ -91,7 +91,7 @@ public final class k12 implements TextWatcher {
             j22Var.d2 = z2;
             j22Var.R1.invalidate();
         }
-        if (!j22Var.i3 && !fg7.s1(i2).M3() && !bgc.h(i2).p() && j22Var.M0 > fg7.s1(i2).l4.p1.f() && j22Var.M0 < fg7.s1(i2).l4.q1.f()) {
+        if (!j22Var.i3 && !fg7.s1(i2).M3() && !dgc.h(i2).p() && j22Var.M0 > fg7.s1(i2).l4.p1.f() && j22Var.M0 < fg7.s1(i2).l4.q1.f()) {
             j22Var.i3 = true;
             j22Var.b1(this.c);
         }

@@ -16,7 +16,7 @@ public final class mm2 {
     public boolean f;
     public cm2 h;
     public boolean m;
-    public cdb n;
+    public ddb n;
     public ValueAnimator o;
     public final nm2 p;
     public volatile long g = -1;
@@ -31,7 +31,7 @@ public final class mm2 {
         this.c = new ImageReceiver(nm2Var);
     }
 
-    public final void a(cdb cdbVar) {
+    public final void a(ddb ddbVar) {
         String str;
         float f;
         lm2 lm2Var = this.d;
@@ -46,33 +46,33 @@ public final class mm2 {
             this.e = null;
         }
         this.f = false;
-        this.n = cdbVar;
+        this.n = ddbVar;
         StringBuilder sb = new StringBuilder();
         Point point = gl.q;
         sb.append((int) Math.ceil(point.x / gl.p));
         sb.append("_");
         sb.append((int) Math.ceil(point.y / gl.p));
-        if (cdbVar != null && cdbVar.K) {
+        if (ddbVar != null && ddbVar.K) {
             str = "_g";
         } else {
             str = "";
         }
         String k = m00.k(sb, str, "_exif");
-        cdb cdbVar2 = this.n;
+        ddb ddbVar2 = this.n;
         nm2 nm2Var = this.p;
         ImageReceiver imageReceiver = this.c;
-        if (cdbVar2 == null) {
+        if (ddbVar2 == null) {
             imageReceiver.f();
-        } else if (cdbVar2.K) {
-            Bitmap bitmap = cdbVar2.M0;
+        } else if (ddbVar2.K) {
+            Bitmap bitmap = ddbVar2.M0;
             if (bitmap != null) {
                 imageReceiver.f0(bitmap);
             } else {
-                Bitmap bitmap2 = cdbVar2.b1;
+                Bitmap bitmap2 = ddbVar2.b1;
                 if (bitmap2 != null) {
                     imageReceiver.f0(bitmap2);
                 } else {
-                    String str2 = cdbVar2.N;
+                    String str2 = ddbVar2.N;
                     if (str2 != null) {
                         imageReceiver.e0(str2, k, null, null, 0L);
                     } else {
@@ -90,9 +90,9 @@ public final class mm2 {
             this.d.preparePlayer(Uri.fromFile(this.n.L), false, 1.0f);
             lm2 lm2Var3 = this.d;
             if (!nm2Var.w0) {
-                cdb cdbVar3 = this.n;
-                if (!cdbVar3.Y && nm2Var.o0) {
-                    f = cdbVar3.P;
+                ddb ddbVar3 = this.n;
+                if (!ddbVar3.Y && nm2Var.o0) {
+                    f = ddbVar3.P;
                     lm2Var3.setVolume(f);
                     if (!nm2Var.o0 && !nm2Var.r0) {
                         this.d.pause();
@@ -107,7 +107,7 @@ public final class mm2 {
             }
             this.d.play();
         } else {
-            imageReceiver.e0(cdbVar2.L.getAbsolutePath(), k, null, null, 0L);
+            imageReceiver.e0(ddbVar2.L.getAbsolutePath(), k, null, null, 0L);
         }
         nm2Var.invalidate();
     }

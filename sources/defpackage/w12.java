@@ -20,16 +20,16 @@ public final class w12 {
                 x12Var.g(canvas, rectF);
                 return;
             case 1:
-                tb9 tb9Var = (tb9) x12Var.y;
-                int width = tb9Var.getWidth();
-                int height = tb9Var.getHeight();
-                if ((tb9Var.getParent() instanceof ViewGroup) && ((ViewGroup) tb9Var.getParent()).getClipChildren()) {
+                ub9 ub9Var = (ub9) x12Var.y;
+                int width = ub9Var.getWidth();
+                int height = ub9Var.getHeight();
+                if ((ub9Var.getParent() instanceof ViewGroup) && ((ViewGroup) ub9Var.getParent()).getClipChildren()) {
                     canvas.clipRect(0, 0, width, height);
                 }
-                if (tb9Var.getClipToPadding()) {
-                    canvas.clipRect(tb9Var.getPaddingLeft(), tb9Var.getPaddingTop(), width - tb9Var.getPaddingRight(), height - tb9Var.getPaddingBottom());
+                if (ub9Var.getClipToPadding()) {
+                    canvas.clipRect(ub9Var.getPaddingLeft(), ub9Var.getPaddingTop(), width - ub9Var.getPaddingRight(), height - ub9Var.getPaddingBottom());
                 }
-                tb9Var.e(canvas, rectF);
+                ub9Var.e(canvas, rectF);
                 return;
             default:
                 x12Var.f(canvas, rectF);

@@ -19,7 +19,7 @@ public final class az0 implements InvocationHandler {
         } catch (InvocationTargetException e) {
             throw e.getTargetException();
         } catch (ReflectiveOperationException e2) {
-            dw9.g("Reflection failed for method ", method, e2);
+            ew9.g("Reflection failed for method ", method, e2);
             return null;
         }
     }

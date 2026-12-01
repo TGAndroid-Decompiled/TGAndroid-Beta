@@ -1,11 +1,22 @@
 package defpackage;
-public enum zzb extends v1c {
+public enum zzb extends x1c {
     public zzb() {
-        super("ScriptDataDoubleEscapeStart", 27);
+        super("ScriptDataEscapedEndTagOpen", 25);
     }
 
     @Override
-    public final void c(fzb fzbVar, wk1 wk1Var) {
-        v1c.a(fzbVar, wk1Var, v1c.S, v1c.L);
+    public final void c(hzb hzbVar, wk1 wk1Var) {
+        if (wk1Var.o()) {
+            hzbVar.d(false);
+            czb czbVar = hzbVar.i;
+            char i = wk1Var.i();
+            czbVar.getClass();
+            czbVar.y(String.valueOf(i));
+            hzbVar.h.append(wk1Var.i());
+            hzbVar.a(x1c.Q);
+            return;
+        }
+        hzbVar.h("</");
+        hzbVar.c = x1c.L;
     }
 }

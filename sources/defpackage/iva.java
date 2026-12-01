@@ -1,12 +1,98 @@
 package defpackage;
 
-import android.graphics.Paint;
-public class iva extends s76 {
-    public iva(bl1 bl1Var) {
-        super(bl1Var, false, null);
-        this.c.setStyle(Paint.Style.FILL);
-        if (zf0.B1) {
-            this.c.setAntiAlias(false);
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Matrix;
+import android.graphics.Path;
+import android.graphics.RectF;
+import java.util.ArrayList;
+public class iva extends zf0 {
+    public final Matrix E1;
+    public final float[] F1;
+    Path G1;
+    public boolean[] H1;
+    public float[] I1;
+
+    public iva(Context context) {
+        super(context, null);
+        this.E1 = new Matrix();
+        this.F1 = new float[2];
+        this.G1 = new Path();
+        this.x0 = true;
+        this.y0 = true;
+        this.e = false;
+    }
+
+    @Override
+    public jva h(bl1 bl1Var) {
+        return new jva(bl1Var);
+    }
+
+    public final int M(float f, float f2) {
+        RectF rectF = this.I0;
+        float centerX = rectF.centerX();
+        float centerY = rectF.centerY() + gl.M(16.0f);
+        if (f >= centerX) {
+            if (f2 <= centerY) {
+                return 0;
+            }
+            if (f2 >= centerY) {
+                return 1;
+            }
         }
+        if (f < centerX && f2 >= centerY) {
+            return 2;
+        }
+        return 3;
+    }
+
+    @Override
+    public float getMinDistance() {
+        return 0.1f;
+    }
+
+    @Override
+    public void k(android.graphics.Canvas r46) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.iva.k(android.graphics.Canvas):void");
+    }
+
+    @Override
+    public void n(android.graphics.Canvas r28) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.iva.n(android.graphics.Canvas):void");
+    }
+
+    @Override
+    public void onDraw(Canvas canvas) {
+        F();
+        k(canvas);
+        i(canvas);
+        ArrayList arrayList = this.b;
+        this.n0 = arrayList.size();
+        int i = 0;
+        while (true) {
+            this.o0 = i;
+            int i2 = this.o0;
+            if (i2 < this.n0) {
+                l(canvas, (fl1) arrayList.get(i2));
+                p(canvas, (fl1) arrayList.get(this.o0));
+                i = this.o0 + 1;
+            } else {
+                j(canvas);
+                m(canvas);
+                o(canvas);
+                super.onDraw(canvas);
+                return;
+            }
+        }
+    }
+
+    @Override
+    public void q(defpackage.e8c r21) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.iva.q(e8c):void");
+    }
+
+    @Override
+    public final long r(int i, int i2) {
+        return 100L;
     }
 }

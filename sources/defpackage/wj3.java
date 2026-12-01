@@ -56,7 +56,7 @@ public final class wj3 extends AnimatorListenerAdapter {
             case 0:
                 yk3Var.r3.e();
                 if (yk3Var.y1 == animator) {
-                    yk3Var.T4(false, true);
+                    yk3Var.U4(false, true);
                     if (z) {
                         yk3Var.f0[0].a.h1();
                         nj3 nj3Var = yk3Var.F0;
@@ -105,7 +105,7 @@ public final class wj3 extends AnimatorListenerAdapter {
                     if (z) {
                         f = 1.0f;
                     }
-                    yk3Var.W4(f);
+                    yk3Var.X4(f);
                     yk3Var.f0[0].a.setVerticalScrollBarEnabled(true);
                     fk3 fk3Var3 = yk3Var.D0;
                     if (fk3Var3 != null) {
@@ -129,11 +129,11 @@ public final class wj3 extends AnimatorListenerAdapter {
                     yk3Var.F0.setVisibility(8);
                 }
                 if (!z) {
-                    yk3Var.V4(0.0f);
+                    yk3Var.W4(0.0f);
                     yk3Var.A3 = gl.M(81.0f);
                 } else {
                     yk3Var.A3 = -gl.M(81.0f);
-                    yk3Var.V4(-yk3Var.q3());
+                    yk3Var.W4(-yk3Var.r3());
                 }
                 while (true) {
                     xk3[] xk3VarArr = yk3Var.f0;

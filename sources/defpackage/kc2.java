@@ -26,9 +26,9 @@ public final class kc2 implements dm {
                 }
                 return;
             default:
-                q5a q5aVar = (q5a) obj;
-                if (!sl5.b && q5aVar.getParent() != null) {
-                    ((View) q5aVar.getParent()).invalidate();
+                r5a r5aVar = (r5a) obj;
+                if (!rl5.b && r5aVar.getParent() != null) {
+                    ((View) r5aVar.getParent()).invalidate();
                     return;
                 }
                 return;

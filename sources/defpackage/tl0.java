@@ -49,7 +49,7 @@ public final class tl0 {
         float f2;
         float f3;
         float[] fArr2 = this.b;
-        this.l = v2f.a(fArr2);
+        this.l = w2f.a(fArr2);
         Rect rect = this.a;
         Rect rect2 = this.m;
         rect2.set(rect);
@@ -112,7 +112,7 @@ public final class tl0 {
             float f8 = this.p;
             float min = Math.min(this.q, f8);
             float f9 = this.r;
-            float u = mm9.u(min, f9, 0.41421354f, f8);
+            float u = nm9.u(min, f9, 0.41421354f, f8);
             this.u = u;
             int i6 = this.n;
             if (i6 != 0) {
@@ -137,7 +137,7 @@ public final class tl0 {
             float f12 = width - f5;
             float f13 = f12 - u;
             if (f11 <= f13) {
-                f3 = aze.a(f10, f11, f13);
+                f3 = bze.a(f10, f11, f13);
             } else {
                 f3 = width / 2.0f;
             }
@@ -223,7 +223,7 @@ public final class tl0 {
         if (z && !e()) {
             float f = this.m.top;
             float[] fArr = this.b;
-            float a = aze.a((fArr[0] * 2.0f) + f, f, rect.bottom);
+            float a = bze.a((fArr[0] * 2.0f) + f, f, rect.bottom);
             canvas.save();
             Rect rect2 = this.a;
             canvas.clipRect(rect2.left, rect2.top, rect2.right, a);

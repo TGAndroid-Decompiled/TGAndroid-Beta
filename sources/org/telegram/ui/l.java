@@ -22,7 +22,7 @@ public final class l extends cw0 {
                 hw hwVar = mVar.e;
                 bw bwVar = new bw(mVar.getContext());
                 mVar.r = bwVar;
-                hwVar.addView(bwVar, uxe.c(-1.0f, -1));
+                hwVar.addView(bwVar, vxe.c(-1.0f, -1));
                 mVar.r.h.setOnClickListener(new k1(mVar, (byte) 11));
                 gl.U3(mVar.r, mVar.n, 1.0f, true, false);
             }
@@ -33,24 +33,24 @@ public final class l extends cw0 {
                 str2 = null;
             }
             TextView textView = bwVar2.e;
-            bwVar2.d.setText(ve6.M0(2131742472, null));
+            bwVar2.d.setText(ue6.M0(2131742470, null));
             String r = cw0.r(str2);
             if (r != null && Uri.parse(r) != null && Uri.parse(r).getAuthority() != null) {
-                M0 = ve6.a0(null, null, 2131742473, Uri.parse(r).getAuthority());
+                M0 = ue6.a0(null, null, 2131742471, Uri.parse(r).getAuthority());
             } else {
-                M0 = ve6.M0(2131742475, null);
+                M0 = ue6.M0(2131742473, null);
             }
-            textView.setText(zw3.m(gl.T2(M0), textView.getPaint().getFontMetricsInt(), false, null, 0));
+            textView.setText(yw3.m(gl.T2(M0), textView.getPaint().getFontMetricsInt(), false, null, 0));
             bwVar2.f.setText(str);
             bw bwVar3 = mVar.r;
-            int i = ctb.Gl;
-            if (gl.B(ctb.w0(null, i, false)) <= 0.721f) {
+            int i = etb.Gl;
+            if (gl.B(etb.w0(null, i, false)) <= 0.721f) {
                 z2 = true;
             } else {
                 z2 = false;
             }
             bwVar3.b(z2, false);
-            aub.h(i, null, mVar.r);
+            cub.h(i, null, mVar.r);
         }
         bw bwVar4 = mVar.r;
         mVar.n = z;
@@ -126,10 +126,10 @@ public final class l extends cw0 {
 
     @Override
     public final void S(String str, boolean z) {
-        h3d h3dVar;
+        i3d i3dVar;
         m mVar = this.U0;
         o oVar = mVar.M;
-        if (oVar.i0 != null && mVar == oVar.v0[0] && (h3dVar = mVar.F) != null && h3dVar.b() == null) {
+        if (oVar.i0 != null && mVar == oVar.v0[0] && (i3dVar = mVar.F) != null && i3dVar.b() == null) {
             mVar.F.d(getWebView());
         }
         super.S(str, z);

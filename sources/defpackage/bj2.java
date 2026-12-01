@@ -5,7 +5,7 @@ import android.os.Parcelable;
 import com.google.android.gms.maps.model.LatLng;
 import java.util.ArrayList;
 public final class bj2 extends c4 {
-    public static final Parcelable.Creator<bj2> CREATOR = new rqd((byte) 2);
+    public static final Parcelable.Creator<bj2> CREATOR = new sqd((byte) 2);
     public LatLng a;
     public double b;
     public float c;
@@ -18,30 +18,30 @@ public final class bj2 extends c4 {
 
     @Override
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = x3f.r(parcel, 20293);
-        x3f.k(parcel, 2, this.a, i);
+        int r = y3f.r(parcel, 20293);
+        y3f.k(parcel, 2, this.a, i);
         double d = this.b;
-        x3f.q(parcel, 3, 8);
+        y3f.q(parcel, 3, 8);
         parcel.writeDouble(d);
         float f = this.c;
-        x3f.q(parcel, 4, 4);
+        y3f.q(parcel, 4, 4);
         parcel.writeFloat(f);
         int i2 = this.d;
-        x3f.q(parcel, 5, 4);
+        y3f.q(parcel, 5, 4);
         parcel.writeInt(i2);
         int i3 = this.e;
-        x3f.q(parcel, 6, 4);
+        y3f.q(parcel, 6, 4);
         parcel.writeInt(i3);
         float f2 = this.f;
-        x3f.q(parcel, 7, 4);
+        y3f.q(parcel, 7, 4);
         parcel.writeFloat(f2);
         boolean z = this.h;
-        x3f.q(parcel, 8, 4);
+        y3f.q(parcel, 8, 4);
         parcel.writeInt(z ? 1 : 0);
         boolean z2 = this.n;
-        x3f.q(parcel, 9, 4);
+        y3f.q(parcel, 9, 4);
         parcel.writeInt(z2 ? 1 : 0);
-        x3f.p(parcel, 10, this.r);
-        x3f.s(parcel, r);
+        y3f.p(parcel, 10, this.r);
+        y3f.s(parcel, r);
     }
 }

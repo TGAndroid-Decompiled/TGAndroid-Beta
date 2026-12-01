@@ -1,25 +1,20 @@
 package defpackage;
+
+import android.media.metrics.LogSessionId;
 public final class xk8 {
-    public static final String a;
-    public static final String b;
+    public LogSessionId a;
 
-    static {
-        String str = jhc.a;
-        a = "0";
-        b = "1";
+    public xk8() {
+        LogSessionId logSessionId;
+        logSessionId = LogSessionId.LOG_SESSION_ID_NONE;
+        this.a = logSessionId;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof xk8)) {
-            return false;
-        }
-        throw null;
-    }
-
-    public final int hashCode() {
-        throw null;
+    public final void a(LogSessionId logSessionId) {
+        LogSessionId logSessionId2;
+        LogSessionId logSessionId3 = this.a;
+        logSessionId2 = LogSessionId.LOG_SESSION_ID_NONE;
+        y1f.p(logSessionId3.equals(logSessionId2));
+        this.a = logSessionId;
     }
 }

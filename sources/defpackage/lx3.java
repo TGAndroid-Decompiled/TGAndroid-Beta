@@ -5,7 +5,7 @@ import android.graphics.PorterDuffColorFilter;
 import android.graphics.Rect;
 import java.util.ArrayList;
 import org.telegram.messenger.ImageReceiver;
-public final class lx3 extends ns3 {
+public final class lx3 extends ms3 {
     public int N;
     public int O;
     public ArrayList P;
@@ -124,9 +124,9 @@ public final class lx3 extends ns3 {
         while (true) {
             ArrayList arrayList = this.Q;
             if (i < arrayList.size()) {
-                lq5 lq5Var = ((mx3) arrayList.get(i)).n[this.L];
-                if (lq5Var != null) {
-                    lq5Var.c();
+                kq5 kq5Var = ((mx3) arrayList.get(i)).n[this.L];
+                if (kq5Var != null) {
+                    kq5Var.c();
                 }
                 i++;
             } else {

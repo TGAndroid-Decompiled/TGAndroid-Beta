@@ -1,5 +1,5 @@
 package defpackage;
-public final class uy1 extends a87 {
+public final class uy1 extends z77 {
     @Override
     public final boolean O3() {
         return true;

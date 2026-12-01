@@ -1,9 +1,9 @@
 package defpackage;
 
 import android.content.Context;
-public final class g32 extends u0d {
+public final class g32 extends v0d {
     public final byte x;
-    public final sb9 y;
+    public final tb9 y;
 
     public g32(xy0 xy0Var, Context context) {
         super(context, 1);
@@ -14,20 +14,20 @@ public final class g32 extends u0d {
     @Override
     public final void a(int i, Object obj) {
         byte b = this.x;
-        sb9 sb9Var = this.y;
+        tb9 tb9Var = this.y;
         switch (b) {
             case 0:
-                su2 su2Var = ((h32) ((xy0) sb9Var).f).O;
+                su2 su2Var = ((h32) ((xy0) tb9Var).f).O;
                 if (su2Var != null) {
                     su2Var.accept(obj);
                     return;
                 }
                 return;
             case 1:
-                ((q1d) sb9Var).d.E0(this, obj, i);
+                ((r1d) tb9Var).d.F0(this, obj, i);
                 return;
             default:
-                ((s1d) sb9Var).F.presentFragment(new svb(obj, null, true));
+                ((t1d) tb9Var).F.presentFragment(new uvb(obj, null, true));
                 return;
         }
     }
@@ -36,15 +36,15 @@ public final class g32 extends u0d {
     public final boolean b(Object obj, int i) {
         switch (this.x) {
             case 1:
-                return ((q1d) this.y).d.F0(this, obj, i);
+                return ((r1d) this.y).d.G0(this, obj, i);
             default:
                 return super.b(obj, i);
         }
     }
 
-    public g32(sb9 sb9Var, Context context, byte b) {
+    public g32(tb9 tb9Var, Context context, byte b) {
         super(context, 5);
         this.x = b;
-        this.y = sb9Var;
+        this.y = tb9Var;
     }
 }

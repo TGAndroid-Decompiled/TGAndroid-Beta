@@ -22,10 +22,10 @@ public final class fi3 implements Runnable {
     public final void run() {
         switch (this.a) {
             case 0:
-                this.b.X3(this.d, this.c, this.e, this.f);
+                this.b.Y3(this.d, this.c, this.e, this.f);
                 return;
             default:
-                this.b.J4(this.c, this.d, false, this.e, this.f);
+                this.b.K4(this.c, this.d, false, this.e, this.f);
                 return;
         }
     }

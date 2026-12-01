@@ -1,16 +1,24 @@
 package defpackage;
-public interface e5e {
-    Object a();
 
-    void b(Object obj);
+import android.os.Parcel;
+import android.os.Parcelable;
+import com.google.android.gms.wearable.ConnectionConfiguration;
+public final class e5e extends c4 {
+    public static final Parcelable.Creator<e5e> CREATOR = new a0e((byte) 22);
+    public final int a;
+    public final ConnectionConfiguration[] b;
 
-    void c(Object obj, byte[] bArr, int i, int i2, dld dldVar);
+    public e5e(int i, ConnectionConfiguration[] connectionConfigurationArr) {
+        this.a = i;
+        this.b = connectionConfigurationArr;
+    }
 
-    void d(ftd ftdVar, ftd ftdVar2);
-
-    int e(ftd ftdVar);
-
-    boolean f(ftd ftdVar, ftd ftdVar2);
-
-    boolean g(Object obj);
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = y3f.r(parcel, 20293);
+        y3f.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        y3f.o(parcel, 3, this.b, i);
+        y3f.s(parcel, r);
+    }
 }

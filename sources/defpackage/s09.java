@@ -1,88 +1,148 @@
 package defpackage;
 
-import java.io.IOException;
-public final class s09 implements tx9 {
-    public final int a;
-    public final boolean b;
-    public final u09 c;
+import android.net.Uri;
+import java.io.InterruptedIOException;
+import java.util.Collections;
+import java.util.List;
+import java.util.Map;
+public final class s09 implements td6 {
+    public final v09 E;
+    public final Uri b;
+    public final b7b c;
+    public final u07 d;
+    public final v09 e;
+    public final rs2 f;
+    public volatile boolean n;
+    public long s;
+    public c7c x;
+    public boolean y;
+    public final h21 h = new Object();
+    public boolean r = true;
+    public final long a = od6.h.getAndIncrement();
+    public t83 w = b(0, null);
 
-    public s09(u09 u09Var, int i, boolean z) {
-        this.c = u09Var;
-        this.a = i;
-        this.b = z;
+    public s09(v09 v09Var, Uri uri, n83 n83Var, u07 u07Var, v09 v09Var2, rs2 rs2Var) {
+        this.E = v09Var;
+        this.b = uri;
+        this.c = new b7b(n83Var);
+        this.d = u07Var;
+        this.e = v09Var2;
+        this.f = rs2Var;
     }
 
     @Override
-    public final int a() {
-        if (this.b) {
-            return 4;
-        }
-        return 0;
-    }
-
-    @Override
-    public final void g() {
-        int i = this.a;
-        u09 u09Var = this.c;
-        u09Var.M[i].C();
-        v07 v07Var = u09Var.y;
-        int v3 = u09Var.d.v3(u09Var.W);
-        IOException iOException = (IOException) v07Var.d;
-        if (iOException == null) {
-            td6 td6Var = (td6) v07Var.c;
-            if (td6Var != null) {
-                if (v3 == Integer.MIN_VALUE) {
-                    v3 = td6Var.a;
+    public final void a() {
+        f83 f83Var;
+        k94 k94Var;
+        int i;
+        int i2 = 0;
+        String str = null;
+        while (i2 == 0 && !this.n) {
+            try {
+                long j = this.h.a;
+                t83 b = b(j, str);
+                this.w = b;
+                long open = this.c.open(b);
+                if (this.n) {
+                    return;
                 }
-                IOException iOException2 = td6Var.e;
-                if (iOException2 != null && td6Var.f > v3) {
-                    throw iOException2;
+                List list = (List) this.c.a.getResponseHeaders().get("ETag");
+                if (list != null && !list.isEmpty()) {
+                    str = (String) list.get(0);
+                } else {
+                    str = null;
                 }
-                return;
+                if (open != -1) {
+                    open += j;
+                    v09 v09Var = this.E;
+                    v09Var.I.post(new p09(v09Var, (byte) 0));
+                }
+                long j2 = open;
+                this.E.K = ro5.d(this.c.a.getResponseHeaders());
+                b7b b7bVar = this.c;
+                ro5 ro5Var = this.E.K;
+                if (ro5Var != null && (i = ro5Var.f) != -1) {
+                    f83Var = new po5(b7bVar, i, this);
+                    c7c y = this.E.y(new u09(0, true));
+                    this.x = y;
+                    y.g(v09.m0);
+                } else {
+                    f83Var = b7bVar;
+                }
+                this.d.X(f83Var, this.b, this.c.a.getResponseHeaders(), j, j2, this.e);
+                if (this.E.K != null && (k94Var = (k94) this.d.c) != null) {
+                    k94 a = k94Var.a();
+                    if (a instanceof dl7) {
+                        ((dl7) a).t = true;
+                    }
+                }
+                if (this.r) {
+                    u07 u07Var = this.d;
+                    long j3 = this.s;
+                    k94 k94Var2 = (k94) u07Var.c;
+                    k94Var2.getClass();
+                    k94Var2.d(j, j3);
+                    this.r = false;
+                }
+                while (i2 == 0 && !this.n) {
+                    try {
+                        rs2 rs2Var = this.f;
+                        synchronized (rs2Var) {
+                            while (!rs2Var.b) {
+                                rs2Var.a.getClass();
+                                rs2Var.wait();
+                            }
+                        }
+                        u07 u07Var2 = this.d;
+                        h21 h21Var = this.h;
+                        k94 k94Var3 = (k94) u07Var2.c;
+                        k94Var3.getClass();
+                        ic3 ic3Var = (ic3) u07Var2.d;
+                        ic3Var.getClass();
+                        i2 = k94Var3.b(ic3Var, h21Var);
+                        long P = this.d.P();
+                        if (P > this.E.s + j) {
+                            this.f.d();
+                            v09 v09Var2 = this.E;
+                            v09Var2.I.post(v09Var2.H);
+                            j = P;
+                        }
+                    } catch (InterruptedException unused) {
+                        throw new InterruptedIOException();
+                    }
+                }
+                if (i2 == 1) {
+                    i2 = 0;
+                } else if (this.d.P() != -1) {
+                    this.h.a = this.d.P();
+                }
+                dne.a(this.c);
+            } finally {
+                if (i2 != 1 && this.d.P() != -1) {
+                    this.h.a = this.d.P();
+                }
+                dne.a(this.c);
             }
-            return;
         }
-        throw iOException;
+    }
+
+    public final t83 b(long j, String str) {
+        Map map = v09.l0;
+        if (str != null && !str.startsWith("W/")) {
+            jp jpVar = new jp(4);
+            jpVar.y(map.entrySet());
+            jpVar.x("If-Range", str);
+            map = jpVar.f();
+        }
+        Map map2 = Collections.EMPTY_MAP;
+        String str2 = this.E.r;
+        Uri uri = this.b;
+        y1f.l(uri, "The uri must be set.");
+        return new t83(uri, 1, null, map, j, -1L, str2, 6);
     }
 
     @Override
-    public final boolean i() {
-        u09 u09Var = this.c;
-        if (!u09Var.C() && u09Var.M[this.a].A(u09Var.j0)) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final int m(long j) {
-        u09 u09Var = this.c;
-        if (u09Var.C()) {
-            return 0;
-        }
-        int i = this.a;
-        u09Var.v(i);
-        rx9 rx9Var = u09Var.M[i];
-        int x = rx9Var.x(j, u09Var.j0);
-        rx9Var.L(x);
-        if (x == 0) {
-            u09Var.x(i);
-        }
-        return x;
-    }
-
-    @Override
-    public final int p(jl4 jl4Var, ya3 ya3Var, int i) {
-        u09 u09Var = this.c;
-        if (u09Var.C()) {
-            return -3;
-        }
-        int i2 = this.a;
-        u09Var.v(i2);
-        int F = u09Var.M[i2].F(jl4Var, ya3Var, i, u09Var.j0);
-        if (F == -3) {
-            u09Var.x(i2);
-        }
-        return F;
+    public final void e() {
+        this.n = true;
     }
 }

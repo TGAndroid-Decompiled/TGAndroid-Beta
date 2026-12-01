@@ -1,93 +1,86 @@
 package defpackage;
 
+import android.content.Intent;
+import android.content.IntentFilter;
+import android.content.pm.ApplicationInfo;
+import android.content.pm.PackageManager;
+import android.content.pm.ResolveInfo;
+import android.net.Uri;
+import android.text.TextUtils;
+import android.util.Log;
 import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.Iterator;
-import java.util.Set;
+import java.util.List;
+import org.telegram.messenger.a;
+import org.telegram.ui.LaunchActivity;
 public abstract class eme {
-    public static void a(ArrayList arrayList) {
-        boolean z;
-        HashMap hashMap = new HashMap(arrayList.size());
-        int size = arrayList.size();
-        int i = 0;
-        int i2 = 0;
-        while (i2 < size) {
-            Object obj = arrayList.get(i2);
-            i2++;
-            ir2 ir2Var = (ir2) obj;
-            x63 x63Var = new x63(ir2Var);
-            for (a59 a59Var : ir2Var.b) {
-                boolean z2 = ir2Var.e;
-                y63 y63Var = new y63(a59Var, z2);
-                if (!hashMap.containsKey(y63Var)) {
-                    hashMap.put(y63Var, new HashSet());
-                }
-                Set set = (Set) hashMap.get(y63Var);
-                if (!set.isEmpty() && !z2) {
-                    throw new IllegalArgumentException("Multiple components provide " + a59Var + ".");
-                }
-                set.add(x63Var);
+    public static String a;
+
+    public static String a(LaunchActivity launchActivity) {
+        String str;
+        PackageManager packageManager;
+        ApplicationInfo applicationInfo;
+        String str2 = a;
+        if (str2 != null) {
+            return str2;
+        }
+        PackageManager packageManager2 = launchActivity.getPackageManager();
+        Intent intent = new Intent("android.intent.action.VIEW", Uri.parse("http://www.example.com"));
+        ResolveInfo resolveActivity = packageManager2.resolveActivity(intent, 0);
+        if (resolveActivity != null) {
+            str = resolveActivity.activityInfo.packageName;
+        } else {
+            str = null;
+        }
+        List<ResolveInfo> queryIntentActivities = packageManager2.queryIntentActivities(intent, 0);
+        ArrayList arrayList = new ArrayList();
+        for (ResolveInfo resolveInfo : queryIntentActivities) {
+            Intent intent2 = new Intent();
+            intent2.setAction("android.support.customtabs.action.CustomTabsService");
+            intent2.setPackage(resolveInfo.activityInfo.packageName);
+            if (packageManager2.resolveService(intent2, 0) != null) {
+                arrayList.add(resolveInfo.activityInfo.packageName);
             }
         }
-        for (Set<x63> set2 : hashMap.values()) {
-            for (x63 x63Var2 : set2) {
-                for (wf3 wf3Var : x63Var2.a.c) {
-                    if (wf3Var.c == 0) {
-                        a59 a59Var2 = wf3Var.a;
-                        if (wf3Var.b == 2) {
-                            z = true;
-                        } else {
-                            z = false;
-                        }
-                        Set<x63> set3 = (Set) hashMap.get(new y63(a59Var2, z));
-                        if (set3 != null) {
-                            for (x63 x63Var3 : set3) {
-                                x63Var2.b.add(x63Var3);
-                                x63Var3.c.add(x63Var2);
+        if (arrayList.isEmpty()) {
+            a = null;
+        } else if (arrayList.size() == 1) {
+            a = (String) arrayList.get(0);
+        } else {
+            if (!TextUtils.isEmpty(str)) {
+                try {
+                    List<ResolveInfo> queryIntentActivities2 = launchActivity.getPackageManager().queryIntentActivities(intent, 64);
+                    if (queryIntentActivities2 != null && queryIntentActivities2.size() != 0) {
+                        for (ResolveInfo resolveInfo2 : queryIntentActivities2) {
+                            IntentFilter intentFilter = resolveInfo2.filter;
+                            if (intentFilter != null && intentFilter.countDataAuthorities() != 0 && intentFilter.countDataPaths() != 0 && resolveInfo2.activityInfo != null) {
+                                break;
                             }
                         }
                     }
+                } catch (RuntimeException unused) {
+                    Log.e("CustomTabsHelper", "Runtime exception while getting specialized handlers");
+                }
+                if (arrayList.contains(str)) {
+                    a = str;
                 }
             }
-        }
-        HashSet hashSet = new HashSet();
-        for (Set set4 : hashMap.values()) {
-            hashSet.addAll(set4);
-        }
-        HashSet hashSet2 = new HashSet();
-        Iterator it = hashSet.iterator();
-        while (it.hasNext()) {
-            x63 x63Var4 = (x63) it.next();
-            if (x63Var4.c.isEmpty()) {
-                hashSet2.add(x63Var4);
+            if (arrayList.contains("com.android.chrome")) {
+                a = "com.android.chrome";
+            } else if (arrayList.contains("com.chrome.beta")) {
+                a = "com.chrome.beta";
+            } else if (arrayList.contains("com.chrome.dev")) {
+                a = "com.chrome.dev";
+            } else if (arrayList.contains("com.google.android.apps.chrome")) {
+                a = "com.google.android.apps.chrome";
             }
         }
-        while (!hashSet2.isEmpty()) {
-            x63 x63Var5 = (x63) hashSet2.iterator().next();
-            hashSet2.remove(x63Var5);
-            i++;
-            Iterator it2 = x63Var5.b.iterator();
-            while (it2.hasNext()) {
-                x63 x63Var6 = (x63) it2.next();
-                x63Var6.c.remove(x63Var5);
-                if (x63Var6.c.isEmpty()) {
-                    hashSet2.add(x63Var6);
-                }
+        try {
+            if ("com.sec.android.app.sbrowser".equalsIgnoreCase(a) && (applicationInfo = (packageManager = a.b.getPackageManager()).getApplicationInfo("com.android.chrome", 0)) != null && applicationInfo.enabled) {
+                packageManager.getPackageInfo("com.android.chrome", 1);
+                a = "com.android.chrome";
             }
+        } catch (Throwable unused2) {
         }
-        if (i == arrayList.size()) {
-            return;
-        }
-        ArrayList arrayList2 = new ArrayList();
-        Iterator it3 = hashSet.iterator();
-        while (it3.hasNext()) {
-            x63 x63Var7 = (x63) it3.next();
-            if (!x63Var7.c.isEmpty() && !x63Var7.b.isEmpty()) {
-                arrayList2.add(x63Var7.a);
-            }
-        }
-        throw new RuntimeException("Dependency cycle detected: " + Arrays.toString(arrayList2.toArray()));
+        return a;
     }
 }

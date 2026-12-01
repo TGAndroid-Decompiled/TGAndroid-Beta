@@ -1,17 +1,13 @@
 package defpackage;
-public final class dne implements gv7 {
-    public static final dne a = new Object();
 
-    static {
-        nsb.z(nsb.o(rhd.class, nsb.s(nsb.o(rhd.class, new ogd(1)), 2)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            hv7 hv7Var = (hv7) obj2;
-            throw null;
+import java.io.IOException;
+public abstract class dne {
+    public static void a(n83 n83Var) {
+        if (n83Var != null) {
+            try {
+                n83Var.close();
+            } catch (IOException unused) {
+            }
         }
-        throw new ClassCastException();
     }
 }

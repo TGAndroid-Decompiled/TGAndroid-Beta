@@ -236,7 +236,7 @@ public class TeXParser {
                 insert(this.spos, this.pos, (String) macroInfo.invoke(this, optsArgs));
                 return null;
             }
-            cn0.k("Macro expansion limit exceeded");
+            cn0.j("Macro expansion limit exceeded");
             return null;
         }
         return (Atom) macroInfo.invoke(this, optsArgs);
@@ -258,7 +258,7 @@ public class TeXParser {
                 if (this.isPartial) {
                     return new ColorAtom(new RomanAtom(new TeXFormula("\\backslash ".concat(command)).root), (Color) null, Color.RED);
                 }
-                cn0.k(sw6.o("Unknown symbol or command or predefined TeXFormula: '", command, "'"));
+                cn0.j(rw6.o("Unknown symbol or command or predefined TeXFormula: '", command, "'"));
                 return null;
             }
         } catch (FormulaNotFoundException unused2) {
@@ -294,7 +294,7 @@ public class TeXParser {
         if (this.arrayMode) {
             ((ArrayOfAtoms) this.formula).addRow();
         } else {
-            cn0.k("You can add a row only in array mode !");
+            cn0.j("You can add a row only in array mode !");
         }
     }
 
@@ -372,7 +372,7 @@ public class TeXParser {
                 }
                 return new JavaFontRenderingAtom(this.parseString.substring(i4, i5 + 1), externalFont);
             } else if (this.isPartial) {
-                return new ColorAtom(new RomanAtom(new TeXFormula(of4.o(convertToRomanNumber, "\\text{(Unknown char ", ")}")).root), (Color) null, Color.RED);
+                return new ColorAtom(new RomanAtom(new TeXFormula(nf4.o(convertToRomanNumber, "\\text{(Unknown char ", ")}")).root), (Color) null, Color.RED);
             } else {
                 throw new ParseException("Unknown character : '" + Character.toString(convertToRomanNumber) + "' (or " + ((int) convertToRomanNumber) + ")");
             }
@@ -624,7 +624,7 @@ public class TeXParser {
             this.pos--;
             return substring;
         }
-        cn0.k("Illegal end,  missing '}' !");
+        cn0.j("Illegal end,  missing '}' !");
         return null;
     }
 
@@ -859,7 +859,7 @@ public class TeXParser {
                 }
                 return;
             }
-            cn0.k("Formula is too complex to parse");
+            cn0.j("Formula is too complex to parse");
             return;
         }
         throw new DepthLimitExceededException();

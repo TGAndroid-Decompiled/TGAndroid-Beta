@@ -1,98 +1,60 @@
 package defpackage;
 
-import android.os.Bundle;
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class eid extends n9d implements pid {
-    public final Bundle Z(String str, String str2, Bundle bundle) {
-        Parcel X = X();
-        X.writeInt(9);
-        X.writeString(str);
-        X.writeString(str2);
-        int i = mjd.a;
-        X.writeInt(1);
-        bundle.writeToParcel(X, 0);
-        Parcel Y = Y(X, 12);
-        Parcelable.Creator creator = Bundle.CREATOR;
-        Bundle bundle2 = (Bundle) mjd.a(Y);
-        Y.recycle();
-        return bundle2;
+import java.util.Map;
+public final class eid implements hv7 {
+    public static final eid b = new eid((byte) 0);
+    public static final eid c = new eid((byte) 1);
+    public static final eid d = new eid((byte) 2);
+    public static final eid e = new eid((byte) 3);
+    public static final eid f = new eid((byte) 4);
+    public static final eid g = new eid((byte) 5);
+    public static final eid h = new eid((byte) 6);
+    public static final eid i = new eid((byte) 7);
+    public final byte a;
+
+    public eid(byte b2) {
+        this.a = b2;
     }
 
-    public final Bundle a0(String str, String str2, String str3) {
-        Parcel X = X();
-        X.writeInt(3);
-        X.writeString(str);
-        X.writeString(str2);
-        X.writeString(str3);
-        X.writeString(null);
-        Parcel Y = Y(X, 3);
-        Parcelable.Creator creator = Bundle.CREATOR;
-        Bundle bundle = (Bundle) mjd.a(Y);
-        Y.recycle();
-        return bundle;
-    }
-
-    public final Bundle b0(int i, String str, String str2, String str3, Bundle bundle) {
-        Parcel X = X();
-        X.writeInt(i);
-        X.writeString(str);
-        X.writeString(str2);
-        X.writeString(str3);
-        X.writeString(null);
-        int i2 = mjd.a;
-        X.writeInt(1);
-        bundle.writeToParcel(X, 0);
-        Parcel Y = Y(X, 8);
-        Parcelable.Creator creator = Bundle.CREATOR;
-        Bundle bundle2 = (Bundle) mjd.a(Y);
-        Y.recycle();
-        return bundle2;
-    }
-
-    public final Bundle c0(String str, String str2, String str3) {
-        Parcel X = X();
-        X.writeInt(3);
-        X.writeString(str);
-        X.writeString(str2);
-        X.writeString(str3);
-        Parcel Y = Y(X, 4);
-        Parcelable.Creator creator = Bundle.CREATOR;
-        Bundle bundle = (Bundle) mjd.a(Y);
-        Y.recycle();
-        return bundle;
-    }
-
-    public final Bundle d0(int i, String str, String str2, String str3, Bundle bundle) {
-        Parcel X = X();
-        X.writeInt(i);
-        X.writeString(str);
-        X.writeString(str2);
-        X.writeString(str3);
-        int i2 = mjd.a;
-        X.writeInt(1);
-        bundle.writeToParcel(X, 0);
-        Parcel Y = Y(X, 11);
-        Parcelable.Creator creator = Bundle.CREATOR;
-        Bundle bundle2 = (Bundle) mjd.a(Y);
-        Y.recycle();
-        return bundle2;
-    }
-
-    public final Bundle e0(int i, String str, String str2, Bundle bundle, Bundle bundle2) {
-        Parcel X = X();
-        X.writeInt(i);
-        X.writeString(str);
-        X.writeString(str2);
-        int i2 = mjd.a;
-        X.writeInt(1);
-        bundle.writeToParcel(X, 0);
-        X.writeInt(1);
-        bundle2.writeToParcel(X, 0);
-        Parcel Y = Y(X, 901);
-        Parcelable.Creator creator = Bundle.CREATOR;
-        Bundle bundle3 = (Bundle) mjd.a(Y);
-        Y.recycle();
-        return bundle3;
+    @Override
+    public final void a(Object obj, Object obj2) {
+        switch (this.a) {
+            case 0:
+                Map.Entry entry = (Map.Entry) obj;
+                iv7 iv7Var = (iv7) obj2;
+                iv7Var.a(kid.f, entry.getKey());
+                iv7Var.a(kid.g, entry.getValue());
+                return;
+            case 1:
+                iv7 iv7Var2 = (iv7) obj2;
+                throw new RuntimeException("Couldn't find encoder for type ".concat(String.valueOf(obj.getClass().getCanonicalName())));
+            case 2:
+                Map.Entry entry2 = (Map.Entry) obj;
+                iv7 iv7Var3 = (iv7) obj2;
+                iv7Var3.a(ajd.f, entry2.getKey());
+                iv7Var3.a(ajd.g, entry2.getValue());
+                return;
+            case 3:
+                iv7 iv7Var4 = (iv7) obj2;
+                throw new RuntimeException("Couldn't find encoder for type ".concat(String.valueOf(obj.getClass().getCanonicalName())));
+            case 4:
+                Map.Entry entry3 = (Map.Entry) obj;
+                iv7 iv7Var5 = (iv7) obj2;
+                iv7Var5.a(atd.f, entry3.getKey());
+                iv7Var5.a(atd.g, entry3.getValue());
+                return;
+            case 5:
+                iv7 iv7Var6 = (iv7) obj2;
+                throw new RuntimeException("Couldn't find encoder for type ".concat(String.valueOf(obj.getClass().getCanonicalName())));
+            case 6:
+                Map.Entry entry4 = (Map.Entry) obj;
+                iv7 iv7Var7 = (iv7) obj2;
+                iv7Var7.a(evd.f, entry4.getKey());
+                iv7Var7.a(evd.g, entry4.getValue());
+                return;
+            default:
+                iv7 iv7Var8 = (iv7) obj2;
+                throw new RuntimeException("Couldn't find encoder for type ".concat(String.valueOf(obj.getClass().getCanonicalName())));
+        }
     }
 }

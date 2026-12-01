@@ -34,7 +34,7 @@ public final class ip0 {
         this.k = new Paint(1);
         gn gnVar = new gn(true, false, true);
         this.l = gnVar;
-        rf0 Y = ctb.Y(0, 9, 9);
+        rf0 Y = etb.Y(0, 9, 9);
         this.n = Y;
         fj2 fj2Var = new fj2(-1);
         this.o = fj2Var;

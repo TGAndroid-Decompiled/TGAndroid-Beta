@@ -1,4 +1,5 @@
 package defpackage;
-public interface rid {
-    Object zzp();
+
+import android.os.IInterface;
+public interface rid extends IInterface {
 }

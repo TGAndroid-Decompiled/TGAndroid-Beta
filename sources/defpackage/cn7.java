@@ -5,7 +5,7 @@ import java.util.Map;
 public class cn7 {
     public static final Object k = new Object();
     public final Object a = new Object();
-    public final hx9 b = new hx9();
+    public final ix9 b = new ix9();
     public int c = 0;
     public boolean d;
     public volatile Object e;
@@ -13,12 +13,12 @@ public class cn7 {
     public int g;
     public boolean h;
     public boolean i;
-    public final mv3 j;
+    public final lv3 j;
 
     public cn7() {
         Object obj = k;
         this.f = obj;
-        this.j = new mv3(this, (byte) 23);
+        this.j = new lv3(this, (byte) 23);
         this.e = obj;
         this.g = -1;
     }
@@ -28,26 +28,26 @@ public class cn7 {
         if (Looper.getMainLooper().getThread() == Thread.currentThread()) {
             return;
         }
-        qmb.g(sw6.o("Cannot invoke ", str, " on a background thread"));
+        rmb.g(rw6.o("Cannot invoke ", str, " on a background thread"));
     }
 
-    public final void b(yc6 yc6Var) {
-        if (yc6Var.b) {
-            if (!yc6Var.e()) {
-                yc6Var.a(false);
+    public final void b(xc6 xc6Var) {
+        if (xc6Var.b) {
+            if (!xc6Var.e()) {
+                xc6Var.a(false);
                 return;
             }
-            int i = yc6Var.c;
+            int i = xc6Var.c;
             int i2 = this.g;
             if (i >= i2) {
                 return;
             }
-            yc6Var.c = i2;
-            yc6Var.a.C0(this.e);
+            xc6Var.c = i2;
+            xc6Var.a.C0(this.e);
         }
     }
 
-    public final void c(yc6 yc6Var) {
+    public final void c(xc6 xc6Var) {
         if (this.h) {
             this.i = true;
             return;
@@ -55,15 +55,15 @@ public class cn7 {
         this.h = true;
         do {
             this.i = false;
-            if (yc6Var != null) {
-                b(yc6Var);
-                yc6Var = null;
+            if (xc6Var != null) {
+                b(xc6Var);
+                xc6Var = null;
             } else {
-                hx9 hx9Var = this.b;
-                fx9 fx9Var = new fx9(hx9Var);
-                hx9Var.c.put(fx9Var, Boolean.FALSE);
-                while (fx9Var.hasNext()) {
-                    b((yc6) ((Map.Entry) fx9Var.next()).getValue());
+                ix9 ix9Var = this.b;
+                gx9 gx9Var = new gx9(ix9Var);
+                ix9Var.c.put(gx9Var, Boolean.FALSE);
+                while (gx9Var.hasNext()) {
+                    b((xc6) ((Map.Entry) gx9Var.next()).getValue());
                     if (this.i) {
                         break;
                     }
@@ -73,38 +73,38 @@ public class cn7 {
         this.h = false;
     }
 
-    public final void d(l66 l66Var, jv7 jv7Var) {
+    public final void d(k66 k66Var, kv7 kv7Var) {
         Object obj;
         a("observe");
-        if (l66Var.m().b != c66.a) {
-            xc6 xc6Var = new xc6(this, l66Var, jv7Var);
-            hx9 hx9Var = this.b;
-            ex9 h = hx9Var.h(jv7Var);
+        if (k66Var.m().b != b66.a) {
+            wc6 wc6Var = new wc6(this, k66Var, kv7Var);
+            ix9 ix9Var = this.b;
+            fx9 h = ix9Var.h(kv7Var);
             if (h != null) {
                 obj = h.b;
             } else {
-                ex9 ex9Var = new ex9(jv7Var, xc6Var);
-                hx9Var.d++;
-                ex9 ex9Var2 = hx9Var.b;
-                if (ex9Var2 == null) {
-                    hx9Var.a = ex9Var;
-                    hx9Var.b = ex9Var;
+                fx9 fx9Var = new fx9(kv7Var, wc6Var);
+                ix9Var.d++;
+                fx9 fx9Var2 = ix9Var.b;
+                if (fx9Var2 == null) {
+                    ix9Var.a = fx9Var;
+                    ix9Var.b = fx9Var;
                 } else {
-                    ex9Var2.c = ex9Var;
-                    ex9Var.d = ex9Var2;
-                    hx9Var.b = ex9Var;
+                    fx9Var2.c = fx9Var;
+                    fx9Var.d = fx9Var2;
+                    ix9Var.b = fx9Var;
                 }
                 obj = null;
             }
-            yc6 yc6Var = (yc6) obj;
-            if (yc6Var != null) {
-                if (yc6Var.d(l66Var)) {
+            xc6 xc6Var = (xc6) obj;
+            if (xc6Var != null) {
+                if (xc6Var.d(k66Var)) {
                     return;
                 }
-                ue6.j("Cannot add the same observer with different lifecycles");
+                te6.i("Cannot add the same observer with different lifecycles");
                 return;
             }
-            l66Var.m().a(xc6Var);
+            k66Var.m().a(wc6Var);
         }
     }
 
@@ -124,14 +124,14 @@ public class cn7 {
         wr.a().b(this.j);
     }
 
-    public void h(jv7 jv7Var) {
+    public void h(kv7 kv7Var) {
         a("removeObserver");
-        yc6 yc6Var = (yc6) this.b.i(jv7Var);
-        if (yc6Var == null) {
+        xc6 xc6Var = (xc6) this.b.i(kv7Var);
+        if (xc6Var == null) {
             return;
         }
-        yc6Var.c();
-        yc6Var.a(false);
+        xc6Var.c();
+        xc6Var.a(false);
     }
 
     public final void i(Object obj) {

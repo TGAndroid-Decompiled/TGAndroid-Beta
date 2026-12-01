@@ -1,8 +1,4 @@
 package defpackage;
-
-import android.os.Bundle;
 public interface a35 {
-    void onConnected(Bundle bundle);
-
-    void onConnectionSuspended(int i);
+    void onConnectionFailed(zt2 zt2Var);
 }

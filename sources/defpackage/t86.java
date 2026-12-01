@@ -1,28 +1,29 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Canvas;
-public final class t86 extends u1 {
-    public final byte b = 1;
+import android.view.MotionEvent;
+import android.widget.EditText;
+public final class t86 extends EditText {
+    public final byte a;
 
-    public t86(Context context) {
-        super(context, (byte) 9);
+    public t86(Context context, byte b) {
+        super(context);
+        this.a = b;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        switch (this.b) {
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        switch (this.a) {
             case 0:
-                super.dispatchDraw(canvas);
-                return;
+                if (motionEvent.getAction() == 1) {
+                    setCursorVisible(true);
+                }
+                return super.onTouchEvent(motionEvent);
             default:
-                super.dispatchDraw(canvas);
-                invalidate();
-                return;
+                if (motionEvent.getAction() == 1) {
+                    setCursorVisible(true);
+                }
+                return super.onTouchEvent(motionEvent);
         }
-    }
-
-    public t86(z86 z86Var, Context context) {
-        super(context, (byte) 9);
     }
 }

@@ -1,32 +1,20 @@
 package defpackage;
 
-import android.view.Surface;
-public final class cv9 implements kw9 {
-    public final dv9 a;
-    public final kw9 b;
+import java.util.ArrayList;
+public final class cv9 implements gw9 {
+    public final ev9 a;
 
-    public cv9(dv9 dv9Var, kw9 kw9Var) {
-        this.a = dv9Var;
-        this.b = kw9Var;
+    public cv9(ev9 ev9Var) {
+        this.a = ev9Var;
     }
 
     @Override
-    public final void a(int i, int i2) {
-        if (this.a.W != i || this.a.X != i2) {
-            this.a.W = i;
-            this.a.X = i2;
-            gl.d3(new ba9(this, (byte) 24));
-        }
-        this.b.a(i, i2);
+    public final void onRejoinRequested() {
+        gl.d3(new v89(this, (byte) 25));
     }
 
     @Override
-    public final boolean b() {
-        return this.b.b();
-    }
-
-    @Override
-    public final Surface getSurface() {
-        return this.b.getSurface();
+    public final void onStreamChannels(ArrayList arrayList) {
+        gl.d3(new ko9(this, arrayList, (byte) 15));
     }
 }

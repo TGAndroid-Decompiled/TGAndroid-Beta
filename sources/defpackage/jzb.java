@@ -1,43 +1,42 @@
 package defpackage;
-public enum jzb extends v1c {
-    public jzb() {
-        super("RCDATAEndTagName", 12);
-    }
 
-    public static void e(fzb fzbVar, wk1 wk1Var) {
-        fzbVar.h("</".concat(fzbVar.h.toString()));
-        wk1Var.q();
-        fzbVar.c = v1c.c;
+import java.util.Locale;
+public enum jzb extends x1c {
+    public jzb() {
+        super("RcdataLessthanSign", 10);
     }
 
     @Override
-    public final void c(fzb fzbVar, wk1 wk1Var) {
-        if (wk1Var.o()) {
-            String e = wk1Var.e();
-            fzbVar.i.y(e);
-            fzbVar.h.append(e);
+    public final void c(hzb hzbVar, wk1 wk1Var) {
+        String str;
+        if (wk1Var.m('/')) {
+            hzbVar.e();
+            hzbVar.a(x1c.w);
             return;
         }
-        char d = wk1Var.d();
-        if (d != '\t' && d != '\n' && d != '\f' && d != '\r' && d != ' ') {
-            if (d != '/') {
-                if (d != '>') {
-                    e(fzbVar, wk1Var);
-                } else if (fzbVar.n()) {
-                    fzbVar.k();
-                    fzbVar.c = v1c.a;
+        if (wk1Var.o() && hzbVar.o != null) {
+            String str2 = "</" + hzbVar.o;
+            Locale locale = Locale.ENGLISH;
+            String lowerCase = str2.toLowerCase(locale);
+            String upperCase = str2.toUpperCase(locale);
+            if (wk1Var.p(lowerCase) <= -1 && wk1Var.p(upperCase) <= -1) {
+                czb d = hzbVar.d(false);
+                String str3 = hzbVar.o;
+                d.e = str3;
+                if (str3 != null) {
+                    str = str3.toLowerCase(locale);
                 } else {
-                    e(fzbVar, wk1Var);
+                    str = "";
                 }
-            } else if (fzbVar.n()) {
-                fzbVar.c = v1c.f0;
-            } else {
-                e(fzbVar, wk1Var);
+                d.f = str;
+                hzbVar.i = d;
+                hzbVar.k();
+                wk1Var.q();
+                hzbVar.c = x1c.a;
+                return;
             }
-        } else if (fzbVar.n()) {
-            fzbVar.c = v1c.X;
-        } else {
-            e(fzbVar, wk1Var);
         }
+        hzbVar.h("<");
+        hzbVar.c = x1c.c;
     }
 }

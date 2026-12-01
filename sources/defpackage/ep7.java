@@ -53,13 +53,13 @@ public final class ep7 extends yx0 implements AdapterView.OnItemSelectedListener
     public int S1;
     public boolean T1;
     public final LinearLayout h1;
-    public final qy7 i1;
-    public final qy7 j1;
+    public final ry7 i1;
+    public final ry7 j1;
     public final FrameLayout k1;
     public final View l1;
     public final o51 m1;
-    public final qy7 n1;
-    public final ry7 o1;
+    public final ry7 n1;
+    public final sy7 o1;
     public final t96 p1;
     public final ArrayList q1;
     public final HashMap r1;
@@ -90,7 +90,7 @@ public final class ep7 extends yx0 implements AdapterView.OnItemSelectedListener
             }
             bufferedReader.close();
         } catch (Exception e) {
-            ae4.g(e, true);
+            zd4.g(e, true);
         }
         if (!str.startsWith("+")) {
             if (user != null && !TextUtils.isEmpty(user.phone)) {
@@ -98,7 +98,7 @@ public final class ep7 extends yx0 implements AdapterView.OnItemSelectedListener
                 for (int i = 4; i >= 1; i--) {
                     String substring = str2.substring(0, i);
                     if (((String) hashMap.get(substring)) != null) {
-                        return sw6.o("+", substring, str);
+                        return rw6.o("+", substring, str);
                     }
                 }
             } else {
@@ -136,7 +136,7 @@ public final class ep7 extends yx0 implements AdapterView.OnItemSelectedListener
         this.x1 = str;
         this.y1 = z;
         if (!TextUtils.isEmpty(str)) {
-            TLRPC.User f = bgc.h(this.a).f();
+            TLRPC.User f = dgc.h(this.a).f();
             if (this.x1.startsWith("+")) {
                 this.D1.setText(this.x1.substring(1));
             } else if (!this.y1 && f != null && !TextUtils.isEmpty(f.phone)) {
@@ -186,7 +186,7 @@ public final class ep7 extends yx0 implements AdapterView.OnItemSelectedListener
         }
         ViewPropertyAnimator translationY = animate.translationY(f);
         q53 q53Var = q53.h;
-        yo8.t(translationY, q53Var, 420L);
+        zo8.t(translationY, q53Var, 420L);
         ViewPropertyAnimator animate2 = this.k1.animate();
         if (z) {
             f2 = -gl.M(10.665f);
@@ -378,30 +378,30 @@ public final class ep7 extends yx0 implements AdapterView.OnItemSelectedListener
         t96 t96Var = this.p1;
         ImageView imageView = this.G1;
         if (isEmpty) {
-            yo8.t(imageView.animate().scaleX(0.5f).scaleY(0.5f).alpha(0.0f), q53.h, 420L);
+            zo8.t(imageView.animate().scaleX(0.5f).scaleY(0.5f).alpha(0.0f), q53.h, 420L);
             t96Var.setText("");
             D0(true);
             return;
         }
-        yo8.t(imageView.animate().scaleX(1.0f).scaleY(1.0f).alpha(1.0f), q53.h, 420L);
-        imageView.setImageDrawable(new fj2(gl.M(30.0f), gl.M(3.0f), ctb.v0(ctb.m5, this.H0)));
+        zo8.t(imageView.animate().scaleX(1.0f).scaleY(1.0f).alpha(1.0f), q53.h, 420L);
+        imageView.setImageDrawable(new fj2(gl.M(30.0f), gl.M(3.0f), etb.v0(etb.m5, this.H0)));
         t96Var.setText("");
         D0(true);
-        a65 a65Var = new a65(this, str, (byte) 11);
-        TLRPC.TL_contact tL_contact = (TLRPC.TL_contact) pw2.r(this.a).l0.get(ob8.h(str, false));
+        z55 z55Var = new z55(this, str, (byte) 11);
+        TLRPC.TL_contact tL_contact = (TLRPC.TL_contact) pw2.r(this.a).l0.get(pb8.h(str, false));
         if (tL_contact != null) {
             TLRPC.User X1 = fg7.s1(this.a).X1(Long.valueOf(tL_contact.user_id));
             if (X1 != null) {
-                a65Var.a(X1);
+                z55Var.a(X1);
                 return;
             } else {
-                vi7.a0(this.a).a.c(new zg7(this, tL_contact, a65Var, (byte) 7));
+                vi7.a0(this.a).a.c(new ah7(this, tL_contact, z55Var, (byte) 8));
                 return;
             }
         }
         TLRPC.TL_contacts_resolvePhone tL_contacts_resolvePhone = new TLRPC.TL_contacts_resolvePhone();
-        tL_contacts_resolvePhone.phone = ob8.h(str, false);
-        this.R1 = ConnectionsManager.getInstance(this.a).sendRequest(tL_contacts_resolvePhone, new bp7(this, a65Var, (byte) 0));
+        tL_contacts_resolvePhone.phone = pb8.h(str, false);
+        this.R1 = ConnectionsManager.getInstance(this.a).sendRequest(tL_contacts_resolvePhone, new bp7(this, z55Var, (byte) 0));
     }
 
     public final void G0() {
@@ -444,16 +444,16 @@ public final class ep7 extends yx0 implements AdapterView.OnItemSelectedListener
     @Override
     public final ArrayList P() {
         ArrayList arrayList = new ArrayList();
-        int i = ctb.G6;
-        arrayList.add(new cub(this.i1, 4, (Class[]) null, (Paint) null, (Drawable[]) null, (bub) null, i));
-        arrayList.add(new cub(this.j1, 4, (Class[]) null, (Paint) null, (Drawable[]) null, (bub) null, i));
-        int i2 = ctb.k6;
-        arrayList.add(new cub(this.D1, 32, (Class[]) null, (Paint) null, (Drawable[]) null, (bub) null, i2));
-        int i3 = ctb.l6;
-        arrayList.add(new cub(this.D1, 65568, (Class[]) null, (Paint) null, (Drawable[]) null, (bub) null, i3));
-        arrayList.add(new cub(this.F1, 8388608, (Class[]) null, (Paint) null, (Drawable[]) null, (bub) null, ctb.H6));
-        arrayList.add(new cub(this.F1, 32, (Class[]) null, (Paint) null, (Drawable[]) null, (bub) null, i2));
-        arrayList.add(new cub(this.F1, 65568, (Class[]) null, (Paint) null, (Drawable[]) null, (bub) null, i3));
+        int i = etb.G6;
+        arrayList.add(new eub(this.i1, 4, (Class[]) null, (Paint) null, (Drawable[]) null, (dub) null, i));
+        arrayList.add(new eub(this.j1, 4, (Class[]) null, (Paint) null, (Drawable[]) null, (dub) null, i));
+        int i2 = etb.k6;
+        arrayList.add(new eub(this.D1, 32, (Class[]) null, (Paint) null, (Drawable[]) null, (dub) null, i2));
+        int i3 = etb.l6;
+        arrayList.add(new eub(this.D1, 65568, (Class[]) null, (Paint) null, (Drawable[]) null, (dub) null, i3));
+        arrayList.add(new eub(this.F1, 8388608, (Class[]) null, (Paint) null, (Drawable[]) null, (dub) null, etb.H6));
+        arrayList.add(new eub(this.F1, 32, (Class[]) null, (Paint) null, (Drawable[]) null, (dub) null, i2));
+        arrayList.add(new eub(this.F1, 65568, (Class[]) null, (Paint) null, (Drawable[]) null, (dub) null, i3));
         return arrayList;
     }
 
@@ -471,23 +471,23 @@ public final class ep7 extends yx0 implements AdapterView.OnItemSelectedListener
             RadialProgressView radialProgressView = this.N1;
             e eVar = this.B1;
             if (radialProgressView != null && eVar != null) {
-                radialProgressView.setProgressColor(eVar.getThemedColor(ctb.Ji));
+                radialProgressView.setProgressColor(eVar.getThemedColor(etb.Ji));
             }
             FrameLayout frameLayout = this.O1;
-            if (frameLayout != null && eVar != null && ((themedColor = eVar.getThemedColor(ctb.Fi)) != this.S1 || this.T1 != ctb.I.o())) {
-                this.T1 = ctb.I.o();
+            if (frameLayout != null && eVar != null && ((themedColor = eVar.getThemedColor(etb.Fi)) != this.S1 || this.T1 != etb.I.o())) {
+                this.T1 = etb.I.o();
                 this.S1 = themedColor;
-                ctb.F1(frameLayout.getBackground(), themedColor, false);
-                ctb.F1(frameLayout.getBackground(), usb.b(themedColor), true);
+                etb.F1(frameLayout.getBackground(), themedColor, false);
+                etb.F1(frameLayout.getBackground(), wsb.b(themedColor), true);
                 frameLayout.invalidate();
             }
             ImageView imageView = this.G1;
             if (imageView != null && (imageView.getDrawable() instanceof fj2)) {
-                ((fj2) imageView.getDrawable()).b(ctb.v0(ctb.m5, this.H0));
+                ((fj2) imageView.getDrawable()).b(etb.v0(etb.m5, this.H0));
                 imageView.invalidate();
             }
         } catch (Exception e) {
-            ae4.g(e, true);
+            zd4.g(e, true);
         }
     }
 
@@ -512,10 +512,10 @@ public final class ep7 extends yx0 implements AdapterView.OnItemSelectedListener
 
     @Override
     public final void y(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(ctb.E7));
-        hashSet.add(Integer.valueOf(ctb.D7));
-        hashSet.add(Integer.valueOf(ctb.l6));
-        hashSet.add(Integer.valueOf(ctb.H6));
+        hashSet.add(Integer.valueOf(etb.E7));
+        hashSet.add(Integer.valueOf(etb.D7));
+        hashSet.add(Integer.valueOf(etb.l6));
+        hashSet.add(Integer.valueOf(etb.H6));
     }
 
     public final void y0() {
@@ -526,9 +526,9 @@ public final class ep7 extends yx0 implements AdapterView.OnItemSelectedListener
         String str2 = "+" + this.D1.getText().toString() + this.F1.getText().toString();
         String obj = this.i1.getEditText().getText().toString();
         String obj2 = this.j1.getEditText().getText().toString();
-        qy7 qy7Var = this.n1;
-        if (qy7Var.getVisibility() == 0) {
-            str = qy7Var.getEditText().getText().toString();
+        ry7 ry7Var = this.n1;
+        if (ry7Var.getVisibility() == 0) {
+            str = ry7Var.getEditText().getText().toString();
         } else {
             str = "";
         }
@@ -544,7 +544,7 @@ public final class ep7 extends yx0 implements AdapterView.OnItemSelectedListener
             tL_textWithEntities.text = str;
         }
         tL_contacts_importContacts.contacts.add(tL_inputPhoneContact);
-        ConnectionsManager.getInstance(this.a).bindRequestToGuid(ConnectionsManager.getInstance(this.a).sendRequest(tL_contacts_importContacts, new l95(this, tL_inputPhoneContact, tL_contacts_importContacts, (byte) 23), 2), this.C1);
+        ConnectionsManager.getInstance(this.a).bindRequestToGuid(ConnectionsManager.getInstance(this.a).sendRequest(tL_contacts_importContacts, new k95(this, tL_inputPhoneContact, tL_contacts_importContacts, (byte) 23), 2), this.C1);
         if (this.H1.a.q) {
             Context context = getContext();
             ArrayList<ContentProviderOperation> arrayList = new ArrayList<>();

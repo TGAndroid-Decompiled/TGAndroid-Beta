@@ -1,57 +1,21 @@
 package defpackage;
 
-import android.content.Context;
-import android.content.res.TypedArray;
-import android.graphics.drawable.Drawable;
-import android.view.LayoutInflater;
-import android.view.View;
-import android.widget.AdapterView;
-import android.widget.ArrayAdapter;
-import android.widget.ImageView;
-import android.widget.ProgressBar;
-import java.util.ArrayList;
-public final class rx6 extends ArrayAdapter implements AdapterView.OnItemClickListener {
-    public final LayoutInflater a;
-    public final Drawable b;
-    public final Drawable c;
-    public final Drawable d;
-    public final Drawable e;
+import java.util.Comparator;
+public final class rx6 implements Comparator {
+    public static final rx6 b = new rx6((byte) 0);
+    public static final rx6 c = new rx6((byte) 1);
+    public static final rx6 d = new rx6((byte) 2);
+    public static final rx6 e = new rx6((byte) 3);
+    public static final rx6 f = new rx6((byte) 12);
+    public static final rx6 h = new rx6((byte) 13);
+    public final byte a;
 
-    public rx6(Context context, ArrayList arrayList) {
-        super(context, 0, arrayList);
-        this.a = LayoutInflater.from(context);
-        TypedArray obtainStyledAttributes = getContext().obtainStyledAttributes(new int[]{2130968868, 2130968877, 2130968874, 2130968873});
-        this.b = vwd.a(context, obtainStyledAttributes.getResourceId(0, 0));
-        this.c = vwd.a(context, obtainStyledAttributes.getResourceId(1, 0));
-        this.d = vwd.a(context, obtainStyledAttributes.getResourceId(2, 0));
-        this.e = vwd.a(context, obtainStyledAttributes.getResourceId(3, 0));
-        obtainStyledAttributes.recycle();
+    public rx6(byte b2) {
+        this.a = b2;
     }
 
     @Override
-    public final boolean areAllItemsEnabled() {
-        return false;
-    }
-
-    @Override
-    public final android.view.View getView(int r7, android.view.View r8, android.view.ViewGroup r9) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.rx6.getView(int, android.view.View, android.view.ViewGroup):android.view.View");
-    }
-
-    @Override
-    public final boolean isEnabled(int i) {
-        return ((nz6) getItem(i)).g;
-    }
-
-    @Override
-    public final void onItemClick(AdapterView adapterView, View view, int i, long j) {
-        nz6 nz6Var = (nz6) getItem(i);
-        ImageView imageView = (ImageView) view.findViewById(2131296543);
-        ProgressBar progressBar = (ProgressBar) view.findViewById(2131296545);
-        if (imageView != null && progressBar != null) {
-            imageView.setVisibility(8);
-            progressBar.setVisibility(0);
-        }
-        nz6Var.l();
+    public final int compare(java.lang.Object r6, java.lang.Object r7) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.rx6.compare(java.lang.Object, java.lang.Object):int");
     }
 }

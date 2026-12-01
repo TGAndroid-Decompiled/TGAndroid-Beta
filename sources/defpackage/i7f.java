@@ -1,37 +1,26 @@
 package defpackage;
 
-import java.util.Map;
-public abstract class i7f {
-    public static tbc a(tbc tbcVar, String[] strArr, Map map) {
+import android.content.Context;
+import java.util.ArrayList;
+public final class i7f implements y7f {
+    public final ArrayList a;
+
+    public i7f(Context context, q6f q6fVar) {
+        ArrayList arrayList = new ArrayList();
+        this.a = arrayList;
+        q6fVar.getClass();
+        arrayList.add(new c9f(context, q6fVar));
+    }
+
+    @Override
+    public final void a(px pxVar) {
+        ArrayList arrayList = this.a;
+        int size = arrayList.size();
         int i = 0;
-        if (tbcVar == null) {
-            if (strArr == null) {
-                return null;
-            }
-            if (strArr.length == 1) {
-                return (tbc) map.get(strArr[0]);
-            }
-            if (strArr.length > 1) {
-                tbc tbcVar2 = new tbc();
-                int length = strArr.length;
-                while (i < length) {
-                    tbcVar2.a((tbc) map.get(strArr[i]));
-                    i++;
-                }
-                return tbcVar2;
-            }
-        } else if (strArr != null) {
-            if (strArr.length == 1) {
-                tbcVar.a((tbc) map.get(strArr[0]));
-                return tbcVar;
-            } else if (strArr.length > 1) {
-                int length2 = strArr.length;
-                while (i < length2) {
-                    tbcVar.a((tbc) map.get(strArr[i]));
-                    i++;
-                }
-            }
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            ((y7f) obj).a(pxVar);
         }
-        return tbcVar;
     }
 }

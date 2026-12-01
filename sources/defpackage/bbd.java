@@ -1,36 +1,16 @@
 package defpackage;
 
-import com.google.android.gms.tasks.TaskCompletionSource;
-public abstract class bbd implements Runnable {
-    private final TaskCompletionSource a;
+import android.os.IBinder;
+import android.os.IInterface;
+public final class bbd implements fbd, IInterface {
+    public final IBinder a;
 
-    public bbd() {
-        this.a = null;
-    }
-
-    public void a(Exception exc) {
-        TaskCompletionSource taskCompletionSource = this.a;
-        if (taskCompletionSource != null) {
-            taskCompletionSource.trySetException(exc);
-        }
-    }
-
-    public abstract void b();
-
-    public final TaskCompletionSource c() {
-        return this.a;
+    public bbd(IBinder iBinder) {
+        this.a = iBinder;
     }
 
     @Override
-    public final void run() {
-        try {
-            b();
-        } catch (Exception e) {
-            a(e);
-        }
-    }
-
-    public bbd(TaskCompletionSource taskCompletionSource) {
-        this.a = taskCompletionSource;
+    public final IBinder asBinder() {
+        return this.a;
     }
 }

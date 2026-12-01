@@ -21,14 +21,14 @@ public final class cj0 implements Runnable {
         switch (b) {
             case 0:
                 xj0 xj0Var = mj0Var.m0;
-                vyd vydVar = xj0Var.c;
-                vyd vydVar2 = vydVar;
-                if (vydVar == null) {
+                wyd wydVar = xj0Var.c;
+                wyd wydVar2 = wydVar;
+                if (wydVar == null) {
                     ?? obj = new Object();
                     xj0Var.c = obj;
-                    vydVar2 = obj;
+                    wydVar2 = obj;
                 }
-                vydVar2.a(i, charSequence);
+                wydVar2.a(i, charSequence);
                 return;
             default:
                 mj0Var.U(i, charSequence);

@@ -8,8 +8,8 @@ public final class uk7 {
     public final float[] c = {1.0f, 1.0f, 0.0f, 0.0f};
 
     public uk7(int i) {
-        mo3.c();
-        this.a = mo3.b(gl.w2(null, i));
+        lo3.c();
+        this.a = lo3.b(gl.w2(null, i));
     }
 
     public final void a(float[] fArr) {

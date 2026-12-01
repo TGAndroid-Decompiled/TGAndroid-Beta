@@ -3,7 +3,7 @@ package defpackage;
 import android.view.MotionEvent;
 import android.view.View;
 import org.telegram.messenger.a;
-public final class f52 implements m7, an5, cn5, ed, yg0 {
+public final class f52 implements m7, zm5, bn5, ed, yg0 {
     public final p52 a;
 
     public f52(p52 p52Var) {
@@ -11,7 +11,7 @@ public final class f52 implements m7, an5, cn5, ed, yg0 {
     }
 
     @Override
-    public final boolean a(MotionEvent motionEvent, q35 q35Var) {
+    public final boolean a(MotionEvent motionEvent, p35 p35Var) {
         MotionEvent motionEvent2;
         p52 p52Var = this.a;
         if (p52Var.b0 != 0.0f) {
@@ -21,7 +21,7 @@ public final class f52 implements m7, an5, cn5, ed, yg0 {
         } else {
             motionEvent2 = null;
         }
-        boolean booleanValue = q35Var.a(motionEvent).booleanValue();
+        boolean booleanValue = p35Var.a(motionEvent).booleanValue();
         if (motionEvent2 != null) {
             motionEvent2.recycle();
         }
@@ -38,7 +38,7 @@ public final class f52 implements m7, an5, cn5, ed, yg0 {
     @Override
     public final void c(int i) {
         View childAt;
-        yc9 U;
+        zc9 U;
         int M;
         p52 p52Var = this.a;
         eu euVar = p52Var.g0;
@@ -58,8 +58,8 @@ public final class f52 implements m7, an5, cn5, ed, yg0 {
                 }
                 int top = childAt.getTop();
                 if (top < (-M)) {
-                    m16 d = p52Var.V.d();
-                    p52Var.a0 = ((q9f) a.j()).newCameraUpdateLatLngZoom((bn5) d.b, d.c);
+                    l16 d = p52Var.V.d();
+                    p52Var.a0 = ((r9f) a.j()).newCameraUpdateLatLngZoom((an5) d.b, d.c);
                     euVar.A0(0, top + M, null);
                 }
             }
@@ -67,15 +67,15 @@ public final class f52 implements m7, an5, cn5, ed, yg0 {
     }
 
     @Override
-    public final void m(int i) {
-        n35 n35Var = this.a.V;
-        if (n35Var != null) {
+    public final void k(int i) {
+        m35 m35Var = this.a.V;
+        if (m35Var != null) {
             if (i == 2) {
-                n35Var.j(0);
+                m35Var.j(0);
             } else if (i == 3) {
-                n35Var.j(1);
+                m35Var.j(1);
             } else if (i == 4) {
-                n35Var.j(2);
+                m35Var.j(2);
             }
         }
     }

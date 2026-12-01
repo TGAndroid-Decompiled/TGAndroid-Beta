@@ -28,22 +28,22 @@ public final class b30 implements DialogInterface.OnClickListener {
         Object obj = this.b;
         switch (b) {
             case 0:
-                du9 du9Var = (du9) obj;
-                du9Var.getClass();
-                s54 s54Var = knd.c;
+                eu9 eu9Var = (eu9) obj;
+                eu9Var.getClass();
+                r54 r54Var = lnd.c;
                 if (i == 0) {
                     o30Var = o30.a;
                 } else {
                     o30Var = o30.b;
                 }
-                s54Var.b(o30Var);
-                ((c30) du9Var.c).g(2);
+                r54Var.b(o30Var);
+                ((c30) eu9Var.c).g(2);
                 return;
             case 1:
                 yk3 yk3Var = (yk3) obj;
                 if (i == 0) {
                     vi7 messagesStorage = yk3Var.getMessagesStorage();
-                    messagesStorage.a.c(new ng7(messagesStorage, 1, (byte) 2));
+                    messagesStorage.a.c(new kg7(messagesStorage, 1, (byte) 3));
                     return;
                 } else if (i != 1 || yk3Var.f0 == null) {
                     return;
@@ -53,10 +53,10 @@ public final class b30 implements DialogInterface.OnClickListener {
                         if (i2 < xk3VarArr.length) {
                             xk3 xk3Var = xk3VarArr[i2];
                             if (xk3Var.s == 0 && xk3Var.getVisibility() == 0) {
-                                tg3 m3 = yk3.m3(yk3Var.f0[i2]);
+                                tg3 n3 = yk3.n3(yk3Var.f0[i2]);
                                 uk3 uk3Var = yk3Var.f0[i2].a;
                                 int i3 = uk3.C3;
-                                uk3Var.I1(true, m3);
+                                uk3Var.I1(true, n3);
                             }
                             i2++;
                         } else {
@@ -66,11 +66,11 @@ public final class b30 implements DialogInterface.OnClickListener {
                 }
                 break;
             case 2:
-                xk6 xk6Var = (xk6) obj;
+                wk6 wk6Var = (wk6) obj;
                 if (i == 0) {
                     r11.a = !r11.a;
                     a.b.getSharedPreferences("systemConfig", 0).edit().putBoolean("logsEnabled", r11.a).commit();
-                    p31 b0 = p31.b0(xk6Var.h0);
+                    p31 b0 = p31.b0(wk6Var.h0);
                     if (r11.a) {
                         str = "Logs enabled.";
                     } else {
@@ -78,28 +78,28 @@ public final class b30 implements DialogInterface.OnClickListener {
                     }
                     b0.Q(2131623982, 36, str).j();
                     if (r11.a) {
-                        yo8.q(a.s, new StringBuilder("app start time = "));
+                        zo8.q(a.s, new StringBuilder("app start time = "));
                         try {
-                            ae4.b("buildVersion = " + a.b.getPackageManager().getPackageInfo(a.b.getPackageName(), 0).versionCode);
+                            zd4.b("buildVersion = " + a.b.getPackageManager().getPackageInfo(a.b.getPackageName(), 0).versionCode);
                             return;
                         } catch (Exception e) {
-                            ae4.g(e, true);
+                            zd4.g(e, true);
                             return;
                         }
                     }
                     return;
                 }
-                ProfileActivity.l3(xk6Var.h0.getParentActivity(), false);
+                ProfileActivity.m3(wk6Var.h0.getParentActivity(), false);
                 return;
             case 3:
-                j58 j58Var = (j58) obj;
+                l58 l58Var = (l58) obj;
                 if (i == 0) {
-                    j58Var.x = "male";
-                    j58Var.Z[4].setText(ve6.M0(2131747227, null));
+                    l58Var.x = "male";
+                    l58Var.Z[4].setText(ue6.M0(2131747225, null));
                     return;
                 } else if (i == 1) {
-                    j58Var.x = "female";
-                    j58Var.Z[4].setText(ve6.M0(2131747288, null));
+                    l58Var.x = "female";
+                    l58Var.Z[4].setText(ue6.M0(2131747286, null));
                     return;
                 } else {
                     return;
@@ -109,7 +109,7 @@ public final class b30 implements DialogInterface.OnClickListener {
                 return;
             default:
                 dn2 dn2Var = (dn2) obj;
-                g1d g1dVar = (g1d) dn2Var.e;
+                h1d h1dVar = (h1d) dn2Var.e;
                 Activity activity = (Activity) dn2Var.c;
                 try {
                     if (i == 0) {
@@ -130,23 +130,23 @@ public final class b30 implements DialogInterface.OnClickListener {
                             activity.startActivityForResult(intent, 10);
                             return;
                         } catch (Exception e2) {
-                            ae4.g(e2, true);
+                            zd4.g(e2, true);
                             return;
                         }
                     } else if (i == 1) {
                         dn2Var.C();
                         return;
                     } else if (i == 2) {
-                        g1dVar.a();
+                        h1dVar.a();
                         return;
                     } else if (i == 3) {
-                        g1dVar.b(null, null, false);
+                        h1dVar.b(null, null, false);
                         return;
                     } else {
                         return;
                     }
                 } catch (Exception e3) {
-                    ae4.g(e3, true);
+                    zd4.g(e3, true);
                     return;
                 }
         }

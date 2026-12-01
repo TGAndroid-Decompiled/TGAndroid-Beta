@@ -12,7 +12,7 @@ public final class y23 extends h23 {
             } catch (Exception unused) {
             }
         }
-        ue6.j("registrationResponseJson must not be empty, and must be a valid JSON");
+        te6.i("registrationResponseJson must not be empty, and must be a valid JSON");
         throw null;
     }
 }

@@ -1,27 +1,35 @@
 package defpackage;
-public enum o1c extends v1c {
+public enum o1c extends x1c {
     public o1c() {
-        super("AfterDoctypeSystemIdentifier", 64);
+        super("DoctypeSystemIdentifier_doubleQuoted", 62);
     }
 
     @Override
-    public final void c(fzb fzbVar, wk1 wk1Var) {
+    public final void c(hzb hzbVar, wk1 wk1Var) {
+        yyb yybVar = hzbVar.m;
         char d = wk1Var.d();
-        if (d != '\t' && d != '\n' && d != '\f' && d != '\r' && d != ' ') {
-            qzb qzbVar = v1c.a;
-            if (d != '>') {
-                if (d != 65535) {
-                    fzbVar.m(this);
-                    fzbVar.c = v1c.D0;
+        if (d != 0) {
+            if (d != '\"') {
+                szb szbVar = x1c.a;
+                if (d != '>') {
+                    if (d != 65535) {
+                        yybVar.g.append(d);
+                        return;
+                    }
+                    hzbVar.l(this);
+                    hzbVar.j();
+                    hzbVar.c = szbVar;
                     return;
                 }
-                fzbVar.l(this);
-                fzbVar.j();
-                fzbVar.c = qzbVar;
+                hzbVar.m(this);
+                hzbVar.j();
+                hzbVar.c = szbVar;
                 return;
             }
-            fzbVar.j();
-            fzbVar.c = qzbVar;
+            hzbVar.c = x1c.C0;
+            return;
         }
+        hzbVar.m(this);
+        yybVar.g.append((char) 65533);
     }
 }

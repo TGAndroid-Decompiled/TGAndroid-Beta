@@ -1,39 +1,94 @@
 package defpackage;
-public final class z9d implements dad {
-    public static final Object c = new Object();
-    public volatile aad a;
-    public volatile Object b;
 
-    public static z9d b(aad aadVar) {
-        if (aadVar instanceof z9d) {
-            return (z9d) aadVar;
-        }
-        ?? obj = new Object();
-        obj.b = c;
-        obj.a = aadVar;
-        return obj;
+import java.util.Iterator;
+import java.util.Set;
+public final class z9d extends u9d implements Set, j$.util.Set {
+    public static final Object[] w;
+    public static final z9d x;
+    public transient y9d n;
+    public final transient Object[] r;
+    public final transient Object[] s;
+
+    static {
+        Object[] objArr = new Object[0];
+        w = objArr;
+        x = new z9d(objArr, objArr);
+    }
+
+    public z9d(Object[] objArr, Object[] objArr2) {
+        super((byte) 0);
+        this.r = objArr;
+        this.s = objArr2;
     }
 
     @Override
-    public final Object a() {
-        Object obj;
-        Object obj2 = this.b;
-        Object obj3 = c;
-        if (obj2 == obj3) {
-            synchronized (this) {
-                obj = this.b;
-                if (obj == obj3) {
-                    obj = this.a.a();
-                    Object obj4 = this.b;
-                    if (obj4 != obj3 && obj4 != obj) {
-                        throw new IllegalStateException("Scoped provider was invoked recursively returning different results: " + obj4 + " & " + obj + ". This is likely due to a circular dependency.");
-                    }
-                    this.b = obj;
-                    this.a = null;
-                }
-            }
-            return obj;
+    public final boolean contains(Object obj) {
+        if (obj != null) {
+            int length = this.s.length;
+            return false;
         }
-        return obj2;
+        return false;
+    }
+
+    @Override
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if (obj instanceof Set) {
+            Set set = (Set) obj;
+            try {
+                if (set.size() == 0) {
+                    if (containsAll(set)) {
+                        return true;
+                    }
+                    return false;
+                }
+            } catch (ClassCastException | NullPointerException unused) {
+            }
+        }
+        return false;
+    }
+
+    @Override
+    public final int h(Object[] objArr) {
+        System.arraycopy(this.r, 0, objArr, 0, 0);
+        return 0;
+    }
+
+    @Override
+    public final int hashCode() {
+        return 0;
+    }
+
+    @Override
+    public final int i() {
+        return 0;
+    }
+
+    @Override
+    public final Iterator iterator() {
+        y9d y9dVar = this.n;
+        if (y9dVar == null) {
+            v9d v9dVar = x9d.n;
+            y9dVar = y9d.s;
+            this.n = y9dVar;
+        }
+        return y9dVar.listIterator(0);
+    }
+
+    @Override
+    public final int j() {
+        return 0;
+    }
+
+    @Override
+    public final Object[] k() {
+        return this.r;
+    }
+
+    @Override
+    public final int size() {
+        return 0;
     }
 }

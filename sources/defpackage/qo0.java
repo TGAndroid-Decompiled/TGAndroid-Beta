@@ -10,7 +10,7 @@ public final class qo0 extends View {
 
     public qo0(Activity activity) {
         super(activity);
-        this.b = new fj2(gl.M(30.0f), gl.M(3.0f), ctb.w0(null, ctb.m5, false));
+        this.b = new fj2(gl.M(30.0f), gl.M(3.0f), etb.w0(null, etb.m5, false));
     }
 
     @Override
@@ -20,7 +20,7 @@ public final class qo0 extends View {
         switch (b) {
             case 0:
                 fj2Var.setBounds(0, 0, getWidth(), getHeight());
-                fj2Var.b(ctb.w0(null, ctb.m5, false));
+                fj2Var.b(etb.w0(null, etb.m5, false));
                 fj2Var.setAlpha(255);
                 fj2Var.draw(canvas);
                 invalidate();

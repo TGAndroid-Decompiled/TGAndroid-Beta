@@ -11,7 +11,7 @@ public abstract class dk4 {
             }
             return fingerprintManager.hasEnrolledFingerprints();
         } catch (Exception e) {
-            ae4.g(e, true);
+            zd4.g(e, true);
             return false;
         }
     }
@@ -24,7 +24,7 @@ public abstract class dk4 {
             }
             return fingerprintManager.isHardwareDetected();
         } catch (Exception e) {
-            ae4.g(e, true);
+            zd4.g(e, true);
             return false;
         }
     }

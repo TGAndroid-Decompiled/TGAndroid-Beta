@@ -10,22 +10,22 @@ import android.widget.ImageView;
 import java.util.HashSet;
 import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.ui.o;
-public final class yu extends HorizontalScrollView implements vsb, cw {
-    public final yl5 a;
+public final class yu extends HorizontalScrollView implements xsb, cw {
+    public final xl5 a;
     public final FrameLayout b;
     public final ImageView c;
     public int d;
 
-    public yu(Activity activity, yl5 yl5Var) {
+    public yu(Activity activity, xl5 xl5Var) {
         super(activity);
-        this.a = yl5Var;
+        this.a = xl5Var;
         FrameLayout frameLayout = new FrameLayout(activity);
         this.b = frameLayout;
-        addView(frameLayout, uxe.c(-2.0f, -2));
+        addView(frameLayout, vxe.c(-2.0f, -2));
         ImageView imageView = new ImageView(activity);
         this.c = imageView;
         imageView.setScaleType(ImageView.ScaleType.FIT_CENTER);
-        frameLayout.addView(imageView, uxe.c(-2.0f, -2));
+        frameLayout.addView(imageView, vxe.c(-2.0f, -2));
         updateColors();
     }
 
@@ -72,20 +72,20 @@ public final class yu extends HorizontalScrollView implements vsb, cw {
     }
 
     public void setBlock(TL_iv.pageBlockMath pageblockmath) {
-        t26 a;
+        s26 a;
         ImageView imageView = this.c;
         imageView.setImageBitmap(null);
-        yl5 yl5Var = this.a;
-        yl5Var.getClass();
+        xl5 xl5Var = this.a;
+        xl5Var.getClass();
         int M = gl.M(18.0f);
-        yl5Var.getClass();
+        xl5Var.getClass();
         imageView.setPadding(M, 0, gl.M(18.0f), 0);
         imageView.setLayoutParams(new FrameLayout.LayoutParams(0, 0));
-        yl5Var.getClass();
+        xl5Var.getClass();
         this.d = gl.M(36.0f);
-        if (pageblockmath != null && (a = t26.a(pageblockmath.source, gl.M(20.0f), false)) != null) {
+        if (pageblockmath != null && (a = s26.a(pageblockmath.source, gl.M(20.0f), false)) != null) {
             imageView.setImageBitmap(a.a);
-            int C = yo8.C(yl5Var, 36.0f, a.b);
+            int C = zo8.C(xl5Var, 36.0f, a.b);
             this.d = C;
             imageView.setLayoutParams(new FrameLayout.LayoutParams(C, a.c));
         }
@@ -94,7 +94,7 @@ public final class yu extends HorizontalScrollView implements vsb, cw {
     @Override
     public final void updateColors() {
         ((o) this.a).getClass();
-        this.c.setColorFilter(new PorterDuffColorFilter(ctb.u0(ctb.G6), PorterDuff.Mode.SRC_IN));
+        this.c.setColorFilter(new PorterDuffColorFilter(etb.u0(etb.G6), PorterDuff.Mode.SRC_IN));
     }
 
     @Override

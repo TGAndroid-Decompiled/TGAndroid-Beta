@@ -29,7 +29,7 @@ public final class sg1 implements Runnable {
     public final Object x;
     public final Object y;
 
-    public sg1(o51 o51Var, TLObject tLObject, int i, long j, yx0 yx0Var, TL_payments.starRefProgram starrefprogram, long j2, boolean z, Context context, ysb ysbVar, TLRPC.User user, TLRPC.TL_error tL_error) {
+    public sg1(o51 o51Var, TLObject tLObject, int i, long j, yx0 yx0Var, TL_payments.starRefProgram starrefprogram, long j2, boolean z, Context context, atb atbVar, TLRPC.User user, TLRPC.TL_error tL_error) {
         this.n = o51Var;
         this.d = tLObject;
         this.b = i;
@@ -39,7 +39,7 @@ public final class sg1 implements Runnable {
         this.h = j2;
         this.e = z;
         this.w = context;
-        this.x = ysbVar;
+        this.x = atbVar;
         this.y = user;
         this.c = tL_error;
     }
@@ -67,7 +67,7 @@ public final class sg1 implements Runnable {
                 yx0 yx0Var = (yx0) obj5;
                 TL_payments.starRefProgram starrefprogram = (TL_payments.starRefProgram) obj4;
                 Context context = (Context) obj3;
-                ysb ysbVar = (ysb) obj2;
+                atb atbVar = (atb) obj2;
                 TLRPC.User user = (TLRPC.User) obj;
                 ((o51) obj6).setLoading(false);
                 if (tLObject instanceof TL_payments.connectedStarRefBots) {
@@ -97,7 +97,7 @@ public final class sg1 implements Runnable {
                     }
                     d.d = z;
                     d.h = false;
-                    nr7.f(i2).k(239, Long.valueOf(d.b));
+                    or7.f(i2).k(239, Long.valueOf(d.b));
                     d.a();
                     yx0Var.dismiss();
                     int i3 = 0;
@@ -124,18 +124,18 @@ public final class sg1 implements Runnable {
                                 if (((TL_payments.starRefProgram) arrayList3.get(i4)).bot_id == j3) {
                                     arrayList3.remove(i4);
                                     e.c--;
-                                    nr7.f(e.a).k(238, Long.valueOf(e.b));
+                                    or7.f(e.a).k(238, Long.valueOf(e.b));
                                 } else {
                                     i4++;
                                 }
                             }
                         }
-                        new p31(bh1.J0(context, i, connectedbotstarref, j2, ysbVar).E, ysbVar).V(Arrays.asList(user), ve6.M0(2131754320, null), ve6.M0(2131754321, null), null).j();
+                        new p31(bh1.K0(context, i, connectedbotstarref, j2, atbVar).E, atbVar).V(Arrays.asList(user), ue6.M0(2131754320, null), ue6.M0(2131754321, null), null).j();
                         return;
                     }
                     return;
                 } else if (tL_error != null) {
-                    yo8.u(yx0Var.E, ysbVar, tL_error, false);
+                    zo8.u(yx0Var.E, atbVar, tL_error, false);
                     return;
                 } else {
                     return;
@@ -158,9 +158,9 @@ public final class sg1 implements Runnable {
                     o42Var.T = false;
                     c42 c42Var = p42Var.a0;
                     if (tL_error != null) {
-                        c42Var.d.setText(ve6.M0(2131745520, null));
+                        c42Var.d.setText(ue6.M0(2131745518, null));
                         c42Var.e.setVisibility(0);
-                        c42Var.e.setText(ve6.M0(2131745527, null));
+                        c42Var.e.setText(ue6.M0(2131745525, null));
                         c42Var.e(false, true);
                         return;
                     }
@@ -184,8 +184,8 @@ public final class sg1 implements Runnable {
                     int size = arrayList4.size();
                     int i7 = 0;
                     while (i7 < size) {
-                        a87 a87Var = (a87) arrayList4.get(i7);
-                        String str2 = a87Var.Y;
+                        z77 z77Var = (z77) arrayList4.get(i7);
+                        String str2 = z77Var.Y;
                         ArrayList arrayList11 = (ArrayList) hashMap.get(str2);
                         ArrayList arrayList12 = arrayList4;
                         if (arrayList11 == null) {
@@ -195,9 +195,9 @@ public final class sg1 implements Runnable {
                         } else {
                             arrayList = arrayList11;
                         }
-                        arrayList.add(a87Var);
-                        arrayList10.add(a87Var);
-                        sparseArray.put(a87Var.e1(), a87Var);
+                        arrayList.add(z77Var);
+                        arrayList10.add(z77Var);
+                        sparseArray.put(z77Var.e1(), z77Var);
                         i7++;
                         arrayList4 = arrayList12;
                     }
@@ -212,17 +212,17 @@ public final class sg1 implements Runnable {
                     o42Var.W = z2;
                     if (arrayList10.isEmpty()) {
                         if (TextUtils.isEmpty(o42Var.L) && this.f == 0 && j == 0) {
-                            rua ruaVar = c42Var.d;
+                            sua suaVar = c42Var.d;
                             t96 t96Var = c42Var.e;
-                            ruaVar.setText(ve6.M0(2131745521, null));
+                            suaVar.setText(ue6.M0(2131745519, null));
                             t96Var.setVisibility(0);
-                            t96Var.setText(ve6.M0(2131745526, null));
+                            t96Var.setText(ue6.M0(2131745524, null));
                         } else {
-                            rua ruaVar2 = c42Var.d;
+                            sua suaVar2 = c42Var.d;
                             t96 t96Var2 = c42Var.e;
-                            ruaVar2.setText(ve6.M0(2131745520, null));
+                            suaVar2.setText(ue6.M0(2131745518, null));
                             t96Var2.setVisibility(0);
-                            t96Var2.setText(ve6.M0(2131745527, null));
+                            t96Var2.setText(ue6.M0(2131745525, null));
                         }
                     }
                     if (!z3) {
@@ -230,15 +230,15 @@ public final class sg1 implements Runnable {
                         if (arrayList5 != null) {
                             arrayList9.addAll(arrayList5);
                         }
-                        if (str.length() >= 3 && (ve6.M0(2131745621, null).toLowerCase().startsWith(str) || "saved messages".startsWith(str))) {
+                        if (str.length() >= 3 && (ue6.M0(2131745619, null).toLowerCase().startsWith(str) || "saved messages".startsWith(str))) {
                             int i8 = 0;
                             while (true) {
                                 if (i8 < arrayList9.size()) {
-                                    if (!(arrayList9.get(i8) instanceof TLRPC.User) || bgc.h(bgc.t0).f().id != ((TLRPC.User) arrayList9.get(i8)).id) {
+                                    if (!(arrayList9.get(i8) instanceof TLRPC.User) || dgc.h(dgc.t0).f().id != ((TLRPC.User) arrayList9.get(i8)).id) {
                                         i8++;
                                     }
                                 } else {
-                                    arrayList9.add(0, bgc.h(bgc.t0).f());
+                                    arrayList9.add(0, dgc.h(dgc.t0).f());
                                 }
                             }
                         }
@@ -248,23 +248,23 @@ public final class sg1 implements Runnable {
                     }
                     int i9 = -1;
                     int i10 = 0;
-                    sm4 sm4Var = null;
+                    rm4 rm4Var = null;
                     while (true) {
                         d42 d42Var3 = d42Var2;
                         if (i10 < size) {
                             View childAt = d42Var3.getChildAt(i10);
-                            if (childAt instanceof sm4) {
+                            if (childAt instanceof rm4) {
                                 i9 = RecyclerView.S(childAt);
-                                sm4Var = childAt;
+                                rm4Var = childAt;
                             }
                             i10++;
                             d42Var2 = d42Var3;
                         } else {
-                            if (sm4Var != null) {
-                                d42Var3.removeView(sm4Var);
+                            if (rm4Var != null) {
+                                d42Var3.removeView(rm4Var);
                             }
-                            if ((p42Var.V.getVisibility() == 0 && d42Var3.getChildCount() <= 1) || sm4Var != null) {
-                                p42Var.getViewTreeObserver().addOnPreDrawListener(new m42(o42Var, sm4Var, i9, (byte) 0));
+                            if ((p42Var.V.getVisibility() == 0 && d42Var3.getChildCount() <= 1) || rm4Var != null) {
+                                p42Var.getViewTreeObserver().addOnPreDrawListener(new m42(o42Var, rm4Var, i9, (byte) 0));
                             }
                             o42Var.f();
                             return;

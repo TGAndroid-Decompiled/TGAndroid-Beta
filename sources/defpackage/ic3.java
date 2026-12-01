@@ -3,7 +3,7 @@ package defpackage;
 import java.io.EOFException;
 import java.io.InterruptedIOException;
 import java.util.Arrays;
-public final class ic3 implements m94 {
+public final class ic3 implements l94 {
     public final f83 b;
     public final long c;
     public long d;
@@ -13,7 +13,7 @@ public final class ic3 implements m94 {
     public final byte[] a = new byte[4096];
 
     static {
-        kw6.a("media3.extractor");
+        jw6.a("media3.extractor");
     }
 
     public ic3(f83 f83Var, long j, long j2) {
@@ -89,7 +89,7 @@ public final class ic3 implements m94 {
         int i2 = this.f + i;
         byte[] bArr = this.e;
         if (i2 > bArr.length) {
-            this.e = Arrays.copyOf(this.e, jhc.i(bArr.length << 1, 65536 + i2, i2 + 524288));
+            this.e = Arrays.copyOf(this.e, mhc.i(bArr.length << 1, 65536 + i2, i2 + 524288));
         }
     }
 

@@ -5,7 +5,7 @@ public final class xc3 implements ValueAnimator.AnimatorUpdateListener {
     public final byte a;
     public final fd3 b;
 
-    public xc3(fd3 fd3Var, yc9 yc9Var, byte b) {
+    public xc3(fd3 fd3Var, zc9 zc9Var, byte b) {
         this.a = b;
         this.b = fd3Var;
     }

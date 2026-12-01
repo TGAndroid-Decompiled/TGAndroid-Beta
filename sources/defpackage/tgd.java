@@ -1,37 +1,83 @@
 package defpackage;
 
-import android.os.IBinder;
-import android.os.IInterface;
-public final class tgd extends t25 {
-    @Override
-    public final IInterface b(IBinder iBinder) {
-        if (iBinder == null) {
-            return null;
+import java.util.ListIterator;
+public final class tgd extends afc implements ListIterator {
+    public final int b;
+    public int c;
+    public final mhd d;
+
+    public tgd(mhd mhdVar, int i) {
+        super((byte) 5);
+        int size = mhdVar.size();
+        if (i >= 0 && i <= size) {
+            this.b = size;
+            this.c = i;
+            this.d = mhdVar;
+            return;
         }
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.appdatasearch.internal.ILightweightAppDataSearch");
-        if (queryLocalInterface instanceof sfd) {
-            return (sfd) queryLocalInterface;
+        dt3.g(ref.c(i, size, "index"));
+        throw null;
+    }
+
+    public final Object a(int i) {
+        return this.d.get(i);
+    }
+
+    @Override
+    public final void add(Object obj) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public final boolean hasNext() {
+        if (this.c < this.b) {
+            return true;
         }
-        return new sfd(iBinder);
+        return false;
     }
 
     @Override
-    public final int i() {
-        return 12600000;
+    public final boolean hasPrevious() {
+        if (this.c > 0) {
+            return true;
+        }
+        return false;
     }
 
     @Override
-    public final String l() {
-        return "com.google.android.gms.appdatasearch.internal.ILightweightAppDataSearch";
+    public final Object next() {
+        if (hasNext()) {
+            int i = this.c;
+            this.c = i + 1;
+            return a(i);
+        }
+        a95.m();
+        return null;
     }
 
     @Override
-    public final String n() {
-        return "com.google.android.gms.icing.LIGHTWEIGHT_INDEX_SERVICE";
+    public final int nextIndex() {
+        return this.c;
     }
 
     @Override
-    public final boolean x() {
-        return true;
+    public final Object previous() {
+        if (hasPrevious()) {
+            int i = this.c - 1;
+            this.c = i;
+            return a(i);
+        }
+        a95.m();
+        return null;
+    }
+
+    @Override
+    public final int previousIndex() {
+        return this.c - 1;
+    }
+
+    @Override
+    public final void set(Object obj) {
+        throw new UnsupportedOperationException();
     }
 }

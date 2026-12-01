@@ -1,13 +1,13 @@
 package defpackage;
 public final class v83 extends ey2 {
-    public rda a;
+    public sda a;
     public Object b;
-    public final rda c;
+    public final sda c;
     public int d;
 
-    public v83(rda rdaVar, ey2 ey2Var) {
+    public v83(sda sdaVar, ey2 ey2Var) {
         super(ey2Var);
-        this.c = rdaVar;
+        this.c = sdaVar;
     }
 
     @Override

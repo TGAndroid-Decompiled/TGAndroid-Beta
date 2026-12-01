@@ -1,153 +1,548 @@
 package defpackage;
 
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.RadialGradient;
 import android.graphics.RectF;
+import android.graphics.Shader;
+import android.graphics.drawable.Drawable;
+import android.view.MotionEvent;
 import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-import android.widget.TextView;
+import android.view.accessibility.AccessibilityNodeProvider;
 import java.util.ArrayList;
 import java.util.HashSet;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.ProfileActivity;
-public final class tt8 implements jm4, ed, uv7, rt8, jb9, z94, h0b, mf5, ni7 {
-    public final byte a;
-    public final ProfileActivity b;
+public final class tt8 extends View {
+    public final HashSet E;
+    public byte F;
+    public boolean G;
+    public boolean H;
+    public qt8 I;
+    public qt8 J;
+    public qt8 K;
+    public final float L;
+    public final float M;
+    public final float N;
+    public int O;
+    public boolean P;
+    public RadialGradient Q;
+    public final Matrix R;
+    public int S;
+    public PorterDuffColorFilter T;
+    public qt8 U;
+    public float V;
+    public float W;
+    public final ArrayList a;
+    public long a0;
+    public final Paint b;
+    public w4 b0;
+    public final Paint c;
+    public float d;
+    public boolean e;
+    public float f;
+    public wl0 h;
+    public final ArrayList n;
+    public int r;
+    public int s;
+    public final int w;
+    public float x;
+    public st8 y;
 
-    public tt8(ProfileActivity profileActivity, byte b) {
-        this.a = b;
-        this.b = profileActivity;
+    public tt8(Context context, int i) {
+        super(context);
+        this.a = new ArrayList();
+        Paint paint = new Paint();
+        this.b = paint;
+        this.c = new Paint();
+        this.e = true;
+        this.f = -1.0f;
+        this.n = new ArrayList();
+        this.s = 0;
+        this.x = 0.0f;
+        this.y = null;
+        this.E = new HashSet();
+        this.F = (byte) 6;
+        this.I = null;
+        this.O = 0;
+        this.R = new Matrix();
+        this.U = null;
+        paint.setColor(-16777216);
+        paint.setAlpha(40);
+        this.L = gl.O(14.0f);
+        float O = gl.O(12.0f);
+        this.M = O;
+        float O2 = gl.O(8.0f);
+        this.N = O2;
+        this.w = (int) ((i - O) - O2);
+        setBackgroundColor(0);
+        setImportantForAccessibility(1);
     }
 
-    @Override
-    public final boolean c(int i, View view) {
-        RectF rectF = ProfileActivity.Z6;
-        ProfileActivity profileActivity = this.b;
-        xw8 xw8Var = profileActivity.e;
-        if (xw8Var.x || xw8Var.w.isEmpty()) {
-            return false;
-        }
-        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, profileActivity.A0, profileActivity.getParentActivity());
-        String M0 = ve6.M0(2131752013, null);
-        hd hdVar = alertDialog$Builder.a;
-        hdVar.S = M0;
-        hdVar.U = ve6.M0(2131752018, null);
-        alertDialog$Builder.j(ve6.M0(2131752056, null), new tt8(profileActivity, (byte) 1));
-        alertDialog$Builder.g(ve6.M0(2131752562, null), null);
-        profileActivity.showDialog(hdVar);
-        TextView textView = (TextView) hdVar.c(-1);
-        if (textView != null) {
-            aub.X(textView, ctb.q7, null);
-        }
-        return true;
+    private float getItemWidth() {
+        int measuredWidth = getMeasuredWidth();
+        float f = this.L;
+        int i = this.s;
+        return ((measuredWidth - ((f / 2.0f) * (i - 1))) - (f * 2.0f)) / i;
     }
 
-    @Override
-    public final void g(int i, ArrayList arrayList) {
-        TLRPC.ChatParticipants chatParticipants;
-        RectF rectF = ProfileActivity.Z6;
-        HashSet hashSet = new HashSet();
-        ArrayList arrayList2 = new ArrayList();
-        ProfileActivity profileActivity = this.b;
-        TLRPC.ChatFull chatFull = profileActivity.v2;
-        if (chatFull != null && (chatParticipants = chatFull.participants) != null && chatParticipants.participants != null) {
-            for (int i2 = 0; i2 < profileActivity.v2.participants.participants.size(); i2++) {
-                hashSet.add(Long.valueOf(profileActivity.v2.participants.participants.get(i2).user_id));
+    public static qt8 i(int i, ArrayList arrayList) {
+        int size = arrayList.size();
+        for (int i2 = 0; i2 < size; i2++) {
+            qt8 qt8Var = (qt8) arrayList.get(i2);
+            if (!qt8Var.o && qt8Var.a == i) {
+                return qt8Var;
             }
         }
-        profileActivity.getMessagesController().l(profileActivity.F2, profileActivity, arrayList, i, new fw(arrayList2, (byte) 13), new fw(profileActivity, (byte) 14), new pa8(profileActivity, arrayList2, hashSet, (byte) 12));
+        return null;
     }
 
-    @Override
-    public final void i(boolean z) {
-        RectF rectF = ProfileActivity.Z6;
-        ProfileActivity profileActivity = this.b;
-        profileActivity.J1 = (byte) 0;
-        nr7 notificationCenter = profileActivity.getNotificationCenter();
-        int i = nr7.s;
-        notificationCenter.n(profileActivity, i);
-        profileActivity.getNotificationCenter().k(i, new Object[0]);
-        profileActivity.finishFragment();
-        profileActivity.getNotificationCenter().k(nr7.J2, Long.valueOf(-profileActivity.F2.id), null, profileActivity.F2, Boolean.valueOf(z));
+    public final void a() {
+        qt8 qt8Var = new qt8(this, rt8.J);
+        qt8Var.a = (byte) 14;
+        this.a.add(qt8Var);
     }
 
-    @Override
-    public final e8d q0(View view, e8d e8dVar) {
-        RectF rectF = ProfileActivity.Z6;
-        int i = e8dVar.a.f(519).d;
-        ProfileActivity profileActivity = this.b;
-        profileActivity.P6 = i;
-        FrameLayout frameLayout = profileActivity.y5;
-        if (frameLayout != null) {
-            ViewGroup.MarginLayoutParams marginLayoutParams = (ViewGroup.MarginLayoutParams) frameLayout.getLayoutParams();
-            int i2 = profileActivity.P6 + profileActivity.O6;
-            if (marginLayoutParams != null && marginLayoutParams.bottomMargin != i2) {
-                marginLayoutParams.bottomMargin = i2;
-                profileActivity.y5.setLayoutParams(marginLayoutParams);
-            }
+    public final void b() {
+        qt8 qt8Var = new qt8(this, rt8.K);
+        qt8Var.a = (byte) 16;
+        this.a.add(qt8Var);
+    }
+
+    public final void c() {
+        qt8 qt8Var = new qt8(this, rt8.L);
+        qt8Var.a = (byte) 17;
+        this.a.add(qt8Var);
+    }
+
+    public final void d() {
+        boolean z;
+        if (this.G) {
+            return;
         }
-        if (profileActivity.O != null) {
-            profileActivity.y1();
-            bla blaVar = profileActivity.O.b0;
-            if (blaVar != null) {
-                blaVar.setButtonOffset(profileActivity.P6 + profileActivity.O6);
-            }
+        if (this.F == 6) {
+            this.s = this.a.size();
+            invalidate();
+            return;
         }
-        return e8d.b;
-    }
-
-    @Override
-    public final void r(hd hdVar, int i) {
-        byte b = this.a;
-        ProfileActivity profileActivity = this.b;
-        switch (b) {
-            case 1:
-                RectF rectF = ProfileActivity.Z6;
-                xw8 xw8Var = profileActivity.e;
-                xw8Var.w.clear();
-                fg7.e1().edit().remove("settingsSearchRecent2").commit();
-                xw8Var.f();
-                return;
-            case 2:
-                RectF rectF2 = ProfileActivity.Z6;
-                profileActivity.getClass();
-                vja.k = null;
-                vja.l = null;
-                vja.x();
-                profileActivity.getConnectionsManager().switchBackend(true);
-                return;
-            default:
-                RectF rectF3 = ProfileActivity.Z6;
-                profileActivity.getMessagesController().u(profileActivity.e1);
-                if (p31.a(profileActivity)) {
-                    p31.d(profileActivity, true).j();
-                    return;
+        ArrayList arrayList = new ArrayList();
+        HashSet hashSet = this.E;
+        if (hashSet.contains(7) && !hashSet.contains(9)) {
+            z = true;
+        } else {
+            z = false;
+        }
+        byte b = this.F;
+        if (b != 0) {
+            if (b != 1) {
+                if (b != 2) {
+                    if (b != 3 && b != 4) {
+                        if (b == 5) {
+                            m(0, arrayList);
+                            m(1, arrayList);
+                        }
+                    } else {
+                        if (z) {
+                            m(7, arrayList);
+                        } else {
+                            m(0, arrayList);
+                        }
+                        m(1, arrayList);
+                        if (z) {
+                            arrayList.add(j(8));
+                        } else {
+                            m(10, arrayList);
+                            n(11, 10, arrayList);
+                            m(12, arrayList);
+                            m(9, arrayList);
+                        }
+                    }
+                } else {
+                    m(0, arrayList);
+                    m(1, arrayList);
+                    m(4, arrayList);
+                    arrayList.add(j(13));
                 }
+            } else {
+                if (z) {
+                    m(7, arrayList);
+                } else {
+                    m(10, arrayList);
+                    n(11, 10, arrayList);
+                }
+                m(1, arrayList);
+                if (!z) {
+                    m(2, arrayList);
+                    if (hashSet.contains(3) && !hashSet.contains(2) && !hashSet.contains(12)) {
+                        arrayList.add(j(3));
+                    }
+                }
+                n(4, 12, arrayList);
+                if (z) {
+                    arrayList.add(j(8));
+                } else {
+                    m(12, arrayList);
+                    n(9, 12, arrayList);
+                }
+            }
+        } else {
+            m(0, arrayList);
+            m(1, arrayList);
+            m(5, arrayList);
+            m(6, arrayList);
+            n(3, 6, arrayList);
+        }
+        gl.d3(new yr8(this, arrayList, (byte) 4));
+    }
+
+    public final void e() {
+        this.G = true;
+    }
+
+    public final boolean f() {
+        byte b = this.F;
+        if (b == 1 || b == 3) {
+            return true;
+        }
+        return false;
+    }
+
+    public final void g() {
+        float f;
+        int i = this.O;
+        if (i != 0) {
+            if (!this.P) {
+                this.b.setColor(i);
                 return;
+            }
+            int measuredWidth = getMeasuredWidth();
+            if (measuredWidth <= 0) {
+                return;
+            }
+            float f2 = this.L;
+            float max = ((measuredWidth - ((f2 / 2.0f) * Math.max(0, this.s - 1))) - (f2 * 2.0f)) / Math.max(1, this.s);
+            float f3 = max / 2.0f;
+            float f4 = this.w / 2.0f;
+            if (this.P) {
+                f = max * 0.65f;
+            } else {
+                f = 1.0f;
+            }
+            RadialGradient radialGradient = new RadialGradient(f3, f4, f, etb.p1(0.8f, this.O), this.O, Shader.TileMode.CLAMP);
+            this.Q = radialGradient;
+            this.c.setShader(radialGradient);
         }
     }
 
     @Override
-    public final boolean run() {
-        RectF rectF = ProfileActivity.Z6;
-        ProfileActivity profileActivity = this.b;
-        if (profileActivity.E2 == null && !profileActivity.p2()) {
+    public AccessibilityNodeProvider getAccessibilityNodeProvider() {
+        w4 w4Var = this.b0;
+        if (w4Var == null) {
+            w4 w4Var2 = new w4(this);
+            this.b0 = w4Var2;
+            return w4Var2;
+        }
+        return w4Var;
+    }
+
+    public float getRoundRadius() {
+        return gl.M(16.0f);
+    }
+
+    public final void h(Canvas canvas, Drawable drawable, float f) {
+        if (drawable == null) {
+            return;
+        }
+        drawable.setColorFilter(this.T);
+        drawable.setAlpha((int) (f * 255.0f));
+        drawable.draw(canvas);
+    }
+
+    public final qt8 j(int i) {
+        qt8 i2 = i(i, this.a);
+        if (i2 != null) {
+            if (i == 1) {
+                p(i2, false);
+            }
+            return i2;
+        }
+        switch (i) {
+            case 0:
+                i2 = new qt8(this, rt8.d);
+                break;
+            case 1:
+                i2 = new qt8(this);
+                p(i2, false);
+                break;
+            case 2:
+                i2 = new qt8(this, rt8.h);
+                break;
+            case 3:
+                i2 = new qt8(this, rt8.n);
+                i2.t = true;
+                i2.x = (short) 200;
+                break;
+            case 4:
+                i2 = new qt8(this, rt8.r);
+                break;
+            case 5:
+                i2 = new qt8(this, rt8.s);
+                this.I = i2;
+                i2.t = true;
+                i2.x = (short) 500;
+                break;
+            case 6:
+                i2 = new qt8(this, rt8.w);
+                i2.t = true;
+                i2.x = (short) 500;
+                break;
+            case 7:
+                i2 = new qt8(this, rt8.x);
+                i2.t = true;
+                i2.v = (short) 300;
+                break;
+            case 8:
+                i2 = new qt8(this, rt8.y);
+                i2.t = true;
+                i2.x = (short) 500;
+                break;
+            case 9:
+                i2 = new qt8(this, rt8.E);
+                i2.t = true;
+                i2.u = 2131624165;
+                i2.x = (short) 300;
+                break;
+            case 10:
+                i2 = new qt8(this, rt8.F);
+                i2.t = true;
+                i2.u = 2131624168;
+                i2.x = (short) 500;
+                break;
+            case 11:
+                i2 = new qt8(this, rt8.G);
+                i2.t = true;
+                i2.u = 2131624168;
+                i2.x = (short) 500;
+                break;
+            case 12:
+                i2 = new qt8(this, rt8.H);
+                break;
+            case 13:
+                i2 = new qt8(this, rt8.I);
+                i2.t = true;
+                i2.x = (short) 300;
+                break;
+        }
+        if (i2 != null) {
+            i2.a = i;
+        }
+        return i2;
+    }
+
+    public final boolean k() {
+        if (this.E.contains(5) && this.I != null) {
+            return true;
+        }
+        return false;
+    }
+
+    public final void l() {
+        int i = this.r;
+        while (true) {
+            ArrayList arrayList = this.n;
+            if (i < arrayList.size()) {
+                ul0 ul0Var = (ul0) arrayList.get(i);
+                if (!ul0Var.getBounds().isEmpty()) {
+                    ul0Var.setBounds(0, 0, 0, 0);
+                }
+                i++;
+            } else {
+                return;
+            }
+        }
+    }
+
+    public final void m(int i, ArrayList arrayList) {
+        if (this.E.contains(Integer.valueOf(i))) {
+            arrayList.add(j(i));
+        }
+    }
+
+    public final void n(int i, int i2, ArrayList arrayList) {
+        Integer valueOf = Integer.valueOf(i);
+        HashSet hashSet = this.E;
+        if (hashSet.contains(valueOf) && !hashSet.contains(Integer.valueOf(i2))) {
+            arrayList.add(j(i));
+        }
+    }
+
+    public final void o(int i, boolean z) {
+        boolean remove;
+        HashSet hashSet = this.E;
+        if (z) {
+            remove = hashSet.add(Integer.valueOf(i));
+        } else {
+            remove = hashSet.remove(Integer.valueOf(i));
+        }
+        if (remove) {
+            d();
+        }
+    }
+
+    @Override
+    public final void onDraw(android.graphics.Canvas r31) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.tt8.onDraw(android.graphics.Canvas):void");
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        setMeasuredDimension(View.MeasureSpec.getSize(i), View.MeasureSpec.makeMeasureSpec((int) (this.w + this.N + this.M), 1073741824));
+    }
+
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        qt8 qt8Var;
+        if (this.x >= gl.M(8.0f)) {
+            float x = motionEvent.getX();
+            float y = motionEvent.getY();
+            int action = motionEvent.getAction();
+            if (action == 0) {
+                this.U = null;
+                ArrayList arrayList = this.a;
+                int size = arrayList.size();
+                int i = 0;
+                while (true) {
+                    if (i >= size) {
+                        break;
+                    }
+                    qt8 qt8Var2 = (qt8) arrayList.get(i);
+                    if (!qt8Var2.o && qt8Var2.d.contains(x, y)) {
+                        this.U = qt8Var2;
+                        this.V = x;
+                        this.W = y;
+                        this.a0 = System.currentTimeMillis();
+                        this.U.b.c(true);
+                        break;
+                    }
+                    i++;
+                }
+            } else if (action == 2) {
+                if (this.U != null && (Math.abs(x - this.V) > 20.0f || Math.abs(y - this.W) > 20.0f)) {
+                    this.U.b.c(false);
+                    this.U = null;
+                }
+            } else if ((action == 1 || action == 3) && (qt8Var = this.U) != null) {
+                qt8Var.b.c(false);
+                if (action == 1 && this.U.d.contains(x, y)) {
+                    if (System.currentTimeMillis() - this.a0 > 250) {
+                        try {
+                            performHapticFeedback(0, 1);
+                        } catch (Exception unused) {
+                        }
+                    }
+                    qt8 qt8Var3 = this.U;
+                    if (qt8Var3.t && !qt8Var3.s) {
+                        qt8Var3.s = true;
+                        invalidate();
+                    }
+                    qt8 qt8Var4 = this.U;
+                    int i2 = qt8Var4.u;
+                    if (i2 != 0) {
+                        qt8Var4.d(i2, 0, 0);
+                    }
+                    this.U.w = System.currentTimeMillis();
+                    qt8 qt8Var5 = this.U;
+                    st8 st8Var = this.y;
+                    if (st8Var != null) {
+                        short s = qt8Var5.v;
+                        if (s == 0) {
+                            byte b = qt8Var5.a;
+                            RectF rectF = qt8Var5.d;
+                            float f = rectF.left;
+                            float f2 = rectF.top;
+                            ProfileActivity profileActivity = ((ut8) st8Var).b;
+                            RectF rectF2 = ProfileActivity.Z6;
+                            profileActivity.u2(f, f2, b);
+                        } else {
+                            postDelayed(new yr8(this, qt8Var5, (byte) 5), s);
+                        }
+                    }
+                }
+                this.U = null;
+                return true;
+            }
+            if (this.U != null) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final void p(qt8 qt8Var, boolean z) {
+        rt8 rt8Var;
+        boolean z2 = this.H;
+        if (z) {
+            if (z2) {
+                qt8Var.c(ue6.M0(2131746404, null));
+                qt8Var.d(2131624167, 2131231160, 2131232515);
+                return;
+            }
+            qt8Var.c(ue6.M0(2131746403, null));
+            qt8Var.d(2131624166, 2131231166, 2131232520);
+            return;
+        }
+        if (z2) {
+            rt8Var = rt8.e;
+        } else {
+            rt8Var = rt8.f;
+        }
+        qt8Var.d(0, rt8Var.b, rt8Var.c);
+        qt8Var.c(ue6.M0(rt8Var.a, null));
+    }
+
+    public void setGlassFactory(wl0 wl0Var) {
+        this.h = wl0Var;
+        this.n.clear();
+        this.r = 0;
+        invalidate();
+    }
+
+    public void setNotifications(boolean z) {
+        boolean z2;
+        if (this.H != z) {
+            z2 = true;
+        } else {
+            z2 = false;
+        }
+        this.H = z;
+        qt8 i = i(1, this.a);
+        if (i != null) {
+            p(i, z2);
+            invalidate();
+            return;
+        }
+        this.E.add(1);
+        d();
+    }
+
+    public void setOnActionClickListener(st8 st8Var) {
+        this.y = st8Var;
+    }
+
+    public void setParentExpanded(float f) {
+        if (this.d != f) {
+            this.d = f;
+            invalidate();
+        }
+    }
+
+    @Override
+    public final boolean verifyDrawable(Drawable drawable) {
+        if (!super.verifyDrawable(drawable) && !(drawable instanceof ae6)) {
             return false;
         }
         return true;
-    }
-
-    @Override
-    public final void v(int i, float f, float f2, aa4 aa4Var) {
-        RectF rectF = ProfileActivity.Z6;
-        this.b.I3();
-    }
-
-    @Override
-    public final void f(TLRPC.User user) {
-    }
-
-    @Override
-    public final void D(float f, int i) {
     }
 }

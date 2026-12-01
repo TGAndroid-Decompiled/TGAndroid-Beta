@@ -1,7 +1,7 @@
 package defpackage;
 
 import java.util.ArrayDeque;
-public abstract class re1 implements ljb {
+public abstract class re1 implements mjb {
     public final ArrayDeque a = new ArrayDeque();
     public final ArrayDeque b;
     public final ArrayDeque c;
@@ -12,7 +12,7 @@ public abstract class re1 implements ljb {
 
     public re1() {
         for (int i = 0; i < 10; i++) {
-            this.a.add(new qjb());
+            this.a.add(new rjb());
         }
         this.b = new ArrayDeque();
         for (int i2 = 0; i2 < 2; i2++) {
@@ -44,7 +44,7 @@ public abstract class re1 implements ljb {
         } else {
             z = false;
         }
-        x1f.p(z);
+        y1f.p(z);
         ArrayDeque arrayDeque = this.a;
         if (arrayDeque.isEmpty()) {
             return null;
@@ -57,14 +57,14 @@ public abstract class re1 implements ljb {
     @Override
     public final void e(Object obj) {
         boolean z;
-        qjb qjbVar = (qjb) obj;
-        if (qjbVar == this.d) {
+        rjb rjbVar = (rjb) obj;
+        if (rjbVar == this.d) {
             z = true;
         } else {
             z = false;
         }
-        x1f.f(z);
-        pe1 pe1Var = (pe1) qjbVar;
+        y1f.f(z);
+        pe1 pe1Var = (pe1) rjbVar;
         if (!pe1Var.isEndOfStream()) {
             long j = pe1Var.e;
             if (j != Long.MIN_VALUE) {
@@ -83,7 +83,7 @@ public abstract class re1 implements ljb {
         this.d = null;
     }
 
-    public abstract m25 f();
+    public abstract l25 f();
 
     @Override
     public void flush() {
@@ -98,7 +98,7 @@ public abstract class re1 implements ljb {
                 break;
             }
             pe1 pe1Var = (pe1) arrayDeque2.poll();
-            String str = jhc.a;
+            String str = mhc.a;
             pe1Var.clear();
             arrayDeque.add(pe1Var);
         }
@@ -113,7 +113,7 @@ public abstract class re1 implements ljb {
     public abstract void g(pe1 pe1Var);
 
     @Override
-    public rjb c() {
+    public sjb c() {
         ArrayDeque arrayDeque = this.b;
         if (arrayDeque.isEmpty()) {
             return null;
@@ -121,29 +121,29 @@ public abstract class re1 implements ljb {
         while (true) {
             ArrayDeque arrayDeque2 = this.c;
             if (!arrayDeque2.isEmpty()) {
-                String str = jhc.a;
+                String str = mhc.a;
                 if (((pe1) arrayDeque2.peek()).e <= this.e) {
                     pe1 pe1Var = (pe1) arrayDeque2.poll();
                     boolean isEndOfStream = pe1Var.isEndOfStream();
                     ArrayDeque arrayDeque3 = this.a;
                     if (isEndOfStream) {
-                        rjb rjbVar = (rjb) arrayDeque.pollFirst();
-                        rjbVar.addFlag(4);
+                        sjb sjbVar = (sjb) arrayDeque.pollFirst();
+                        sjbVar.addFlag(4);
                         pe1Var.clear();
                         arrayDeque3.add(pe1Var);
-                        return rjbVar;
+                        return sjbVar;
                     }
                     g(pe1Var);
                     if (i()) {
-                        m25 f = f();
-                        rjb rjbVar2 = (rjb) arrayDeque.pollFirst();
+                        l25 f = f();
+                        sjb sjbVar2 = (sjb) arrayDeque.pollFirst();
                         long j = pe1Var.e;
-                        rjbVar2.timeUs = j;
-                        rjbVar2.a = f;
-                        rjbVar2.b = j;
+                        sjbVar2.timeUs = j;
+                        sjbVar2.a = f;
+                        sjbVar2.b = j;
                         pe1Var.clear();
                         arrayDeque3.add(pe1Var);
-                        return rjbVar2;
+                        return sjbVar2;
                     }
                     pe1Var.clear();
                     arrayDeque3.add(pe1Var);

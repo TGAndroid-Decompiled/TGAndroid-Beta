@@ -1,24 +1,53 @@
 package defpackage;
 
 import java.util.concurrent.CancellationException;
-public interface hy5 extends oy2 {
-    zh2 attachChild(ci2 ci2Var);
+public final class hy5 extends CancellationException {
+    public final transient gy5 a;
 
-    void cancel(CancellationException cancellationException);
+    public hy5(String str, Throwable th, gy5 gy5Var) {
+        super(str);
+        this.a = gy5Var;
+        if (th != null) {
+            initCause(th);
+        }
+    }
 
-    CancellationException getCancellationException();
+    public final boolean equals(Object obj) {
+        if (obj != this) {
+            if (obj instanceof hy5) {
+                hy5 hy5Var = (hy5) obj;
+                if (!uu5.a(hy5Var.getMessage(), getMessage()) || !uu5.a(hy5Var.a, this.a) || !uu5.a(hy5Var.getCause(), getCause())) {
+                    return false;
+                }
+                return true;
+            }
+            return false;
+        }
+        return true;
+    }
 
-    cda getChildren();
+    @Override
+    public final Throwable fillInStackTrace() {
+        setStackTrace(new StackTraceElement[0]);
+        return this;
+    }
 
-    lq3 invokeOnCompletion(tt4 tt4Var);
+    public final int hashCode() {
+        int i;
+        String message = getMessage();
+        message.getClass();
+        int hashCode = (this.a.hashCode() + (message.hashCode() * 31)) * 31;
+        Throwable cause = getCause();
+        if (cause != null) {
+            i = cause.hashCode();
+        } else {
+            i = 0;
+        }
+        return hashCode + i;
+    }
 
-    lq3 invokeOnCompletion(boolean z, boolean z2, tt4 tt4Var);
-
-    boolean isActive();
-
-    boolean isCancelled();
-
-    Object join(dy2 dy2Var);
-
-    boolean start();
+    @Override
+    public final String toString() {
+        return super.toString() + "; job=" + this.a;
+    }
 }

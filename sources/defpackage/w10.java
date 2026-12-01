@@ -37,11 +37,11 @@ public final class w10 implements Runnable {
                 }
             default:
                 s20 s20Var2 = x10Var.I;
-                okc okcVar = MediaController.z().j0;
-                if (okcVar == null) {
+                rkc rkcVar = MediaController.z().j0;
+                if (rkcVar == null) {
                     U = 0;
                 } else {
-                    U = okcVar.U();
+                    U = rkcVar.U();
                 }
                 if (U != 0 && U != -9223372036854775807L) {
                     float f2 = s20Var2.x2;
@@ -63,18 +63,18 @@ public final class w10 implements Runnable {
                         f3 = 0.0f;
                     }
                     s20Var2.x2 = f3;
-                    a87 a87Var = MediaController.z().v0;
-                    if (a87Var != null && a87Var.I3()) {
-                        s20Var2.R0(a87Var, false);
+                    z77 z77Var = MediaController.z().v0;
+                    if (z77Var != null && z77Var.I3()) {
+                        s20Var2.R0(z77Var, false);
                     }
                     if (s20Var2.w2 == -1 && x10Var.w > 0) {
                         if (j3 > 200 || s20Var2.x2 == 0.0f) {
                             x10Var.y = currentTimeMillis;
                             if (s20Var2.x2 == 0.0f) {
                                 MediaController.z().k0(MediaController.z().v0, 0.0f);
-                                okc okcVar2 = MediaController.z().j0;
-                                if (okcVar2 != null) {
-                                    okcVar2.f0();
+                                rkc rkcVar2 = MediaController.z().j0;
+                                if (rkcVar2 != null) {
+                                    rkcVar2.f0();
                                 }
                             } else {
                                 MediaController.z().k0(MediaController.z().v0, f3);

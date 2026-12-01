@@ -1,29 +1,32 @@
 package defpackage;
 
-import java.util.ArrayList;
+import org.telegram.tgnet.tl.TL_feed;
 public final class op7 implements Runnable {
     public final byte a;
-    public final gq7 b;
-    public final int c;
-    public final a87 d;
-    public final ArrayList e;
+    public final hq7 b;
+    public final eq7 c;
 
-    public op7(gq7 gq7Var, int i, a87 a87Var, ArrayList arrayList, byte b) {
+    public op7(hq7 hq7Var, eq7 eq7Var, byte b) {
         this.a = b;
-        this.b = gq7Var;
-        this.c = i;
-        this.d = a87Var;
-        this.e = arrayList;
+        this.b = hq7Var;
+        this.c = eq7Var;
     }
 
     @Override
     public final void run() {
-        switch (this.a) {
+        byte b = this.a;
+        eq7 eq7Var = this.c;
+        hq7 hq7Var = this.b;
+        switch (b) {
             case 0:
-                this.b.r0(this.c, this.d, this.e);
+                hq7Var.R0(eq7Var);
                 return;
             default:
-                this.b.r0(this.c, this.d, this.e);
+                hq7Var.getClass();
+                eq7Var.H = null;
+                TL_feed.TL_feed_readFeed tL_feed_readFeed = new TL_feed.TL_feed_readFeed();
+                tL_feed_readFeed.max_position = eq7Var.G;
+                hq7Var.getConnectionsManager().sendRequest(tL_feed_readFeed, new np7(hq7Var, (byte) 1));
                 return;
         }
     }

@@ -8,12 +8,12 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_account;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.ActionBar.e;
-public final class nd0 extends e implements jr7 {
+public final class nd0 extends e implements kr7 {
     public int E;
     public int F;
     public int G;
-    public nqa a;
-    public tec b;
+    public oqa a;
+    public vec b;
     public g51 c;
     public boolean d;
     public boolean e;
@@ -26,42 +26,42 @@ public final class nd0 extends e implements jr7 {
     public byte x;
     public int y;
 
-    public final void Y(boolean z) {
+    public final void Z(boolean z) {
         if (this.a == null) {
             return;
         }
-        this.a.a(a0(), z);
+        this.a.a(b0(), z);
     }
 
-    public final void Z(ArrayList arrayList, oec oecVar) {
+    public final void a0(ArrayList arrayList, qec qecVar) {
         boolean z;
         boolean z2;
-        String M0 = ve6.M0(2131752811, null);
-        String M02 = ve6.M0(2131752808, null);
-        fdc fdcVar = new fdc(2);
-        fdcVar.m = M0;
-        fdcVar.p = M02;
-        fdcVar.n = "RestrictedEmoji";
-        fdcVar.o = "💤";
-        arrayList.add(fdcVar);
-        fdc i = fdc.i(1, ve6.M0(2131752794, null));
+        String M0 = ue6.M0(2131752811, null);
+        String M02 = ue6.M0(2131752808, null);
+        hdc hdcVar = new hdc(2);
+        hdcVar.m = M0;
+        hdcVar.p = M02;
+        hdcVar.n = "RestrictedEmoji";
+        hdcVar.o = "💤";
+        arrayList.add(hdcVar);
+        hdc i = hdc.i(1, ue6.M0(2131752794, null));
         i.M(this.r);
         arrayList.add(i);
-        arrayList.add(fdc.D(null));
+        arrayList.add(hdc.D(null));
         if (this.r) {
-            q59 d = r59.f(this.currentAccount).d("away");
+            s59 d = t59.f(this.currentAccount).d("away");
             if (d != null) {
-                fdc fdcVar2 = new fdc(17);
-                fdcVar2.H = d;
-                arrayList.add(fdcVar2);
+                hdc hdcVar2 = new hdc(17);
+                hdcVar2.H = d;
+                arrayList.add(hdcVar2);
             } else {
-                fdc c = fdc.c(2, 2131232029, ve6.M0(2131752810, null));
+                hdc c = hdc.c(2, 2131232029, ue6.M0(2131752810, null));
                 c.r = true;
                 arrayList.add(c);
             }
-            arrayList.add(fdc.D(null));
-            arrayList.add(fdc.v(ve6.M0(2131752803, null)));
-            fdc y = fdc.y(3, ve6.M0(2131752802, null));
+            arrayList.add(hdc.D(null));
+            arrayList.add(hdc.v(ue6.M0(2131752803, null)));
+            hdc y = hdc.y(3, ue6.M0(2131752802, null));
             boolean z3 = false;
             if (this.x == 0) {
                 z = true;
@@ -71,7 +71,7 @@ public final class nd0 extends e implements jr7 {
             y.M(z);
             arrayList.add(y);
             if (this.d) {
-                fdc y2 = fdc.y(4, ve6.M0(2131752795, null));
+                hdc y2 = hdc.y(4, ue6.M0(2131752795, null));
                 if (this.x == 1) {
                     z2 = true;
                 } else {
@@ -80,37 +80,37 @@ public final class nd0 extends e implements jr7 {
                 y2.M(z2);
                 arrayList.add(y2);
             }
-            fdc y3 = fdc.y(5, ve6.M0(2131752801, null));
+            hdc y3 = hdc.y(5, ue6.M0(2131752801, null));
             if (this.x == 2) {
                 z3 = true;
             }
             y3.M(z3);
             arrayList.add(y3);
             if (this.x == 2) {
-                arrayList.add(fdc.D(null));
-                arrayList.add(fdc.v(ve6.M0(2131752803, null)));
-                arrayList.add(fdc.f(ve6.M0(2131752797, null), ve6.Q(this.F), 8));
-                arrayList.add(fdc.f(ve6.M0(2131752800, null), ve6.Q(this.G), 9));
+                arrayList.add(hdc.D(null));
+                arrayList.add(hdc.v(ue6.M0(2131752803, null)));
+                arrayList.add(hdc.f(ue6.M0(2131752797, null), ue6.Q(this.F), 8));
+                arrayList.add(hdc.f(ue6.M0(2131752800, null), ue6.Q(this.G), 9));
             }
-            arrayList.add(fdc.D(null));
-            fdc i2 = fdc.i(10, ve6.M0(2131752805, null));
+            arrayList.add(hdc.D(null));
+            hdc i2 = hdc.i(10, ue6.M0(2131752805, null));
             i2.M(this.w);
             arrayList.add(i2);
-            arrayList.add(fdc.D(ve6.M0(2131752804, null)));
-            arrayList.add(fdc.v(ve6.M0(2131752661, null)));
-            fdc y4 = fdc.y(6, ve6.M0(2131752754, null));
+            arrayList.add(hdc.D(ue6.M0(2131752804, null)));
+            arrayList.add(hdc.v(ue6.M0(2131752661, null)));
+            hdc y4 = hdc.y(6, ue6.M0(2131752754, null));
             y4.M(this.s);
             arrayList.add(y4);
-            fdc y5 = fdc.y(7, ve6.M0(2131752749, null));
+            hdc y5 = hdc.y(7, ue6.M0(2131752749, null));
             y5.M(!this.s);
             arrayList.add(y5);
-            arrayList.add(fdc.D(null));
-            this.c.a(arrayList, oecVar, true);
-            arrayList.add(fdc.D(null));
+            arrayList.add(hdc.D(null));
+            this.c.a(arrayList, qecVar, true);
+            arrayList.add(hdc.D(null));
         }
     }
 
-    public final boolean a0() {
+    public final boolean b0() {
         boolean z;
         g51 g51Var;
         if (this.e) {
@@ -136,13 +136,13 @@ public final class nd0 extends e implements jr7 {
         return false;
     }
 
-    public final void b0() {
+    public final void c0() {
         if (!this.a.y.f) {
-            if (!a0()) {
+            if (!b0()) {
                 finishFragment();
                 return;
             }
-            q59 d = r59.f(this.currentAccount).d("away");
+            s59 d = t59.f(this.currentAccount).d("away");
             if (this.r) {
                 if (d == null) {
                     jx0.APP_ERROR.a();
@@ -150,8 +150,8 @@ public final class nd0 extends e implements jr7 {
                     int i = -this.f;
                     this.f = i;
                     gl.B3(i, H1, null);
-                    tec tecVar = this.b;
-                    tecVar.C0(tecVar.G1(2));
+                    vec vecVar = this.b;
+                    vecVar.C0(vecVar.G1(2));
                     return;
                 } else if (!this.c.k(this.b)) {
                     return;
@@ -196,19 +196,15 @@ public final class nd0 extends e implements jr7 {
         }
     }
 
-    public final void c0() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.nd0.c0():void");
-    }
-
     @Override
     public final View createView(Context context) {
         TL_account.TL_businessRecipients tL_businessRecipients;
         setHasOwnBackground(true);
         this.simpleActionBar.setBackButtonImage(2131231246);
-        this.simpleActionBar.setTitle(ve6.M0(2131752811, null));
+        this.simpleActionBar.setTitle(ue6.M0(2131752811, null));
         this.simpleActionBar.setActionBarMenuOnItemClick(new r8(this, (byte) 6));
-        this.a = this.simpleActionBar.C(1, ve6.M0(2131745666, null), null, null);
-        Y(false);
+        this.a = this.simpleActionBar.C(1, ue6.M0(2131745664, null), null, null);
+        Z(false);
         FrameLayout frameLayout = new FrameLayout(context);
         g51 g51Var = new g51(this, new rz(this, (byte) 8));
         this.c = g51Var;
@@ -220,34 +216,38 @@ public final class nd0 extends e implements jr7 {
             tL_businessRecipients = tL_businessAwayMessage.recipients;
         }
         g51Var.j(tL_businessRecipients);
-        tec tecVar = new tec(this, new c(this, (byte) 14), new ld0(this, (byte) 0), null);
-        this.b = tecVar;
-        tecVar.x1();
+        vec vecVar = new vec(this, new c(this, (byte) 14), new ld0(this, (byte) 0), null);
+        this.b = vecVar;
+        vecVar.x1();
         this.b.setSectionsDrawBackground(true);
-        tec tecVar2 = this.b;
-        tecVar2.g3.r = false;
-        frameLayout.addView(tecVar2, uxe.c(-1.0f, -1));
-        c0();
+        vec vecVar2 = this.b;
+        vecVar2.g3.r = false;
+        frameLayout.addView(vecVar2, vxe.c(-1.0f, -1));
+        d0();
         this.fragmentView = frameLayout;
         return frameLayout;
     }
 
+    public final void d0() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.nd0.d0():void");
+    }
+
     @Override
     public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        oec oecVar;
-        if (i == nr7.F1) {
-            tec tecVar = this.b;
-            if (tecVar != null && (oecVar = tecVar.g3) != null) {
-                oecVar.O(true);
+        qec qecVar;
+        if (i == or7.F1) {
+            vec vecVar = this.b;
+            if (vecVar != null && (qecVar = vecVar.g3) != null) {
+                qecVar.O(true);
             }
-            Y(true);
-        } else if (i == nr7.E0) {
-            c0();
+            Z(true);
+        } else if (i == or7.E0) {
+            d0();
         }
     }
 
     @Override
-    public final tb9 getListViewForSimpleGlass() {
+    public final ub9 getListViewForSimpleGlass() {
         return this.b;
     }
 
@@ -258,19 +258,19 @@ public final class nd0 extends e implements jr7 {
 
     @Override
     public final boolean onBackPressed(boolean z) {
-        if (a0()) {
+        if (b0()) {
             if (z) {
                 if (!this.r) {
-                    b0();
+                    c0();
                     return false;
                 }
                 AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getParentActivity());
-                String M0 = ve6.M0(2131743482, null);
+                String M0 = ue6.M0(2131743480, null);
                 hd hdVar = alertDialog$Builder.a;
                 hdVar.S = M0;
-                hdVar.U = ve6.M0(2131752793, null);
-                alertDialog$Builder.j(ve6.M0(2131754201, null), new ld0(this, (byte) 1));
-                alertDialog$Builder.g(ve6.M0(2131747299, null), new ld0(this, (byte) 2));
+                hdVar.U = ue6.M0(2131752793, null);
+                alertDialog$Builder.j(ue6.M0(2131754201, null), new ld0(this, (byte) 1));
+                alertDialog$Builder.g(ue6.M0(2131747297, null), new ld0(this, (byte) 2));
                 showDialog(hdVar);
             }
             return false;
@@ -280,17 +280,17 @@ public final class nd0 extends e implements jr7 {
 
     @Override
     public final boolean onFragmentCreate() {
-        getNotificationCenter().b(this, nr7.F1);
-        getNotificationCenter().b(this, nr7.E0);
-        r59.f(this.currentAccount).h();
-        c0();
+        getNotificationCenter().b(this, or7.F1);
+        getNotificationCenter().b(this, or7.E0);
+        t59.f(this.currentAccount).h();
+        d0();
         return super.onFragmentCreate();
     }
 
     @Override
     public final void onFragmentDestroy() {
-        getNotificationCenter().n(this, nr7.F1);
-        getNotificationCenter().n(this, nr7.E0);
+        getNotificationCenter().n(this, or7.F1);
+        getNotificationCenter().n(this, or7.E0);
         super.onFragmentDestroy();
     }
 

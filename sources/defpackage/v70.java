@@ -1,14 +1,14 @@
 package defpackage;
-public final class v70 implements gv7 {
+public final class v70 implements hv7 {
     public static final v70 a = new Object();
-    public static final qc4 b = new qc4("currentCacheSizeBytes", m00.n(m00.m(f19.class, new ux(1))));
-    public static final qc4 c = new qc4("maxCacheSizeBytes", m00.n(m00.m(f19.class, new ux(2))));
+    public static final pc4 b = new pc4("currentCacheSizeBytes", m00.n(m00.m(g19.class, new ux(1))));
+    public static final pc4 c = new pc4("maxCacheSizeBytes", m00.n(m00.m(g19.class, new ux(2))));
 
     @Override
     public final void a(Object obj, Object obj2) {
-        dab dabVar = (dab) obj;
-        hv7 hv7Var = (hv7) obj2;
-        hv7Var.g(b, dabVar.a);
-        hv7Var.g(c, dabVar.b);
+        eab eabVar = (eab) obj;
+        iv7 iv7Var = (iv7) obj2;
+        iv7Var.g(b, eabVar.a);
+        iv7Var.g(c, eabVar.b);
     }
 }

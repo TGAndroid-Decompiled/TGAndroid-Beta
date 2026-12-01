@@ -1,64 +1,57 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-public final class hy8 extends gv3 {
-    public final kl f2;
-    public int g2;
-    public final gn h2;
-    public final wy8 i2;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+public final class hy8 extends jja {
+    public final e Q2;
+    public final cla R2;
 
-    public hy8(wy8 wy8Var, Context context, ysb ysbVar) {
-        super(context, ysbVar);
-        this.i2 = wy8Var;
-        this.f2 = new kl(this);
-        gn gnVar = new gn(false, true, true);
-        this.h2 = gnVar;
-        gnVar.n(0.2f, 160L, q53.h);
-        gnVar.w(gl.M(15.33f));
-        gnVar.setCallback(this);
-        gnVar.b = 5;
+    public hy8(cla claVar, Context context, String str, String str2, atb atbVar, e eVar) {
+        super(context, null, str, false, str2, false, atbVar);
+        this.R2 = claVar;
+        this.Q2 = eVar;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        int i;
-        super.dispatchDraw(canvas);
-        if (this.g2 < 0) {
-            i = ctb.p7;
-        } else {
-            i = ctb.P5;
-        }
-        int a = this.f2.a(ctb.v0(i, this.i2.f), false);
-        gn gnVar = this.h2;
-        gnVar.u(a);
-        gnVar.setBounds(getScrollX(), 0, getWidth() + getScrollX(), getHeight());
-        gnVar.draw(canvas);
-    }
-
-    @Override
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        String valueOf;
-        super.onTextChanged(charSequence, i, i2, i3);
-        gn gnVar = this.h2;
-        if (gnVar != null) {
-            this.g2 = 12 - charSequence.length();
-            gnVar.a();
-            if (this.g2 > 4) {
-                valueOf = "";
+    public final void G0(fl6 fl6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
+        p31 b0;
+        String str;
+        if (z && (b0 = p31.b0(this.Q2)) != null) {
+            if (fl6Var.m() == 1) {
+                long j = fl6Var.j(0);
+                if (j == dgc.h(this.a).n) {
+                    h31 G = b0.G(2131624187, 5000, gl.T2(ue6.a0(null, null, 2131749740, new Object[0])));
+                    G.s = false;
+                    G.j();
+                } else {
+                    int i2 = (j > 0L ? 1 : (j == 0L ? 0 : -1));
+                    int i3 = this.a;
+                    if (i2 < 0) {
+                        TLRPC.Chat M0 = fg7.s1(i3).M0(Long.valueOf(-j));
+                        if (tL_forumTopic != null) {
+                            str = tL_forumTopic.title;
+                        } else {
+                            str = M0.title;
+                        }
+                        h31 G2 = b0.G(2131624029, 5000, gl.T2(ue6.a0(null, null, 2131749744, str)));
+                        G2.s = false;
+                        G2.j();
+                    } else {
+                        h31 G3 = b0.G(2131624029, 5000, gl.T2(ue6.a0(null, null, 2131749744, fg7.s1(i3).X1(Long.valueOf(j)).first_name)));
+                        G3.s = false;
+                        G3.j();
+                    }
+                }
             } else {
-                valueOf = String.valueOf(this.g2);
+                h31 Q = b0.Q(2131624029, 36, gl.T2(ue6.G(fl6Var.m(), "GiftCollectionSharedToManyChats", Integer.valueOf(fl6Var.m()))));
+                Q.s = false;
+                Q.j();
             }
-            gnVar.t(valueOf, true, true);
+            try {
+                this.R2.performHapticFeedback(3);
+            } catch (Exception unused) {
+            }
         }
-    }
-
-    @Override
-    public final boolean verifyDrawable(Drawable drawable) {
-        if (drawable != this.h2 && !super.verifyDrawable(drawable)) {
-            return false;
-        }
-        return true;
     }
 }

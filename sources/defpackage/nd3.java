@@ -1,5 +1,5 @@
 package defpackage;
-public final class nd3 implements okb {
+public final class nd3 implements pkb {
     public final byte a;
     public final Object b;
 
@@ -15,9 +15,9 @@ public final class nd3 implements okb {
         switch (b) {
             case 0:
                 try {
-                    return (y27) ((Class) obj).getConstructor(null).newInstance(null);
+                    return (x27) ((Class) obj).getConstructor(null).newInstance(null);
                 } catch (Exception e) {
-                    vka.k(e);
+                    wka.k(e);
                     return null;
                 }
             case 1:
@@ -27,7 +27,7 @@ public final class nd3 implements okb {
             case 3:
                 return (ud3) obj;
             default:
-                return (iw9) obj;
+                return (jw9) obj;
         }
     }
 }

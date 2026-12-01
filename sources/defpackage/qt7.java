@@ -1,123 +1,52 @@
 package defpackage;
 
-import android.content.SharedPreferences;
-import android.os.Bundle;
-import java.util.ArrayList;
-import java.util.Iterator;
-import org.telegram.tgnet.TLRPC;
+import android.view.View;
 import org.telegram.ui.NotificationsCustomSettingsActivity;
-public final class qt7 implements sk3, ed, qz8 {
-    public final NotificationsCustomSettingsActivity a;
+public final class qt7 implements Runnable {
+    public final byte a;
+    public final NotificationsCustomSettingsActivity b;
+    public final du7 c;
+    public final View d;
 
-    public qt7(NotificationsCustomSettingsActivity notificationsCustomSettingsActivity) {
-        this.a = notificationsCustomSettingsActivity;
+    public qt7(NotificationsCustomSettingsActivity notificationsCustomSettingsActivity, du7 du7Var, View view, int i, byte b) {
+        this.a = b;
+        this.b = notificationsCustomSettingsActivity;
+        this.c = du7Var;
+        this.d = view;
     }
 
     @Override
-    public final boolean F() {
-        return false;
-    }
-
-    @Override
-    public final void e(cu7 cu7Var) {
-        NotificationsCustomSettingsActivity notificationsCustomSettingsActivity = this.a;
-        notificationsCustomSettingsActivity.x.add(0, cu7Var);
-        notificationsCustomSettingsActivity.p0(true);
-    }
-
-    @Override
-    public final boolean q(yk3 yk3Var, ArrayList arrayList, CharSequence charSequence, boolean z, boolean z2, int i, int i2, w4c w4cVar) {
-        NotificationsCustomSettingsActivity notificationsCustomSettingsActivity = this.a;
-        notificationsCustomSettingsActivity.getClass();
-        int i3 = 0;
-        long j = ((ui7) arrayList.get(0)).a;
-        if (notificationsCustomSettingsActivity.s == 3) {
-            ArrayList arrayList2 = notificationsCustomSettingsActivity.w;
-            if (arrayList2 != null) {
-                Iterator it = arrayList2.iterator();
-                while (it.hasNext()) {
-                    if (((cu7) it.next()).d == j) {
-                        it.remove();
-                    }
-                }
-            }
-            ArrayList arrayList3 = notificationsCustomSettingsActivity.x;
-            if (arrayList3 != null) {
-                Iterator it2 = arrayList3.iterator();
-                while (it2.hasNext()) {
-                    if (((cu7) it2.next()).d == j) {
-                        it2.remove();
-                    }
-                }
-            }
-            ?? obj = new Object();
-            obj.d = j;
-            obj.e = true;
-            Boolean bool = notificationsCustomSettingsActivity.n;
-            if (bool != null && bool.booleanValue()) {
-                i3 = Integer.MAX_VALUE;
-            }
-            obj.c = i3;
-            ArrayList arrayList4 = notificationsCustomSettingsActivity.x;
-            if (arrayList4 == null) {
-                arrayList4 = new ArrayList();
-                notificationsCustomSettingsActivity.x = arrayList4;
-            }
-            arrayList4.add(obj);
-            notificationsCustomSettingsActivity.p0(true);
-            return true;
-        }
-        Bundle bundle = new Bundle();
-        bundle.putLong("dialog_id", j);
-        bundle.putBoolean("exception", true);
-        rz8 rz8Var = new rz8(bundle, notificationsCustomSettingsActivity.getResourceProvider());
-        rz8Var.s = new qt7(notificationsCustomSettingsActivity);
-        notificationsCustomSettingsActivity.presentFragment(rz8Var, true);
-        return true;
-    }
-
-    @Override
-    public final void r(hd hdVar, int i) {
-        NotificationsCustomSettingsActivity notificationsCustomSettingsActivity = this.a;
-        SharedPreferences.Editor edit = notificationsCustomSettingsActivity.getNotificationsSettings().edit();
-        int size = notificationsCustomSettingsActivity.x.size();
-        for (int i2 = 0; i2 < size; i2++) {
-            cu7 cu7Var = (cu7) notificationsCustomSettingsActivity.x.get(i2);
-            if (notificationsCustomSettingsActivity.s == 3) {
-                edit.remove("stories_" + cu7Var.d);
-            } else {
-                edit.remove("notify2_" + cu7Var.d).remove("custom_" + cu7Var.d);
-            }
-            notificationsCustomSettingsActivity.getMessagesStorage().G1(cu7Var.d, 0L);
-            TLRPC.Dialog dialog = (TLRPC.Dialog) notificationsCustomSettingsActivity.getMessagesController().R.f(cu7Var.d);
-            if (dialog != null) {
-                dialog.notify_settings = new TLRPC.TL_peerNotifySettings();
-            }
-        }
-        edit.commit();
-        int size2 = notificationsCustomSettingsActivity.x.size();
-        int i3 = 0;
-        while (true) {
-            ArrayList arrayList = notificationsCustomSettingsActivity.x;
-            if (i3 < size2) {
-                notificationsCustomSettingsActivity.getNotificationsController().c0(((cu7) arrayList.get(i3)).d, 0L, false);
-                i3++;
-            } else {
-                arrayList.clear();
-                notificationsCustomSettingsActivity.y.clear();
-                notificationsCustomSettingsActivity.p0(true);
-                notificationsCustomSettingsActivity.getNotificationCenter().k(nr7.f0, new Object[0]);
+    public final void run() {
+        byte b = this.a;
+        View view = this.d;
+        du7 du7Var = this.c;
+        NotificationsCustomSettingsActivity notificationsCustomSettingsActivity = this.b;
+        switch (b) {
+            case 0:
+                notificationsCustomSettingsActivity.p0(du7Var, view, false);
                 return;
-            }
+            case 1:
+                notificationsCustomSettingsActivity.f0(du7Var, view);
+                return;
+            case 2:
+                notificationsCustomSettingsActivity.l0(du7Var, view);
+                return;
+            case 3:
+                notificationsCustomSettingsActivity.m0(du7Var, view);
+                return;
+            case 4:
+                notificationsCustomSettingsActivity.f0(du7Var, view);
+                return;
+            default:
+                notificationsCustomSettingsActivity.p0(du7Var, view, true);
+                return;
         }
     }
 
-    @Override
-    public final boolean s(yk3 yk3Var) {
-        return false;
-    }
-
-    @Override
-    public final void m() {
+    public qt7(NotificationsCustomSettingsActivity notificationsCustomSettingsActivity, du7 du7Var, View view, boolean z, byte b) {
+        this.a = b;
+        this.b = notificationsCustomSettingsActivity;
+        this.c = du7Var;
+        this.d = view;
     }
 }

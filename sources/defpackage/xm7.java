@@ -19,11 +19,11 @@ import java.io.File;
 import java.util.HashSet;
 import org.telegram.messenger.ImageReceiver;
 import org.telegram.messenger.Utilities;
-public final class xm7 extends View implements vsb {
+public final class xm7 extends View implements xsb {
     public float E;
     public final lm F;
     public final lm G;
-    public final ysb a;
+    public final atb a;
     public final ImageReceiver b;
     public final Paint c;
     public final Paint d;
@@ -37,7 +37,7 @@ public final class xm7 extends View implements vsb {
     public float x;
     public float y;
 
-    public xm7(Context context, ysb ysbVar) {
+    public xm7(Context context, atb atbVar) {
         super(context);
         ImageReceiver imageReceiver = new ImageReceiver(this);
         this.b = imageReceiver;
@@ -62,13 +62,13 @@ public final class xm7 extends View implements vsb {
         gnVar.B = 0.35f;
         paint.setStyle(Paint.Style.STROKE);
         paint.setColor(-1);
-        this.a = ysbVar;
-        paint2.setColor(ctb.v0(ctb.Fi, ysbVar));
+        this.a = atbVar;
+        paint2.setColor(etb.v0(etb.Fi, atbVar));
         imageReceiver.q0(gl.M(6.0f));
-        f4f.a(this);
+        g4f.a(this);
     }
 
-    public final void a(int i, int i2, final cdb cdbVar) {
+    public final void a(int i, int i2, final ddb ddbVar) {
         String str;
         Uri withAppendedId;
         if (this.s != i) {
@@ -77,10 +77,10 @@ public final class xm7 extends View implements vsb {
             this.s = i;
         }
         this.e.t(Integer.toString(i2 + 1), false, true);
-        File file = cdbVar.O0;
+        File file = ddbVar.O0;
         if (file != null) {
             if (!TextUtils.equals(this.w, file.getPath())) {
-                this.w = cdbVar.O0.getPath();
+                this.w = ddbVar.O0.getPath();
                 Utilities.g.c(new Runnable(this) {
                     public final xm7 b;
 
@@ -91,18 +91,18 @@ public final class xm7 extends View implements vsb {
                     @Override
                     public final void run() {
                         byte b = r3;
-                        cdb cdbVar2 = cdbVar;
+                        ddb ddbVar2 = ddbVar;
                         final xm7 xm7Var = this.b;
                         switch (b) {
                             case 0:
                                 BitmapFactory.Options options = new BitmapFactory.Options();
                                 options.inJustDecodeBounds = true;
-                                BitmapFactory.decodeFile(cdbVar2.O0.getPath(), options);
-                                cdb.B(options, gl.M(94.0f));
+                                BitmapFactory.decodeFile(ddbVar2.O0.getPath(), options);
+                                ddb.B(options, gl.M(94.0f));
                                 options.inPreferredConfig = Bitmap.Config.ARGB_8888;
                                 options.inDither = true;
                                 options.inJustDecodeBounds = false;
-                                final Bitmap decodeFile = BitmapFactory.decodeFile(cdbVar2.O0.getPath(), options);
+                                final Bitmap decodeFile = BitmapFactory.decodeFile(ddbVar2.O0.getPath(), options);
                                 gl.d3(new Runnable() {
                                     @Override
                                     public final void run() {
@@ -123,12 +123,12 @@ public final class xm7 extends View implements vsb {
                             default:
                                 BitmapFactory.Options options2 = new BitmapFactory.Options();
                                 options2.inJustDecodeBounds = true;
-                                BitmapFactory.decodeFile(cdbVar2.L.getPath(), options2);
-                                cdb.B(options2, gl.M(94.0f));
+                                BitmapFactory.decodeFile(ddbVar2.L.getPath(), options2);
+                                ddb.B(options2, gl.M(94.0f));
                                 options2.inPreferredConfig = Bitmap.Config.ARGB_8888;
                                 options2.inDither = true;
                                 options2.inJustDecodeBounds = false;
-                                final Bitmap decodeFile2 = BitmapFactory.decodeFile(cdbVar2.L.getPath(), options2);
+                                final Bitmap decodeFile2 = BitmapFactory.decodeFile(ddbVar2.L.getPath(), options2);
                                 gl.d3(new Runnable() {
                                     @Override
                                     public final void run() {
@@ -150,19 +150,19 @@ public final class xm7 extends View implements vsb {
                     }
                 });
             }
-        } else if (cdbVar.K) {
-            Bitmap bitmap = cdbVar.M0;
+        } else if (ddbVar.K) {
+            Bitmap bitmap = ddbVar.M0;
             if (bitmap == null) {
                 bitmap = null;
             }
-            if (bitmap == null && (str = cdbVar.N) != null && str.startsWith("vthumb://")) {
-                if (!TextUtils.equals(this.w, cdbVar.N)) {
-                    String str2 = cdbVar.N;
+            if (bitmap == null && (str = ddbVar.N) != null && str.startsWith("vthumb://")) {
+                if (!TextUtils.equals(this.w, ddbVar.N)) {
+                    String str2 = ddbVar.N;
                     this.w = str2;
                     long parseLong = Long.parseLong(str2.substring(9));
                     if (bitmap == null && Build.VERSION.SDK_INT >= 29) {
                         try {
-                            if (cdbVar.K) {
+                            if (ddbVar.K) {
                                 withAppendedId = ContentUris.withAppendedId(MediaStore.Video.Media.EXTERNAL_CONTENT_URI, parseLong);
                             } else {
                                 withAppendedId = ContentUris.withAppendedId(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, parseLong);
@@ -177,9 +177,9 @@ public final class xm7 extends View implements vsb {
             }
             this.b.f0(bitmap);
         } else {
-            File file2 = cdbVar.L;
+            File file2 = ddbVar.L;
             if (file2 != null && !TextUtils.equals(this.w, file2.getPath())) {
-                this.w = cdbVar.L.getPath();
+                this.w = ddbVar.L.getPath();
                 Utilities.g.c(new Runnable(this) {
                     public final xm7 b;
 
@@ -190,18 +190,18 @@ public final class xm7 extends View implements vsb {
                     @Override
                     public final void run() {
                         byte b = r3;
-                        cdb cdbVar2 = cdbVar;
+                        ddb ddbVar2 = ddbVar;
                         final xm7 xm7Var = this.b;
                         switch (b) {
                             case 0:
                                 BitmapFactory.Options options = new BitmapFactory.Options();
                                 options.inJustDecodeBounds = true;
-                                BitmapFactory.decodeFile(cdbVar2.O0.getPath(), options);
-                                cdb.B(options, gl.M(94.0f));
+                                BitmapFactory.decodeFile(ddbVar2.O0.getPath(), options);
+                                ddb.B(options, gl.M(94.0f));
                                 options.inPreferredConfig = Bitmap.Config.ARGB_8888;
                                 options.inDither = true;
                                 options.inJustDecodeBounds = false;
-                                final Bitmap decodeFile = BitmapFactory.decodeFile(cdbVar2.O0.getPath(), options);
+                                final Bitmap decodeFile = BitmapFactory.decodeFile(ddbVar2.O0.getPath(), options);
                                 gl.d3(new Runnable() {
                                     @Override
                                     public final void run() {
@@ -222,12 +222,12 @@ public final class xm7 extends View implements vsb {
                             default:
                                 BitmapFactory.Options options2 = new BitmapFactory.Options();
                                 options2.inJustDecodeBounds = true;
-                                BitmapFactory.decodeFile(cdbVar2.L.getPath(), options2);
-                                cdb.B(options2, gl.M(94.0f));
+                                BitmapFactory.decodeFile(ddbVar2.L.getPath(), options2);
+                                ddb.B(options2, gl.M(94.0f));
                                 options2.inPreferredConfig = Bitmap.Config.ARGB_8888;
                                 options2.inDither = true;
                                 options2.inJustDecodeBounds = false;
-                                final Bitmap decodeFile2 = BitmapFactory.decodeFile(cdbVar2.L.getPath(), options2);
+                                final Bitmap decodeFile2 = BitmapFactory.decodeFile(ddbVar2.L.getPath(), options2);
                                 gl.d3(new Runnable() {
                                     @Override
                                     public final void run() {
@@ -366,10 +366,10 @@ public final class xm7 extends View implements vsb {
     @Override
     public final void updateColors() {
         try {
-            this.d.setColor(ctb.v0(ctb.Fi, this.a));
+            this.d.setColor(etb.v0(etb.Fi, this.a));
             invalidate();
         } catch (Exception e) {
-            ae4.g(e, true);
+            zd4.g(e, true);
         }
     }
 

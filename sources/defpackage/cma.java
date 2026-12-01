@@ -2,10 +2,10 @@ package defpackage;
 
 import android.view.View;
 public final class cma implements View.OnLayoutChangeListener {
-    public final eoa a;
+    public final foa a;
 
-    public cma(eoa eoaVar) {
-        this.a = eoaVar;
+    public cma(foa foaVar) {
+        this.a = foaVar;
     }
 
     @Override

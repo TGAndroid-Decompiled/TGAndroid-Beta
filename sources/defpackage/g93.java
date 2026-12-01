@@ -1,7 +1,7 @@
 package defpackage;
 
 import java.io.File;
-public final class g93 extends alb implements hu4 {
+public final class g93 extends blb implements gu4 {
     public final byte a;
     public byte b;
     public Object c;
@@ -33,12 +33,12 @@ public final class g93 extends alb implements hu4 {
     @Override
     public final Object invoke(Object obj, Object obj2) {
         byte b = this.a;
-        jec jecVar = jec.a;
+        lec lecVar = lec.a;
         switch (b) {
             case 0:
-                return ((g93) create((no4) obj, (dy2) obj2)).invokeSuspend(jecVar);
+                return ((g93) create((mo4) obj, (dy2) obj2)).invokeSuspend(lecVar);
             default:
-                return ((g93) create((kt8) obj, (dy2) obj2)).invokeSuspend(jecVar);
+                return ((g93) create((lt8) obj, (dy2) obj2)).invokeSuspend(lecVar);
         }
     }
 

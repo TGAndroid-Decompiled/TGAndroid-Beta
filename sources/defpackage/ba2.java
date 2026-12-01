@@ -1,7 +1,7 @@
 package defpackage;
 
 import org.telegram.tgnet.TLRPC;
-public final class ba2 implements ed, qi7, xf6, ni7 {
+public final class ba2 implements ed, pi7, wf6, mi7 {
     public final byte a;
     public final ha2 b;
 
@@ -19,14 +19,14 @@ public final class ba2 implements ed, qi7, xf6, ni7 {
         TLRPC.ChatFull chatFull = ha2Var.y0;
         chatFull.location = tL_channelLocation;
         chatFull.flags |= 32768;
-        ha2Var.t0(false, true);
+        ha2Var.u0(false, true);
         ha2Var.getMessagesController().e3(0, ha2Var.w0, true);
     }
 
     @Override
     public final void i(boolean z) {
         boolean P1 = gl.P1();
-        int i = nr7.s;
+        int i = or7.s;
         ha2 ha2Var = this.b;
         if (P1) {
             ha2Var.getNotificationCenter().k(i, Long.valueOf(-ha2Var.w0));
@@ -34,7 +34,7 @@ public final class ba2 implements ed, qi7, xf6, ni7 {
             ha2Var.getNotificationCenter().k(i, new Object[0]);
         }
         ha2Var.finishFragment();
-        ha2Var.getNotificationCenter().k(nr7.J2, Long.valueOf(-ha2Var.x0.id), null, ha2Var.x0, Boolean.valueOf(z));
+        ha2Var.getNotificationCenter().k(or7.J2, Long.valueOf(-ha2Var.x0.id), null, ha2Var.x0, Boolean.valueOf(z));
     }
 
     @Override
@@ -43,13 +43,13 @@ public final class ba2 implements ed, qi7, xf6, ni7 {
         ha2 ha2Var = this.b;
         switch (b) {
             case 0:
-                ha2Var.n0();
+                ha2Var.o0();
                 return;
             case 1:
                 ha2Var.finishFragment();
                 return;
             case 2:
-                ha2Var.n0();
+                ha2Var.o0();
                 return;
             default:
                 ha2Var.finishFragment();
@@ -63,7 +63,7 @@ public final class ba2 implements ed, qi7, xf6, ni7 {
         ha2 ha2Var = this.b;
         switch (b) {
             case 4:
-                ha2Var.x0(Long.valueOf(j));
+                ha2Var.y0(Long.valueOf(j));
                 return;
             default:
                 if (j == 0) {
@@ -77,7 +77,7 @@ public final class ba2 implements ed, qi7, xf6, ni7 {
                 if (chatFull != null) {
                     chatFull.hidden_prehistory = true;
                 }
-                ha2Var.n0();
+                ha2Var.o0();
                 return;
         }
     }

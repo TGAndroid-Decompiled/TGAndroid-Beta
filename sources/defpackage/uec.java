@@ -1,20 +1,42 @@
 package defpackage;
+public final class uec extends fd3 {
+    public final vec F;
 
-import java.nio.ByteBuffer;
-import java.util.logging.Logger;
-public final class uec extends dg0 {
-    public ByteBuffer d;
-
-    static {
-        Logger.getLogger(uec.class.getName());
+    public uec(vec vecVar) {
+        this.F = vecVar;
     }
 
     @Override
-    public final void b(ByteBuffer byteBuffer) {
-        this.d = (ByteBuffer) byteBuffer.slice().limit(this.b);
+    public final void M() {
+        vec vecVar = this.F;
+        if (vecVar.g1()) {
+            vecVar.invalidate();
+        }
+        vecVar.L1();
     }
 
-    public final String toString() {
-        return "UnknownDescriptor{tag=" + this.a + ", sizeOfInstance=" + this.b + ", data=" + this.d + '}';
+    @Override
+    public final void O() {
+        vec vecVar = this.F;
+        if (vecVar.g1()) {
+            vecVar.invalidate();
+        }
+        vecVar.L1();
+    }
+
+    @Override
+    public final void P(zc9 zc9Var) {
+        vec vecVar = this.F;
+        vecVar.invalidate();
+        vecVar.L1();
+    }
+
+    @Override
+    public final void Q() {
+        vec vecVar = this.F;
+        if (vecVar.g1()) {
+            vecVar.invalidate();
+        }
+        vecVar.L1();
     }
 }

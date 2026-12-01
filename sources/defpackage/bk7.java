@@ -19,9 +19,9 @@ public enum bk7 {
         this.b = i;
     }
 
-    public final int a(bjc bjcVar) {
+    public final int a(ejc ejcVar) {
         char c;
-        byte b = bjcVar.a;
+        byte b = ejcVar.a;
         if (b <= 9) {
             c = 0;
         } else if (b <= 26) {

@@ -1,27 +1,43 @@
 package defpackage;
-public final class e79 implements Runnable {
-    public final byte a;
-    public final uo0 b;
-    public final u69 c;
 
-    public e79(uo0 uo0Var, u69 u69Var, byte b) {
-        this.a = b;
-        this.b = uo0Var;
-        this.c = u69Var;
+import java.io.InputStream;
+public final class e79 extends u51 {
+    public final long d;
+
+    public e79(InputStream inputStream, long j, long j2) {
+        super(inputStream, j);
+        this.d = j + j2;
+    }
+
+    public final long e() {
+        return this.d - this.b;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        u69 u69Var = this.c;
-        uo0 uo0Var = this.b;
-        switch (b) {
-            case 0:
-                gl.d3(new e79(uo0Var, u69Var, (byte) 1));
-                return;
-            default:
-                uo0Var.removeView(u69Var);
-                return;
+    public final int read(byte[] bArr, int i, int i2) {
+        long j = this.b;
+        long j2 = this.d;
+        if (i2 + j > j2 && (i2 = (int) (j2 - j)) == 0) {
+            return -1;
         }
+        return super.read(bArr, i, i2);
+    }
+
+    @Override
+    public final long skip(long j) {
+        long j2 = this.b;
+        long j3 = this.d;
+        if (j2 + j > j3) {
+            j = (int) (j3 - j2);
+        }
+        return super.skip(j);
+    }
+
+    @Override
+    public final int read() {
+        if (this.b == this.d) {
+            return -1;
+        }
+        return super.read();
     }
 }

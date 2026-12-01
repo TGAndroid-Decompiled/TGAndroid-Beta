@@ -1,58 +1,62 @@
 package defpackage;
 
-import android.os.Bundle;
-import j$.util.Objects;
-public final class db8 extends i79 {
-    public static final String c;
-    public final float b;
+import java.io.ByteArrayOutputStream;
+import java.nio.ByteBuffer;
+import java.util.zip.Deflater;
+import java.util.zip.DeflaterOutputStream;
+public final class db8 extends m4d {
+    public static final byte[] e = {0, 0, -1, -1};
+    public int c;
+    public dd d;
 
-    static {
-        String str = jhc.a;
-        c = "1";
+    public static byte[] a(byte[] r14) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.db8.a(byte[]):byte[]");
     }
 
-    public db8(float f) {
-        boolean z;
-        if (f >= 0.0f && f <= 100.0f) {
-            z = true;
-        } else {
-            z = false;
+    public final byte[] b(byte[] bArr) {
+        int i = this.c;
+        if (i == 32768 || bArr.length < i) {
+            try {
+                ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
+                Deflater deflater = new Deflater(-1, true);
+                DeflaterOutputStream deflaterOutputStream = new DeflaterOutputStream(byteArrayOutputStream, deflater);
+                deflaterOutputStream.write(bArr, 0, bArr.length);
+                deflaterOutputStream.close();
+                deflater.end();
+                return a(byteArrayOutputStream.toByteArray());
+            } catch (Exception e2) {
+                throw new l4d(42, m00.i("Failed to compress the message: ", e2.getMessage()), e2);
+            }
         }
-        x1f.e("percent must be in the range of [0, 100]", z);
-        this.b = f;
+        return bArr;
     }
 
-    @Override
-    public final boolean b() {
-        if (this.b != -1.0f) {
-            return true;
+    public final byte[] c(byte[] bArr) {
+        dd ddVar = new dd(bArr.length + 4, (byte) 3);
+        ddVar.n0(bArr);
+        ddVar.n0(e);
+        dd ddVar2 = this.d;
+        if (ddVar2 == null) {
+            ddVar2 = new dd(0, (byte) 3);
+            this.d = ddVar2;
         }
-        return false;
-    }
-
-    @Override
-    public final Bundle c() {
-        Bundle bundle = new Bundle();
-        bundle.putInt(i79.a, 1);
-        bundle.putFloat(c, this.b);
-        return bundle;
-    }
-
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof db8)) {
-            return false;
+        int i = ddVar2.b;
+        try {
+            af3.a(ddVar, ddVar2);
+            dd ddVar3 = this.d;
+            byte[] s0 = ddVar3.s0(i, ddVar3.b);
+            dd ddVar4 = this.d;
+            if (((ByteBuffer) ddVar4.c).capacity() > 0) {
+                int i2 = ddVar4.b;
+                byte[] s02 = ddVar4.s0(i2, i2);
+                ByteBuffer wrap = ByteBuffer.wrap(s02);
+                ddVar4.c = wrap;
+                wrap.position(s02.length);
+                ddVar4.b = s02.length;
+            }
+            return s0;
+        } catch (Exception e2) {
+            throw new l4d(43, m00.i("Failed to decompress the message: ", e2.getMessage()), e2);
         }
-        if (this.b != ((db8) obj).b) {
-            return false;
-        }
-        return true;
-    }
-
-    public final int hashCode() {
-        return Objects.hash(Float.valueOf(this.b));
-    }
-
-    public db8() {
-        this.b = -1.0f;
     }
 }

@@ -1,18 +1,15 @@
 package defpackage;
 
 import org.telegram.messenger.voip.VoIPService;
-import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 public final class uqc implements Runnable {
     public final byte a;
     public final VoIPService b;
     public final TLRPC.TL_error c;
-    public final TLObject d;
 
-    public uqc(VoIPService voIPService, TLObject tLObject, TLRPC.TL_error tL_error) {
-        this.a = (byte) 2;
+    public uqc(VoIPService voIPService, TLRPC.TL_error tL_error, byte b) {
+        this.a = b;
         this.b = voIPService;
-        this.d = tLObject;
         this.c = tL_error;
     }
 
@@ -20,25 +17,17 @@ public final class uqc implements Runnable {
     public final void run() {
         byte b = this.a;
         TLRPC.TL_error tL_error = this.c;
-        TLObject tLObject = this.d;
         VoIPService voIPService = this.b;
         switch (b) {
             case 0:
-                voIPService.lambda$acceptIncomingCall$98(tL_error, tLObject);
+                voIPService.lambda$startGroupCall$31(tL_error);
                 return;
             case 1:
-                voIPService.lambda$processAcceptedCall$22(tL_error, tLObject);
+                voIPService.lambda$startScreenCapture$62(tL_error);
                 return;
             default:
-                voIPService.lambda$startGroupCheckShortpoll$64(tLObject, tL_error);
+                voIPService.lambda$startGroupCall$25(tL_error);
                 return;
         }
-    }
-
-    public uqc(VoIPService voIPService, TLRPC.TL_error tL_error, TLObject tLObject, byte b) {
-        this.a = b;
-        this.b = voIPService;
-        this.c = tL_error;
-        this.d = tLObject;
     }
 }

@@ -1,110 +1,55 @@
 package defpackage;
 
-import android.view.KeyEvent;
-import java.util.ArrayList;
-import org.telegram.messenger.support.LongSparseIntArray;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class iz4 implements Runnable {
-    public final byte a;
-    public final Object b;
-    public final Object c;
-    public final Object d;
-    public final Object e;
-    public final Object f;
+import android.graphics.Canvas;
+import android.graphics.LinearGradient;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.graphics.Shader;
+import android.text.TextPaint;
+import android.text.style.ReplacementSpan;
+public final class iz4 extends ReplacementSpan {
+    public final TextPaint a;
+    public final Paint b;
+    public final RectF c;
+    public final boolean d;
 
-    public iz4(KeyEvent.Callback callback, TLObject tLObject, Object obj, TLRPC.TL_error tL_error, TLObject tLObject2, byte b) {
-        this.a = b;
-        this.b = callback;
-        this.c = tLObject;
-        this.d = obj;
-        this.f = tL_error;
-        this.e = tLObject2;
-    }
-
-    private final void a() {
-        TLRPC.TL_channels_channelParticipants tL_channels_channelParticipants;
-        fg7 fg7Var = (fg7) this.b;
-        TLRPC.TL_error tL_error = (TLRPC.TL_error) this.f;
-        TLObject tLObject = (TLObject) this.c;
-        Long l = (Long) this.d;
-        l04 l04Var = (l04) this.e;
-        if (tL_error == null) {
-            TLRPC.TL_channels_channelParticipants tL_channels_channelParticipants2 = (TLRPC.TL_channels_channelParticipants) tLObject;
-            fg7Var.j4(tL_channels_channelParticipants2.users, false);
-            fg7Var.c4(tL_channels_channelParticipants2.chats, false);
-            fg7Var.getMessagesStorage().n1(tL_channels_channelParticipants2.users, tL_channels_channelParticipants2.chats, true, true);
-            vi7 messagesStorage = fg7Var.getMessagesStorage();
-            messagesStorage.a.c(new ei7(messagesStorage, l.longValue(), tL_channels_channelParticipants2.participants, (byte) 6));
-            fg7Var.o1.add(l);
-        }
-        fg7Var.n1.remove(l);
-        if (l04Var != null) {
-            if (tLObject instanceof TLRPC.TL_channels_channelParticipants) {
-                tL_channels_channelParticipants = (TLRPC.TL_channels_channelParticipants) tLObject;
-            } else {
-                tL_channels_channelParticipants = null;
-            }
-            l04Var.a(tL_channels_channelParticipants);
-        }
-    }
-
-    private final void b() {
-        long j;
-        vi7 vi7Var = (vi7) this.b;
-        gl6 gl6Var = (gl6) this.f;
-        vi7Var.getMessagesController().j4((ArrayList) this.c, true);
-        vi7Var.getMessagesController().c4((ArrayList) this.d, true);
-        vi7Var.getMessagesController().g4((ArrayList) this.e);
-        for (int i = 0; i < gl6Var.m(); i++) {
-            long j2 = gl6Var.j(i);
-            ri7 ri7Var = (ri7) gl6Var.n(i);
-            if (!vi7Var.getMessagesController().v2(j2) && !vi7Var.u0(8, j2) && !vi7Var.getMessagesController().C2(j2)) {
-                j = j2;
-            } else {
-                fg7 messagesController = vi7Var.getMessagesController();
-                j = j2;
-                vi7 messagesStorage = messagesController.getMessagesStorage();
-                messagesStorage.a.c(new xf2(messagesStorage, j, new id7(messagesController, j), (byte) 5));
-            }
-            int i2 = ri7Var.a;
-            vi7Var.getMessagesController().r3(j, i2, i2, ri7Var.b, false, 0L, ri7Var.c, true, 0);
-        }
-    }
-
-    private final void c() {
-        ((vi7) this.b).W1(null, (LongSparseIntArray) this.c, (LongSparseIntArray) this.d, (gl6) this.e, (LongSparseIntArray) this.f);
+    public iz4(int i, boolean z) {
+        TextPaint textPaint = new TextPaint(1);
+        this.a = textPaint;
+        Paint paint = new Paint(1);
+        this.b = paint;
+        this.c = new RectF();
+        this.d = z;
+        textPaint.setTypeface(gl.o1("fonts/rmono.ttf"));
+        textPaint.setTextSize(gl.M(13.0f));
+        textPaint.setColor(i);
+        paint.setColor(etb.p1(0.08f, i));
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.iz4.run():void");
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        TextPaint textPaint = this.a;
+        float measureText = textPaint.measureText(charSequence, i, i2);
+        float f2 = (i3 + i5) / 2.0f;
+        RectF rectF = this.c;
+        rectF.set(f, f2 - gl.M(9.5f), f + measureText + gl.M(8.0f), gl.M(9.5f) + f2);
+        canvas.drawRoundRect(rectF, gl.M(6.0f), gl.M(6.0f), this.b);
+        if (this.d) {
+            int color = textPaint.getColor();
+            int p1 = etb.p1(0.0f, color);
+            float M = f + gl.M(4.0f);
+            textPaint.setShader(new LinearGradient(M, 0.0f, M + measureText, 0.0f, new int[]{color, p1, p1, color}, new float[]{0.17f, 0.41f, 0.59f, 0.87f}, Shader.TileMode.CLAMP));
+        }
+        Paint.FontMetrics fontMetrics = textPaint.getFontMetrics();
+        canvas.drawText(charSequence, i, i2, f + gl.M(4.0f), et2.B(fontMetrics.ascent, fontMetrics.descent, 2.0f, f2), textPaint);
+        textPaint.setShader(null);
     }
 
-    public iz4(Object obj, Object obj2, Object obj3, Object obj4, Object obj5, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
-        this.d = obj3;
-        this.e = obj4;
-        this.f = obj5;
-    }
-
-    public iz4(Object obj, Object obj2, TLObject tLObject, TLObject tLObject2, TLRPC.TL_error tL_error, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.d = obj2;
-        this.c = tLObject;
-        this.e = tLObject2;
-        this.f = tL_error;
-    }
-
-    public iz4(Object obj, TLRPC.TL_error tL_error, Object obj2, Object obj3, Object obj4, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.f = tL_error;
-        this.c = obj2;
-        this.d = obj3;
-        this.e = obj4;
+    @Override
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        if (fontMetricsInt != null) {
+            paint.getFontMetricsInt(fontMetricsInt);
+        }
+        return gl.M(11.0f) + ((int) Math.ceil(this.a.measureText(charSequence, i, i2)));
     }
 }

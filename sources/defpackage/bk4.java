@@ -6,10 +6,10 @@ import java.security.Signature;
 import javax.crypto.Cipher;
 import javax.crypto.Mac;
 public final class bk4 extends FingerprintManager.AuthenticationCallback {
-    public final red a;
+    public final sed a;
 
-    public bk4(red redVar) {
-        this.a = redVar;
+    public bk4(sed sedVar) {
+        this.a = sedVar;
     }
 
     @Override
@@ -47,9 +47,9 @@ public final class bk4 extends FingerprintManager.AuthenticationCallback {
 
     @Override
     public final void onAuthenticationSucceeded(FingerprintManager.AuthenticationResult authenticationResult) {
-        red redVar = this.a;
-        vn3 f = ck4.f(ck4.b(authenticationResult));
-        redVar.getClass();
+        sed sedVar = this.a;
+        un3 f = ck4.f(ck4.b(authenticationResult));
+        sedVar.getClass();
         sj0 sj0Var = null;
         if (f != null) {
             Cipher cipher = (Cipher) f.c;
@@ -67,6 +67,6 @@ public final class bk4 extends FingerprintManager.AuthenticationCallback {
                 }
             }
         }
-        ((f50) redVar.a).c.b(new rj0(sj0Var, 2));
+        ((f50) sedVar.a).c.b(new rj0(sj0Var, 2));
     }
 }

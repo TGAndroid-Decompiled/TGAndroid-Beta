@@ -1,19 +1,17 @@
 package defpackage;
-public abstract class p2e {
-    public static int a(int i) {
-        if (i != 0) {
-            if (i != 90) {
-                if (i != 180) {
-                    if (i == 270) {
-                        return 3;
-                    }
-                    ue6.j(mm9.j(i, "Invalid rotation: "));
-                    return 0;
-                }
-                return 2;
-            }
-            return 1;
+public final class p2e implements hv7 {
+    public static final p2e a = new Object();
+
+    static {
+        psb.z(psb.o(shd.class, new pgd(1)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            iv7 iv7Var = (iv7) obj2;
+            throw null;
         }
-        return 0;
+        throw new ClassCastException();
     }
 }

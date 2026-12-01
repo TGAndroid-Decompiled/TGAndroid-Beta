@@ -1,17 +1,6 @@
 package defpackage;
-public final class ise implements gv7 {
-    public static final ise a = new Object();
-
-    static {
-        nsb.z(nsb.r(uud.class, nsb.v(nsb.r(uud.class, nsb.v(nsb.r(uud.class, new mtd(1)), 2)), 3)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            hv7 hv7Var = (hv7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+public abstract class ise {
+    public static final java.lang.Object a(defpackage.mo4 r8, defpackage.lt8 r9, boolean r10, defpackage.ey2 r11) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ise.a(mo4, lt8, boolean, ey2):java.lang.Object");
     }
 }

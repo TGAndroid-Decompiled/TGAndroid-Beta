@@ -48,9 +48,9 @@ public final class pi9 {
             default:
                 try {
                     Resources resources2 = context.getResources();
-                    vic vicVar = new vic();
-                    vicVar.inflate(resources2, xmlResourceParser, attributeSet, theme);
-                    return vicVar;
+                    yic yicVar = new yic();
+                    yicVar.inflate(resources2, xmlResourceParser, attributeSet, theme);
+                    return yicVar;
                 } catch (Exception e4) {
                     Log.e("VdcInflateDelegate", "Exception while inflating <vector>", e4);
                     return null;

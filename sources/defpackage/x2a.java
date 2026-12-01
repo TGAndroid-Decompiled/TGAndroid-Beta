@@ -1,115 +1,52 @@
 package defpackage;
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.RectF;
-import android.text.StaticLayout;
-import android.text.TextPaint;
-import android.widget.FrameLayout;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.animation.AnimatorSet;
 import org.telegram.ui.SecretMediaViewer;
-public final class x2a extends FrameLayout {
-    public static final int E = 0;
-    public final Paint a;
-    public final Paint b;
-    public final RectF c;
-    public final wxb d;
-    public boolean e;
-    public long f;
-    public long h;
-    public final r69 n;
-    public final TextPaint r;
-    public StaticLayout s;
-    public float w;
-    public float x;
-    public final SecretMediaViewer y;
+public final class x2a extends AnimatorListenerAdapter {
+    public final byte a;
+    public final SecretMediaViewer b;
 
-    public x2a(SecretMediaViewer secretMediaViewer, Activity activity) {
-        super(activity);
-        this.y = secretMediaViewer;
-        this.c = new RectF();
-        this.d = new wxb();
-        this.r = new TextPaint(1);
-        setWillNotDraw(false);
-        Paint paint = new Paint(1);
-        this.b = paint;
-        paint.setStrokeWidth(gl.M(1.5f));
-        paint.setColor(-1644826);
-        Paint.Cap cap = Paint.Cap.ROUND;
-        paint.setStrokeCap(cap);
-        Paint.Style style = Paint.Style.STROKE;
-        paint.setStyle(style);
-        Paint paint2 = new Paint(1);
-        this.a = paint2;
-        paint2.setStyle(style);
-        paint2.setStrokeCap(cap);
-        paint2.setColor(-1644826);
-        paint2.setStrokeWidth(gl.M(2.0f));
-        new Paint(1).setColor(2130706432);
-        r69 r69Var = new r69(2131624021, gl.M(16.0f), gl.M(16.0f));
-        this.n = r69Var;
-        r69Var.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
-        r69Var.M(this);
-        r69Var.start();
+    public x2a(SecretMediaViewer secretMediaViewer, byte b) {
+        this.a = b;
+        this.b = secretMediaViewer;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        SecretMediaViewer secretMediaViewer;
-        float max;
-        a87 a87Var = this.y.g0;
-        if (a87Var != null) {
-            TLRPC.Message message = a87Var.k;
-            if (message.destroyTime != 0 || message.ttl == Integer.MAX_VALUE) {
-                if (this.f == 0) {
-                    max = 1.0f;
-                } else {
-                    max = ((float) Math.max(0L, this.f - (System.currentTimeMillis() + (ConnectionsManager.getInstance(secretMediaViewer.a).getTimeDifference() * 1000)))) / (((float) this.h) * 1000.0f);
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        SecretMediaViewer secretMediaViewer = this.b;
+        switch (b) {
+            case 0:
+                Runnable runnable = secretMediaViewer.n0;
+                if (runnable != null) {
+                    runnable.run();
+                    secretMediaViewer.n0 = null;
+                    return;
                 }
-                boolean z = this.e;
-                Paint paint = this.b;
-                Paint paint2 = this.a;
-                RectF rectF = this.c;
-                if (z) {
-                    canvas.save();
-                    mm9.m(this.x, 2.0f, rectF.centerY(), rectF.centerX() - (this.w / 2.0f), canvas);
-                    this.s.draw(canvas);
-                    canvas.restore();
-                    canvas.drawArc(rectF, 90.0f, 180.0f, false, paint2);
-                    float f = 19.285715f;
-                    for (int i = 0; i < 5; i++) {
-                        canvas.drawArc(rectF, f + 270.0f, 12.857143f, false, paint2);
-                        f += 32.14286f;
-                    }
-                    this.d.a(0.0f, 1.0f, canvas, paint, rectF);
-                } else {
-                    float centerX = rectF.centerX();
-                    float centerY = rectF.centerY() - gl.M(1.0f);
-                    float M = gl.M(8.0f);
-                    r69 r69Var = this.n;
-                    r69Var.setBounds((int) (centerX - M), (int) (centerY - M), (int) (centerX + M), (int) (centerY + M));
-                    r69Var.draw(canvas);
-                    float f2 = max * (-360.0f);
-                    canvas.drawArc(rectF, -90.0f, f2, false, paint2);
-                    this.d.a(f2, 1.0f, canvas, paint, rectF);
+                return;
+            case 1:
+                AnimatorSet animatorSet = secretMediaViewer.H;
+                if (animatorSet != null && animatorSet.equals(animator)) {
+                    secretMediaViewer.G.setVisibility(8);
+                    secretMediaViewer.H = null;
+                    secretMediaViewer.Z.scrollTo(0, 0);
+                    return;
                 }
-                invalidate();
-            }
+                return;
+            case 2:
+                Runnable runnable2 = secretMediaViewer.n0;
+                if (runnable2 != null) {
+                    runnable2.run();
+                    secretMediaViewer.n0 = null;
+                    return;
+                }
+                return;
+            default:
+                secretMediaViewer.J0 = null;
+                secretMediaViewer.e.invalidate();
+                return;
         }
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        float measuredWidth = getMeasuredWidth() - gl.M(35.0f);
-        float measuredHeight = getMeasuredHeight() / 2.0f;
-        float O = gl.O(10.5f);
-        this.c.set(measuredWidth - O, measuredHeight - O, measuredWidth + O, O + measuredHeight);
-        setPivotX(measuredWidth);
-        setPivotY(measuredHeight);
     }
 }

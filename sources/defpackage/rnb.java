@@ -1,25 +1,11 @@
 package defpackage;
+public final class rnb {
+    public final xnb a;
+    public final znb b;
+    public boolean c = true;
 
-import android.util.Pair;
-import java.lang.reflect.Array;
-import java.util.ArrayList;
-public final class rnb extends ArrayList {
-    public final Class a;
-    public final Class b;
-
-    public rnb(Class cls, Class cls2) {
-        this.a = cls;
-        this.b = cls2;
-    }
-
-    public final gs9 h() {
-        int size = size();
-        Object[] objArr = (Object[]) Array.newInstance(this.a, size);
-        Object[] objArr2 = (Object[]) Array.newInstance(this.b, size);
-        for (int i = 0; i < size; i++) {
-            objArr[i] = ((Pair) get(i)).first;
-            objArr2[i] = ((Pair) get(i)).second;
-        }
-        return new gs9(objArr, objArr2);
+    public rnb(xnb xnbVar, znb znbVar) {
+        this.a = xnbVar;
+        this.b = znbVar;
     }
 }

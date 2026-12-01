@@ -1,25 +1,19 @@
 package defpackage;
 
-import org.telegram.messenger.voip.Instance;
-public final class uu9 implements Instance.OnStateUpdatedListener {
-    public final wu9 a;
+import org.telegram.messenger.voip.VoIPService;
+import org.webrtc.VideoFrame;
+public final class uu9 extends VoIPService.ProxyVideoSink {
+    public final xu9 a;
 
-    public uu9(wu9 wu9Var) {
-        this.a = wu9Var;
+    public uu9(xu9 xu9Var) {
+        this.a = xu9Var;
     }
 
     @Override
-    public final void onStateUpdated(int i, boolean z) {
-        ae4.b("[LivePlayer] connectionState = " + i);
-        wu9 wu9Var = this.a;
-        boolean z2 = true;
-        if (i != 3 && i != 1 && i != 2) {
-            z2 = false;
+    public final synchronized void onFrame(VideoFrame videoFrame) {
+        super.onFrame(videoFrame);
+        if (this.a.r) {
+            gl.d3(new v89(this, (byte) 23));
         }
-        if (wu9Var.G == z2) {
-            return;
-        }
-        wu9Var.G = z2;
-        gl.d3(new bd6(wu9Var, (byte) 3));
     }
 }

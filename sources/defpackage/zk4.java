@@ -14,16 +14,16 @@ public final class zk4 implements OnSuccessListener, OnFailureListener {
 
     @Override
     public final void onFailure(Exception exc) {
-        ae4.g(exc, true);
+        zd4.g(exc, true);
         this.a.a(Collections.EMPTY_LIST);
     }
 
     @Override
     public final void onSuccess(Object obj) {
         ArrayList arrayList = new ArrayList();
-        for (zic zicVar : (List) obj) {
-            if (zicVar.c == 1) {
-                arrayList.add(zicVar);
+        for (cjc cjcVar : (List) obj) {
+            if (cjcVar.c == 1) {
+                arrayList.add(cjcVar);
             }
         }
         this.a.a(arrayList);

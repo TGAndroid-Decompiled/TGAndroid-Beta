@@ -2,12 +2,12 @@ package defpackage;
 
 import android.graphics.Point;
 import org.telegram.ui.ActionBar.e;
-public final class rla implements kb9 {
+public final class rla implements lb9 {
     public final gla a;
-    public final eoa b;
+    public final foa b;
 
-    public rla(eoa eoaVar, gla glaVar) {
-        this.b = eoaVar;
+    public rla(foa foaVar, gla glaVar) {
+        this.b = foaVar;
         this.a = glaVar;
     }
 

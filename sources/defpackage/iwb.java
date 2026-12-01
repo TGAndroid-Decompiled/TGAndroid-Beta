@@ -1,73 +1,71 @@
 package defpackage;
 
-import sun.misc.Unsafe;
-public final class iwb extends ly5 {
-    public static final long h = dx.a.objectFieldOffset(iwb.class.getDeclaredField("_state$volatile"));
-    private volatile int _state$volatile;
-    public final Thread e = Thread.currentThread();
-    public lq3 f;
+import java.util.Arrays;
+public abstract class iwb {
+    public static final long b = dx.a.objectFieldOffset(iwb.class.getDeclaredField("_size$volatile"));
+    private volatile int _size$volatile;
+    public i64[] a;
 
-    public static void n(int i) {
-        throw new IllegalStateException(("Illegal state " + i).toString());
+    public final void a(i64 i64Var) {
+        i64Var.d((j64) this);
+        i64[] i64VarArr = this.a;
+        if (i64VarArr == null) {
+            i64VarArr = new i64[4];
+            this.a = i64VarArr;
+        } else if (b() >= i64VarArr.length) {
+            i64VarArr = (i64[]) Arrays.copyOf(i64VarArr, b() << 1);
+            this.a = i64VarArr;
+        }
+        int b2 = b();
+        dx.a.putIntVolatile(this, b, b2 + 1);
+        i64VarArr[b2] = i64Var;
+        i64Var.b = b2;
+        e(b2);
     }
 
-    @Override
-    public final boolean k() {
-        return true;
+    public final int b() {
+        return dx.a.getIntVolatile(this, b);
     }
 
-    @Override
-    public final void l(Throwable th) {
-        while (true) {
-            Unsafe unsafe = dx.a;
-            long j = h;
-            int intVolatile = unsafe.getIntVolatile(this, j);
-            if (intVolatile != 0) {
-                if (intVolatile != 1 && intVolatile != 2 && intVolatile != 3) {
-                    n(intVolatile);
-                    throw null;
-                }
-                return;
+    public final void c(i64 i64Var) {
+        synchronized (this) {
+            if (i64Var.b() != null) {
+                d(i64Var.b);
             }
-            iwb iwbVar = this;
-            if (unsafe.compareAndSwapInt(iwbVar, h, intVolatile, 2)) {
-                iwbVar.e.interrupt();
-                unsafe.putIntVolatile(iwbVar, j, 3);
-                return;
-            }
-            this = iwbVar;
         }
     }
 
-    public final void m() {
-        iwb iwbVar;
-        while (true) {
-            Unsafe unsafe = dx.a;
-            long j = h;
-            int intVolatile = unsafe.getIntVolatile(this, j);
-            if (intVolatile != 0) {
-                if (intVolatile != 2) {
-                    if (intVolatile == 3) {
-                        Thread.interrupted();
-                        return;
-                    } else {
-                        n(intVolatile);
-                        throw null;
-                    }
-                }
-                iwbVar = this;
-            } else {
-                iwbVar = this;
-                if (unsafe.compareAndSwapInt(iwbVar, j, intVolatile, 1)) {
-                    lq3 lq3Var = iwbVar.f;
-                    if (lq3Var != null) {
-                        lq3Var.dispose();
-                        return;
-                    }
-                    return;
-                }
+    public final defpackage.i64 d(int r8) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.iwb.d(int):i64");
+    }
+
+    public final void e(int i) {
+        while (i > 0) {
+            i64[] i64VarArr = this.a;
+            i64VarArr.getClass();
+            int i2 = (i - 1) / 2;
+            i64 i64Var = i64VarArr[i2];
+            i64Var.getClass();
+            i64 i64Var2 = i64VarArr[i];
+            i64Var2.getClass();
+            if (i64Var.compareTo(i64Var2) <= 0) {
+                return;
             }
-            this = iwbVar;
+            f(i, i2);
+            i = i2;
         }
+    }
+
+    public final void f(int i, int i2) {
+        i64[] i64VarArr = this.a;
+        i64VarArr.getClass();
+        i64 i64Var = i64VarArr[i2];
+        i64Var.getClass();
+        i64 i64Var2 = i64VarArr[i];
+        i64Var2.getClass();
+        i64VarArr[i] = i64Var;
+        i64VarArr[i2] = i64Var2;
+        i64Var.b = i;
+        i64Var2.b = i2;
     }
 }

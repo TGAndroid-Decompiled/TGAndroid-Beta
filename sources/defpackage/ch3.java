@@ -16,16 +16,16 @@ public final class ch3 implements sk3, pv2 {
 
     @Override
     public final void b(TLRPC.User user) {
-        this.a.p0(user);
+        this.a.q0(user);
     }
 
     @Override
-    public final boolean q(yk3 yk3Var, ArrayList arrayList, CharSequence charSequence, boolean z, boolean z2, int i, int i2, w4c w4cVar) {
+    public final boolean q(yk3 yk3Var, ArrayList arrayList, CharSequence charSequence, boolean z, boolean z2, int i, int i2, y4c y4cVar) {
         if (!arrayList.isEmpty()) {
             long j = ((ui7) arrayList.get(0)).a;
             if (bh3.D(j)) {
                 gh3 gh3Var = this.a;
-                gh3Var.p0(gh3Var.getMessagesController().X1(Long.valueOf(j)));
+                gh3Var.q0(gh3Var.getMessagesController().X1(Long.valueOf(j)));
                 return true;
             }
             return true;

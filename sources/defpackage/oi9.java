@@ -1,3 +1,3 @@
 package defpackage;
-public final class oi9 extends ql6 {
+public final class oi9 extends pl6 {
 }

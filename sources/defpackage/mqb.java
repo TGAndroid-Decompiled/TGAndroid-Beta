@@ -1,372 +1,60 @@
 package defpackage;
 
-import j$.util.Objects;
-import java.util.ArrayList;
-public final class mqb extends xo5 {
-    public final String b;
-    public final pr5 c;
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.drawable.ColorDrawable;
+import android.graphics.drawable.Drawable;
+public final class mqb extends nqb {
+    public Drawable E;
+    public int F;
+    public boolean G;
+    public final atb x;
+    public ColorDrawable y;
 
-    public mqb(String str, String str2, ce9 ce9Var) {
-        super(str);
-        x1f.f(!ce9Var.isEmpty());
-        this.b = str2;
-        pr5 q = pr5.q(ce9Var);
-        this.c = q;
-        String str3 = (String) q.get(0);
+    public mqb(Context context, atb atbVar) {
+        super(context, atbVar);
+        this.x = atbVar;
     }
 
-    public static ArrayList d(String str) {
-        ArrayList arrayList = new ArrayList();
-        try {
-            if (str.length() >= 10) {
-                arrayList.add(Integer.valueOf(Integer.parseInt(str.substring(0, 4))));
-                arrayList.add(Integer.valueOf(Integer.parseInt(str.substring(5, 7))));
-                arrayList.add(Integer.valueOf(Integer.parseInt(str.substring(8, 10))));
-                return arrayList;
-            } else if (str.length() >= 7) {
-                arrayList.add(Integer.valueOf(Integer.parseInt(str.substring(0, 4))));
-                arrayList.add(Integer.valueOf(Integer.parseInt(str.substring(5, 7))));
-                return arrayList;
-            } else {
-                if (str.length() >= 4) {
-                    arrayList.add(Integer.valueOf(Integer.parseInt(str.substring(0, 4))));
-                }
-                return arrayList;
-            }
-        } catch (NumberFormatException unused) {
-            return new ArrayList();
-        }
-    }
-
-    @Override
-    public final void b(pw6 pw6Var) {
-        char c;
-        String str = this.a;
-        switch (str.hashCode()) {
-            case 82815:
-                if (str.equals("TAL")) {
-                    c = 0;
-                    break;
-                }
-                c = 65535;
-                break;
-            case 82878:
-                if (str.equals("TCM")) {
-                    c = 1;
-                    break;
-                }
-                c = 65535;
-                break;
-            case 82897:
-                if (str.equals("TDA")) {
-                    c = 2;
-                    break;
-                }
-                c = 65535;
-                break;
-            case 83253:
-                if (str.equals("TP1")) {
-                    c = 3;
-                    break;
-                }
-                c = 65535;
-                break;
-            case 83254:
-                if (str.equals("TP2")) {
-                    c = 4;
-                    break;
-                }
-                c = 65535;
-                break;
-            case 83255:
-                if (str.equals("TP3")) {
-                    c = 5;
-                    break;
-                }
-                c = 65535;
-                break;
-            case 83341:
-                if (str.equals("TRK")) {
-                    c = 6;
-                    break;
-                }
-                c = 65535;
-                break;
-            case 83378:
-                if (str.equals("TT2")) {
-                    c = 7;
-                    break;
-                }
-                c = 65535;
-                break;
-            case 83536:
-                if (str.equals("TXT")) {
-                    c = '\b';
-                    break;
-                }
-                c = 65535;
-                break;
-            case 83552:
-                if (str.equals("TYE")) {
-                    c = '\t';
-                    break;
-                }
-                c = 65535;
-                break;
-            case 2567331:
-                if (str.equals("TALB")) {
-                    c = '\n';
-                    break;
-                }
-                c = 65535;
-                break;
-            case 2569357:
-                if (str.equals("TCOM")) {
-                    c = 11;
-                    break;
-                }
-                c = 65535;
-                break;
-            case 2569358:
-                if (str.equals("TCON")) {
-                    c = '\f';
-                    break;
-                }
-                c = 65535;
-                break;
-            case 2569891:
-                if (str.equals("TDAT")) {
-                    c = '\r';
-                    break;
-                }
-                c = 65535;
-                break;
-            case 2570401:
-                if (str.equals("TDRC")) {
-                    c = 14;
-                    break;
-                }
-                c = 65535;
-                break;
-            case 2570410:
-                if (str.equals("TDRL")) {
-                    c = 15;
-                    break;
-                }
-                c = 65535;
-                break;
-            case 2571565:
-                if (str.equals("TEXT")) {
-                    c = 16;
-                    break;
-                }
-                c = 65535;
-                break;
-            case 2575251:
-                if (str.equals("TIT2")) {
-                    c = 17;
-                    break;
-                }
-                c = 65535;
-                break;
-            case 2581512:
-                if (str.equals("TPE1")) {
-                    c = 18;
-                    break;
-                }
-                c = 65535;
-                break;
-            case 2581513:
-                if (str.equals("TPE2")) {
-                    c = 19;
-                    break;
-                }
-                c = 65535;
-                break;
-            case 2581514:
-                if (str.equals("TPE3")) {
-                    c = 20;
-                    break;
-                }
-                c = 65535;
-                break;
-            case 2581856:
-                if (str.equals("TPOS")) {
-                    c = 21;
-                    break;
-                }
-                c = 65535;
-                break;
-            case 2583398:
-                if (str.equals("TRCK")) {
-                    c = 22;
-                    break;
-                }
-                c = 65535;
-                break;
-            case 2584864:
-                if (str.equals("TSST")) {
-                    c = 23;
-                    break;
-                }
-                c = 65535;
-                break;
-            case 2590194:
-                if (str.equals("TYER")) {
-                    c = 24;
-                    break;
-                }
-                c = 65535;
-                break;
-            default:
-                c = 65535;
-                break;
-        }
-        Integer num = null;
-        pr5 pr5Var = this.c;
-        try {
-            switch (c) {
-                case 0:
-                case '\n':
-                    pw6Var.c = (CharSequence) pr5Var.get(0);
-                    return;
-                case 1:
-                case 11:
-                    pw6Var.A = (CharSequence) pr5Var.get(0);
-                    return;
-                case 2:
-                case '\r':
-                    String str2 = (String) pr5Var.get(0);
-                    int parseInt = Integer.parseInt(str2.substring(2, 4));
-                    int parseInt2 = Integer.parseInt(str2.substring(0, 2));
-                    pw6Var.u = Integer.valueOf(parseInt);
-                    pw6Var.v = Integer.valueOf(parseInt2);
-                    return;
-                case 3:
-                case 18:
-                    pw6Var.b = (CharSequence) pr5Var.get(0);
-                    return;
-                case 4:
-                case 19:
-                    pw6Var.d = (CharSequence) pr5Var.get(0);
-                    return;
-                case 5:
-                case 20:
-                    pw6Var.B = (CharSequence) pr5Var.get(0);
-                    return;
-                case 6:
-                case 22:
-                    String str3 = jhc.a;
-                    String[] split = ((String) pr5Var.get(0)).split("/", -1);
-                    int parseInt3 = Integer.parseInt(split[0]);
-                    if (split.length > 1) {
-                        num = Integer.valueOf(Integer.parseInt(split[1]));
-                    }
-                    pw6Var.o = Integer.valueOf(parseInt3);
-                    pw6Var.p = num;
-                    return;
-                case 7:
-                case 17:
-                    pw6Var.a = (CharSequence) pr5Var.get(0);
-                    return;
-                case '\b':
-                case 16:
-                    pw6Var.z = (CharSequence) pr5Var.get(0);
-                    return;
-                case '\t':
-                case 24:
-                    pw6Var.t = Integer.valueOf(Integer.parseInt((String) pr5Var.get(0)));
-                    return;
-                case '\f':
-                    Integer f = vve.f((String) pr5Var.get(0));
-                    if (f == null) {
-                        pw6Var.F = (CharSequence) pr5Var.get(0);
-                        return;
-                    }
-                    String a = yo5.a(f.intValue());
-                    if (a != null) {
-                        pw6Var.F = a;
-                        return;
-                    }
-                    return;
-                case 14:
-                    ArrayList d = d((String) pr5Var.get(0));
-                    int size = d.size();
-                    if (size != 1) {
-                        if (size != 2) {
-                            if (size == 3) {
-                                pw6Var.v = (Integer) d.get(2);
-                            } else {
-                                return;
-                            }
-                        }
-                        pw6Var.u = (Integer) d.get(1);
-                    }
-                    pw6Var.t = (Integer) d.get(0);
-                    return;
-                case 15:
-                    ArrayList d2 = d((String) pr5Var.get(0));
-                    int size2 = d2.size();
-                    if (size2 != 1) {
-                        if (size2 != 2) {
-                            if (size2 == 3) {
-                                pw6Var.y = (Integer) d2.get(2);
-                            } else {
-                                return;
-                            }
-                        }
-                        pw6Var.x = (Integer) d2.get(1);
-                    }
-                    pw6Var.w = (Integer) d2.get(0);
-                    return;
-                case 21:
-                    String str4 = jhc.a;
-                    String[] split2 = ((String) pr5Var.get(0)).split("/", -1);
-                    int parseInt4 = Integer.parseInt(split2[0]);
-                    if (split2.length > 1) {
-                        num = Integer.valueOf(Integer.parseInt(split2[1]));
-                    }
-                    pw6Var.D = Integer.valueOf(parseInt4);
-                    pw6Var.E = num;
-                    return;
-                case 23:
-                    pw6Var.C = (CharSequence) pr5Var.get(0);
-                    return;
-                default:
-                    return;
-            }
-        } catch (NumberFormatException | StringIndexOutOfBoundsException unused) {
-        }
-    }
-
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj != null && mqb.class == obj.getClass()) {
-                mqb mqbVar = (mqb) obj;
-                if (this.a.equals(mqbVar.a) && Objects.equals(this.b, mqbVar.b) && this.c.equals(mqbVar.c)) {
-                    return true;
-                }
-                return false;
-            }
-            return false;
-        }
-        return true;
-    }
-
-    public final int hashCode() {
+    public void setBackground(boolean z) {
         int i;
-        int j = et2.j(527, 31, this.a);
-        String str = this.b;
-        if (str != null) {
-            i = str.hashCode();
+        Context context = getContext();
+        if (z) {
+            i = 2131231236;
         } else {
-            i = 0;
+            i = 2131231235;
         }
-        return this.c.hashCode() + ((j + i) * 31);
+        int i2 = etb.b7;
+        atb atbVar = this.x;
+        Drawable V0 = etb.V0(context, i, etb.v0(i2, atbVar));
+        ColorDrawable colorDrawable = new ColorDrawable(etb.v0(etb.a7, atbVar));
+        this.y = colorDrawable;
+        this.E = V0;
+        co2 co2Var = new co2(colorDrawable, V0, 0, 0);
+        co2Var.x = true;
+        setBackground(co2Var);
     }
 
     @Override
-    public final String toString() {
-        return this.a + ": description=" + this.b + ": values=" + this.c;
+    public final void updateColors() {
+        super.updateColors();
+        try {
+            ColorDrawable colorDrawable = this.y;
+            atb atbVar = this.x;
+            if (colorDrawable != null) {
+                colorDrawable.setColor(etb.v0(etb.a7, atbVar));
+            }
+            if (this.E != null) {
+                int v0 = etb.v0(etb.b7, atbVar);
+                if (v0 != this.F || !this.G) {
+                    this.F = v0;
+                    this.G = true;
+                    this.E.setColorFilter(new PorterDuffColorFilter(v0, PorterDuff.Mode.MULTIPLY));
+                }
+            }
+        } catch (Exception e) {
+            zd4.g(e, true);
+        }
     }
 }

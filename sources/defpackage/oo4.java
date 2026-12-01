@@ -1,16 +1,13 @@
 package defpackage;
 public final class oo4 extends ey2 {
-    public no4 a;
-    public kt8 b;
-    public k11 c;
-    public boolean d;
-    public Object e;
-    public int f;
+    public Throwable a;
+    public Object b;
+    public int c;
 
     @Override
     public final Object invokeSuspend(Object obj) {
-        this.e = obj;
-        this.f |= Integer.MIN_VALUE;
-        return hse.a(null, null, false, this);
+        this.b = obj;
+        this.c |= Integer.MIN_VALUE;
+        return lse.a(null, null, null, this);
     }
 }

@@ -11,7 +11,7 @@ import java.util.HashMap;
 import java.util.HashSet;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
-public final class w32 extends x12 implements vsb, jr7, z94 {
+public final class w32 extends x12 implements xsb, kr7, y94 {
     public final qm0 J;
     public final FrameLayout K;
     public final eu L;
@@ -21,14 +21,14 @@ public final class w32 extends x12 implements vsb, jr7, z94 {
     public boolean P;
     public final q32 Q;
     public final s32 R;
-    public final k44 S;
+    public final j44 S;
     public final h22 T;
     public final b22 U;
     public n32 V;
     public boolean W;
 
-    public w32(j22 j22Var, ysb ysbVar, Context context) {
-        super(j22Var, ysbVar, context);
+    public w32(j22 j22Var, atb atbVar, Context context) {
+        super(j22Var, atbVar, context);
         this.J = new qm0(0, this, q53.h, 380L, false);
         this.N = new HashMap();
         this.O = new ArrayList();
@@ -36,25 +36,25 @@ public final class w32 extends x12 implements vsb, jr7, z94 {
         this.R = new s32(this, context);
         FrameLayout frameLayout = new FrameLayout(context);
         this.K = frameLayout;
-        b22 b22Var = new b22(this.d, ysbVar, context);
+        b22 b22Var = new b22(this.d, atbVar, context);
         this.U = b22Var;
         h22 h22Var = new h22(context, this.d, new fe1(b22Var, (byte) 20));
         this.T = h22Var;
         b22Var.setPadding(gl.M(4.0f), gl.M(4.0f), gl.M(4.0f), gl.M(4.0f));
-        String M0 = ve6.M0(2131745487, null);
+        String M0 = ue6.M0(2131745485, null);
         l7 l7Var = b22Var.r;
         l7Var.setHint(M0);
         l7Var.addTextChangedListener(new b7(this, (byte) 8));
-        frameLayout.addView(h22Var, uxe.g());
-        FrameLayout.LayoutParams d = uxe.d(-1, 48.0f, 51, 7.0f, 8.0f, 7.0f, 4.0f);
+        frameLayout.addView(h22Var, vxe.g());
+        FrameLayout.LayoutParams d = vxe.d(-1, 48.0f, 51, 7.0f, 8.0f, 7.0f, 4.0f);
         ((ViewGroup.MarginLayoutParams) d).topMargin += this.d.T.c;
         frameLayout.addView(b22Var, d);
-        k44 k44Var = new k44(context, ysbVar);
-        this.S = k44Var;
-        k44Var.c();
-        k44Var.setText(ve6.M0(2131747946, null));
-        addView(k44Var, uxe.d(-1, -1.0f, 51, 0.0f, 52.0f, 0.0f, 0.0f));
-        eu euVar = new eu(this, context, ysbVar, (byte) 8);
+        j44 j44Var = new j44(context, atbVar);
+        this.S = j44Var;
+        j44Var.c();
+        j44Var.setText(ue6.M0(2131747944, null));
+        addView(j44Var, vxe.d(-1, -1.0f, 51, 0.0f, 52.0f, 0.0f, 0.0f));
+        eu euVar = new eu(this, context, atbVar, (byte) 8);
         this.L = euVar;
         setBlur3Capture(euVar);
         this.r = true;
@@ -69,18 +69,18 @@ public final class w32 extends x12 implements vsb, jr7, z94 {
         euVar.setHorizontalScrollBarEnabled(false);
         euVar.setVerticalScrollBarEnabled(false);
         euVar.setClipToPadding(false);
-        addView(euVar, uxe.d(-1, -1.0f, 51, 0.0f, 0.0f, 0.0f, 0.0f));
+        addView(euVar, vxe.d(-1, -1.0f, 51, 0.0f, 0.0f, 0.0f, 0.0f));
         q32 q32Var = new q32(this, context);
         this.Q = q32Var;
         euVar.setAdapter(q32Var);
-        aub.l(euVar, 21, ctb.A5, ysbVar);
-        euVar.setOnItemClickListener(new l0(this, ysbVar, (byte) 9));
+        cub.l(euVar, 21, etb.A5, atbVar);
+        euVar.setOnItemClickListener(new l0(this, atbVar, (byte) 9));
         euVar.setOnScrollListener(new y(this, (byte) 19));
         euVar.setOnItemLongClickListener(new i32(this));
-        FrameLayout.LayoutParams e = uxe.e(-1, 60, 51);
+        FrameLayout.LayoutParams e = vxe.e(-1, 60, 51);
         ((ViewGroup.MarginLayoutParams) e).height += this.d.T.c;
         addView(frameLayout, e);
-        nr7.f(this.d.N2).b(this, nr7.N);
+        or7.f(this.d.N2).b(this, or7.N);
         f0();
     }
 
@@ -89,10 +89,10 @@ public final class w32 extends x12 implements vsb, jr7, z94 {
         if (euVar.getChildCount() != 0) {
             int i = 0;
             View childAt = euVar.getChildAt(0);
-            db9 db9Var = (db9) euVar.H(childAt);
-            if (db9Var != null) {
+            eb9 eb9Var = (eb9) euVar.H(childAt);
+            if (eb9Var != null) {
                 int paddingTop = euVar.getPaddingTop();
-                if (db9Var.b() == 0 && childAt.getTop() >= 0) {
+                if (eb9Var.b() == 0 && childAt.getTop() >= 0) {
                     i = childAt.getTop();
                 }
                 return paddingTop - i;
@@ -147,7 +147,7 @@ public final class w32 extends x12 implements vsb, jr7, z94 {
             arrayList.add(e0(hashMap.get((m32) obj)));
         }
         j22 j22Var = this.d;
-        return ij.Y(j22Var.N2, j22Var.k0(), j22Var.f0() + arrayList.size(), new shc() {
+        return ij.Y(j22Var.N2, j22Var.k0(), j22Var.f0() + arrayList.size(), new vhc() {
             @Override
             public final void a(Object obj2) {
                 w32 w32Var = w32.this;
@@ -168,30 +168,30 @@ public final class w32 extends x12 implements vsb, jr7, z94 {
 
     @Override
     public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(ctb.U7));
-        hashSet.add(Integer.valueOf(ctb.T7));
-        hashSet.add(Integer.valueOf(ctb.S7));
-        hashSet.add(Integer.valueOf(ctb.R7));
-        hashSet.add(Integer.valueOf(ctb.Q7));
-        hashSet.add(Integer.valueOf(ctb.P7));
-        hashSet.add(Integer.valueOf(ctb.O7));
-        hashSet.add(Integer.valueOf(ctb.J7));
-        hashSet.add(Integer.valueOf(ctb.q5));
-        hashSet.add(Integer.valueOf(ctb.d7));
-        hashSet.add(Integer.valueOf(ctb.i6));
+        hashSet.add(Integer.valueOf(etb.U7));
+        hashSet.add(Integer.valueOf(etb.T7));
+        hashSet.add(Integer.valueOf(etb.S7));
+        hashSet.add(Integer.valueOf(etb.R7));
+        hashSet.add(Integer.valueOf(etb.Q7));
+        hashSet.add(Integer.valueOf(etb.P7));
+        hashSet.add(Integer.valueOf(etb.O7));
+        hashSet.add(Integer.valueOf(etb.J7));
+        hashSet.add(Integer.valueOf(etb.q5));
+        hashSet.add(Integer.valueOf(etb.d7));
+        hashSet.add(Integer.valueOf(etb.i6));
     }
 
     public final void d0(v32 v32Var, Object obj) {
         boolean z;
         HashMap hashMap = this.N;
         if (hashMap.isEmpty() && !this.W) {
-            String a0 = ve6.a0("AttachContactsSlowMode", null, 2131753963, new Object[0]);
+            String a0 = ue6.a0("AttachContactsSlowMode", null, 2131753963, new Object[0]);
             AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, this.c, getContext());
-            String M0 = ve6.M0(2131689472, null);
+            String M0 = ue6.M0(2131689472, null);
             hd hdVar = alertDialog$Builder.a;
             hdVar.S = M0;
             hdVar.U = a0;
-            m00.u(null, 2131747550, alertDialog$Builder, null);
+            m00.u(null, 2131747548, alertDialog$Builder, null);
             return;
         }
         m32 a = m32.a(obj);
@@ -221,7 +221,7 @@ public final class w32 extends x12 implements vsb, jr7, z94 {
     @Override
     public final void didReceivedNotification(int i, int i2, Object... objArr) {
         q32 q32Var;
-        if (i == nr7.N && (q32Var = this.Q) != null) {
+        if (i == or7.N && (q32Var = this.Q) != null) {
             q32Var.f();
         }
     }
@@ -247,11 +247,11 @@ public final class w32 extends x12 implements vsb, jr7, z94 {
 
     public final void g0() {
         View childAt;
-        k44 k44Var = this.S;
-        if (k44Var.getVisibility() != 0 || (childAt = this.L.getChildAt(0)) == null) {
+        j44 j44Var = this.S;
+        if (j44Var.getVisibility() != 0 || (childAt = this.L.getChildAt(0)) == null) {
             return;
         }
-        k44Var.setTranslationY((childAt.getTop() + (k44Var.getMeasuredHeight() - getMeasuredHeight())) / 2);
+        j44Var.setTranslationY((childAt.getTop() + (j44Var.getMeasuredHeight() - getMeasuredHeight())) / 2);
     }
 
     @Override
@@ -262,15 +262,15 @@ public final class w32 extends x12 implements vsb, jr7, z94 {
             return Integer.MAX_VALUE;
         }
         View childAt = euVar.getChildAt(0);
-        db9 db9Var = (db9) euVar.H(childAt);
+        eb9 eb9Var = (eb9) euVar.H(childAt);
         int top = (childAt.getTop() - this.d.T.c) - gl.M(8.0f);
-        if (top > 0 && db9Var != null && db9Var.b() == 0) {
+        if (top > 0 && eb9Var != null && eb9Var.b() == 0) {
             i = top;
         } else {
             i = 0;
         }
         qm0 qm0Var = this.J;
-        if (top >= 0 && db9Var != null && db9Var.b() == 0) {
+        if (top >= 0 && eb9Var != null && eb9Var.b() == 0) {
             qm0Var.a(false, true);
         } else {
             qm0Var.a(true, true);
@@ -310,12 +310,12 @@ public final class w32 extends x12 implements vsb, jr7, z94 {
     }
 
     @Override
-    public ArrayList<cub> getThemeDescriptions() {
-        ArrayList<cub> arrayList = new ArrayList<>();
-        arrayList.add(new cub(this.S, 4, (Class[]) null, (Paint) null, (Drawable[]) null, (bub) null, ctb.c7));
-        arrayList.add(new cub(this.S, 2048, (Class[]) null, (Paint) null, (Drawable[]) null, (bub) null, ctb.h6));
-        int i = ctb.q5;
-        arrayList.add(new cub(this.L, 0, new Class[]{v32.class}, new String[]{"nameTextView"}, (Drawable[]) null, (bub) null, i));
+    public ArrayList<eub> getThemeDescriptions() {
+        ArrayList<eub> arrayList = new ArrayList<>();
+        arrayList.add(new eub(this.S, 4, (Class[]) null, (Paint) null, (Drawable[]) null, (dub) null, etb.c7));
+        arrayList.add(new eub(this.S, 2048, (Class[]) null, (Paint) null, (Drawable[]) null, (dub) null, etb.h6));
+        int i = etb.q5;
+        arrayList.add(new eub(this.L, 0, new Class[]{v32.class}, new String[]{"nameTextView"}, (Drawable[]) null, (dub) null, i));
         return arrayList;
     }
 
@@ -356,7 +356,7 @@ public final class w32 extends x12 implements vsb, jr7, z94 {
     public void setupBlurredSearchField(wl0 wl0Var) {
         b22 b22Var = this.U;
         if (b22Var != null) {
-            b22Var.setupBlurredBackground(wl0Var.c(b22Var, hzd.a(this.c), false));
+            b22Var.setupBlurredBackground(wl0Var.c(b22Var, izd.a(this.c), false));
         }
     }
 
@@ -368,12 +368,12 @@ public final class w32 extends x12 implements vsb, jr7, z94 {
                 b22Var.updateColors();
             }
         } catch (Exception e) {
-            ae4.g(e, true);
+            zd4.g(e, true);
         }
     }
 
     @Override
-    public final void v(int i, float f, float f2, aa4 aa4Var) {
+    public final void v(int i, float f, float f2, z94 z94Var) {
         if (i == 0) {
             this.T.setFadeAlpha(f);
         }
@@ -381,7 +381,7 @@ public final class w32 extends x12 implements vsb, jr7, z94 {
 
     @Override
     public final void w() {
-        nr7.f(this.d.N2).n(this, nr7.N);
+        or7.f(this.d.N2).n(this, or7.N);
     }
 
     @Override

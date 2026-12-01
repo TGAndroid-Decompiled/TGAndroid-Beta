@@ -1,52 +1,84 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.UndoView;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
 import org.telegram.ui.ProfileActivity;
-public final class yu8 implements qe2 {
-    public final TLRPC.Chat a;
-    public final te2 b;
-    public final ProfileActivity c;
+public final class yu8 extends pc9 {
+    public final byte a;
+    public final ProfileActivity b;
 
-    public yu8(ProfileActivity profileActivity, TLRPC.Chat chat, te2 te2Var) {
-        this.c = profileActivity;
-        this.a = chat;
-        this.b = te2Var;
+    public yu8(ProfileActivity profileActivity, byte b) {
+        this.a = b;
+        this.b = profileActivity;
     }
 
     @Override
-    public final void a(TLRPC.User user) {
-        int i;
-        ProfileActivity profileActivity = this.c;
-        UndoView undoView = profileActivity.M;
-        long j = -profileActivity.f1;
-        if (profileActivity.F2.megagroup) {
-            i = 10;
-        } else {
-            i = 9;
-        }
-        undoView.m(j, user, i);
-    }
-
-    @Override
-    public final void b(int i, TLRPC.TL_chatAdminRights tL_chatAdminRights, TLRPC.TL_chatBannedRights tL_chatBannedRights, String str) {
-        TLRPC.Chat chat;
-        ProfileActivity profileActivity = this.c;
-        profileActivity.removeSelfFromStack();
-        TLRPC.User X1 = profileActivity.getMessagesController().X1(Long.valueOf(profileActivity.e1));
-        if (X1 != null && (chat = this.a) != null && profileActivity.e1 != 0) {
-            te2 te2Var = this.b;
-            if (te2Var.R && te2Var.getParentLayout() != null) {
-                for (e eVar : te2Var.getParentLayout().getFragmentStack()) {
-                    if (eVar instanceof kg1) {
-                        kg1 kg1Var = (kg1) eVar;
-                        kg1Var.Y0();
-                        gl.d3(new pa8(kg1Var, X1, chat, (byte) 13));
-                        return;
-                    }
+    public final void a(RecyclerView recyclerView, int i) {
+        boolean z;
+        View m;
+        byte b = this.a;
+        boolean z2 = true;
+        ProfileActivity profileActivity = this.b;
+        switch (b) {
+            case 0:
+                if (i == 1) {
+                    gl.u1(profileActivity.getParentActivity().getCurrentFocus());
+                    return;
                 }
-            }
+                return;
+            default:
+                if (i == 1) {
+                    gl.u1(profileActivity.getParentActivity().getCurrentFocus());
+                }
+                if (profileActivity.G0 && i != 2) {
+                    profileActivity.G0 = false;
+                }
+                if (i == 0 && !profileActivity.G1 && (m = profileActivity.c.m(0)) != null) {
+                    profileActivity.A3(m, 0.0f);
+                }
+                sqa sqaVar = profileActivity.U0;
+                if (sqaVar != null) {
+                    if (i != 0) {
+                        z = true;
+                    } else {
+                        z = false;
+                    }
+                    profileActivity.z1 = z;
+                    if (z || profileActivity.q2) {
+                        z2 = false;
+                    }
+                    sqaVar.setEnabled(z2);
+                }
+                zv8 zv8Var = profileActivity.O;
+                boolean z3 = profileActivity.a.J1;
+                zv8Var.getClass();
+                return;
+        }
+    }
+
+    @Override
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        switch (this.a) {
+            case 1:
+                ProfileActivity profileActivity = this.b;
+                kj5 kj5Var = profileActivity.X;
+                boolean z = true;
+                if (kj5Var != null) {
+                    kj5Var.f(true);
+                }
+                profileActivity.G1();
+                if (profileActivity.C1 != null && !profileActivity.D1 && profileActivity.c.M0() > profileActivity.y4 - 8) {
+                    profileActivity.a2(false);
+                }
+                zv8 zv8Var = profileActivity.O;
+                if (zv8Var.getY() > 0.0f) {
+                    z = false;
+                }
+                zv8Var.setPinnedToTop(z);
+                profileActivity.J3();
+                return;
+            default:
+                return;
         }
     }
 }

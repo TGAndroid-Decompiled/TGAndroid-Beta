@@ -4,7 +4,7 @@ public abstract class ma6 {
     public static final la6 b;
 
     static {
-        g19 g19Var = g19.c;
+        h19 h19Var = h19.c;
         la6 la6Var = null;
         try {
             la6Var = (la6) Class.forName("androidx.datastore.preferences.protobuf.ListFieldSchemaFull").getDeclaredConstructor(null).newInstance(null);

@@ -1,17 +1,23 @@
 package defpackage;
-public final class dxd implements gv7 {
-    public static final dxd a = new Object();
 
-    static {
-        nsb.z(nsb.p(tid.class, nsb.t(nsb.p(tid.class, nsb.t(nsb.p(tid.class, new mhd(1)), 2)), 3)));
-    }
+import j$.util.DesugarCollections;
+import java.util.List;
+public abstract class dxd {
+    public static final gyd a = new Object();
+    public static final hyd b = new Object();
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            hv7 hv7Var = (hv7) obj2;
-            throw null;
+    public void a(long j, Object obj) {
+        Object unmodifiableList;
+        List list = (List) eae.l(j, obj);
+        if (list instanceof ywd) {
+            unmodifiableList = ((ywd) list).g();
+        } else if (gyd.c.isAssignableFrom(list.getClass())) {
+            return;
+        } else {
+            unmodifiableList = DesugarCollections.unmodifiableList(list);
         }
-        throw new ClassCastException();
+        eae.d(j, obj, unmodifiableList);
     }
+
+    public abstract void b(gtd gtdVar, gtd gtdVar2, long j);
 }

@@ -1,29 +1,41 @@
 package defpackage;
 
 import android.view.View;
-public final class cuc implements Runnable {
+public final class cuc implements yt3 {
     public final byte a;
-    public final guc b;
+    public final iuc b;
 
-    public cuc(guc gucVar, byte b) {
+    public cuc(iuc iucVar, byte b) {
         this.a = b;
-        this.b = gucVar;
+        this.b = iucVar;
     }
 
     @Override
-    public final void run() {
+    public final void a(uua uuaVar, float f, float f2) {
         byte b = this.a;
-        guc gucVar = this.b;
+        iuc iucVar = this.b;
         switch (b) {
             case 0:
-                rl1 rl1Var = gucVar.a;
+                iucVar.C = f;
+                iucVar.a.invalidate();
+                return;
+            case 1:
+                iucVar.c0 = f;
+                rl1 rl1Var = iucVar.a;
+                rl1Var.invalidate();
                 if (rl1Var.getParent() instanceof View) {
                     ((View) rl1Var.getParent()).invalidate();
                     return;
                 }
                 return;
             default:
-                gucVar.p();
+                iucVar.a0 = f;
+                rl1 rl1Var2 = iucVar.a;
+                rl1Var2.invalidate();
+                if (rl1Var2.getParent() instanceof View) {
+                    ((View) rl1Var2.getParent()).invalidate();
+                    return;
+                }
                 return;
         }
     }

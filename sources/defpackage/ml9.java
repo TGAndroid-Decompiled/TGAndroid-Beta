@@ -1,141 +1,69 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.view.ViewPropertyAnimator;
-import android.widget.ImageView;
-import java.util.HashSet;
-public final class ml9 extends ImageView implements vsb {
-    public final int a;
-    public int b;
-    public boolean c;
-    public boolean d;
-    public byte e;
-    public int f;
-    public final ysb h;
-    public boolean n;
-    public boolean r;
-    public boolean s;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import android.view.View;
+import android.widget.HorizontalScrollView;
+public final class ml9 extends HorizontalScrollView {
+    public final un3 a;
+    public final lm b;
+    public final lm c;
+    public final rl9 d;
 
-    public ml9(int i, ysb ysbVar, Context context) {
+    public ml9(rl9 rl9Var, Context context) {
         super(context);
-        this.e = (byte) 20;
-        this.f = ctb.d6;
-        this.n = true;
-        this.s = true;
-        this.b = i;
-        this.a = i;
-        this.h = ysbVar;
-        if (i != 0) {
-            setImageResource(i);
-        }
-        setScaleType(ImageView.ScaleType.CENTER);
-        f4f.a(this);
-        updateColors();
-    }
-
-    public final void a() {
-        e(this.a);
+        this.d = rl9Var;
+        this.a = new un3((byte) 8);
+        q53 q53Var = q53.h;
+        this.b = new lm(300L, this, q53Var);
+        this.c = new lm(300L, this, q53Var);
     }
 
     @Override
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(ctb.Fi));
-        hashSet.add(Integer.valueOf(ctb.G6));
-        hashSet.add(Integer.valueOf(ctb.i6));
-        hashSet.add(Integer.valueOf(this.f));
-    }
-
-    public final void b() {
-        if (!this.s) {
-            return;
-        }
-        this.s = false;
-        updateColors();
-    }
-
-    public final void c(int i) {
-        if (this.f == i) {
-            return;
-        }
-        this.f = i;
-        updateColors();
-    }
-
-    public final void d() {
-        this.c = true;
-        ol9 ol9Var = new ol9(getContext(), this.b);
-        ol9Var.d = this.f;
-        ol9Var.a(this.d);
-        setImageDrawable(ol9Var);
-    }
-
-    public final void e(int i) {
-        if (this.b == i) {
-            return;
-        }
-        this.b = i;
-        if (this.c) {
-            ol9 ol9Var = new ol9(getContext(), i);
-            ol9Var.d = this.f;
-            ol9Var.a(this.d);
-            gl.N3(this, ol9Var);
-            return;
-        }
-        gl.M3(this, i);
-    }
-
-    @Override
-    public void setEnabled(boolean z) {
-        float f;
-        if (this.n == z) {
-            return;
-        }
-        setClickable(z);
-        ViewPropertyAnimator animate = animate();
-        this.n = z;
-        if (z) {
-            f = 1.0f;
+    public final void dispatchDraw(Canvas canvas) {
+        Canvas canvas2;
+        float d = this.b.d(canScrollHorizontally(-1));
+        float d2 = this.c.d(canScrollHorizontally(1));
+        int i = (d > 0.0f ? 1 : (d == 0.0f ? 0 : -1));
+        if (i <= 0 && d2 <= 0.0f) {
+            canvas2 = canvas;
         } else {
-            f = 0.5f;
+            canvas2 = canvas;
+            canvas2.saveLayerAlpha(getScrollX(), 0.0f, getWidth() + getScrollX(), getHeight(), 255, 31);
         }
-        animate.alpha(f).setDuration(320L).setInterpolator(q53.h).start();
-    }
-
-    public void setPremiumLocked(boolean z) {
-        this.d = z;
-        if (getDrawable() instanceof ol9) {
-            ((ol9) getDrawable()).a(z);
+        super.dispatchDraw(canvas2);
+        if (i <= 0 && d2 <= 0.0f) {
+            return;
         }
+        canvas2.save();
+        un3 un3Var = this.a;
+        if (i > 0) {
+            RectF rectF = gl.P;
+            rectF.set(getScrollX(), 0.0f, gl.M(48.0f) + getScrollX(), getHeight());
+            un3Var.s(canvas2, rectF, 0, d);
+        }
+        if (d2 > 0.0f) {
+            RectF rectF2 = gl.P;
+            rectF2.set((getWidth() + getScrollX()) - gl.M(48.0f), 0.0f, getWidth() + getScrollX(), getHeight());
+            un3Var.s(canvas2, rectF2, 2, d2);
+        }
+        canvas2.restore();
     }
 
     @Override
-    public void setSelected(boolean z) {
-        if (this.r == z) {
+    public final void onMeasure(int i, int i2) {
+        int mode = View.MeasureSpec.getMode(i);
+        if (mode == 1073741824) {
+            super.onMeasure(i, i2);
             return;
         }
-        this.r = z;
-        updateColors();
-    }
-
-    @Override
-    public final void updateColors() {
-        int i;
-        boolean z = this.r;
-        ysb ysbVar = this.h;
-        if (z) {
-            if (this.s) {
-                i = ctb.Fi;
-            } else {
-                i = ctb.G6;
-            }
-            int w0 = ctb.w0(null, i, false);
-            setBackground(ctb.Z(ctb.v(ctb.v0(this.f, ysbVar), ctb.p1(0.1f, w0)), ctb.p1(0.1f, w0), gl.M(this.e), gl.M(this.e)));
-            setColorFilter(new PorterDuffColorFilter(w0, PorterDuff.Mode.SRC_IN));
-            return;
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 0), i2);
+        int measuredWidth = getMeasuredWidth();
+        int i3 = this.d.l0;
+        if (mode == Integer.MIN_VALUE) {
+            i3 = Math.min(i3, View.MeasureSpec.getSize(i));
         }
-        setBackground(ctb.Z(ctb.v0(this.f, ysbVar), ctb.v0(ctb.i6, ysbVar), gl.M(this.e), gl.M(this.e)));
-        setColorFilter(new PorterDuffColorFilter(ctb.v0(ctb.G6, ysbVar), PorterDuff.Mode.SRC_IN));
+        setMeasuredDimension(Math.min(measuredWidth, i3), getMeasuredHeight());
     }
 }

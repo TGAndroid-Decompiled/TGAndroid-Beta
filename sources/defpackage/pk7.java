@@ -20,8 +20,8 @@ public final class pk7 extends mk7 implements ScheduledExecutorService {
 
     @Override
     public final ScheduledFuture schedule(Runnable runnable, long j, TimeUnit timeUnit) {
-        kbc kbcVar = new kbc(Executors.callable(runnable, null));
-        return new nk7(kbcVar, this.b.schedule(kbcVar, j, timeUnit));
+        nbc nbcVar = new nbc(Executors.callable(runnable, null));
+        return new nk7(nbcVar, this.b.schedule(nbcVar, j, timeUnit));
     }
 
     @Override
@@ -38,7 +38,7 @@ public final class pk7 extends mk7 implements ScheduledExecutorService {
 
     @Override
     public final ScheduledFuture schedule(Callable callable, long j, TimeUnit timeUnit) {
-        kbc kbcVar = new kbc(callable);
-        return new nk7(kbcVar, this.b.schedule(kbcVar, j, timeUnit));
+        nbc nbcVar = new nbc(callable);
+        return new nk7(nbcVar, this.b.schedule(nbcVar, j, timeUnit));
     }
 }

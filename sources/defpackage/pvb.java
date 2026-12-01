@@ -1,8 +1,7 @@
 package defpackage;
-public final class pvb {
-    public final qvb a;
-
-    public pvb(qvb qvbVar) {
-        this.a = qvbVar;
+public final class pvb extends z77 {
+    @Override
+    public final boolean j5() {
+        return false;
     }
 }

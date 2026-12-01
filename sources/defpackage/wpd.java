@@ -1,29 +1,17 @@
 package defpackage;
+public final class wpd implements hv7 {
+    public static final wpd a = new Object();
 
-import java.util.AbstractMap;
-public final class wpd extends ymd {
-    public final aqd h;
-
-    public wpd(aqd aqdVar) {
-        super((byte) 1);
-        this.h = aqdVar;
+    static {
+        psb.z(psb.o(shd.class, psb.s(psb.o(shd.class, psb.s(psb.o(shd.class, psb.s(psb.o(shd.class, new pgd(1)), 2)), 3)), 4)));
     }
 
     @Override
-    public final Object get(int i) {
-        aqd aqdVar = this.h;
-        zef.a(i, aqdVar.r ? 1 : 0);
-        int i2 = i << 1;
-        Object[] objArr = aqdVar.n;
-        Object obj = objArr[i2];
-        obj.getClass();
-        Object obj2 = objArr[i2 + 1];
-        obj2.getClass();
-        return new AbstractMap.SimpleImmutableEntry(obj, obj2);
-    }
-
-    @Override
-    public final int size() {
-        return this.h.r ? 1 : 0;
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            iv7 iv7Var = (iv7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

@@ -30,8 +30,8 @@ public final class ug9 {
         return ug9Var;
     }
 
-    public static void b(d4d d4dVar) {
-        Object obj = d4dVar.c;
+    public static void b(e4d e4dVar) {
+        Object obj = e4dVar.c;
         if (obj instanceof z1) {
             if (!((z1) obj).isParsed()) {
                 ((z1) obj).parseDetails();

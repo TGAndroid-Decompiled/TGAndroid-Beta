@@ -1,43 +1,193 @@
 package defpackage;
 
+import android.animation.AnimatorSet;
+import android.animation.ObjectAnimator;
 import android.content.Context;
-import android.view.ViewPropertyAnimator;
-import android.widget.TextView;
+import android.util.SparseArray;
+import android.view.View;
+import java.util.ArrayList;
 import org.telegram.ui.ActionBar.e;
-public final class bla extends wy8 {
-    public final eoa W;
+public final class bla extends vr0 {
+    public final foa H;
 
-    public bla(eoa eoaVar, e eVar, Context context, int i, long j, ysb ysbVar, wl0 wl0Var) {
-        super(eVar, context, i, j, ysbVar, wl0Var);
-        this.W = eoaVar;
+    public bla(foa foaVar, Context context, e eVar, long j) {
+        super(context, eVar, j);
+        this.H = foaVar;
     }
 
     @Override
-    public final void q(boolean z) {
-        float f;
-        float f2;
-        eoa eoaVar = this.W;
-        TextView textView = eoaVar.t0;
-        textView.setVisibility(0);
-        ViewPropertyAnimator animate = textView.animate();
-        float f3 = 1.0f;
-        if (z) {
-            f = 1.0f;
+    public final boolean c(z77 z77Var) {
+        char c;
+        foa foaVar = this.H;
+        SparseArray[] sparseArrayArr = foaVar.c1;
+        if (z77.B0(z77Var.k) == foaVar.m1) {
+            c = 0;
         } else {
-            f = 0.0f;
+            c = 1;
         }
-        ViewPropertyAnimator alpha = animate.alpha(f);
-        if (z) {
-            f2 = 1.0f;
-        } else {
-            f2 = 0.4f;
+        if (sparseArrayArr[c].indexOfKey(z77Var.e1()) >= 0) {
+            return true;
         }
-        ViewPropertyAnimator scaleX = alpha.scaleX(f2);
-        if (!z) {
-            f3 = 0.4f;
+        return false;
+    }
+
+    @Override
+    public final boolean e(z77 z77Var) {
+        char c;
+        int i;
+        int i2;
+        foa foaVar = this.H;
+        ArrayList arrayList = foaVar.Q0;
+        SparseArray[] sparseArrayArr = foaVar.c1;
+        if (z77Var != null) {
+            if (z77.B0(z77Var.k) == foaVar.m1) {
+                c = 0;
+            } else {
+                c = 1;
+            }
+            if (sparseArrayArr[c].indexOfKey(z77Var.e1()) < 0) {
+                if (sparseArrayArr[1].size() + sparseArrayArr[0].size() < 100) {
+                    sparseArrayArr[c].put(z77Var.e1(), z77Var);
+                    if (!z77Var.s(null, false)) {
+                        foaVar.d1++;
+                    }
+                    if (!foaVar.F1) {
+                        gl.u1(foaVar.y1.getParentActivity().getCurrentFocus());
+                        r7 r7Var = foaVar.o0;
+                        int i3 = 8;
+                        if (foaVar.d1 == 0) {
+                            i = 0;
+                        } else {
+                            i = 8;
+                        }
+                        r7Var.setVisibility(i);
+                        r7 r7Var2 = foaVar.x0;
+                        if (r7Var2 != null) {
+                            if (foaVar.getClosestTab() != 8 && foaVar.getClosestTab() != 13) {
+                                i2 = 0;
+                            } else {
+                                i2 = 8;
+                            }
+                            r7Var2.setVisibility(i2);
+                        }
+                        r7 r7Var3 = foaVar.y0;
+                        if (r7Var3 != null) {
+                            r7Var3.setVisibility(8);
+                        }
+                        r7 r7Var4 = foaVar.z0;
+                        if (r7Var4 != null) {
+                            r7Var4.setVisibility(8);
+                        }
+                        r7 r7Var5 = foaVar.w0;
+                        if (r7Var5 != null) {
+                            if (foaVar.getClosestTab() != 8 && foaVar.getClosestTab() != 13) {
+                                i3 = 0;
+                            }
+                            r7Var5.setVisibility(i3);
+                        }
+                        foaVar.j1(sparseArrayArr[1].size() + sparseArrayArr[0].size(), false);
+                        AnimatorSet animatorSet = new AnimatorSet();
+                        ArrayList arrayList2 = new ArrayList();
+                        for (int i4 = 0; i4 < arrayList.size(); i4++) {
+                            View view = (View) arrayList.get(i4);
+                            gl.y(view);
+                            arrayList2.add(ObjectAnimator.ofFloat(view, View.SCALE_Y, 0.1f, 1.0f));
+                        }
+                        animatorSet.playTogether(arrayList2);
+                        animatorSet.setDuration(250L);
+                        animatorSet.start();
+                        foaVar.e1 = false;
+                        foaVar.l1(true);
+                    } else {
+                        foaVar.j1(sparseArrayArr[1].size() + sparseArrayArr[0].size(), true);
+                    }
+                    j();
+                    return true;
+                }
+            }
         }
-        scaleX.scaleY(f3).withEndAction(new a88((byte) 13, this, z)).start();
-        eoaVar.G1(true);
-        eoaVar.Q0();
+        return false;
+    }
+
+    @Override
+    public final boolean g(z77 z77Var) {
+        char c;
+        int i;
+        int i2;
+        foa foaVar = this.H;
+        ArrayList arrayList = foaVar.Q0;
+        SparseArray[] sparseArrayArr = foaVar.c1;
+        if (z77Var != null) {
+            if (z77.B0(z77Var.k) == foaVar.m1) {
+                c = 0;
+            } else {
+                c = 1;
+            }
+            if (sparseArrayArr[c].indexOfKey(z77Var.e1()) >= 0) {
+                sparseArrayArr[c].remove(z77Var.e1());
+                if (!z77Var.s(null, false)) {
+                    foaVar.d1--;
+                }
+                if (sparseArrayArr[0].size() == 0 && sparseArrayArr[1].size() == 0) {
+                    gl.u1(foaVar.y1.getParentActivity().getCurrentFocus());
+                    sparseArrayArr[0].clear();
+                    sparseArrayArr[1].clear();
+                    r7 r7Var = foaVar.o0;
+                    int i3 = 8;
+                    if (foaVar.d1 == 0) {
+                        i = 0;
+                    } else {
+                        i = 8;
+                    }
+                    r7Var.setVisibility(i);
+                    r7 r7Var2 = foaVar.x0;
+                    if (r7Var2 != null) {
+                        if (foaVar.getClosestTab() != 8 && foaVar.getClosestTab() != 13) {
+                            i2 = 0;
+                        } else {
+                            i2 = 8;
+                        }
+                        r7Var2.setVisibility(i2);
+                    }
+                    r7 r7Var3 = foaVar.y0;
+                    if (r7Var3 != null) {
+                        r7Var3.setVisibility(8);
+                    }
+                    r7 r7Var4 = foaVar.z0;
+                    if (r7Var4 != null) {
+                        r7Var4.setVisibility(8);
+                    }
+                    r7 r7Var5 = foaVar.w0;
+                    if (r7Var5 != null) {
+                        if (foaVar.getClosestTab() != 8 && foaVar.getClosestTab() != 13) {
+                            i3 = 0;
+                        }
+                        r7Var5.setVisibility(i3);
+                    }
+                    AnimatorSet animatorSet = new AnimatorSet();
+                    ArrayList arrayList2 = new ArrayList();
+                    for (int i4 = 0; i4 < arrayList.size(); i4++) {
+                        View view = (View) arrayList.get(i4);
+                        gl.y(view);
+                        arrayList2.add(ObjectAnimator.ofFloat(view, View.SCALE_Y, 1.0f, 0.1f));
+                    }
+                    animatorSet.playTogether(arrayList2);
+                    animatorSet.setDuration(250L);
+                    animatorSet.start();
+                    foaVar.e1 = false;
+                    gl.e3(new n0a(this, (byte) 26), 20L);
+                } else {
+                    foaVar.j1(sparseArrayArr[1].size() + sparseArrayArr[0].size(), true);
+                }
+                j();
+                return true;
+            }
+        }
+        return false;
+    }
+
+    @Override
+    public final int getStartedTrackingX() {
+        return this.H.C1;
     }
 }

@@ -5,19 +5,19 @@ import android.widget.FrameLayout;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.FragmentContextView;
 public final class xla extends FragmentContextView {
-    public final eoa X0;
+    public final foa X0;
 
-    public xla(eoa eoaVar, Context context, e eVar, eoa eoaVar2, ysb ysbVar) {
-        super(context, eVar, eoaVar2, false, ysbVar);
-        this.X0 = eoaVar;
+    public xla(foa foaVar, Context context, e eVar, foa foaVar2, atb atbVar) {
+        super(context, eVar, foaVar2, false, atbVar);
+        this.X0 = foaVar;
     }
 
     @Override
     public final void setVisibility(int i) {
         boolean z;
-        eoa eoaVar = this.X0;
-        bl3 bl3Var = eoaVar.S0;
-        FrameLayout frameLayout = eoaVar.T0;
+        foa foaVar = this.X0;
+        bl3 bl3Var = foaVar.S0;
+        FrameLayout frameLayout = foaVar.T0;
         if (i == 0) {
             z = true;
         } else {

@@ -4,31 +4,31 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 public final class am2 {
     public static final Logger f = Logger.getLogger(am2.class.getName());
-    public static final boolean g = gfc.e;
-    public m25 a;
+    public static final boolean g = ifc.e;
+    public l25 a;
     public final byte[] b;
     public final int c;
     public int d;
-    public final sdc e;
+    public final udc e;
 
-    public am2(sdc sdcVar, int i) {
+    public am2(udc udcVar, int i) {
         if (i >= 0) {
             int max = Math.max(i, 20);
             this.b = new byte[max];
             this.c = max;
-            this.e = sdcVar;
+            this.e = udcVar;
             return;
         }
-        ue6.j("bufferSize must be >= 0");
+        te6.i("bufferSize must be >= 0");
         throw null;
     }
 
     public static int f(String str) {
         int length;
         try {
-            length = ihc.a(str);
-        } catch (hhc unused) {
-            length = str.getBytes(qu5.a).length;
+            length = lhc.a(str);
+        } catch (khc unused) {
+            length = str.getBytes(pu5.a).length;
         }
         return h(length) + length;
     }
@@ -128,11 +128,11 @@ public final class am2 {
                 int i3 = this.d;
                 if (i2 == 0) {
                     this.d = i3 + 1;
-                    gfc.j(bArr, i3, (byte) i);
+                    ifc.j(bArr, i3, (byte) i);
                     return;
                 }
                 this.d = i3 + 1;
-                gfc.j(bArr, i3, (byte) ((i | 128) & 255));
+                ifc.j(bArr, i3, (byte) ((i | 128) & 255));
                 i >>>= 7;
             }
         } else {
@@ -160,11 +160,11 @@ public final class am2 {
                 int i2 = this.d;
                 if (i == 0) {
                     this.d = i2 + 1;
-                    gfc.j(bArr, i2, (byte) j);
+                    ifc.j(bArr, i2, (byte) j);
                     return;
                 }
                 this.d = i2 + 1;
-                gfc.j(bArr, i2, (byte) ((((int) j) | 128) & 255));
+                ifc.j(bArr, i2, (byte) ((((int) j) | 128) & 255));
                 j >>>= 7;
             }
         } else {
@@ -289,10 +289,10 @@ public final class am2 {
         m(bArr, i, i2);
     }
 
-    public final void x(int i, p3 p3Var, yy9 yy9Var) {
+    public final void x(int i, p3 p3Var, zy9 zy9Var) {
         A(i, 2);
-        C(p3Var.a(yy9Var));
-        yy9Var.i(p3Var, this.a);
+        C(p3Var.a(zy9Var));
+        zy9Var.i(p3Var, this.a);
     }
 
     public final void y(int i, String str) {
@@ -308,7 +308,7 @@ public final class am2 {
             int i2 = this.c;
             if (i > i2) {
                 byte[] bArr = new byte[length];
-                int b = ihc.a.b(str, bArr, 0, length);
+                int b = lhc.a.b(str, bArr, 0, length);
                 C(b);
                 m(bArr, 0, b);
                 return;
@@ -323,24 +323,24 @@ public final class am2 {
                 if (h2 == h) {
                     int i4 = i3 + h2;
                     this.d = i4;
-                    int b2 = ihc.a.b(str, bArr2, i4, i2 - i4);
+                    int b2 = lhc.a.b(str, bArr2, i4, i2 - i4);
                     this.d = i3;
                     d((b2 - i3) - h2);
                     this.d = b2;
                     return;
                 }
-                int a = ihc.a(str);
+                int a = lhc.a(str);
                 d(a);
-                this.d = ihc.a.b(str, bArr2, this.d, a);
-            } catch (hhc e) {
+                this.d = lhc.a.b(str, bArr2, this.d, a);
+            } catch (ArrayIndexOutOfBoundsException e) {
+                throw new zl2(e);
+            } catch (khc e2) {
                 this.d = i3;
-                throw e;
-            } catch (ArrayIndexOutOfBoundsException e2) {
-                throw new zl2(e2);
+                throw e2;
             }
-        } catch (hhc e3) {
+        } catch (khc e3) {
             f.log(Level.WARNING, "Converting ill-formed UTF-16. Your Protocol Buffer will not round trip correctly!", (Throwable) e3);
-            byte[] bytes = str.getBytes(qu5.a);
+            byte[] bytes = str.getBytes(pu5.a);
             try {
                 C(bytes.length);
                 w(0, bytes.length, bytes);

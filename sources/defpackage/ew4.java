@@ -1,24 +1,22 @@
 package defpackage;
-public final class ew4 implements Runnable {
-    public final byte a;
-    public final hw4 b;
 
-    public ew4(hw4 hw4Var, byte b) {
-        this.a = b;
-        this.b = hw4Var;
+import org.telegram.ui.Wallet.c;
+public final class ew4 implements ohc {
+    public final byte a;
+    public final Object b;
+
+    public ew4(c cVar, p pVar) {
+        this.a = (byte) 5;
+        this.b = pVar;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        hw4 hw4Var = this.b;
-        switch (b) {
-            case 0:
-                hw4Var.dismiss();
-                return;
-            default:
-                hw4Var.z0();
-                return;
-        }
+    public final void a(java.lang.Object r23, java.lang.Object r24) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ew4.a(java.lang.Object, java.lang.Object):void");
+    }
+
+    public ew4(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 }

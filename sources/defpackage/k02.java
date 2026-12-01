@@ -23,7 +23,7 @@ public final class k02 extends om {
         if (ul0Var != null) {
             ul0Var.updateColors();
         }
-        ctb.w0(null, ctb.d6, false);
+        etb.w0(null, etb.d6, false);
         invalidate();
     }
 
@@ -78,11 +78,11 @@ public final class k02 extends om {
             View view2 = ((nm) i5.a).a;
             float min = Math.min(1.0f, i5.c.a) * i5.c();
             if (min > 0.0f && (!z || (fragmentContextView = this.y) == null || (fragmentContextView != view2 && fragmentContextView.getParent() != view2))) {
-                int alpha = ctb.j0.getAlpha();
-                ctb.j0.setAlpha((int) (alpha * min));
+                int alpha = etb.j0.getAlpha();
+                etb.j0.setAlpha((int) (alpha * min));
                 float f = 1.0f - min;
-                canvas2.drawLine(getPaddingLeft() + (gl.M(16.0f) * f), paddingTop2, getWidth() - ((gl.M(16.0f) * f) + getPaddingRight()), paddingTop2, ctb.j0);
-                ctb.j0.setAlpha(alpha);
+                canvas2.drawLine(getPaddingLeft() + (gl.M(16.0f) * f), paddingTop2, getWidth() - ((gl.M(16.0f) * f) + getPaddingRight()), paddingTop2, etb.j0);
+                etb.j0.setAlpha(alpha);
             }
             i4++;
             canvas2 = canvas;

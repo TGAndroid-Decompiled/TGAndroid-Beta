@@ -1,17 +1,19 @@
 package defpackage;
 
-import java.util.Arrays;
-import java.util.Vector;
-public final class r58 {
-    public double a;
-    public Vector b;
-    public int c;
-    public float d;
-    public h11 e;
+import org.telegram.ui.TwoStepVerificationActivity;
+public final class r58 extends TwoStepVerificationActivity {
+    public final k44 e0;
 
-    public r58(kl8[] kl8VarArr) {
-        Vector vector = new Vector();
-        this.b = vector;
-        vector.addAll(Arrays.asList(kl8VarArr));
+    public r58(k44 k44Var) {
+        this.e0 = k44Var;
+    }
+
+    @Override
+    public final void onFragmentDestroy() {
+        k44 k44Var = this.e0;
+        if ((((lj4) k44Var.c) != null || ((v45) k44Var.d) != null) && !k44Var.b) {
+            k44Var.f();
+        }
+        super.onFragmentDestroy();
     }
 }

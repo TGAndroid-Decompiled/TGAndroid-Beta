@@ -9,7 +9,7 @@ public final class vb0 extends View {
     public final lm b;
     public boolean c;
     public boolean d;
-    public final e45 e;
+    public final d45 e;
     public Drawable f;
     public Drawable h;
     public boolean n;
@@ -23,7 +23,7 @@ public final class vb0 extends View {
         this.x = yb0Var;
         lm lmVar = new lm(400L, gl.H);
         this.b = lmVar;
-        this.e = new e45();
+        this.e = new d45();
         lmVar.a = this;
     }
 

@@ -1,14 +1,26 @@
 package defpackage;
-public abstract class gpd {
-    public static final ha4 a;
-    public static final ha4 b;
-    public static final ha4[] c;
 
-    static {
-        ha4 ha4Var = new ha4("EXECUTE", 1L);
-        a = ha4Var;
-        ha4 ha4Var2 = new ha4("INIT", 1L);
-        b = ha4Var2;
-        c = new ha4[]{ha4Var, ha4Var2};
+import java.io.Serializable;
+import java.util.Arrays;
+public final class gpd implements Serializable {
+    public final Object a;
+
+    public gpd(Object obj) {
+        this.a = obj;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj instanceof gpd) {
+            return vaf.a(this.a, ((gpd) obj).a);
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a});
+    }
+
+    public final String toString() {
+        return rw6.o("Suppliers.ofInstance(", this.a.toString(), ")");
     }
 }

@@ -1,17 +1,14 @@
 package defpackage;
-public final class twe implements gv7 {
-    public static final twe a = new Object();
 
-    static {
-        nsb.z(nsb.q(qsd.class, nsb.u(nsb.q(qsd.class, nsb.u(nsb.q(qsd.class, new kqd(1)), 2)), 3)));
-    }
+import java.lang.reflect.Field;
+import java.lang.reflect.Method;
+public abstract class twe {
+    public static boolean a = false;
+    public static Method b = null;
+    public static boolean c = false;
+    public static Field d;
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            hv7 hv7Var = (hv7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public static boolean a(defpackage.q06 r7, android.view.View r8, android.view.Window.Callback r9, android.view.KeyEvent r10) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.twe.a(q06, android.view.View, android.view.Window$Callback, android.view.KeyEvent):boolean");
     }
 }

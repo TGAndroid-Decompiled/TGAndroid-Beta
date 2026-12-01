@@ -18,16 +18,16 @@ public final class u30 implements Runnable {
                 va3 va3Var = this.c;
                 synchronized (va3Var) {
                 }
-                String str = jhc.a;
-                kb3 kb3Var = ((u74) ((y30) ni2Var.c)).a.s;
-                tj R = kb3Var.R((z27) kb3Var.d.e);
+                String str = mhc.a;
+                kb3 kb3Var = ((t74) ((y30) ni2Var.c)).a.s;
+                tj R = kb3Var.R((y27) kb3Var.d.e);
                 kb3Var.V(R, 1013, new gb3(R, va3Var, (byte) 15));
                 return;
             default:
                 ni2 ni2Var2 = this.b;
                 va3 va3Var2 = this.c;
-                String str2 = jhc.a;
-                kb3 kb3Var2 = ((u74) ((y30) ni2Var2.c)).a.s;
+                String str2 = mhc.a;
+                kb3 kb3Var2 = ((t74) ((y30) ni2Var2.c)).a.s;
                 tj U = kb3Var2.U();
                 kb3Var2.V(U, 1007, new gb3(U, va3Var2, (byte) 10));
                 return;

@@ -1,83 +1,55 @@
 package defpackage;
 
-import java.util.logging.Level;
-import java.util.logging.Logger;
-public abstract class tff {
-    public static f9f a;
+import android.util.Log;
+import com.google.android.gms.common.api.Status;
+public final class tff {
+    public final byte a;
+    public final fx6 b;
 
-    public static String a(String str, Object... objArr) {
-        int length;
-        int length2;
-        int indexOf;
-        String sb;
-        int i = 0;
-        int i2 = 0;
-        while (true) {
-            length = objArr.length;
-            if (i2 >= length) {
-                break;
-            }
-            Object obj = objArr[i2];
-            if (obj == null) {
-                sb = "null";
-            } else {
-                try {
-                    sb = obj.toString();
-                } catch (Exception e) {
-                    String str2 = obj.getClass().getName() + '@' + Integer.toHexString(System.identityHashCode(obj));
-                    Logger.getLogger("com.google.common.base.Strings").logp(Level.WARNING, "com.google.common.base.Strings", "lenientToString", "Exception during lenientFormat for ".concat(str2), (Throwable) e);
-                    StringBuilder p = yo8.p("<", str2, " threw ");
-                    p.append(e.getClass().getName());
-                    p.append(">");
-                    sb = p.toString();
+    public tff(fx6 fx6Var, byte b) {
+        this.a = b;
+        this.b = fx6Var;
+    }
+
+    public final void a(dj9 dj9Var) {
+        byte b = this.a;
+        fx6 fx6Var = this.b;
+        ind indVar = (ind) dj9Var;
+        switch (b) {
+            case 0:
+                Status a = indVar.a();
+                int i = a.a;
+                if (i != 0) {
+                    oh6 oh6Var = fx6Var.a;
+                    String str = a.b;
+                    Log.w(oh6Var.a, oh6Var.d("Error fetching queue item ids, statusCode=" + i + ", statusMessage=" + str, new Object[0]));
                 }
-            }
-            objArr[i2] = sb;
-            i2++;
+                fx6Var.l = null;
+                if (!fx6Var.h.isEmpty()) {
+                    vd9 vd9Var = fx6Var.i;
+                    ey3 ey3Var = fx6Var.j;
+                    vd9Var.removeCallbacks(ey3Var);
+                    vd9Var.postDelayed(ey3Var, 500L);
+                    return;
+                }
+                return;
+            default:
+                Status a2 = indVar.a();
+                int i2 = a2.a;
+                if (i2 != 0) {
+                    oh6 oh6Var2 = fx6Var.a;
+                    String str2 = a2.b;
+                    Log.w(oh6Var2.a, oh6Var2.d("Error fetching queue items, statusCode=" + i2 + ", statusMessage=" + str2, new Object[0]));
+                }
+                fx6Var.k = null;
+                if (!fx6Var.h.isEmpty()) {
+                    vd9 vd9Var2 = fx6Var.i;
+                    ey3 ey3Var2 = fx6Var.j;
+                    vd9Var2.removeCallbacks(ey3Var2);
+                    vd9Var2.postDelayed(ey3Var2, 500L);
+                    return;
+                }
+                return;
         }
-        StringBuilder sb2 = new StringBuilder(str.length() + (length << 4));
-        int i3 = 0;
-        while (true) {
-            length2 = objArr.length;
-            if (i >= length2 || (indexOf = str.indexOf("%s", i3)) == -1) {
-                break;
-            }
-            sb2.append((CharSequence) str, i3, indexOf);
-            sb2.append(objArr[i]);
-            i++;
-            i3 = indexOf + 2;
-        }
-        sb2.append((CharSequence) str, i3, str.length());
-        if (i < length2) {
-            sb2.append(" [");
-            sb2.append(objArr[i]);
-            for (int i4 = i + 1; i4 < objArr.length; i4++) {
-                sb2.append(", ");
-                sb2.append(objArr[i4]);
-            }
-            sb2.append(']');
-        }
-        return sb2.toString();
-    }
-
-    public static synchronized hef b(pdf pdfVar) {
-        hef hefVar;
-        synchronized (tff.class) {
-            f9f f9fVar = a;
-            if (f9fVar == null) {
-                f9fVar = new f9f((byte) 2);
-                a = f9fVar;
-            }
-            hefVar = (hef) f9fVar.c(pdfVar);
-        }
-        return hefVar;
-    }
-
-    public static synchronized hef c() {
-        hef b;
-        synchronized (tff.class) {
-            b = b(new Object());
-        }
-        return b;
     }
 }

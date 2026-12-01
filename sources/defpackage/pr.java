@@ -5,19 +5,19 @@ import java.nio.charset.Charset;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Arrays;
-public final class pr extends u4f {
+public final class pr extends v4f {
     public final byte a;
 
     public pr(byte b) {
         this.a = b;
     }
 
-    public static m64 c(m28 m28Var) {
-        String v = m28Var.v();
+    public static l64 c(n28 n28Var) {
+        String v = n28Var.v();
         v.getClass();
-        String v2 = m28Var.v();
+        String v2 = n28Var.v();
         v2.getClass();
-        return new m64(v, v2, m28Var.u(), m28Var.u(), Arrays.copyOfRange(m28Var.a, m28Var.b, m28Var.c));
+        return new l64(v, v2, n28Var.u(), n28Var.u(), Arrays.copyOfRange(n28Var.a, n28Var.b, n28Var.c));
     }
 
     @Override
@@ -80,7 +80,7 @@ public final class pr extends u4f {
                 }
                 return new gj7(arrayList);
             default:
-                return new gj7(c(new m28(byteBuffer.limit(), byteBuffer.array())));
+                return new gj7(c(new n28(byteBuffer.limit(), byteBuffer.array())));
         }
     }
 }

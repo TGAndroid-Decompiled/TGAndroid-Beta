@@ -113,7 +113,7 @@ public final class gx1 extends FrameLayout {
                                     ul0Var.setAlpha((int) (f2 * 255.0f));
                                     ul0Var.draw(canvas);
                                 } else {
-                                    paint.setColor(ctb.p1(f2, chatActivityEnterView.J0(ctb.Je)));
+                                    paint.setColor(etb.p1(f2, chatActivityEnterView.J0(etb.Je)));
                                     canvas.drawRoundRect(rectF, gl.M(f3), gl.M(f3), paint);
                                 }
                                 canvas.restore();
@@ -192,7 +192,7 @@ public final class gx1 extends FrameLayout {
         switch (b) {
             case 1:
                 if (view != null && view == chatActivityEnterView.F0) {
-                    return chatActivityEnterView.y0(canvas, new khc() {
+                    return chatActivityEnterView.y0(canvas, new nhc() {
                         @Override
                         public final Object run() {
                             return gx1.this.a(canvas, view, j);
@@ -259,25 +259,25 @@ public final class gx1 extends FrameLayout {
                 super.onMeasure(i, i2);
                 int max = Math.max(gl.M(44.0f), getMeasuredHeight());
                 ChatActivityEnterView chatActivityEnterView = this.b;
-                aa4 aa4Var = chatActivityEnterView.K7;
-                float f = aa4Var.f;
+                z94 z94Var = chatActivityEnterView.K7;
+                float f = z94Var.f;
                 if (f > 0.0f) {
-                    if (aa4Var.h) {
-                        f = aa4Var.g;
+                    if (z94Var.h) {
+                        f = z94Var.g;
                     }
                     float f2 = max;
                     if (f != f2) {
-                        aa4Var.d = chatActivityEnterView.H0();
-                        aa4Var.e = (byte) 0;
+                        z94Var.d = chatActivityEnterView.H0();
+                        z94Var.e = (byte) 0;
                         q53 q53Var2 = cc2.V;
                         if (chatActivityEnterView.F1 > 0 && SystemClock.uptimeMillis() < chatActivityEnterView.F1 && (q53Var = chatActivityEnterView.G1) != null) {
                             q53Var2 = q53Var;
                         }
-                        aa4Var.c = q53Var2;
+                        z94Var.c = q53Var2;
                     }
-                    aa4Var.a(f2);
+                    z94Var.a(f2);
                 } else {
-                    aa4Var.c(max);
+                    z94Var.c(max);
                 }
                 chatActivityEnterView.T();
                 return;
@@ -320,7 +320,7 @@ public final class gx1 extends FrameLayout {
         switch (this.a) {
             case 3:
                 super.setVisibility(i);
-                this.b.H2(true);
+                this.b.I2(true);
                 return;
             default:
                 super.setVisibility(i);

@@ -1,121 +1,17 @@
 package defpackage;
+public final class hpe implements hv7 {
+    public static final hpe a = new Object();
 
-import sun.misc.Unsafe;
-public final class hpe extends ffc {
-    public final byte b;
-
-    public hpe(Unsafe unsafe, byte b) {
-        super(unsafe);
-        this.b = b;
+    static {
+        psb.z(psb.q(rsd.class, psb.u(psb.q(rsd.class, psb.u(psb.q(rsd.class, psb.u(psb.q(rsd.class, psb.u(psb.q(rsd.class, psb.u(psb.q(rsd.class, psb.u(psb.q(rsd.class, new lqd(1)), 2)), 3)), 4)), 5)), 6)), 7)));
     }
 
     @Override
-    public final double k(Object obj, long j) {
-        byte b = this.b;
-        Unsafe unsafe = this.a;
-        switch (b) {
-            case 0:
-                return Double.longBitsToDouble(unsafe.getLong(obj, j));
-            default:
-                return Double.longBitsToDouble(unsafe.getLong(obj, j));
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            iv7 iv7Var = (iv7) obj2;
+            throw null;
         }
-    }
-
-    @Override
-    public final float p(Object obj, long j) {
-        byte b = this.b;
-        Unsafe unsafe = this.a;
-        switch (b) {
-            case 0:
-                return Float.intBitsToFloat(unsafe.getInt(obj, j));
-            default:
-                return Float.intBitsToFloat(unsafe.getInt(obj, j));
-        }
-    }
-
-    @Override
-    public final void s(Object obj, long j, boolean z) {
-        switch (this.b) {
-            case 0:
-                if (vpe.g) {
-                    vpe.c(obj, j, z ? (byte) 1 : (byte) 0);
-                    return;
-                } else {
-                    vpe.d(obj, j, z ? (byte) 1 : (byte) 0);
-                    return;
-                }
-            default:
-                if (vpe.g) {
-                    vpe.c(obj, j, z ? (byte) 1 : (byte) 0);
-                    return;
-                } else {
-                    vpe.d(obj, j, z ? (byte) 1 : (byte) 0);
-                    return;
-                }
-        }
-    }
-
-    @Override
-    public final void u(Object obj, long j, byte b) {
-        switch (this.b) {
-            case 0:
-                if (vpe.g) {
-                    vpe.c(obj, j, b);
-                    return;
-                } else {
-                    vpe.d(obj, j, b);
-                    return;
-                }
-            default:
-                if (vpe.g) {
-                    vpe.c(obj, j, b);
-                    return;
-                } else {
-                    vpe.d(obj, j, b);
-                    return;
-                }
-        }
-    }
-
-    @Override
-    public final void v(Object obj, long j, double d) {
-        switch (this.b) {
-            case 0:
-                this.a.putLong(obj, j, Double.doubleToLongBits(d));
-                return;
-            default:
-                this.a.putLong(obj, j, Double.doubleToLongBits(d));
-                return;
-        }
-    }
-
-    @Override
-    public final void w(Object obj, long j, float f) {
-        byte b = this.b;
-        Unsafe unsafe = this.a;
-        switch (b) {
-            case 0:
-                unsafe.putInt(obj, j, Float.floatToIntBits(f));
-                return;
-            default:
-                unsafe.putInt(obj, j, Float.floatToIntBits(f));
-                return;
-        }
-    }
-
-    @Override
-    public final boolean x(Object obj, long j) {
-        switch (this.b) {
-            case 0:
-                if (vpe.g) {
-                    return vpe.j(obj, j);
-                }
-                return vpe.k(obj, j);
-            default:
-                if (vpe.g) {
-                    return vpe.j(obj, j);
-                }
-                return vpe.k(obj, j);
-        }
+        throw new ClassCastException();
     }
 }

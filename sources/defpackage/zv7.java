@@ -1,14 +1,35 @@
 package defpackage;
 
-import android.window.OnBackInvokedCallback;
-public final class zv7 {
-    public static final zv7 a = new Object();
+import android.window.BackEvent;
+import android.window.OnBackAnimationCallback;
+public final class zv7 implements OnBackAnimationCallback {
+    public final st4 a;
+    public final st4 b;
+    public final qt4 c;
+    public final qt4 d;
 
-    public final OnBackInvokedCallback a(tt4 tt4Var, tt4 tt4Var2, rt4 rt4Var, rt4 rt4Var2) {
-        tt4Var.getClass();
-        tt4Var2.getClass();
-        rt4Var.getClass();
-        rt4Var2.getClass();
-        return new yv7(tt4Var, tt4Var2, rt4Var, rt4Var2);
+    public zv7(st4 st4Var, st4 st4Var2, qt4 qt4Var, qt4 qt4Var2) {
+        this.a = st4Var;
+        this.b = st4Var2;
+        this.c = qt4Var;
+        this.d = qt4Var2;
+    }
+
+    public final void onBackCancelled() {
+        this.d.invoke();
+    }
+
+    public final void onBackInvoked() {
+        this.c.invoke();
+    }
+
+    public final void onBackProgressed(BackEvent backEvent) {
+        backEvent.getClass();
+        this.b.invoke(new rd0(backEvent));
+    }
+
+    public final void onBackStarted(BackEvent backEvent) {
+        backEvent.getClass();
+        this.a.invoke(new rd0(backEvent));
     }
 }

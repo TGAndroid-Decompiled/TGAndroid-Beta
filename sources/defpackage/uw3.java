@@ -1,5 +1,11 @@
 package defpackage;
-public final class uw3 {
-    public byte a;
-    public short b;
+
+import android.graphics.drawable.Drawable;
+public abstract class uw3 extends Drawable {
+    public boolean a = false;
+    public int b = 268435456;
+
+    public abstract boolean a();
+
+    public abstract void b();
 }

@@ -45,7 +45,7 @@ public final class xs2 extends bt2 {
         try {
             this.f = sharedPreferences.getBoolean(e(), this.d);
         } catch (ClassCastException e) {
-            ae4.g(e, true);
+            zd4.g(e, true);
             this.f = this.d;
         }
     }

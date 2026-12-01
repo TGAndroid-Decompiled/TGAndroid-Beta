@@ -1,9 +1,17 @@
 package defpackage;
+public final class ezd implements hv7 {
+    public static final ezd a = new Object();
 
-import android.graphics.Canvas;
-public abstract class ezd {
-    public abstract void b(Canvas canvas, c25 c25Var);
+    static {
+        psb.z(psb.o(shd.class, psb.s(psb.o(shd.class, psb.s(psb.o(shd.class, new pgd(1)), 2)), 3)));
+    }
 
-    public void a() {
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            iv7 iv7Var = (iv7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

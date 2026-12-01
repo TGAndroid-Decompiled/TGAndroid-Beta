@@ -1,28 +1,18 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class m2c extends x1 {
-    public static final Parcelable.Creator<m2c> CREATOR = new w1((byte) 3);
-    public int c;
-    public boolean d;
+import android.view.ViewGroup;
+public final class m2c extends ViewGroup.MarginLayoutParams {
+    public int a;
+    public byte b;
 
-    public m2c(Parcel parcel, ClassLoader classLoader) {
-        super(parcel, classLoader);
-        boolean z;
-        this.c = parcel.readInt();
-        if (parcel.readInt() != 0) {
-            z = true;
-        } else {
-            z = false;
-        }
-        this.d = z;
+    public m2c(m2c m2cVar) {
+        super((ViewGroup.MarginLayoutParams) m2cVar);
+        this.a = 0;
+        this.a = m2cVar.a;
     }
 
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        super.writeToParcel(parcel, i);
-        parcel.writeInt(this.c);
-        parcel.writeInt(this.d ? 1 : 0);
+    public m2c(ViewGroup.LayoutParams layoutParams) {
+        super(layoutParams);
+        this.a = 0;
     }
 }

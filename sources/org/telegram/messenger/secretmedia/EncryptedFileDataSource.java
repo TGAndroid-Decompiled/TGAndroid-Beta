@@ -20,10 +20,10 @@ public final class EncryptedFileDataSource extends cg0 {
     }
 
     @Deprecated
-    public EncryptedFileDataSource(y7c y7cVar) {
+    public EncryptedFileDataSource(a8c a8cVar) {
         this();
-        if (y7cVar != null) {
-            addTransferListener(y7cVar);
+        if (a8cVar != null) {
+            addTransferListener(a8cVar);
         }
     }
 
@@ -57,8 +57,8 @@ public final class EncryptedFileDataSource extends cg0 {
         this.uri = t83Var.a;
         File file = new File(t83Var.a.getPath());
         String name = file.getName();
-        Pattern pattern = vd4.J;
-        EncryptedFileInputStream encryptedFileInputStream = new EncryptedFileInputStream(file, new File(a.b.getCacheDir(), of4.p(name, ".key")));
+        Pattern pattern = ud4.J;
+        EncryptedFileInputStream encryptedFileInputStream = new EncryptedFileInputStream(file, new File(a.b.getCacheDir(), nf4.p(name, ".key")));
         this.fileInputStream = encryptedFileInputStream;
         encryptedFileInputStream.skip(t83Var.e);
         int length = (int) file.length();

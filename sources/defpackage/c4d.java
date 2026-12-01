@@ -1,15 +1,17 @@
 package defpackage;
 
 import org.telegram.tgnet.RequestTimeDelegate;
-public final class c4d {
-    public final ku2 a;
-    public final b29 b;
-    public final RequestTimeDelegate c;
-    public int d;
+public final class c4d implements RequestTimeDelegate {
+    public final e4d a;
+    public final d4d b;
 
-    public c4d(ku2 ku2Var, b29 b29Var, RequestTimeDelegate requestTimeDelegate) {
-        this.a = ku2Var;
-        this.b = b29Var;
-        this.c = requestTimeDelegate;
+    public c4d(e4d e4dVar, d4d d4dVar) {
+        this.a = e4dVar;
+        this.b = d4dVar;
+    }
+
+    @Override
+    public final void run(long j) {
+        gl.d3(new lab(this.a, this.b, j, (byte) 15));
     }
 }

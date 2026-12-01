@@ -29,15 +29,15 @@ public final class po implements Runnable {
                 return;
             default:
                 apVar.F.showAtLocation(apVar.E, 55, 0, 0);
-                coc cocVar = apVar.H;
-                if (cocVar != null) {
-                    cocVar.b();
+                goc gocVar = apVar.H;
+                if (gocVar != null) {
+                    gocVar.b();
                 }
                 if (apVar.J && (viewGroup = apVar.K) != null) {
-                    WeakHashMap weakHashMap = lmc.a;
+                    WeakHashMap weakHashMap = pmc.a;
                     if (viewGroup.isLaidOut()) {
                         apVar.E.setAlpha(0.0f);
-                        coc a = lmc.a(apVar.E);
+                        goc a = pmc.a(apVar.E);
                         a.a(1.0f);
                         apVar.H = a;
                         a.d(new qo(this, (byte) 0));

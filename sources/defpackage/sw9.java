@@ -1,29 +1,20 @@
 package defpackage;
+public final class sw9 extends ey2 {
+    public sda a;
+    public jn7 b;
+    public Object c;
+    public final sda d;
+    public int e;
 
-import java.nio.ByteBuffer;
-public final class sw9 extends dg0 {
-    public int d;
+    public sw9(sda sdaVar, ey2 ey2Var) {
+        super(ey2Var);
+        this.d = sdaVar;
+    }
 
     @Override
-    public final void b(ByteBuffer byteBuffer) {
-        this.d = wve.a(byteBuffer.get());
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && sw9.class == obj.getClass() && this.d == ((sw9) obj).d) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return this.d;
-    }
-
-    public final String toString() {
-        return "SLConfigDescriptor{predefined=" + this.d + '}';
+    public final Object invokeSuspend(Object obj) {
+        this.c = obj;
+        this.e |= Integer.MIN_VALUE;
+        return this.d.E(this);
     }
 }

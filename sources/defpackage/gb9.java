@@ -1,3 +1,76 @@
 package defpackage;
-public interface gb9 {
+
+import android.graphics.Canvas;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
+public final class gb9 extends ic9 implements yl5 {
+    public final whc a;
+    public final ub9 b;
+    public final int c;
+    public final boolean d;
+
+    public gb9(ub9 ub9Var, whc whcVar, int i, boolean z) {
+        this.b = ub9Var;
+        this.a = whcVar;
+        this.c = i;
+        this.d = z;
+    }
+
+    @Override
+    public final void a(ujb ujbVar, RectF rectF) {
+        ujbVar.b = true;
+    }
+
+    @Override
+    public final void d(Rect rect, View view, RecyclerView recyclerView, wc9 wc9Var) {
+        int b;
+        boolean z;
+        int M;
+        if (((Boolean) this.a.a(view)).booleanValue()) {
+            int i = this.c;
+            rect.right = i;
+            rect.left = i;
+            zc9 U = recyclerView.U(view);
+            cc9 adapter = recyclerView.getAdapter();
+            if (U != null && adapter != null && (b = U.b()) != -1) {
+                boolean z2 = false;
+                if (b == 0) {
+                    z = true;
+                } else {
+                    z = false;
+                }
+                if (b == adapter.b() - 1) {
+                    z2 = true;
+                }
+                if (z) {
+                    if (this.d) {
+                        M = i;
+                    } else {
+                        M = gl.M(4.0f);
+                    }
+                    rect.top = M;
+                }
+                if (z2) {
+                    rect.bottom = i;
+                }
+            }
+        }
+    }
+
+    @Override
+    public final void e(Canvas canvas, RectF rectF) {
+        canvas.save();
+        canvas.clipRect(rectF);
+        this.b.U0(canvas);
+        canvas.restore();
+    }
+
+    @Override
+    public final void f(Canvas canvas, RecyclerView recyclerView) {
+        if (recyclerView instanceof ub9) {
+            ((ub9) recyclerView).U0(canvas);
+        }
+    }
 }

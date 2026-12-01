@@ -1,34 +1,17 @@
 package defpackage;
-public final class eye extends lce {
-    private static final eye zzb;
-    private int zzd;
-    private int zze;
-    private String zzf = "";
+public final class eye implements hv7 {
+    public static final eye a = new Object();
 
     static {
-        eye eyeVar = new eye();
-        zzb = eyeVar;
-        lce.k(eye.class, eyeVar);
+        psb.z(psb.q(rsd.class, new lqd(1)));
     }
 
     @Override
-    public final Object d(int i) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 == 5) {
-                            return zzb;
-                        }
-                        throw null;
-                    }
-                    return new nae(zzb);
-                }
-                return new eye();
-            }
-            return new dle(zzb, "\u0004\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001᠌\u0000\u0002ဈ\u0001", new Object[]{"zzd", "zze", g1e.h, "zzf"});
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            iv7 iv7Var = (iv7) obj2;
+            throw null;
         }
-        return (byte) 1;
+        throw new ClassCastException();
     }
 }

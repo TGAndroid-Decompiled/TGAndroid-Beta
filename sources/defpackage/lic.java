@@ -1,16 +1,29 @@
 package defpackage;
 
-import org.telegram.messenger.ImageReceiver;
-public final class lic extends ImageReceiver {
-    public final mic K1;
+import org.telegram.tgnet.InputSerializedData;
+public final class lic implements whc {
+    public final byte a;
+    public final InputSerializedData b;
 
-    public lic(mic micVar) {
-        super(null);
-        this.K1 = micVar;
+    public lic(InputSerializedData inputSerializedData, byte b) {
+        this.a = b;
+        this.b = inputSerializedData;
     }
 
     @Override
-    public final void invalidate() {
-        this.K1.invalidate();
+    public final Object a(Object obj) {
+        byte b = this.a;
+        InputSerializedData inputSerializedData = this.b;
+        boolean booleanValue = ((Boolean) obj).booleanValue();
+        switch (b) {
+            case 0:
+                return Long.valueOf(inputSerializedData.readInt64(booleanValue));
+            case 1:
+                return Integer.valueOf(inputSerializedData.readInt32(booleanValue));
+            case 2:
+                return inputSerializedData.readString(booleanValue);
+            default:
+                return inputSerializedData.readByteArray(booleanValue);
+        }
     }
 }

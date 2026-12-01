@@ -22,7 +22,7 @@ public abstract class af3 {
                         throw new Exception(String.format("[%s] Bad compression type '11' at the bit index '%d'.", af3.class.getSimpleName(), Integer.valueOf(iArr[0])));
                     }
                 } else {
-                    c(ddVar, iArr, ddVar2, am4.e, vl4.e);
+                    c(ddVar, iArr, ddVar2, zl4.e, ul4.e);
                 }
             } else {
                 int i = ((iArr[0] + 7) & (-8)) / 8;
@@ -46,30 +46,30 @@ public abstract class af3 {
         } while (!i0);
     }
 
-    public static final Object b(b4a b4aVar, long j, hu4 hu4Var) {
+    public static final Object b(c4a c4aVar, long j, gu4 gu4Var) {
         while (true) {
-            b4a b4aVar2 = b4aVar;
+            c4a c4aVar2 = c4aVar;
             while (true) {
-                if (b4aVar2.d >= j && !b4aVar2.d()) {
-                    return b4aVar2;
+                if (c4aVar2.d >= j && !c4aVar2.d()) {
+                    return c4aVar2;
                 }
-                Object objectVolatile = dx.a.getObjectVolatile(b4aVar2, qs2.a);
+                Object objectVolatile = dx.a.getObjectVolatile(c4aVar2, qs2.a);
                 yd3 yd3Var = a;
                 if (objectVolatile == yd3Var) {
                     return yd3Var;
                 }
-                b4aVar = (b4a) ((qs2) objectVolatile);
-                if (b4aVar == null) {
-                    b4a b4aVar3 = (b4a) hu4Var.invoke(Long.valueOf(b4aVar2.d + 1), b4aVar2);
+                c4aVar = (c4a) ((qs2) objectVolatile);
+                if (c4aVar == null) {
+                    c4a c4aVar3 = (c4a) gu4Var.invoke(Long.valueOf(c4aVar2.d + 1), c4aVar2);
                     while (true) {
                         Unsafe unsafe = dx.a;
                         long j2 = qs2.a;
-                        if (unsafe.compareAndSwapObject(b4aVar2, j2, (Object) null, b4aVar3)) {
-                            if (b4aVar2.d()) {
-                                b4aVar2.e();
+                        if (unsafe.compareAndSwapObject(c4aVar2, j2, (Object) null, c4aVar3)) {
+                            if (c4aVar2.d()) {
+                                c4aVar2.e();
                             }
-                            b4aVar2 = b4aVar3;
-                        } else if (unsafe.getObjectVolatile(b4aVar2, j2) != null) {
+                            c4aVar2 = c4aVar3;
+                        } else if (unsafe.getObjectVolatile(c4aVar2, j2) != null) {
                             break;
                         }
                     }

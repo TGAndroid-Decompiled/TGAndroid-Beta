@@ -11,7 +11,7 @@ import android.view.KeyEvent;
 import android.view.MenuItem;
 import android.view.SubMenu;
 import android.view.View;
-public final class v8 implements wkb {
+public final class v8 implements xkb {
     public CharSequence a;
     public CharSequence b;
     public Intent c;
@@ -30,12 +30,12 @@ public final class v8 implements wkb {
     public int p;
 
     @Override
-    public final wkb a(p57 p57Var) {
+    public final xkb a(o57 o57Var) {
         throw new UnsupportedOperationException();
     }
 
     @Override
-    public final p57 b() {
+    public final o57 b() {
         return null;
     }
 
@@ -244,7 +244,7 @@ public final class v8 implements wkb {
     }
 
     @Override
-    public final wkb setContentDescription(CharSequence charSequence) {
+    public final xkb setContentDescription(CharSequence charSequence) {
         this.j = charSequence;
         return this;
     }
@@ -325,7 +325,7 @@ public final class v8 implements wkb {
     }
 
     @Override
-    public final wkb setTooltipText(CharSequence charSequence) {
+    public final xkb setTooltipText(CharSequence charSequence) {
         this.k = charSequence;
         return this;
     }

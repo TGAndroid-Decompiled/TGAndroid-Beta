@@ -1,7 +1,7 @@
 package defpackage;
 
 import java.io.IOException;
-public final class l73 implements rd6 {
+public final class l73 implements qd6 {
     public final o73 a;
 
     public l73(o73 o73Var) {
@@ -11,9 +11,9 @@ public final class l73 implements rd6 {
     public final void a() {
         long j;
         o73 o73Var = this.a;
-        synchronized (pnd.b) {
-            if (pnd.c) {
-                j = pnd.d;
+        synchronized (qnd.b) {
+            if (qnd.c) {
+                j = qnd.d;
             } else {
                 j = -9223372036854775807L;
             }
@@ -23,45 +23,45 @@ public final class l73 implements rd6 {
     }
 
     @Override
-    public final sd6 f2(ud6 ud6Var, long j, long j2, IOException iOException, int i) {
-        r28 r28Var = (r28) ud6Var;
+    public final rd6 f2(td6 td6Var, long j, long j2, IOException iOException, int i) {
+        s28 s28Var = (s28) td6Var;
         o73 o73Var = this.a;
         jp jpVar = o73Var.r;
-        od6 od6Var = new od6(r28Var.a, r28Var.b, j);
-        a7b a7bVar = r28Var.d;
-        od6Var.d = a7bVar.c;
-        od6Var.e = a7bVar.d;
-        od6Var.f = j2;
-        od6Var.g = a7bVar.b;
-        jpVar.s(new pd6(od6Var), r28Var.c, iOException, true);
+        nd6 nd6Var = new nd6(s28Var.a, s28Var.b, j);
+        b7b b7bVar = s28Var.d;
+        nd6Var.d = b7bVar.c;
+        nd6Var.e = b7bVar.d;
+        nd6Var.f = j2;
+        nd6Var.g = b7bVar.b;
+        jpVar.s(new od6(nd6Var), s28Var.c, iOException, true);
         o73Var.n.getClass();
         o73Var.y(iOException);
-        return v07.y;
+        return u07.y;
     }
 
     @Override
-    public final void g0(ud6 ud6Var, long j, long j2) {
-        r28 r28Var = (r28) ud6Var;
+    public final void g0(td6 td6Var, long j, long j2) {
+        s28 s28Var = (s28) td6Var;
         o73 o73Var = this.a;
-        od6 od6Var = new od6(r28Var.a, r28Var.b, j);
-        a7b a7bVar = r28Var.d;
-        od6Var.d = a7bVar.c;
-        od6Var.e = a7bVar.d;
-        od6Var.f = j2;
-        od6Var.g = a7bVar.b;
-        pd6 pd6Var = new pd6(od6Var);
+        nd6 nd6Var = new nd6(s28Var.a, s28Var.b, j);
+        b7b b7bVar = s28Var.d;
+        nd6Var.d = b7bVar.c;
+        nd6Var.e = b7bVar.d;
+        nd6Var.f = j2;
+        nd6Var.g = b7bVar.b;
+        od6 od6Var = new od6(nd6Var);
         o73Var.n.getClass();
-        o73Var.r.p(pd6Var, r28Var.c);
-        o73Var.N = ((Long) r28Var.f).longValue() - j;
+        o73Var.r.p(od6Var, s28Var.c);
+        o73Var.N = ((Long) s28Var.f).longValue() - j;
         o73Var.z(true);
     }
 
     @Override
-    public final void w(ud6 ud6Var, long j, long j2, boolean z) {
-        this.a.x((r28) ud6Var, j, j2);
+    public final void w(td6 td6Var, long j, long j2, boolean z) {
+        this.a.x((s28) td6Var, j, j2);
     }
 
     @Override
-    public final void W0(ud6 ud6Var, long j, long j2, int i) {
+    public final void W0(td6 td6Var, long j, long j2, int i) {
     }
 }

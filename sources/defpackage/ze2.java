@@ -14,7 +14,7 @@ public final class ze2 extends FrameLayout {
     public ye2 b;
     public List c;
     public boolean d;
-    public a87 e;
+    public z77 e;
     public final byte f;
     public final byte h;
     public float n;
@@ -50,27 +50,27 @@ public final class ze2 extends FrameLayout {
         duration.start();
     }
 
-    public final a87 b() {
-        v77 S6;
+    public final z77 b() {
+        u77 T6;
         TLRPC.TL_messageReactions tL_messageReactions;
         ArrayList<TLRPC.ReactionCount> arrayList;
         if (this.d && !this.c.isEmpty()) {
             int i = 0;
-            a87 a87Var = (a87) this.c.get(0);
-            if (a87Var.c1() != 0 && (S6 = this.a.S6(a87Var.c1())) != null) {
-                ArrayList arrayList2 = S6.d;
+            z77 z77Var = (z77) this.c.get(0);
+            if (z77Var.c1() != 0 && (T6 = this.a.T6(z77Var.c1())) != null) {
+                ArrayList arrayList2 = T6.d;
                 int size = arrayList2.size();
                 while (i < size) {
                     Object obj = arrayList2.get(i);
                     i++;
-                    a87 a87Var2 = (a87) obj;
-                    TLRPC.Message message = a87Var2.k;
+                    z77 z77Var2 = (z77) obj;
+                    TLRPC.Message message = z77Var2.k;
                     if (message != null && (tL_messageReactions = message.reactions) != null && (arrayList = tL_messageReactions.results) != null && !arrayList.isEmpty()) {
-                        return a87Var2;
+                        return z77Var2;
                     }
                 }
             }
-            return a87Var;
+            return z77Var;
         }
         return null;
     }
@@ -107,7 +107,7 @@ public final class ze2 extends FrameLayout {
                 View childAt = jr1Var.getChildAt(i);
                 if (childAt instanceof yc2) {
                     yc2 yc2Var = (yc2) childAt;
-                    a87 messageObject = yc2Var.getMessageObject();
+                    z77 messageObject = yc2Var.getMessageObject();
                     if (messageObject.e1() == this.e.e1()) {
                         boolean O3 = messageObject.O3();
                         ye2 ye2Var = this.b;
@@ -115,7 +115,7 @@ public final class ze2 extends FrameLayout {
                             ye2Var.setMirrorX(O3);
                             ye2 ye2Var2 = this.b;
                             int M = gl.M(4.0f);
-                            boolean z6 = ve6.a0;
+                            boolean z6 = ue6.a0;
                             byte b2 = this.h;
                             if (!z6 && !O3) {
                                 b = b2;
@@ -126,7 +126,7 @@ public final class ze2 extends FrameLayout {
                             float f5 = this.f;
                             int M2 = gl.M(f5);
                             int M3 = gl.M(4.0f);
-                            if (!ve6.a0 && !O3) {
+                            if (!ue6.a0 && !O3) {
                                 b2 = 0;
                             }
                             ye2Var2.setPadding(i2, M2, M3 + b2, gl.M(f5));
@@ -137,8 +137,8 @@ public final class ze2 extends FrameLayout {
                             height = jr1Var.getHeight();
                         }
                         if (yc2Var.getCurrentMessagesGroup() != null) {
-                            u77 u77Var = yc2Var.getCurrentMessagesGroup().m;
-                            height2 = u77Var.d - u77Var.b;
+                            t77 t77Var = yc2Var.getCurrentMessagesGroup().m;
+                            height2 = t77Var.d - t77Var.b;
                         } else {
                             height2 = yc2Var.getHeight();
                         }
@@ -185,7 +185,7 @@ public final class ze2 extends FrameLayout {
                                     }
                                 }
                             }
-                            this.b.setTranslationY(aze.a(interpolation, M4, M5));
+                            this.b.setTranslationY(bze.a(interpolation, M4, M5));
                             this.b.setTranslationX(yc2Var.U1(true));
                             FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) this.b.getLayoutParams();
                             int d = m00.d(32.0f, yc2Var.getBackgroundDrawableLeft(), 0);
@@ -248,7 +248,7 @@ public final class ze2 extends FrameLayout {
         }
     }
 
-    public void setSelectedMessages(java.util.List<defpackage.a87> r10) {
+    public void setSelectedMessages(java.util.List<defpackage.z77> r10) {
         throw new UnsupportedOperationException("Method not decompiled: defpackage.ze2.setSelectedMessages(java.util.List):void");
     }
 }

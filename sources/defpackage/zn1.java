@@ -24,7 +24,7 @@ public final class zn1 implements Runnable {
         ov1 ov1Var = this.b;
         switch (b) {
             case 0:
-                ov1Var.o9(j3, z);
+                ov1Var.p9(j3, z);
                 return;
             default:
                 as1 as1Var = ov1Var.a0;
@@ -42,14 +42,14 @@ public final class zn1 implements Runnable {
                         if (mz1Var != null) {
                             mz1Var.z0(1);
                         }
-                        as1Var.D2(0, true);
+                        as1Var.E2(0, true);
                         if (z) {
                             as1Var.P = true;
                             l lVar = as1Var.D2;
                             if (lVar != null) {
                                 lVar.E.f(1, true, false);
                             }
-                            ov6 d0 = ov6.d0(as1Var.R);
+                            nv6 d0 = nv6.d0(as1Var.R);
                             long j4 = as1Var.F3;
                             ov1 ov1Var2 = as1Var.E3;
                             if (ov1Var2 != null && ov1Var2.x4) {
@@ -70,7 +70,7 @@ public final class zn1 implements Runnable {
                             sz1Var.a(j);
                         }
                         as1Var.j5 = true;
-                        as1Var.o2();
+                        as1Var.p2();
                         return;
                     }
                     return;

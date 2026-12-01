@@ -1,52 +1,54 @@
 package defpackage;
 
+import android.content.ClipData;
 import android.content.Context;
-import android.graphics.Canvas;
+import android.text.Editable;
+import android.text.Selection;
+import android.text.Spanned;
+import android.util.Log;
+import android.view.View;
 import android.widget.TextView;
-public abstract class asb extends TextView {
-    public boolean a;
-    public final lm b;
-    public final fj2 c;
-
-    public asb(Context context) {
-        super(context);
-        this.a = false;
-        this.b = new lm(320L, this, q53.h);
-        this.c = new fj2(-1);
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        Canvas canvas2;
-        float d = this.b.d(this.a);
-        if (d < 1.0f) {
-            if (d <= 0.0f) {
-                canvas.save();
-                canvas2 = canvas;
+public final class asb {
+    public static fx2 a(View view, fx2 fx2Var) {
+        CharSequence coerceToStyledText;
+        if (Log.isLoggable("ReceiveContent", 3)) {
+            Log.d("ReceiveContent", "onReceive: " + fx2Var);
+        }
+        ex2 ex2Var = fx2Var.a;
+        if (ex2Var.f() == 2) {
+            return fx2Var;
+        }
+        ClipData b = ex2Var.b();
+        int a = ex2Var.a();
+        TextView textView = (TextView) view;
+        Editable editable = (Editable) textView.getText();
+        Context context = textView.getContext();
+        boolean z = false;
+        for (int i = 0; i < b.getItemCount(); i++) {
+            ClipData.Item itemAt = b.getItemAt(i);
+            if ((a & 1) != 0) {
+                coerceToStyledText = itemAt.coerceToText(context);
+                if (coerceToStyledText instanceof Spanned) {
+                    coerceToStyledText = coerceToStyledText.toString();
+                }
             } else {
-                canvas2 = canvas;
-                canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), (int) ((1.0f - d) * 255.0f), 31);
+                coerceToStyledText = itemAt.coerceToStyledText(context);
             }
-            canvas2.translate(0.0f, gl.M(6.0f) * d);
-            super.onDraw(canvas2);
-            canvas2.restore();
-        } else {
-            canvas2 = canvas;
+            if (coerceToStyledText != null) {
+                if (!z) {
+                    int selectionStart = Selection.getSelectionStart(editable);
+                    int selectionEnd = Selection.getSelectionEnd(editable);
+                    int max = Math.max(0, Math.min(selectionStart, selectionEnd));
+                    int max2 = Math.max(0, Math.max(selectionStart, selectionEnd));
+                    Selection.setSelection(editable, max2);
+                    editable.replace(max, max2, coerceToStyledText);
+                    z = true;
+                } else {
+                    editable.insert(Selection.getSelectionEnd(editable), "\n");
+                    editable.insert(Selection.getSelectionEnd(editable), coerceToStyledText);
+                }
+            }
         }
-        if (d > 0.0f) {
-            int height = getHeight() / 2;
-            int width = (getWidth() / 2) - ((int) ((1.0f - d) * gl.M(6.0f)));
-            fj2 fj2Var = this.c;
-            fj2Var.setAlpha((int) (d * 255.0f));
-            fj2Var.setBounds(width - (fj2Var.getIntrinsicWidth() / 2), height - (fj2Var.getIntrinsicWidth() / 2), (fj2Var.getIntrinsicWidth() / 2) + width, (fj2Var.getIntrinsicHeight() / 2) + height);
-            fj2Var.draw(canvas2);
-            invalidate();
-        }
-    }
-
-    @Override
-    public void setTextColor(int i) {
-        super.setTextColor(i);
-        this.c.b(i);
+        return null;
     }
 }

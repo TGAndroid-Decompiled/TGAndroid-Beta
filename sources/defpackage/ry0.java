@@ -87,7 +87,7 @@ public final class ry0 {
         Paint paint2 = this.l;
         if (z) {
             paint2.setColor(0);
-            paint2.setShadowLayer(gl.M(30.0f), 0.0f, gl.M(10.0f), ctb.p1(f2 * i * 1.0f, 536870912));
+            paint2.setShadowLayer(gl.M(30.0f), 0.0f, gl.M(10.0f), etb.p1(f2 * i * 1.0f, 536870912));
             canvas.drawRoundRect(rectF, V1, V1, paint2);
             paint.setAlpha((int) (i * 255.0f));
             canvas.drawRoundRect(rectF, V1, V1, paint);
@@ -98,7 +98,7 @@ public final class ry0 {
         this.n.addRoundRect(rectF, V1, V1, Path.Direction.CW);
         canvas.save();
         paint2.setColor(0);
-        paint2.setShadowLayer(gl.M(30.0f), 0.0f, gl.M(10.0f), ctb.p1(i * f2 * 1.0f, 536870912));
+        paint2.setShadowLayer(gl.M(30.0f), 0.0f, gl.M(10.0f), etb.p1(i * f2 * 1.0f, 536870912));
         canvas.drawPath(this.n, paint2);
         canvas.clipPath(this.n);
         float f5 = i * 255.0f * f2;

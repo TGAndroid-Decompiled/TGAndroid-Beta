@@ -6,19 +6,19 @@ import android.view.View;
 import android.view.ViewGroup;
 import org.telegram.messenger.ImageReceiver;
 import org.telegram.tgnet.TLRPC;
-public final class uma extends sb9 {
+public final class uma extends tb9 {
     public final Context c;
-    public final eoa d;
+    public final foa d;
 
-    public uma(eoa eoaVar, Context context) {
-        this.d = eoaVar;
+    public uma(foa foaVar, Context context) {
+        this.d = foaVar;
         this.c = context;
     }
 
     @Override
-    public final boolean D(yc9 yc9Var) {
-        tna[] tnaVarArr = this.d.w1;
-        if (tnaVarArr[5].a.size() == 0 && !tnaVarArr[5].g) {
+    public final boolean D(zc9 zc9Var) {
+        una[] unaVarArr = this.d.w1;
+        if (unaVarArr[5].a.size() == 0 && !unaVarArr[5].g) {
             return false;
         }
         return true;
@@ -26,11 +26,11 @@ public final class uma extends sb9 {
 
     @Override
     public final int b() {
-        tna[] tnaVarArr = this.d.w1;
-        if (tnaVarArr[5].a.size() == 0 && !tnaVarArr[5].g) {
+        una[] unaVarArr = this.d.w1;
+        if (unaVarArr[5].a.size() == 0 && !unaVarArr[5].g) {
             return 1;
         }
-        return tnaVarArr[5].a.size();
+        return unaVarArr[5].a.size();
     }
 
     @Override
@@ -40,63 +40,63 @@ public final class uma extends sb9 {
 
     @Override
     public final int d(int i) {
-        tna[] tnaVarArr = this.d.w1;
-        if (tnaVarArr[5].a.size() == 0 && !tnaVarArr[5].g) {
+        una[] unaVarArr = this.d.w1;
+        if (unaVarArr[5].a.size() == 0 && !unaVarArr[5].g) {
             return 11;
         }
         return 12;
     }
 
     @Override
-    public final void t(yc9 yc9Var, int i) {
+    public final void t(zc9 zc9Var, int i) {
         char c;
-        if (yc9Var.f == 12) {
-            eoa eoaVar = this.d;
-            a87 a87Var = (a87) eoaVar.w1[5].a.get(i);
-            TLRPC.Document F0 = a87Var.F0();
+        if (zc9Var.f == 12) {
+            foa foaVar = this.d;
+            z77 z77Var = (z77) foaVar.w1[5].a.get(i);
+            TLRPC.Document F0 = z77Var.F0();
             if (F0 != null) {
-                View view = yc9Var.a;
+                View view = zc9Var.a;
                 if (view instanceof zx2) {
                     zx2 zx2Var = (zx2) view;
-                    zx2Var.d(a87Var.k.date, a87Var, F0);
+                    zx2Var.d(z77Var.k.date, z77Var, F0);
                     boolean z = false;
-                    if (eoaVar.F1) {
-                        SparseArray[] sparseArrayArr = eoaVar.c1;
-                        if (a87.B0(a87Var.k) == eoaVar.m1) {
+                    if (foaVar.F1) {
+                        SparseArray[] sparseArrayArr = foaVar.c1;
+                        if (z77.B0(z77Var.k) == foaVar.m1) {
                             c = 0;
                         } else {
                             c = 1;
                         }
-                        if (sparseArrayArr[c].indexOfKey(a87Var.e1()) >= 0) {
+                        if (sparseArrayArr[c].indexOfKey(z77Var.e1()) >= 0) {
                             z = true;
                         }
-                        zx2Var.c(z, !eoaVar.e1);
+                        zx2Var.c(z, !foaVar.e1);
                         return;
                     }
-                    zx2Var.c(false, !eoaVar.e1);
+                    zx2Var.c(false, !foaVar.e1);
                 }
             }
         }
     }
 
     @Override
-    public final yc9 x(ViewGroup viewGroup, int i) {
-        eoa eoaVar = this.d;
-        ysb ysbVar = eoaVar.I1;
+    public final zc9 x(ViewGroup viewGroup, int i) {
+        foa foaVar = this.d;
+        atb atbVar = foaVar.I1;
         Context context = this.c;
         if (i == 11) {
-            bi G = eoa.G(5, eoaVar.m1, ysbVar, context);
-            G.setLayoutParams(new kc9(-1, -1));
-            return new yc9(G);
+            bi G = foa.G(5, foaVar.m1, atbVar, context);
+            G.setLayoutParams(new lc9(-1, -1));
+            return new zc9(G);
         }
-        zx2 zx2Var = new zx2(ysbVar, context, true);
+        zx2 zx2Var = new zx2(atbVar, context, true);
         zx2Var.setCanPreviewGif(true);
-        return new yc9(zx2Var);
+        return new zc9(zx2Var);
     }
 
     @Override
-    public final void y(yc9 yc9Var) {
-        View view = yc9Var.a;
+    public final void y(zc9 zc9Var) {
+        View view = zc9Var.a;
         if (view instanceof zx2) {
             ImageReceiver photoImage = ((zx2) view).getPhotoImage();
             if (this.d.n0[0].F == 5) {

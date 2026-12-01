@@ -19,12 +19,12 @@ public final class op1 implements Runnable {
         byte b2 = this.b;
         switch (b) {
             case 0:
-                ov1Var.ed(b2, z);
+                ov1Var.fd(b2, z);
                 return;
             default:
                 if (b2 != 2) {
-                    ov1Var.ia();
-                    ov1Var.Bc();
+                    ov1Var.ja();
+                    ov1Var.Cc();
                 }
                 jq2.f(p31.b0(ov1Var), b2, z);
                 return;

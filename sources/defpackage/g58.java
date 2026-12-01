@@ -1,33 +1,22 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.view.View;
-import java.util.HashSet;
-public final class g58 extends View implements vsb {
-    public Paint a;
-    public Paint b;
-    public float c;
+import java.util.TimerTask;
+public final class g58 extends TimerTask {
+    public final h58 a;
 
-    @Override
-    public final void onDraw(Canvas canvas) {
-        float measuredWidth = (int) (getMeasuredWidth() * this.c);
-        canvas.drawRect(0.0f, 0.0f, measuredWidth, getMeasuredHeight(), this.b);
-        canvas.drawRect(measuredWidth, 0.0f, getMeasuredWidth(), getMeasuredHeight(), this.a);
+    public g58(h58 h58Var) {
+        this.a = h58Var;
     }
 
     @Override
-    public final void updateColors() {
-        try {
-            this.a.setColor(ctb.w0(null, ctb.Xi, false));
-            this.b.setColor(ctb.w0(null, ctb.Yi, false));
-            invalidate();
-        } catch (Exception e) {
-            ae4.g(e, true);
+    public final void run() {
+        h58 h58Var = this.a;
+        if (h58Var.w == null) {
+            return;
         }
-    }
-
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
+        double currentTimeMillis = System.currentTimeMillis();
+        h58Var.E = (int) (h58Var.E - (currentTimeMillis - h58Var.G));
+        h58Var.G = currentTimeMillis;
+        gl.d3(new f58(this, (byte) 1));
     }
 }

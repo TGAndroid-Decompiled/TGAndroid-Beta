@@ -1,7 +1,7 @@
 package defpackage;
 public final class cm3 {
-    public yc9 a;
-    public yc9 b;
+    public zc9 a;
+    public zc9 b;
     public int c;
     public int d;
     public int e;

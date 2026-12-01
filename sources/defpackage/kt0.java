@@ -2,16 +2,16 @@ package defpackage;
 
 import android.content.Context;
 import android.view.View;
-public final class kt0 extends pnc {
+public final class kt0 extends tnc {
     public final lt0[] a = new lt0[3];
     public final Context b;
-    public final yb9 c;
+    public final zb9 c;
     public final mt0 d;
 
-    public kt0(mt0 mt0Var, Context context, yb9 yb9Var) {
+    public kt0(mt0 mt0Var, Context context, zb9 zb9Var) {
         this.d = mt0Var;
         this.b = context;
-        this.c = yb9Var;
+        this.c = zb9Var;
     }
 
     @Override
@@ -37,13 +37,13 @@ public final class kt0 extends pnc {
     public final CharSequence g(int i) {
         int i2;
         if (i == 1) {
-            i2 = 2131744568;
+            i2 = 2131744566;
         } else if (i == 2) {
-            i2 = 2131744567;
+            i2 = 2131744565;
         } else {
-            i2 = 2131744569;
+            i2 = 2131744567;
         }
-        return ve6.M0(i2, null);
+        return ue6.M0(i2, null);
     }
 
     @Override

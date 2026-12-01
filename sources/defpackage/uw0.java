@@ -36,13 +36,13 @@ public final class uw0 implements View.OnLayoutChangeListener {
                 on onVar = new on((int[]) null);
                 onVar.d();
                 if (!ix0Var.H0 && !ix0Var.p()) {
-                    tua tuaVar = new tua((Object) zw0Var, (um4) d32.c0, 0.0f);
-                    uua uuaVar = new uua(0.0f);
-                    uuaVar.a(0.75f);
-                    uuaVar.b(500.0f);
-                    tuaVar.m = uuaVar;
-                    tuaVar.a(new tw0(onVar, (byte) 0));
-                    tuaVar.h();
+                    uua uuaVar = new uua((Object) zw0Var, (tm4) d32.c0, 0.0f);
+                    vua vuaVar = new vua(0.0f);
+                    vuaVar.a(0.75f);
+                    vuaVar.b(500.0f);
+                    uuaVar.m = vuaVar;
+                    uuaVar.a(new tw0(onVar, (byte) 0));
+                    uuaVar.h();
                 } else {
                     zw0Var.e(zw0Var.getTopActionBarOffsetY() + (-zw0Var.getOffsetY()), false, new gs0(onVar, (byte) 5));
                 }
@@ -54,7 +54,7 @@ public final class uw0 implements View.OnLayoutChangeListener {
                 }
                 return;
             case 1:
-                ((s41) obj).l0();
+                ((s41) obj).m0();
                 return;
             default:
                 SearchView searchView = (SearchView) obj;
@@ -64,7 +64,7 @@ public final class uw0 implements View.OnLayoutChangeListener {
                     Resources resources = searchView.getContext().getResources();
                     int paddingLeft = searchView.I.getPaddingLeft();
                     Rect rect = new Rect();
-                    boolean a = ioc.a(searchView);
+                    boolean a = moc.a(searchView);
                     if (searchView.g0) {
                         i10 = resources.getDimensionPixelSize(2131165225) + resources.getDimensionPixelSize(2131165226);
                     }

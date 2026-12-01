@@ -1,33 +1,40 @@
 package defpackage;
 
-import java.util.List;
+import org.telegram.tgnet.TLRPC;
 public final class saa implements Runnable {
     public final byte a;
-    public final nca b;
-    public final String c;
-    public final List d;
+    public final oca b;
+    public final TLRPC.Message c;
+    public final int d;
 
-    public saa(nca ncaVar, String str, List list, byte b) {
+    public saa(oca ocaVar, TLRPC.Message message, int i, byte b) {
         this.a = b;
-        this.b = ncaVar;
-        this.c = str;
-        this.d = list;
+        this.b = ocaVar;
+        this.c = message;
+        this.d = i;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        List list = this.d;
-        String str = this.c;
-        nca ncaVar = this.b;
+        int i = this.d;
+        TLRPC.Message message = this.c;
+        oca ocaVar = this.b;
+        boolean z = true;
         switch (b) {
             case 0:
-                ncaVar.r.remove(str);
-                list.remove(str);
+                message.send_state = 2;
+                ocaVar.getNotificationCenter().k(23, Integer.valueOf(message.id));
+                ocaVar.c0(message.id);
+                int i2 = message.id;
+                if (i == 0) {
+                    z = false;
+                }
+                ocaVar.h0(i2, z);
                 return;
             default:
-                ncaVar.r.remove(str);
-                list.remove(str);
+                message.send_state = 0;
+                ocaVar.getNotificationCenter().k(20, Integer.valueOf(i));
                 return;
         }
     }

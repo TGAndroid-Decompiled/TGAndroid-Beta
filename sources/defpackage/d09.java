@@ -1,101 +1,73 @@
 package defpackage;
 
-import android.content.Context;
-import android.content.pm.PackageManager;
-import android.os.Build;
+import j$.util.Objects;
+import java.io.DataInputStream;
+import java.io.DataOutputStream;
 import java.io.File;
-import java.io.IOException;
-public abstract class d09 {
-    public static final ni9 a = new Object();
-    public static final Object b = new Object();
-    public static dk7 c = null;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
+public final class d09 {
+    public final int a;
+    public final int b;
+    public final long c;
+    public final long d;
 
-    public static long a(Context context) {
-        PackageManager packageManager = context.getApplicationContext().getPackageManager();
-        if (Build.VERSION.SDK_INT >= 33) {
-            return b09.a(packageManager, context).lastUpdateTime;
+    public d09(int i, int i2, long j, long j2) {
+        this.a = i;
+        this.b = i2;
+        this.c = j;
+        this.d = j2;
+    }
+
+    public static d09 a(File file) {
+        DataInputStream dataInputStream = new DataInputStream(new FileInputStream(file));
+        try {
+            d09 d09Var = new d09(dataInputStream.readInt(), dataInputStream.readInt(), dataInputStream.readLong(), dataInputStream.readLong());
+            dataInputStream.close();
+            return d09Var;
+        } catch (Throwable th) {
+            try {
+                dataInputStream.close();
+            } catch (Throwable th2) {
+                th.addSuppressed(th2);
+            }
+            throw th;
         }
-        return packageManager.getPackageInfo(context.getPackageName(), 0).lastUpdateTime;
     }
 
-    public static dk7 b() {
-        dk7 dk7Var = new dk7((byte) 24);
-        c = dk7Var;
-        a.k(dk7Var);
-        return c;
+    public final void b(File file) {
+        file.delete();
+        DataOutputStream dataOutputStream = new DataOutputStream(new FileOutputStream(file));
+        try {
+            dataOutputStream.writeInt(this.a);
+            dataOutputStream.writeInt(this.b);
+            dataOutputStream.writeLong(this.c);
+            dataOutputStream.writeLong(this.d);
+            dataOutputStream.close();
+        } catch (Throwable th) {
+            try {
+                dataOutputStream.close();
+            } catch (Throwable th2) {
+                th.addSuppressed(th2);
+            }
+            throw th;
+        }
     }
 
-    public static void c(Context context, boolean z) {
-        boolean z2;
-        boolean z3;
-        c09 a2;
-        int i;
-        if (z || c == null) {
-            synchronized (b) {
-                if (!z) {
-                    if (c != null) {
-                        return;
-                    }
-                }
-                int i2 = Build.VERSION.SDK_INT;
-                if (i2 >= 28 && i2 != 30) {
-                    File file = new File(new File("/data/misc/profiles/ref/", context.getPackageName()), "primary.prof");
-                    long length = file.length();
-                    int i3 = 0;
-                    if (file.exists() && length > 0) {
-                        z2 = true;
-                    } else {
-                        z2 = false;
-                    }
-                    File file2 = new File(new File("/data/misc/profiles/cur/0/", context.getPackageName()), "primary.prof");
-                    long length2 = file2.length();
-                    if (file2.exists() && length2 > 0) {
-                        z3 = true;
-                    } else {
-                        z3 = false;
-                    }
-                    try {
-                        long a3 = a(context);
-                        File file3 = new File(context.getFilesDir(), "profileInstalled");
-                        if (file3.exists()) {
-                            try {
-                                a2 = c09.a(file3);
-                            } catch (IOException unused) {
-                                b();
-                                return;
-                            }
-                        } else {
-                            a2 = null;
-                        }
-                        if (a2 != null && a2.c == a3 && (i = a2.b) != 2) {
-                            i3 = i;
-                        } else if (z2) {
-                            i3 = 1;
-                        } else if (z3) {
-                            i3 = 2;
-                        }
-                        if (z && z3 && i3 != 1) {
-                            i3 = 2;
-                        }
-                        if (a2 != null && a2.b == 2 && i3 == 1 && length < a2.d) {
-                            i3 = 3;
-                        }
-                        c09 c09Var = new c09(1, i3, a3, length2);
-                        if (a2 == null || !a2.equals(c09Var)) {
-                            try {
-                                c09Var.b(file3);
-                            } catch (IOException unused2) {
-                            }
-                        }
-                        b();
-                        return;
-                    } catch (PackageManager.NameNotFoundException unused3) {
-                        b();
-                        return;
-                    }
-                }
-                b();
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && (obj instanceof d09)) {
+            d09 d09Var = (d09) obj;
+            if (this.b == d09Var.b && this.c == d09Var.c && this.a == d09Var.a && this.d == d09Var.d) {
+                return true;
             }
         }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Objects.hash(Integer.valueOf(this.b), Long.valueOf(this.c), Integer.valueOf(this.a), Long.valueOf(this.d));
     }
 }

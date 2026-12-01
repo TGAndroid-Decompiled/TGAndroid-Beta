@@ -23,9 +23,9 @@ public final class mb implements n83 {
     }
 
     @Override
-    public final void addTransferListener(y7c y7cVar) {
-        y7cVar.getClass();
-        this.a.addTransferListener(y7cVar);
+    public final void addTransferListener(a8c a8cVar) {
+        a8cVar.getClass();
+        this.a.addTransferListener(a8cVar);
     }
 
     @Override
@@ -61,11 +61,11 @@ public final class mb implements n83 {
                 }
                 return -1L;
             } catch (InvalidAlgorithmParameterException | InvalidKeyException e) {
-                qmb.h(e);
+                rmb.h(e);
                 return 0L;
             }
         } catch (NoSuchAlgorithmException | NoSuchPaddingException e2) {
-            qmb.h(e2);
+            rmb.h(e2);
             return 0L;
         }
     }

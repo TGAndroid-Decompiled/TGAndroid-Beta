@@ -23,7 +23,7 @@ public final class zv2 implements Runnable {
 
     @Override
     public final void run() {
-        w45 w45Var;
+        v45 v45Var;
         String p;
         byte b = this.a;
         boolean z = this.b;
@@ -34,7 +34,7 @@ public final class zv2 implements Runnable {
                 pw2 pw2Var = (pw2) obj2;
                 HashMap hashMap = (HashMap) obj;
                 if (r11.a) {
-                    ae4.b("sync contacts by alert");
+                    zd4.b("sync contacts by alert");
                 }
                 pw2Var.F(hashMap, true, this.b, this.c, false, false, this.d);
                 return;
@@ -47,8 +47,8 @@ public final class zv2 implements Runnable {
                     boolean z3 = this.d;
                     if (z || z2 || z3) {
                         yk3Var.B0 = true;
-                        if (z && xs7.z0(activity)) {
-                            j1f.e(new String[]{"android.permission.POST_NOTIFICATIONS"}, new n72(new gy1(yk3Var, activity, (byte) 13), (byte) 3));
+                        if (z && ys7.z0(activity)) {
+                            k1f.e(new String[]{"android.permission.POST_NOTIFICATIONS"}, new n72(new gy1(yk3Var, activity, (byte) 13), (byte) 3));
                             return;
                         } else if (z2 && yk3Var.W1 && yk3Var.getUserConfig().V && activity.shouldShowRequestPermissionRationale("android.permission.READ_CONTACTS")) {
                             hd hdVar = ij.v(activity, new vh3(yk3Var, (byte) 0)).a;
@@ -57,14 +57,14 @@ public final class zv2 implements Runnable {
                             return;
                         } else if (z3 && activity.shouldShowRequestPermissionRationale("android.permission.WRITE_EXTERNAL_STORAGE")) {
                             if (activity instanceof eh0) {
-                                hd x = ((eh0) activity).x(2131624121, ve6.M0(2131747018, null));
+                                hd x = ((eh0) activity).x(2131624121, ue6.M0(2131747016, null));
                                 yk3Var.V1 = x;
                                 yk3Var.showDialog(x);
                                 return;
                             }
                             return;
                         } else {
-                            yk3Var.B2(true);
+                            yk3Var.C2(true);
                             return;
                         }
                     }
@@ -73,37 +73,37 @@ public final class zv2 implements Runnable {
                 return;
             default:
                 c cVar = (c) obj2;
-                lhc lhcVar = (lhc) obj;
+                ohc ohcVar = (ohc) obj;
                 c.S("getSecretPhrase: ready!");
                 TL_wallet.TL_walletState tL_walletState = (TL_wallet.TL_walletState) cVar.e;
                 if (cVar.c.f(tL_walletState.public_key)) {
                     c.S("getSecretPhrase: device has secured phrase, requesting");
-                    j65 j65Var = cVar.c;
+                    i65 i65Var = cVar.c;
                     byte[] bArr = tL_walletState.public_key;
-                    b62 b62Var = new b62(cVar, lhcVar, z, (byte) 2);
+                    b62 b62Var = new b62(cVar, ohcVar, z, (byte) 2);
                     if (bArr == null) {
                         p = "";
                     } else {
-                        j65Var.getClass();
-                        p = j65.p(bArr);
+                        i65Var.getClass();
+                        p = i65.p(bArr);
                     }
-                    j65.i.execute(new uf2(j65Var, j65Var.l(), p, true, (shc) b62Var));
+                    i65.i.execute(new uf2(i65Var, i65Var.l(), p, true, (vhc) b62Var));
                     return;
                 } else if (!tL_walletState.backup_enabled) {
                     c.m("getSecretPhrase: no server backup!");
-                    lhcVar.a(null, "NO_LOCAL_BACKUP");
+                    ohcVar.a(null, "NO_LOCAL_BACKUP");
                     return;
                 } else {
                     c.S("getSecretPhrase: exportSecretPhrase through password request");
                     int i = cVar.a;
                     rb rbVar = new rb((byte) 5);
-                    bp0 bp0Var = new bp0(cVar, lhcVar, (byte) 2);
+                    bp0 bp0Var = new bp0(cVar, ohcVar, (byte) 2);
                     if (!z) {
-                        w45Var = null;
+                        v45Var = null;
                     } else {
-                        w45Var = new w45(cVar, lhcVar);
+                        v45Var = new v45(cVar, ohcVar);
                     }
-                    q58.a(i, rbVar, null, null, null, bp0Var, this.c, this.d, new l44((ql4) null, w45Var));
+                    s58.a(i, rbVar, null, null, null, bp0Var, this.c, this.d, new k44((lj4) null, v45Var));
                     return;
                 }
         }

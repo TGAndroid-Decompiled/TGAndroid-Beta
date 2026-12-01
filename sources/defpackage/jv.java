@@ -9,15 +9,15 @@ import android.graphics.drawable.Drawable;
 import android.view.View;
 import java.util.HashSet;
 import org.telegram.ui.o;
-public final class jv extends View implements vsb {
+public final class jv extends View implements xsb {
     public final byte a = 0;
     public Object b;
     public Drawable c;
 
-    public jv(Activity activity, yl5 yl5Var) {
+    public jv(Activity activity, xl5 xl5Var) {
         super(activity);
-        this.b = yl5Var;
-        co2 co2Var = new co2(new ColorDrawable(ctb.w0(null, ctb.Hl, false)), ctb.V0(activity, 2131231236, -16777216));
+        this.b = xl5Var;
+        co2 co2Var = new co2(new ColorDrawable(etb.w0(null, etb.Hl, false)), etb.V0(activity, 2131231236, -16777216));
         this.c = co2Var;
         co2Var.x = true;
         setBackgroundDrawable(co2Var);
@@ -28,7 +28,7 @@ public final class jv extends View implements vsb {
     public final void addColorKeys(HashSet hashSet) {
         switch (this.a) {
             case 0:
-                hashSet.add(Integer.valueOf(ctb.Hl));
+                hashSet.add(Integer.valueOf(etb.Hl));
                 return;
             default:
                 return;
@@ -42,8 +42,8 @@ public final class jv extends View implements vsb {
                 float measuredWidth = getMeasuredWidth() / 2.0f;
                 float measuredHeight = getMeasuredHeight() / 2.0f;
                 canvas.drawCircle(measuredWidth, measuredHeight, getMeasuredWidth() / 2.0f, (Paint) this.b);
-                rp8.d().f(-gl.M(10.0f), 0.0f, getMeasuredWidth(), getMeasuredHeight());
-                canvas.drawCircle(measuredWidth, measuredHeight, (getMeasuredWidth() / 2.0f) - gl.M(2.0f), rp8.d().e());
+                sp8.d().f(-gl.M(10.0f), 0.0f, getMeasuredWidth(), getMeasuredHeight());
+                canvas.drawCircle(measuredWidth, measuredHeight, (getMeasuredWidth() / 2.0f) - gl.M(2.0f), sp8.d().e());
                 float M = gl.M(18.0f) / 2.0f;
                 Drawable drawable = this.c;
                 drawable.setBounds((int) (measuredWidth - M), (int) (measuredHeight - M), (int) (measuredWidth + M), (int) (measuredHeight + M));
@@ -60,9 +60,9 @@ public final class jv extends View implements vsb {
         switch (this.a) {
             case 0:
                 setMeasuredDimension(View.MeasureSpec.getSize(i), gl.M(12.0f));
-                int i3 = ctb.Hl;
-                ((o) ((yl5) this.b)).getClass();
-                ctb.z1((co2) this.c, ctb.u0(i3), false);
+                int i3 = etb.Hl;
+                ((o) ((xl5) this.b)).getClass();
+                etb.z1((co2) this.c, etb.u0(i3), false);
                 return;
             default:
                 super.onMeasure(i, i2);
@@ -76,18 +76,18 @@ public final class jv extends View implements vsb {
             case 0:
                 try {
                     co2 co2Var = (co2) this.c;
-                    if (co2Var != null && ((yl5) this.b) != null) {
-                        ctb.z1(co2Var, ctb.w0(null, ctb.Hl, false), false);
+                    if (co2Var != null && ((xl5) this.b) != null) {
+                        etb.z1(co2Var, etb.w0(null, etb.Hl, false), false);
                         invalidate();
                         return;
                     }
                     return;
                 } catch (Exception e) {
-                    ae4.g(e, true);
+                    zd4.g(e, true);
                     return;
                 }
             default:
-                ((Paint) this.b).setColor(ctb.w0(null, ctb.h5, false));
+                ((Paint) this.b).setColor(etb.w0(null, etb.h5, false));
                 invalidate();
                 return;
         }

@@ -10,7 +10,7 @@ import java.util.regex.Pattern;
 import org.json.JSONException;
 import org.json.JSONObject;
 public final class y9 extends c4 {
-    public static final Parcelable.Creator<y9> CREATOR = new kbd((byte) 27);
+    public static final Parcelable.Creator<y9> CREATOR = new lbd((byte) 27);
     public final String a;
     public final String b;
     public final long c;
@@ -22,10 +22,10 @@ public final class y9 extends c4 {
     public final String r;
     public final long s;
     public final String w;
-    public final gic x;
+    public final jic x;
     public final JSONObject y;
 
-    public y9(String str, String str2, long j, String str3, String str4, String str5, String str6, String str7, String str8, long j2, String str9, gic gicVar) {
+    public y9(String str, String str2, long j, String str3, String str4, String str5, String str6, String str7, String str8, long j2, String str9, jic jicVar) {
         this.a = str;
         this.b = str2;
         this.c = j;
@@ -37,7 +37,7 @@ public final class y9 extends c4 {
         this.r = str8;
         this.s = j2;
         this.w = str9;
-        this.x = gicVar;
+        this.x = jicVar;
         if (!TextUtils.isEmpty(str6)) {
             try {
                 this.y = new JSONObject(str6);
@@ -97,9 +97,9 @@ public final class y9 extends c4 {
             if (str7 != null) {
                 jSONObject.put("hlsSegmentFormat", str7);
             }
-            gic gicVar = this.x;
-            if (gicVar != null) {
-                jSONObject.put("vastAdsRequest", gicVar.b());
+            jic jicVar = this.x;
+            if (jicVar != null) {
+                jSONObject.put("vastAdsRequest", jicVar.b());
             }
         } catch (JSONException unused) {
         }
@@ -126,21 +126,21 @@ public final class y9 extends c4 {
 
     @Override
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = x3f.r(parcel, 20293);
-        x3f.l(parcel, 2, this.a);
-        x3f.l(parcel, 3, this.b);
-        x3f.q(parcel, 4, 8);
+        int r = y3f.r(parcel, 20293);
+        y3f.l(parcel, 2, this.a);
+        y3f.l(parcel, 3, this.b);
+        y3f.q(parcel, 4, 8);
         parcel.writeLong(this.c);
-        x3f.l(parcel, 5, this.d);
-        x3f.l(parcel, 6, this.e);
-        x3f.l(parcel, 7, this.f);
-        x3f.l(parcel, 8, this.h);
-        x3f.l(parcel, 9, this.n);
-        x3f.l(parcel, 10, this.r);
-        x3f.q(parcel, 11, 8);
+        y3f.l(parcel, 5, this.d);
+        y3f.l(parcel, 6, this.e);
+        y3f.l(parcel, 7, this.f);
+        y3f.l(parcel, 8, this.h);
+        y3f.l(parcel, 9, this.n);
+        y3f.l(parcel, 10, this.r);
+        y3f.q(parcel, 11, 8);
         parcel.writeLong(this.s);
-        x3f.l(parcel, 12, this.w);
-        x3f.k(parcel, 13, this.x, i);
-        x3f.s(parcel, r);
+        y3f.l(parcel, 12, this.w);
+        y3f.k(parcel, 13, this.x, i);
+        y3f.s(parcel, r);
     }
 }

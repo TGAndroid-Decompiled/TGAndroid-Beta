@@ -1,8 +1,10 @@
 package defpackage;
+public final class ly7 extends ga6 {
+    public int g;
+    public char h;
 
-import java.util.Comparator;
-public abstract class ly7 implements Comparator {
-    public ly7 a() {
-        return new nj9(this);
+    @Override
+    public final void a(cwd cwdVar) {
+        cwdVar.m(this);
     }
 }

@@ -33,10 +33,10 @@ public abstract class vg9 {
                 throw th;
             }
         } catch (IOException e) {
-            kic.g("Unable to load lottie_meta.bin", e);
+            nic.g("Unable to load lottie_meta.bin", e);
         } catch (RuntimeException e2) {
             if (r11.a) {
-                ae4.e("Unable to load lottie_meta.bin", e2);
+                zd4.e("Unable to load lottie_meta.bin", e2);
             }
             throw e2;
         }

@@ -3,7 +3,7 @@ package defpackage;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_account;
 import org.telegram.ui.p;
-public final class t68 implements i78 {
+public final class t68 implements j78 {
     public final p a;
 
     public t68(p pVar) {
@@ -19,14 +19,14 @@ public final class t68 implements i78 {
     public final void d(TLRPC.TL_payments_validateRequestedInfo tL_payments_validateRequestedInfo) {
         p pVar = this.a;
         pVar.J0 = tL_payments_validateRequestedInfo;
-        pVar.G0(tL_payments_validateRequestedInfo.info);
-    }
-
-    @Override
-    public final void a(TL_account.Password password) {
+        pVar.H0(tL_payments_validateRequestedInfo.info);
     }
 
     @Override
     public final void b() {
+    }
+
+    @Override
+    public final void a(TL_account.Password password) {
     }
 }

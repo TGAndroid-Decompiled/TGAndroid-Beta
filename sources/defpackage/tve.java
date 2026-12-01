@@ -1,17 +1,17 @@
 package defpackage;
-public final class tve implements gv7 {
-    public static final tve a = new Object();
-
-    static {
-        nsb.z(nsb.q(qsd.class, nsb.u(nsb.q(qsd.class, new kqd(1)), 2)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            hv7 hv7Var = (hv7) obj2;
-            throw null;
+public abstract class tve {
+    public static dy2 a(dy2 dy2Var) {
+        ey2 ey2Var;
+        dy2 intercepted;
+        dy2Var.getClass();
+        if (dy2Var instanceof ey2) {
+            ey2Var = (ey2) dy2Var;
+        } else {
+            ey2Var = null;
         }
-        throw new ClassCastException();
+        if (ey2Var != null && (intercepted = ey2Var.intercepted()) != null) {
+            return intercepted;
+        }
+        return dy2Var;
     }
 }

@@ -1,11 +1,11 @@
 package defpackage;
 public final class o82 implements Runnable {
     public final byte a;
-    public final hn9 b;
+    public final in9 b;
 
-    public o82(hn9 hn9Var, byte b) {
+    public o82(in9 in9Var, byte b) {
         this.a = b;
-        this.b = hn9Var;
+        this.b = in9Var;
     }
 
     @Override

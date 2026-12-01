@@ -1,31 +1,42 @@
 package defpackage;
-public final class z34 implements hs5 {
-    public final boolean a;
 
-    public z34(boolean z) {
-        this.a = z;
+import android.app.Activity;
+import android.app.Application;
+import android.os.Bundle;
+public abstract class z34 implements Application.ActivityLifecycleCallbacks {
+    @Override
+    public void onActivityCreated(Activity activity, Bundle bundle) {
+        activity.getClass();
     }
 
     @Override
-    public final uq7 b() {
-        return null;
+    public void onActivityDestroyed(Activity activity) {
+        activity.getClass();
     }
 
     @Override
-    public final boolean isActive() {
-        return this.a;
+    public void onActivityPaused(Activity activity) {
+        activity.getClass();
     }
 
-    public final String toString() {
-        String str;
-        StringBuilder sb = new StringBuilder("Empty{");
-        if (this.a) {
-            str = "Active";
-        } else {
-            str = "New";
-        }
-        sb.append(str);
-        sb.append('}');
-        return sb.toString();
+    @Override
+    public void onActivityResumed(Activity activity) {
+        activity.getClass();
+    }
+
+    @Override
+    public void onActivitySaveInstanceState(Activity activity, Bundle bundle) {
+        activity.getClass();
+        bundle.getClass();
+    }
+
+    @Override
+    public void onActivityStarted(Activity activity) {
+        activity.getClass();
+    }
+
+    @Override
+    public void onActivityStopped(Activity activity) {
+        activity.getClass();
     }
 }

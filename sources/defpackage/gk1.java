@@ -1,15 +1,15 @@
 package defpackage;
 
 import java.util.Arrays;
-public final class gk1 extends xo5 implements fk1 {
+public final class gk1 extends wo5 implements fk1 {
     public final String b;
     public final int c;
     public final int d;
     public final long e;
     public final long f;
-    public final xo5[] g;
+    public final wo5[] g;
 
-    public gk1(String str, int i, int i2, long j, long j2, xo5[] xo5VarArr) {
+    public gk1(String str, int i, int i2, long j, long j2, wo5[] wo5VarArr) {
         super("CHAP");
         boolean z;
         String str2;
@@ -18,20 +18,20 @@ public final class gk1 extends xo5 implements fk1 {
         } else {
             z = false;
         }
-        x1f.f(z);
+        y1f.f(z);
         this.b = str;
         this.c = i;
         this.d = i2;
-        int length = xo5VarArr.length;
+        int length = wo5VarArr.length;
         int i3 = 0;
         while (true) {
             if (i3 < length) {
-                xo5 xo5Var = xo5VarArr[i3];
-                if (xo5Var instanceof mqb) {
-                    mqb mqbVar = (mqb) xo5Var;
-                    pr5 pr5Var = mqbVar.c;
-                    if (mqbVar.a.equals("TIT2") && !pr5Var.isEmpty()) {
-                        str2 = (String) pr5Var.get(0);
+                wo5 wo5Var = wo5VarArr[i3];
+                if (wo5Var instanceof oqb) {
+                    oqb oqbVar = (oqb) wo5Var;
+                    or5 or5Var = oqbVar.c;
+                    if (oqbVar.a.equals("TIT2") && !or5Var.isEmpty()) {
+                        str2 = (String) or5Var.get(0);
                         break;
                     }
                 }
@@ -42,11 +42,11 @@ public final class gk1 extends xo5 implements fk1 {
             }
         }
         if (str2 != null) {
-            new a26(null, str2);
+            new z16(null, str2);
         }
         this.e = j;
         this.f = j2;
-        this.g = xo5VarArr;
+        this.g = wo5VarArr;
     }
 
     public final boolean equals(Object obj) {

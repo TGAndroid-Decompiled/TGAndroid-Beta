@@ -1,26 +1,48 @@
 package defpackage;
-public final class asf extends nhf {
+public final class asf extends rpf {
+    public static final asf r = new asf(0, new Object[0]);
     public final transient Object[] h;
-    public final transient boolean n;
-    public final transient boolean r;
+    public final transient int n;
 
     public asf(int i, Object[] objArr) {
-        super((byte) 2);
+        super((byte) 3);
         this.h = objArr;
         this.n = i;
-        this.r = true;
     }
 
     @Override
     public final Object get(int i) {
-        dcf.a(i, this.r ? 1 : 0);
-        Object obj = this.h[(i << 1) + (this.n ? 1 : 0)];
+        odf.a(i, this.n);
+        Object obj = this.h[i];
         obj.getClass();
         return obj;
     }
 
     @Override
+    public final int h(Object[] objArr) {
+        Object[] objArr2 = this.h;
+        int i = this.n;
+        System.arraycopy(objArr2, 0, objArr, 0, i);
+        return i;
+    }
+
+    @Override
+    public final int i() {
+        return this.n;
+    }
+
+    @Override
+    public final int j() {
+        return 0;
+    }
+
+    @Override
+    public final Object[] k() {
+        return this.h;
+    }
+
+    @Override
     public final int size() {
-        return this.r ? 1 : 0;
+        return this.n;
     }
 }

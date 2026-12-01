@@ -22,15 +22,15 @@ public final class rb6 extends AnimatorListenerAdapter {
         switch (b) {
             case 0:
                 TextView textView = sb6Var.f;
-                int w0 = ctb.w0(null, ctb.y6, false);
-                int w02 = ctb.w0(null, ctb.n6, false);
+                int w0 = etb.w0(null, etb.y6, false);
+                int w02 = etb.w0(null, etb.n6, false);
                 sb6Var.s = f;
                 textView.setTextColor(yn2.f(f, w0, w02));
                 return;
             default:
                 TextView textView2 = sb6Var.d;
-                int w03 = ctb.w0(null, ctb.y6, false);
-                int w04 = ctb.w0(null, ctb.n6, false);
+                int w03 = etb.w0(null, etb.y6, false);
+                int w04 = etb.w0(null, etb.n6, false);
                 sb6Var.x = f;
                 textView2.setTextColor(yn2.f(f, w03, w04));
                 return;

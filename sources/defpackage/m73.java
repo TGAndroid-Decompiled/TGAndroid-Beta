@@ -1,7 +1,7 @@
 package defpackage;
 
 import java.util.List;
-public final class m73 extends cxb {
+public final class m73 extends exb {
     public final long e;
     public final long f;
     public final long g;
@@ -10,18 +10,18 @@ public final class m73 extends cxb {
     public final long j;
     public final long k;
     public final f73 l;
-    public final jw6 m;
-    public final dw6 n;
+    public final iw6 m;
+    public final cw6 n;
 
-    public m73(long j, long j2, long j3, int i, long j4, long j5, long j6, f73 f73Var, jw6 jw6Var, dw6 dw6Var) {
+    public m73(long j, long j2, long j3, int i, long j4, long j5, long j6, f73 f73Var, iw6 iw6Var, cw6 cw6Var) {
         boolean z;
         boolean z2 = f73Var.d;
-        if (dw6Var != null) {
+        if (cw6Var != null) {
             z = true;
         } else {
             z = false;
         }
-        x1f.p(z2 == z);
+        y1f.p(z2 == z);
         this.e = j;
         this.f = j2;
         this.g = j3;
@@ -30,8 +30,8 @@ public final class m73 extends cxb {
         this.j = j5;
         this.k = j6;
         this.l = f73Var;
-        this.m = jw6Var;
-        this.n = dw6Var;
+        this.m = iw6Var;
+        this.n = cw6Var;
     }
 
     @Override
@@ -44,10 +44,10 @@ public final class m73 extends cxb {
     }
 
     @Override
-    public final zwb f(int i, zwb zwbVar, boolean z) {
+    public final bxb f(int i, bxb bxbVar, boolean z) {
         String str;
         Integer num;
-        x1f.j(i, h());
+        y1f.j(i, h());
         f73 f73Var = this.l;
         if (z) {
             str = f73Var.b(i).a;
@@ -57,10 +57,10 @@ public final class m73 extends cxb {
             num = null;
         }
         long d = f73Var.d(i);
-        long T = jhc.T(f73Var.b(i).b - f73Var.b(0).b) - this.i;
+        long T = mhc.T(f73Var.b(i).b - f73Var.b(0).b) - this.i;
         da daVar = da.c;
-        zwbVar.h(str, num, 0, d, T, false);
-        return zwbVar;
+        bxbVar.h(str, num, 0, d, T, false);
+        return bxbVar;
     }
 
     @Override
@@ -70,19 +70,19 @@ public final class m73 extends cxb {
 
     @Override
     public final Object l(int i) {
-        x1f.j(i, h());
+        y1f.j(i, h());
         return Integer.valueOf(this.h + i);
     }
 
     @Override
-    public final bxb m(int i, bxb bxbVar, long j) {
+    public final dxb m(int i, dxb dxbVar, long j) {
         boolean z;
         long j2;
         boolean z2;
         boolean z3;
         long j3;
         p73 b;
-        x1f.j(i, 1);
+        y1f.j(i, 1);
         f73 f73Var = this.l;
         boolean z4 = f73Var.d;
         long j4 = this.k;
@@ -95,14 +95,14 @@ public final class m73 extends cxb {
                     z2 = false;
                     j4 = -9223372036854775807L;
                     j2 = -9223372036854775807L;
-                    Object obj = bxb.p;
+                    Object obj = dxb.p;
                     if (!f73Var.d && f73Var.e != j2 && f73Var.b == j2) {
                         z3 = z;
                     } else {
                         z3 = z2;
                     }
-                    bxbVar.b(obj, this.m, f73Var, this.e, this.f, this.g, true, z3, this.n, j4, this.j, 0, h() - 1, this.i);
-                    return bxbVar;
+                    dxbVar.b(obj, this.m, f73Var, this.e, this.f, this.g, true, z3, this.n, j4, this.j, 0, h() - 1, this.i);
+                    return dxbVar;
                 }
             }
             long j6 = this.i + j4;
@@ -113,7 +113,7 @@ public final class m73 extends cxb {
                 i2++;
                 d = f73Var.d(i2);
             }
-            eb8 b2 = f73Var.b(i2);
+            fb8 b2 = f73Var.b(i2);
             List list = b2.c;
             z = true;
             int size = list.size();
@@ -141,11 +141,11 @@ public final class m73 extends cxb {
             j2 = -9223372036854775807L;
         }
         z2 = false;
-        Object obj2 = bxb.p;
+        Object obj2 = dxb.p;
         if (!f73Var.d) {
         }
         z3 = z2;
-        bxbVar.b(obj2, this.m, f73Var, this.e, this.f, this.g, true, z3, this.n, j4, this.j, 0, h() - 1, this.i);
-        return bxbVar;
+        dxbVar.b(obj2, this.m, f73Var, this.e, this.f, this.g, true, z3, this.n, j4, this.j, 0, h() - 1, this.i);
+        return dxbVar;
     }
 }

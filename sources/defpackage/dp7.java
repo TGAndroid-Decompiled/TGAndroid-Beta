@@ -19,7 +19,7 @@ public final class dp7 extends AnimatedPhoneNumberEditText {
     public final void onDraw(Canvas canvas) {
         switch (this.d2) {
             case 1:
-                this.N1.setColor(ctb.w0(null, ctb.H6, false));
+                this.N1.setColor(etb.w0(null, etb.H6, false));
                 super.onDraw(canvas);
                 return;
             default:
@@ -36,19 +36,19 @@ public final class dp7 extends AnimatedPhoneNumberEditText {
         switch (b) {
             case 0:
                 super.onFocusChanged(z, i, rect);
-                ry7 ry7Var = ep7Var.o1;
+                sy7 sy7Var = ep7Var.o1;
                 if (!z && !ep7Var.F1.isFocused()) {
                     f = 0.0f;
                 }
-                ry7Var.b(f, f, true);
+                sy7Var.b(f, f, true);
                 return;
             default:
                 super.onFocusChanged(z, i, rect);
-                ry7 ry7Var2 = ep7Var.o1;
+                sy7 sy7Var2 = ep7Var.o1;
                 if (!z && !ep7Var.D1.isFocused()) {
                     f = 0.0f;
                 }
-                ry7Var2.b(f, f, true);
+                sy7Var2.b(f, f, true);
                 return;
         }
     }

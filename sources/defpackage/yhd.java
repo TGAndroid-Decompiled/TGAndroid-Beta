@@ -1,3 +1,5 @@
 package defpackage;
-public final class yhd extends n9d {
+
+import android.os.IInterface;
+public interface yhd extends IInterface {
 }

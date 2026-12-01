@@ -1,7 +1,7 @@
 package defpackage;
-public final class ni extends ou7 {
+public final class ni extends pu7 {
     @Override
     public final CharSequence d(int i) {
-        return ve6.G(i, "Hours", new Object[0]);
+        return ue6.G(i, "Hours", new Object[0]);
     }
 }

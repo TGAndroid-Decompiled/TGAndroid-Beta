@@ -1,22 +1,17 @@
 package defpackage;
-public final class std {
-    public static final std c;
-    public static final std d;
-    public final boolean a;
-    public final RuntimeException b;
+public final class std implements hv7 {
+    public static final std a = new Object();
 
     static {
-        if (kud.f) {
-            d = null;
-            c = null;
-            return;
-        }
-        d = new std(false, null);
-        c = new std(true, null);
+        psb.z(psb.o(shd.class, psb.s(psb.o(shd.class, psb.s(psb.o(shd.class, new pgd(1)), 2)), 3)));
     }
 
-    public std(boolean z, RuntimeException runtimeException) {
-        this.a = z;
-        this.b = runtimeException;
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            iv7 iv7Var = (iv7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

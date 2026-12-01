@@ -5,15 +5,15 @@ import android.view.View;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stars;
 import org.telegram.ui.ActionBar.e;
-public final class g63 extends h6a {
-    public final y89 f2;
+public final class g63 extends i6a {
+    public final a99 f2;
     public final e g2;
     public final k63 h2;
 
-    public g63(k63 k63Var, e eVar, Context context, int i, boolean z, ysb ysbVar, y89 y89Var, e eVar2) {
-        super(eVar, context, false, null, i, z, ysbVar, 16);
+    public g63(k63 k63Var, e eVar, Context context, int i, boolean z, atb atbVar, a99 a99Var, e eVar2) {
+        super(eVar, context, false, null, i, z, atbVar, 16);
         this.h2 = k63Var;
-        this.f2 = y89Var;
+        this.f2 = a99Var;
         this.g2 = eVar2;
     }
 
@@ -26,18 +26,18 @@ public final class g63 extends h6a {
     public final void o(View view, Long l, TLRPC.Document document, TL_stars.TL_starGiftUnique tL_starGiftUnique, Integer num) {
         long longValue;
         rt rtVar = this.h2.c;
-        y89 y89Var = this.f2;
+        a99 a99Var = this.f2;
         e eVar = this.g2;
-        if (eVar != null && !y89Var.B0 && y89Var.getWindowType() != 13 && !bgc.h(eVar.getCurrentAccount()).p()) {
+        if (eVar != null && !a99Var.B0 && a99Var.getWindowType() != 13 && !dgc.h(eVar.getCurrentAccount()).p()) {
             try {
                 rtVar.performHapticFeedback(3);
             } catch (Exception unused) {
             }
-            new p31(rtVar, null).r(document, gl.T2(ve6.M0(2131743508, null)), ve6.M0(2131746754, null), new od2(this, (byte) 25)).j();
+            new p31(rtVar, null).r(document, gl.T2(ue6.M0(2131743506, null)), ue6.M0(2131746752, null), new od2(this, (byte) 25)).j();
         } else if (l == null && document == null) {
         } else {
             if (document != null) {
-                vl.g(bgc.t0).e(document);
+                vl.g(dgc.t0).e(document);
             }
             if (l == null) {
                 longValue = document.id;
@@ -47,7 +47,7 @@ public final class g63 extends h6a {
             ?? obj = new Object();
             obj.g = longValue;
             obj.h = longValue;
-            y89Var.i(view, obj, false);
+            a99Var.i(view, obj, false);
             gl.u1(rtVar);
         }
     }
@@ -62,26 +62,26 @@ public final class g63 extends h6a {
             }
             e eVar = this.g2;
             if (eVar instanceof ov1) {
-                ((ov1) eVar).da();
+                ((ov1) eVar).ea();
             }
-            y89 y89Var = this.f2;
-            if (y89Var.getDelegate() != null) {
-                y89Var.getDelegate().l();
+            a99 a99Var = this.f2;
+            if (a99Var.getDelegate() != null) {
+                a99Var.getDelegate().l();
             }
         }
     }
 
     @Override
-    public final void q(q5a q5aVar, m99 m99Var) {
-        this.f2.i(q5aVar, m99Var, false);
+    public final void q(r5a r5aVar, o99 o99Var) {
+        this.f2.i(r5aVar, o99Var, false);
         gl.u1(this.h2.c);
     }
 
     @Override
     public final boolean t() {
-        y89 y89Var = this.f2;
-        if (y89Var.getDelegate() != null) {
-            return y89Var.getDelegate().l();
+        a99 a99Var = this.f2;
+        if (a99Var.getDelegate() != null) {
+            return a99Var.getDelegate().l();
         }
         return false;
     }

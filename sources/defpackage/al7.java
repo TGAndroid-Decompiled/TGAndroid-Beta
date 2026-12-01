@@ -15,7 +15,7 @@ public final class al7 implements ej7 {
     }
 
     @Override
-    public final kq4 a() {
+    public final jq4 a() {
         return null;
     }
 
@@ -38,10 +38,10 @@ public final class al7 implements ej7 {
     }
 
     public final int hashCode() {
-        int b = sye.b(this.b);
-        int b2 = sye.b(this.c);
-        int b3 = sye.b(this.d);
-        return sye.b(this.e) + ((b3 + ((b2 + ((b + ((sye.b(this.a) + 527) * 31)) * 31)) * 31)) * 31);
+        int b = tye.b(this.b);
+        int b2 = tye.b(this.c);
+        int b3 = tye.b(this.d);
+        return tye.b(this.e) + ((b3 + ((b2 + ((b + ((tye.b(this.a) + 527) * 31)) * 31)) * 31)) * 31);
     }
 
     public final String toString() {
@@ -49,6 +49,6 @@ public final class al7 implements ej7 {
     }
 
     @Override
-    public final void b(pw6 pw6Var) {
+    public final void b(ow6 ow6Var) {
     }
 }

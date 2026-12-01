@@ -1,151 +1,131 @@
 package defpackage;
 
-import android.os.Bundle;
-import android.os.Parcel;
-import android.os.RemoteException;
-import android.text.TextUtils;
 import android.util.Log;
-import com.google.android.gms.cast.CastDevice;
-import java.util.ArrayList;
-public final class akd extends iz6 {
-    public static final ph6 b = new ph6("MediaRouterCallback", null);
-    public final vid a;
+import com.google.android.gms.cast.MediaInfo;
+import java.util.regex.Pattern;
+import org.json.JSONArray;
+import org.json.JSONException;
+import org.json.JSONObject;
+public final class akd extends znd {
+    public final byte r;
+    public final pe9 s;
+    public final Object t;
 
-    public akd(vid vidVar) {
-        w1f.h(vidVar);
-        this.a = vidVar;
+    public akd(pe9 pe9Var, int[] iArr) {
+        super(pe9Var, true);
+        this.r = (byte) 0;
+        this.s = pe9Var;
+        this.t = iArr;
     }
 
     @Override
-    public final void d(nz6 nz6Var) {
-        try {
-            vid vidVar = this.a;
-            String str = nz6Var.c;
-            Bundle bundle = nz6Var.s;
-            Parcel R = vidVar.R();
-            R.writeString(str);
-            sqd.c(R, bundle);
-            vidVar.V(R, 1);
-        } catch (RemoteException e) {
-            b.a(e, "Unable to call %s on %s.", "onRouteAdded", vid.class.getSimpleName());
-        }
-    }
-
-    @Override
-    public final void e(nz6 nz6Var) {
-        try {
-            vid vidVar = this.a;
-            String str = nz6Var.c;
-            Bundle bundle = nz6Var.s;
-            Parcel R = vidVar.R();
-            R.writeString(str);
-            sqd.c(R, bundle);
-            vidVar.V(R, 2);
-        } catch (RemoteException e) {
-            b.a(e, "Unable to call %s on %s.", "onRouteChanged", vid.class.getSimpleName());
-        }
-    }
-
-    @Override
-    public final void f(nz6 nz6Var) {
-        try {
-            vid vidVar = this.a;
-            String str = nz6Var.c;
-            Bundle bundle = nz6Var.s;
-            Parcel R = vidVar.R();
-            R.writeString(str);
-            sqd.c(R, bundle);
-            vidVar.V(R, 3);
-        } catch (RemoteException e) {
-            b.a(e, "Unable to call %s on %s.", "onRouteRemoved", vid.class.getSimpleName());
-        }
-    }
-
-    @Override
-    public final void h(pz6 pz6Var, nz6 nz6Var, int i) {
-        CastDevice b2;
-        String str;
-        CastDevice b3;
-        vid vidVar = this.a;
-        Integer valueOf = Integer.valueOf(i);
-        String str2 = nz6Var.c;
-        ph6 ph6Var = b;
-        Log.i(ph6Var.a, ph6Var.d("onRouteSelected with reason = %d, routeId = %s", valueOf, str2));
-        if (nz6Var.l != 1) {
-            return;
-        }
-        if (str2 != null) {
-            try {
-                if (str2.endsWith("-groupRoute") && (b2 = CastDevice.b(nz6Var.s)) != null) {
-                    String str3 = b2.a;
-                    if (str3.startsWith("__cast_nearby__")) {
-                        str3 = str3.substring(16);
+    public final void n() {
+        byte b = this.r;
+        Object obj = this.t;
+        pe9 pe9Var = this.s;
+        switch (b) {
+            case 0:
+                kjd kjdVar = pe9Var.c;
+                rjd o = o();
+                int[] iArr = (int[]) obj;
+                kjdVar.getClass();
+                JSONObject jSONObject = new JSONObject();
+                long l = kjdVar.l();
+                try {
+                    jSONObject.put("requestId", l);
+                    jSONObject.put("type", "QUEUE_GET_ITEMS");
+                    jSONObject.put("mediaSessionId", kjdVar.p());
+                    JSONArray jSONArray = new JSONArray();
+                    for (int i : iArr) {
+                        jSONArray.put(i);
                     }
-                    pz6.b();
-                    ArrayList arrayList = pz6.c().j;
-                    int size = arrayList.size();
-                    int i2 = 0;
-                    while (i2 < size) {
-                        Object obj = arrayList.get(i2);
-                        i2++;
-                        nz6 nz6Var2 = (nz6) obj;
-                        str = nz6Var2.c;
-                        if (str != null && !str.endsWith("-groupRoute") && (b3 = CastDevice.b(nz6Var2.s)) != null) {
-                            String str4 = b3.a;
-                            if (str4.startsWith("__cast_nearby__")) {
-                                str4 = str4.substring(16);
-                            }
-                            if (TextUtils.equals(str4, str3)) {
-                                ph6Var.b("routeId is changed from %s to %s", str2, str);
-                                break;
-                            }
-                        }
-                    }
+                    jSONObject.put("itemIds", jSONArray);
+                } catch (JSONException unused) {
                 }
-            } catch (RemoteException e) {
-                ph6Var.a(e, "Unable to call %s on %s.", "onRouteSelected", vid.class.getSimpleName());
+                kjdVar.n(l, jSONObject.toString());
+                kjdVar.s.a(l, o);
                 return;
-            }
+            case 1:
+                kjd kjdVar2 = pe9Var.c;
+                rjd o2 = o();
+                nw6 nw6Var = (nw6) obj;
+                kjdVar2.getClass();
+                MediaInfo mediaInfo = nw6Var.a;
+                hx6 hx6Var = nw6Var.b;
+                if (mediaInfo == null && hx6Var == null) {
+                    te6.i("MediaInfo and MediaQueueData should not be both null");
+                    return;
+                }
+                long[] jArr = nw6Var.f;
+                JSONObject jSONObject2 = new JSONObject();
+                try {
+                    MediaInfo mediaInfo2 = nw6Var.a;
+                    if (mediaInfo2 != null) {
+                        jSONObject2.put("media", mediaInfo2.b());
+                    }
+                    if (hx6Var != null) {
+                        jSONObject2.put("queueData", hx6Var.b());
+                    }
+                    jSONObject2.putOpt("autoplay", nw6Var.c);
+                    long j = nw6Var.d;
+                    if (j != -1) {
+                        Pattern pattern = ee1.a;
+                        jSONObject2.put("currentTime", j / 1000.0d);
+                    }
+                    jSONObject2.put("playbackRate", nw6Var.e);
+                    jSONObject2.putOpt("credentials", nw6Var.r);
+                    jSONObject2.putOpt("credentialsType", nw6Var.s);
+                    jSONObject2.putOpt("atvCredentials", nw6Var.w);
+                    jSONObject2.putOpt("atvCredentialsType", nw6Var.x);
+                    if (jArr != null) {
+                        JSONArray jSONArray2 = new JSONArray();
+                        for (int i2 = 0; i2 < jArr.length; i2++) {
+                            jSONArray2.put(i2, jArr[i2]);
+                        }
+                        jSONObject2.put("activeTrackIds", jSONArray2);
+                    }
+                    jSONObject2.putOpt("customData", nw6Var.n);
+                    jSONObject2.put("requestId", nw6Var.y);
+                } catch (JSONException e) {
+                    oh6 oh6Var = nw6.E;
+                    Log.e(oh6Var.a, oh6Var.d("Error transforming MediaLoadRequestData into JSONObject", e));
+                    jSONObject2 = new JSONObject();
+                }
+                long l2 = kjdVar2.l();
+                try {
+                    jSONObject2.put("requestId", l2);
+                    jSONObject2.put("type", "LOAD");
+                } catch (JSONException unused2) {
+                }
+                kjdVar2.n(l2, jSONObject2.toString());
+                kjdVar2.j.a(l2, o2);
+                return;
+            default:
+                kjd kjdVar3 = pe9Var.c;
+                rjd o3 = o();
+                kjdVar3.getClass();
+                JSONObject jSONObject3 = new JSONObject();
+                long l3 = kjdVar3.l();
+                long j2 = ((vz6) obj).a;
+                try {
+                    jSONObject3.put("requestId", l3);
+                    jSONObject3.put("type", "SEEK");
+                    jSONObject3.put("mediaSessionId", kjdVar3.p());
+                    Pattern pattern2 = ee1.a;
+                    jSONObject3.put("currentTime", j2 / 1000.0d);
+                } catch (JSONException unused3) {
+                }
+                kjdVar3.n(l3, jSONObject3.toString());
+                kjdVar3.g = Long.valueOf(j2);
+                kjdVar3.m.a(l3, new qob(kjdVar3, o3, (byte) 10));
+                return;
         }
-        str = str2;
-        Parcel T = vidVar.T(vidVar.R(), 7);
-        int readInt = T.readInt();
-        T.recycle();
-        Bundle bundle = nz6Var.s;
-        if (readInt >= 220400000) {
-            Parcel R = vidVar.R();
-            R.writeString(str);
-            R.writeString(str2);
-            sqd.c(R, bundle);
-            vidVar.V(R, 8);
-            return;
-        }
-        Parcel R2 = vidVar.R();
-        R2.writeString(str);
-        sqd.c(R2, bundle);
-        vidVar.V(R2, 4);
     }
 
-    @Override
-    public final void j(pz6 pz6Var, nz6 nz6Var, int i) {
-        Integer valueOf = Integer.valueOf(i);
-        String str = nz6Var.c;
-        ph6 ph6Var = b;
-        Log.i(ph6Var.a, ph6Var.d("onRouteUnselected with reason = %d, routeId = %s", valueOf, str));
-        if (nz6Var.l != 1) {
-            ph6Var.b("skip route unselection for non-cast route", new Object[0]);
-            return;
-        }
-        try {
-            vid vidVar = this.a;
-            Bundle bundle = nz6Var.s;
-            Parcel R = vidVar.R();
-            R.writeString(str);
-            sqd.c(R, bundle);
-            R.writeInt(i);
-            vidVar.V(R, 6);
-        } catch (RemoteException e) {
-            ph6Var.a(e, "Unable to call %s on %s.", "onRouteUnselected", vid.class.getSimpleName());
-        }
+    public akd(pe9 pe9Var, Object obj, byte b) {
+        super(pe9Var, false);
+        this.r = b;
+        this.s = pe9Var;
+        this.t = obj;
     }
 }

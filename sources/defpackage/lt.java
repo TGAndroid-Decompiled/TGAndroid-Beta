@@ -9,7 +9,7 @@ public final class lt implements RequestDelegate {
     public final byte a = 1;
     public final long b;
     public final int c;
-    public final jr7 d;
+    public final kr7 d;
 
     public lt(fg7 fg7Var, long j, int i) {
         this.d = fg7Var;
@@ -20,13 +20,13 @@ public final class lt implements RequestDelegate {
     @Override
     public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
         byte b = this.a;
-        jr7 jr7Var = this.d;
+        kr7 kr7Var = this.d;
         switch (b) {
             case 0:
-                gl.d3(new bb7((o) jr7Var, tLObject, this.c, this.b, (byte) 2));
+                gl.d3(new bb7((o) kr7Var, tLObject, this.c, this.b, (byte) 2));
                 return;
             default:
-                fg7 fg7Var = (fg7) jr7Var;
+                fg7 fg7Var = (fg7) kr7Var;
                 HashMap hashMap = fg7Var.i5;
                 hashMap.remove(this.b + "_" + this.c);
                 if (tL_error == null && tLObject != null) {

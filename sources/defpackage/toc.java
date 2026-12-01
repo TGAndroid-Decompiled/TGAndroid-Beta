@@ -1,15 +1,21 @@
 package defpackage;
-public final class toc implements Runnable {
-    public final dsb a;
 
-    public toc(dsb dsbVar) {
-        this.a = dsbVar;
+import android.opengl.EGLContext;
+import org.webrtc.EglBase14;
+public final class toc implements EglBase14.Context {
+    public final EGLContext a;
+
+    public toc(EGLContext eGLContext) {
+        this.a = eGLContext;
     }
 
     @Override
-    public final void run() {
-        synchronized (this.a.c) {
-            this.a.d = null;
-        }
+    public final long getNativeEglContext() {
+        return this.a.getNativeHandle();
+    }
+
+    @Override
+    public final EGLContext getRawContext() {
+        return this.a;
     }
 }

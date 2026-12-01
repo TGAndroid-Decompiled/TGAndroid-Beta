@@ -1,92 +1,67 @@
 package defpackage;
+public final class kic implements z3a {
+    public final long[] a;
+    public final long[] b;
+    public final long c;
+    public final long d;
+    public final long e;
+    public final int f;
 
-import android.graphics.Bitmap;
-import android.media.AudioRecordingConfiguration;
-import java.io.InputStream;
-import org.telegram.messenger.Utilities;
-import org.telegram.messenger.a;
-import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.Vector;
-public final class kic implements Vector.TLDeserializer, ed, jk0, c1d {
-    public final byte a;
-
-    public kic(byte b) {
-        this.a = b;
-    }
-
-    public static AudioRecordingConfiguration c(Object obj) {
-        return (AudioRecordingConfiguration) obj;
-    }
-
-    public static void d() {
-        throw new ClassCastException();
-    }
-
-    public static void e(Object obj, String str) {
-        throw new RuntimeException(str + obj);
-    }
-
-    public static void f(String str) {
-        throw new UnsupportedOperationException(str);
-    }
-
-    public static void g(String str, Throwable th) {
-        throw new RuntimeException(str, th);
-    }
-
-    public static void h(StringBuilder sb, Object obj) {
-        sb.append(obj);
-        throw new IllegalStateException(sb.toString());
+    public kic(long[] jArr, long[] jArr2, long j, long j2, long j3) {
+        this.a = jArr;
+        this.b = jArr2;
+        this.c = j;
+        this.d = j2;
+        this.e = j3;
+        this.f = b0f.a(j3 - j2, j);
     }
 
     @Override
-    public final Object a(Bitmap bitmap) {
-        int i = 0;
-        switch (this.a) {
-            case 6:
-                if (bitmap != null && !bitmap.isRecycled()) {
-                    Bitmap E = Utilities.E(Math.max(bitmap.getWidth() / 90.0f, bitmap.getHeight() / 120.0f), bitmap);
-                    E.setHasAlpha(false);
-                    return E;
-                }
-                return null;
-            case 7:
-                if (bitmap != null && !bitmap.isRecycled()) {
-                    int height = bitmap.getHeight();
-                    i = Utilities.averageBitmapColor(bitmap, 0, (height * 9) / 10, bitmap.getWidth(), height);
-                    break;
-                }
-                break;
-            default:
-                if (bitmap != null && !bitmap.isRecycled()) {
-                    i = Utilities.averageBitmapColor(bitmap, 0, 0, bitmap.getWidth(), bitmap.getHeight() / 10);
-                    break;
-                }
-                break;
+    public final long a() {
+        return this.e;
+    }
+
+    @Override
+    public final long b() {
+        return this.d;
+    }
+
+    @Override
+    public final boolean c() {
+        return true;
+    }
+
+    @Override
+    public final boolean d() {
+        return false;
+    }
+
+    @Override
+    public final t3a e(long j) {
+        long[] jArr = this.a;
+        int f = mhc.f(jArr, j, true);
+        long j2 = jArr[f];
+        long[] jArr2 = this.b;
+        w3a w3aVar = new w3a(j2, jArr2[f]);
+        if (j2 < j && f != jArr.length - 1) {
+            int i = f + 1;
+            return new t3a(w3aVar, new w3a(jArr[i], jArr2[i]));
         }
-        return Integer.valueOf(i);
+        return new t3a(w3aVar, w3aVar);
     }
 
     @Override
-    public final InputStream b() {
-        return a.b.getResources().openRawResource(2131623998);
+    public final long f(long j) {
+        return this.a[mhc.f(this.b, j, true)];
     }
 
     @Override
-    public final TLObject deserialize(InputSerializedData inputSerializedData, int i, boolean z) {
-        return Vector.Int.TLDeserialize(inputSerializedData, i, z);
+    public final int g() {
+        return this.f;
     }
 
     @Override
-    public final void r(hd hdVar, int i) {
-        switch (this.a) {
-            case 5:
-                hdVar.dismiss();
-                return;
-            default:
-                hdVar.dismiss();
-                return;
-        }
+    public final long h() {
+        return this.c;
     }
 }

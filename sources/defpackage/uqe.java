@@ -1,4 +1,5 @@
 package defpackage;
 public final class uqe {
-    public final Float a;
+    public static final uqe b = new uqe();
+    public final gpd a = new gpd(new Object());
 }

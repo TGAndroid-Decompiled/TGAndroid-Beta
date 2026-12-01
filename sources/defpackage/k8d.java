@@ -1,3 +1,3 @@
 package defpackage;
-public interface k8d {
+public final class k8d extends j8d {
 }

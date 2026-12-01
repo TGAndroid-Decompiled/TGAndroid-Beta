@@ -1,47 +1,40 @@
 package defpackage;
-
-import j$.util.DesugarCollections;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
-public final class fyd extends cxd {
-    public static final Class c = DesugarCollections.unmodifiableList(Collections.EMPTY_LIST).getClass();
-
-    @Override
-    public final void b(ftd ftdVar, ftd ftdVar2, long j) {
-        ArrayList arrayList;
-        List list = (List) dae.l(j, ftdVar2);
-        int size = list.size();
-        List list2 = (List) dae.l(j, ftdVar);
-        if (list2.isEmpty()) {
-            if (list2 instanceof xwd) {
-                list2 = new mwd(size);
-            } else {
-                list2 = new ArrayList(size);
-            }
-            dae.d(j, ftdVar, list2);
+public abstract class fyd {
+    public static final Object a(ye3[] ye3VarArr, blb blbVar) {
+        if (ye3VarArr.length == 0) {
+            return f44.a;
+        }
+        id0 id0Var = new id0(ye3VarArr);
+        jb1 jb1Var = new jb1(1, tve.a(blbVar));
+        jb1Var.s();
+        int length = ye3VarArr.length;
+        gd0[] gd0VarArr = new gd0[length];
+        for (int i = 0; i < length; i++) {
+            ye3 ye3Var = ye3VarArr[i];
+            ye3Var.start();
+            gd0 gd0Var = new gd0(id0Var, jb1Var);
+            gd0Var.f = fwe.c(ye3Var, true, gd0Var);
+            gd0VarArr[i] = gd0Var;
+        }
+        hd0 hd0Var = new hd0(gd0VarArr);
+        for (int i2 = 0; i2 < length; i2++) {
+            gd0 gd0Var2 = gd0VarArr[i2];
+            gd0Var2.getClass();
+            dx.a.putObjectVolatile(gd0Var2, gd0.n, hd0Var);
+        }
+        if (!(jb1Var.r() instanceof xq7)) {
+            hd0Var.b();
         } else {
-            if (c.isAssignableFrom(list2.getClass())) {
-                ArrayList arrayList2 = new ArrayList(list2.size() + size);
-                arrayList2.addAll(list2);
-                arrayList = arrayList2;
-            } else if (list2 instanceof n9e) {
-                n9e n9eVar = (n9e) list2;
-                List mwdVar = new mwd(n9eVar.a.size() + size);
-                mwdVar.addAll(n9eVar);
-                arrayList = mwdVar;
-            }
-            dae.d(j, ftdVar, arrayList);
-            list2 = arrayList;
+            jb1Var.v(hd0Var);
         }
-        int size2 = list2.size();
-        int size3 = list.size();
-        if (size2 > 0 && size3 > 0) {
-            list2.addAll(list);
-        }
-        if (size2 > 0) {
-            list = list2;
-        }
-        dae.d(j, ftdVar, list);
+        return jb1Var.q();
+    }
+
+    public static final java.lang.Object b(java.util.Collection r4, defpackage.ey2 r5) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.fyd.b(java.util.Collection, ey2):java.lang.Object");
+    }
+
+    public static final java.lang.Object c(defpackage.gy5[] r6, defpackage.ey2 r7) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.fyd.c(gy5[], ey2):java.lang.Object");
     }
 }

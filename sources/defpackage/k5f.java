@@ -1,21 +1,17 @@
 package defpackage;
 
-import android.content.Context;
-import android.content.Intent;
-import android.content.pm.ActivityInfo;
-import android.content.pm.ApplicationInfo;
-import android.content.pm.ResolveInfo;
+import java.io.Serializable;
 public abstract class k5f {
-    public static boolean a(Context context) {
-        ApplicationInfo applicationInfo;
-        Intent putExtra = new Intent().addFlags(268435456).setAction("com.android.settings.panel.action.MEDIA_OUTPUT").putExtra("com.android.settings.panel.extra.PACKAGE_NAME", context.getPackageName());
-        for (ResolveInfo resolveInfo : context.getPackageManager().queryIntentActivities(putExtra, 0)) {
-            ActivityInfo activityInfo = resolveInfo.activityInfo;
-            if (activityInfo != null && (applicationInfo = activityInfo.applicationInfo) != null && (applicationInfo.flags & 129) != 0) {
-                context.startActivity(putExtra);
-                return true;
+    public static pkb a(pkb pkbVar) {
+        if (!(pkbVar instanceof rkb)) {
+            if (pkbVar instanceof qkb) {
+                return pkbVar;
             }
+            if (pkbVar instanceof Serializable) {
+                return new qkb(pkbVar);
+            }
+            return new rkb(pkbVar);
         }
-        return false;
+        return pkbVar;
     }
 }

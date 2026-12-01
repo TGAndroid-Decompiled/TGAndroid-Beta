@@ -1,24 +1,17 @@
 package defpackage;
+public final class b49 implements Runnable {
+    public final byte a;
+    public final Object b;
+    public final Object c;
 
-import android.content.Intent;
-import android.net.Uri;
-import org.telegram.messenger.a;
-public final class b49 implements ed {
-    public final j49 a;
-
-    public b49(j49 j49Var) {
-        this.a = j49Var;
+    public b49(Object obj, Object obj2, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
     }
 
     @Override
-    public final void r(hd hdVar, int i) {
-        j49 j49Var = this.a;
-        try {
-            Intent intent = new Intent("android.settings.APPLICATION_DETAILS_SETTINGS");
-            intent.setData(Uri.parse("package:" + a.b.getPackageName()));
-            j49Var.getParentActivity().startActivity(intent);
-        } catch (Exception e) {
-            ae4.g(e, true);
-        }
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.b49.run():void");
     }
 }

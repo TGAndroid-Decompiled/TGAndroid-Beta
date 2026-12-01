@@ -1,61 +1,63 @@
 package defpackage;
 
 import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import android.animation.ObjectAnimator;
+import android.transition.Fade;
+import android.transition.TransitionValues;
+import android.view.View;
 import android.view.ViewGroup;
-import java.lang.reflect.Method;
 import org.telegram.ui.SecretMediaViewer;
-public final class v2a extends AnimatorListenerAdapter {
+public final class v2a extends Fade {
     public final byte a;
-    public final xg8 b;
+    public final boolean b;
+    public final boolean c;
+    public final SecretMediaViewer d;
 
-    public v2a(xg8 xg8Var, byte b) {
+    public v2a(SecretMediaViewer secretMediaViewer, boolean z, boolean z2, byte b) {
+        super(1);
         this.a = b;
-        this.b = xg8Var;
-    }
-
-    @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        xg8 xg8Var = this.b;
         switch (b) {
-            case 0:
-                SecretMediaViewer secretMediaViewer = (SecretMediaViewer) xg8Var.b;
-                secretMediaViewer.Y.getNextView().setText((CharSequence) null);
-                ug8 ug8Var = secretMediaViewer.Z;
-                ug8Var.l0 = false;
-                if (ug8Var.m0 >= 0) {
-                    ((ViewGroup.MarginLayoutParams) ug8Var.o0.getLayoutParams()).topMargin = ug8Var.m0;
-                    ug8Var.m0 = -1;
-                    ug8Var.requestLayout();
-                    return;
-                }
+            case 1:
+                this.d = secretMediaViewer;
+                this.b = z;
+                this.c = z2;
+                super(2);
                 return;
             default:
-                ((SecretMediaViewer) xg8Var.b).Y.setTranslationY(0.0f);
+                this.d = secretMediaViewer;
+                this.b = z;
+                this.c = z2;
                 return;
         }
     }
 
     @Override
-    public final void onAnimationStart(Animator animator) {
+    public final Animator onAppear(ViewGroup viewGroup, View view, TransitionValues transitionValues, TransitionValues transitionValues2) {
         switch (this.a) {
             case 0:
-                ug8 ug8Var = ((SecretMediaViewer) this.b.b).Z;
-                Method method = ug8Var.f0;
-                if (method != null) {
-                    try {
-                        method.invoke(ug8Var, null);
-                        return;
-                    } catch (Exception e) {
-                        ae4.g(e, true);
-                        return;
-                    }
+                Animator onAppear = super.onAppear(viewGroup, view, transitionValues, transitionValues2);
+                if (this.b && !this.c && view == this.d.Y) {
+                    onAppear.addListener(new za9(this, (byte) 6));
+                    ((ObjectAnimator) onAppear).addUpdateListener(new x79(this, (byte) 17));
                 }
-                return;
+                return onAppear;
             default:
-                super.onAnimationStart(animator);
-                return;
+                return super.onAppear(viewGroup, view, transitionValues, transitionValues2);
+        }
+    }
+
+    @Override
+    public final Animator onDisappear(ViewGroup viewGroup, View view, TransitionValues transitionValues, TransitionValues transitionValues2) {
+        switch (this.a) {
+            case 1:
+                Animator onDisappear = super.onDisappear(viewGroup, view, transitionValues, transitionValues2);
+                if (!this.b && this.c && view == this.d.Y) {
+                    onDisappear.addListener(new za9(this, (byte) 7));
+                    ((ObjectAnimator) onDisappear).addUpdateListener(new x79(this, (byte) 18));
+                }
+                return onDisappear;
+            default:
+                return super.onDisappear(viewGroup, view, transitionValues, transitionValues2);
         }
     }
 }

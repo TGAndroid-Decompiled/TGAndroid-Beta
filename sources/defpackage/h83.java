@@ -22,7 +22,7 @@ public final class h83 implements Runnable {
             case 1:
                 dataSettingsActivity.X = true;
                 if (dataSettingsActivity.a != null && (r9 = dataSettingsActivity.s) >= 0) {
-                    dataSettingsActivity.r0(r9 == true ? 1 : 0);
+                    dataSettingsActivity.s0(r9 == true ? 1 : 0);
                     return;
                 }
                 return;
@@ -31,7 +31,7 @@ public final class h83 implements Runnable {
                 DataSettingsActivity dataSettingsActivity2 = this.b;
                 h83 h83Var = new h83(dataSettingsActivity2, (byte) 1);
                 gl.e3(h83Var, 100L);
-                l71.c0(new s9c(dataSettingsActivity2, h83Var, System.currentTimeMillis(), (byte) 1));
+                l71.d0(new v9c(dataSettingsActivity2, h83Var, System.currentTimeMillis(), (byte) 1));
                 return;
         }
     }

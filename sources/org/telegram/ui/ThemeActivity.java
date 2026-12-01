@@ -31,7 +31,7 @@ import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.ThemeActivity;
-public class ThemeActivity extends org.telegram.ui.ActionBar.e implements jr7 {
+public class ThemeActivity extends org.telegram.ui.ActionBar.e implements kr7 {
     public int A0;
     public int B0;
     public int C0;
@@ -65,11 +65,11 @@ public class ThemeActivity extends org.telegram.ui.ActionBar.e implements jr7 {
     public int R;
     public boolean R0;
     public int S;
-    public final ng6 S0;
+    public final mg6 S0;
     public int T;
-    public final ng6 T0;
+    public final mg6 T0;
     public int U;
-    public r69 U0;
+    public t69 U0;
     public int V;
     public boolean V0;
     public int W;
@@ -80,12 +80,12 @@ public class ThemeActivity extends org.telegram.ui.ActionBar.e implements jr7 {
     public f0 a;
     public int a0;
     private int appIconSelectorRow;
-    public tb9 b;
+    public ub9 b;
     public int b0;
     private int backgroundRow;
     private int browserRow;
     private int bubbleRadiusRow;
-    public rtb c;
+    public ttb c;
     public int c0;
     private int changeUserColor;
     private int createNewThemeRow;
@@ -96,7 +96,7 @@ public class ThemeActivity extends org.telegram.ui.ActionBar.e implements jr7 {
     public final byte f;
     public int f0;
     public int g0;
-    public btb h;
+    public dtb h;
     public int h0;
     public int i0;
     public int j0;
@@ -104,7 +104,7 @@ public class ThemeActivity extends org.telegram.ui.ActionBar.e implements jr7 {
     public int l0;
     private int liteModeRow;
     public int m0;
-    public atb n;
+    public ctb n;
     public int n0;
     private int nightThemeRow;
     public int o0;
@@ -115,7 +115,7 @@ public class ThemeActivity extends org.telegram.ui.ActionBar.e implements jr7 {
     public hd r;
     public int r0;
     private int raiseToListenRow;
-    public rqa s;
+    public sqa s;
     public int s0;
     private int sensitiveContentRow;
     private int stickersRow;
@@ -135,8 +135,8 @@ public class ThemeActivity extends org.telegram.ui.ActionBar.e implements jr7 {
         public final Paint a;
         public ObjectAnimator b;
         public float c;
-        public btb d;
-        public atb e;
+        public dtb d;
+        public ctb e;
         public boolean f;
 
         public InnerAccentView(Context context) {
@@ -216,7 +216,7 @@ public class ThemeActivity extends org.telegram.ui.ActionBar.e implements jr7 {
         @Override
         public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
             super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-            accessibilityNodeInfo.setText(ve6.M0(2131751972, "ColorPickerMainColor"));
+            accessibilityNodeInfo.setText(ue6.M0(2131751972, "ColorPickerMainColor"));
             accessibilityNodeInfo.setClassName(Button.class.getName());
             accessibilityNodeInfo.setChecked(this.f);
             accessibilityNodeInfo.setCheckable(true);
@@ -238,47 +238,47 @@ public class ThemeActivity extends org.telegram.ui.ActionBar.e implements jr7 {
         super(null);
         this.d = new ArrayList();
         this.e = new ArrayList();
-        this.S0 = new ng6(this, (byte) 2);
-        this.T0 = new ng6(this, (byte) 2);
+        this.S0 = new mg6(this, (byte) 2);
+        this.T0 = new mg6(this, (byte) 2);
         this.f = i;
-        E0(true);
+        F0(true);
     }
 
-    public static void G0(final int i, final ysb ysbVar, final shc shcVar, final Context context) {
+    public static void H0(final int i, final atb atbVar, final vhc vhcVar, final Context context) {
         final fg7 s1 = fg7.s1(i);
         final String str = s1.l4.Y2.f;
         String str2 = s1.l4.Z2.f;
         final int f = s1.l4.O0.f();
         if (!TextUtils.isEmpty(str) && s1.l4.l.f) {
-            yx0 h = mm9.h(1, ysbVar, context, false);
-            LinearLayout i2 = mm9.i(context, 1);
+            yx0 h = nm9.h(1, atbVar, context, false);
+            LinearLayout i2 = nm9.i(context, 1);
             i2.setPadding(gl.M(12.0f), 0, gl.M(12.0f), 0);
             i2.setClipChildren(false);
             i2.setClipToPadding(false);
             h.N = i2;
             FrameLayout frameLayout = new FrameLayout(context);
             int M = gl.M(80.0f);
-            int i3 = ctb.Fi;
-            ShapeDrawable K = ctb.K(M, ctb.v0(i3, ysbVar));
-            wtb M2 = aub.M(i3);
+            int i3 = etb.Fi;
+            ShapeDrawable K = etb.K(M, etb.v0(i3, atbVar));
+            ytb M2 = cub.M(i3);
             frameLayout.setBackground(K);
-            aub.j(frameLayout, K, M2, null, ysbVar);
+            cub.j(frameLayout, K, M2, null, atbVar);
             ImageView imageView = new ImageView(context);
             imageView.setScaleType(ImageView.ScaleType.CENTER);
             imageView.setImageResource(2131231188);
-            frameLayout.addView(imageView, uxe.e(50, 50, 17));
-            i2.addView(frameLayout, uxe.t(80, 80, 1, 0, 20, 0, 8));
-            int i4 = ctb.j5;
-            TextView b = u5f.b(context, 20.0f, i4, true, ysbVar);
-            b.setText(ve6.M0(2131754292, null));
+            frameLayout.addView(imageView, vxe.e(50, 50, 17));
+            i2.addView(frameLayout, vxe.t(80, 80, 1, 0, 20, 0, 8));
+            int i4 = etb.j5;
+            TextView b = v5f.b(context, 20.0f, i4, true, atbVar);
+            b.setText(ue6.M0(2131754292, null));
             b.setGravity(17);
-            i2.addView(b, uxe.t(-1, -2, 7, 24, 8, 24, 8));
-            TextView b2 = u5f.b(context, 14.0f, i4, false, ysbVar);
-            b2.setText(gl.T2(ve6.N0("AgeVerificationText" + str2)));
+            i2.addView(b, vxe.t(-1, -2, 7, 24, 8, 24, 8));
+            TextView b2 = v5f.b(context, 14.0f, i4, false, atbVar);
+            b2.setText(gl.T2(ue6.N0("AgeVerificationText" + str2)));
             b2.setGravity(17);
-            i2.addView(b2, uxe.t(-1, -2, 7, 24, 0, 24, 0));
-            final o51 o51Var = new o51(ysbVar, context, true);
-            o51Var.i(ve6.M0(2131754298, null), false, true);
+            i2.addView(b2, vxe.t(-1, -2, 7, 24, 0, 24, 0));
+            final o51 o51Var = new o51(atbVar, context, true);
+            o51Var.i(ue6.M0(2131754298, null), false, true);
             o51Var.setOnClickListener(new View.OnClickListener() {
                 @Override
                 public final void onClick(View view) {
@@ -291,11 +291,11 @@ public class ThemeActivity extends org.telegram.ui.ActionBar.e implements jr7 {
                     final String str3 = str;
                     final int i5 = i;
                     final Context context2 = context;
-                    final ysb ysbVar2 = ysbVar;
+                    final atb atbVar2 = atbVar;
                     final int i6 = f;
-                    final shc shcVar2 = shcVar;
+                    final vhc vhcVar2 = vhcVar;
                     final yx0[] yx0VarArr = r9;
-                    j1f.c(2131624119, 2131754295, new String[]{"android.permission.CAMERA"}, new String[]{"android.permission.CAMERA"}, new shc() {
+                    k1f.c(2131624119, 2131754295, new String[]{"android.permission.CAMERA"}, new String[]{"android.permission.CAMERA"}, new vhc() {
                         @Override
                         public final void a(Object obj) {
                             boolean booleanValue = ((Boolean) obj).booleanValue();
@@ -305,14 +305,14 @@ public class ThemeActivity extends org.telegram.ui.ActionBar.e implements jr7 {
                                 return;
                             }
                             final fg7 fg7Var2 = fg7Var;
-                            ngc a2 = fg7Var2.a2();
+                            qgc a2 = fg7Var2.a2();
                             final int i7 = i5;
                             final Context context3 = context2;
-                            final ysb ysbVar3 = ysbVar2;
+                            final atb atbVar3 = atbVar2;
                             final int i8 = i6;
-                            final shc shcVar3 = shcVar2;
+                            final vhc vhcVar3 = vhcVar2;
                             final yx0[] yx0VarArr2 = yx0VarArr;
-                            a2.a(str3, null, new shc() {
+                            a2.a(str3, null, new vhc() {
                                 @Override
                                 public final void a(Object obj2) {
                                     Long l = (Long) obj2;
@@ -331,11 +331,11 @@ public class ThemeActivity extends org.telegram.ui.ActionBar.e implements jr7 {
                                         o51Var4.setLoading(false);
                                         return;
                                     }
-                                    x4d b3 = x4d.b(i7, l.longValue(), l.longValue(), null, null, 4, 0, 0L, null, false, null, X1, 0, false, false);
-                                    final ix0 ix0Var = new ix0(context3, ysbVar3);
+                                    z4d b3 = z4d.b(i7, l.longValue(), l.longValue(), null, null, 4, 0, 0L, null, false, null, X1, 0, false, false);
+                                    final ix0 ix0Var = new ix0(context3, atbVar3);
                                     final int i9 = i8;
-                                    final shc shcVar4 = shcVar3;
-                                    ?? r6 = new phc() {
+                                    final vhc vhcVar4 = vhcVar3;
+                                    ?? r6 = new shc() {
                                         @Override
                                         public final void a(Object obj3, Object obj4, Object obj5, Object obj6) {
                                             boolean booleanValue2;
@@ -353,7 +353,7 @@ public class ThemeActivity extends org.telegram.ui.ActionBar.e implements jr7 {
                                                 booleanValue2 = bool.booleanValue();
                                             }
                                             ix0Var.m(false);
-                                            shcVar4.a(Boolean.valueOf(booleanValue2));
+                                            vhcVar4.a(Boolean.valueOf(booleanValue2));
                                             e S2 = LaunchActivity.S();
                                             if (booleanValue2 && S2 != null) {
                                                 et2.u(null, 2131754294, p31.b0(S2), 2131623990, 36);
@@ -378,37 +378,41 @@ public class ThemeActivity extends org.telegram.ui.ActionBar.e implements jr7 {
                     });
                 }
             });
-            i2.addView(o51Var, uxe.t(-1, 48, 7, 2, 29, 2, 14));
+            i2.addView(o51Var, vxe.t(-1, 48, 7, 2, 29, 2, 14));
             h.show();
             final yx0[] yx0VarArr = {h};
             h.G();
             return;
         }
-        shcVar.a(Boolean.TRUE);
+        vhcVar.a(Boolean.TRUE);
     }
 
-    public static int b0(ThemeActivity themeActivity) {
+    public static int c0(ThemeActivity themeActivity) {
         return themeActivity.bubbleRadiusRow;
     }
 
-    public static int l0(ThemeActivity themeActivity) {
+    public static int m0(ThemeActivity themeActivity) {
         return themeActivity.textSizeRow;
     }
 
-    public static String w0() {
-        int i = ctb.v;
+    public static String x0() {
+        int i = etb.v;
         int i2 = i / 60;
         String format = String.format("%02d:%02d", Integer.valueOf(i2), Integer.valueOf(i - (i2 * 60)));
-        int i3 = ctb.t;
+        int i3 = etb.t;
         int i4 = i3 / 60;
-        return ve6.a0("AutoNightUpdateLocationInfo", null, 2131753765, String.format("%02d:%02d", Integer.valueOf(i4), Integer.valueOf(i3 - (i4 * 60))), format);
+        return ue6.a0("AutoNightUpdateLocationInfo", null, 2131753765, String.format("%02d:%02d", Integer.valueOf(i4), Integer.valueOf(i3 - (i4 * 60))), format);
     }
 
-    public final void A0(TL_account.contentSettings contentsettings) {
+    public final int A0() {
+        return this.sensitiveContentRow;
+    }
+
+    public final void B0(TL_account.contentSettings contentsettings) {
         f0 f0Var;
         boolean z;
-        tb9 tb9Var = this.b;
-        if (tb9Var != null && tb9Var.H && (f0Var = this.a) != null) {
+        ub9 ub9Var = this.b;
+        if (ub9Var != null && ub9Var.H && (f0Var = this.a) != null) {
             int i = this.sensitiveContentRow;
             boolean z2 = false;
             if (i >= 0) {
@@ -422,84 +426,84 @@ public class ThemeActivity extends org.telegram.ui.ActionBar.e implements jr7 {
             if (z == z2) {
                 f0Var.g(i);
             } else {
-                E0(true);
+                F0(true);
             }
         }
     }
 
-    public final boolean B0(int i, boolean z) {
-        if (i == vja.U0) {
+    public final boolean C0(int i, boolean z) {
+        if (i == wja.U0) {
             return false;
         }
-        vja.U0 = i;
+        wja.U0 = i;
         SharedPreferences.Editor edit = fg7.e1().edit();
-        edit.putInt("bubbleRadius", vja.U0);
+        edit.putInt("bubbleRadius", wja.U0);
         edit.commit();
-        yc9 L = this.b.L(this.textSizeRow);
+        zc9 L = this.b.L(this.textSizeRow);
         if (L != null) {
             View view = L.a;
-            if (view instanceof ttb) {
-                ttb ttbVar = (ttb) view;
-                yc2[] cells = ttbVar.a.getCells();
+            if (view instanceof vtb) {
+                vtb vtbVar = (vtb) view;
+                yc2[] cells = vtbVar.a.getCells();
                 for (int i2 = 0; i2 < cells.length; i2++) {
                     cells[i2].getMessageObject().S1 = false;
                     cells[i2].requestLayout();
                 }
-                ttbVar.invalidate();
+                vtbVar.invalidate();
             }
         }
-        yc9 L2 = this.b.L(this.bubbleRadiusRow);
+        zc9 L2 = this.b.L(this.bubbleRadiusRow);
         if (L2 != null) {
             View view2 = L2.a;
-            if (view2 instanceof ntb) {
-                ntb ntbVar = (ntb) view2;
+            if (view2 instanceof ptb) {
+                ptb ptbVar = (ptb) view2;
                 if (z) {
-                    ntbVar.requestLayout();
+                    ptbVar.requestLayout();
                 } else {
-                    ntbVar.invalidate();
+                    ptbVar.invalidate();
                 }
             }
         }
-        D0();
+        E0();
         return true;
     }
 
-    public final boolean C0(int i) {
-        if (i != vja.S0) {
-            vja.S0 = i;
-            vja.T0 = false;
+    public final boolean D0(int i) {
+        if (i != wja.S0) {
+            wja.S0 = i;
+            wja.T0 = false;
             SharedPreferences sharedPreferences = org.telegram.messenger.a.b.getSharedPreferences("mainconfig", 0);
             if (sharedPreferences != null) {
                 SharedPreferences.Editor edit = sharedPreferences.edit();
-                edit.putInt("fons_size", vja.S0);
+                edit.putInt("fons_size", wja.S0);
                 edit.commit();
-                ctb.P();
-                yc9 L = this.b.L(this.textSizeRow);
+                etb.P();
+                zc9 L = this.b.L(this.textSizeRow);
                 if (L != null) {
                     View view = L.a;
-                    if (view instanceof ttb) {
-                        yc2[] cells = ((ttb) view).a.getCells();
+                    if (view instanceof vtb) {
+                        yc2[] cells = ((vtb) view).a.getCells();
                         for (int i2 = 0; i2 < cells.length; i2++) {
                             cells[i2].getMessageObject().S1 = false;
                             cells[i2].requestLayout();
                         }
                     }
                 }
-                D0();
+                E0();
                 return true;
             }
         }
         return false;
     }
 
-    public final void D0() {
+    public final void E0() {
         int i;
-        xsb xsbVar;
+        zsb zsbVar;
         if (this.s == null) {
             return;
         }
-        btb B0 = ctb.B0();
-        atb i2 = B0.i(false);
+        dtb B0 = etb.B0();
+        ctb i2 = B0.i(false);
         ArrayList arrayList = B0.c0;
         if (arrayList != null && !arrayList.isEmpty() && i2 != null && i2.a >= 100) {
             this.s.S(2);
@@ -513,111 +517,111 @@ public class ThemeActivity extends org.telegram.ui.ActionBar.e implements jr7 {
         } else {
             i = 16;
         }
-        btb B02 = ctb.B0();
-        if (vja.S0 == i && vja.U0 == 17 && B02.T && B02.Z == ctb.n && (i2 == null || (xsbVar = i2.y) == null || "d".equals(xsbVar.c))) {
+        dtb B02 = etb.B0();
+        if (wja.S0 == i && wja.U0 == 17 && B02.T && B02.Z == etb.n && (i2 == null || (zsbVar = i2.y) == null || "d".equals(zsbVar.c))) {
             this.s.u(4);
         } else {
             this.s.S(4);
         }
     }
 
-    public final void E0(boolean r17) {
-        throw new UnsupportedOperationException("Method not decompiled: org.telegram.ui.ThemeActivity.E0(boolean):void");
+    public final void F0(boolean r17) {
+        throw new UnsupportedOperationException("Method not decompiled: org.telegram.ui.ThemeActivity.F0(boolean):void");
     }
 
-    public final void F0(android.location.Location r15, boolean r16) {
-        throw new UnsupportedOperationException("Method not decompiled: org.telegram.ui.ThemeActivity.F0(android.location.Location, boolean):void");
+    public final void G0(android.location.Location r15, boolean r16) {
+        throw new UnsupportedOperationException("Method not decompiled: org.telegram.ui.ThemeActivity.G0(android.location.Location, boolean):void");
     }
 
     @Override
     public final void addThemeColorKeys(HashSet hashSet) {
         super.addThemeColorKeys(hashSet);
-        hashSet.add(Integer.valueOf(ctb.G6));
-        hashSet.add(Integer.valueOf(ctb.d6));
-        hashSet.add(Integer.valueOf(ctb.jd));
-        hashSet.add(Integer.valueOf(ctb.Db));
-        hashSet.add(Integer.valueOf(ctb.Cb));
-        hashSet.add(Integer.valueOf(ctb.Bb));
-        hashSet.add(Integer.valueOf(ctb.Ab));
-        hashSet.add(Integer.valueOf(ctb.Wc));
-        hashSet.add(Integer.valueOf(ctb.ta));
-        hashSet.add(Integer.valueOf(ctb.tb));
-        hashSet.add(Integer.valueOf(ctb.sb));
-        hashSet.add(Integer.valueOf(ctb.wb));
-        hashSet.add(Integer.valueOf(ctb.vb));
-        hashSet.add(Integer.valueOf(ctb.ub));
-        hashSet.add(Integer.valueOf(ctb.rb));
-        hashSet.add(Integer.valueOf(ctb.Uc));
-        hashSet.add(Integer.valueOf(ctb.ra));
-        hashSet.add(Integer.valueOf(ctb.z6));
-        hashSet.add(Integer.valueOf(ctb.Kj));
-        hashSet.add(Integer.valueOf(ctb.Mj));
-        hashSet.add(Integer.valueOf(ctb.Di));
-        hashSet.add(Integer.valueOf(ctb.m6));
-        hashSet.add(Integer.valueOf(ctb.L6));
-        hashSet.add(Integer.valueOf(ctb.I6));
-        hashSet.add(Integer.valueOf(ctb.B6));
-        hashSet.add(Integer.valueOf(ctb.d7));
-        hashSet.add(Integer.valueOf(ctb.t8));
-        hashSet.add(Integer.valueOf(ctb.A8));
-        hashSet.add(Integer.valueOf(ctb.v8));
-        hashSet.add(Integer.valueOf(ctb.s8));
+        hashSet.add(Integer.valueOf(etb.G6));
+        hashSet.add(Integer.valueOf(etb.d6));
+        hashSet.add(Integer.valueOf(etb.jd));
+        hashSet.add(Integer.valueOf(etb.Db));
+        hashSet.add(Integer.valueOf(etb.Cb));
+        hashSet.add(Integer.valueOf(etb.Bb));
+        hashSet.add(Integer.valueOf(etb.Ab));
+        hashSet.add(Integer.valueOf(etb.Wc));
+        hashSet.add(Integer.valueOf(etb.ta));
+        hashSet.add(Integer.valueOf(etb.tb));
+        hashSet.add(Integer.valueOf(etb.sb));
+        hashSet.add(Integer.valueOf(etb.wb));
+        hashSet.add(Integer.valueOf(etb.vb));
+        hashSet.add(Integer.valueOf(etb.ub));
+        hashSet.add(Integer.valueOf(etb.rb));
+        hashSet.add(Integer.valueOf(etb.Uc));
+        hashSet.add(Integer.valueOf(etb.ra));
+        hashSet.add(Integer.valueOf(etb.z6));
+        hashSet.add(Integer.valueOf(etb.Kj));
+        hashSet.add(Integer.valueOf(etb.Mj));
+        hashSet.add(Integer.valueOf(etb.Di));
+        hashSet.add(Integer.valueOf(etb.m6));
+        hashSet.add(Integer.valueOf(etb.L6));
+        hashSet.add(Integer.valueOf(etb.I6));
+        hashSet.add(Integer.valueOf(etb.B6));
+        hashSet.add(Integer.valueOf(etb.d7));
+        hashSet.add(Integer.valueOf(etb.t8));
+        hashSet.add(Integer.valueOf(etb.A8));
+        hashSet.add(Integer.valueOf(etb.v8));
+        hashSet.add(Integer.valueOf(etb.s8));
     }
 
     @Override
     public final View createView(Context context) {
         setHasOwnBackground(true);
-        this.W0 = !ctb.i1();
+        this.W0 = !etb.i1();
         this.simpleActionBar.setBackButtonImage(2131231246);
-        kqa kqaVar = this.simpleActionBar;
+        lqa lqaVar = this.simpleActionBar;
         byte b = this.f;
         if (b == 3) {
-            kqaVar.setTitle(ve6.M0(2131752851, "BrowseThemes"));
-            qqa F = this.simpleActionBar.F();
-            r69 r69Var = new r69(2131624236, gl.M(28.0f), gl.M(28.0f), true, null);
-            this.U0 = r69Var;
+            lqaVar.setTitle(ue6.M0(2131752851, "BrowseThemes"));
+            rqa F = this.simpleActionBar.F();
+            t69 t69Var = new t69(2131624236, gl.M(28.0f), gl.M(28.0f), true, null);
+            this.U0 = t69Var;
             if (this.W0) {
-                r69Var.H(r69Var.e[0] - 1);
+                t69Var.H(t69Var.e[0] - 1);
             } else {
-                r69Var.H(0);
+                t69Var.H(0);
             }
-            r69 r69Var2 = this.U0;
-            r69Var2.h = true;
+            t69 t69Var2 = this.U0;
+            t69Var2.h = true;
             F.getClass();
-            this.s = F.b(5, 0, null, r69Var2, gl.M(48.0f), null);
+            this.s = F.b(5, 0, null, t69Var2, gl.M(48.0f), null);
         } else if (b == 0) {
-            kqaVar.setTitle(ve6.M0(2131752167, "ChatSettings"));
-            rqa a = this.simpleActionBar.F().a(0, 2131231250);
+            lqaVar.setTitle(ue6.M0(2131752167, "ChatSettings"));
+            sqa a = this.simpleActionBar.F().a(0, 2131231250);
             this.s = a;
-            a.setContentDescription(ve6.M0(2131754834, "AccDescrMoreOptions"));
-            this.s.e(2, 2131232371, ve6.M0(2131745146, "ShareTheme"));
-            this.s.e(3, 2131232124, ve6.M0(2131751176, "EditThemeColors"));
-            this.s.e(1, 2131232278, ve6.M0(2131751666, "CreateNewThemeMenu"));
-            this.s.e(4, 2131232349, ve6.M0(2131743793, "ThemeResetToDefaults"));
+            a.setContentDescription(ue6.M0(2131754834, "AccDescrMoreOptions"));
+            this.s.e(2, 2131232371, ue6.M0(2131745144, "ShareTheme"));
+            this.s.e(3, 2131232124, ue6.M0(2131751176, "EditThemeColors"));
+            this.s.e(1, 2131232278, ue6.M0(2131751666, "CreateNewThemeMenu"));
+            this.s.e(4, 2131232349, ue6.M0(2131743791, "ThemeResetToDefaults"));
             if (getMessagesController().c5 == null) {
-                getMessagesController().R0(new km9(this, (byte) 20));
+                getMessagesController().R0(new lm9(this, (byte) 20));
             }
         } else {
-            kqaVar.setTitle(ve6.M0(2131753769, null));
+            lqaVar.setTitle(ue6.M0(2131753769, null));
         }
-        xn5 xn5Var = this.parentLayout;
-        if (xn5Var != null && ((ActionBarLayout) xn5Var).U0) {
+        wn5 wn5Var = this.parentLayout;
+        if (wn5Var != null && ((ActionBarLayout) wn5Var).U0) {
             this.simpleActionBar.setBackButtonImage(2131231247);
         }
-        this.simpleActionBar.setActionBarMenuOnItemClick(new mtb(this));
+        this.simpleActionBar.setActionBarMenuOnItemClick(new otb(this));
         this.a = new f0(this, context);
         FrameLayout frameLayout = new FrameLayout(context);
         this.fragmentView = frameLayout;
-        tb9 tb9Var = new tb9(context, null);
-        this.b = tb9Var;
-        tb9Var.x1();
+        ub9 ub9Var = new ub9(context, null);
+        this.b = ub9Var;
+        ub9Var.x1();
         this.b.setSectionsDrawBackground(true);
-        this.b.setLayoutManager(new b86(1, false));
+        this.b.setLayoutManager(new a86(1, false));
         this.b.setVerticalScrollBarEnabled(false);
         this.b.setAdapter(this.a);
         ((fd3) this.b.getItemAnimator()).C = false;
-        frameLayout.addView(this.b, uxe.c(-1.0f, -1));
-        this.b.setOnItemClickListener(new t1a(this, context, (byte) 10));
+        frameLayout.addView(this.b, vxe.c(-1.0f, -1));
+        this.b.setOnItemClickListener(new u1a(this, context, (byte) 10));
         if (b == 0) {
             fd3 fd3Var = new fd3();
             fd3Var.n(350L);
@@ -627,10 +631,10 @@ public class ThemeActivity extends org.telegram.ui.ActionBar.e implements jr7 {
             this.b.setItemAnimator(fd3Var);
         }
         if (this.V0) {
-            E0(false);
+            F0(false);
             this.V0 = false;
             this.b.z0(this.a.e.L0 - 1);
-            gl.e3(new ktb(this, (byte) 0), 200L);
+            gl.e3(new mtb(this, (byte) 0), 200L);
         }
         return this.fragmentView;
     }
@@ -643,71 +647,71 @@ public class ThemeActivity extends org.telegram.ui.ActionBar.e implements jr7 {
         TLRPC.TL_theme tL_theme;
         int i5;
         int i6;
-        if (i == nr7.y4) {
-            F0(null, true);
-        } else if (i != nr7.C4 && i != nr7.l4) {
-            if (i == nr7.U5) {
+        if (i == or7.y4) {
+            G0(null, true);
+        } else if (i != or7.C4 && i != or7.l4) {
+            if (i == or7.U5) {
                 f0 f0Var = this.a;
                 if (f0Var != null && (i6 = this.browserRow) != -1) {
                     f0Var.g(i6);
                 }
-            } else if (i == nr7.t4) {
+            } else if (i == or7.t4) {
                 f0 f0Var2 = this.a;
                 if (f0Var2 != null && (i5 = this.r0) != -1) {
                     f0Var2.h(i5, new Object());
                 }
-            } else if (i == nr7.r4) {
-                E0(true);
+            } else if (i == or7.r4) {
+                F0(true);
             } else {
-                if (i == nr7.L2) {
-                    btb btbVar = (btb) objArr[0];
-                    atb atbVar = (atb) objArr[1];
-                    if (btbVar == this.h && atbVar == this.n) {
+                if (i == or7.L2) {
+                    dtb dtbVar = (dtb) objArr[0];
+                    ctb ctbVar = (ctb) objArr[1];
+                    if (dtbVar == this.h && ctbVar == this.n) {
                         StringBuilder sb = new StringBuilder("https://");
                         sb.append(getMessagesController().N2);
                         sb.append("/addtheme/");
-                        if (atbVar != null) {
-                            tL_theme = atbVar.r;
+                        if (ctbVar != null) {
+                            tL_theme = ctbVar.r;
                         } else {
-                            tL_theme = btbVar.G;
+                            tL_theme = dtbVar.G;
                         }
                         sb.append(tL_theme.slug);
                         String sb2 = sb.toString();
-                        showDialog(new ija(getParentActivity(), null, sb2, false, sb2, false, null));
+                        showDialog(new jja(getParentActivity(), null, sb2, false, sb2, false, null));
                         hd hdVar2 = this.r;
                         if (hdVar2 != null) {
                             hdVar2.dismiss();
                         }
                     }
-                } else if (i == nr7.M2) {
-                    btb btbVar2 = (btb) objArr[0];
-                    atb atbVar2 = (atb) objArr[1];
-                    if (btbVar2 == this.h && atbVar2 == this.n && (hdVar = this.r) == null) {
+                } else if (i == or7.M2) {
+                    dtb dtbVar2 = (dtb) objArr[0];
+                    ctb ctbVar2 = (ctb) objArr[1];
+                    if (dtbVar2 == this.h && ctbVar2 == this.n && (hdVar = this.r) == null) {
                         hdVar.dismiss();
                     }
-                } else if (i == nr7.v4) {
+                } else if (i == or7.v4) {
                     if (getParentActivity() != null && !this.isPaused) {
-                        this.h = (btb) objArr[0];
-                        this.n = (atb) objArr[1];
+                        this.h = (dtb) objArr[0];
+                        this.n = (ctb) objArr[1];
                         hd hdVar3 = new hd(3, null, getParentActivity());
                         this.r = hdVar3;
                         hdVar3.j0 = true;
-                        showDialog(hdVar3, new se8(this, (byte) 12));
+                        showDialog(hdVar3, new te8(this, (byte) 12));
                     }
-                } else if (i == nr7.w4) {
-                    D0();
+                } else if (i == or7.w4) {
+                    E0();
                     if (this.f == 3) {
-                        boolean i1 = ctb.i1();
+                        boolean i1 = etb.i1();
                         boolean z = !i1;
                         if (this.W0 != z) {
                             this.W0 = z;
-                            r69 r69Var = this.U0;
+                            t69 t69Var = this.U0;
                             if (!i1) {
-                                i4 = r69Var.e[0] - 1;
+                                i4 = t69Var.e[0] - 1;
                             } else {
                                 i4 = 0;
                             }
-                            r69Var.K(i4);
+                            t69Var.K(i4);
                             this.s.getIconView().d();
                         }
                         if (this.q0 >= 0) {
@@ -718,63 +722,63 @@ public class ThemeActivity extends org.telegram.ui.ActionBar.e implements jr7 {
                             }
                         }
                     }
-                } else if (i == nr7.X4) {
+                } else if (i == or7.X4) {
                     int i8 = this.q0;
                     if (i8 >= 0) {
                         this.a.g(i8);
                     }
-                } else if ((i == nr7.U3 || i == nr7.R3) && (i3 = this.sensitiveContentRow) >= 0) {
+                } else if ((i == or7.U3 || i == or7.R3) && (i3 = this.sensitiveContentRow) >= 0) {
                     this.a.g(i3);
                 }
             }
         } else {
-            tb9 tb9Var = this.b;
-            if (tb9Var != null) {
-                tb9Var.l1();
+            ub9 ub9Var = this.b;
+            if (ub9Var != null) {
+                ub9Var.l1();
             }
-            D0();
+            E0();
         }
     }
 
     @Override
-    public final tb9 getListViewForSimpleGlass() {
+    public final ub9 getListViewForSimpleGlass() {
         return this.b;
     }
 
     @Override
     public final ArrayList getThemeDescriptions() {
         ArrayList arrayList = new ArrayList();
-        arrayList.add(new cub(this.b, 16, new Class[]{trb.class, zpb.class, mi5.class, oz0.class, dwb.class, ttb.class, ntb.class, qtb.class, zs7.class, org.telegram.ui.Cells.f.class, stb.class, vpb.class, t78.class, nlb.class, ge3.class, nr.class}, (Paint) null, (Drawable[]) null, (bub) null, ctb.d6));
-        arrayList.add(new cub(this.b, 32768, (Class[]) null, (Paint) null, (Drawable[]) null, (bub) null, ctb.s8));
-        int i = ctb.q6;
-        arrayList.add(new cub(this.b, 0, new Class[]{vpb.class}, new String[]{"textView"}, (Drawable[]) null, (bub) null, i));
-        arrayList.add(new cub(this.b, 0, new Class[]{vpb.class}, new String[]{"imageView"}, (Drawable[]) null, (bub) null, i));
-        int i2 = ctb.M6;
-        arrayList.add(new cub(this.b, 0, new Class[]{zpb.class}, new String[]{"checkBox"}, (Drawable[]) null, (bub) null, i2));
-        int i3 = ctb.N6;
-        arrayList.add(new cub(this.b, 0, new Class[]{zpb.class}, new String[]{"checkBox"}, (Drawable[]) null, (bub) null, i3));
-        arrayList.add(new cub(this.b, 0, new Class[]{qtb.class}, (Paint) null, (Drawable[]) null, (bub) null, ctb.g7));
-        arrayList.add(new cub(this.b, 0, new Class[]{qtb.class}, (Paint) null, (Drawable[]) null, (bub) null, ctb.h7));
-        arrayList.add(new cub(this.b, 0, new Class[]{zs7.class}, new String[]{"checkBox"}, (Drawable[]) null, (bub) null, i2));
-        arrayList.add(new cub(this.b, 0, new Class[]{zs7.class}, new String[]{"checkBox"}, (Drawable[]) null, (bub) null, i3));
-        arrayList.add(new cub(this.b, 0, new Class[]{ttb.class}, (Paint) null, (Drawable[]) null, (bub) null, ctb.Vc));
-        arrayList.add(new cub(this.b, 0, new Class[]{ttb.class}, (Paint) null, (Drawable[]) null, (bub) null, ctb.Ld));
-        arrayList.add(new cub(this.b, 0, new Class[]{ttb.class}, (Paint) null, (Drawable[]) null, (bub) null, ctb.Rb));
-        arrayList.add(new cub(this.b, 0, new Class[]{ttb.class}, (Paint) null, (Drawable[]) null, (bub) null, ctb.Nd));
-        arrayList.add(new cub(this.b, 0, new Class[]{ttb.class}, (Paint) null, (Drawable[]) null, (bub) null, ctb.Tb));
-        arrayList.add(new cub(this.b, 0, new Class[]{ttb.class}, (Paint) null, (Drawable[]) null, (bub) null, ctb.Pd));
-        arrayList.add(new cub(this.b, 0, new Class[]{ttb.class}, (Paint) null, (Drawable[]) null, (bub) null, ctb.Ub));
-        arrayList.add(new cub(this.b, 0, new Class[]{ttb.class}, (Paint) null, (Drawable[]) null, (bub) null, ctb.Rd));
-        arrayList.add(new cub(this.b, 0, new Class[]{ttb.class}, (Paint) null, (Drawable[]) null, (bub) null, ctb.Wb));
-        arrayList.add(new cub(this.b, 0, new Class[]{ttb.class}, (Paint) null, (Drawable[]) null, (bub) null, ctb.ee));
-        arrayList.add(new cub(this.b, 0, new Class[]{ttb.class}, (Paint) null, (Drawable[]) null, (bub) null, ctb.jc));
-        arrayList.add(new cub(this.b, 0, new Class[]{ttb.class}, (Paint) null, (Drawable[]) null, (bub) null, ctb.fe));
-        arrayList.add(new cub(this.b, 0, new Class[]{ttb.class}, (Paint) null, (Drawable[]) null, (bub) null, ctb.ec));
-        int i4 = ctb.H6;
-        arrayList.add(new cub(this.b, 0, new Class[]{nr.class}, (Paint) null, (Drawable[]) null, (bub) null, i4));
-        int i5 = ctb.I6;
-        arrayList.add(new cub(this.b, 0, new Class[]{nr.class}, (Paint) null, (Drawable[]) null, (bub) null, i5));
-        arrayList.addAll(v4f.a(new e10(this, (byte) 21), i4, ctb.G6, i5));
+        arrayList.add(new eub(this.b, 16, new Class[]{vrb.class, bqb.class, li5.class, oz0.class, fwb.class, vtb.class, ptb.class, stb.class, at7.class, org.telegram.ui.Cells.f.class, utb.class, xpb.class, u78.class, olb.class, ge3.class, nr.class}, (Paint) null, (Drawable[]) null, (dub) null, etb.d6));
+        arrayList.add(new eub(this.b, 32768, (Class[]) null, (Paint) null, (Drawable[]) null, (dub) null, etb.s8));
+        int i = etb.q6;
+        arrayList.add(new eub(this.b, 0, new Class[]{xpb.class}, new String[]{"textView"}, (Drawable[]) null, (dub) null, i));
+        arrayList.add(new eub(this.b, 0, new Class[]{xpb.class}, new String[]{"imageView"}, (Drawable[]) null, (dub) null, i));
+        int i2 = etb.M6;
+        arrayList.add(new eub(this.b, 0, new Class[]{bqb.class}, new String[]{"checkBox"}, (Drawable[]) null, (dub) null, i2));
+        int i3 = etb.N6;
+        arrayList.add(new eub(this.b, 0, new Class[]{bqb.class}, new String[]{"checkBox"}, (Drawable[]) null, (dub) null, i3));
+        arrayList.add(new eub(this.b, 0, new Class[]{stb.class}, (Paint) null, (Drawable[]) null, (dub) null, etb.g7));
+        arrayList.add(new eub(this.b, 0, new Class[]{stb.class}, (Paint) null, (Drawable[]) null, (dub) null, etb.h7));
+        arrayList.add(new eub(this.b, 0, new Class[]{at7.class}, new String[]{"checkBox"}, (Drawable[]) null, (dub) null, i2));
+        arrayList.add(new eub(this.b, 0, new Class[]{at7.class}, new String[]{"checkBox"}, (Drawable[]) null, (dub) null, i3));
+        arrayList.add(new eub(this.b, 0, new Class[]{vtb.class}, (Paint) null, (Drawable[]) null, (dub) null, etb.Vc));
+        arrayList.add(new eub(this.b, 0, new Class[]{vtb.class}, (Paint) null, (Drawable[]) null, (dub) null, etb.Ld));
+        arrayList.add(new eub(this.b, 0, new Class[]{vtb.class}, (Paint) null, (Drawable[]) null, (dub) null, etb.Rb));
+        arrayList.add(new eub(this.b, 0, new Class[]{vtb.class}, (Paint) null, (Drawable[]) null, (dub) null, etb.Nd));
+        arrayList.add(new eub(this.b, 0, new Class[]{vtb.class}, (Paint) null, (Drawable[]) null, (dub) null, etb.Tb));
+        arrayList.add(new eub(this.b, 0, new Class[]{vtb.class}, (Paint) null, (Drawable[]) null, (dub) null, etb.Pd));
+        arrayList.add(new eub(this.b, 0, new Class[]{vtb.class}, (Paint) null, (Drawable[]) null, (dub) null, etb.Ub));
+        arrayList.add(new eub(this.b, 0, new Class[]{vtb.class}, (Paint) null, (Drawable[]) null, (dub) null, etb.Rd));
+        arrayList.add(new eub(this.b, 0, new Class[]{vtb.class}, (Paint) null, (Drawable[]) null, (dub) null, etb.Wb));
+        arrayList.add(new eub(this.b, 0, new Class[]{vtb.class}, (Paint) null, (Drawable[]) null, (dub) null, etb.ee));
+        arrayList.add(new eub(this.b, 0, new Class[]{vtb.class}, (Paint) null, (Drawable[]) null, (dub) null, etb.jc));
+        arrayList.add(new eub(this.b, 0, new Class[]{vtb.class}, (Paint) null, (Drawable[]) null, (dub) null, etb.fe));
+        arrayList.add(new eub(this.b, 0, new Class[]{vtb.class}, (Paint) null, (Drawable[]) null, (dub) null, etb.ec));
+        int i4 = etb.H6;
+        arrayList.add(new eub(this.b, 0, new Class[]{nr.class}, (Paint) null, (Drawable[]) null, (dub) null, i4));
+        int i5 = etb.I6;
+        arrayList.add(new eub(this.b, 0, new Class[]{nr.class}, (Paint) null, (Drawable[]) null, (dub) null, i5));
+        arrayList.addAll(w4f.a(new e10(this, (byte) 21), i4, etb.G6, i5));
         return arrayList;
     }
 
@@ -785,22 +789,22 @@ public class ThemeActivity extends org.telegram.ui.ActionBar.e implements jr7 {
 
     @Override
     public final boolean onFragmentCreate() {
-        nr7.e().b(this, nr7.y4);
-        nr7.e().b(this, nr7.C4);
-        nr7.e().b(this, nr7.r4);
-        nr7.e().b(this, nr7.t4);
-        nr7.e().b(this, nr7.l4);
-        nr7.e().b(this, nr7.v4);
-        nr7.e().b(this, nr7.w4);
-        nr7.e().b(this, nr7.X4);
-        getNotificationCenter().b(this, nr7.R3);
-        getNotificationCenter().b(this, nr7.U3);
-        getNotificationCenter().b(this, nr7.L2);
-        getNotificationCenter().b(this, nr7.M2);
-        getNotificationCenter().b(this, nr7.U5);
+        or7.e().b(this, or7.y4);
+        or7.e().b(this, or7.C4);
+        or7.e().b(this, or7.r4);
+        or7.e().b(this, or7.t4);
+        or7.e().b(this, or7.l4);
+        or7.e().b(this, or7.v4);
+        or7.e().b(this, or7.w4);
+        or7.e().b(this, or7.X4);
+        getNotificationCenter().b(this, or7.R3);
+        getNotificationCenter().b(this, or7.U3);
+        getNotificationCenter().b(this, or7.L2);
+        getNotificationCenter().b(this, or7.M2);
+        getNotificationCenter().b(this, or7.U5);
         if (this.f == 0) {
-            ctb.k1(this.currentAccount, true);
-            ctb.F(true);
+            etb.k1(this.currentAccount, true);
+            etb.F(true);
         }
         return super.onFragmentCreate();
     }
@@ -812,27 +816,27 @@ public class ThemeActivity extends org.telegram.ui.ActionBar.e implements jr7 {
         LocationManager locationManager = (LocationManager) org.telegram.messenger.a.b.getSystemService("location");
         locationManager.removeUpdates(this.S0);
         locationManager.removeUpdates(this.T0);
-        nr7.e().n(this, nr7.y4);
-        nr7.e().n(this, nr7.C4);
-        nr7.e().n(this, nr7.r4);
-        nr7.e().n(this, nr7.t4);
-        nr7.e().n(this, nr7.l4);
-        nr7.e().n(this, nr7.v4);
-        nr7.e().n(this, nr7.w4);
-        nr7.e().n(this, nr7.X4);
-        getNotificationCenter().n(this, nr7.R3);
-        getNotificationCenter().n(this, nr7.U3);
-        getNotificationCenter().n(this, nr7.L2);
-        getNotificationCenter().n(this, nr7.M2);
-        getNotificationCenter().n(this, nr7.U5);
-        ctb.u1();
+        or7.e().n(this, or7.y4);
+        or7.e().n(this, or7.C4);
+        or7.e().n(this, or7.r4);
+        or7.e().n(this, or7.t4);
+        or7.e().n(this, or7.l4);
+        or7.e().n(this, or7.v4);
+        or7.e().n(this, or7.w4);
+        or7.e().n(this, or7.X4);
+        getNotificationCenter().n(this, or7.R3);
+        getNotificationCenter().n(this, or7.U3);
+        getNotificationCenter().n(this, or7.L2);
+        getNotificationCenter().n(this, or7.M2);
+        getNotificationCenter().n(this, or7.U5);
+        etb.u1();
     }
 
     @Override
     public final void onResume() {
         super.onResume();
         if (this.a != null) {
-            E0(true);
+            F0(true);
         }
     }
 
@@ -844,28 +848,28 @@ public class ThemeActivity extends org.telegram.ui.ActionBar.e implements jr7 {
         }
     }
 
-    public final void u0() {
-        if (getParentActivity() == null) {
-            return;
-        }
-        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getParentActivity());
-        String M0 = ve6.M0(2131748004, "NewTheme");
-        hd hdVar = alertDialog$Builder.a;
-        hdVar.S = M0;
-        hdVar.U = ve6.M0(2131751668, "CreateNewThemeAlert");
-        alertDialog$Builder.g(ve6.M0(2131752562, "Cancel"), null);
-        alertDialog$Builder.j(ve6.M0(2131751660, "CreateTheme"), new ltb(this, (byte) 1));
-        showDialog(hdVar);
-    }
-
     @Override
     public final boolean useSimpleActionBar() {
         return true;
     }
 
     public final void v0() {
+        if (getParentActivity() == null) {
+            return;
+        }
+        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getParentActivity());
+        String M0 = ue6.M0(2131748004, "NewTheme");
+        hd hdVar = alertDialog$Builder.a;
+        hdVar.S = M0;
+        hdVar.U = ue6.M0(2131751668, "CreateNewThemeAlert");
+        alertDialog$Builder.g(ue6.M0(2131752562, "Cancel"), null);
+        alertDialog$Builder.j(ue6.M0(2131751660, "CreateTheme"), new ntb(this, (byte) 1));
+        showDialog(hdVar);
+    }
+
+    public final void w0() {
         boolean z;
-        btb B0 = ctb.B0();
+        dtb B0 = etb.B0();
         boolean z2 = true;
         if (B0.i(false).a >= 100) {
             z = true;
@@ -875,15 +879,15 @@ public class ThemeActivity extends org.telegram.ui.ActionBar.e implements jr7 {
         if (this.f != 1) {
             z2 = false;
         }
-        presentFragment(new svb(B0, false, 1, z, z2));
+        presentFragment(new uvb(B0, false, 1, z, z2));
     }
 
-    public final void x0(sdb sdbVar) {
+    public final void y0(pdb pdbVar) {
         Activity parentActivity = getParentActivity();
-        G0(this.currentAccount, getResourceProvider(), new yv9(this, sdbVar, (byte) 18), parentActivity);
+        H0(this.currentAccount, getResourceProvider(), new zv9(this, pdbVar, (byte) 18), parentActivity);
     }
 
-    public final void y0(Context context, View view, final int i, float f) {
+    public final void z0(Context context, View view, final int i, float f) {
         int i2;
         int i3;
         boolean z;
@@ -898,17 +902,17 @@ public class ThemeActivity extends org.telegram.ui.ActionBar.e implements jr7 {
             SharedPreferences.Editor edit = e1.edit();
             boolean z5 = !z4;
             edit.putBoolean("view_animations", z5);
-            vja.y1 = Boolean.valueOf(z5);
+            wja.y1 = Boolean.valueOf(z5);
             edit.commit();
-            if (view instanceof zpb) {
-                ((zpb) view).setChecked(z5);
+            if (view instanceof bqb) {
+                ((bqb) view).setChecked(z5);
             }
         } else if (i == this.backgroundRow) {
             presentFragment(new WallpapersListActivity(0));
         } else if (i == this.changeUserColor) {
-            q88 q88Var = new q88();
-            q88Var.I = this;
-            presentFragment(q88Var);
+            r88 r88Var = new r88();
+            r88Var.I = this;
+            presentFragment(r88Var);
         } else if (i == this.H) {
             SharedPreferences e12 = fg7.e1();
             boolean z6 = e12.getBoolean("send_by_enter", false);
@@ -916,88 +920,88 @@ public class ThemeActivity extends org.telegram.ui.ActionBar.e implements jr7 {
             boolean z7 = !z6;
             edit2.putBoolean("send_by_enter", z7);
             edit2.commit();
-            if (view instanceof zpb) {
-                ((zpb) view).setChecked(z7);
+            if (view instanceof bqb) {
+                ((bqb) view).setChecked(z7);
             }
         } else if (i == this.F) {
-            vja.o0 = !vja.o0;
+            wja.o0 = !wja.o0;
             SharedPreferences.Editor edit3 = fg7.e1().edit();
-            edit3.putBoolean("raise_to_speak", vja.o0);
+            edit3.putBoolean("raise_to_speak", wja.o0);
             edit3.apply();
-            if (view instanceof zpb) {
-                ((zpb) view).setChecked(vja.o0);
+            if (view instanceof bqb) {
+                ((bqb) view).setChecked(wja.o0);
             }
         } else if (i == this.G) {
-            vja.q0 = !vja.q0;
+            wja.q0 = !wja.q0;
             SharedPreferences.Editor edit4 = fg7.e1().edit();
-            edit4.putBoolean("next_media_on_tap", vja.q0);
+            edit4.putBoolean("next_media_on_tap", wja.q0);
             edit4.apply();
-            if (view instanceof zpb) {
-                ((zpb) view).setChecked(vja.q0);
+            if (view instanceof bqb) {
+                ((bqb) view).setChecked(wja.q0);
             }
         } else if (i == this.raiseToListenRow) {
-            vja.p0 = !vja.p0;
+            wja.p0 = !wja.p0;
             SharedPreferences.Editor edit5 = fg7.e1().edit();
-            edit5.putBoolean("raise_to_listen", vja.p0);
+            edit5.putBoolean("raise_to_listen", wja.p0);
             edit5.apply();
-            if (view instanceof zpb) {
-                ((zpb) view).setChecked(vja.p0);
+            if (view instanceof bqb) {
+                ((bqb) view).setChecked(wja.p0);
             }
-            if (!vja.p0 && this.F != -1) {
+            if (!wja.p0 && this.F != -1) {
                 for (int i4 = 0; i4 < this.b.getChildCount(); i4++) {
                     View childAt = this.b.getChildAt(i4);
-                    if (childAt instanceof zpb) {
+                    if (childAt instanceof bqb) {
                         this.b.getClass();
                         if (RecyclerView.S(childAt) == this.F) {
-                            ((zpb) childAt).setChecked(false);
+                            ((bqb) childAt).setChecked(false);
                         }
                     }
                 }
             }
-            E0(false);
+            F0(false);
         } else if (i == this.pauseOnRecordRow) {
-            vja.B0 = !vja.B0;
+            wja.B0 = !wja.B0;
             SharedPreferences.Editor edit6 = fg7.e1().edit();
-            edit6.putBoolean("pauseMusicOnRecord", vja.B0);
+            edit6.putBoolean("pauseMusicOnRecord", wja.B0);
             edit6.apply();
-            if (view instanceof zpb) {
-                ((zpb) view).setChecked(vja.B0);
+            if (view instanceof bqb) {
+                ((bqb) view).setChecked(wja.B0);
             }
         } else if (i == this.pauseOnMediaRow) {
-            vja.C0 = !vja.C0;
+            wja.C0 = !wja.C0;
             SharedPreferences.Editor edit7 = fg7.e1().edit();
-            edit7.putBoolean("pauseMusicOnMedia", vja.C0);
+            edit7.putBoolean("pauseMusicOnMedia", wja.C0);
             edit7.apply();
-            if (view instanceof zpb) {
-                ((zpb) view).setChecked(vja.C0);
+            if (view instanceof bqb) {
+                ((bqb) view).setChecked(wja.C0);
             }
         } else {
             float f2 = 4.0f;
             if (i == this.L) {
                 if (getParentActivity() != null) {
                     final AtomicReference atomicReference = new AtomicReference();
-                    LinearLayout i5 = mm9.i(context, 1);
-                    CharSequence[] charSequenceArr = {ve6.M0(2131751323, "DistanceUnitsAutomatic"), ve6.M0(2131751322, "DistanceUnitsKilometers"), ve6.M0(2131751321, "DistanceUnitsMiles")};
+                    LinearLayout i5 = nm9.i(context, 1);
+                    CharSequence[] charSequenceArr = {ue6.M0(2131751323, "DistanceUnitsAutomatic"), ue6.M0(2131751322, "DistanceUnitsKilometers"), ue6.M0(2131751321, "DistanceUnitsMiles")};
                     final int i6 = 0;
                     while (i6 < 3) {
-                        z69 z69Var = new z69(getParentActivity(), null);
+                        b79 b79Var = new b79(getParentActivity(), null);
                         float f3 = f2;
-                        z69Var.setPadding(gl.M(f2), 0, gl.M(f3), 0);
-                        z69Var.a(ctb.w0(null, ctb.g7, false), ctb.w0(null, ctb.E5, false));
+                        b79Var.setPadding(gl.M(f2), 0, gl.M(f3), 0);
+                        b79Var.a(etb.w0(null, etb.g7, false), etb.w0(null, etb.E5, false));
                         CharSequence charSequence = charSequenceArr[i6];
-                        if (i6 == vja.o1) {
+                        if (i6 == wja.o1) {
                             z3 = true;
                         } else {
                             z3 = false;
                         }
-                        z69Var.b(charSequence, z3);
-                        int i7 = ctb.i6;
-                        rf0 f0 = ctb.f0(ctb.w0(null, i7, false), 2, -1);
-                        wtb M = aub.M(i7);
-                        z69Var.setBackground(f0);
-                        aub.j(z69Var, f0, null, M, null);
-                        i5.addView(z69Var);
-                        z69Var.setOnClickListener(new View.OnClickListener(this) {
+                        b79Var.b(charSequence, z3);
+                        int i7 = etb.i6;
+                        rf0 f0 = etb.f0(etb.w0(null, i7, false), 2, -1);
+                        ytb M = cub.M(i7);
+                        b79Var.setBackground(f0);
+                        cub.j(b79Var, f0, null, M, null);
+                        i5.addView(b79Var);
+                        b79Var.setOnClickListener(new View.OnClickListener(this) {
                             public final ThemeActivity b;
 
                             {
@@ -1013,25 +1017,25 @@ public class ThemeActivity extends org.telegram.ui.ActionBar.e implements jr7 {
                                 themeActivity.getClass();
                                 switch (b) {
                                     case 0:
-                                        vja.o1 = i8;
+                                        wja.o1 = i8;
                                         SharedPreferences.Editor edit8 = fg7.e1().edit();
-                                        edit8.putInt("distanceSystemType", vja.o1);
+                                        edit8.putInt("distanceSystemType", wja.o1);
                                         edit8.apply();
-                                        ve6.g0 = null;
+                                        ue6.g0 = null;
                                         themeActivity.Q0 = true;
-                                        yc9 L = themeActivity.b.L(themeActivity.L);
+                                        zc9 L = themeActivity.b.L(themeActivity.L);
                                         if (L != null) {
                                             themeActivity.a.t(L, themeActivity.L);
                                         }
                                         ((Dialog) atomicReference2.get()).dismiss();
                                         return;
                                     default:
-                                        vja.m0 = i8;
+                                        wja.m0 = i8;
                                         SharedPreferences.Editor edit9 = fg7.e1().edit();
-                                        edit9.putInt("searchEngineType", vja.m0);
+                                        edit9.putInt("searchEngineType", wja.m0);
                                         edit9.apply();
                                         themeActivity.R0 = true;
-                                        yc9 L2 = themeActivity.b.L(themeActivity.M);
+                                        zc9 L2 = themeActivity.b.L(themeActivity.M);
                                         if (L2 != null) {
                                             themeActivity.a.t(L2, themeActivity.M);
                                         }
@@ -1044,9 +1048,9 @@ public class ThemeActivity extends org.telegram.ui.ActionBar.e implements jr7 {
                         f2 = f3;
                     }
                     AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getParentActivity());
-                    alertDialog$Builder.a.S = ve6.M0(2131751320, "DistanceUnitsTitle");
+                    alertDialog$Builder.a.S = ue6.M0(2131751320, "DistanceUnitsTitle");
                     alertDialog$Builder.n(i5);
-                    alertDialog$Builder.g(ve6.M0(2131752562, "Cancel"), null);
+                    alertDialog$Builder.g(ue6.M0(2131752562, "Cancel"), null);
                     hd hdVar = alertDialog$Builder.a;
                     atomicReference.set(hdVar);
                     showDialog(hdVar);
@@ -1054,29 +1058,29 @@ public class ThemeActivity extends org.telegram.ui.ActionBar.e implements jr7 {
             } else if (i == this.M) {
                 if (getParentActivity() != null) {
                     final AtomicReference atomicReference2 = new AtomicReference();
-                    LinearLayout i8 = mm9.i(context, 1);
-                    ArrayList b = u0a.b();
+                    LinearLayout i8 = nm9.i(context, 1);
+                    ArrayList b = w0a.b();
                     int size = b.size();
                     CharSequence[] charSequenceArr2 = new CharSequence[size];
                     for (final int i9 = 0; i9 < size; i9++) {
-                        charSequenceArr2[i9] = ((u0a) b.get(i9)).a;
-                        z69 z69Var2 = new z69(getParentActivity(), null);
-                        z69Var2.setPadding(gl.M(4.0f), 0, gl.M(4.0f), 0);
-                        z69Var2.a(ctb.w0(null, ctb.g7, false), ctb.w0(null, ctb.E5, false));
+                        charSequenceArr2[i9] = ((w0a) b.get(i9)).a;
+                        b79 b79Var2 = new b79(getParentActivity(), null);
+                        b79Var2.setPadding(gl.M(4.0f), 0, gl.M(4.0f), 0);
+                        b79Var2.a(etb.w0(null, etb.g7, false), etb.w0(null, etb.E5, false));
                         CharSequence charSequence2 = charSequenceArr2[i9];
-                        if (i9 == vja.m0) {
+                        if (i9 == wja.m0) {
                             z2 = true;
                         } else {
                             z2 = false;
                         }
-                        z69Var2.b(charSequence2, z2);
-                        int i10 = ctb.i6;
-                        rf0 f02 = ctb.f0(ctb.w0(null, i10, false), 2, -1);
-                        wtb M2 = aub.M(i10);
-                        z69Var2.setBackground(f02);
-                        aub.j(z69Var2, f02, null, M2, null);
-                        i8.addView(z69Var2);
-                        z69Var2.setOnClickListener(new View.OnClickListener(this) {
+                        b79Var2.b(charSequence2, z2);
+                        int i10 = etb.i6;
+                        rf0 f02 = etb.f0(etb.w0(null, i10, false), 2, -1);
+                        ytb M2 = cub.M(i10);
+                        b79Var2.setBackground(f02);
+                        cub.j(b79Var2, f02, null, M2, null);
+                        i8.addView(b79Var2);
+                        b79Var2.setOnClickListener(new View.OnClickListener(this) {
                             public final ThemeActivity b;
 
                             {
@@ -1092,25 +1096,25 @@ public class ThemeActivity extends org.telegram.ui.ActionBar.e implements jr7 {
                                 themeActivity.getClass();
                                 switch (b2) {
                                     case 0:
-                                        vja.o1 = i82;
+                                        wja.o1 = i82;
                                         SharedPreferences.Editor edit8 = fg7.e1().edit();
-                                        edit8.putInt("distanceSystemType", vja.o1);
+                                        edit8.putInt("distanceSystemType", wja.o1);
                                         edit8.apply();
-                                        ve6.g0 = null;
+                                        ue6.g0 = null;
                                         themeActivity.Q0 = true;
-                                        yc9 L = themeActivity.b.L(themeActivity.L);
+                                        zc9 L = themeActivity.b.L(themeActivity.L);
                                         if (L != null) {
                                             themeActivity.a.t(L, themeActivity.L);
                                         }
                                         ((Dialog) atomicReference22.get()).dismiss();
                                         return;
                                     default:
-                                        vja.m0 = i82;
+                                        wja.m0 = i82;
                                         SharedPreferences.Editor edit9 = fg7.e1().edit();
-                                        edit9.putInt("searchEngineType", vja.m0);
+                                        edit9.putInt("searchEngineType", wja.m0);
                                         edit9.apply();
                                         themeActivity.R0 = true;
-                                        yc9 L2 = themeActivity.b.L(themeActivity.M);
+                                        zc9 L2 = themeActivity.b.L(themeActivity.M);
                                         if (L2 != null) {
                                             themeActivity.a.t(L2, themeActivity.M);
                                         }
@@ -1121,9 +1125,9 @@ public class ThemeActivity extends org.telegram.ui.ActionBar.e implements jr7 {
                         });
                     }
                     AlertDialog$Builder alertDialog$Builder2 = new AlertDialog$Builder(getParentActivity());
-                    alertDialog$Builder2.a.S = ve6.M0(2131745519, null);
+                    alertDialog$Builder2.a.S = ue6.M0(2131745517, null);
                     alertDialog$Builder2.n(i8);
-                    alertDialog$Builder2.g(ve6.M0(2131752562, "Cancel"), null);
+                    alertDialog$Builder2.g(ue6.M0(2131752562, "Cancel"), null);
                     hd hdVar2 = alertDialog$Builder2.a;
                     atomicReference2.set(hdVar2);
                     showDialog(hdVar2);
@@ -1131,21 +1135,21 @@ public class ThemeActivity extends org.telegram.ui.ActionBar.e implements jr7 {
             } else if (i == this.N) {
                 if (getParentActivity() != null) {
                     final AtomicReference atomicReference3 = new AtomicReference();
-                    LinearLayout i11 = mm9.i(context, 1);
-                    z69 z69Var3 = new z69(getParentActivity(), null);
-                    z69Var3.setPadding(gl.M(4.0f), 0, gl.M(4.0f), 0);
-                    int i12 = ctb.g7;
-                    int w0 = ctb.w0(null, i12, false);
-                    int i13 = ctb.E5;
-                    z69Var3.a(w0, ctb.w0(null, i13, false));
-                    z69Var3.b(ve6.M0(2131748184, null), !vja.r0);
-                    int i14 = ctb.i6;
-                    rf0 f03 = ctb.f0(ctb.w0(null, i14, false), 2, -1);
-                    wtb M3 = aub.M(i14);
-                    z69Var3.setBackground(f03);
-                    aub.j(z69Var3, f03, null, M3, null);
-                    i11.addView(z69Var3);
-                    z69Var3.setOnClickListener(new View.OnClickListener(this) {
+                    LinearLayout i11 = nm9.i(context, 1);
+                    b79 b79Var3 = new b79(getParentActivity(), null);
+                    b79Var3.setPadding(gl.M(4.0f), 0, gl.M(4.0f), 0);
+                    int i12 = etb.g7;
+                    int w0 = etb.w0(null, i12, false);
+                    int i13 = etb.E5;
+                    b79Var3.a(w0, etb.w0(null, i13, false));
+                    b79Var3.b(ue6.M0(2131748184, null), !wja.r0);
+                    int i14 = etb.i6;
+                    rf0 f03 = etb.f0(etb.w0(null, i14, false), 2, -1);
+                    ytb M3 = cub.M(i14);
+                    b79Var3.setBackground(f03);
+                    cub.j(b79Var3, f03, null, M3, null);
+                    i11.addView(b79Var3);
+                    b79Var3.setOnClickListener(new View.OnClickListener(this) {
                         public final ThemeActivity b;
 
                         {
@@ -1160,23 +1164,23 @@ public class ThemeActivity extends org.telegram.ui.ActionBar.e implements jr7 {
                             themeActivity.getClass();
                             switch (b2) {
                                 case 0:
-                                    vja.r0 = false;
-                                    vja.x();
+                                    wja.r0 = false;
+                                    wja.x();
                                     themeActivity.P0 = true;
                                     ((Dialog) atomicReference4.get()).dismiss();
-                                    yc9 L = themeActivity.b.L(themeActivity.N);
+                                    zc9 L = themeActivity.b.L(themeActivity.N);
                                     if (L != null) {
                                         themeActivity.a.t(L, themeActivity.N);
                                         return;
                                     }
                                     return;
                                 default:
-                                    j1f.c(2131624123, 2131747029, new String[]{"android.permission.BLUETOOTH_CONNECT"}, new String[]{"android.permission.BLUETOOTH_CONNECT"}, new yv9(themeActivity, atomicReference4, (byte) 17));
-                                    vja.r0 = true;
-                                    vja.x();
+                                    k1f.c(2131624123, 2131747027, new String[]{"android.permission.BLUETOOTH_CONNECT"}, new String[]{"android.permission.BLUETOOTH_CONNECT"}, new zv9(themeActivity, atomicReference4, (byte) 17));
+                                    wja.r0 = true;
+                                    wja.x();
                                     themeActivity.P0 = true;
                                     ((Dialog) atomicReference4.get()).dismiss();
-                                    yc9 L2 = themeActivity.b.L(themeActivity.N);
+                                    zc9 L2 = themeActivity.b.L(themeActivity.N);
                                     if (L2 != null) {
                                         themeActivity.a.t(L2, themeActivity.N);
                                         return;
@@ -1185,23 +1189,23 @@ public class ThemeActivity extends org.telegram.ui.ActionBar.e implements jr7 {
                             }
                         }
                     });
-                    z69 z69Var4 = new z69(getParentActivity(), null);
-                    z69Var4.setPadding(gl.M(4.0f), 0, gl.M(4.0f), 0);
-                    z69Var4.a(ctb.w0(null, i12, false), ctb.w0(null, i13, false));
-                    String M03 = ve6.M0(2131748181, null);
-                    String M04 = ve6.M0(2131748182, null);
-                    boolean z8 = vja.r0;
-                    z69Var4.a.setText(M03);
-                    TextView textView = z69Var4.b;
+                    b79 b79Var4 = new b79(getParentActivity(), null);
+                    b79Var4.setPadding(gl.M(4.0f), 0, gl.M(4.0f), 0);
+                    b79Var4.a(etb.w0(null, i12, false), etb.w0(null, i13, false));
+                    String M03 = ue6.M0(2131748181, null);
+                    String M04 = ue6.M0(2131748182, null);
+                    boolean z8 = wja.r0;
+                    b79Var4.a.setText(M03);
+                    TextView textView = b79Var4.b;
                     textView.setVisibility(0);
                     textView.setText(M04);
-                    z69Var4.c.a(z8, false);
-                    rf0 f04 = ctb.f0(ctb.w0(null, i14, false), 2, -1);
-                    wtb M4 = aub.M(i14);
-                    z69Var4.setBackground(f04);
-                    aub.j(z69Var4, f04, null, M4, null);
-                    i11.addView(z69Var4);
-                    z69Var4.setOnClickListener(new View.OnClickListener(this) {
+                    b79Var4.c.a(z8, false);
+                    rf0 f04 = etb.f0(etb.w0(null, i14, false), 2, -1);
+                    ytb M4 = cub.M(i14);
+                    b79Var4.setBackground(f04);
+                    cub.j(b79Var4, f04, null, M4, null);
+                    i11.addView(b79Var4);
+                    b79Var4.setOnClickListener(new View.OnClickListener(this) {
                         public final ThemeActivity b;
 
                         {
@@ -1216,23 +1220,23 @@ public class ThemeActivity extends org.telegram.ui.ActionBar.e implements jr7 {
                             themeActivity.getClass();
                             switch (b2) {
                                 case 0:
-                                    vja.r0 = false;
-                                    vja.x();
+                                    wja.r0 = false;
+                                    wja.x();
                                     themeActivity.P0 = true;
                                     ((Dialog) atomicReference4.get()).dismiss();
-                                    yc9 L = themeActivity.b.L(themeActivity.N);
+                                    zc9 L = themeActivity.b.L(themeActivity.N);
                                     if (L != null) {
                                         themeActivity.a.t(L, themeActivity.N);
                                         return;
                                     }
                                     return;
                                 default:
-                                    j1f.c(2131624123, 2131747029, new String[]{"android.permission.BLUETOOTH_CONNECT"}, new String[]{"android.permission.BLUETOOTH_CONNECT"}, new yv9(themeActivity, atomicReference4, (byte) 17));
-                                    vja.r0 = true;
-                                    vja.x();
+                                    k1f.c(2131624123, 2131747027, new String[]{"android.permission.BLUETOOTH_CONNECT"}, new String[]{"android.permission.BLUETOOTH_CONNECT"}, new zv9(themeActivity, atomicReference4, (byte) 17));
+                                    wja.r0 = true;
+                                    wja.x();
                                     themeActivity.P0 = true;
                                     ((Dialog) atomicReference4.get()).dismiss();
-                                    yc9 L2 = themeActivity.b.L(themeActivity.N);
+                                    zc9 L2 = themeActivity.b.L(themeActivity.N);
                                     if (L2 != null) {
                                         themeActivity.a.t(L2, themeActivity.N);
                                         return;
@@ -1242,49 +1246,49 @@ public class ThemeActivity extends org.telegram.ui.ActionBar.e implements jr7 {
                         }
                     });
                     AlertDialog$Builder alertDialog$Builder3 = new AlertDialog$Builder(getParentActivity());
-                    alertDialog$Builder3.a.S = ve6.M0(2131748185, null);
+                    alertDialog$Builder3.a.S = ue6.M0(2131748185, null);
                     alertDialog$Builder3.n(i11);
-                    alertDialog$Builder3.g(ve6.M0(2131752562, "Cancel"), null);
+                    alertDialog$Builder3.g(ue6.M0(2131752562, "Cancel"), null);
                     hd hdVar3 = alertDialog$Builder3.a;
                     atomicReference3.set(hdVar3);
                     showDialog(hdVar3);
                 }
             } else if (i == this.E) {
-                vja.u0 = !vja.u0;
+                wja.u0 = !wja.u0;
                 SharedPreferences.Editor edit8 = fg7.e1().edit();
-                edit8.putBoolean("direct_share", vja.u0);
+                edit8.putBoolean("direct_share", wja.u0);
                 edit8.apply();
-                mpa.n(org.telegram.messenger.a.b);
-                ov6.d0(bgc.t0).o();
-                if (view instanceof zpb) {
-                    ((zpb) view).setChecked(vja.u0);
+                npa.n(org.telegram.messenger.a.b);
+                nv6.d0(dgc.t0).o();
+                if (view instanceof bqb) {
+                    ((bqb) view).setChecked(wja.u0);
                 }
             } else if (i == this.sensitiveContentRow) {
                 if (!getMessagesController().g5()) {
-                    sdb sdbVar = new sdb(this, view, (byte) 11);
+                    pdb pdbVar = new pdb(this, view, (byte) 12);
                     AlertDialog$Builder alertDialog$Builder4 = new AlertDialog$Builder(0, this.resourceProvider, context);
-                    alertDialog$Builder4.a.S = ve6.M0(2131751770, null);
-                    alertDialog$Builder4.a.U = ve6.M0(2131751771, null);
-                    alertDialog$Builder4.j(ve6.M0(2131751774, null), new t1a(this, sdbVar, (byte) 9));
-                    alertDialog$Builder4.g(ve6.M0(2131752562, null), null);
+                    alertDialog$Builder4.a.S = ue6.M0(2131751770, null);
+                    alertDialog$Builder4.a.U = ue6.M0(2131751771, null);
+                    alertDialog$Builder4.j(ue6.M0(2131751774, null), new u1a(this, pdbVar, (byte) 9));
+                    alertDialog$Builder4.g(ue6.M0(2131752562, null), null);
                     showDialog(alertDialog$Builder4.a);
                     return;
                 }
                 getMessagesController().S4(false);
-                if (view instanceof zpb) {
-                    ((zpb) view).setChecked(getMessagesController().g5());
+                if (view instanceof bqb) {
+                    ((bqb) view).setChecked(getMessagesController().g5());
                 }
             } else if (i != this.Q) {
                 if (i == this.R) {
                     if (getParentActivity() != null) {
                         AlertDialog$Builder alertDialog$Builder5 = new AlertDialog$Builder(getParentActivity());
-                        alertDialog$Builder5.a.S = ve6.M0(2131745011, "SortBy");
-                        alertDialog$Builder5.e(new CharSequence[]{ve6.M0(2131751557, "Default"), ve6.M0(2131745007, "SortFirstName"), ve6.M0(2131745006, "SortLastName")}, new xv3(this, i, (byte) 2));
-                        alertDialog$Builder5.g(ve6.M0(2131752562, "Cancel"), null);
+                        alertDialog$Builder5.a.S = ue6.M0(2131745009, "SortBy");
+                        alertDialog$Builder5.e(new CharSequence[]{ue6.M0(2131751557, "Default"), ue6.M0(2131745005, "SortFirstName"), ue6.M0(2131745004, "SortLastName")}, new wv3(this, i, (byte) 2));
+                        alertDialog$Builder5.g(ue6.M0(2131752562, "Cancel"), null);
                         showDialog(alertDialog$Builder5.a);
                     }
                 } else if (i == this.t0) {
-                    boolean z9 = vja.a;
+                    boolean z9 = wja.a;
                     if (!mb6.e(256)) {
                         d = mb6.d(true) | 256;
                     } else {
@@ -1292,140 +1296,136 @@ public class ThemeActivity extends org.telegram.ui.ActionBar.e implements jr7 {
                     }
                     mb6.i = d;
                     mb6.k();
-                    if (view instanceof zpb) {
-                        ((zpb) view).setChecked(vja.f());
+                    if (view instanceof bqb) {
+                        ((bqb) view).setChecked(wja.f());
                     }
                 } else if (i == this.nightThemeRow) {
-                    if ((ve6.a0 && f <= gl.M(76.0f)) || (!ve6.a0 && f >= view.getMeasuredWidth() - gl.M(76.0f))) {
-                        zs7 zs7Var = (zs7) view;
-                        if (ctb.o == 0) {
-                            ctb.o = 2;
-                            zs7Var.setChecked(true);
+                    if ((ue6.a0 && f <= gl.M(76.0f)) || (!ue6.a0 && f >= view.getMeasuredWidth() - gl.M(76.0f))) {
+                        at7 at7Var = (at7) view;
+                        if (etb.o == 0) {
+                            etb.o = 2;
+                            at7Var.setChecked(true);
                         } else {
-                            ctb.o = 0;
-                            zs7Var.setChecked(false);
+                            etb.o = 0;
+                            at7Var.setChecked(false);
                         }
-                        ctb.u1();
-                        ctb.E(true);
-                        if (ctb.o != 0) {
+                        etb.u1();
+                        etb.E(true);
+                        if (etb.o != 0) {
                             z = true;
                         } else {
                             z = false;
                         }
                         if (z) {
-                            M0 = ctb.A0();
+                            M0 = etb.A0();
                         } else {
-                            M0 = ve6.M0(2131753768, "AutoNightThemeOff");
+                            M0 = ue6.M0(2131753768, "AutoNightThemeOff");
                         }
                         if (z) {
-                            int i15 = ctb.o;
+                            int i15 = etb.o;
                             if (i15 == 1) {
-                                M02 = ve6.M0(2131753772, "AutoNightScheduled");
+                                M02 = ue6.M0(2131753772, "AutoNightScheduled");
                             } else if (i15 == 3) {
-                                M02 = ve6.M0(2131753771, "AutoNightSystemDefault");
+                                M02 = ue6.M0(2131753771, "AutoNightSystemDefault");
                             } else {
-                                M02 = ve6.M0(2131753781, "AutoNightAdaptive");
+                                M02 = ue6.M0(2131753781, "AutoNightAdaptive");
                             }
-                            M0 = sw6.o(M02, " ", M0);
+                            M0 = rw6.o(M02, " ", M0);
                         }
-                        zs7Var.b(ve6.M0(2131753769, "AutoNightTheme"), M0, 2131231850, z, 0, false, true, false);
+                        at7Var.b(ue6.M0(2131753769, "AutoNightTheme"), M0, 2131231850, z, 0, false, true, false);
                         return;
                     }
                     presentFragment(new ThemeActivity(1));
                 } else if (i == this.browserRow) {
-                    if ((ve6.a0 && f <= gl.M(76.0f)) || (!ve6.a0 && f >= view.getMeasuredWidth() - gl.M(76.0f))) {
-                        zs7 zs7Var2 = (zs7) view;
+                    if ((ue6.a0 && f <= gl.M(76.0f)) || (!ue6.a0 && f >= view.getMeasuredWidth() - gl.M(76.0f))) {
+                        at7 at7Var2 = (at7) view;
                         fg7 messagesController = getMessagesController();
                         TL_account.TL_webBrowserSettings tL_webBrowserSettings = messagesController.o5;
                         if (tL_webBrowserSettings != null) {
                             messagesController.I5(!tL_webBrowserSettings.open_external_browser, tL_webBrowserSettings.display_close_button);
                         }
-                        zs7Var2.setChecked(getMessagesController().S2());
+                        at7Var2.setChecked(getMessagesController().S2());
                         return;
                     }
-                    presentFragment(new a3d(null));
+                    presentFragment(new b3d(null));
                 } else if (i == this.S) {
-                    if (ctb.o != 0) {
-                        ctb.o = 0;
-                        E0(true);
-                        ctb.E(false);
+                    if (etb.o != 0) {
+                        etb.o = 0;
+                        F0(true);
+                        etb.E(false);
                     }
                 } else if (i == this.T) {
-                    if (ctb.o != 1) {
-                        ctb.o = 1;
-                        if (ctb.p) {
-                            F0(null, true);
+                    if (etb.o != 1) {
+                        etb.o = 1;
+                        if (etb.p) {
+                            G0(null, true);
                         }
-                        E0(true);
-                        ctb.E(false);
+                        F0(true);
+                        etb.E(false);
                     }
                 } else if (i == this.U) {
-                    if (ctb.o != 2) {
-                        ctb.o = 2;
-                        E0(true);
-                        ctb.E(false);
+                    if (etb.o != 2) {
+                        etb.o = 2;
+                        F0(true);
+                        etb.E(false);
                     }
                 } else if (i == this.V) {
-                    if (ctb.o != 3) {
-                        ctb.o = 3;
-                        E0(true);
-                        ctb.E(false);
+                    if (etb.o != 3) {
+                        etb.o = 3;
+                        F0(true);
+                        etb.E(false);
                     }
                 } else if (i == this.Y) {
-                    boolean z10 = !ctb.p;
-                    ctb.p = z10;
-                    ((zpb) view).setChecked(z10);
-                    E0(true);
-                    if (ctb.p) {
-                        F0(null, true);
+                    boolean z10 = !etb.p;
+                    etb.p = z10;
+                    ((bqb) view).setChecked(z10);
+                    F0(true);
+                    if (etb.p) {
+                        G0(null, true);
                     }
-                    ctb.E(false);
+                    etb.E(false);
                 } else if (i != this.b0 && i != this.c0) {
                     if (i == this.Z) {
-                        F0(null, true);
+                        G0(null, true);
                     } else if (i == this.createNewThemeRow) {
-                        u0();
-                    } else if (i == this.z0) {
                         v0();
+                    } else if (i == this.z0) {
+                        w0();
                     } else if (i == this.stickersRow) {
                         presentFragment(new StickersActivity(0, null));
                     } else if (i == this.B0) {
-                        presentFragment(new uta());
+                        presentFragment(new vta());
                     } else if (i == this.liteModeRow) {
                         presentFragment(new ub6());
                     }
                 } else if (getParentActivity() != null) {
                     if (i == this.b0) {
-                        i2 = ctb.r;
+                        i2 = etb.r;
                         i3 = i2 / 60;
                     } else {
-                        i2 = ctb.s;
+                        i2 = etb.s;
                         i3 = i2 / 60;
                     }
                     int i16 = i2 - (i3 * 60);
-                    final trb trbVar = (trb) view;
+                    final vrb vrbVar = (vrb) view;
                     showDialog(new TimePickerDialog(getParentActivity(), new TimePickerDialog.OnTimeSetListener() {
                         @Override
                         public final void onTimeSet(TimePicker timePicker, int i17, int i18) {
                             int i19 = (i17 * 60) + i18;
                             int i20 = ThemeActivity.this.b0;
                             int i21 = i;
-                            trb trbVar2 = trbVar;
+                            vrb vrbVar2 = vrbVar;
                             if (i21 == i20) {
-                                ctb.r = i19;
-                                trbVar2.c(ve6.M0(2131753777, "AutoNightFrom"), String.format("%02d:%02d", Integer.valueOf(i17), Integer.valueOf(i18)), false, true);
+                                etb.r = i19;
+                                vrbVar2.c(ue6.M0(2131753777, "AutoNightFrom"), String.format("%02d:%02d", Integer.valueOf(i17), Integer.valueOf(i18)), false, true);
                                 return;
                             }
-                            ctb.s = i19;
-                            trbVar2.c(ve6.M0(2131753767, "AutoNightTo"), String.format("%02d:%02d", Integer.valueOf(i17), Integer.valueOf(i18)), false, true);
+                            etb.s = i19;
+                            vrbVar2.c(ue6.M0(2131753767, "AutoNightTo"), String.format("%02d:%02d", Integer.valueOf(i17), Integer.valueOf(i18)), false, true);
                         }
                     }, i3, i16, true));
                 }
             }
         }
-    }
-
-    public final int z0() {
-        return this.sensitiveContentRow;
     }
 }

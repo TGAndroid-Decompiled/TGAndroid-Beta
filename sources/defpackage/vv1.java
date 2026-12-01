@@ -10,7 +10,7 @@ public final class vv1 extends ov1 {
     }
 
     @Override
-    public final void ja(boolean z) {
+    public final void ka(boolean z) {
         this.Nd.b(z);
     }
 

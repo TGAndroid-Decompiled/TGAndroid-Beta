@@ -18,7 +18,7 @@ import org.telegram.utils.recorder.audio.d;
 public final class r30 {
     public static final tk2 H = new tk2((byte) 14);
     public static final AtomicLong I = new AtomicLong(1);
-    public z74 A;
+    public y74 A;
     public byte[] B;
     public w20 C;
     public final i30 D;
@@ -28,7 +28,7 @@ public final class r30 {
     public final short c;
     public final o30 d;
     public final boolean e;
-    public final u07 f;
+    public final t07 f;
     public final ni2 g;
     public final a30 h;
     public d n;
@@ -64,7 +64,7 @@ public final class r30 {
         o30 o30Var = (o30) m30Var.d;
         this.d = o30Var;
         this.e = m30Var.a;
-        this.f = (u07) m30Var.e;
+        this.f = (t07) m30Var.e;
         this.g = (ni2) m30Var.f;
         a30 a30Var = new a30((n30) m30Var.g);
         this.h = a30Var;
@@ -77,7 +77,7 @@ public final class r30 {
 
             @Override
             public final void run() {
-                z74 z74Var;
+                y74 y74Var;
                 byte b = r2;
                 r30 r30Var = this.b;
                 switch (b) {
@@ -92,15 +92,15 @@ public final class r30 {
                         }
                         return;
                     default:
-                        if (r30Var.G == 5 && (z74Var = r30Var.A) != null && r30Var.u) {
-                            long k = z74Var.k();
+                        if (r30Var.G == 5 && (y74Var = r30Var.A) != null && r30Var.u) {
+                            long k = y74Var.k();
                             long j = r30Var.r;
                             if (k < j || k >= r30Var.s) {
                                 r30Var.A.k1(j);
                             }
-                            u07 u07Var = r30Var.f;
+                            t07 t07Var = r30Var.f;
                             r30Var.j();
-                            u07Var.getClass();
+                            t07Var.getClass();
                             r30Var.i.postDelayed(r30Var.E, 32L);
                             return;
                         }
@@ -117,7 +117,7 @@ public final class r30 {
 
             @Override
             public final void run() {
-                z74 z74Var;
+                y74 y74Var;
                 byte b = r2;
                 r30 r30Var = this.b;
                 switch (b) {
@@ -132,15 +132,15 @@ public final class r30 {
                         }
                         return;
                     default:
-                        if (r30Var.G == 5 && (z74Var = r30Var.A) != null && r30Var.u) {
-                            long k = z74Var.k();
+                        if (r30Var.G == 5 && (y74Var = r30Var.A) != null && r30Var.u) {
+                            long k = y74Var.k();
                             long j = r30Var.r;
                             if (k < j || k >= r30Var.s) {
                                 r30Var.A.k1(j);
                             }
-                            u07 u07Var = r30Var.f;
+                            t07 t07Var = r30Var.f;
                             r30Var.j();
-                            u07Var.getClass();
+                            t07Var.getClass();
                             r30Var.i.postDelayed(r30Var.E, 32L);
                             return;
                         }
@@ -155,7 +155,7 @@ public final class r30 {
         if (Looper.myLooper() == Looper.getMainLooper()) {
             return;
         }
-        qmb.g("AudioRecordingSession must be used on the main thread");
+        rmb.g("AudioRecordingSession must be used on the main thread");
     }
 
     public static long r(long j) {
@@ -226,10 +226,10 @@ public final class r30 {
         p30 p30Var = new p30(j, f);
         synchronized (this.l) {
             this.z = p30Var;
-            this.k.execute(new hv6(this, p30Var, f, (byte) 12));
+            this.k.execute(new gv6(this, p30Var, f, (byte) 12));
         }
         a30 a30Var = this.h;
-        StringBuilder o = yo8.o(j, "output generation started: id=", ", file=");
+        StringBuilder o = zo8.o(j, "output generation started: id=", ", file=");
         o.append(f.getName());
         a30Var.b(o.toString());
         return p30Var;
@@ -262,10 +262,10 @@ public final class r30 {
             if (p30Var != null) {
                 this.k.execute(new f30(this, p30Var, exc));
             }
-            MediaController mediaController = ((yq6) this.f.b).a;
+            MediaController mediaController = ((xq6) this.f.b).a;
             ConcurrentHashMap concurrentHashMap = MediaController.W1;
-            ae4.e("AudioRecorderV2 failed", exc);
-            nr7.f(mediaController.i1).k(nr7.m2, Integer.valueOf(mediaController.h1));
+            zd4.e("AudioRecorderV2 failed", exc);
+            or7.f(mediaController.i1).k(or7.m2, Integer.valueOf(mediaController.h1));
             mediaController.u(false);
             d dVar = this.n;
             if (dVar != null) {
@@ -358,8 +358,8 @@ public final class r30 {
         if (j < this.c) {
             a30 a30Var = this.h;
             a30Var.b("recording rejected as too short: durationMs=" + j);
-            MediaController mediaController = ((yq6) this.f.b).a;
-            nr7.f(mediaController.i1).k(nr7.s2, Integer.valueOf(mediaController.h1), Boolean.FALSE, Integer.valueOf((int) j));
+            MediaController mediaController = ((xq6) this.f.b).a;
+            or7.f(mediaController.i1).k(or7.s2, Integer.valueOf(mediaController.h1), Boolean.FALSE, Integer.valueOf((int) j));
             mediaController.u(false);
             k(2);
             s(10);
@@ -411,7 +411,7 @@ public final class r30 {
             return;
         }
         this.y = true;
-        StringBuilder p = yo8.p("session summary: terminal=", str, ", durationMs=");
+        StringBuilder p = zo8.p("session summary: terminal=", str, ", durationMs=");
         p.append(r(this.p + this.q));
         p.append(", generations=");
         p.append(this.t - 1);
@@ -420,10 +420,10 @@ public final class r30 {
 
     public final void m() {
         q30 e = e();
-        u07 u07Var = this.f;
-        MediaController mediaController = ((yq6) u07Var.b).a;
+        t07 t07Var = this.f;
+        MediaController mediaController = ((xq6) t07Var.b).a;
         int i = e.a;
-        e30 e30Var = (e30) u07Var.c;
+        e30 e30Var = (e30) t07Var.c;
         r30 r30Var = e30Var.b;
         int i2 = e30Var.f;
         e30Var.f = i;
@@ -433,11 +433,11 @@ public final class r30 {
                     System.currentTimeMillis();
                     ConcurrentHashMap concurrentHashMap = MediaController.W1;
                     if (!mediaController.J1) {
-                        nr7.f(mediaController.i1).k(nr7.l2, Integer.valueOf(mediaController.h1), Boolean.TRUE);
+                        or7.f(mediaController.i1).k(or7.l2, Integer.valueOf(mediaController.h1), Boolean.TRUE);
                     }
                 } else if (i2 == 6) {
                     mediaController.b0(true);
-                    nr7.f(mediaController.i1).k(nr7.p2, new Object[0]);
+                    or7.f(mediaController.i1).k(or7.p2, new Object[0]);
                 }
             }
             if (e30Var.g && (i == 3 || i == 5)) {
@@ -482,9 +482,9 @@ public final class r30 {
     public final void p() {
         this.i.removeCallbacks(this.E);
         this.u = false;
-        z74 z74Var = this.A;
-        if (z74Var != null) {
-            z74Var.p0(this.F);
+        y74 y74Var = this.A;
+        if (y74Var != null) {
+            y74Var.p0(this.F);
             this.A.g1();
             this.A = null;
         }

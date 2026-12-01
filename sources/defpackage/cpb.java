@@ -1,34 +1,34 @@
 package defpackage;
+public final class cpb extends zob {
+    public final Runnable c;
 
-import java.util.concurrent.TimeUnit;
-public abstract class cpb {
-    public static final String a;
-    public static final long b;
-    public static final int c;
-    public static final int d;
-    public static final long e;
-    public static final qcf f;
+    public cpb(long j, boolean z, Runnable runnable) {
+        super(j, z);
+        this.c = runnable;
+    }
 
-    static {
+    @Override
+    public final void run() {
+        this.c.run();
+    }
+
+    public final String toString() {
         String str;
-        int i = emb.a;
-        try {
-            str = System.getProperty("kotlinx.coroutines.scheduler.default.name");
-        } catch (SecurityException unused) {
-            str = null;
+        StringBuilder sb = new StringBuilder("Task[");
+        Runnable runnable = this.c;
+        sb.append(runnable.getClass().getSimpleName());
+        sb.append('@');
+        sb.append(ra3.a(runnable));
+        sb.append(", ");
+        sb.append(this.a);
+        sb.append(", ");
+        if (this.b) {
+            str = "Blocking";
+        } else {
+            str = "Non-blocking";
         }
-        if (str == null) {
-            str = "DefaultDispatcher";
-        }
-        a = str;
-        b = m5f.a("kotlinx.coroutines.scheduler.resolution.ns", 100000L, 1L, Long.MAX_VALUE);
-        int i2 = emb.a;
-        if (i2 < 2) {
-            i2 = 2;
-        }
-        c = m5f.b(i2, 8, "kotlinx.coroutines.scheduler.core.pool.size");
-        d = m5f.b(2097150, 4, "kotlinx.coroutines.scheduler.max.pool.size");
-        e = TimeUnit.SECONDS.toNanos(m5f.a("kotlinx.coroutines.scheduler.keep.alive.sec", 60L, 1L, Long.MAX_VALUE));
-        f = qcf.d;
+        sb.append(str);
+        sb.append(']');
+        return sb.toString();
     }
 }

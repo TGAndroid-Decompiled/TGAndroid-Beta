@@ -1,19 +1,50 @@
 package defpackage;
+public final class aye implements n4f {
+    public static final aye b = new aye((byte) 0);
+    public final byte a;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public abstract class aye {
-    public static Parcelable a(Parcelable parcelable, Parcelable.Creator creator) {
-        if (parcelable == null) {
-            return null;
+    public aye(byte b2) {
+        this.a = b2;
+    }
+
+    @Override
+    public final boolean zza(Class cls) {
+        switch (this.a) {
+            case 0:
+                return xxe.class.isAssignableFrom(cls);
+            default:
+                return false;
         }
-        Parcel obtain = Parcel.obtain();
-        try {
-            parcelable.writeToParcel(obtain, 0);
-            obtain.setDataPosition(0);
-            return (Parcelable) creator.createFromParcel(obtain);
-        } finally {
-            obtain.recycle();
+    }
+
+    @Override
+    public final b7f zzb(Class cls) {
+        String str;
+        String str2;
+        switch (this.a) {
+            case 0:
+                if (!xxe.class.isAssignableFrom(cls)) {
+                    String name = cls.getName();
+                    if (name.length() != 0) {
+                        str2 = "Unsupported message type: ".concat(name);
+                    } else {
+                        str2 = new String("Unsupported message type: ");
+                    }
+                    throw new IllegalArgumentException(str2);
+                }
+                try {
+                    return (b7f) xxe.f(cls.asSubclass(xxe.class)).d(3);
+                } catch (Exception e) {
+                    String name2 = cls.getName();
+                    if (name2.length() != 0) {
+                        str = "Unable to get message info for ".concat(name2);
+                    } else {
+                        str = new String("Unable to get message info for ");
+                    }
+                    throw new RuntimeException(str, e);
+                }
+            default:
+                throw new IllegalStateException("This should never be called.");
         }
     }
 }

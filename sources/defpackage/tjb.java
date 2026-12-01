@@ -1,29 +1,10 @@
 package defpackage;
-public final class tjb {
-    public static final tjb c = new tjb(-9223372036854775807L, false);
-    public long a;
-    public boolean b;
+public interface tjb {
+    public static final kpf B = new kpf((byte) 26);
 
-    public tjb(long j, boolean z) {
-        this.a = j;
-        this.b = z;
-    }
+    int B(jq4 jq4Var);
 
-    public final void a(long j) {
-        this.a = ov6.r(this.a, j);
-    }
+    boolean i(jq4 jq4Var);
 
-    public final void b(boolean z) {
-        long j;
-        if (z) {
-            j = 1;
-        } else {
-            j = 0;
-        }
-        a(j);
-    }
-
-    public final void c(float f) {
-        a(Float.floatToIntBits(f));
-    }
+    vjb v(jq4 jq4Var);
 }

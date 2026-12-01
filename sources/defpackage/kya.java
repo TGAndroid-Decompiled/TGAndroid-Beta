@@ -1,175 +1,227 @@
 package defpackage;
 
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.view.MotionEvent;
 import android.view.View;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import java.util.ArrayList;
-import org.telegram.tgnet.tl.TL_stars;
-public final class kya implements View.OnClickListener {
-    public final byte a;
-    public final vya b;
+import android.widget.FrameLayout;
+import androidx.recyclerview.widget.RecyclerView;
+import org.telegram.messenger.Utilities;
+public final class kya extends FrameLayout {
+    public final RectF a;
+    public final Paint b;
+    private final Path c;
+    public final xza d;
 
-    public kya(vya vyaVar, byte b) {
-        this.a = b;
-        this.b = vyaVar;
+    public kya(xza xzaVar, Context context) {
+        super(context);
+        this.d = xzaVar;
+        this.a = new RectF();
+        this.b = new Paint(1);
+        this.c = new Path();
+        setWillNotDraw(false);
+        setClipChildren(false);
+        setClipToPadding(false);
+    }
+
+    public final float a() {
+        xza xzaVar = this.d;
+        return (xzaVar.S2.a(3) * xzaVar.u2.getMeasuredHeight()) + (xzaVar.S2.a(2) * xzaVar.s2.getMeasuredHeight()) + (xzaVar.S2.a(1) * xzaVar.j2.getMeasuredHeight()) + (xzaVar.S2.a(0) * xzaVar.X1.getMeasuredHeight()) + xzaVar.W1.getRealHeight() + 0.0f;
+    }
+
+    public final float b() {
+        zya zyaVar;
+        float max = Math.max(0.0f, getHeight() - a());
+        xza xzaVar = this.d;
+        ub9 ub9Var = xzaVar.j1;
+        int childCount = ub9Var.getChildCount() - 1;
+        while (true) {
+            if (childCount < 0) {
+                break;
+            }
+            View childAt = ub9Var.getChildAt(childCount);
+            ub9Var.getClass();
+            int S = RecyclerView.S(childAt);
+            if (S >= 0) {
+                if (S == 2) {
+                    max = childAt.getHeight() + childAt.getTranslationY() + childAt.getTop();
+                    break;
+                } else if (S == 1) {
+                    max = childAt.getY();
+                    break;
+                } else if (S == 0) {
+                    max = childAt.getY() - xzaVar.W1.getRealHeight();
+                    break;
+                }
+            }
+            childCount--;
+        }
+        float a = (xzaVar.S2.a(4) * xzaVar.K()) + max;
+        Float f = xzaVar.R2;
+        if (f != null && (zyaVar = xzaVar.S2) != null && zyaVar.c < 1.0f) {
+            return gl.S1(f.floatValue(), a, xzaVar.S2.c);
+        }
+        return a;
+    }
+
+    public final void c() {
+        float b = b();
+        xza xzaVar = this.d;
+        iya iyaVar = xzaVar.V1;
+        iyaVar.setTranslationY(b - iyaVar.getHeight());
+        float l = Utilities.l(gl.y1(b - iyaVar.getHeight(), 0.0f, gl.M(32.0f)));
+        iyaVar.setAlpha(xzaVar.S2.a(0) * l);
+        iyaVar.setScaleX(gl.S1(0.5f, 1.0f, l));
+        iyaVar.setScaleY(gl.S1(0.5f, 1.0f, l));
+        tza tzaVar = xzaVar.W1;
+        tzaVar.setTranslationY(b);
+        xzaVar.X1.setTranslationY(tzaVar.getRealHeight() + b);
+        xzaVar.j2.setTranslationY(tzaVar.getRealHeight() + b);
+        xzaVar.s2.setTranslationY(tzaVar.getRealHeight() + b);
+        xzaVar.u2.setTranslationY(tzaVar.getRealHeight() + b);
+        FrameLayout frameLayout = xzaVar.E;
+        if (frameLayout != null) {
+            frameLayout.setTranslationY((getTranslationY() - a()) - gl.n);
+        }
+        gl.S3(xzaVar.f2, xzaVar.j1.canScrollVertically(1));
     }
 
     @Override
-    public final void onClick(View view) {
-        TL_stars.StarGift starGift;
-        TL_stars.StarGift starGift2;
-        TL_stars.StarGift starGift3;
-        tya tyaVar;
-        byte b = this.a;
-        boolean z = true;
-        vya vyaVar = this.b;
-        switch (b) {
-            case 0:
-                if (vyaVar.Q.getAlpha() >= 1.0f) {
-                    vyaVar.h0.run();
-                    return;
+    public final void dispatchDraw(Canvas canvas) {
+        xza xzaVar = this.d;
+        vy0 vy0Var = xzaVar.k1;
+        FrameLayout frameLayout = xzaVar.c2;
+        xzaVar.M0(canvas, this);
+        canvas.save();
+        float b = b();
+        float M = gl.M(12.0f);
+        RectF rectF = this.a;
+        rectF.set(xzaVar.s0, b, getWidth() - xzaVar.s0, getHeight() + M);
+        int v0 = etb.v0(etb.h5, xzaVar.H0);
+        Paint paint = this.b;
+        paint.setColor(v0);
+        this.c.rewind();
+        this.c.addRoundRect(rectF, M, M, Path.Direction.CW);
+        canvas.drawPath(this.c, paint);
+        super.dispatchDraw(canvas);
+        if (getPaddingBottom() > 0 && frameLayout.getVisibility() == 0 && frameLayout.getAlpha() > 0.0f) {
+            paint.setAlpha((int) (frameLayout.getAlpha() * 255.0f));
+            canvas.drawRect(xzaVar.s0, getHeight() - getPaddingBottom(), getWidth() - xzaVar.s0, getHeight(), paint);
+            paint.setAlpha(255);
+        }
+        c();
+        canvas.restore();
+        if (vy0Var != null && vy0Var.getVisibility() == 0 && vy0Var.getAlpha() > 0.0f) {
+            if (vy0Var.getAlpha() < 1.0f) {
+                canvas.saveLayerAlpha(vy0Var.getX(), vy0Var.getY(), vy0Var.getMeasuredWidth() + vy0Var.getX(), vy0Var.getMeasuredHeight() + vy0Var.getY(), (int) (vy0Var.getAlpha() * 255.0f), 31);
+            } else {
+                canvas.save();
+                canvas.clipRect(vy0Var.getX(), vy0Var.getY(), vy0Var.getX() + vy0Var.getMeasuredWidth(), vy0Var.getY() + vy0Var.getMeasuredHeight());
+            }
+            canvas.translate(vy0Var.getX(), vy0Var.getY());
+            vy0Var.draw(canvas);
+            canvas.restore();
+        }
+        xzaVar.L0(canvas, this);
+    }
+
+    @Override
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        if (motionEvent.getAction() == 0 && motionEvent.getY() < b()) {
+            xza xzaVar = this.d;
+            if (xzaVar.b.isAttachedToWindow()) {
+                xzaVar.dismiss();
+                return true;
+            }
+        }
+        return super.dispatchTouchEvent(motionEvent);
+    }
+
+    @Override
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        xza xzaVar = this.d;
+        if (view == xzaVar.k1) {
+            return false;
+        }
+        if (view != xzaVar.V1) {
+            canvas.save();
+            canvas.clipPath(this.c);
+            boolean drawChild = super.drawChild(canvas, view, j);
+            canvas.restore();
+            return drawChild;
+        }
+        return super.drawChild(canvas, view, j);
+    }
+
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        int i5;
+        super.onLayout(z, i, i2, i3, i4);
+        xza xzaVar = this.d;
+        FrameLayout frameLayout = xzaVar.e2;
+        zx0 zx0Var = xzaVar.K2;
+        if (zx0Var != null) {
+            int finalHeight = xzaVar.W1.getFinalHeight();
+            int k1 = xzaVar.k1();
+            if (xzaVar.S2.d(1) && frameLayout.getVisibility() == 0) {
+                i5 = frameLayout.getMeasuredHeight();
+            } else {
+                i5 = 0;
+            }
+            zx0Var.H(finalHeight, k1 + i5);
+        }
+        xzaVar.J1();
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        int i3;
+        xza xzaVar = this.d;
+        FrameLayout frameLayout = xzaVar.e2;
+        int K = xzaVar.K();
+        int i4 = 0;
+        setPadding(0, 0, 0, K);
+        tza tzaVar = xzaVar.W1;
+        tzaVar.N.setPadding(0, 0, 0, K);
+        int size = View.MeasureSpec.getSize(i2);
+        xzaVar.m1 = size;
+        int size2 = View.MeasureSpec.getSize(i);
+        for (int i5 = 0; i5 < getChildCount(); i5++) {
+            View childAt = getChildAt(i5);
+            if (childAt instanceof kj5) {
+                childAt.measure(i, View.MeasureSpec.makeMeasureSpec(gl.M(100.0f), 1073741824));
+            } else if (childAt == xzaVar.j1) {
+                childAt.measure(i, View.MeasureSpec.makeMeasureSpec(size - K, 1073741824));
+            } else {
+                if (childAt.getLayoutParams() != null && childAt.getLayoutParams().height == -1) {
+                    i3 = size;
+                } else {
+                    i3 = 9999;
                 }
-                return;
-            case 1:
-                if (vyaVar.Q.getAlpha() >= 1.0f) {
-                    vyaVar.h0.run();
-                    return;
-                }
-                return;
-            case 2:
-                vyaVar.b((lya) view);
-                return;
-            case 3:
-                vyaVar.b((lya) view);
-                return;
-            case 4:
-                vya vyaVar2 = this.b;
-                LinearLayout linearLayout = vyaVar2.H;
-                tya[] tyaVarArr = vyaVar2.n;
-                if (vyaVar2.getAlpha() >= 1.0f && !vyaVar2.i0) {
-                    if (vyaVar2.k0) {
-                        vyaVar2.a(vyaVar2.a0, vyaVar2.b0, vyaVar2.c0, vyaVar2.d0);
-                        return;
-                    }
-                    ArrayList arrayList = new ArrayList();
-                    for (tya tyaVar2 : tyaVarArr) {
-                        if (tyaVar2 != null) {
-                            TL_stars.StarGift starGift4 = tyaVar2.h;
-                            if (starGift4 != null) {
-                                starGift3 = starGift4;
-                            } else {
-                                starGift3 = null;
-                            }
-                            if (starGift3 != null) {
-                                if (starGift4 == null) {
-                                    starGift4 = null;
-                                }
-                                arrayList.add(starGift4);
-                            }
-                        }
-                    }
-                    if (!arrayList.isEmpty() && vyaVar2.f0 != null) {
-                        TextView textView = vyaVar2.L;
-                        vyaVar2.i0 = true;
-                        vyaVar2.k0 = false;
-                        lj5 lj5Var = vyaVar2.U;
-                        if (lj5Var != null) {
-                            lj5Var.f(true);
-                            vyaVar2.U = null;
-                        }
-                        textView.setText("");
-                        vyaVar2.M.setText(ve6.a0(null, null, 2131749714, bc.I0(vyaVar2.getGiftsSuccessChance())));
-                        for (int i = 0; i < tyaVarArr.length; i++) {
-                            tya tyaVar3 = tyaVarArr[i];
-                            if (tyaVar3 != null) {
-                                tyaVar3.setClickable(false);
-                                tya tyaVar4 = tyaVarArr[i];
-                                TL_stars.StarGift starGift5 = tyaVar4.h;
-                                if (starGift5 == null) {
-                                    starGift5 = null;
-                                }
-                                if (starGift5 == null) {
-                                    tyaVar4.animate().alpha(0.0f).start();
-                                }
-                            }
-                        }
-                        int i2 = 0;
-                        while (true) {
-                            if (i2 < tyaVarArr.length) {
-                                tya tyaVar5 = tyaVarArr[i2];
-                                if (tyaVar5 != null) {
-                                    TL_stars.StarGift starGift6 = tyaVar5.h;
-                                    if (starGift6 != null) {
-                                        starGift2 = starGift6;
-                                    } else {
-                                        starGift2 = null;
-                                    }
-                                    if (starGift2 != null) {
-                                        if (starGift6 == null) {
-                                            starGift6 = null;
-                                        }
-                                        textView.setText(starGift6.title + " #" + ve6.E(starGift6.num, ','));
-                                    }
-                                }
-                                i2++;
-                            }
-                        }
-                        vyaVar2.R.animate().alpha(0.0f).start();
-                        linearLayout.animate().alpha(0.0f).start();
-                        vyaVar2.S.animate().alpha(1.0f).start();
-                        vyaVar2.Q.animate().alpha(0.25f).start();
-                        vyaVar2.K.d();
-                        ArrayList arrayList2 = new ArrayList();
-                        for (tya tyaVar6 : tyaVarArr) {
-                            TL_stars.StarGift starGift7 = tyaVar6.h;
-                            if (starGift7 != null) {
-                                starGift = starGift7;
-                            } else {
-                                starGift = null;
-                            }
-                            if (starGift != null) {
-                                if (starGift7 == null) {
-                                    starGift7 = null;
-                                }
-                                arrayList2.add(starGift7);
-                            }
-                        }
-                        vyaVar2.f0.a(arrayList2, new td7(vyaVar2, arrayList2, (byte) 12), new hoa(vyaVar2, (byte) 8));
-                        return;
-                    }
-                    gl.C3(linearLayout);
-                    return;
-                }
-                return;
-            default:
-                tya tyaVar7 = (tya) view;
-                TL_stars.StarGift starGift8 = tyaVar7.h;
-                if (starGift8 == null) {
-                    starGift8 = null;
-                }
-                if (starGift8 != null && !tyaVar7.n) {
-                    tyaVar7.a(null, true);
-                    vyaVar.d(true);
-                    return;
-                }
-                int i3 = 0;
-                while (true) {
-                    tya[] tyaVarArr2 = vyaVar.n;
-                    if (i3 < tyaVarArr2.length && (tyaVar = tyaVarArr2[i3]) != view) {
-                        if (tyaVar != null) {
-                            TL_stars.StarGift starGift9 = tyaVar.h;
-                            if (starGift9 == null) {
-                                starGift9 = null;
-                            }
-                            if (starGift9 != null) {
-                                z = false;
-                            }
-                        }
-                        i3++;
-                    }
-                }
-                vyaVar.g0.a(new yv9(vyaVar, tyaVar7, (byte) 11), Boolean.valueOf(z));
-                return;
+                childAt.measure(i, View.MeasureSpec.makeMeasureSpec(i3, Integer.MIN_VALUE));
+            }
+        }
+        setMeasuredDimension(size2, size);
+        zx0 zx0Var = xzaVar.K2;
+        if (zx0Var != null) {
+            int finalHeight = tzaVar.getFinalHeight();
+            int k1 = xzaVar.k1();
+            if (xzaVar.S2.d(1) && frameLayout.getVisibility() == 0) {
+                i4 = frameLayout.getMeasuredHeight();
+            }
+            zx0Var.H(finalHeight, k1 + i4);
+        }
+    }
+
+    @Override
+    public final void setTranslationY(float f) {
+        super.setTranslationY(f);
+        FrameLayout frameLayout = this.d.E;
+        if (frameLayout != null) {
+            frameLayout.setTranslationY((getTranslationY() - a()) - gl.n);
         }
     }
 }

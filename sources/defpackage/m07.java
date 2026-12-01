@@ -1,26 +1,11 @@
 package defpackage;
 
-import android.media.session.MediaSessionManager;
-import android.text.TextUtils;
-public class m07 extends i07 {
+import android.content.Context;
+import android.media.session.MediaSession;
+import android.os.Bundle;
+public class m07 extends k07 {
     @Override
-    public final w17 c() {
-        MediaSessionManager.RemoteUserInfo currentControllerInfo = this.a.getCurrentControllerInfo();
-        ?? obj = new Object();
-        String packageName = currentControllerInfo.getPackageName();
-        if (packageName != null) {
-            if (!TextUtils.isEmpty(packageName)) {
-                obj.a = new a27(currentControllerInfo.getPackageName(), currentControllerInfo.getPid(), currentControllerInfo.getUid());
-                return obj;
-            }
-            ue6.j("packageName should be nonempty");
-            return null;
-        }
-        s5d.j("package shouldn't be null");
-        return null;
-    }
-
-    @Override
-    public final void e(w17 w17Var) {
+    public MediaSession a(Context context, String str, Bundle bundle) {
+        return jl1.f(context, str, bundle);
     }
 }

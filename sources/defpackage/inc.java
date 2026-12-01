@@ -1,15 +1,11 @@
 package defpackage;
 
-import org.telegram.ui.ActionBar.e;
-public final class inc {
-    public final e a;
-    public boolean b;
-    public boolean c;
+import android.view.ViewGroup;
+public final class inc extends ViewGroup.LayoutParams {
+    public boolean a;
+    public int b;
+    public float c;
     public boolean d;
-    public boolean e;
-    public float f;
-
-    public inc(e eVar) {
-        this.a = eVar;
-    }
+    public int e;
+    public int f;
 }

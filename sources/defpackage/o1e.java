@@ -1,45 +1,83 @@
 package defpackage;
-public final class o1e extends v1e {
-    public final transient int c;
-    public final transient int d;
-    public final v1e e;
 
-    public o1e(v1e v1eVar, int i, int i2) {
-        this.e = v1eVar;
-        this.c = i;
-        this.d = i2;
+import java.util.ListIterator;
+public final class o1e extends afc implements ListIterator {
+    public final int b;
+    public int c;
+    public final w1e d;
+
+    public o1e(w1e w1eVar, int i) {
+        super((byte) 11);
+        int size = w1eVar.size();
+        if (i >= 0 && i <= size) {
+            this.b = size;
+            this.c = i;
+            this.d = w1eVar;
+            return;
+        }
+        dt3.g(wbf.c(i, size, "index"));
+        throw null;
+    }
+
+    public final Object a(int i) {
+        return this.d.get(i);
     }
 
     @Override
-    public final Object get(int i) {
-        vbf.a(i, this.d);
-        return this.e.get(i + this.c);
+    public final void add(Object obj) {
+        throw new UnsupportedOperationException();
     }
 
     @Override
-    public final int i() {
-        return this.e.j() + this.c + this.d;
+    public final boolean hasNext() {
+        if (this.c < this.b) {
+            return true;
+        }
+        return false;
     }
 
     @Override
-    public final int j() {
-        return this.e.j() + this.c;
+    public final boolean hasPrevious() {
+        if (this.c > 0) {
+            return true;
+        }
+        return false;
     }
 
     @Override
-    public final Object[] l() {
-        return this.e.l();
+    public final Object next() {
+        if (hasNext()) {
+            int i = this.c;
+            this.c = i + 1;
+            return a(i);
+        }
+        a95.m();
+        return null;
     }
 
     @Override
-    public final v1e subList(int i, int i2) {
-        vbf.b(i, i2, this.d);
-        int i3 = this.c;
-        return this.e.subList(i + i3, i2 + i3);
+    public final int nextIndex() {
+        return this.c;
     }
 
     @Override
-    public final int size() {
-        return this.d;
+    public final Object previous() {
+        if (hasPrevious()) {
+            int i = this.c - 1;
+            this.c = i;
+            return a(i);
+        }
+        a95.m();
+        return null;
+    }
+
+    @Override
+    public final int previousIndex() {
+        return this.c - 1;
+    }
+
+    @Override
+    public final void set(Object obj) {
+        throw new UnsupportedOperationException();
     }
 }

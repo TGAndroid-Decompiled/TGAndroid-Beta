@@ -12,7 +12,7 @@ public final class nj3 extends uh3 {
 
     @Override
     public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        if (!yk3.r2(this.P0).C() && super.dispatchTouchEvent(motionEvent)) {
+        if (!yk3.s2(this.P0).C() && super.dispatchTouchEvent(motionEvent)) {
             return true;
         }
         return false;

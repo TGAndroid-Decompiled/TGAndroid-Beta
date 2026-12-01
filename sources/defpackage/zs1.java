@@ -8,8 +8,8 @@ public final class zs1 extends UndoView {
     public final byte k0 = 1;
     public final Object l0;
 
-    public zs1(ov1 ov1Var, Activity activity, ov1 ov1Var2, ysb ysbVar) {
-        super(activity, ov1Var2, true, ysbVar);
+    public zs1(ov1 ov1Var, Activity activity, ov1 ov1Var2, atb atbVar) {
+        super(activity, ov1Var2, true, atbVar);
         this.l0 = ov1Var;
     }
 
@@ -17,7 +17,7 @@ public final class zs1 extends UndoView {
     public final void b(CharacterStyle characterStyle) {
         switch (this.k0) {
             case 0:
-                ((ov1) this.l0).l6(characterStyle, false, null, null);
+                ((ov1) this.l0).m6(characterStyle, false, null, null);
                 return;
             default:
                 return;
@@ -29,7 +29,7 @@ public final class zs1 extends UndoView {
         switch (this.k0) {
             case 1:
                 super.invalidate();
-                ((fa5) this.l0).invalidate();
+                ((ea5) this.l0).invalidate();
                 return;
             default:
                 super.invalidate();
@@ -58,8 +58,8 @@ public final class zs1 extends UndoView {
         }
     }
 
-    public zs1(fa5 fa5Var, LaunchActivity launchActivity) {
+    public zs1(ea5 ea5Var, LaunchActivity launchActivity) {
         super(launchActivity);
-        this.l0 = fa5Var;
+        this.l0 = ea5Var;
     }
 }

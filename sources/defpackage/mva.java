@@ -13,7 +13,7 @@ public final class mva implements vf3 {
     }
 
     @Override
-    public final void a(tpb tpbVar, tpb tpbVar2, int i) {
+    public final void a(vpb vpbVar, vpb vpbVar2, int i) {
         vf3 vf3Var;
         LinkedList linkedList = this.c;
         Iterator it = linkedList.iterator();
@@ -28,7 +28,7 @@ public final class mva implements vf3 {
                 break;
             }
         }
-        vf3Var.a(tpbVar, tpbVar2, i);
+        vf3Var.a(vpbVar, vpbVar2, i);
     }
 
     @Override

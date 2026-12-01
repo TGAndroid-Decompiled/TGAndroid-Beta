@@ -1,5 +1,10 @@
 package defpackage;
 
-import java.util.RandomAccess;
-public final class hlf extends m3 implements RandomAccess {
+import java.util.logging.Logger;
+public abstract class hlf {
+    public static final int a = 0;
+
+    static {
+        Logger.getLogger(hlf.class.getName());
+    }
 }

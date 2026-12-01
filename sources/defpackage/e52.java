@@ -33,19 +33,19 @@ public final class e52 implements Runnable {
                 gl.d3(new e52(p52Var, (byte) 7));
                 return;
             case 5:
-                cg6 cg6Var = p52Var.f0;
+                bg6 bg6Var = p52Var.f0;
                 p52Var.r0();
                 if (p52Var.C0) {
                     p52Var.C0 = false;
                     return;
                 }
-                n35 n35Var = p52Var.V;
-                if (n35Var != null && (location = p52Var.A0) != null) {
-                    location.setLatitude(((bn5) n35Var.d().b).a);
-                    p52Var.A0.setLongitude(((bn5) p52Var.V.d().b).b);
+                m35 m35Var = p52Var.V;
+                if (m35Var != null && (location = p52Var.A0) != null) {
+                    location.setLatitude(((an5) m35Var.d().b).a);
+                    p52Var.A0.setLongitude(((an5) p52Var.V.d().b).b);
                 }
-                cg6Var.L(p52Var.A0);
-                cg6Var.H();
+                bg6Var.L(p52Var.A0);
+                bg6Var.H();
                 return;
             case 6:
                 View view = p52Var.d0;

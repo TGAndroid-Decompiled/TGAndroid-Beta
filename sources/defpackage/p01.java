@@ -205,11 +205,11 @@ public final class p01 {
                             this.d.setTextureSize(integer, integer2);
                             if (r11.a) {
                                 StringBuilder sb = new StringBuilder("[BroadcastHwVideo] ");
-                                sw6.v(sb, this.a, ": ", c2, " ");
+                                rw6.v(sb, this.a, ": ", c2, " ");
                                 sb.append(integer);
                                 sb.append("x");
                                 sb.append(integer2);
-                                ae4.b(sb.toString());
+                                zd4.b(sb.toString());
                             }
                             this.d.setFrameRotation(m01Var.b);
                             arrayDeque.clear();
@@ -218,7 +218,7 @@ public final class p01 {
                             this.p = this.n.getSampleTime();
                             this.m = j2;
                         } else {
-                            qmb.g(m00.i("no hardware decoder for ", string2));
+                            rmb.g(m00.i("no hardware decoder for ", string2));
                             return;
                         }
                     }

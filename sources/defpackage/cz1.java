@@ -12,13 +12,13 @@ public final class cz1 implements gj, ed {
     public final Object f;
     public final Object h;
 
-    public cz1(fz1 fz1Var, View view, Object obj, String str, Object obj2, sr6 sr6Var, boolean z) {
+    public cz1(fz1 fz1Var, View view, Object obj, String str, Object obj2, rr6 rr6Var, boolean z) {
         this.c = fz1Var;
         this.d = view;
         this.e = obj;
         this.a = str;
         this.f = obj2;
-        this.h = sr6Var;
+        this.h = rr6Var;
         this.b = z;
     }
 
@@ -34,13 +34,13 @@ public final class cz1 implements gj, ed {
         if (eh2Var.e1 == 1) {
             i2 = 0;
         }
-        eh2Var.w0(j, tLObject, tL_chatAdminRights, tL_chatBannedRights, this.a, this.b, i2, false);
+        eh2Var.x0(j, tLObject, tL_chatAdminRights, tL_chatBannedRights, this.a, this.b, i2, false);
     }
 
     @Override
     public final void y(int i, int i2, boolean z) {
         boolean z2 = this.b;
-        ((fz1) this.c).B((View) this.d, this.e, this.a, this.f, z, i, i2, (sr6) this.h, z2);
+        ((fz1) this.c).B((View) this.d, this.e, this.a, this.f, z, i, i2, (rr6) this.h, z2);
     }
 
     public cz1(eh2 eh2Var, TLRPC.User user, TLObject tLObject, TLRPC.TL_chatAdminRights tL_chatAdminRights, TLRPC.TL_chatBannedRights tL_chatBannedRights, String str, boolean z) {

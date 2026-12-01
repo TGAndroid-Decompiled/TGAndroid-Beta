@@ -1,48 +1,43 @@
 package defpackage;
-public final class eod extends lkd {
-    public static final eod r = new eod(0, new Object[0]);
-    public final transient Object[] h;
-    public final transient int n;
 
-    public eod(int i, Object[] objArr) {
-        super((byte) 0);
-        this.h = objArr;
-        this.n = i;
+import java.io.ByteArrayOutputStream;
+import java.util.zip.CRC32;
+public abstract class eod {
+    public static final byte[] a = {-119, 80, 78, 71, 13, 10, 26, 10};
+
+    public static long a(int i, byte[] bArr) {
+        return ((bArr[i] & 255) << 24) | ((bArr[i + 1] & 255) << 16) | ((bArr[i + 2] & 255) << 8) | (bArr[i + 3] & 255);
     }
 
-    @Override
-    public final Object get(int i) {
-        zcf.a(i, this.n);
-        Object obj = this.h[i];
-        obj.getClass();
-        return obj;
+    public static void b(long j, byte[] bArr, int i) {
+        bArr[i] = (byte) (j >>> 24);
+        bArr[i + 1] = (byte) (j >>> 16);
+        bArr[i + 2] = (byte) (j >>> 8);
+        bArr[i + 3] = (byte) j;
     }
 
-    @Override
-    public final int h(Object[] objArr) {
-        Object[] objArr2 = this.h;
-        int i = this.n;
-        System.arraycopy(objArr2, 0, objArr, 0, i);
-        return i;
+    public static boolean c(int i, String str, byte[] bArr) {
+        for (int i2 = 0; i2 < 4; i2++) {
+            if (bArr[i + i2] != str.charAt(i2)) {
+                return false;
+            }
+        }
+        return true;
     }
 
-    @Override
-    public final int i() {
-        return this.n;
-    }
-
-    @Override
-    public final int j() {
-        return 0;
-    }
-
-    @Override
-    public final Object[] k() {
-        return this.h;
-    }
-
-    @Override
-    public final int size() {
-        return this.n;
+    public static void d(ByteArrayOutputStream byteArrayOutputStream, String str, byte[] bArr, CRC32 crc32) {
+        byte[] bArr2 = new byte[8];
+        b(bArr.length, bArr2, 0);
+        for (int i = 0; i < 4; i++) {
+            bArr2[i + 4] = (byte) str.charAt(i);
+        }
+        byteArrayOutputStream.write(bArr2, 0, 8);
+        byteArrayOutputStream.write(bArr, 0, bArr.length);
+        crc32.reset();
+        crc32.update(bArr2, 4, 4);
+        crc32.update(bArr, 0, bArr.length);
+        byte[] bArr3 = new byte[4];
+        b(crc32.getValue(), bArr3, 0);
+        byteArrayOutputStream.write(bArr3, 0, 4);
     }
 }

@@ -1,29 +1,49 @@
 package defpackage;
+
+import java.util.ArrayList;
 public final class jg6 implements Runnable {
     public final byte a;
-    public final pg6 b;
-    public final Integer c;
+    public final og6 b;
+    public final ng6 c;
 
-    public jg6(pg6 pg6Var, Integer num, byte b) {
+    public jg6(og6 og6Var, ng6 ng6Var, byte b) {
         this.a = b;
-        this.b = pg6Var;
-        this.c = num;
+        this.b = og6Var;
+        this.c = ng6Var;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        Integer num = this.c;
-        pg6 pg6Var = this.b;
+        ng6 ng6Var = this.c;
+        og6 og6Var = this.b;
         switch (b) {
             case 0:
-                if (!pg6Var.b.isEmpty()) {
-                    gl.d3(new jg6(pg6Var, num, (byte) 1));
-                    return;
+                ArrayList arrayList = og6Var.J;
+                arrayList.remove(ng6Var);
+                og6Var.K.l(ng6Var.a);
+                if (arrayList.isEmpty()) {
+                    og6.s();
                 }
+                or7.e().k(284, new Object[0]);
+                return;
+            case 1:
+                ArrayList arrayList2 = og6Var.J;
+                arrayList2.remove(ng6Var);
+                og6Var.K.l(ng6Var.a);
+                if (arrayList2.isEmpty()) {
+                    og6.s();
+                }
+                or7.e().k(284, new Object[0]);
                 return;
             default:
-                pg6Var.getNotificationCenter().k(77, num);
+                ArrayList arrayList3 = og6Var.J;
+                arrayList3.remove(ng6Var);
+                og6Var.K.l(ng6Var.a);
+                if (arrayList3.isEmpty()) {
+                    og6.s();
+                }
+                or7.e().k(284, new Object[0]);
                 return;
         }
     }

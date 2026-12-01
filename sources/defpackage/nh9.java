@@ -6,31 +6,31 @@ import android.text.TextUtils;
 import android.view.View;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stars;
-public final class nh9 extends edc {
+public final class nh9 extends gdc {
     public static final int b = 0;
 
     static {
-        edc.h(new edc());
+        gdc.h(new gdc());
     }
 
     @Override
-    public final void b(View view, fdc fdcVar, boolean z, oec oecVar, tec tecVar) {
+    public final void b(View view, hdc hdcVar, boolean z, qec qecVar, vec vecVar) {
         mh9 mh9Var;
         oh9 oh9Var = (oh9) view;
-        TL_stars.StarGift starGift = (TL_stars.StarGift) fdcVar.H;
-        String str = (String) fdcVar.m;
-        boolean z2 = fdcVar.e;
-        u69 u69Var = oh9Var.c;
+        TL_stars.StarGift starGift = (TL_stars.StarGift) hdcVar.H;
+        String str = (String) hdcVar.m;
+        boolean z2 = hdcVar.e;
+        w69 w69Var = oh9Var.c;
         TLRPC.Document document = starGift.getDocument();
         if (document != null && ((mh9Var = oh9Var.b0) == null || oh9Var.a0 != document.id)) {
             oh9Var.a0 = document.id;
             if (mh9Var != null) {
-                mh9Var.o(u69Var);
+                mh9Var.o(w69Var);
             }
             oh9Var.b0 = new vl(3, oh9Var.W, document);
         }
-        if (oh9Var.b0 != null && u69Var.isAttachedToWindow()) {
-            oh9Var.b0.b(u69Var);
+        if (oh9Var.b0 != null && w69Var.isAttachedToWindow()) {
+            oh9Var.b0.b(w69Var);
         }
         CharSequence charSequence = starGift.title;
         if (charSequence == null) {
@@ -44,8 +44,8 @@ public final class nh9 extends edc {
             SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder(charSequence);
             spannableStringBuilder2.append((CharSequence) "  ");
             int length = spannableStringBuilder2.length();
-            spannableStringBuilder2.append((CharSequence) ve6.E(starGift.availability_resale, ','));
-            spannableStringBuilder2.setSpan(new cdc(gl.o()), length, spannableStringBuilder2.length(), 33);
+            spannableStringBuilder2.append((CharSequence) ue6.E(starGift.availability_resale, ','));
+            spannableStringBuilder2.setSpan(new edc(gl.o()), length, spannableStringBuilder2.length(), 33);
             spannableStringBuilder = spannableStringBuilder2;
         }
         oh9Var.j(spannableStringBuilder, 0, oh9Var.b0);
@@ -53,7 +53,7 @@ public final class nh9 extends edc {
     }
 
     @Override
-    public final View d(Context context, tb9 tb9Var, int i, ysb ysbVar) {
-        return new oh9(i, ysbVar, context);
+    public final View d(Context context, ub9 ub9Var, int i, atb atbVar) {
+        return new oh9(i, atbVar, context);
     }
 }

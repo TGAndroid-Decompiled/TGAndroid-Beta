@@ -8,9 +8,9 @@ public final class i73 {
     public final int f;
     public final int g;
     public final int h;
-    public final kq4 i;
+    public final jq4 i;
 
-    public i73(int i, int i2, int[] iArr, int i3, int i4, int i5, int i6, int i7, kq4 kq4Var) {
+    public i73(int i, int i2, int[] iArr, int i3, int i4, int i5, int i6, int i7, jq4 jq4Var) {
         this.b = i;
         this.a = iArr;
         this.c = i2;
@@ -19,6 +19,6 @@ public final class i73 {
         this.g = i5;
         this.h = i6;
         this.d = i7;
-        this.i = kq4Var;
+        this.i = jq4Var;
     }
 }

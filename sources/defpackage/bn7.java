@@ -11,7 +11,7 @@ public final class bn7 {
             if (i == i2) {
                 int[] iArr = this.a;
                 int[] iArr2 = bn7Var.a;
-                ju5 a = x2f.a(0, i2);
+                iu5 a = y2f.a(0, i2);
                 int i3 = a.a;
                 int i4 = a.b;
                 if (i3 <= i4) {

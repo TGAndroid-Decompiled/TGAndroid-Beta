@@ -1,17 +1,61 @@
 package defpackage;
 
+import android.os.Bundle;
 import android.text.Editable;
-public final class uy3 extends Editable.Factory {
-    public static final Object a = new Object();
-    public static volatile uy3 b;
-    public static Class c;
+import android.view.inputmethod.EditorInfo;
+import android.view.inputmethod.InputConnection;
+import android.view.inputmethod.InputConnectionWrapper;
+import android.widget.EditText;
+public final class uy3 extends InputConnectionWrapper {
+    public final EditText a;
+    public final pi5 b;
+
+    public uy3(EditText editText, InputConnection inputConnection, EditorInfo editorInfo) {
+        super(inputConnection, false);
+        int i;
+        pi5 pi5Var = new pi5((byte) 19);
+        this.a = editText;
+        this.b = pi5Var;
+        if (py3.j != null) {
+            py3 a = py3.a();
+            if (a.b() != 1 || editorInfo == null) {
+                return;
+            }
+            if (editorInfo.extras == null) {
+                editorInfo.extras = new Bundle();
+            }
+            sj sjVar = a.e;
+            sjVar.getClass();
+            Bundle bundle = editorInfo.extras;
+            kj7 kj7Var = (kj7) ((sda) sjVar.c).a;
+            int a2 = kj7Var.a(4);
+            if (a2 != 0) {
+                i = kj7Var.b.getInt(a2 + kj7Var.a);
+            } else {
+                i = 0;
+            }
+            bundle.putInt("android.support.text.emoji.emojiCompat_metadataVersion", i);
+            editorInfo.extras.putBoolean("android.support.text.emoji.emojiCompat_replaceAll", false);
+        }
+    }
 
     @Override
-    public final Editable newEditable(CharSequence charSequence) {
-        Class cls = c;
-        if (cls != null) {
-            return new ita(cls, charSequence);
+    public final boolean deleteSurroundingText(int i, int i2) {
+        Editable editableText = this.a.getEditableText();
+        this.b.getClass();
+        if (!ni2.v(this, editableText, i, i2, false) && !super.deleteSurroundingText(i, i2)) {
+            return false;
         }
-        return super.newEditable(charSequence);
+        return true;
+    }
+
+    @Override
+    public final boolean deleteSurroundingTextInCodePoints(int i, int i2) {
+        Editable editableText = this.a.getEditableText();
+        this.b.getClass();
+        if (ni2.v(this, editableText, i, i2, true) || super.deleteSurroundingTextInCodePoints(i, i2)) {
+            return true;
+        }
+        return false;
     }
 }

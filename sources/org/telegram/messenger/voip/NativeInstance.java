@@ -97,7 +97,7 @@ public class NativeInstance {
             StringBuilder sb = new StringBuilder("create new tgvoip instance, version ");
             str4 = str;
             sb.append(str4);
-            ae4.b(sb.toString());
+            zd4.b(sb.toString());
         } else {
             str4 = str;
         }
@@ -116,7 +116,7 @@ public class NativeInstance {
         nativeInstance.audioLevelsCallback = audioLevelsCallback;
         nativeInstance.unknownParticipantsCallback = videoSourcesCallback;
         nativeInstance.isGroup = true;
-        nativeInstance.nativePtr = makeGroupNativeInstance(nativeInstance, str, vja.U, j, z, z2, z3, i, z4, groupSettings.weightsPath, groupSettings.fixedPacketLossPercent, groupSettings.receiveEnabled);
+        nativeInstance.nativePtr = makeGroupNativeInstance(nativeInstance, str, wja.U, j, z, z2, z3, i, z4, groupSettings.weightsPath, groupSettings.fixedPacketLossPercent, groupSettings.receiveEnabled);
         return nativeInstance;
     }
 
@@ -155,7 +155,7 @@ public class NativeInstance {
         if (this.isGroup && iArr != null && iArr.length == 0) {
             return;
         }
-        gl.d3(new s17(this, iArr, fArr, zArr, (byte) 12));
+        gl.d3(new r17(this, iArr, fArr, zArr, (byte) 12));
     }
 
     private void onBroadcastStateChanged(boolean z, boolean z2) {
@@ -167,15 +167,15 @@ public class NativeInstance {
 
     private void onEmitJoinPayload(String str, int i) {
         try {
-            gl.d3(new k95(this, i, str, (byte) 15));
+            gl.d3(new j95(this, i, str, (byte) 16));
         } catch (Exception e) {
-            ae4.g(e, true);
+            zd4.g(e, true);
         }
     }
 
     private void onNetworkStateUpdated(boolean z, boolean z2) {
         if (this.onStateUpdatedListener != null) {
-            gl.d3(new v04(this, z, z2, (byte) 1));
+            gl.d3(new u04(this, z, z2, (byte) 1));
         }
     }
 
@@ -183,7 +183,7 @@ public class NativeInstance {
         if (this.unknownParticipantsCallback == null) {
             return;
         }
-        gl.d3(new gt6(this, j, iArr, (byte) 21));
+        gl.d3(new ft6(this, j, iArr, (byte) 21));
     }
 
     public static void onRecordedSamples(byte[] bArr, int i, int i2) {
@@ -264,14 +264,14 @@ public class NativeInstance {
     public static native void switchCameraCapturer(long j, boolean z);
 
     private static synchronized void updateRecordedSamplesCallback() {
-        i27 i27Var;
+        h27 h27Var;
         synchronized (NativeInstance.class) {
             if (!ownAudioCapture && !ownAudioLevelMeter) {
-                i27Var = null;
+                h27Var = null;
             } else {
-                i27Var = new i27((byte) 28);
+                h27Var = new h27((byte) 28);
             }
-            CallAudioDevice.setOnRecordedSamples(i27Var);
+            CallAudioDevice.setOnRecordedSamples(h27Var);
         }
     }
 
@@ -401,7 +401,7 @@ public class NativeInstance {
         try {
             this.stopBarrier.await();
         } catch (Exception e) {
-            ae4.g(e, true);
+            zd4.g(e, true);
         }
         return this.finalState;
     }

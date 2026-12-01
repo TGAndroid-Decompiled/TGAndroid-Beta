@@ -62,7 +62,7 @@ public abstract class gb {
             while (true) {
                 view2 = null;
                 if (view != null) {
-                    if (view.getParent() instanceof ls3) {
+                    if (view.getParent() instanceof ks3) {
                         view2 = view;
                         break;
                     } else if (!(view.getParent() instanceof View)) {

@@ -1,7 +1,7 @@
 package defpackage;
 
 import org.telegram.tgnet.TLRPC;
-public final class lg3 extends qbb {
+public final class lg3 extends sbb {
     public final tg3 S;
 
     public lg3(tg3 tg3Var) {

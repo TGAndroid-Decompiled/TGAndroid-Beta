@@ -17,7 +17,7 @@ import java.util.HashSet;
 import org.telegram.messenger.MediaController;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.Components.RadialProgress2;
-public final class sj9 extends tj9 implements vsb, drb, dk9, jr7, rr3 {
+public final class sj9 extends uj9 implements xsb, frb, ek9, kr7, qr3 {
     public final int E;
     public int F;
     public final int G;
@@ -29,22 +29,22 @@ public final class sj9 extends tj9 implements vsb, drb, dk9, jr7, rr3 {
     public StaticLayout M;
     public StaticLayout N;
     public String O;
-    public bn9 P;
-    public a87 Q;
+    public cn9 P;
+    public z77 Q;
     public TLRPC.Document R;
     public byte S;
     public boolean T;
     public boolean U;
-    public final ck9 V;
+    public final dk9 V;
     public boolean W;
     public final int n;
-    public final ysb r;
+    public final atb r;
     public final Paint s;
     public final TextPaint w;
     public final RadialProgress2 x;
-    public final l3a y;
+    public final m3a y;
 
-    public sj9(int i, ysb ysbVar, Context context) {
+    public sj9(int i, atb atbVar, Context context) {
         super(context);
         this.s = new Paint(1);
         this.w = new TextPaint(1);
@@ -54,33 +54,33 @@ public final class sj9 extends tj9 implements vsb, drb, dk9, jr7, rr3 {
         int M2 = gl.M(44.0f);
         this.H = M2;
         this.n = i;
-        this.r = ysbVar;
+        this.r = atbVar;
         setWillNotDraw(false);
-        this.E = tr3.q(i).k();
-        RadialProgress2 radialProgress2 = new RadialProgress2(this, ysbVar);
+        this.E = sr3.q(i).k();
+        RadialProgress2 radialProgress2 = new RadialProgress2(this, atbVar);
         this.x = radialProgress2;
         radialProgress2.setCircleRadius(gl.M(24.0f));
         int i2 = this.F;
         radialProgress2.p(i2, M, i2 + M2, M2 + M);
-        l3a l3aVar = new l3a(this);
-        this.y = l3aVar;
-        l3aVar.h = new ic9(this, (byte) 2);
+        m3a m3aVar = new m3a(this);
+        this.y = m3aVar;
+        m3aVar.h = new jc9(this, (byte) 2);
         setMinimumHeight(gl.M(66.0f));
-        ck9 ck9Var = new ck9(context, ysbVar, new ac9(this, (byte) 3));
-        this.V = ck9Var;
-        addView(ck9Var.a, uxe.e(-2, -2, 51));
+        dk9 dk9Var = new dk9(context, atbVar, new bc9(this, (byte) 3));
+        this.V = dk9Var;
+        addView(dk9Var.a, vxe.e(-2, -2, 51));
         updateColors();
     }
 
     private TLRPC.Document getDisplayDocument() {
-        u37 u37Var;
+        t37 t37Var;
         xk0 xk0Var = this.a;
-        if (xk0Var != null && (u37Var = xk0Var.g) != null) {
-            TLRPC.Document document = u37Var.h;
+        if (xk0Var != null && (t37Var = xk0Var.g) != null) {
+            TLRPC.Document document = t37Var.h;
             if (document != null) {
                 return document;
             }
-            return u37Var.i;
+            return t37Var.i;
         }
         return null;
     }
@@ -107,7 +107,7 @@ public final class sj9 extends tj9 implements vsb, drb, dk9, jr7, rr3 {
     }
 
     @Override
-    public final void N(String str) {
+    public final void O(String str) {
         this.x.o(true, 1.0f);
         o(true);
     }
@@ -119,7 +119,7 @@ public final class sj9 extends tj9 implements vsb, drb, dk9, jr7, rr3 {
 
     @Override
     public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(ctb.lg));
+        hashSet.add(Integer.valueOf(etb.lg));
     }
 
     @Override
@@ -129,15 +129,15 @@ public final class sj9 extends tj9 implements vsb, drb, dk9, jr7, rr3 {
 
     @Override
     public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        a87 a87Var;
-        a87 a87Var2 = this.Q;
-        if (a87Var2 != null && i2 == this.n) {
-            if (i != nr7.h2 && i != nr7.f2 && i != nr7.g2) {
-                if (i == nr7.e2 && a87Var2.e1() == ((Integer) objArr[0]).intValue() && (a87Var = MediaController.z().v0) != null) {
-                    a87 a87Var3 = this.Q;
-                    a87Var3.b0 = a87Var.b0;
-                    a87Var3.i0 = a87Var.i0;
-                    a87Var3.j0 = a87Var.j0;
+        z77 z77Var;
+        z77 z77Var2 = this.Q;
+        if (z77Var2 != null && i2 == this.n) {
+            if (i != or7.h2 && i != or7.f2 && i != or7.g2) {
+                if (i == or7.e2 && z77Var2.e1() == ((Integer) objArr[0]).intValue() && (z77Var = MediaController.z().v0) != null) {
+                    z77 z77Var3 = this.Q;
+                    z77Var3.b0 = z77Var.b0;
+                    z77Var3.i0 = z77Var.i0;
+                    z77Var3.j0 = z77Var.j0;
                     p();
                     return;
                 }
@@ -182,7 +182,7 @@ public final class sj9 extends tj9 implements vsb, drb, dk9, jr7, rr3 {
     }
 
     @Override
-    public wk9 getCaptionEditText() {
+    public xk9 getCaptionEditText() {
         return this.V.a;
     }
 
@@ -210,14 +210,14 @@ public final class sj9 extends tj9 implements vsb, drb, dk9, jr7, rr3 {
         }
     }
 
-    public final void i(xk0 xk0Var, bn9 bn9Var) {
-        u37 u37Var;
+    public final void i(xk0 xk0Var, cn9 cn9Var) {
+        t37 t37Var;
         this.a = xk0Var;
-        this.P = bn9Var;
+        this.P = cn9Var;
         if (xk0Var != null && xk0Var.g == null) {
-            xk0Var.g = new u37();
+            xk0Var.g = new t37();
         }
-        this.I = ve6.a0;
+        this.I = ue6.a0;
         c(xk0Var);
         this.V.b();
         TLRPC.Document displayDocument = getDisplayDocument();
@@ -236,7 +236,7 @@ public final class sj9 extends tj9 implements vsb, drb, dk9, jr7, rr3 {
             tL_message.from_id = tL_peerUser;
             TLRPC.Peer peer = tL_message.peer_id;
             int i = this.n;
-            long e = bgc.h(i).e();
+            long e = dgc.h(i).e();
             peer.user_id = e;
             tL_peerUser.user_id = e;
             tL_message.date = (int) (System.currentTimeMillis() / 1000);
@@ -247,10 +247,10 @@ public final class sj9 extends tj9 implements vsb, drb, dk9, jr7, rr3 {
             tL_messageMediaDocument.document = displayDocument;
             tL_message.flags |= 768;
             xk0 xk0Var2 = this.a;
-            if (xk0Var2 != null && (u37Var = xk0Var2.g) != null && !TextUtils.isEmpty(u37Var.e)) {
+            if (xk0Var2 != null && (t37Var = xk0Var2.g) != null && !TextUtils.isEmpty(t37Var.e)) {
                 tL_message.attachPath = this.a.g.e;
             }
-            this.Q = new a87(i, tL_message, false, true);
+            this.Q = new z77(i, tL_message, false, true);
         }
         n();
         if (this.U) {
@@ -261,9 +261,9 @@ public final class sj9 extends tj9 implements vsb, drb, dk9, jr7, rr3 {
     }
 
     public final boolean j() {
-        u37 u37Var;
+        t37 t37Var;
         xk0 xk0Var = this.a;
-        if (xk0Var != null && (u37Var = xk0Var.g) != null && u37Var.b()) {
+        if (xk0Var != null && (t37Var = xk0Var.g) != null && t37Var.b()) {
             return true;
         }
         return false;
@@ -275,9 +275,9 @@ public final class sj9 extends tj9 implements vsb, drb, dk9, jr7, rr3 {
     }
 
     public final boolean m() {
-        u37 u37Var;
+        t37 t37Var;
         xk0 xk0Var = this.a;
-        if (xk0Var != null && (u37Var = xk0Var.g) != null && u37Var.a()) {
+        if (xk0Var != null && (t37Var = xk0Var.g) != null && t37Var.a()) {
             return true;
         }
         return false;
@@ -303,17 +303,17 @@ public final class sj9 extends tj9 implements vsb, drb, dk9, jr7, rr3 {
             i2 = 0;
         }
         this.L = Math.max(0, ((i - this.J) - gl.M(16.0f)) - i2);
-        a87 a87Var = this.Q;
-        if (a87Var != null) {
-            str = a87Var.w1(false);
+        z77 z77Var = this.Q;
+        if (z77Var != null) {
+            str = z77Var.w1(false);
         } else if (g() != null) {
             str = g().performer;
         } else {
             str = null;
         }
-        a87 a87Var2 = this.Q;
-        if (a87Var2 != null) {
-            str2 = a87Var2.y1(false);
+        z77 z77Var2 = this.Q;
+        if (z77Var2 != null) {
+            str2 = z77Var2.y1(false);
         } else if (g() != null) {
             str2 = g().title;
         } else {
@@ -326,14 +326,14 @@ public final class sj9 extends tj9 implements vsb, drb, dk9, jr7, rr3 {
             this.K = ((i3 - gl.M(30.0f)) / 2) + i4;
         } else {
             if (!TextUtils.isEmpty(str2) && !TextUtils.isEmpty(str)) {
-                spannableStringBuilder = new SpannableStringBuilder(of4.q(str, " - ", str2));
+                spannableStringBuilder = new SpannableStringBuilder(nf4.q(str, " - ", str2));
             } else if (!TextUtils.isEmpty(str2)) {
                 spannableStringBuilder = new SpannableStringBuilder(str2);
             } else {
                 spannableStringBuilder = new SpannableStringBuilder(str);
             }
             if (!TextUtils.isEmpty(str)) {
-                spannableStringBuilder.setSpan(new cdc(gl.o()), 0, str.length(), 18);
+                spannableStringBuilder.setSpan(new edc(gl.o()), 0, str.length(), 18);
             }
             TextPaint textPaint = this.w;
             textPaint.setTextSize(gl.M(16.0f));
@@ -348,20 +348,20 @@ public final class sj9 extends tj9 implements vsb, drb, dk9, jr7, rr3 {
         boolean z2;
         File L;
         boolean z3;
-        u37 u37Var;
-        int i = ctb.Ze;
-        int i2 = ctb.af;
-        int i3 = ctb.ld;
-        int i4 = ctb.md;
+        t37 t37Var;
+        int i = etb.Ze;
+        int i2 = etb.af;
+        int i3 = etb.ld;
+        int i4 = etb.md;
         RadialProgress2 radialProgress2 = this.x;
         radialProgress2.g(i, i2, i3, i4);
-        radialProgress2.d = ctb.v0(ctb.se, this.r);
+        radialProgress2.d = etb.v0(etb.se, this.r);
         byte b = 1;
         this.W = true;
         boolean m = m();
         int i5 = this.n;
         if (m) {
-            tr3.q(i5).v(this);
+            sr3.q(i5).v(this);
             radialProgress2.o(z, this.a.g.f);
             radialProgress2.setIcon(3, false, z);
             p();
@@ -372,9 +372,9 @@ public final class sj9 extends tj9 implements vsb, drb, dk9, jr7, rr3 {
         } else {
             document = null;
         }
-        String s = vd4.s(null, document);
+        String s = ud4.s(null, document);
         xk0 xk0Var = this.a;
-        if (xk0Var != null && (u37Var = xk0Var.g) != null && !TextUtils.isEmpty(u37Var.e) && new File(this.a.g.e).exists()) {
+        if (xk0Var != null && (t37Var = xk0Var.g) != null && !TextUtils.isEmpty(t37Var.e) && new File(this.a.g.e).exists()) {
             z2 = true;
         } else {
             z2 = false;
@@ -382,8 +382,8 @@ public final class sj9 extends tj9 implements vsb, drb, dk9, jr7, rr3 {
         if (document == null) {
             L = null;
         } else {
-            vd4.H(i5);
-            L = vd4.L(document, null, true, true);
+            ud4.H(i5);
+            L = ud4.L(document, null, true, true);
         }
         if (!z2 && (L == null || !L.exists())) {
             z3 = false;
@@ -395,15 +395,15 @@ public final class sj9 extends tj9 implements vsb, drb, dk9, jr7, rr3 {
             return;
         }
         if (z3) {
-            tr3.q(i5).v(this);
+            sr3.q(i5).v(this);
             if (!MediaController.z().H(this.Q) || MediaController.z().G()) {
                 b = 0;
             }
             this.S = b;
             radialProgress2.setIcon(getIconForCurrentState(), false, z);
         } else {
-            tr3.q(i5).a(s, null, this);
-            boolean U = vd4.H(i5).U(s);
+            sr3.q(i5).a(s, null, this);
+            boolean U = ud4.H(i5).U(s);
             float f = 0.0f;
             if (!U) {
                 this.S = (byte) 2;
@@ -411,7 +411,7 @@ public final class sj9 extends tj9 implements vsb, drb, dk9, jr7, rr3 {
                 radialProgress2.setIcon(getIconForCurrentState(), false, z);
             } else {
                 this.S = (byte) 3;
-                Float s2 = iq5.z().s(s);
+                Float s2 = hq5.z().s(s);
                 if (s2 != null) {
                     f = s2.floatValue();
                 }
@@ -430,10 +430,10 @@ public final class sj9 extends tj9 implements vsb, drb, dk9, jr7, rr3 {
         this.y.s = this;
         o(false);
         int i = this.n;
-        nr7.f(i).b(this, nr7.h2);
-        nr7.f(i).b(this, nr7.f2);
-        nr7.f(i).b(this, nr7.g2);
-        nr7.f(i).b(this, nr7.e2);
+        or7.f(i).b(this, or7.h2);
+        or7.f(i).b(this, or7.f2);
+        or7.f(i).b(this, or7.g2);
+        or7.f(i).b(this, or7.e2);
     }
 
     @Override
@@ -441,36 +441,36 @@ public final class sj9 extends tj9 implements vsb, drb, dk9, jr7, rr3 {
         super.onDetachedFromWindow();
         this.U = false;
         int i = this.n;
-        tr3.q(i).v(this);
-        nr7.f(i).n(this, nr7.h2);
-        nr7.f(i).n(this, nr7.f2);
-        nr7.f(i).n(this, nr7.g2);
-        nr7.f(i).n(this, nr7.e2);
+        sr3.q(i).v(this);
+        or7.f(i).n(this, or7.h2);
+        or7.f(i).n(this, or7.f2);
+        or7.f(i).n(this, or7.g2);
+        or7.f(i).n(this, or7.e2);
     }
 
     @Override
     public final void onDraw(Canvas canvas) {
-        erb textSelectionHelper;
+        grb textSelectionHelper;
         int i;
         if (getDisplayDocument() != null) {
             this.x.draw(canvas);
-            int i2 = ctb.le;
-            ysb ysbVar = this.r;
-            int v0 = ctb.v0(i2, ysbVar);
-            int v02 = ctb.v0(ctb.me, ysbVar);
-            int i3 = ctb.oe;
-            int v03 = ctb.v0(i3, ysbVar);
-            int v04 = ctb.v0(i3, ysbVar);
-            int v05 = ctb.v0(ctb.ne, ysbVar);
-            l3a l3aVar = this.y;
-            l3aVar.f(v0, v02, v03, v04, v05);
+            int i2 = etb.le;
+            atb atbVar = this.r;
+            int v0 = etb.v0(i2, atbVar);
+            int v02 = etb.v0(etb.me, atbVar);
+            int i3 = etb.oe;
+            int v03 = etb.v0(i3, atbVar);
+            int v04 = etb.v0(i3, atbVar);
+            int v05 = etb.v0(etb.ne, atbVar);
+            m3a m3aVar = this.y;
+            m3aVar.f(v0, v02, v03, v04, v05);
             if (!m()) {
                 canvas.save();
                 canvas.translate(this.J, this.K);
-                l3aVar.b(canvas);
+                m3aVar.b(canvas);
                 canvas.restore();
             }
-            int v06 = ctb.v0(ctb.ee, ysbVar);
+            int v06 = etb.v0(etb.ee, atbVar);
             TextPaint textPaint = this.w;
             textPaint.setColor(v06);
             if (this.N != null) {
@@ -480,14 +480,14 @@ public final class sj9 extends tj9 implements vsb, drb, dk9, jr7, rr3 {
                 canvas.restore();
             }
             if (this.M != null) {
-                textPaint.setColor(ctb.v0(ctb.G6, ysbVar));
+                textPaint.setColor(etb.v0(etb.G6, atbVar));
                 canvas.save();
                 canvas.translate(gl.M(54.0f) + this.F, this.K - gl.M(16.0f));
                 this.M.draw(canvas);
                 canvas.restore();
             }
-            bn9 bn9Var = this.P;
-            if (bn9Var != null && (textSelectionHelper = bn9Var.a.getTextSelectionHelper()) != null && textSelectionHelper.w() && (getParent() instanceof RecyclerView)) {
+            cn9 cn9Var = this.P;
+            if (cn9Var != null && (textSelectionHelper = cn9Var.a.getTextSelectionHelper()) != null && textSelectionHelper.w() && (getParent() instanceof RecyclerView)) {
                 ((RecyclerView) getParent()).getClass();
                 int S = RecyclerView.S(this);
                 if (S >= 0 && S > textSelectionHelper.p0 && S <= textSelectionHelper.s0) {
@@ -568,29 +568,29 @@ public final class sj9 extends tj9 implements vsb, drb, dk9, jr7, rr3 {
                 this.T = false;
                 playSoundEffect(0);
                 if (m()) {
-                    bn9 bn9Var = this.P;
-                    if (bn9Var != null) {
+                    cn9 cn9Var = this.P;
+                    if (cn9Var != null) {
                         xk0 xk0Var = this.a;
-                        hn9 hn9Var = bn9Var.a;
-                        ArrayList arrayList = hn9Var.t3;
-                        ko9 ko9Var = (ko9) hn9Var.h4.remove(xk0Var.g);
-                        if (ko9Var != null) {
-                            ko9Var.b();
+                        in9 in9Var = cn9Var.a;
+                        ArrayList arrayList = in9Var.t3;
+                        mo9 mo9Var = (mo9) in9Var.h4.remove(xk0Var.g);
+                        if (mo9Var != null) {
+                            mo9Var.b();
                         }
                         int indexOf = arrayList.indexOf(xk0Var);
                         if (indexOf >= 0) {
-                            ul9 ul9Var = hn9Var.R3;
-                            if (ul9Var != null) {
-                                ul9Var.d();
+                            vl9 vl9Var = in9Var.R3;
+                            if (vl9Var != null) {
+                                vl9Var.d();
                             }
                             arrayList.remove(indexOf);
-                            hn9Var.g3.O(true);
-                            ul9 ul9Var2 = hn9Var.R3;
-                            if (ul9Var2 != null) {
-                                ul9Var2.h();
+                            in9Var.g3.O(true);
+                            vl9 vl9Var2 = in9Var.R3;
+                            if (vl9Var2 != null) {
+                                vl9Var2.h();
                             }
                         }
-                        hn9Var.p3.onContentChanged();
+                        in9Var.p3.onContentChanged();
                     }
                 } else if (this.Q != null) {
                     if (j()) {
@@ -618,12 +618,12 @@ public final class sj9 extends tj9 implements vsb, drb, dk9, jr7, rr3 {
                         int i4 = this.n;
                         if (b == 2) {
                             radialProgress2.o(false, 0.0f);
-                            vd4.H(i4).Z(document, this.Q, 1, 1);
+                            ud4.H(i4).Z(document, this.Q, 1, 1);
                             this.S = (byte) 3;
                             radialProgress2.setIcon(getIconForCurrentState(), true, true);
                             invalidate();
                         } else if (b == 3) {
-                            vd4.H(i4).g(document);
+                            ud4.H(i4).g(document);
                             this.S = (byte) 2;
                             radialProgress2.setIcon(getIconForCurrentState(), false, true);
                             invalidate();
@@ -645,11 +645,11 @@ public final class sj9 extends tj9 implements vsb, drb, dk9, jr7, rr3 {
     public final void p() {
         double d;
         int i;
-        a87 a87Var;
-        if (!m() && (a87Var = this.Q) != null) {
-            l3a l3aVar = this.y;
-            if (!l3aVar.e) {
-                l3aVar.g(a87Var.b0);
+        z77 z77Var;
+        if (!m() && (z77Var = this.Q) != null) {
+            m3a m3aVar = this.y;
+            if (!m3aVar.e) {
+                m3aVar.g(z77Var.b0);
             }
         }
         if (m()) {
@@ -682,22 +682,22 @@ public final class sj9 extends tj9 implements vsb, drb, dk9, jr7, rr3 {
     @Override
     public final void updateColors() {
         RadialProgress2 radialProgress2;
-        int i = ctb.lg;
-        ysb ysbVar = this.r;
-        this.s.setColor(ctb.v0(i, ysbVar));
-        ck9 ck9Var = this.V;
-        if (ck9Var != null) {
-            ck9Var.a();
+        int i = etb.lg;
+        atb atbVar = this.r;
+        this.s.setColor(etb.v0(i, atbVar));
+        dk9 dk9Var = this.V;
+        if (dk9Var != null) {
+            dk9Var.a();
         }
         try {
             if (this.W && (radialProgress2 = this.x) != null) {
-                radialProgress2.d = ctb.v0(ctb.se, ysbVar);
+                radialProgress2.d = etb.v0(etb.se, atbVar);
             }
-            if (getBackground() instanceof nl9) {
-                ((nl9) getBackground()).a(ctb.v0(ctb.d6, ysbVar));
+            if (getBackground() instanceof ol9) {
+                ((ol9) getBackground()).a(etb.v0(etb.d6, atbVar));
             }
         } catch (Exception e) {
-            ae4.g(e, true);
+            zd4.g(e, true);
         }
     }
 

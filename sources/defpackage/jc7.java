@@ -19,9 +19,9 @@ public final class jc7 implements Runnable {
     public final Object f;
     public final Object h;
 
-    public jc7(p47 p47Var, String str, TLRPC.TL_error tL_error, TLObject tLObject, fg7 fg7Var, vi7 vi7Var) {
+    public jc7(o47 o47Var, String str, TLRPC.TL_error tL_error, TLObject tLObject, fg7 fg7Var, vi7 vi7Var) {
         this.a = (byte) 19;
-        this.c = p47Var;
+        this.c = o47Var;
         this.h = str;
         this.d = tL_error;
         this.e = tLObject;
@@ -30,8 +30,8 @@ public final class jc7 implements Runnable {
     }
 
     private final void a() {
-        dg9 dg9Var;
-        dg9 dg9Var2;
+        eg9 eg9Var;
+        eg9 eg9Var2;
         o51 o51Var;
         ig9 ig9Var = (ig9) this.b;
         TLObject tLObject = (TLObject) this.c;
@@ -48,15 +48,15 @@ public final class jc7 implements Runnable {
             if (!z && !(tLObject instanceof TLRPC.TL_reportResultChooseOption) && !(tLObject instanceof TLRPC.TL_reportResultAddComment)) {
                 if (tLObject instanceof TLRPC.TL_channels_sponsoredMessageReportResultAdsHidden) {
                     fg7.s1(ig9Var.a).n0(false);
-                    dg9 dg9Var3 = ig9Var.q1;
-                    if (dg9Var3 != null) {
-                        dg9Var3.h();
+                    eg9 eg9Var3 = ig9Var.q1;
+                    if (eg9Var3 != null) {
+                        eg9Var3.g();
                         ig9Var.dismiss();
                         return;
                     }
                     return;
-                } else if (((tLObject instanceof TLRPC.TL_channels_sponsoredMessageReportResultReported) || (tLObject instanceof TLRPC.TL_reportResultReported)) && (dg9Var2 = ig9Var.q1) != null) {
-                    dg9Var2.e();
+                } else if (((tLObject instanceof TLRPC.TL_channels_sponsoredMessageReportResultReported) || (tLObject instanceof TLRPC.TL_reportResultReported)) && (eg9Var2 = ig9Var.q1) != null) {
+                    eg9Var2.e();
                     ig9Var.dismiss();
                     return;
                 } else {
@@ -66,27 +66,27 @@ public final class jc7 implements Runnable {
             vr1Var.E(vr1Var.b + 1);
             hg9 hg9Var = (hg9) vr1Var.getViewPages()[1];
             if (hg9Var != null) {
-                tec tecVar = hg9Var.f;
+                vec vecVar = hg9Var.f;
                 if (tLObject instanceof TLRPC.TL_reportResultChooseOption) {
                     hg9Var.b = null;
                     hg9Var.c = (TLRPC.TL_reportResultChooseOption) tLObject;
                     hg9Var.d = null;
-                    tecVar.g3.O(false);
+                    vecVar.g3.O(false);
                 } else if (tLObject instanceof TLRPC.TL_reportResultAddComment) {
                     hg9Var.b((TLRPC.TL_reportResultAddComment) tLObject);
                 } else if (z) {
                     hg9Var.b = (TLRPC.TL_channels_sponsoredMessageReportResultChooseOption) tLObject;
                     hg9Var.c = null;
                     hg9Var.d = null;
-                    tecVar.g3.O(false);
+                    vecVar.g3.O(false);
                 }
                 if (charSequence != null) {
                     uo0 uo0Var = hg9Var.h;
                     ((TextView) uo0Var.b).setText(charSequence);
                     ((TextView) uo0Var.b).getText();
                     uo0Var.measure(View.MeasureSpec.makeMeasureSpec(gl.q.x, 1073741824), View.MeasureSpec.makeMeasureSpec(gl.M(120.0f), Integer.MIN_VALUE));
-                    if (tecVar != null) {
-                        tecVar.g3.O(true);
+                    if (vecVar != null) {
+                        vecVar.g3.O(true);
                     }
                 }
             }
@@ -109,49 +109,49 @@ public final class jc7 implements Runnable {
                     S.presentFragment(new ov1(bundle));
                 }
             } else if ("PREMIUM_ACCOUNT_REQUIRED".equals(tL_error.text)) {
-                dg9 dg9Var4 = ig9Var.q1;
-                if (dg9Var4 != null) {
-                    dg9Var4.m();
+                eg9 eg9Var4 = ig9Var.q1;
+                if (eg9Var4 != null) {
+                    eg9Var4.m();
                 }
-            } else if ("AD_EXPIRED".equals(tL_error.text) && (dg9Var = ig9Var.q1) != null) {
-                dg9Var.e();
+            } else if ("AD_EXPIRED".equals(tL_error.text) && (eg9Var = ig9Var.q1) != null) {
+                eg9Var.e();
             }
             ig9Var.dismiss();
         }
     }
 
     private final void b() {
-        gy9 gy9Var = (gy9) this.b;
+        hy9 hy9Var = (hy9) this.b;
         ArrayList arrayList = (ArrayList) this.f;
-        gl6 gl6Var = (gl6) this.h;
-        ArrayList arrayList2 = gy9Var.c;
-        ArrayList arrayList3 = gy9Var.i;
-        int i = gy9Var.a;
+        fl6 fl6Var = (fl6) this.h;
+        ArrayList arrayList2 = hy9Var.c;
+        ArrayList arrayList3 = hy9Var.i;
+        int i = hy9Var.a;
         fg7.s1(i).j4((ArrayList) this.c, true);
         fg7.s1(i).c4((ArrayList) this.d, true);
         vl.g(i).d((ArrayList) this.e);
         for (int i2 = 0; i2 < arrayList.size(); i2++) {
-            gy9Var.i(((Long) arrayList.get(i2)).longValue());
+            hy9Var.i(((Long) arrayList.get(i2)).longValue());
         }
-        for (int i3 = 0; i3 < gl6Var.m(); i3++) {
-            long j = gl6Var.j(i3);
-            a87 a87Var = new a87(gy9Var.a, (TLRPC.Message) gl6Var.n(i3), null, null, null, null, null, false, false, 0L, false, false, true, 0);
+        for (int i3 = 0; i3 < fl6Var.m(); i3++) {
+            long j = fl6Var.j(i3);
+            z77 z77Var = new z77(hy9Var.a, (TLRPC.Message) fl6Var.n(i3), null, null, null, null, null, false, false, 0L, false, false, true, 0);
             for (int i4 = 0; i4 < arrayList3.size(); i4++) {
-                fy9 fy9Var = (fy9) arrayList3.get(i4);
-                if (fy9Var.a == j) {
-                    fy9Var.c = a87Var.e1();
-                    fy9Var.d = a87Var;
+                gy9 gy9Var = (gy9) arrayList3.get(i4);
+                if (gy9Var.a == j) {
+                    gy9Var.c = z77Var.e1();
+                    gy9Var.d = z77Var;
                 }
             }
             for (int i5 = 0; i5 < arrayList2.size(); i5++) {
-                fy9 fy9Var2 = (fy9) arrayList2.get(i5);
-                if (fy9Var2.a == j) {
-                    fy9Var2.c = a87Var.e1();
-                    fy9Var2.d = a87Var;
+                gy9 gy9Var2 = (gy9) arrayList2.get(i5);
+                if (gy9Var2.a == j) {
+                    gy9Var2.c = z77Var.e1();
+                    gy9Var2.d = z77Var;
                 }
             }
         }
-        gy9Var.k();
+        hy9Var.k();
     }
 
     @Override
@@ -169,22 +169,22 @@ public final class jc7 implements Runnable {
         this.e = str3;
     }
 
-    public jc7(j58 j58Var, TLRPC.TL_error tL_error, String str, r48 r48Var, TLObject tLObject, TL_account.sendVerifyPhoneCode sendverifyphonecode) {
+    public jc7(l58 l58Var, TLRPC.TL_error tL_error, String str, s48 s48Var, TLObject tLObject, TL_account.sendVerifyPhoneCode sendverifyphonecode) {
         this.a = (byte) 24;
-        this.b = j58Var;
+        this.b = l58Var;
         this.c = tL_error;
         this.h = str;
-        this.d = r48Var;
+        this.d = s48Var;
         this.e = tLObject;
         this.f = sendverifyphonecode;
     }
 
-    public jc7(File file, File file2, boolean[] zArr, shc shcVar, hd hdVar, boolean[] zArr2) {
+    public jc7(File file, File file2, boolean[] zArr, vhc vhcVar, hd hdVar, boolean[] zArr2) {
         this.a = (byte) 18;
         this.f = file;
         this.b = file2;
         this.c = zArr;
-        this.d = shcVar;
+        this.d = vhcVar;
         this.e = hdVar;
         this.h = zArr2;
     }
@@ -219,12 +219,12 @@ public final class jc7 implements Runnable {
         this.f = obj5;
     }
 
-    public jc7(Runnable[] runnableArr, boolean[] zArr, vn3 vn3Var, v7c v7cVar, String str, long[] jArr) {
+    public jc7(Runnable[] runnableArr, boolean[] zArr, un3 un3Var, x7c x7cVar, String str, long[] jArr) {
         this.a = (byte) 9;
         this.b = runnableArr;
         this.c = zArr;
-        this.d = vn3Var;
-        this.e = v7cVar;
+        this.d = un3Var;
+        this.e = x7cVar;
         this.h = str;
         this.f = jArr;
     }

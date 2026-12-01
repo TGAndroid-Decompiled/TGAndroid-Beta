@@ -1,30 +1,36 @@
 package defpackage;
+public final class ydf extends dpf {
+    private static final ydf zzb;
+    private int zzd;
+    private int zze;
+    private int zzf;
+    private int zzg;
+    private int zzh;
 
-import java.util.Arrays;
-public final class ydf {
-    public final vdf a;
-    public final Integer b;
-
-    public ydf(pob pobVar) {
-        this.a = (vdf) pobVar.b;
-        this.b = (Integer) pobVar.c;
+    static {
+        ?? dpfVar = new dpf();
+        zzb = dpfVar;
+        dpf.e(ydf.class, dpfVar);
     }
 
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    @Override
+    public final Object h(int i, dpf dpfVar) {
+        int i2 = i - 1;
+        if (i2 != 0) {
+            if (i2 != 2) {
+                if (i2 != 3) {
+                    if (i2 != 4) {
+                        if (i2 != 5) {
+                            return null;
+                        }
+                        return zzb;
+                    }
+                    return new cpf(zzb);
+                }
+                return new dpf();
+            }
+            return new arf(zzb, "\u0001\u0004\u0000\u0001\u0001\u0004\u0004\u0000\u0000\u0000\u0001ဋ\u0000\u0002ဋ\u0001\u0003᠌\u0002\u0004င\u0003", new Object[]{"zzd", "zze", "zzf", "zzg", tk2.s, "zzh"});
         }
-        if (!(obj instanceof ydf)) {
-            return false;
-        }
-        ydf ydfVar = (ydf) obj;
-        if (r0f.a(this.a, ydfVar.a) && r0f.a(this.b, ydfVar.b) && r0f.a(null, null) && r0f.a(null, null)) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b, null, null});
+        return (byte) 1;
     }
 }

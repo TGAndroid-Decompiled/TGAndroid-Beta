@@ -43,101 +43,100 @@ public final class yv2 implements RequestDelegate {
 
     @Override
     public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        pw2 pw2Var;
         int i;
         boolean z;
-        int i2;
         switch (this.a) {
             case 0:
-                pw2 pw2Var2 = (pw2) this.d;
+                pw2 pw2Var = (pw2) this.d;
                 HashMap hashMap = (HashMap) this.e;
                 SparseArray sparseArray = (SparseArray) this.j;
                 boolean[] zArr = (boolean[]) this.k;
                 HashMap hashMap2 = (HashMap) this.f;
-                int i3 = this.c;
+                TLRPC.TL_contacts_importContacts tL_contacts_importContacts = (TLRPC.TL_contacts_importContacts) this.l;
+                int i2 = this.c;
                 HashMap hashMap3 = (HashMap) this.g;
                 boolean z2 = this.b;
                 HashMap hashMap4 = (HashMap) this.h;
                 ArrayList arrayList = (ArrayList) this.m;
                 HashMap hashMap5 = (HashMap) this.i;
                 boolean z3 = true;
-                pw2Var2.n0++;
+                pw2Var.n0++;
                 if (tL_error == null) {
                     if (r11.a) {
-                        ae4.b("contacts imported");
+                        zd4.b("contacts imported");
                     }
                     TLRPC.TL_contacts_importedContacts tL_contacts_importedContacts = (TLRPC.TL_contacts_importedContacts) tLObject;
                     if (!tL_contacts_importedContacts.retry_contacts.isEmpty()) {
-                        int i4 = 0;
-                        while (i4 < tL_contacts_importedContacts.retry_contacts.size()) {
-                            hashMap.remove(sparseArray.get((int) tL_contacts_importedContacts.retry_contacts.get(i4).longValue()));
-                            i4++;
+                        int i3 = 0;
+                        while (i3 < tL_contacts_importedContacts.retry_contacts.size()) {
+                            hashMap.remove(sparseArray.get((int) tL_contacts_importedContacts.retry_contacts.get(i3).longValue()));
+                            i3++;
                             z3 = z3;
                         }
                         z = z3;
-                        i2 = 0;
+                        i = 0;
                         zArr[0] = z;
                         if (r11.a) {
-                            ae4.b("result has retry contacts");
+                            zd4.b("result has retry contacts");
                         }
                     } else {
                         z = true;
-                        i2 = 0;
+                        i = 0;
                     }
-                    for (int i5 = i2; i5 < tL_contacts_importedContacts.popular_invites.size(); i5++) {
-                        TLRPC.TL_popularContact tL_popularContact = tL_contacts_importedContacts.popular_invites.get(i5);
+                    for (int i4 = i; i4 < tL_contacts_importedContacts.popular_invites.size(); i4++) {
+                        TLRPC.TL_popularContact tL_popularContact = tL_contacts_importedContacts.popular_invites.get(i4);
                         mw2 mw2Var = (mw2) hashMap2.get(sparseArray.get((int) tL_popularContact.client_id));
                         if (mw2Var != null) {
                             mw2Var.l = tL_popularContact.importers;
                         }
                     }
                     boolean z4 = z;
-                    pw2Var2.getMessagesStorage().n1(tL_contacts_importedContacts.users, null, z4, z4);
+                    pw2Var.getMessagesStorage().n1(tL_contacts_importedContacts.users, null, z4, z4);
                     ArrayList arrayList2 = new ArrayList();
-                    for (int i6 = i2; i6 < tL_contacts_importedContacts.imported.size(); i6++) {
+                    int i5 = i;
+                    while (i5 < tL_contacts_importedContacts.imported.size()) {
                         TLRPC.TL_contact tL_contact = new TLRPC.TL_contact();
-                        tL_contact.user_id = tL_contacts_importedContacts.imported.get(i6).user_id;
+                        tL_contact.user_id = tL_contacts_importedContacts.imported.get(i5).user_id;
                         arrayList2.add(tL_contact);
+                        i5++;
+                        pw2Var = pw2Var;
                     }
-                    pw2Var = pw2Var2;
-                    gl.d3(new ew2((byte) 0, 2, arrayList2, pw2Var, tL_contacts_importedContacts.users));
-                    i = i2;
+                    gl.d3(new ew2(pw2Var, tL_contacts_importedContacts.users, 2, arrayList2, (byte) 0));
                 } else {
-                    pw2Var = pw2Var2;
+                    int i6 = 0;
                     int i7 = 0;
-                    int i8 = 0;
-                    for (TLRPC.TL_contacts_importContacts tL_contacts_importContacts = (TLRPC.TL_contacts_importContacts) this.l; i8 < tL_contacts_importContacts.contacts.size(); tL_contacts_importContacts = tL_contacts_importContacts) {
-                        hashMap.remove(sparseArray.get((int) tL_contacts_importContacts.contacts.get(i8).client_id));
-                        i8++;
-                        i7 = i7;
+                    while (i7 < tL_contacts_importContacts.contacts.size()) {
+                        hashMap.remove(sparseArray.get((int) tL_contacts_importContacts.contacts.get(i7).client_id));
+                        i7++;
+                        i6 = i6;
                     }
-                    i = i7;
+                    i = i6;
                     zArr[i] = true;
                     if (r11.a) {
-                        mm9.r(tL_error.text, new StringBuilder("import contacts error "));
+                        nm9.r(tL_error.text, new StringBuilder("import contacts error "));
                     }
                 }
-                if (pw2Var.n0 == i3) {
+                if (pw2Var.n0 == i2) {
                     if (!hashMap.isEmpty()) {
                         boolean z5 = i;
                         pw2Var.getMessagesStorage().a1(hashMap, z5, z5);
                     }
-                    Utilities.d.c(new st6(pw2Var, hashMap3, hashMap2, z2, hashMap4, arrayList, hashMap5, zArr));
+                    Utilities.d.c(new rt6(pw2Var, hashMap3, hashMap2, z2, hashMap4, arrayList, hashMap5, zArr));
                     return;
                 }
                 return;
             default:
-                int i9 = this.c;
+                int i8 = this.c;
                 Bundle bundle = (Bundle) this.m;
                 String str = LaunchActivity.C1;
-                gl.d3(new m36((LaunchActivity) this.d, (uj5) this.e, tLObject, this.b, (Long) this.f, (x01) this.g, (Long) this.h, (Integer) this.i, (Integer) this.j, (byte[]) this.k, (e) this.l, i9, bundle));
+                gl.d3(new l36((LaunchActivity) this.d, (tj5) this.e, tLObject, this.b, (Long) this.f, (x01) this.g, (Long) this.h, (Integer) this.i, (Integer) this.j, (byte[]) this.k, (e) this.l, i8, bundle));
                 return;
         }
     }
 
-    public yv2(LaunchActivity launchActivity, uj5 uj5Var, boolean z, Long l, x01 x01Var, Long l2, Integer num, Integer num2, byte[] bArr, e eVar, int i, Bundle bundle) {
+    public yv2(LaunchActivity launchActivity, tj5 tj5Var, boolean z, Long l, x01 x01Var, Long l2, Integer num, Integer num2, byte[] bArr, e eVar, int i, Bundle bundle) {
         this.d = launchActivity;
-        this.e = uj5Var;
+        this.e = tj5Var;
         this.b = z;
         this.f = l;
         this.g = x01Var;

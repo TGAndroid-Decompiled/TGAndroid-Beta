@@ -1,17 +1,11 @@
 package defpackage;
 
-import java.util.ArrayList;
+import android.os.Build;
 public abstract class q1f {
-    public static final void a(int i, int i2, lda ldaVar) {
-        ldaVar.getClass();
-        ArrayList arrayList = new ArrayList();
-        int i3 = i2 & (~i);
-        for (int i4 = 0; i4 < 32; i4++) {
-            if ((i3 & 1) != 0) {
-                arrayList.add(ldaVar.g(i4));
-            }
-            i3 >>>= 1;
+    public static boolean a() {
+        if (Build.VERSION.SDK_INT >= 26) {
+            return true;
         }
-        throw new uj7(ldaVar.a(), arrayList);
+        return false;
     }
 }

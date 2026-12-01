@@ -1,6 +1,8 @@
 package defpackage;
+public final class rvb {
+    public final svb a;
 
-import org.telegram.tgnet.TLRPC;
-public interface rvb {
-    void a(TLRPC.WallPaper wallPaper);
+    public rvb(svb svbVar) {
+        this.a = svbVar;
+    }
 }

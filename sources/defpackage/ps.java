@@ -8,7 +8,7 @@ public abstract class ps {
         try {
             String property = System.getProperty("kotlinx.serialization.json.pool.size");
             property.getClass();
-            bj9Var = nib.b(property);
+            bj9Var = oib.b(property);
         } catch (Throwable th) {
             bj9Var = new bj9(th);
         }

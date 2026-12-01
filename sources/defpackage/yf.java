@@ -3,12 +3,12 @@ package defpackage;
 import java.util.HashMap;
 public final class yf implements Runnable {
     public final byte a;
-    public final shc b;
+    public final vhc b;
     public final HashMap c;
 
-    public yf(shc shcVar, HashMap hashMap, byte b) {
+    public yf(vhc vhcVar, HashMap hashMap, byte b) {
         this.a = b;
-        this.b = shcVar;
+        this.b = vhcVar;
         this.c = hashMap;
     }
 
@@ -16,13 +16,13 @@ public final class yf implements Runnable {
     public final void run() {
         byte b = this.a;
         HashMap hashMap = this.c;
-        shc shcVar = this.b;
+        vhc vhcVar = this.b;
         switch (b) {
             case 0:
-                shcVar.a(hashMap);
+                vhcVar.a(hashMap);
                 return;
             default:
-                shcVar.a(hashMap);
+                vhcVar.a(hashMap);
                 return;
         }
     }

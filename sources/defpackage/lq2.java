@@ -40,7 +40,7 @@ public final class lq2 extends AbstractSet {
                 if (obj instanceof Map.Entry) {
                     Map.Entry entry = (Map.Entry) obj;
                     int f = oq2Var.f(entry.getKey());
-                    if (f != -1 && p0f.a(oq2Var.l(f), entry.getValue())) {
+                    if (f != -1 && q0f.a(oq2Var.l(f), entry.getValue())) {
                         return true;
                     }
                 }
@@ -98,7 +98,7 @@ public final class lq2 extends AbstractSet {
                 Objects.requireNonNull(objArr);
                 Object[] objArr2 = oq2Var.e;
                 Objects.requireNonNull(objArr2);
-                int c = a4e.c(key, value, e, obj2, iArr, objArr, objArr2);
+                int c = b4e.c(key, value, e, obj2, iArr, objArr, objArr2);
                 if (c == -1) {
                     return false;
                 }

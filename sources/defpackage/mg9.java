@@ -14,18 +14,18 @@ public final class mg9 {
     public final int e;
     public final ArrayBlockingQueue f;
     public final ThreadPoolExecutor g;
-    public final jac h;
+    public final mac h;
     public final jl4 i;
     public int j;
     public long k;
 
-    public mg9(jac jacVar, ega egaVar, jl4 jl4Var) {
-        double d = egaVar.d;
-        double d2 = egaVar.e;
+    public mg9(mac macVar, fga fgaVar, jl4 jl4Var) {
+        double d = fgaVar.d;
+        double d2 = fgaVar.e;
         this.a = d;
         this.b = d2;
-        this.c = egaVar.f * 1000;
-        this.h = jacVar;
+        this.c = fgaVar.f * 1000;
+        this.h = macVar;
         this.i = jl4Var;
         this.d = SystemClock.elapsedRealtime();
         int i = (int) d;
@@ -68,6 +68,6 @@ public final class mg9 {
         } else {
             z = false;
         }
-        this.h.a(new z90(null, n80Var.a, gr8.c, null), new zf(this, taskCompletionSource, z, n80Var, (byte) 6));
+        this.h.a(new z90(null, n80Var.a, hr8.c, null), new zf(this, taskCompletionSource, z, n80Var, (byte) 6));
     }
 }

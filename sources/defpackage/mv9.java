@@ -1,25 +1,35 @@
 package defpackage;
 
-import android.view.Surface;
-public final class mv9 implements kw9 {
-    public final xv9 a;
+import android.view.KeyEvent;
+import android.view.View;
+import android.widget.TextView;
+public final class mv9 implements TextView.OnEditorActionListener {
+    public final byte a;
+    public final hd b;
 
-    public mv9(xv9 xv9Var) {
-        this.a = xv9Var;
+    public mv9(hd hdVar, byte b) {
+        this.a = b;
+        this.b = hdVar;
     }
 
     @Override
-    public final void a(int i, int i2) {
-        gl.d3(new gt(this, i / i2, (byte) 4));
-    }
-
-    @Override
-    public final boolean b() {
-        return true;
-    }
-
-    @Override
-    public final Surface getSurface() {
-        return this.a.r0;
+    public final boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
+        byte b = this.a;
+        hd hdVar = this.b;
+        switch (b) {
+            case 0:
+                gl.u1(textView);
+                View c = hdVar.c(-1);
+                if (c != null) {
+                    c.callOnClick();
+                }
+                return false;
+            default:
+                if (i != 6) {
+                    return false;
+                }
+                hdVar.c(-1).callOnClick();
+                return true;
+        }
     }
 }

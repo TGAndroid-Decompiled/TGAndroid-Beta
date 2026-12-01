@@ -12,15 +12,15 @@ public abstract class so {
         }
     }
 
-    public static xe6 b(Configuration configuration) {
-        return xe6.b(configuration.getLocales().toLanguageTags());
+    public static we6 b(Configuration configuration) {
+        return we6.b(configuration.getLocales().toLanguageTags());
     }
 
-    public static void c(xe6 xe6Var) {
-        LocaleList.setDefault(LocaleList.forLanguageTags(xe6Var.a.a()));
+    public static void c(we6 we6Var) {
+        LocaleList.setDefault(LocaleList.forLanguageTags(we6Var.a.a()));
     }
 
-    public static void d(Configuration configuration, xe6 xe6Var) {
-        configuration.setLocales(LocaleList.forLanguageTags(xe6Var.a.a()));
+    public static void d(Configuration configuration, we6 we6Var) {
+        configuration.setLocales(LocaleList.forLanguageTags(we6Var.a.a()));
     }
 }

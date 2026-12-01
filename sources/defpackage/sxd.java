@@ -1,15 +1,39 @@
 package defpackage;
 
-import java.lang.ref.PhantomReference;
-import java.lang.ref.ReferenceQueue;
-import java.util.Set;
-public final class sxd extends PhantomReference {
-    public final Set a;
-    public final rv b;
+import android.os.IBinder;
+import android.os.Messenger;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class sxd implements Parcelable {
+    public static final Parcelable.Creator<sxd> CREATOR = new vjd((byte) 17);
+    public final Messenger a;
 
-    public sxd(rj2 rj2Var, ReferenceQueue referenceQueue, Set set, rv rvVar) {
-        super(rj2Var, referenceQueue);
-        this.a = set;
-        this.b = rvVar;
+    public sxd(IBinder iBinder) {
+        this.a = new Messenger(iBinder);
+    }
+
+    @Override
+    public final int describeContents() {
+        return 0;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj != null) {
+            try {
+                return this.a.getBinder().equals(((sxd) obj).a.getBinder());
+            } catch (ClassCastException unused) {
+                return false;
+            }
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return this.a.getBinder().hashCode();
+    }
+
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.writeStrongBinder(this.a.getBinder());
     }
 }

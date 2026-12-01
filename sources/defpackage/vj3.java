@@ -4,7 +4,7 @@ import android.os.Bundle;
 import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
-public final class vj3 implements xf5 {
+public final class vj3 implements wf5 {
     public final hd a;
     public final yk3 b;
 
@@ -14,9 +14,9 @@ public final class vj3 implements xf5 {
     }
 
     @Override
-    public final void a(yf5 yf5Var, final long j) {
-        final e[] eVarArr = {yf5Var, null};
-        shc shcVar = new shc(this) {
+    public final void a(xf5 xf5Var, final long j) {
+        final e[] eVarArr = {xf5Var, null};
+        vhc vhcVar = new vhc(this) {
             public final vj3 b;
 
             {
@@ -49,12 +49,12 @@ public final class vj3 implements xf5 {
                         return;
                     default:
                         yk3 yk3Var2 = vj3Var.b;
-                        yk3Var2.l5(yk3Var2.getMessagesController().M0(Long.valueOf(j2)), runnable, new bi3(vj3Var, eVarArr2, (byte) 4));
+                        yk3Var2.m5(yk3Var2.getMessagesController().M0(Long.valueOf(j2)), runnable, new bi3(vj3Var, eVarArr2, (byte) 4));
                         return;
                 }
             }
         };
-        shc shcVar2 = new shc(this) {
+        vhc vhcVar2 = new vhc(this) {
             public final vj3 b;
 
             {
@@ -87,13 +87,13 @@ public final class vj3 implements xf5 {
                         return;
                     default:
                         yk3 yk3Var2 = vj3Var.b;
-                        yk3Var2.l5(yk3Var2.getMessagesController().M0(Long.valueOf(j2)), runnable, new bi3(vj3Var, eVarArr2, (byte) 4));
+                        yk3Var2.m5(yk3Var2.getMessagesController().M0(Long.valueOf(j2)), runnable, new bi3(vj3Var, eVarArr2, (byte) 4));
                         return;
                 }
             }
         };
         hd hdVar = this.a;
-        Utilities.u(0, shcVar, shcVar2, new s9c(this, hdVar, j, (byte) 2), new shc(this) {
+        Utilities.u(0, vhcVar, vhcVar2, new v9c(this, hdVar, j, (byte) 2), new vhc(this) {
             public final vj3 b;
 
             {
@@ -132,14 +132,14 @@ public final class vj3 implements xf5 {
                         if (yk3Var2.H.user_admin_rights != null) {
                             fg7 messagesController2 = yk3Var2.getMessagesController();
                             long j2 = j;
-                            yk3Var2.getMessagesController().d5(j2, bgc.h(yk3Var2.getAccountInstance().a).f(), te2.o0(messagesController2.M0(Long.valueOf(j2)).admin_rights, yk3Var2.H.user_admin_rights), null, false, yk3Var2, false, true, null, runnable2, new sd(runnable2, (byte) 13));
+                            yk3Var2.getMessagesController().d5(j2, dgc.h(yk3Var2.getAccountInstance().a).f(), te2.p0(messagesController2.M0(Long.valueOf(j2)).admin_rights, yk3Var2.H.user_admin_rights), null, false, yk3Var2, false, true, null, runnable2, new sd(runnable2, (byte) 13));
                             return;
                         }
                         runnable2.run();
                         return;
                 }
             }
-        }, new shc(this) {
+        }, new vhc(this) {
             public final vj3 b;
 
             {
@@ -178,13 +178,13 @@ public final class vj3 implements xf5 {
                         if (yk3Var2.H.user_admin_rights != null) {
                             fg7 messagesController2 = yk3Var2.getMessagesController();
                             long j2 = j;
-                            yk3Var2.getMessagesController().d5(j2, bgc.h(yk3Var2.getAccountInstance().a).f(), te2.o0(messagesController2.M0(Long.valueOf(j2)).admin_rights, yk3Var2.H.user_admin_rights), null, false, yk3Var2, false, true, null, runnable2, new sd(runnable2, (byte) 13));
+                            yk3Var2.getMessagesController().d5(j2, dgc.h(yk3Var2.getAccountInstance().a).f(), te2.p0(messagesController2.M0(Long.valueOf(j2)).admin_rights, yk3Var2.H.user_admin_rights), null, false, yk3Var2, false, true, null, runnable2, new sd(runnable2, (byte) 13));
                             return;
                         }
                         runnable2.run();
                         return;
                 }
             }
-        }, new u9c(this, hdVar, j, eVarArr, (byte) 3));
+        }, new x9c(this, hdVar, j, eVarArr, (byte) 3));
     }
 }

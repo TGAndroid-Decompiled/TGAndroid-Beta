@@ -20,10 +20,10 @@ public final class x61 extends i81 {
             if (qm0Var != null) {
                 qm0Var.a(true, true);
             }
-            l71.a0(l71Var).g0();
+            l71.b0(l71Var).g0();
             return;
         }
-        l71.b0(l71Var).M();
+        l71.c0(l71Var).M();
     }
 
     @Override
@@ -38,8 +38,8 @@ public final class x61 extends i81 {
         }
     }
 
-    public x61(l71 l71Var, Context context, l71 l71Var2, k15 k15Var, wpa wpaVar) {
-        super(context, l71Var2, k15Var, wpaVar);
+    public x61(l71 l71Var, Context context, l71 l71Var2, j15 j15Var, xpa xpaVar) {
+        super(context, l71Var2, j15Var, xpaVar);
         this.J = l71Var;
     }
 }

@@ -3,132 +3,135 @@ package defpackage;
 import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.graphics.SweepGradient;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-public final class h18 extends FrameLayout {
-    public float a;
-    public float b;
-    private Path c;
-    public final jb8 d;
-    public final yfb e;
+import android.view.MotionEvent;
+public final class h18 extends h54 {
+    public final Paint h;
+    public long n;
+    public float r;
+    public float s;
+    public int w;
+    public int x;
+    public final zfb y;
 
-    public h18(yfb yfbVar, Context context, jb8 jb8Var) {
-        super(context);
-        this.e = yfbVar;
-        this.d = jb8Var;
-        this.c = new Path();
+    public h18(zfb zfbVar, Context context, sq3 sq3Var) {
+        super(context, sq3Var);
+        this.y = zfbVar;
+        Paint paint = new Paint();
+        this.h = paint;
         setWillNotDraw(false);
-        Paint paint = yfbVar.n1;
-        paint.setStyle(Paint.Style.STROKE);
         paint.setStrokeWidth(gl.M(2.0f));
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setColor(-1);
+    }
+
+    @Override
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        if (this.y.g2) {
+            return false;
+        }
+        return super.dispatchTouchEvent(motionEvent);
     }
 
     @Override
     public final void onDraw(Canvas canvas) {
-        ViewGroup barView;
+        int i;
+        int i2;
         Canvas canvas2;
-        ViewGroup viewGroup;
-        ViewGroup viewGroup2;
+        int measuredWidth;
+        float measuredWidth2;
+        int measuredHeight;
+        float measuredHeight2;
         super.onDraw(canvas);
-        yfb yfbVar = this.e;
-        klb klbVar = yfbVar.q1;
-        Paint paint = yfbVar.o1;
-        Paint paint2 = yfbVar.n1;
-        Paint paint3 = yfbVar.p1;
-        barView = yfbVar.getBarView();
-        RectF rectF = gl.P;
-        int left = barView.getLeft();
-        v08 v08Var = yfbVar.m1;
-        rectF.set(gl.V1(yfbVar.t1, left, v08Var.getLeft()), gl.V1(yfbVar.t1, barView.getTop(), v08Var.getTop()), gl.V1(yfbVar.t1, barView.getRight(), v08Var.getRight()), gl.V1(yfbVar.t1, barView.getBottom(), v08Var.getBottom()));
-        float V1 = gl.V1(yfbVar.t1, gl.M(32.0f), gl.M(24.0f));
-        canvas.drawRoundRect(rectF, V1, V1, yfbVar.u1);
-        if (barView.getChildCount() >= 1 && yfbVar.t1 != 1.0f) {
-            canvas.save();
-            canvas.translate(barView.getLeft(), barView.getTop());
-            View childAt = barView.getChildAt(0);
-            if (barView instanceof uz7) {
-                childAt = ((uz7) barView).getColorClickableView();
+        long min = Math.min(16L, System.currentTimeMillis() - this.n);
+        this.n = System.currentTimeMillis();
+        zfb zfbVar = this.y;
+        o54 o54Var = zfbVar.z0;
+        if (o54Var != null && !o54Var.r && o54Var.n) {
+            i = o54Var.getStickyX();
+            i2 = zfbVar.z0.getStickyY();
+        } else {
+            i = 0;
+            i2 = 0;
+        }
+        if (i != 0) {
+            this.w = i;
+        }
+        if (i2 != 0) {
+            this.x = i2;
+        }
+        float f = this.r;
+        if (i != 0) {
+            if (f != 1.0f) {
+                this.r = rw6.A((float) min, 150.0f, f, 1.0f);
+                invalidate();
             }
-            if (childAt.getAlpha() != 0.0f) {
-                canvas.scale(childAt.getScaleX(), childAt.getScaleY(), childAt.getPivotX(), childAt.getPivotY());
-                paint2.setAlpha((int) (childAt.getAlpha() * (1.0f - yfbVar.t1) * 255.0f));
-                int width = (childAt.getWidth() - childAt.getPaddingLeft()) - childAt.getPaddingRight();
-                int height = (childAt.getHeight() - childAt.getPaddingTop()) - childAt.getPaddingBottom();
-                float x = (width / 2.0f) + childAt.getX() + childAt.getPaddingLeft();
-                float y = (height / 2.0f) + childAt.getY() + childAt.getPaddingTop();
-                int i = klbVar.a;
-                int i2 = yfbVar.P0;
-                View view = childAt;
-                if (i2 != -1) {
-                    if (i2 == 0) {
-                        viewGroup = yfbVar.a1;
-                    } else if (i2 == 2) {
-                        viewGroup = yfbVar.b1;
-                    } else {
-                        viewGroup = null;
-                    }
-                    if (viewGroup == null) {
-                        viewGroup2 = barView;
-                    } else {
-                        viewGroup2 = viewGroup;
-                    }
-                    View childAt2 = viewGroup2.getChildAt(0);
-                    if (viewGroup instanceof uz7) {
-                        childAt2 = ((uz7) viewGroup).getColorClickableView();
-                    }
-                    x = gl.S1(x, (((childAt2.getWidth() - childAt2.getPaddingLeft()) - childAt2.getPaddingRight()) / 2.0f) + childAt2.getX() + childAt2.getPaddingLeft(), yfbVar.Q0);
-                    y = gl.S1(y, (((childAt2.getHeight() - childAt2.getPaddingTop()) - childAt2.getPaddingBottom()) / 2.0f) + childAt2.getY() + childAt2.getPaddingTop(), yfbVar.Q0);
-                }
-                if (v08Var != null && v08Var.getChildCount() > 0) {
-                    View childAt3 = v08Var.getChildAt(0);
-                    x = gl.S1(x, (childAt3.getWidth() / 2.0f) + childAt3.getX() + (v08Var.getX() - barView.getLeft()), yfbVar.t1);
-                    y = gl.S1(y, (childAt3.getHeight() / 2.0f) + childAt3.getY() + (v08Var.getY() - barView.getTop()), yfbVar.t1);
-                    i = yn2.f(yfbVar.t1, klbVar.a, this.d.b(0));
-                }
-                if (x != this.a || y != this.b) {
-                    this.a = x;
-                    this.b = y;
-                    paint2.setShader(new SweepGradient(x, y, new int[]{-1356981, -1146130, -10452764, -16711681, -7352832, -256, -23296, -1356981}, (float[]) null));
-                }
-                float min = (Math.min(width, height) / 2.0f) - gl.M(0.5f);
-                if (v08Var != null && v08Var.getChildCount() > 0) {
-                    View childAt4 = v08Var.getChildAt(0);
-                    min = gl.S1(min, (Math.min((childAt4.getWidth() - childAt4.getPaddingLeft()) - childAt4.getPaddingRight(), (childAt4.getHeight() - childAt4.getPaddingTop()) - childAt4.getPaddingBottom()) / 2.0f) - gl.M(2.0f), yfbVar.t1);
-                }
-                float f = min;
-                rectF.set(x - f, y - f, x + f, y + f);
+        } else if (f != 0.0f) {
+            this.r = pp1.x((float) min, 150.0f, f, 0.0f);
+            invalidate();
+        }
+        float f2 = this.s;
+        if (i2 != 0) {
+            if (f2 != 1.0f) {
+                this.s = rw6.A((float) min, 150.0f, f2, 1.0f);
+                invalidate();
+            }
+        } else if (f2 != 0.0f) {
+            this.s = pp1.x((float) min, 150.0f, f2, 0.0f);
+            invalidate();
+        }
+        float f3 = this.s;
+        int i3 = (f3 > 0.0f ? 1 : (f3 == 0.0f ? 0 : -1));
+        Paint paint = this.h;
+        if (i3 != 0) {
+            paint.setAlpha((int) (f3 * 255.0f));
+            int i4 = this.x;
+            if (i4 == 1) {
+                measuredHeight = gl.M(64.0f);
+            } else if (i4 == 2) {
+                measuredHeight2 = getMeasuredHeight() / 2.0f;
+                float f4 = measuredHeight2;
                 canvas2 = canvas;
-                canvas2.drawArc(rectF, 0.0f, 360.0f, false, paint2);
-                paint.setColor(i);
-                paint.setAlpha((int) (view.getAlpha() * paint.getAlpha()));
-                paint3.setColor(i);
-                paint3.setAlpha((int) (view.getAlpha() * 255.0f));
-                float M = f - gl.M(3.0f);
-                if (v08Var != null && v08Var.getSelectedColorIndex() != 0) {
-                    M = gl.S1(f - gl.M(3.0f), gl.M(2.0f) + f, yfbVar.t1);
-                }
-                nz7.G1(x, y, M, paint.getColor(), canvas2);
-                if (v08Var != null && v08Var.getSelectedColorIndex() == 0) {
-                    paint3.setAlpha((int) (view.getAlpha() * paint3.getAlpha() * yfbVar.t1));
-                    canvas2.drawCircle(x, y, sw6.B(1.0f, yfbVar.t1, paint3.getStrokeWidth() + gl.M(3.0f), f), paint3);
-                }
+                canvas2.drawLine(0.0f, f4, getMeasuredWidth(), f4, paint);
             } else {
-                canvas2 = canvas;
+                measuredHeight = getMeasuredHeight() - gl.M(64.0f);
             }
-            canvas2.restore();
+            measuredHeight2 = measuredHeight;
+            float f42 = measuredHeight2;
+            canvas2 = canvas;
+            canvas2.drawLine(0.0f, f42, getMeasuredWidth(), f42, paint);
+        } else {
+            canvas2 = canvas;
+        }
+        float f5 = this.r;
+        if (f5 != 0.0f) {
+            paint.setAlpha((int) (f5 * 255.0f));
+            int i5 = this.w;
+            if (i5 == 1) {
+                measuredWidth = gl.M(8.0f);
+            } else if (i5 == 2) {
+                measuredWidth2 = getMeasuredWidth() / 2.0f;
+                float f6 = measuredWidth2;
+                canvas2.drawLine(f6, 0.0f, f6, getMeasuredHeight(), paint);
+            } else {
+                measuredWidth = getMeasuredWidth() - gl.M(8.0f);
+            }
+            measuredWidth2 = measuredWidth;
+            float f62 = measuredWidth2;
+            canvas2.drawLine(f62, 0.0f, f62, getMeasuredHeight(), paint);
         }
     }
 
     @Override
-    public final void setTranslationY(float f) {
-        super.setTranslationY(f);
-        u08 u08Var = this.e.K0;
-        if (u08Var != null) {
-            u08Var.invalidate();
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        zfb zfbVar = this.y;
+        h18 h18Var = zfbVar.H0;
+        if (zfbVar.H1 <= 0) {
+            zfbVar.H1 = h18Var.getMeasuredWidth();
         }
+        if (zfbVar.I1 <= 0) {
+            zfbVar.I1 = h18Var.getMeasuredHeight();
+        }
+        zfbVar.G0();
     }
 }

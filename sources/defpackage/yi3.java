@@ -25,13 +25,13 @@ public final class yi3 implements Runnable {
                 yk3 yk3Var = xk3Var.L;
                 uk3 uk3Var = xk3Var.a;
                 if (uk3Var != null && uk3Var.getScrollState() == 0 && xk3Var.a.getChildCount() > 0 && xk3Var.a.getLayoutManager() != null) {
-                    if (xk3Var.s == 0 && yk3Var.x3() && xk3Var.w == 2) {
+                    if (xk3Var.s == 0 && yk3Var.y3() && xk3Var.w == 2) {
                         z = true;
                     } else {
                         z = false;
                     }
                     float f = yk3Var.O;
-                    b86 b86Var = (b86) xk3Var.a.getLayoutManager();
+                    a86 a86Var = (a86) xk3Var.a.getLayoutManager();
                     View view = null;
                     int i2 = Integer.MAX_VALUE;
                     int i3 = -1;
@@ -55,7 +55,7 @@ public final class yi3 implements Runnable {
                             } else {
                                 i = i3;
                             }
-                            b86Var.g1(i, (int) top);
+                            a86Var.g1(i, (int) top);
                             return;
                         }
                         return;

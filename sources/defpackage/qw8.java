@@ -1,152 +1,124 @@
 package defpackage;
 
 import android.animation.ValueAnimator;
-import android.content.Context;
-import android.graphics.Canvas;
 import android.graphics.Paint;
+import android.graphics.Rect;
 import android.graphics.RectF;
-import android.graphics.Typeface;
-import android.text.TextPaint;
+import android.graphics.drawable.GradientDrawable;
 import android.view.View;
+import java.util.Arrays;
 import org.telegram.ui.ActionBar.a;
-import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.ProfileActivity;
-public final class qw8 extends View {
-    public static final int r = 0;
-    public final RectF a;
-    public final TextPaint b;
-    public final Paint c;
-    public final ValueAnimator d;
-    public final float[] e;
-    public final cz7 f;
-    public boolean h;
-    public final ProfileActivity n;
+public final class qw8 extends View implements tx8 {
+    public final float[] E;
+    public boolean F;
+    public float G;
+    public float H;
+    public float[] I;
+    public long J;
+    public float K;
+    public int L;
+    public float M;
+    public int N;
+    public float O;
+    public int P;
+    public final ProfileActivity Q;
+    public final int a;
+    public final Rect b;
+    public final Rect c;
+    public final RectF d;
+    public final GradientDrawable e;
+    public final GradientDrawable f;
+    public final ValueAnimator h;
+    public final float[] n;
+    public final Paint r;
+    public final Paint s;
+    public final Paint w;
+    public final GradientDrawable[] x;
+    public final boolean[] y;
 
-    public qw8(ProfileActivity profileActivity, Context context) {
-        super(context);
-        this.n = profileActivity;
-        this.a = new RectF();
-        this.e = new float[]{0.0f, 1.0f};
-        cz7 adapter = profileActivity.o0.getAdapter();
-        this.f = adapter;
-        setVisibility(8);
-        TextPaint textPaint = new TextPaint(1);
-        this.b = textPaint;
-        textPaint.setColor(-1);
-        textPaint.setTypeface(Typeface.SANS_SERIF);
-        textPaint.setTextAlign(Paint.Align.CENTER);
-        textPaint.setTextSize(gl.O(15.0f));
-        Paint paint = new Paint(1);
-        this.c = paint;
-        paint.setColor(637534208);
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-        this.d = ofFloat;
-        ofFloat.setInterpolator(q53.j);
-        ofFloat.addUpdateListener(new vs7(this, (byte) 22));
-        ofFloat.addListener(new fh4((byte) 25, this, profileActivity.n1));
-        profileActivity.o0.b(new hj2(this, (byte) 1));
-        adapter.a.registerObserver(new a63(this, (byte) 2));
+    public qw8(org.telegram.ui.ProfileActivity r7, android.content.Context r8) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.qw8.<init>(org.telegram.ui.ProfileActivity, android.content.Context):void");
     }
 
-    public final void a(boolean z) {
-        a aVar;
-        int i;
-        a aVar2;
-        ProfileActivity profileActivity = this.n;
-        if (z) {
-            pw8 pw8Var = profileActivity.N;
-            pw8Var.K = pw8Var.M;
-            pw8Var.L = pw8Var.N;
-            pw8Var.O = 0.0f;
-            pw8Var.P = 1;
-        }
-        profileActivity.N.invalidate();
-        float measureText = this.b.measureText(((String) this.f.d(profileActivity.o0.getCurrentItem())).toString());
-        float measuredWidth = getMeasuredWidth() - gl.M(54.0f);
-        RectF rectF = this.a;
-        rectF.right = measuredWidth;
-        rectF.left = measuredWidth - (gl.O(16.0f) + measureText);
-        aVar = ((e) profileActivity).actionBar;
-        if (aVar != null) {
-            aVar2 = ((e) profileActivity).actionBar;
-            if (aVar2.getOccupyStatusBar()) {
-                i = gl.m;
-                float M = gl.M(15.0f) + i;
-                rectF.top = M;
-                rectF.bottom = M + gl.M(26.0f);
-                setPivotX(rectF.centerX());
-                setPivotY(rectF.centerY());
-                invalidate();
-            }
-        }
-        i = 0;
-        float M2 = gl.M(15.0f) + i;
-        rectF.top = M2;
-        rectF.bottom = M2 + gl.M(26.0f);
-        setPivotX(rectF.centerX());
-        setPivotY(rectF.centerY());
+    @Override
+    public final void a() {
+        Arrays.fill(this.y, false);
+        postInvalidateOnAnimation();
+    }
+
+    @Override
+    public final void b(boolean z) {
+        this.y[!z ? 1 : 0] = true;
+        postInvalidateOnAnimation();
+    }
+
+    @Override
+    public final void c() {
+        RectF rectF = ProfileActivity.Z6;
+        this.Q.e4(false);
+    }
+
+    @Override
+    public final void d() {
         invalidate();
     }
 
-    public final void b(float f) {
-        boolean z;
-        ProfileActivity profileActivity = this.n;
-        if (profileActivity.q2 && profileActivity.o0.getRealCount() > 20) {
-            z = true;
-        } else {
-            z = false;
+    public final void e(boolean z, float f) {
+        int i = (int) (255.0f * f);
+        this.e.setAlpha(i);
+        this.f.setAlpha(i);
+        this.r.setAlpha((int) (66.0f * f));
+        this.s.setAlpha((int) (85.0f * f));
+        this.w.setAlpha(i);
+        this.H = f;
+        if (!z) {
+            this.G = f;
         }
-        if (z != this.h) {
-            this.h = z;
-            ValueAnimator valueAnimator = this.d;
+        invalidate();
+    }
+
+    public final void f(boolean z, float f) {
+        if (z != this.F) {
+            this.F = z;
+            ValueAnimator valueAnimator = this.h;
             valueAnimator.cancel();
-            float animatedFraction = valueAnimator.getAnimatedFraction();
-            float[] fArr = this.e;
-            float T1 = gl.T1(animatedFraction, fArr);
-            float f2 = 0.0f;
-            if (f <= 0.0f) {
-                valueAnimator.setDuration(0L);
-            } else if (z) {
+            float f2 = this.G;
+            float[] fArr = this.n;
+            float T1 = gl.T1(f2, fArr);
+            float f3 = 1.0f;
+            if (z) {
                 valueAnimator.setDuration(((1.0f - T1) * 250.0f) / f);
             } else {
                 valueAnimator.setDuration((250.0f * T1) / f);
             }
             fArr[0] = T1;
-            if (z) {
-                f2 = 1.0f;
+            if (!z) {
+                f3 = 0.0f;
             }
-            fArr[1] = f2;
+            fArr[1] = f3;
             valueAnimator.start();
         }
     }
 
-    public final void c() {
-        bv8 bv8Var;
-        ProfileActivity profileActivity = this.n;
-        if (profileActivity.T0 != null && (bv8Var = profileActivity.o0) != null && profileActivity.q2) {
-            int realPosition = bv8Var.getRealPosition();
-            rqa rqaVar = profileActivity.T0;
-            if (realPosition == 0) {
-                rqaVar.u(33);
-                profileActivity.T0.S(36);
-                return;
-            }
-            rqaVar.S(33);
-            profileActivity.T0.u(36);
-        }
-    }
-
     @Override
-    public final void onDraw(Canvas canvas) {
-        float O = gl.O(12.0f);
-        Paint paint = this.c;
-        RectF rectF = this.a;
-        canvas.drawRoundRect(rectF, O, O, paint);
-        canvas.drawText(((String) this.f.d(this.n.o0.getCurrentItem())).toString(), rectF.centerX(), gl.O(18.5f) + rectF.top, this.b);
+    public final void onDraw(android.graphics.Canvas r32) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.qw8.onDraw(android.graphics.Canvas):void");
     }
 
     @Override
     public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        a(false);
+        int currentActionBarHeight = a.getCurrentActionBarHeight() + this.a;
+        Rect rect = this.b;
+        rect.set(0, 0, i, (int) (currentActionBarHeight * 0.5f));
+        Rect rect2 = this.c;
+        rect2.set(0, (int) (i2 - (gl.M(72.0f) * 0.5f)), i, i2);
+        this.e.setBounds(0, rect.bottom, i, gl.M(16.0f) + currentActionBarHeight);
+        RectF rectF = ProfileActivity.Z6;
+        this.f.setBounds(0, ((i2 - this.Q.X1()) - gl.M(72.0f)) - gl.M(24.0f), i, rect2.top);
+        GradientDrawable[] gradientDrawableArr = this.x;
+        int i5 = i / 5;
+        gradientDrawableArr[0].setBounds(0, 0, i5, i2);
+        gradientDrawableArr[1].setBounds(i - i5, 0, i, i2);
     }
 }

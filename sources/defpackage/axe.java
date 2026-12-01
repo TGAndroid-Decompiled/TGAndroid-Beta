@@ -1,43 +1,35 @@
 package defpackage;
 
-import java.util.concurrent.atomic.AtomicReferenceFieldUpdater;
-public final class axe extends rbf {
-    public final AtomicReferenceFieldUpdater a;
-    public final AtomicReferenceFieldUpdater b;
-    public final AtomicReferenceFieldUpdater c;
-    public final AtomicReferenceFieldUpdater d;
-    public final AtomicReferenceFieldUpdater e;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class axe extends c4 {
+    public static final Parcelable.Creator<axe> CREATOR = new ase((byte) 14);
+    public final int a;
+    public final float b;
+    public final int c;
 
-    public axe(AtomicReferenceFieldUpdater atomicReferenceFieldUpdater, AtomicReferenceFieldUpdater atomicReferenceFieldUpdater2, AtomicReferenceFieldUpdater atomicReferenceFieldUpdater3, AtomicReferenceFieldUpdater atomicReferenceFieldUpdater4, AtomicReferenceFieldUpdater atomicReferenceFieldUpdater5) {
-        this.a = atomicReferenceFieldUpdater;
-        this.b = atomicReferenceFieldUpdater2;
-        this.c = atomicReferenceFieldUpdater3;
-        this.d = atomicReferenceFieldUpdater4;
-        this.e = atomicReferenceFieldUpdater5;
+    public axe(int i, int i2, float f, int i3) {
+        if (i == 1) {
+            this.a = i2;
+            this.b = f;
+            this.c = i3;
+            return;
+        }
+        te6.i("Unknown language.");
+        throw null;
     }
 
     @Override
-    public final void a(gaf gafVar, gaf gafVar2) {
-        this.b.lazySet(gafVar, gafVar2);
-    }
-
-    @Override
-    public final void b(gaf gafVar, Thread thread) {
-        this.a.lazySet(gafVar, thread);
-    }
-
-    @Override
-    public final boolean c(gff gffVar, ome omeVar, ome omeVar2) {
-        return adf.a(this.d, gffVar, omeVar, omeVar2);
-    }
-
-    @Override
-    public final boolean d(gff gffVar, Object obj, Object obj2) {
-        return adf.a(this.e, gffVar, obj, obj2);
-    }
-
-    @Override
-    public final boolean e(gff gffVar, gaf gafVar, gaf gafVar2) {
-        return adf.a(this.c, gffVar, gafVar, gafVar2);
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = y3f.r(parcel, 20293);
+        y3f.q(parcel, 2, 4);
+        parcel.writeInt(1);
+        y3f.q(parcel, 3, 4);
+        parcel.writeInt(this.a);
+        y3f.q(parcel, 4, 4);
+        parcel.writeFloat(this.b);
+        y3f.q(parcel, 5, 4);
+        parcel.writeInt(this.c);
+        y3f.s(parcel, r);
     }
 }

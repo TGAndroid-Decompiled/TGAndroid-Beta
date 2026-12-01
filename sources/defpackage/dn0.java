@@ -6,7 +6,7 @@ public final class dn0 implements Runnable {
     public final byte a = 0;
     public final TLRPC.Chat b;
 
-    public dn0(wza wzaVar, TLRPC.Chat chat) {
+    public dn0(xza xzaVar, TLRPC.Chat chat) {
         this.b = chat;
     }
 
@@ -24,7 +24,7 @@ public final class dn0 implements Runnable {
                 }
                 return;
             default:
-                wza.b2(v6b.d0(chat, true));
+                xza.b2(w6b.e0(chat, true));
                 return;
         }
     }

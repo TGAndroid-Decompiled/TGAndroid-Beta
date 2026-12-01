@@ -1,13 +1,37 @@
 package defpackage;
-public abstract class rod {
-    public static final ha4 a;
-    public static final ha4[] b;
 
-    static {
-        ha4 ha4Var = new ha4("sms_code_autofill", 2L);
-        ha4 ha4Var2 = new ha4("sms_code_browser", 2L);
-        ha4 ha4Var3 = new ha4("sms_retrieve", 1L);
-        a = ha4Var3;
-        b = new ha4[]{ha4Var, ha4Var2, ha4Var3, new ha4("user_consent", 3L)};
+import java.util.Iterator;
+public final class rod extends hld {
+    public final transient xod h;
+    public final transient uod n;
+
+    public rod(xod xodVar, uod uodVar) {
+        super((byte) 0);
+        this.h = xodVar;
+        this.n = uodVar;
+    }
+
+    @Override
+    public final boolean contains(Object obj) {
+        if (this.h.get(obj) != null) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final int h(Object[] objArr) {
+        return this.n.h(objArr);
+    }
+
+    @Override
+    public final Iterator iterator() {
+        return this.n.listIterator(0);
+    }
+
+    @Override
+    public final int size() {
+        this.h.getClass();
+        return 1;
     }
 }

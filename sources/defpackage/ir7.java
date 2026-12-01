@@ -1,10 +1,7 @@
 package defpackage;
-public final class ir7 {
-    public final int a;
-    public final Object[] b;
 
-    public ir7(int i, Object[] objArr) {
-        this.a = i;
-        this.b = objArr;
-    }
+import android.os.SystemClock;
+public final class ir7 {
+    public int[] a;
+    public final long b = SystemClock.elapsedRealtime();
 }

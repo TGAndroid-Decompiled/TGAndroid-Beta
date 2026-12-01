@@ -1,20 +1,40 @@
 package defpackage;
-
-import android.os.Build;
-import android.view.inputmethod.EditorInfo;
-import android.view.inputmethod.InputConnection;
 public abstract class qve {
-    public static InputConnection a(InputConnection inputConnection, EditorInfo editorInfo, gt5 gt5Var) {
-        if (editorInfo != null) {
-            if (Build.VERSION.SDK_INT >= 25) {
-                return new et5(inputConnection, gt5Var);
+    public static void a(vpb vpbVar, vpb vpbVar2, int i) {
+        if (vpbVar != null && vpbVar2 != null && vpbVar != vpbVar2) {
+            StringBuilder sb = new StringBuilder(i);
+            sb.append(vpbVar.g);
+            em6 em6Var = (em6) vpbVar2.f;
+            for (em6 em6Var2 = (em6) vpbVar.f; em6Var2 != em6Var; em6Var2 = (em6) em6Var2.f) {
+                sb.append(((vpb) em6Var2).g);
+                em6Var2.g();
             }
-            if (dw3.a(editorInfo).length == 0) {
-                return inputConnection;
-            }
-            return new ft5(inputConnection, gt5Var);
+            vpbVar.g = sb.toString();
         }
-        s5d.j("editorInfo must be non-null");
-        return null;
+    }
+
+    public static void b(em6 em6Var, em6 em6Var2) {
+        vpb vpbVar = null;
+        vpb vpbVar2 = null;
+        int i = 0;
+        while (em6Var != null) {
+            if (em6Var instanceof vpb) {
+                vpbVar2 = (vpb) em6Var;
+                if (vpbVar == null) {
+                    vpbVar = vpbVar2;
+                }
+                i = vpbVar2.g.length() + i;
+            } else {
+                a(vpbVar, vpbVar2, i);
+                vpbVar = null;
+                vpbVar2 = null;
+                i = 0;
+            }
+            if (em6Var == em6Var2) {
+                break;
+            }
+            em6Var = (em6) em6Var.f;
+        }
+        a(vpbVar, vpbVar2, i);
     }
 }

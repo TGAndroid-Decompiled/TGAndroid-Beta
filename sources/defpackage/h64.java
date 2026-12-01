@@ -1,17 +1,15 @@
 package defpackage;
-public final class h64 extends j64 {
-    public final jb1 c;
-    public final l64 d;
+public final class h64 extends i64 {
+    public final sxb c;
 
-    public h64(l64 l64Var, long j, jb1 jb1Var) {
+    public h64(long j, sxb sxbVar) {
         super(j);
-        this.d = l64Var;
-        this.c = jb1Var;
+        this.c = sxbVar;
     }
 
     @Override
     public final void run() {
-        this.c.C(this.d);
+        this.c.run();
     }
 
     @Override

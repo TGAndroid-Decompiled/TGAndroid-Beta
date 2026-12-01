@@ -17,12 +17,12 @@ public final class hn1 implements su2 {
                 ov1 ov1Var = this.b;
                 if (intValue == 0) {
                     ov1Var.A1 = 0;
-                    ov1Var.hd(true);
+                    ov1Var.id(true);
                     ov1Var.getMessagesController().B3(ov1Var.l6, ov1Var.c());
                     return;
                 }
-                ov1Var.hd(true);
-                ov1Var.J(num.intValue(), 0, 0, 0, false, true);
+                ov1Var.id(true);
+                ov1Var.K(num.intValue(), 0, 0, 0, false, true);
                 return;
             case 1:
                 Integer num2 = (Integer) obj;
@@ -30,7 +30,7 @@ public final class hn1 implements su2 {
                 ov1 ov1Var2 = this.b;
                 if (intValue2 == 0) {
                     ov1Var2.B1 = 0;
-                    ov1Var2.gd(true);
+                    ov1Var2.hd(true);
                     ov1Var2.getMessagesController().A3(ov1Var2.l6, ov1Var2.c());
                     return;
                 }
@@ -39,15 +39,15 @@ public final class hn1 implements su2 {
                 if (i <= 0) {
                     ov1Var2.getMessagesController().A3(ov1Var2.l6, ov1Var2.c());
                 }
-                ov1Var2.gd(true);
-                ov1Var2.J(num2.intValue(), 0, 0, 0, false, true);
+                ov1Var2.hd(true);
+                ov1Var2.K(num2.intValue(), 0, 0, 0, false, true);
                 return;
             default:
                 boolean booleanValue = ((Boolean) obj).booleanValue();
                 ov1 ov1Var3 = this.b;
                 ov1Var3.x7 = booleanValue;
                 if (!booleanValue) {
-                    ov1Var3.M6();
+                    ov1Var3.N6();
                     return;
                 }
                 return;

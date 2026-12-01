@@ -1,26 +1,39 @@
 package defpackage;
-public final class gnf extends cmf implements Runnable {
-    public final Runnable n;
 
-    public gnf(Runnable runnable) {
-        runnable.getClass();
-        this.n = runnable;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.HashSet;
+public final class gnf extends c4 {
+    public static final Parcelable.Creator<gnf> CREATOR = new laf((byte) 25);
+    public final ArrayList a;
+
+    public gnf(ArrayList arrayList) {
+        x1f.h(arrayList);
+        this.a = arrayList;
     }
 
-    @Override
-    public final String a() {
-        return sw6.o("task=[", this.n.toString(), "]");
-    }
-
-    @Override
-    public final void run() {
-        try {
-            this.n.run();
-        } catch (Error | RuntimeException e) {
-            if (cmf.f.f(this, null, new vlf(e))) {
-                cmf.g(this);
+    public final boolean equals(Object obj) {
+        if (obj instanceof gnf) {
+            ArrayList arrayList = ((gnf) obj).a;
+            ArrayList arrayList2 = this.a;
+            if (arrayList2.containsAll(arrayList) && arrayList.containsAll(arrayList2)) {
+                return true;
             }
-            throw e;
+            return false;
         }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{new HashSet(this.a)});
+    }
+
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = y3f.r(parcel, 20293);
+        y3f.p(parcel, 1, this.a);
+        y3f.s(parcel, r);
     }
 }

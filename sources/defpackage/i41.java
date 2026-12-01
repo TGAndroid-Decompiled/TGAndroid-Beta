@@ -29,7 +29,7 @@ public final class i41 implements Runnable {
                 SharedPreferences.Editor remove = edit.remove("dialog_botid" + j41Var.s);
                 SharedPreferences.Editor remove2 = remove.remove("dialog_boturl" + j41Var.s);
                 remove2.remove("dialog_botflags" + j41Var.s).apply();
-                nr7.f(i).k(80, Long.valueOf(j41Var.s));
+                or7.f(i).k(80, Long.valueOf(j41Var.s));
                 k41.a(i).f = false;
                 return;
             default:

@@ -1,25 +1,51 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-import android.widget.FrameLayout;
-public final class csa extends FrameLayout {
-    public final yra a;
-    public final View b;
-
-    public csa(Context context, ysb ysbVar) {
-        super(context);
-        View view = new View(context);
-        this.b = view;
-        addView(view, uxe.o(-1, -1));
-        aub.h(ctb.h5, ysbVar, view);
-        yra yraVar = new yra(context, ysbVar);
-        this.a = yraVar;
-        addView(yraVar, uxe.d(-1, -1.0f, 48, 0.0f, 0.0f, 0.0f, 0.0f));
-        aub.Z(this, getContext(), 2131231237, ctb.b7);
+import android.os.Bundle;
+import android.widget.LinearLayout;
+public abstract class csa extends LinearLayout {
+    public boolean a() {
+        return this instanceof ki6;
     }
 
-    public void setCallBack(xra xraVar) {
-        this.a.setCallback(xraVar);
+    public boolean b() {
+        return this instanceof ki6;
+    }
+
+    public boolean c(boolean z) {
+        return true;
+    }
+
+    public String getHeaderName() {
+        return "";
+    }
+
+    public void e() {
+    }
+
+    public void f() {
+    }
+
+    public void g() {
+    }
+
+    public void i() {
+    }
+
+    public void j() {
+    }
+
+    public void updateColors() {
+    }
+
+    public void h(String str) {
+    }
+
+    public void k(Bundle bundle) {
+    }
+
+    public void l(Bundle bundle) {
+    }
+
+    public void m(Bundle bundle, boolean z) {
     }
 }

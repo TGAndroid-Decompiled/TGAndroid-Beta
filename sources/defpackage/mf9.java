@@ -1,4 +1,12 @@
 package defpackage;
-public interface mf9 {
-    void f(long j, m28 m28Var);
+
+import java.util.ArrayList;
+public final class mf9 implements Comparable {
+    public long b = -9223372036854775807L;
+    public final ArrayList a = new ArrayList();
+
+    @Override
+    public final int compareTo(Object obj) {
+        return Long.compare(this.b, ((mf9) obj).b);
+    }
 }

@@ -1,211 +1,180 @@
 package defpackage;
 
-import java.nio.charset.Charset;
-import java.util.AbstractList;
-import java.util.Arrays;
-import java.util.Collection;
-import java.util.RandomAccess;
-public final class dpf extends snf implements RandomAccess, fpf, wqf {
-    public static final dpf d = new dpf(new int[0], 0, false);
-    public int[] b;
-    public int c;
+import j$.util.concurrent.ConcurrentHashMap;
+import java.lang.reflect.InvocationTargetException;
+import java.lang.reflect.Method;
+import java.util.Map;
+public abstract class dpf extends rnf {
+    private static final Map zzb = new ConcurrentHashMap();
+    protected krf zzc;
+    private int zzd;
 
-    public dpf(int[] iArr, int i, boolean z) {
-        super(z);
-        this.b = iArr;
-        this.c = i;
+    public dpf() {
+        this.zza = 0;
+        this.zzd = -1;
+        this.zzc = krf.e;
+    }
+
+    public static lpf b(lpf lpfVar) {
+        int i;
+        int size = lpfVar.size();
+        if (size == 0) {
+            i = 10;
+        } else {
+            i = size << 1;
+        }
+        return lpfVar.zzg(i);
+    }
+
+    public static Object c(Method method, dpf dpfVar, Object... objArr) {
+        try {
+            return method.invoke(dpfVar, objArr);
+        } catch (IllegalAccessException e) {
+            nic.g("Couldn't use Java reflection to implement protocol message reflection.", e);
+            return null;
+        } catch (InvocationTargetException e2) {
+            Throwable cause = e2.getCause();
+            if (!(cause instanceof RuntimeException)) {
+                if (!(cause instanceof Error)) {
+                    nic.g("Unexpected exception thrown by generated accessor method.", cause);
+                    return null;
+                }
+                throw ((Error) cause);
+            }
+            throw ((RuntimeException) cause);
+        }
+    }
+
+    public static void e(Class cls, dpf dpfVar) {
+        dpfVar.d();
+        zzb.put(cls, dpfVar);
+    }
+
+    public static dpf k(Class cls) {
+        Map map = zzb;
+        dpf dpfVar = (dpf) map.get(cls);
+        if (dpfVar == null) {
+            try {
+                Class.forName(cls.getName(), true, cls.getClassLoader());
+                dpfVar = (dpf) map.get(cls);
+            } catch (ClassNotFoundException e) {
+                dt3.f("Class initialization cannot fail.", e);
+                return null;
+            }
+        }
+        if (dpfVar == null) {
+            try {
+                dpf dpfVar2 = (dpf) ((dpf) orf.a.allocateInstance(cls)).h(6, null);
+                if (dpfVar2 != null) {
+                    map.put(cls, dpfVar2);
+                    return dpfVar2;
+                }
+                rmb.c();
+                return null;
+            } catch (InstantiationException e2) {
+                wka.k(e2);
+                return null;
+            }
+        }
+        return dpfVar;
     }
 
     @Override
-    public final void add(int i, Object obj) {
-        int i2;
-        int intValue = ((Integer) obj).intValue();
-        h();
-        if (i >= 0 && i <= (i2 = this.c)) {
-            int i3 = i + 1;
-            int[] iArr = this.b;
-            if (i2 < iArr.length) {
-                System.arraycopy(iArr, i, iArr, i3, i2 - i);
-            } else {
-                int[] iArr2 = new int[sw6.z(i2, 3, 2, 1)];
-                System.arraycopy(iArr, 0, iArr2, 0, i);
-                System.arraycopy(this.b, i, iArr2, i3, this.c - i);
-                this.b = iArr2;
+    public final int a(brf brfVar) {
+        if (g()) {
+            int d = brfVar.d(this);
+            if (d >= 0) {
+                return d;
             }
-            this.b[i] = intValue;
-            this.c++;
-            ((AbstractList) this).modCount++;
-            return;
+            rmb.g(nm9.j(d, "serialized size must be non-negative, was "));
+            return 0;
         }
-        et3.g(m00.h(i, this.c, "Index:", ", Size:"));
+        int i = this.zzd & Integer.MAX_VALUE;
+        if (i == Integer.MAX_VALUE) {
+            int d2 = brfVar.d(this);
+            if (d2 >= 0) {
+                this.zzd = (this.zzd & Integer.MIN_VALUE) | d2;
+                return d2;
+            }
+            rmb.g(nm9.j(d2, "serialized size must be non-negative, was "));
+            return 0;
+        }
+        return i;
     }
 
-    @Override
-    public final boolean addAll(Collection collection) {
-        h();
-        Charset charset = lpf.a;
-        collection.getClass();
-        if (!(collection instanceof dpf)) {
-            return super.addAll(collection);
-        }
-        dpf dpfVar = (dpf) collection;
-        int i = dpfVar.c;
-        if (i == 0) {
-            return false;
-        }
-        int i2 = this.c;
-        if (Integer.MAX_VALUE - i2 >= i) {
-            int i3 = i2 + i;
-            int[] iArr = this.b;
-            if (i3 > iArr.length) {
-                iArr = Arrays.copyOf(iArr, i3);
-                this.b = iArr;
-            }
-            System.arraycopy(dpfVar.b, 0, iArr, this.c, dpfVar.c);
-            this.c = i3;
-            ((AbstractList) this).modCount++;
+    public final void d() {
+        this.zzd &= Integer.MAX_VALUE;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
             return true;
         }
-        throw new OutOfMemoryError();
+        if (obj == null || getClass() != obj.getClass()) {
+            return false;
+        }
+        return yqf.c.a(getClass()).b(this, (dpf) obj);
     }
 
-    @Override
-    public final boolean contains(Object obj) {
-        if (indexOf(obj) != -1) {
+    public final void f() {
+        this.zzd = (this.zzd & Integer.MIN_VALUE) | Integer.MAX_VALUE;
+    }
+
+    public final boolean g() {
+        if ((this.zzd & Integer.MIN_VALUE) != 0) {
             return true;
         }
         return false;
     }
 
-    @Override
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof dpf)) {
-            return super.equals(obj);
-        }
-        dpf dpfVar = (dpf) obj;
-        if (this.c != dpfVar.c) {
-            return false;
-        }
-        int[] iArr = dpfVar.b;
-        for (int i = 0; i < this.c; i++) {
-            if (this.b[i] != iArr[i]) {
-                return false;
-            }
-        }
-        return true;
-    }
+    public abstract Object h(int i, dpf dpfVar);
 
-    @Override
-    public final Object get(int i) {
-        i(i);
-        return Integer.valueOf(this.b[i]);
-    }
-
-    @Override
     public final int hashCode() {
-        int i = 1;
-        for (int i2 = 0; i2 < this.c; i2++) {
-            i = (i * 31) + this.b[i2];
-        }
-        return i;
-    }
-
-    public final void i(int i) {
-        if (i >= 0 && i < this.c) {
-            return;
-        }
-        et3.g(m00.h(i, this.c, "Index:", ", Size:"));
-    }
-
-    @Override
-    public final int indexOf(Object obj) {
-        if (!(obj instanceof Integer)) {
-            return -1;
-        }
-        int intValue = ((Integer) obj).intValue();
-        int i = this.c;
-        for (int i2 = 0; i2 < i; i2++) {
-            if (this.b[i2] == intValue) {
-                return i2;
+        if (!g()) {
+            int i = this.zza;
+            if (i == 0) {
+                int e = yqf.c.a(getClass()).e(this);
+                this.zza = e;
+                return e;
             }
+            return i;
         }
-        return -1;
+        return yqf.c.a(getClass()).e(this);
     }
 
-    @Override
-    public final Object remove(int i) {
-        int i2;
-        h();
-        i(i);
-        int[] iArr = this.b;
-        int i3 = iArr[i];
-        if (i < this.c - 1) {
-            System.arraycopy(iArr, i + 1, iArr, i, (i2 - i) - 1);
+    public final int i() {
+        if (g()) {
+            int d = yqf.c.a(getClass()).d(this);
+            if (d >= 0) {
+                return d;
+            }
+            rmb.g(nm9.j(d, "serialized size must be non-negative, was "));
+            return 0;
         }
-        this.c--;
-        ((AbstractList) this).modCount++;
-        return Integer.valueOf(i3);
-    }
-
-    @Override
-    public final void removeRange(int i, int i2) {
-        h();
-        if (i2 >= i) {
-            int[] iArr = this.b;
-            System.arraycopy(iArr, i2, iArr, i, this.c - i2);
-            this.c -= i2 - i;
-            ((AbstractList) this).modCount++;
-            return;
+        int i = this.zzd & Integer.MAX_VALUE;
+        if (i != Integer.MAX_VALUE) {
+            return i;
         }
-        et3.g("toIndex < fromIndex");
-    }
-
-    @Override
-    public final Object set(int i, Object obj) {
-        int intValue = ((Integer) obj).intValue();
-        h();
-        i(i);
-        int[] iArr = this.b;
-        int i2 = iArr[i];
-        iArr[i] = intValue;
-        return Integer.valueOf(i2);
-    }
-
-    @Override
-    public final int size() {
-        return this.c;
-    }
-
-    @Override
-    public final kpf zzg(int i) {
-        if (i >= this.c) {
-            return new dpf(Arrays.copyOf(this.b, i), this.c, true);
+        int d2 = yqf.c.a(getClass()).d(this);
+        if (d2 >= 0) {
+            this.zzd = (this.zzd & Integer.MIN_VALUE) | d2;
+            return d2;
         }
-        ze8.d();
-        return null;
+        rmb.g(nm9.j(d2, "serialized size must be non-negative, was "));
+        return 0;
     }
 
-    public final void zzh(int i) {
-        h();
-        int i2 = this.c;
-        int[] iArr = this.b;
-        if (i2 == iArr.length) {
-            int[] iArr2 = new int[sw6.z(i2, 3, 2, 1)];
-            System.arraycopy(iArr, 0, iArr2, 0, i2);
-            this.b = iArr2;
-            iArr = iArr2;
-        }
-        int i3 = this.c;
-        this.c = i3 + 1;
-        iArr[i3] = i;
+    public final cpf j() {
+        return (cpf) h(5, null);
     }
 
-    @Override
-    public final boolean add(Object obj) {
-        zzh(((Integer) obj).intValue());
-        return true;
+    public final String toString() {
+        String obj = super.toString();
+        char[] cArr = mqf.a;
+        StringBuilder sb = new StringBuilder();
+        sb.append("# ");
+        sb.append(obj);
+        mqf.c(this, sb, 0);
+        return sb.toString();
     }
 }

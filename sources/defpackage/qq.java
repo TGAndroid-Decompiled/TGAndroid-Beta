@@ -1,5 +1,5 @@
 package defpackage;
-public final class qq extends yl6 {
+public final class qq extends xl6 {
     public final rq f;
 
     public qq(rq rqVar) {

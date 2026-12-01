@@ -1,4 +1,4 @@
 package defpackage;
-public abstract class tdc extends ty2 {
-    public static final int c = 0;
+public final class tdc extends h5b {
+    public static final tdc b = new h5b(-1);
 }

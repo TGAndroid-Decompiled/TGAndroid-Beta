@@ -1,11 +1,22 @@
 package defpackage;
-public enum r1c extends v1c {
+public enum r1c extends x1c {
     public r1c() {
-        super("ScriptData", 5);
+        super("BogusDoctype", 65);
     }
 
     @Override
-    public final void c(fzb fzbVar, wk1 wk1Var) {
-        v1c.d(fzbVar, wk1Var, this, v1c.G);
+    public final void c(hzb hzbVar, wk1 wk1Var) {
+        char d = wk1Var.d();
+        szb szbVar = x1c.a;
+        if (d != '>') {
+            if (d != 65535) {
+                return;
+            }
+            hzbVar.j();
+            hzbVar.c = szbVar;
+            return;
+        }
+        hzbVar.j();
+        hzbVar.c = szbVar;
     }
 }

@@ -1,41 +1,33 @@
 package defpackage;
 
-import android.view.View;
-public final class gf5 implements View.OnClickListener {
+import org.telegram.ui.PremiumPreviewFragment;
+public final class gf5 implements Runnable {
     public final byte a;
-    public final sf5 b;
+    public final rf5 b;
 
-    public gf5(sf5 sf5Var, byte b) {
+    public gf5(rf5 rf5Var, byte b) {
         this.a = b;
-        this.b = sf5Var;
+        this.b = rf5Var;
     }
 
     @Override
-    public final void onClick(View view) {
+    public final void run() {
         byte b = this.a;
-        sf5 sf5Var = this.b;
+        rf5 rf5Var = this.b;
         switch (b) {
             case 0:
-                sf5Var.Y = null;
-                sf5Var.a0.b();
-                sf5Var.h.b();
-                sf5Var.l0();
-                sf5Var.v0();
-                sf5Var.w0();
+                rf5Var.finishFragment();
                 return;
             case 1:
-                sf5Var.f.r.clearFocus();
-                sf5Var.f.r.requestFocus();
-                gl.F3(sf5Var.f.r);
+                rf5Var.k0();
+                rf5Var.g0();
                 return;
             case 2:
-                sf5Var.r0();
-                return;
-            case 3:
-                sf5Var.q0(sf5Var.n0());
+                rf5Var.getClass();
+                rf5Var.presentFragment(new PremiumPreviewFragment(0, "noncontacts"));
                 return;
             default:
-                sf5Var.q0(sf5Var.n0());
+                rf5Var.n.postOnAnimation(new gf5(rf5Var, (byte) 1));
                 return;
         }
     }

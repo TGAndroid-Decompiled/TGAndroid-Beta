@@ -4,14 +4,14 @@ import android.content.Context;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
 public final class rv1 extends FrameLayout {
-    public final ysb a;
+    public final atb a;
     public qv1 b;
     public iz2 c;
     public boolean d;
 
-    public rv1(Context context, ysb ysbVar) {
+    public rv1(Context context, atb atbVar) {
         super(context);
-        this.a = ysbVar;
+        this.a = atbVar;
     }
 
     public final void a(int i, boolean z) {
@@ -19,7 +19,7 @@ public final class rv1 extends FrameLayout {
             iz2 iz2Var = new iz2(getContext(), this.a);
             this.c = iz2Var;
             iz2Var.setReverse(this.d);
-            addView(this.c, uxe.e(-1, 28, 48));
+            addView(this.c, vxe.e(-1, 28, 48));
         }
         this.c.a.c(i, z);
     }
@@ -42,7 +42,7 @@ public final class rv1 extends FrameLayout {
             qv1Var.d = imageView;
             imageView.setBackground(qv1Var.e);
             qv1Var.d.setVisibility(8);
-            qv1Var.addView(qv1Var.d, uxe.e(46, 46, 17));
+            qv1Var.addView(qv1Var.d, vxe.e(46, 46, 17));
         }
         qm0 qm0Var = qv1Var.a;
         if (!qm0Var.f && qm0Var.e == 0.0f) {

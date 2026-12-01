@@ -73,10 +73,10 @@ public final class q63 extends ViewGroup {
                 addView(this.c[i3]);
             }
         }
-        o63 o63Var = new o63(this, context, new tq3(context, new b32(this, ViewConfiguration.get(context).getScaledTouchSlop(), (byte) 1)));
+        o63 o63Var = new o63(this, context, new sq3(context, new b32(this, ViewConfiguration.get(context).getScaledTouchSlop(), (byte) 1)));
         this.a = o63Var;
         o63Var.setImageResource(2131232101);
-        aub.s(o63Var, ctb.G6, null, PorterDuff.Mode.SRC_ATOP);
+        cub.s(o63Var, etb.G6, null, PorterDuff.Mode.SRC_ATOP);
         int M = gl.M(11.0f);
         o63Var.setPadding(M, M, M, M);
         o63Var.setOnClickListener(new i10((byte) 1));
@@ -87,7 +87,7 @@ public final class q63 extends ViewGroup {
             if (i2 < viewArr.length) {
                 View view = viewArr[i2];
                 if (view != null) {
-                    f4f.b(view, 0.02f, 1.2f);
+                    g4f.b(view, 0.02f, 1.2f);
                     a(i2, view);
                 }
                 i2++;
@@ -124,9 +124,9 @@ public final class q63 extends ViewGroup {
         if (i <= 8) {
             z4 = false;
         }
-        int i3 = ctb.i6;
-        int w0 = ctb.w0(null, i3, false);
-        int o = yn2.o(ctb.w0(null, i3, false), 30);
+        int i3 = etb.i6;
+        int w0 = etb.w0(null, i3, false);
+        int o = yn2.o(etb.w0(null, i3, false), 30);
         float f4 = 12.0f;
         if (z2 && z) {
             f = 24.0f;
@@ -149,11 +149,11 @@ public final class q63 extends ViewGroup {
         if (z2 && z4) {
             f4 = 24.0f;
         }
-        rf0 i0 = ctb.i0(M, M2, M3, gl.M(f4), w0, o, o);
-        wtb M4 = aub.M(i3);
-        wtb g = aub.g(i3, 30);
+        rf0 i0 = etb.i0(M, M2, M3, gl.M(f4), w0, o, o);
+        ytb M4 = cub.M(i3);
+        ytb g = cub.g(i3, 30);
         view.setBackground(i0);
-        aub.j(view, i0, M4, g, null);
+        cub.j(view, i0, M4, g, null);
     }
 
     @Override
@@ -163,8 +163,8 @@ public final class q63 extends ViewGroup {
 
     @Override
     public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        int D = yo8.D(32.0f, getWidth(), 3);
-        int D2 = yo8.D(42.0f, getHeight(), 4);
+        int D = zo8.D(32.0f, getWidth(), 3);
+        int D2 = zo8.D(42.0f, getHeight(), 4);
         int i5 = 0;
         while (true) {
             View[] viewArr = this.c;
@@ -188,8 +188,8 @@ public final class q63 extends ViewGroup {
     public final void onMeasure(int i, int i2) {
         View[] viewArr;
         setMeasuredDimension(View.MeasureSpec.getSize(i), View.MeasureSpec.getSize(i2));
-        int D = yo8.D(32.0f, getWidth(), 3);
-        int D2 = yo8.D(42.0f, getHeight(), 4);
+        int D = zo8.D(32.0f, getWidth(), 3);
+        int D2 = zo8.D(42.0f, getHeight(), 4);
         for (View view : this.c) {
             if (view != null) {
                 view.measure(View.MeasureSpec.makeMeasureSpec(D, 1073741824), View.MeasureSpec.makeMeasureSpec(D2, 1073741824));

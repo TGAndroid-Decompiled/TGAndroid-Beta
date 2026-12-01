@@ -7,7 +7,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_communities;
 import org.telegram.ui.ActionBar.e;
 public abstract class jq2 {
-    public static SpannableStringBuilder a(a87 a87Var, String str, String str2, boolean z, boolean z2) {
+    public static SpannableStringBuilder a(z77 z77Var, String str, String str2, boolean z, boolean z2) {
         boolean z3;
         boolean z4;
         int i;
@@ -16,7 +16,7 @@ public abstract class jq2 {
         int i4;
         int i5;
         int i6;
-        TLRPC.Message message = a87Var.k;
+        TLRPC.Message message = z77Var.k;
         TLRPC.TL_messageActionChangeCommunity tL_messageActionChangeCommunity = (TLRPC.TL_messageActionChangeCommunity) message.action;
         if (bh3.n(message.peer_id) == bh3.n(message.from_id)) {
             z3 = true;
@@ -37,7 +37,7 @@ public abstract class jq2 {
                 } else {
                     i6 = 2131751813;
                 }
-                return gl.T2(ve6.M0(i6, null));
+                return gl.T2(ue6.M0(i6, null));
             }
             if (z2) {
                 i5 = 2131751827;
@@ -46,8 +46,8 @@ public abstract class jq2 {
             } else {
                 i5 = 2131751815;
             }
-            return gl.T2(ve6.a0(null, null, i5, str));
-        } else if (a87Var.N3()) {
+            return gl.T2(ue6.a0(null, null, i5, str));
+        } else if (z77Var.N3()) {
             if (z4) {
                 if (z2) {
                     i4 = 2131751823;
@@ -56,7 +56,7 @@ public abstract class jq2 {
                 } else {
                     i4 = 2131751811;
                 }
-                return gl.T2(ve6.M0(i4, null));
+                return gl.T2(ue6.M0(i4, null));
             }
             if (z2) {
                 i3 = 2131751824;
@@ -65,7 +65,7 @@ public abstract class jq2 {
             } else {
                 i3 = 2131751812;
             }
-            return gl.T2(ve6.a0(null, null, i3, str));
+            return gl.T2(ue6.a0(null, null, i3, str));
         } else if (z4) {
             if (z2) {
                 i2 = 2131751826;
@@ -74,7 +74,7 @@ public abstract class jq2 {
             } else {
                 i2 = 2131751814;
             }
-            return gl.T2(ve6.a0(null, null, i2, str2));
+            return gl.T2(ue6.a0(null, null, i2, str2));
         } else {
             if (z2) {
                 i = 2131751828;
@@ -83,7 +83,7 @@ public abstract class jq2 {
             } else {
                 i = 2131751816;
             }
-            return gl.T2(ve6.a0(null, null, i, str2, str));
+            return gl.T2(ue6.a0(null, null, i, str2, str));
         }
     }
 
@@ -136,7 +136,7 @@ public abstract class jq2 {
         } else if (chat != null) {
             if (!ae2.j0(chat)) {
                 if (!ae2.t0(chat) && !communityPeer.can_view_history) {
-                    if (azd.a(communityPeer.flags, 1) && !communityPeer.visible) {
+                    if (bzd.a(communityPeer.flags, 1) && !communityPeer.visible) {
                         return 4;
                     }
                     return 3;
@@ -182,16 +182,16 @@ public abstract class jq2 {
             i3 = 36;
         }
         if (i == 0) {
-            M0 = ve6.M0(2131751900, null);
+            M0 = ue6.M0(2131751900, null);
         } else if (i == 1) {
             if (z) {
                 i4 = 2131751899;
             } else {
                 i4 = 2131751898;
             }
-            M0 = ve6.M0(i4, null);
+            M0 = ue6.M0(i4, null);
         } else {
-            M0 = ve6.M0(2131751897, null);
+            M0 = ue6.M0(2131751897, null);
         }
         p31Var.G(i2, i3, M0).j();
     }

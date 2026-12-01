@@ -1,43 +1,17 @@
 package defpackage;
+public final class ete implements hv7 {
+    public static final ete a = new Object();
 
-import java.util.concurrent.Future;
-public abstract class ete {
-    public static Object a(Future future) {
-        Object obj;
-        boolean z = false;
-        if (future.isDone()) {
-            while (true) {
-                try {
-                    obj = future.get();
-                    break;
-                } catch (InterruptedException unused) {
-                    z = true;
-                } catch (Throwable th) {
-                    if (z) {
-                        Thread.currentThread().interrupt();
-                    }
-                    throw th;
-                }
-            }
-            if (z) {
-                Thread.currentThread().interrupt();
-            }
-            return obj;
-        }
-        qmb.g(b5f.a("Future was expected to be done: %s", future));
-        return null;
+    static {
+        psb.z(psb.q(rsd.class, psb.u(psb.q(rsd.class, psb.u(psb.q(rsd.class, psb.u(psb.q(rsd.class, psb.u(psb.q(rsd.class, new lqd(1)), 2)), 3)), 4)), 5)));
     }
 
-    public static cr5 b(RuntimeException runtimeException) {
-        ?? obj = new Object();
-        obj.m(runtimeException);
-        return obj;
-    }
-
-    public static dr5 c(Object obj) {
+    @Override
+    public final void a(Object obj, Object obj2) {
         if (obj == null) {
-            return dr5.b;
+            iv7 iv7Var = (iv7) obj2;
+            throw null;
         }
-        return new dr5(obj);
+        throw new ClassCastException();
     }
 }

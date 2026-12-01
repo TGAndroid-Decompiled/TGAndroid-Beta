@@ -19,14 +19,14 @@ import org.xmlpull.v1.XmlPullParserException;
 public final class qi9 {
     public static qi9 i;
     public WeakHashMap a;
-    public uqa b;
-    public jta c;
+    public vqa b;
+    public kta c;
     public final WeakHashMap d = new WeakHashMap(0);
     public TypedValue e;
     public boolean f;
     public dp g;
     public static final PorterDuff.Mode h = PorterDuff.Mode.SRC_IN;
-    public static final oi9 j = new ql6(6);
+    public static final oi9 j = new pl6(6);
 
     public static synchronized qi9 d() {
         qi9 qi9Var;
@@ -65,28 +65,28 @@ public final class qi9 {
         }
     }
 
-    public static void n(android.graphics.drawable.Drawable r4, defpackage.l44 r5, int[] r6) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.qi9.n(android.graphics.drawable.Drawable, l44, int[]):void");
+    public static void n(android.graphics.drawable.Drawable r4, defpackage.k44 r5, int[] r6) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.qi9.n(android.graphics.drawable.Drawable, k44, int[]):void");
     }
 
     public final void a(String str, pi9 pi9Var) {
-        uqa uqaVar = this.b;
-        if (uqaVar == null) {
-            uqaVar = new uqa(0);
-            this.b = uqaVar;
+        vqa vqaVar = this.b;
+        if (vqaVar == null) {
+            vqaVar = new vqa(0);
+            this.b = vqaVar;
         }
-        uqaVar.put(str, pi9Var);
+        vqaVar.put(str, pi9Var);
     }
 
     public final synchronized void b(Context context, long j2, Drawable drawable) {
         Drawable.ConstantState constantState = drawable.getConstantState();
         if (constantState != null) {
-            gl6 gl6Var = (gl6) this.d.get(context);
-            if (gl6Var == null) {
-                gl6Var = new gl6();
-                this.d.put(context, gl6Var);
+            fl6 fl6Var = (fl6) this.d.get(context);
+            if (fl6Var == null) {
+                fl6Var = new fl6();
+                this.d.put(context, fl6Var);
             }
-            gl6Var.k(j2, new WeakReference(constantState));
+            fl6Var.k(j2, new WeakReference(constantState));
         }
     }
 
@@ -122,17 +122,17 @@ public final class qi9 {
     }
 
     public final synchronized Drawable e(Context context, long j2) {
-        gl6 gl6Var = (gl6) this.d.get(context);
-        if (gl6Var == null) {
+        fl6 fl6Var = (fl6) this.d.get(context);
+        if (fl6Var == null) {
             return null;
         }
-        WeakReference weakReference = (WeakReference) gl6Var.f(j2);
+        WeakReference weakReference = (WeakReference) fl6Var.f(j2);
         if (weakReference != null) {
             Drawable.ConstantState constantState = (Drawable.ConstantState) weakReference.get();
             if (constantState != null) {
                 return constantState.newDrawable(context.getResources());
             }
-            gl6Var.l(j2);
+            fl6Var.l(j2);
         }
         return null;
     }
@@ -142,7 +142,7 @@ public final class qi9 {
         if (!this.f) {
             this.f = true;
             Drawable g = g(context, 2131230861);
-            if (g == null || (!(g instanceof vic) && !"android.graphics.drawable.VectorDrawable".equals(g.getClass().getName()))) {
+            if (g == null || (!(g instanceof yic) && !"android.graphics.drawable.VectorDrawable".equals(g.getClass().getName()))) {
                 this.f = false;
                 throw new IllegalStateException("This app has been built with an incorrect configuration. Please configure your build for VectorDrawableCompat.");
             }
@@ -158,7 +158,7 @@ public final class qi9 {
             k = m(context, i2, z, k);
         }
         if (k != null) {
-            ks3.a(k);
+            js3.a(k);
         }
         return k;
     }
@@ -169,11 +169,11 @@ public final class qi9 {
 
     public final synchronized ColorStateList i(Context context, int i2) {
         ColorStateList colorStateList;
-        jta jtaVar;
+        kta ktaVar;
         WeakHashMap weakHashMap = this.a;
         ColorStateList colorStateList2 = null;
-        if (weakHashMap != null && (jtaVar = (jta) weakHashMap.get(context)) != null) {
-            colorStateList = (ColorStateList) qnd.a(jtaVar, i2);
+        if (weakHashMap != null && (ktaVar = (kta) weakHashMap.get(context)) != null) {
+            colorStateList = (ColorStateList) rnd.a(ktaVar, i2);
         } else {
             colorStateList = null;
         }
@@ -188,12 +188,12 @@ public final class qi9 {
                     weakHashMap2 = new WeakHashMap();
                     this.a = weakHashMap2;
                 }
-                jta jtaVar2 = (jta) weakHashMap2.get(context);
-                if (jtaVar2 == null) {
-                    jtaVar2 = new jta();
-                    this.a.put(context, jtaVar2);
+                kta ktaVar2 = (kta) weakHashMap2.get(context);
+                if (ktaVar2 == null) {
+                    ktaVar2 = new kta();
+                    this.a.put(context, ktaVar2);
                 }
-                jtaVar2.a(i2, colorStateList2);
+                ktaVar2.a(i2, colorStateList2);
             }
             colorStateList = colorStateList2;
         }
@@ -202,11 +202,11 @@ public final class qi9 {
 
     public final Drawable k(Context context, int i2) {
         int next;
-        uqa uqaVar = this.b;
-        if (uqaVar != null && !uqaVar.isEmpty()) {
-            jta jtaVar = this.c;
-            if (jtaVar != null) {
-                String str = (String) qnd.a(jtaVar, i2);
+        vqa vqaVar = this.b;
+        if (vqaVar != null && !vqaVar.isEmpty()) {
+            kta ktaVar = this.c;
+            if (ktaVar != null) {
+                String str = (String) rnd.a(ktaVar, i2);
                 if (!"appcompat_skip_skip".equals(str)) {
                     if (str != null && this.b.get(str) == null) {
                         return null;
@@ -215,7 +215,7 @@ public final class qi9 {
                     return null;
                 }
             } else {
-                this.c = new jta();
+                this.c = new kta();
             }
             TypedValue typedValue = this.e;
             if (typedValue == null) {

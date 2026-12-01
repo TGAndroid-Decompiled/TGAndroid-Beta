@@ -1,73 +1,169 @@
 package defpackage;
-public abstract class zke {
-    public static z13 a(String str, String str2) {
-        Exception a;
-        try {
-            w23 w23Var = new w23(new i1((byte) 26), null);
-            if (str.equals("androidx.credentials.TYPE_CREATE_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_ABORT_ERROR")) {
-                a = yoe.a(new i1((byte) 0), str2, w23Var);
-            } else if (str.equals("androidx.credentials.TYPE_CREATE_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_CONSTRAINT_ERROR")) {
-                a = yoe.a(new i1((byte) 1), str2, w23Var);
-            } else if (str.equals("androidx.credentials.TYPE_CREATE_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_DATA_CLONE_ERROR")) {
-                a = yoe.a(new i1((byte) 2), str2, w23Var);
-            } else if (str.equals("androidx.credentials.TYPE_CREATE_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_DATA_ERROR")) {
-                a = yoe.a(new i1((byte) 3), str2, w23Var);
-            } else if (str.equals("androidx.credentials.TYPE_CREATE_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_ENCODING_ERROR")) {
-                a = yoe.a(new i1((byte) 4), str2, w23Var);
-            } else if (str.equals("androidx.credentials.TYPE_CREATE_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_HIERARCHY_REQUEST_ERROR")) {
-                a = yoe.a(new i1((byte) 5), str2, w23Var);
-            } else if (str.equals("androidx.credentials.TYPE_CREATE_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_IN_USE_ATTRIBUTE_ERROR")) {
-                a = yoe.a(new i1((byte) 6), str2, w23Var);
-            } else if (str.equals("androidx.credentials.TYPE_CREATE_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_INVALID_CHARACTER_ERROR")) {
-                a = yoe.a(new i1((byte) 7), str2, w23Var);
-            } else if (str.equals("androidx.credentials.TYPE_CREATE_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_INVALID_MODIFICATION_ERROR")) {
-                a = yoe.a(new i1((byte) 8), str2, w23Var);
-            } else if (str.equals("androidx.credentials.TYPE_CREATE_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_INVALID_NODE_TYPE_ERROR")) {
-                a = yoe.a(new i1((byte) 9), str2, w23Var);
-            } else if (str.equals("androidx.credentials.TYPE_CREATE_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_INVALID_STATE_ERROR")) {
-                a = yoe.a(new i1((byte) 10), str2, w23Var);
-            } else if (str.equals("androidx.credentials.TYPE_CREATE_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_NAMESPACE_ERROR")) {
-                a = yoe.a(new i1((byte) 11), str2, w23Var);
-            } else if (str.equals("androidx.credentials.TYPE_CREATE_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_NETWORK_ERROR")) {
-                a = yoe.a(new i1((byte) 12), str2, w23Var);
-            } else if (str.equals("androidx.credentials.TYPE_CREATE_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_NO_MODIFICATION_ALLOWED_ERROR")) {
-                a = yoe.a(new i1((byte) 13), str2, w23Var);
-            } else if (str.equals("androidx.credentials.TYPE_CREATE_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_NOT_ALLOWED_ERROR")) {
-                a = yoe.a(new i1((byte) 14), str2, w23Var);
-            } else if (str.equals("androidx.credentials.TYPE_CREATE_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_NOT_FOUND_ERROR")) {
-                a = yoe.a(new i1((byte) 15), str2, w23Var);
-            } else if (str.equals("androidx.credentials.TYPE_CREATE_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_NOT_READABLE_ERROR")) {
-                a = yoe.a(new i1((byte) 16), str2, w23Var);
-            } else if (str.equals("androidx.credentials.TYPE_CREATE_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_NOT_SUPPORTED_ERROR")) {
-                a = yoe.a(new i1((byte) 17), str2, w23Var);
-            } else if (str.equals("androidx.credentials.TYPE_CREATE_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_OPERATION_ERROR")) {
-                a = yoe.a(new i1((byte) 18), str2, w23Var);
-            } else if (str.equals("androidx.credentials.TYPE_CREATE_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_OPT_OUT_ERROR")) {
-                a = yoe.a(new i1((byte) 19), str2, w23Var);
-            } else if (str.equals("androidx.credentials.TYPE_CREATE_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_QUOTA_EXCEEDED_ERROR")) {
-                a = yoe.a(new i1((byte) 20), str2, w23Var);
-            } else if (str.equals("androidx.credentials.TYPE_CREATE_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_READ_ONLY_ERROR")) {
-                a = yoe.a(new i1((byte) 21), str2, w23Var);
-            } else if (str.equals("androidx.credentials.TYPE_CREATE_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_SECURITY_ERROR")) {
-                a = yoe.a(new i1((byte) 22), str2, w23Var);
-            } else if (str.equals("androidx.credentials.TYPE_CREATE_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_SYNTAX_ERROR")) {
-                a = yoe.a(new i1((byte) 23), str2, w23Var);
-            } else if (str.equals("androidx.credentials.TYPE_CREATE_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_TIMEOUT_ERROR")) {
-                a = yoe.a(new i1((byte) 24), str2, w23Var);
-            } else if (str.equals("androidx.credentials.TYPE_CREATE_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_TRANSACTION_INACTIVE_ERROR")) {
-                a = yoe.a(new i1((byte) 25), str2, w23Var);
-            } else if (str.equals("androidx.credentials.TYPE_CREATE_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_UNKNOWN_ERROR")) {
-                a = yoe.a(new i1((byte) 26), str2, w23Var);
-            } else if (str.equals("androidx.credentials.TYPE_CREATE_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_VERSION_ERROR")) {
-                a = yoe.a(new i1((byte) 27), str2, w23Var);
-            } else if (str.equals("androidx.credentials.TYPE_CREATE_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_WRONG_DOCUMENT_ERROR")) {
-                a = yoe.a(new i1((byte) 28), str2, w23Var);
-            } else {
-                throw new Exception();
+
+import java.io.ByteArrayInputStream;
+import java.io.Serializable;
+import java.util.Iterator;
+import java.util.Locale;
+public class zke implements Iterable, Serializable {
+    public static final zke c = new zke(ine.a);
+    public int a = 0;
+    public final byte[] b;
+
+    static {
+        int i = kje.a;
+    }
+
+    public zke(byte[] bArr) {
+        bArr.getClass();
+        this.b = bArr;
+    }
+
+    public static int n(int i, int i2, int i3) {
+        int i4 = i2 - i;
+        if ((i | i2 | i4 | (i3 - i2)) < 0) {
+            if (i >= 0) {
+                if (i2 < i) {
+                    dt3.g(m00.h(i, i2, "Beginning index larger than ending index: ", ", "));
+                    return 0;
+                }
+                dt3.g(m00.h(i2, i3, "End index: ", " >= "));
+                return 0;
             }
-            return (z13) a;
-        } catch (mt4 unused) {
-            return new y13(str2, str);
+            dt3.g(nf4.o(i, "Beginning index: ", " < 0"));
+            return 0;
         }
+        return i4;
+    }
+
+    public static zke o(int i, byte[] bArr) {
+        n(0, i, bArr.length);
+        byte[] bArr2 = new byte[i];
+        System.arraycopy(bArr, 0, bArr2, 0, i);
+        return new zke(bArr2);
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj != this) {
+            if ((obj instanceof zke) && k() == ((zke) obj).k()) {
+                if (k() != 0) {
+                    if (obj instanceof zke) {
+                        zke zkeVar = (zke) obj;
+                        int i = this.a;
+                        int i2 = zkeVar.a;
+                        if (i == 0 || i2 == 0 || i == i2) {
+                            int k = k();
+                            if (k <= zkeVar.k()) {
+                                if (k <= zkeVar.k()) {
+                                    byte[] bArr = zkeVar.b;
+                                    int j = j() + k;
+                                    int j2 = j();
+                                    int j3 = zkeVar.j();
+                                    while (j2 < j) {
+                                        if (this.b[j2] == bArr[j3]) {
+                                            j2++;
+                                            j3++;
+                                        }
+                                    }
+                                    return true;
+                                }
+                                te6.i(m00.h(k, zkeVar.k(), "Ran off end of other: 0, ", ", "));
+                                return false;
+                            }
+                            u5d.c(k, k());
+                            return false;
+                        }
+                    } else {
+                        return obj.equals(this);
+                    }
+                } else {
+                    return true;
+                }
+            }
+            return false;
+        }
+        return true;
+    }
+
+    public byte h(int i) {
+        return this.b[i];
+    }
+
+    public final int hashCode() {
+        int i = this.a;
+        if (i == 0) {
+            int k = k();
+            int j = j();
+            byte[] bArr = ine.a;
+            int i2 = k;
+            for (int i3 = j; i3 < j + k; i3++) {
+                i2 = (i2 * 31) + this.b[i3];
+            }
+            if (i2 == 0) {
+                i2 = 1;
+            }
+            this.a = i2;
+            return i2;
+        }
+        return i;
+    }
+
+    public byte i(int i) {
+        return this.b[i];
+    }
+
+    @Override
+    public final Iterator iterator() {
+        return new w51(this);
+    }
+
+    public int j() {
+        return 0;
+    }
+
+    public int k() {
+        return this.b.length;
+    }
+
+    public void l(int i, byte[] bArr) {
+        System.arraycopy(this.b, 0, bArr, 0, i);
+    }
+
+    public final ByteArrayInputStream m() {
+        return new ByteArrayInputStream(this.b, j(), k());
+    }
+
+    public final byte[] p() {
+        int k = k();
+        if (k == 0) {
+            return ine.a;
+        }
+        byte[] bArr = new byte[k];
+        l(k, bArr);
+        return bArr;
+    }
+
+    public final String toString() {
+        zke ikeVar;
+        String concat;
+        Locale locale = Locale.ROOT;
+        String hexString = Integer.toHexString(System.identityHashCode(this));
+        int k = k();
+        if (k() <= 50) {
+            concat = tcf.a(this);
+        } else {
+            int n = n(0, 47, k());
+            if (n == 0) {
+                ikeVar = c;
+            } else {
+                ikeVar = new ike(this.b, j(), n);
+            }
+            concat = tcf.a(ikeVar).concat("...");
+        }
+        StringBuilder sb = new StringBuilder("<ByteString@");
+        sb.append(hexString);
+        sb.append(" size=");
+        sb.append(k);
+        sb.append(" contents=\"");
+        return m00.k(sb, concat, "\">");
     }
 }

@@ -39,7 +39,7 @@ public final class lu2 implements Runnable {
                 return;
             default:
                 Bitmap[] bitmapArr = (Bitmap[]) serializable;
-                shc shcVar = (shc) obj;
+                vhc vhcVar = (vhc) obj;
                 Bitmap createBitmap = Bitmap.createBitmap(i3, i2, Bitmap.Config.ARGB_8888);
                 Canvas canvas = new Canvas(createBitmap);
                 Path path = new Path();
@@ -61,7 +61,7 @@ public final class lu2 implements Runnable {
                     }
                 }
                 Utilities.stackBlurBitmap(createBitmap, 1);
-                gl.d3(new l68(shcVar, createBitmap, (byte) 24));
+                gl.d3(new n68(vhcVar, createBitmap, (byte) 25));
                 return;
         }
     }

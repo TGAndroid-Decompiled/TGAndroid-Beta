@@ -4,7 +4,7 @@ import android.animation.ValueAnimator;
 import android.view.ViewGroup;
 import androidx.recyclerview.widget.RecyclerView;
 import org.telegram.ui.StickersActivity;
-public final class rg2 extends b86 {
+public final class rg2 extends a86 {
     public final byte I;
     public final Object J;
 
@@ -15,47 +15,47 @@ public final class rg2 extends b86 {
     }
 
     @Override
-    public final void R(qi2 qi2Var, vc9 vc9Var, v4 v4Var) {
+    public final void R(qi2 qi2Var, wc9 wc9Var, v4 v4Var) {
         byte b = this.I;
         Object obj = this.J;
         switch (b) {
             case 2:
-                super.R(qi2Var, vc9Var, v4Var);
+                super.R(qi2Var, wc9Var, v4Var);
                 if (!((sj4) obj).isEnabled()) {
                     v4Var.p(false);
                     return;
                 }
                 return;
             case 9:
-                super.R(qi2Var, vc9Var, v4Var);
-                if (((wnc) obj).W) {
+                super.R(qi2Var, wc9Var, v4Var);
+                if (((aoc) obj).W) {
                     v4Var.p(false);
                     return;
                 }
                 return;
             default:
-                super.R(qi2Var, vc9Var, v4Var);
+                super.R(qi2Var, wc9Var, v4Var);
                 return;
         }
     }
 
     @Override
-    public final int V0(vc9 vc9Var) {
+    public final int V0(wc9 wc9Var) {
         byte b = this.I;
         Object obj = this.J;
         switch (b) {
             case 7:
-                if (((tec) obj).i3) {
+                if (((vec) obj).i3) {
                     return gl.q.y;
                 }
-                return super.V0(vc9Var);
+                return super.V0(wc9Var);
             case 8:
-                if (((c6c) obj).i3) {
+                if (((e6c) obj).i3) {
                     return gl.q.y;
                 }
-                return super.V0(vc9Var);
+                return super.V0(wc9Var);
             default:
-                return super.V0(vc9Var);
+                return super.V0(wc9Var);
         }
     }
 
@@ -65,13 +65,13 @@ public final class rg2 extends b86 {
         switch (this.I) {
             case 3:
                 super.j1(z);
-                f57 f57Var = ((g57) this.J).b;
+                e57 e57Var = ((f57) this.J).b;
                 if (z) {
                     i = -1;
                 } else {
                     i = 1;
                 }
-                f57Var.setTranslationY(gl.M(6.0f) * i);
+                e57Var.setTranslationY(gl.M(6.0f) * i);
                 return;
             default:
                 super.j1(z);
@@ -80,7 +80,7 @@ public final class rg2 extends b86 {
     }
 
     @Override
-    public final int l0(int i, qi2 qi2Var, vc9 vc9Var) {
+    public final int l0(int i, qi2 qi2Var, wc9 wc9Var) {
         float f;
         boolean z;
         boolean z2;
@@ -90,17 +90,17 @@ public final class rg2 extends b86 {
         boolean z4 = false;
         switch (b) {
             case 1:
-                if (((gi4) obj).K.o()) {
+                if (((fi4) obj).K.o()) {
                     i = 0;
                 }
-                return super.l0(i, qi2Var, vc9Var);
+                return super.l0(i, qi2Var, wc9Var);
             case 4:
-                y89 y89Var = (y89) obj;
-                eu euVar = y89Var.b;
-                if (i < 0 && y89Var.C0 != 0.0f) {
-                    float pullingLeftProgress = y89Var.getPullingLeftProgress();
-                    y89Var.C0 += i;
-                    float pullingLeftProgress2 = y89Var.getPullingLeftProgress();
+                a99 a99Var = (a99) obj;
+                eu euVar = a99Var.b;
+                if (i < 0 && a99Var.C0 != 0.0f) {
+                    float pullingLeftProgress = a99Var.getPullingLeftProgress();
+                    a99Var.C0 += i;
+                    float pullingLeftProgress2 = a99Var.getPullingLeftProgress();
                     if (pullingLeftProgress > 1.0f) {
                         z2 = true;
                     } else {
@@ -117,34 +117,34 @@ public final class rg2 extends b86 {
                         } catch (Exception unused) {
                         }
                     }
-                    float f2 = y89Var.C0;
+                    float f2 = a99Var.C0;
                     if (f2 < 0.0f) {
                         i = (int) f2;
-                        y89Var.C0 = 0.0f;
+                        a99Var.C0 = 0.0f;
                     } else {
                         i = 0;
                     }
-                    rt rtVar = y89Var.T;
+                    rt rtVar = a99Var.T;
                     if (rtVar != null) {
                         rtVar.invalidate();
                     }
                     euVar.invalidate();
                 }
-                int l0 = super.l0(i, qi2Var, vc9Var);
-                if (i > 0 && l0 == 0 && euVar.getScrollState() == 1 && y89Var.n()) {
-                    ValueAnimator valueAnimator = y89Var.z0;
+                int l0 = super.l0(i, qi2Var, wc9Var);
+                if (i > 0 && l0 == 0 && euVar.getScrollState() == 1 && a99Var.n()) {
+                    ValueAnimator valueAnimator = a99Var.z0;
                     if (valueAnimator != null) {
                         valueAnimator.removeAllListeners();
-                        y89Var.z0.cancel();
+                        a99Var.z0.cancel();
                     }
-                    int i2 = (y89Var.getPullingLeftProgress() > 1.0f ? 1 : (y89Var.getPullingLeftProgress() == 1.0f ? 0 : -1));
+                    int i2 = (a99Var.getPullingLeftProgress() > 1.0f ? 1 : (a99Var.getPullingLeftProgress() == 1.0f ? 0 : -1));
                     if (i2 > 0) {
                         f = 0.05f;
                     } else {
                         f = 0.6f;
                     }
-                    y89Var.C0 = (i * f) + y89Var.C0;
-                    float pullingLeftProgress3 = y89Var.getPullingLeftProgress();
+                    a99Var.C0 = (i * f) + a99Var.C0;
+                    float pullingLeftProgress3 = a99Var.getPullingLeftProgress();
                     if (i2 > 0) {
                         z = true;
                     } else {
@@ -159,7 +159,7 @@ public final class rg2 extends b86 {
                         } catch (Exception unused2) {
                         }
                     }
-                    rt rtVar2 = y89Var.T;
+                    rt rtVar2 = a99Var.T;
                     if (rtVar2 != null) {
                         rtVar2.invalidate();
                     }
@@ -167,12 +167,12 @@ public final class rg2 extends b86 {
                 }
                 return l0;
             default:
-                return super.l0(i, qi2Var, vc9Var);
+                return super.l0(i, qi2Var, wc9Var);
         }
     }
 
     @Override
-    public final int n0(int i, qi2 qi2Var, vc9 vc9Var) {
+    public final int n0(int i, qi2 qi2Var, wc9 wc9Var) {
         byte b = this.I;
         Object obj = this.J;
         switch (b) {
@@ -181,19 +181,19 @@ public final class rg2 extends b86 {
                 if (!eh2Var.R && eh2Var.O == 0 && eh2Var.F.size() == 0) {
                     return 0;
                 }
-                return super.n0(i, qi2Var, vc9Var);
+                return super.n0(i, qi2Var, wc9Var);
             case 5:
-                wpa wpaVar = (wpa) obj;
-                if (i > 0 && wpaVar.O != null) {
+                xpa xpaVar = (xpa) obj;
+                if (i > 0 && xpaVar.O != null) {
                     int i2 = 0;
                     while (i2 < i) {
-                        int min = Math.min(i - i2, Math.max(1, Math.round((wpaVar.getHeight() - wpaVar.V) * 0.5f)));
-                        float p = wpaVar.p();
+                        int min = Math.min(i - i2, Math.max(1, Math.round((xpaVar.getHeight() - xpaVar.V) * 0.5f)));
+                        float p = xpaVar.p();
                         if (!Float.isInfinite(p)) {
-                            min = Math.min(min, Math.max(0, Math.round(p - wpaVar.V)));
+                            min = Math.min(min, Math.max(0, Math.round(p - xpaVar.V)));
                         }
                         if (min != 0) {
-                            int n0 = super.n0(min, qi2Var, vc9Var);
+                            int n0 = super.n0(min, qi2Var, wc9Var);
                             i2 += n0;
                             if (n0 < min) {
                                 return i2;
@@ -204,27 +204,27 @@ public final class rg2 extends b86 {
                     }
                     return i2;
                 }
-                return super.n0(i, qi2Var, vc9Var);
+                return super.n0(i, qi2Var, wc9Var);
             default:
-                return super.n0(i, qi2Var, vc9Var);
+                return super.n0(i, qi2Var, wc9Var);
         }
     }
 
     @Override
-    public final void u0(RecyclerView recyclerView, vc9 vc9Var, int i) {
+    public final void u0(RecyclerView recyclerView, wc9 wc9Var, int i) {
         switch (this.I) {
             case 1:
-                zh4 zh4Var = new zh4(this, recyclerView.getContext());
-                zh4Var.a = i;
-                v0(zh4Var);
+                yh4 yh4Var = new yh4(this, recyclerView.getContext());
+                yh4Var.a = i;
+                v0(yh4Var);
                 return;
             case 9:
-                rnc rncVar = new rnc(this, recyclerView.getContext());
-                rncVar.a = i;
-                v0(rncVar);
+                vnc vncVar = new vnc(this, recyclerView.getContext());
+                vncVar.a = i;
+                v0(vncVar);
                 return;
             default:
-                super.u0(recyclerView, vc9Var, i);
+                super.u0(recyclerView, wc9Var, i);
                 return;
         }
     }
@@ -246,13 +246,13 @@ public final class rg2 extends b86 {
     }
 
     @Override
-    public final void y0(vc9 vc9Var, int[] iArr) {
+    public final void y0(wc9 wc9Var, int[] iArr) {
         switch (this.I) {
             case 6:
                 iArr[1] = ((StickersActivity) this.J).a.getHeight();
                 return;
             default:
-                super.y0(vc9Var, iArr);
+                super.y0(wc9Var, iArr);
                 return;
         }
     }
@@ -268,9 +268,9 @@ public final class rg2 extends b86 {
         this.J = obj;
     }
 
-    public rg2(tec tecVar, int i) {
+    public rg2(vec vecVar, int i) {
         super(i, false);
         this.I = (byte) 7;
-        this.J = tecVar;
+        this.J = vecVar;
     }
 }

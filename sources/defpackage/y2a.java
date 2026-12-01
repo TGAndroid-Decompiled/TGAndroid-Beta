@@ -1,129 +1,115 @@
 package defpackage;
 
 import android.app.Activity;
-import android.view.MotionEvent;
-import android.view.View;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.RectF;
+import android.text.StaticLayout;
+import android.text.TextPaint;
 import android.widget.FrameLayout;
-import java.util.Locale;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.SecretMediaViewer;
 public final class y2a extends FrameLayout {
-    public float a;
-    public final boolean b;
-    public final boolean c;
-    public boolean d;
-    public int e;
-    public final wm4 f;
-    public final tua h;
-    public final pm n;
-    public final SecretMediaViewer r;
+    public static final int E = 0;
+    public final Paint a;
+    public final Paint b;
+    public final RectF c;
+    public final yxb d;
+    public boolean e;
+    public long f;
+    public long h;
+    public final t69 n;
+    public final TextPaint r;
+    public StaticLayout s;
+    public float w;
+    public float x;
+    public final SecretMediaViewer y;
 
     public y2a(SecretMediaViewer secretMediaViewer, Activity activity) {
         super(activity);
-        this.r = secretMediaViewer;
-        this.a = 1.0f;
-        this.b = true;
-        this.c = true;
-        wm4 wm4Var = new wm4(0.0f);
-        this.f = wm4Var;
-        tua tuaVar = new tua(wm4Var);
-        tuaVar.m = pp1.j(0.0f, 750.0f, 1.0f);
-        tuaVar.b(new s10(this, (byte) 15));
-        this.h = tuaVar;
-        this.n = new pm("progress", (byte) 16);
+        this.y = secretMediaViewer;
+        this.c = new RectF();
+        this.d = new yxb();
+        this.r = new TextPaint(1);
         setWillNotDraw(false);
+        Paint paint = new Paint(1);
+        this.b = paint;
+        paint.setStrokeWidth(gl.M(1.5f));
+        paint.setColor(-1644826);
+        Paint.Cap cap = Paint.Cap.ROUND;
+        paint.setStrokeCap(cap);
+        Paint.Style style = Paint.Style.STROKE;
+        paint.setStyle(style);
+        Paint paint2 = new Paint(1);
+        this.a = paint2;
+        paint2.setStyle(style);
+        paint2.setStrokeCap(cap);
+        paint2.setColor(-1644826);
+        paint2.setStrokeWidth(gl.M(2.0f));
+        new Paint(1).setColor(2130706432);
+        t69 t69Var = new t69(2131624021, gl.M(16.0f), gl.M(16.0f));
+        this.n = t69Var;
+        t69Var.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
+        t69Var.M(this);
+        t69Var.start();
     }
 
     @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.f.a = 0.0f;
-        this.e = 0;
-    }
-
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        float f;
-        super.onLayout(z, i, i2, i3, i4);
-        SecretMediaViewer secretMediaViewer = this.r;
-        mg8 mg8Var = secretMediaViewer.E;
-        if (mg8Var != null) {
-            f = ((float) mg8Var.S()) / ((float) secretMediaViewer.E.U());
-        } else {
-            f = 0.0f;
+    public final void onDraw(Canvas canvas) {
+        SecretMediaViewer secretMediaViewer;
+        float max;
+        z77 z77Var = this.y.g0;
+        if (z77Var != null) {
+            TLRPC.Message message = z77Var.k;
+            if (message.destroyTime != 0 || message.ttl == Integer.MAX_VALUE) {
+                if (this.f == 0) {
+                    max = 1.0f;
+                } else {
+                    max = ((float) Math.max(0L, this.f - (System.currentTimeMillis() + (ConnectionsManager.getInstance(secretMediaViewer.a).getTimeDifference() * 1000)))) / (((float) this.h) * 1000.0f);
+                }
+                boolean z = this.e;
+                Paint paint = this.b;
+                Paint paint2 = this.a;
+                RectF rectF = this.c;
+                if (z) {
+                    canvas.save();
+                    nm9.m(this.x, 2.0f, rectF.centerY(), rectF.centerX() - (this.w / 2.0f), canvas);
+                    this.s.draw(canvas);
+                    canvas.restore();
+                    canvas.drawArc(rectF, 90.0f, 180.0f, false, paint2);
+                    float f = 19.285715f;
+                    for (int i = 0; i < 5; i++) {
+                        canvas.drawArc(rectF, f + 270.0f, 12.857143f, false, paint2);
+                        f += 32.14286f;
+                    }
+                    this.d.a(0.0f, 1.0f, canvas, paint, rectF);
+                } else {
+                    float centerX = rectF.centerX();
+                    float centerY = rectF.centerY() - gl.M(1.0f);
+                    float M = gl.M(8.0f);
+                    t69 t69Var = this.n;
+                    t69Var.setBounds((int) (centerX - M), (int) (centerY - M), (int) (centerX + M), (int) (centerY + M));
+                    t69Var.draw(canvas);
+                    float f2 = max * (-360.0f);
+                    canvas.drawArc(rectF, -90.0f, f2, false, paint2);
+                    this.d.a(f2, 1.0f, canvas, paint, rectF);
+                }
+                invalidate();
+            }
         }
-        secretMediaViewer.P.h(false, f);
     }
 
     @Override
     public final void onMeasure(int i, int i2) {
-        Locale locale;
-        String format;
-        this.d = true;
-        SecretMediaViewer secretMediaViewer = this.r;
-        ((FrameLayout.LayoutParams) secretMediaViewer.R.getLayoutParams()).rightMargin = gl.M(12.0f);
-        this.d = false;
         super.onMeasure(i, i2);
-        mg8 mg8Var = secretMediaViewer.E;
-        long j = 0;
-        if (mg8Var != null) {
-            long U = mg8Var.U();
-            if (U != -9223372036854775807L) {
-                j = U;
-            }
-        }
-        long j2 = j / 1000;
-        long j3 = j2 / 60;
-        if (j3 > 60) {
-            locale = Locale.ROOT;
-            format = String.format(locale, "%02d:%02d:%02d", Long.valueOf(j3 / 60), Long.valueOf(j3 % 60), Long.valueOf(j2 % 60));
-        } else {
-            locale = Locale.ROOT;
-            format = String.format(locale, "%02d:%02d", Long.valueOf(j3), Long.valueOf(j2 % 60));
-        }
-        int ceil = (int) Math.ceil(secretMediaViewer.R.getPaint().measureText(String.format(locale, "%1$s / %1$s", format)));
-        tua tuaVar = this.h;
-        tuaVar.d();
-        int i3 = this.e;
-        wm4 wm4Var = this.f;
-        if (i3 != 0) {
-            float f = ceil;
-            if (wm4Var.a != f) {
-                tuaVar.m.i = f;
-                tuaVar.h();
-                this.e = ceil;
-            }
-        }
-        wkc wkcVar = secretMediaViewer.P;
-        int y = sw6.y(16.0f, getMeasuredWidth(), ceil);
-        int measuredHeight = getMeasuredHeight();
-        wkcVar.h = y;
-        wkcVar.i = measuredHeight;
-        View view = wkcVar.v;
-        if (view != null) {
-            view.invalidate();
-        }
-        wm4Var.a = ceil;
-        this.e = ceil;
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        if (this.a < 1.0f) {
-            return false;
-        }
-        SecretMediaViewer secretMediaViewer = this.r;
-        if (secretMediaViewer.P.e(motionEvent.getX() - gl.M(2.0f), motionEvent.getY(), motionEvent.getAction())) {
-            getParent().requestDisallowInterceptTouchEvent(true);
-            secretMediaViewer.Q.invalidate();
-        }
-        return true;
-    }
-
-    @Override
-    public final void requestLayout() {
-        if (this.d) {
-            return;
-        }
-        super.requestLayout();
+        float measuredWidth = getMeasuredWidth() - gl.M(35.0f);
+        float measuredHeight = getMeasuredHeight() / 2.0f;
+        float O = gl.O(10.5f);
+        this.c.set(measuredWidth - O, measuredHeight - O, measuredWidth + O, O + measuredHeight);
+        setPivotX(measuredWidth);
+        setPivotY(measuredHeight);
     }
 }

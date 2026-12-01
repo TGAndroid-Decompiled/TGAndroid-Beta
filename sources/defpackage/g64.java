@@ -1,59 +1,21 @@
 package defpackage;
-public abstract class g64 extends ty2 {
-    public static final int f = 0;
-    public long c;
-    public boolean d;
-    public js e;
+public final class g64 extends i64 {
+    public final jb1 c;
+    public final k64 d;
 
-    public final void f(boolean z) {
-        long j;
-        long j2 = this.c;
-        if (z) {
-            j = 4294967296L;
-        } else {
-            j = 1;
-        }
-        long j3 = j2 - j;
-        this.c = j3;
-        if (j3 <= 0 && this.d) {
-            shutdown();
-        }
+    public g64(k64 k64Var, long j, jb1 jb1Var) {
+        super(j);
+        this.d = k64Var;
+        this.c = jb1Var;
     }
 
-    public final void g(boolean z) {
-        long j;
-        long j2 = this.c;
-        if (z) {
-            j = 4294967296L;
-        } else {
-            j = 1;
-        }
-        this.c = j + j2;
-        if (!z) {
-            this.d = true;
-        }
+    @Override
+    public final void run() {
+        this.c.C(this.d);
     }
 
-    public abstract long h();
-
-    public final boolean i() {
-        Object removeFirst;
-        js jsVar = this.e;
-        if (jsVar == null) {
-            return false;
-        }
-        if (jsVar.isEmpty()) {
-            removeFirst = null;
-        } else {
-            removeFirst = jsVar.removeFirst();
-        }
-        hq3 hq3Var = (hq3) removeFirst;
-        if (hq3Var == null) {
-            return false;
-        }
-        hq3Var.run();
-        return true;
+    @Override
+    public final String toString() {
+        return super.toString() + this.c;
     }
-
-    public abstract void shutdown();
 }

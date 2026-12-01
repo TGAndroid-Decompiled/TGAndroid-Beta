@@ -1,4 +1,3 @@
 package defpackage;
-public interface sra {
-    void d(Runnable runnable);
+public abstract class sra {
 }

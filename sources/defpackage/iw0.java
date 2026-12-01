@@ -1,5 +1,5 @@
 package defpackage;
-public final class iw0 implements c32, cx4, ed {
+public final class iw0 implements c32, bx4, ed {
     public final ix0 a;
 
     public iw0(ix0 ix0Var) {
@@ -16,7 +16,7 @@ public final class iw0 implements c32, cx4, ed {
     }
 
     @Override
-    public final Object i(Object obj) {
+    public final Object j(Object obj) {
         boolean z;
         Void r1 = (Void) obj;
         if (this.a.f.getKeyboardHeight() >= gl.M(20.0f)) {

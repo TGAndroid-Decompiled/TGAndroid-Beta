@@ -1,21 +1,25 @@
 package defpackage;
 
-import java.io.Serializable;
-public enum tpf {
-    VOID(Void.class, null),
-    INT(Integer.class, 0),
-    LONG(Long.class, 0L),
-    FLOAT(Float.class, Float.valueOf(0.0f)),
-    DOUBLE(Double.class, Double.valueOf(0.0d)),
-    BOOLEAN(Boolean.class, Boolean.FALSE),
-    STRING(String.class, ""),
-    BYTE_STRING(eof.class, eof.c),
-    ENUM(Integer.class, null),
-    MESSAGE(Object.class, null);
-    
-    public final Class a;
-
-    tpf(Class cls, Serializable serializable) {
-        this.a = cls;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class tpf extends o9d {
+    public final bqf Z(jv7 jv7Var, npf npfVar) {
+        bqf createFromParcel;
+        Parcel obtain = Parcel.obtain();
+        obtain.writeInterfaceToken(this.c);
+        int i = grd.a;
+        obtain.writeStrongBinder(jv7Var);
+        obtain.writeInt(1);
+        npfVar.writeToParcel(obtain, 0);
+        Parcel T = T(obtain, 3);
+        Parcelable.Creator<bqf> creator = bqf.CREATOR;
+        if (T.readInt() == 0) {
+            createFromParcel = null;
+        } else {
+            createFromParcel = creator.createFromParcel(T);
+        }
+        bqf bqfVar = createFromParcel;
+        T.recycle();
+        return bqfVar;
     }
 }

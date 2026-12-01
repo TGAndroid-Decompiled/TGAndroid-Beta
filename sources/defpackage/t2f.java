@@ -1,19 +1,17 @@
 package defpackage;
+public final class t2f implements hv7 {
+    public static final t2f a = new Object();
 
-import android.util.Base64;
-import java.util.LinkedHashMap;
-import org.json.JSONException;
-import org.json.JSONObject;
-public abstract class t2f {
-    public static byte[] a(JSONObject jSONObject) {
-        LinkedHashMap linkedHashMap = n29.a;
-        String optString = jSONObject.optString("challenge", "");
-        optString.getClass();
-        if (optString.length() != 0) {
-            byte[] decode = Base64.decode(optString, 11);
-            decode.getClass();
-            return decode;
+    static {
+        psb.z(psb.q(rsd.class, new lqd(1)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            iv7 iv7Var = (iv7) obj2;
+            throw null;
         }
-        throw new JSONException("Challenge not found in request or is unexpectedly empty");
+        throw new ClassCastException();
     }
 }

@@ -1,37 +1,10 @@
 package defpackage;
-
-import android.content.res.ColorStateList;
-import android.content.res.Resources;
-import android.graphics.Bitmap;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.Drawable;
-public final class tic extends Drawable.ConstantState {
-    public int a;
-    public sic b;
-    public ColorStateList c;
-    public PorterDuff.Mode d;
-    public boolean e;
-    public Bitmap f;
-    public ColorStateList g;
-    public PorterDuff.Mode h;
-    public int i;
-    public boolean j;
-    public boolean k;
-    public Paint l;
-
-    @Override
-    public int getChangingConfigurations() {
-        return this.a;
+public abstract class tic {
+    public boolean a() {
+        return false;
     }
 
-    @Override
-    public final Drawable newDrawable() {
-        return new vic(this);
-    }
-
-    @Override
-    public final Drawable newDrawable(Resources resources) {
-        return new vic(this);
+    public boolean b(int[] iArr) {
+        return false;
     }
 }

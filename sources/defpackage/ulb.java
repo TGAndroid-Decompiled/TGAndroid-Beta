@@ -1,4 +1,3 @@
 package defpackage;
-public interface ulb {
-    Object n();
+public final class ulb extends RuntimeException {
 }

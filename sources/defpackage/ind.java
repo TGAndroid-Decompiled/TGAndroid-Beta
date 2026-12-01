@@ -1,4 +1,18 @@
 package defpackage;
-public abstract class ind {
-    public static final jpf a = new jpf((byte) 25);
+
+import com.google.android.gms.common.api.Status;
+public final class ind implements dj9 {
+    public final byte a;
+    public final Status b;
+
+    public ind(Status status, byte b) {
+        this.a = b;
+        this.b = status;
+    }
+
+    @Override
+    public final Status a() {
+        byte b = this.a;
+        return this.b;
+    }
 }

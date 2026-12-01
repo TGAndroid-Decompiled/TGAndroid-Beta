@@ -12,14 +12,14 @@ public final class dm7 {
         while (it.hasNext()) {
             cm7 cm7Var = (cm7) it.next();
             cm7Var.getClass();
-            if (this.a.containsKey(lp5.class)) {
-                Integer num = (Integer) hashMap.get(lp5.class);
-                w1f.h(num);
+            if (this.a.containsKey(kp5.class)) {
+                Integer num = (Integer) hashMap.get(kp5.class);
+                x1f.h(num);
                 if (num.intValue() <= 0) {
                 }
             }
-            this.a.put(lp5.class, cm7Var.a);
-            hashMap.put(lp5.class, 0);
+            this.a.put(kp5.class, cm7Var.a);
+            hashMap.put(kp5.class, 0);
         }
     }
 }

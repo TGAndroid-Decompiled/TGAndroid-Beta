@@ -5,29 +5,29 @@ import android.graphics.Canvas;
 import android.graphics.Paint;
 import android.view.ViewGroup;
 import java.util.HashSet;
-public class wo7 extends zy0 implements vsb {
-    public oec O1;
+public class wo7 extends zy0 implements xsb {
+    public qec O1;
     public final ViewGroup P1;
     public final Paint Q1;
     public float R1;
 
-    public wo7(Context context, ViewGroup viewGroup, ysb ysbVar) {
-        super(context, null, true, false, ysbVar);
+    public wo7(Context context, ViewGroup viewGroup, atb atbVar) {
+        super(context, null, true, false, atbVar);
         this.Q1 = new Paint();
         this.q1 = 0.1f;
         this.P1 = viewGroup;
-        tb9 tb9Var = this.j1;
+        ub9 ub9Var = this.j1;
         int i = this.s0;
-        tb9Var.setPadding(i, 0, i, 0);
+        ub9Var.setPadding(i, 0, i, 0);
         updateColors();
         this.O1.O(false);
     }
 
     @Override
-    public final sb9 B0(tb9 tb9Var) {
-        oec oecVar = new oec(tb9Var, getContext(), this.a, 0, true, new fw4(this, (byte) 22), this.H0);
-        this.O1 = oecVar;
-        return oecVar;
+    public final tb9 B0(ub9 ub9Var) {
+        qec qecVar = new qec(ub9Var, getContext(), this.a, 0, true, new ew4(this, (byte) 22), this.H0);
+        this.O1 = qecVar;
+        return qecVar;
     }
 
     @Override
@@ -59,12 +59,12 @@ public class wo7 extends zy0 implements vsb {
     }
 
     public int T0() {
-        return ctb.v0(ctb.a7, this.H0);
+        return etb.v0(etb.a7, this.H0);
     }
 
     @Override
     public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(ctb.a7));
+        hashSet.add(Integer.valueOf(etb.a7));
     }
 
     @Override

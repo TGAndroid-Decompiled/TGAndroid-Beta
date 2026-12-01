@@ -19,9 +19,9 @@ import org.telegram.tgnet.tl.TL_stories;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
-public final class u92 extends e implements jr7 {
+public final class u92 extends e implements kr7 {
     public final Paint E;
-    public tec F;
+    public vec F;
     public final ArrayList G;
     public final ArrayList H;
     public final LinkedHashMap I;
@@ -48,12 +48,12 @@ public final class u92 extends e implements jr7 {
     public final m92 b0;
     public yc c;
     public td0 d;
-    public zpb e;
-    public lqb f;
+    public bqb e;
+    public nqb f;
     public r92 h;
-    public asa n;
-    public zpb r;
-    public pfc s;
+    public bsa n;
+    public bqb r;
+    public rfc s;
     public FrameLayout w;
     public ImageView x;
     public int y;
@@ -75,12 +75,12 @@ public final class u92 extends e implements jr7 {
         this.S = chatFull;
     }
 
-    public final void a0(View view, boolean z) {
+    public final void b0(View view, boolean z) {
         this.G.add(view);
         this.H.add(Boolean.valueOf(z));
     }
 
-    public final void b0(gm gmVar) {
+    public final void c0(gm gmVar) {
         Editable text = this.h.getText();
         Layout layout = this.h.getLayout();
         int lineForOffset = layout.getLineForOffset(text.getSpanStart(gmVar)) + 1;
@@ -92,7 +92,20 @@ public final class u92 extends e implements jr7 {
         }
     }
 
-    public final boolean c0(boolean z) {
+    @Override
+    public final boolean canBeginSlide() {
+        if (d0(true)) {
+            return false;
+        }
+        return super.canBeginSlide();
+    }
+
+    @Override
+    public final android.view.View createView(android.content.Context r25) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.u92.createView(android.content.Context):android.view.View");
+    }
+
+    public final boolean d0(boolean z) {
         boolean z2 = !this.I.keySet().equals(this.K.keySet());
         TL_stories.TL_premium_boostsStatus tL_premium_boostsStatus = this.X;
         if (tL_premium_boostsStatus != null && tL_premium_boostsStatus.level < this.Y) {
@@ -103,11 +116,11 @@ public final class u92 extends e implements jr7 {
         }
         if (z && z2) {
             AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, getResourceProvider(), getParentActivity());
-            String M0 = ve6.M0(2131743482, "UnsavedChanges");
+            String M0 = ue6.M0(2131743480, "UnsavedChanges");
             hd hdVar = alertDialog$Builder.a;
             hdVar.S = M0;
-            hdVar.U = ve6.M0(2131746126, "ReactionApplyChangesDialog");
-            alertDialog$Builder.j(ve6.M0(2131754201, "ApplyTheme"), new ed(this) {
+            hdVar.U = ue6.M0(2131746124, "ReactionApplyChangesDialog");
+            alertDialog$Builder.j(ue6.M0(2131754201, "ApplyTheme"), new ed(this) {
                 public final u92 b;
 
                 {
@@ -128,7 +141,7 @@ public final class u92 extends e implements jr7 {
                     }
                 }
             });
-            alertDialog$Builder.g(ve6.M0(2131751363, null), new ed(this) {
+            alertDialog$Builder.g(ue6.M0(2131751363, null), new ed(this) {
                 public final u92 b;
 
                 {
@@ -155,42 +168,10 @@ public final class u92 extends e implements jr7 {
     }
 
     @Override
-    public final boolean canBeginSlide() {
-        if (c0(true)) {
-            return false;
-        }
-        return super.canBeginSlide();
-    }
-
-    @Override
-    public final android.view.View createView(android.content.Context r25) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.u92.createView(android.content.Context):android.view.View");
-    }
-
-    public final void d0(boolean z) {
-        if (this.X == null) {
-            return;
-        }
-        if (this.Z == 0) {
-            this.Z = 1;
-        }
-        int size = g0(true).size();
-        this.Y = size;
-        if (this.X.level < size) {
-            if (z) {
-                p31.b0(this).Q(2131623982, 36, gl.T2(ve6.G(size, "ReactionReachLvlForReactionShort", Integer.valueOf(size)))).j();
-            }
-            this.s.setLvlRequiredState(this.Y);
-            return;
-        }
-        this.s.g(null, true);
-    }
-
-    @Override
     public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == nr7.y1 && ((Long) objArr[0]).longValue() == (-this.T)) {
-            xn5 xn5Var = this.parentLayout;
-            if (xn5Var != null && xn5Var.getLastFragment() == this) {
+        if (i == or7.y1 && ((Long) objArr[0]).longValue() == (-this.T)) {
+            wn5 wn5Var = this.parentLayout;
+            if (wn5Var != null && wn5Var.getLastFragment() == this) {
                 finishFragment();
             } else {
                 removeSelfFromStack();
@@ -198,7 +179,26 @@ public final class u92 extends e implements jr7 {
         }
     }
 
-    public final void e0() {
+    public final void e0(boolean z) {
+        if (this.X == null) {
+            return;
+        }
+        if (this.Z == 0) {
+            this.Z = 1;
+        }
+        int size = h0(true).size();
+        this.Y = size;
+        if (this.X.level < size) {
+            if (z) {
+                p31.b0(this).Q(2131623982, 36, gl.T2(ue6.G(size, "ReactionReachLvlForReactionShort", Integer.valueOf(size)))).j();
+            }
+            this.s.setLvlRequiredState(this.Y);
+            return;
+        }
+        this.s.g(null, true);
+    }
+
+    public final void f0() {
         if (this.P) {
             this.P = false;
             if (Build.MODEL.toLowerCase().startsWith("zte") && Build.VERSION.SDK_INT <= 28) {
@@ -207,13 +207,13 @@ public final class u92 extends e implements jr7 {
             } else {
                 this.h.clearFocus();
             }
-            nr7.e().k(nr7.j1, 512);
+            or7.e().k(or7.j1, 512);
             this.c.setLayerType(2, null);
             this.R.a(false, true);
         }
     }
 
-    public final boolean f0() {
+    public final boolean g0() {
         int editTextSelectionEnd = this.h.getEditTextSelectionEnd();
         int editTextSelectionStart = this.h.getEditTextSelectionStart();
         SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(this.h.getText());
@@ -227,11 +227,16 @@ public final class u92 extends e implements jr7 {
             this.b.A(Long.valueOf(gmVar.documentId));
         }
         this.h.dispatchKeyEvent(new KeyEvent(0, 67));
-        d0(false);
+        e0(false);
         return true;
     }
 
-    public final ArrayList g0(boolean z) {
+    @Override
+    public final ub9 getListViewForSimpleGlass() {
+        return this.F;
+    }
+
+    public final ArrayList h0(boolean z) {
         ArrayList arrayList = new ArrayList();
         ArrayList arrayList2 = new ArrayList();
         ArrayList arrayList3 = this.J;
@@ -272,12 +277,7 @@ public final class u92 extends e implements jr7 {
         return arrayList;
     }
 
-    @Override
-    public final tb9 getListViewForSimpleGlass() {
-        return this.F;
-    }
-
-    public final void h0(int i, boolean z, boolean z2) {
+    public final void i0(int i, boolean z, boolean z2) {
         boolean z3;
         int i2;
         int i3;
@@ -290,30 +290,30 @@ public final class u92 extends e implements jr7 {
             }
             this.e.setChecked(z3);
             if (z3) {
-                i2 = ctb.f6;
+                i2 = etb.f6;
             } else {
-                i2 = ctb.e6;
+                i2 = etb.e6;
             }
-            int w0 = ctb.w0(null, i2, false);
-            zpb zpbVar = this.e;
+            int w0 = etb.w0(null, i2, false);
+            bqb bqbVar = this.e;
             if (z2) {
                 if (z3) {
-                    zpbVar.b(w0, true);
+                    bqbVar.b(w0, true);
                 } else {
-                    zpbVar.setBackgroundColorAnimatedReverse(w0);
+                    bqbVar.setBackgroundColorAnimatedReverse(w0);
                 }
             } else {
                 if (z3) {
-                    i3 = ctb.f6;
+                    i3 = etb.f6;
                 } else {
-                    i3 = ctb.e6;
+                    i3 = etb.e6;
                 }
-                aub.h(i3, null, zpbVar);
+                cub.h(i3, null, bqbVar);
             }
             this.Z = i;
             if (i != 1 && i != 0 && !z) {
                 if (z2) {
-                    e0();
+                    f0();
                     this.w.animate().setListener(null).cancel();
                     this.w.animate().alpha(0.0f).setDuration(350L).setInterpolator(q53.f).setListener(new n81(this, (byte) 22)).start();
                     this.h.setFocusableInTouchMode(false);
@@ -342,7 +342,7 @@ public final class u92 extends e implements jr7 {
                     int i5 = 0;
                     while (i5 < size) {
                         int i6 = i5 + 1;
-                        p99.a((TLRPC.TL_availableReaction) arrayList.get(i5), linkedHashMap, this.J, spannableStringBuilder, this.b, this.h.getFontMetricsInt());
+                        r99.a((TLRPC.TL_availableReaction) arrayList.get(i5), linkedHashMap, this.J, spannableStringBuilder, this.b, this.h.getFontMetricsInt());
                         i4++;
                         if (i4 >= this.O) {
                             break;
@@ -351,25 +351,14 @@ public final class u92 extends e implements jr7 {
                     }
                     this.h.append(spannableStringBuilder);
                     this.h.J();
-                    g5a g5aVar = this.b.q0;
-                    if (g5aVar != null) {
-                        g5aVar.f();
+                    h5a h5aVar = this.b.q0;
+                    if (h5aVar != null) {
+                        h5aVar.f();
                     }
-                    d0(false);
+                    e0(false);
                 }
             }
         }
-    }
-
-    public final void i0(float f) {
-        float a = aze.a(f, 0.0f, 1.0f);
-        yc ycVar = this.c;
-        if (ycVar != null && this.w != null) {
-            ycVar.setTranslationY((1.0f - a) * ycVar.getMeasuredHeight());
-            this.w.setTranslationY((-a) * this.c.getMeasuredHeight());
-        }
-        k0();
-        m0();
     }
 
     @Override
@@ -377,26 +366,37 @@ public final class u92 extends e implements jr7 {
         return true;
     }
 
-    public final void j0() {
-        zpb zpbVar = this.r;
-        boolean z = zpbVar.e.h;
+    public final void j0(float f) {
+        float a = bze.a(f, 0.0f, 1.0f);
+        yc ycVar = this.c;
+        if (ycVar != null && this.w != null) {
+            ycVar.setTranslationY((1.0f - a) * ycVar.getMeasuredHeight());
+            this.w.setTranslationY((-a) * this.c.getMeasuredHeight());
+        }
+        l0();
+        n0();
+    }
+
+    public final void k0() {
+        bqb bqbVar = this.r;
+        boolean z = bqbVar.e.h;
         int i = this.O;
         LinkedHashMap linkedHashMap = this.I;
         ArrayList arrayList = this.J;
         if (z) {
-            zpbVar.setChecked(false);
+            bqbVar.setChecked(false);
             arrayList.remove((Object) (-1L));
             gm gmVar = (gm) linkedHashMap.remove(-1L);
             if (gmVar != null) {
                 gmVar.setRemoved(new sy1(this, gmVar, (byte) 21));
             }
-            b0(gmVar);
+            c0(gmVar);
             this.b.x(-1L, true);
-            d0(false);
+            e0(false);
             this.h.setMaxLength(i);
-            h0(this.Z, this.a, true);
+            i0(this.Z, this.a, true);
         } else {
-            zpbVar.setChecked(true);
+            bqbVar.setChecked(true);
             try {
                 this.h.setMaxLength(i + 1);
                 SpannableString spannableString = new SpannableString("b");
@@ -408,17 +408,17 @@ public final class u92 extends e implements jr7 {
                 spannableString.setSpan(t92Var, 0, spannableString.length(), 33);
                 this.h.getText().insert(0, spannableString);
                 this.b.x(-1L, true);
-                d0(true);
-                b0(t92Var);
+                e0(true);
+                c0(t92Var);
             } catch (Exception e) {
-                ae4.g(e, true);
+                zd4.g(e, true);
             }
-            h0(this.Z, true, true);
+            i0(this.Z, true, true);
         }
         this.h.k(true);
     }
 
-    public final void k0() {
+    public final void l0() {
         float f;
         if (this.w != null && this.s != null) {
             qm0 qm0Var = this.R;
@@ -437,15 +437,15 @@ public final class u92 extends e implements jr7 {
         }
     }
 
-    public final void l0() {
+    public final void m0() {
         if (this.c != null) {
-            this.E.setColor(ctb.v0(ctb.d6, this.resourceProvider));
+            this.E.setColor(etb.v0(etb.d6, this.resourceProvider));
             this.c.setPadding(0, 0, 0, this.y);
             this.c.invalidate();
         }
     }
 
-    public final void m0() {
+    public final void n0() {
         float f;
         if (this.F == null) {
             return;
@@ -457,19 +457,19 @@ public final class u92 extends e implements jr7 {
             f = 0.0f;
         }
         int V1 = gl.V1(f, gl.M(72.0f), gl.M(12.0f) + Math.max(0, this.c.getMeasuredHeight() - this.mSystemInsets.d));
-        tec tecVar = this.F;
-        lt5 lt5Var = this.mSystemInsets;
-        pg0.i(tecVar, lt5Var.b, lt5Var.d, a.getCurrentActionBarHeight(), V1);
+        vec vecVar = this.F;
+        kt5 kt5Var = this.mSystemInsets;
+        pg0.i(vecVar, kt5Var.b, kt5Var.d, a.getCurrentActionBarHeight(), V1);
     }
 
     @Override
     public final boolean onBackPressed(boolean z) {
         if (this.P) {
             if (z) {
-                e0();
+                f0();
                 return false;
             }
-        } else if (!c0(z)) {
+        } else if (!d0(z)) {
             return super.onBackPressed(z);
         }
         return false;
@@ -491,10 +491,10 @@ public final class u92 extends e implements jr7 {
         }
         if (this.S != null) {
             getMessagesController().G0().a(-j, new n92(this, (byte) 0));
-            getNotificationCenter().b(this, nr7.Y4);
+            getNotificationCenter().b(this, or7.Y4);
             this.L.addAll(getMediaDataController().n);
-            nr7.e().k(nr7.j1, 512);
-            getNotificationCenter().b(this, nr7.y1);
+            or7.e().k(or7.j1, 512);
+            getNotificationCenter().b(this, or7.y1);
             return super.onFragmentCreate();
         }
         return false;
@@ -505,18 +505,18 @@ public final class u92 extends e implements jr7 {
         super.onFragmentDestroy();
         gl.r(this.b0);
         if (this.Z == 2 && (this.V != this.U || (this.N != 2 && !this.M && !this.a))) {
-            getMessagesController().T4(this.T, this.Z, g0(false), this.V, null, null, null);
+            getMessagesController().T4(this.T, this.Z, h0(false), this.V, null, null, null);
         }
-        getNotificationCenter().n(this, nr7.Y4);
-        getNotificationCenter().n(this, nr7.y1);
+        getNotificationCenter().n(this, or7.Y4);
+        getNotificationCenter().n(this, or7.y1);
     }
 
     @Override
     public final void onInsets(int i, int i2, int i3, int i4) {
         this.y = i4;
-        k0();
         l0();
         m0();
+        n0();
     }
 
     @Override
@@ -545,18 +545,18 @@ public final class u92 extends e implements jr7 {
         int i;
         try {
             super.onThemeColorsChanged();
-            zpb zpbVar = this.e;
-            if (zpbVar != null && (zpbVar.getBackground() instanceof ColorDrawable)) {
-                zpb zpbVar2 = this.e;
-                if (zpbVar2.e.h) {
-                    i = ctb.f6;
+            bqb bqbVar = this.e;
+            if (bqbVar != null && (bqbVar.getBackground() instanceof ColorDrawable)) {
+                bqb bqbVar2 = this.e;
+                if (bqbVar2.e.h) {
+                    i = etb.f6;
                 } else {
-                    i = ctb.e6;
+                    i = etb.e6;
                 }
-                zpbVar2.setBackgroundColor(ctb.w0(null, i, false));
+                bqbVar2.setBackgroundColor(etb.w0(null, i, false));
             }
         } catch (Exception e) {
-            ae4.g(e, true);
+            zd4.g(e, true);
         }
     }
 
@@ -572,16 +572,16 @@ public final class u92 extends e implements jr7 {
             this.Q = true;
             if (!z2) {
                 if (this.b == null) {
-                    s92 s92Var = new s92(this, this, getParentActivity(), getResourceProvider(), ctb.v0(ctb.G6, getResourceProvider()));
+                    s92 s92Var = new s92(this, this, getParentActivity(), getResourceProvider(), etb.v0(etb.G6, getResourceProvider()));
                     this.b = s92Var;
                     s92Var.setAnimationsEnabled(false);
                     this.b.setClipChildren(false);
-                    aub.h(ctb.d6, null, this.b);
-                    this.c.addView(this.b, uxe.e(-1, -2, 80));
+                    cub.h(etb.d6, null, this.b);
+                    this.c.addView(this.b, vxe.e(-1, -2, 80));
                     td0 td0Var = new td0(getParentActivity(), getResourceProvider());
                     this.d = td0Var;
                     td0Var.setOnBackspace(new n92(this, (byte) 1));
-                    this.c.addView(this.d, uxe.d(-1, -2.0f, 85, 0.0f, 0.0f, 8.0f, 8.0f));
+                    this.c.addView(this.d, vxe.d(-1, -2.0f, 85, 0.0f, 0.0f, 8.0f, 8.0f));
                     ArrayList arrayList = this.J;
                     int size = arrayList.size();
                     int i = 0;

@@ -21,7 +21,7 @@ public abstract class ek7 {
         } else {
             z = false;
         }
-        w1f.k(z);
+        x1f.k(z);
         if (cancellationToken.isCancellationRequested()) {
             return Tasks.forCanceled();
         }
@@ -98,9 +98,9 @@ public abstract class ek7 {
         } else {
             z = false;
         }
-        w1f.k(z);
+        x1f.k(z);
         TaskCompletionSource taskCompletionSource = new TaskCompletionSource();
-        this.a.L(new dwd(this, taskCompletionSource, (byte) 19), executor);
+        this.a.L(new ewd(this, taskCompletionSource, (byte) 19), executor);
         taskCompletionSource.getTask();
     }
 }

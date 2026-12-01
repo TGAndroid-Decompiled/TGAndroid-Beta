@@ -1,34 +1,46 @@
 package defpackage;
+public final class ssa implements ej7 {
+    public final float a;
+    public final short b;
 
-import android.content.Context;
-import android.util.DisplayMetrics;
-import android.view.View;
-public final class ssa extends c86 {
-    public final yvc r;
-
-    public ssa(yvc yvcVar, Context context) {
-        super(context);
-        this.r = yvcVar;
+    public ssa(float f, int i) {
+        this.a = f;
+        this.b = i;
     }
 
     @Override
-    public final void g(View view, tc9 tc9Var) {
-        va vaVar = this.r.a;
-        if (vaVar != null) {
-            jc9 layoutManager = vaVar.getLayoutManager();
-            layoutManager.getClass();
-            int[] iArr = {0, jc9.y(view) - layoutManager.E()};
-            int i = iArr[0];
-            int i2 = iArr[1];
-            int m = m(Math.max(Math.abs(i), Math.abs(i2)));
-            if (m > 0) {
-                tc9Var.b(i, i2, m, this.j);
+    public final jq4 a() {
+        return null;
+    }
+
+    @Override
+    public final byte[] c() {
+        return null;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj != null && ssa.class == obj.getClass()) {
+                ssa ssaVar = (ssa) obj;
+                if (this.a == ssaVar.a && this.b == ssaVar.b) {
+                    return true;
+                }
+                return false;
             }
+            return false;
         }
+        return true;
+    }
+
+    public final int hashCode() {
+        return ((Float.valueOf(this.a).hashCode() + 527) * 31) + this.b;
+    }
+
+    public final String toString() {
+        return "smta: captureFrameRate=" + this.a + ", svcTemporalLayerCount=" + ((int) this.b);
     }
 
     @Override
-    public final float l(DisplayMetrics displayMetrics) {
-        return 100.0f / displayMetrics.densityDpi;
+    public final void b(ow6 ow6Var) {
     }
 }

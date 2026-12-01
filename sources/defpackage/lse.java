@@ -1,17 +1,6 @@
 package defpackage;
-public final class lse implements gv7 {
-    public static final lse a = new Object();
-
-    static {
-        nsb.z(nsb.r(uud.class, nsb.v(nsb.r(uud.class, nsb.v(nsb.r(uud.class, nsb.v(nsb.r(uud.class, nsb.v(nsb.r(uud.class, nsb.v(nsb.r(uud.class, new mtd(1)), 2)), 3)), 4)), 5)), 6)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            hv7 hv7Var = (hv7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+public abstract class lse {
+    public static final java.lang.Object a(defpackage.mwb r4, defpackage.d93 r5, java.lang.Throwable r6, defpackage.dy2 r7) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.lse.a(mwb, d93, java.lang.Throwable, dy2):java.lang.Object");
     }
 }

@@ -22,12 +22,12 @@ public final class ic5 {
     public final void a() {
         byte b = this.i;
         if (jc5.c1(b)) {
-            this.a = sw6.d(Utilities.b.nextInt(100), 0.2f, 100.0f, 0.85f);
+            this.a = rw6.d(Utilities.b.nextInt(100), 0.2f, 100.0f, 0.85f);
             this.b = 1.0f;
         } else if (b == 1) {
             SecureRandom secureRandom = Utilities.b;
-            this.a = sw6.d(secureRandom.nextInt(100), 0.3f, 100.0f, 0.2f);
-            this.b = sw6.d(secureRandom.nextInt(100), 0.3f, 100.0f, 0.7f);
+            this.a = rw6.d(secureRandom.nextInt(100), 0.3f, 100.0f, 0.2f);
+            this.b = rw6.d(secureRandom.nextInt(100), 0.3f, 100.0f, 0.7f);
         } else {
             SecureRandom secureRandom2 = Utilities.b;
             this.a = m00.B(secureRandom2.nextInt(100), 100.0f, 0.2f, 0.8f);

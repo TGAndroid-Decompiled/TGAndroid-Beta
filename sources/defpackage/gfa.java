@@ -1,27 +1,22 @@
 package defpackage;
 public final class gfa {
-    public final String a;
+    public static final gfa a;
+    public static final gfa b;
+    public static final gfa[] c;
 
-    public gfa(String str) {
-        str.getClass();
-        this.a = str;
+    static {
+        ?? r0 = new Enum("CRASHLYTICS", 0);
+        a = r0;
+        ?? r1 = new Enum("PERFORMANCE", 1);
+        b = r1;
+        c = new gfa[]{r0, r1, new Enum("MATT_SAYS_HI", 2)};
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if ((obj instanceof gfa) && vu5.a(this.a, ((gfa) obj).a)) {
-            return true;
-        }
-        return false;
+    public static gfa valueOf(String str) {
+        return (gfa) Enum.valueOf(gfa.class, str);
     }
 
-    public final int hashCode() {
-        return this.a.hashCode();
-    }
-
-    public final String toString() {
-        return "SessionDetails(sessionId=" + this.a + ')';
+    public static gfa[] values() {
+        return (gfa[]) c.clone();
     }
 }

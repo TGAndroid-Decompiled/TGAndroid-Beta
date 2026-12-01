@@ -29,7 +29,7 @@ public final class nq1 extends AnimatorListenerAdapter {
                 return;
             case 1:
                 ov1Var.Z9 = gl.M(30.0f);
-                ov1Var.M7();
+                ov1Var.N7();
                 return;
             case 2:
                 if (ov1Var.fragmentView != null && (jr1Var = ov1Var.A0) != null) {
@@ -56,7 +56,7 @@ public final class nq1 extends AnimatorListenerAdapter {
             case 6:
                 if (animator.equals(ov1Var.w3)) {
                     ov1Var.x3 = 1.0f;
-                    ov1Var.Rc();
+                    ov1Var.Sc();
                     ov1Var.w3 = null;
                     return;
                 }
@@ -64,7 +64,7 @@ public final class nq1 extends AnimatorListenerAdapter {
             case 7:
                 if (animator.equals(ov1Var.w3)) {
                     ov1Var.x3 = 0.0f;
-                    ov1Var.Rc();
+                    ov1Var.Sc();
                     ov1Var.w3 = null;
                     return;
                 }
@@ -76,11 +76,11 @@ public final class nq1 extends AnimatorListenerAdapter {
                 ov1Var.db = 1.0f;
                 ov1Var.a0.setVisibility(4);
                 ov1Var.d1.setVisibility(4);
-                ov1Var.M7();
+                ov1Var.N7();
                 return;
             default:
                 ov1Var.db = 0.0f;
-                ov1Var.M7();
+                ov1Var.N7();
                 return;
         }
     }

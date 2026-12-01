@@ -1,9 +1,16 @@
 package defpackage;
 
-import android.content.Context;
-import java.io.File;
+import java.nio.ByteBuffer;
+import java.nio.charset.Charset;
 public abstract class ine {
-    public static final File a(Context context, String str) {
-        return new File(context.getApplicationContext().getFilesDir(), "datastore/".concat(str));
+    public static final byte[] a;
+
+    static {
+        Charset.forName("US-ASCII");
+        Charset.forName("UTF-8");
+        Charset.forName("ISO-8859-1");
+        byte[] bArr = new byte[0];
+        a = bArr;
+        ByteBuffer.wrap(bArr);
     }
 }

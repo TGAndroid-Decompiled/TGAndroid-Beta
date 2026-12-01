@@ -1,50 +1,50 @@
 package defpackage;
-public abstract class dtd implements Cloneable {
-    public final ftd a;
-    public ftd b;
-    public boolean c = false;
+public final class dtd implements y0e {
+    public static final dtd b = new dtd((byte) 0);
+    public final byte a;
 
-    public dtd(ftd ftdVar) {
-        this.a = ftdVar;
-        this.b = (ftd) ftdVar.a(4);
+    public dtd(byte b2) {
+        this.a = b2;
     }
 
-    public final void a(ftd ftdVar) {
-        b();
-        ftd ftdVar2 = this.b;
-        c4e c4eVar = c4e.c;
-        c4eVar.getClass();
-        c4eVar.a(ftdVar2.getClass()).d(ftdVar2, ftdVar);
-    }
-
-    public final void b() {
-        if (this.c) {
-            ftd ftdVar = (ftd) this.b.a(4);
-            ftd ftdVar2 = this.b;
-            c4e c4eVar = c4e.c;
-            c4eVar.getClass();
-            c4eVar.a(ftdVar.getClass()).d(ftdVar, ftdVar2);
-            this.b = ftdVar;
-            this.c = false;
+    @Override
+    public final boolean zza(Class cls) {
+        switch (this.a) {
+            case 0:
+                return gtd.class.isAssignableFrom(cls);
+            default:
+                return false;
         }
     }
 
-    public final ftd c() {
-        boolean z = this.c;
-        ftd ftdVar = this.b;
-        if (z) {
-            return ftdVar;
+    @Override
+    public final p4e zzb(Class cls) {
+        String str;
+        String str2;
+        switch (this.a) {
+            case 0:
+                if (!gtd.class.isAssignableFrom(cls)) {
+                    String name = cls.getName();
+                    if (name.length() != 0) {
+                        str2 = "Unsupported message type: ".concat(name);
+                    } else {
+                        str2 = new String("Unsupported message type: ");
+                    }
+                    throw new IllegalArgumentException(str2);
+                }
+                try {
+                    return (p4e) gtd.d(cls.asSubclass(gtd.class)).a(3);
+                } catch (Exception e) {
+                    String name2 = cls.getName();
+                    if (name2.length() != 0) {
+                        str = "Unable to get message info for ".concat(name2);
+                    } else {
+                        str = new String("Unable to get message info for ");
+                    }
+                    throw new RuntimeException(str, e);
+                }
+            default:
+                throw new IllegalStateException("This should never be called.");
         }
-        c4e c4eVar = c4e.c;
-        c4eVar.getClass();
-        c4eVar.a(ftdVar.getClass()).b(ftdVar);
-        this.c = true;
-        return this.b;
-    }
-
-    public final Object clone() {
-        dtd dtdVar = (dtd) this.a.a(5);
-        dtdVar.a(c());
-        return dtdVar;
     }
 }

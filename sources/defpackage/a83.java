@@ -1,10 +1,10 @@
 package defpackage;
 public final class a83 extends h2 {
-    public static final mi4 e;
+    public static final li4 e;
 
     static {
-        ba4 ba4Var = new ba4(a83.class, "DataEntryUrlBox.java");
-        e = ba4Var.e(ba4Var.d("toString", "com.coremedia.iso.boxes.DataEntryUrlBox", "", "", "java.lang.String"));
+        aa4 aa4Var = new aa4(a83.class, "DataEntryUrlBox.java");
+        e = aa4Var.e(aa4Var.d("toString", "com.coremedia.iso.boxes.DataEntryUrlBox", "", "", "java.lang.String"));
     }
 
     @Override
@@ -13,7 +13,7 @@ public final class a83 extends h2 {
     }
 
     public final String toString() {
-        pp1.r(ba4.b(e, this, this));
+        pp1.r(aa4.b(e, this, this));
         return "DataEntryUrlBox[]";
     }
 }

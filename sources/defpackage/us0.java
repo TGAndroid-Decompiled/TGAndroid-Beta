@@ -1,5 +1,5 @@
 package defpackage;
-public final class us0 extends vra {
+public final class us0 extends wra {
     @Override
     public final boolean O() {
         return false;

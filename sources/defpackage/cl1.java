@@ -83,7 +83,7 @@ public class cl1 {
                 Matcher matcher = compile.matcher(optJSONObject.getString(bl1Var2.c));
                 if (matcher.matches()) {
                     if (!TextUtils.isEmpty(matcher.group(1))) {
-                        bl1Var2.g = z5f.d("statisticChartLine_" + matcher.group(1).toLowerCase());
+                        bl1Var2.g = a6f.d("statisticChartLine_" + matcher.group(1).toLowerCase());
                     }
                     int parseColor = Color.parseColor(matcher.group(2));
                     bl1Var2.h = parseColor;

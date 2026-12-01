@@ -1,33 +1,52 @@
 package defpackage;
-public final class pt9 implements Runnable {
-    public final byte a;
-    public final cu9 b;
-    public final Exception c;
 
-    public pt9(cu9 cu9Var, Exception exc, byte b) {
-        this.a = b;
-        this.b = cu9Var;
-        this.c = exc;
+import java.io.File;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
+public final class pt9 implements Runnable {
+    public final byte a = 2;
+    public final boolean b;
+    public final boolean c;
+    public final int d;
+    public final Object e;
+    public final Object f;
+    public final Object h;
+    public final Object n;
+
+    public pt9(int i, o51 o51Var, TLObject tLObject, TL_stars.StarsSubscription starsSubscription, boolean z, boolean z2, yx0[] yx0VarArr) {
+        this.e = o51Var;
+        this.f = yx0VarArr;
+        this.d = i;
+        this.b = z;
+        this.h = starsSubscription;
+        this.c = z2;
+        this.n = tLObject;
     }
 
     @Override
     public final void run() {
-        byte b = this.a;
-        Exception exc = this.c;
-        cu9 cu9Var = this.b;
-        switch (b) {
-            case 0:
-                cu9Var.h(exc);
-                return;
-            case 1:
-                cu9Var.h(exc);
-                return;
-            case 2:
-                cu9Var.h(exc);
-                return;
-            default:
-                cu9Var.h(exc);
-                return;
-        }
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.pt9.run():void");
+    }
+
+    public pt9(du9 du9Var, xs9 xs9Var, boolean z, File file, boolean z2, int i, zt9 zt9Var) {
+        this.e = du9Var;
+        this.f = xs9Var;
+        this.b = z;
+        this.h = file;
+        this.c = z2;
+        this.d = i;
+        this.n = zt9Var;
+    }
+
+    public pt9(oca ocaVar, boolean z, TLRPC.Message message, ArrayList arrayList, boolean z2, ArrayList arrayList2, int i) {
+        this.e = ocaVar;
+        this.b = z;
+        this.f = message;
+        this.h = arrayList;
+        this.c = z2;
+        this.n = arrayList2;
+        this.d = i;
     }
 }

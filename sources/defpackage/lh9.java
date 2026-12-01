@@ -8,7 +8,7 @@ import android.widget.FrameLayout;
 import android.widget.LinearLayout;
 import org.telegram.messenger.Utilities;
 import org.telegram.ui.Wallet.c;
-public final class lh9 extends FrameLayout implements jr7, hqa {
+public final class lh9 extends FrameLayout implements kr7, iqa {
     public final int a;
     public final LinearLayout b;
     public final hn c;
@@ -16,13 +16,13 @@ public final class lh9 extends FrameLayout implements jr7, hqa {
     public final zn2[] e;
     public final zn2[] f;
     public SpannableString h;
-    public shc n;
+    public vhc n;
     public long r;
     public long s;
     public long w;
     public boolean x;
 
-    public lh9(int i, ysb ysbVar, Context context) {
+    public lh9(int i, atb atbVar, Context context) {
         super(context);
         this.e = new zn2[1];
         this.f = new zn2[1];
@@ -35,83 +35,83 @@ public final class lh9 extends FrameLayout implements jr7, hqa {
         linearLayout.setOrientation(1);
         linearLayout.setGravity(21);
         linearLayout.setPadding(gl.M(13.0f), 0, gl.M(14.0f), 0);
-        addView(linearLayout, uxe.c(-1.0f, -2));
-        hn a = a(context, ysbVar);
+        addView(linearLayout, vxe.c(-1.0f, -2));
+        hn a = a(context, atbVar);
         this.c = a;
-        linearLayout.addView(a, uxe.r(-2, 18, 5));
-        hn a2 = a(context, ysbVar);
+        linearLayout.addView(a, vxe.r(-2, 18, 5));
+        hn a2 = a(context, atbVar);
         this.d = a2;
-        linearLayout.addView(a2, uxe.r(-2, 18, 5));
+        linearLayout.addView(a2, vxe.r(-2, 18, 5));
         c(false);
     }
 
-    public static hn a(Context context, ysb ysbVar) {
+    public static hn a(Context context, atb atbVar) {
         hn hnVar = new hn(context, false, true, false);
         hnVar.n = true;
         hnVar.setTypeface(gl.o());
         hnVar.setTextSize(gl.M(14.0f));
         hnVar.setGravity(5);
-        aub.U(hnVar, ctb.G6, ysbVar);
+        cub.U(hnVar, etb.G6, atbVar);
         return hnVar;
     }
 
-    public final void b(ix5 ix5Var, shc shcVar, Runnable runnable) {
+    public final void b(hx5 hx5Var, vhc vhcVar, Runnable runnable) {
         long j = this.s + this.w;
-        un0 un0Var = new un0(shcVar, (byte) 12);
-        f49 f49Var = new f49(this, shcVar, (byte) 20);
+        un0 un0Var = new un0(vhcVar, (byte) 12);
+        b49 b49Var = new b49(this, vhcVar, (byte) 21);
         if (this.r > 0 && j > 0) {
-            String M0 = ve6.M0(2131750240, null);
-            String E = ve6.E(this.r, ' ');
-            int i = ctb.F8;
-            int i2 = ctb.E8;
-            ix5Var.a(2131232737, null, M0, E, i, i2, un0Var);
-            ix5Var.a(2131231836, null, ve6.M0(2131750241, null), nj.j(j, oj.b).o(2).d(), i, i2, f49Var);
+            String M0 = ue6.M0(2131750240, null);
+            String E = ue6.E(this.r, ' ');
+            int i = etb.F8;
+            int i2 = etb.E8;
+            hx5Var.a(2131232738, null, M0, E, i, i2, un0Var);
+            hx5Var.a(2131231836, null, ue6.M0(2131750241, null), nj.j(j, oj.b).o(2).d(), i, i2, b49Var);
             runnable.run();
         } else if (j > 0) {
-            f49Var.run();
+            b49Var.run();
         } else {
             un0Var.run();
         }
     }
 
     public final void c(boolean z) {
-        i2b i2bVar;
+        j2b j2bVar;
         nj njVar;
         boolean z2;
         boolean z3;
         int i = this.a;
-        i2b v = i2b.v(i, false);
-        i2b v2 = i2b.v(i, true);
+        j2b v = j2b.v(i, false);
+        j2b v2 = j2b.v(i, true);
         long j = v.m().amount;
         nj p = v2.p();
         long j2 = 0;
-        if (p45.c(i)) {
-            i2bVar = v2;
+        if (o45.c(i)) {
+            j2bVar = v2;
             njVar = nj.j(Math.max(0L, c.D(i).A()) + p.b, oj.b);
         } else {
-            i2bVar = v2;
+            j2bVar = v2;
             njVar = p;
         }
         boolean z4 = v.e;
         hn hnVar = this.d;
         hn hnVar2 = this.c;
-        if (z4 && i2bVar.e) {
+        if (z4 && j2bVar.e) {
             this.s = Math.max(0L, p.b);
-            if (p45.c(i)) {
+            if (o45.c(i)) {
                 j2 = Math.max(0L, c.D(i).A());
             }
             this.w = j2;
-            hnVar2.c(l4b.a1(false, "⭐️".concat(ve6.E(j, ' ')), 0.7f, this.e), z, true);
+            hnVar2.c(m4b.b1(false, "⭐️".concat(ue6.E(j, ' ')), 0.7f, this.e), z, true);
             if (njVar.l()) {
                 hnVar.setVisibility(8);
             } else {
                 hnVar.setVisibility(0);
                 String concat = "⭐️".concat(njVar.o(2).d());
                 zn2[] zn2VarArr = this.f;
-                hnVar.c(l4b.a1(true, concat, 0.7f, zn2VarArr), z, true);
+                hnVar.c(m4b.b1(true, concat, 0.7f, zn2VarArr), z, true);
                 zn2 zn2Var = zn2VarArr[0];
                 if (zn2Var != null) {
-                    zn2Var.a(ctb.Zl);
+                    zn2Var.a(etb.Zl);
                 }
             }
             this.r = j;
@@ -122,7 +122,7 @@ public final class lh9 extends FrameLayout implements jr7, hqa {
             this.h = spannableString;
             z2 = false;
             z3 = true;
-            spannableString.setSpan(new ee6(gl.M(48.0f), hnVar2), 0, 1, 33);
+            spannableString.setSpan(new de6(gl.M(48.0f), hnVar2), 0, 1, 33);
         } else {
             z2 = false;
             z3 = true;
@@ -136,7 +136,7 @@ public final class lh9 extends FrameLayout implements jr7, hqa {
 
     @Override
     public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i != nr7.z3 && i != nr7.c4) {
+        if (i != or7.z3 && i != or7.c4) {
             return;
         }
         c(true);
@@ -151,9 +151,9 @@ public final class lh9 extends FrameLayout implements jr7, hqa {
         super.onAttachedToWindow();
         c(false);
         int i = this.a;
-        nr7.f(i).a(this, nr7.z3);
-        nr7.f(i).a(this, nr7.c4);
-        if (p45.c(i) && c.D(i).y() == null) {
+        or7.f(i).a(this, or7.z3);
+        or7.f(i).a(this, or7.c4);
+        if (o45.c(i) && c.D(i).y() == null) {
             c.D(i).M();
         }
     }
@@ -162,21 +162,21 @@ public final class lh9 extends FrameLayout implements jr7, hqa {
     public final void onDetachedFromWindow() {
         super.onDetachedFromWindow();
         int i = this.a;
-        nr7.f(i).n(this, nr7.z3);
-        nr7.f(i).n(this, nr7.c4);
+        or7.f(i).n(this, or7.z3);
+        or7.f(i).n(this, or7.c4);
     }
 
     @Override
     public final void onSizeChanged(int i, int i2, int i3, int i4) {
         super.onSizeChanged(i, i2, i3, i4);
-        shc shcVar = this.n;
-        if (shcVar != null && i != i3) {
-            shcVar.a(Integer.valueOf(i));
+        vhc vhcVar = this.n;
+        if (vhcVar != null && i != i3) {
+            vhcVar.a(Integer.valueOf(i));
         }
     }
 
-    public void setOnWidthChanged(shc shcVar) {
-        this.n = shcVar;
+    public void setOnWidthChanged(vhc vhcVar) {
+        this.n = vhcVar;
     }
 
     public void setSearchCloseMorph(float f) {

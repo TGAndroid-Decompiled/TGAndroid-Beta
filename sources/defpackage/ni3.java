@@ -28,13 +28,13 @@ public final class ni3 implements Runnable {
         switch (b) {
             case 0:
                 yk3 yk3Var2 = this.b;
-                dbb O1 = yk3Var2.getMessagesController().O1();
+                ebb O1 = yk3Var2.getMessagesController().O1();
                 long j2 = this.c;
                 boolean z2 = this.d;
                 O1.l0(j2, z2, false);
-                u07 u07Var = new u07((byte) 10, false);
-                u07Var.b = new ni3(yk3Var2, j2, z2, (byte) 1);
-                u07Var.c = new ni3(yk3Var2, j2, z2, (byte) 2);
+                t07 t07Var = new t07((byte) 10, false);
+                t07Var.b = new ni3(yk3Var2, j2, z2, (byte) 1);
+                t07Var.c = new ni3(yk3Var2, j2, z2, (byte) 2);
                 if (j2 >= 0) {
                     TLRPC.User X1 = yk3Var2.getMessagesController().X1(Long.valueOf(j2));
                     str = pw2.m(15, X1.first_name, null);
@@ -44,12 +44,12 @@ public final class ni3 implements Runnable {
                     str = M0.title;
                     chat = M0;
                 }
-                if (yk3Var2.E3()) {
-                    T2 = gl.T2(ve6.a0("StoriesMovedToDialogs", null, 2131744407, str));
+                if (yk3Var2.F3()) {
+                    T2 = gl.T2(ue6.a0("StoriesMovedToDialogs", null, 2131744405, str));
                 } else {
-                    T2 = gl.T2(ve6.a0("StoriesMovedToContacts", null, 2131744408, pw2.m(15, str, null)));
+                    T2 = gl.T2(ue6.a0("StoriesMovedToContacts", null, 2131744406, pw2.m(15, str, null)));
                 }
-                yk3Var2.T = p31.Y().V(Collections.singletonList(chat), T2, null, u07Var).j();
+                yk3Var2.T = p31.Y().V(Collections.singletonList(chat), T2, null, t07Var).j();
                 return;
             case 1:
                 yk3Var.getMessagesController().O1().l0(j, !z, false);

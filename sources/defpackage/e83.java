@@ -3,9 +3,9 @@ package defpackage;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
-public final class e83 extends alb implements hu4 {
+public final class e83 extends blb implements gu4 {
     public Iterator a;
-    public noa b;
+    public ooa b;
     public Object c;
     public byte d;
     public Object e;
@@ -27,7 +27,7 @@ public final class e83 extends alb implements hu4 {
 
     @Override
     public final Object invoke(Object obj, Object obj2) {
-        return ((e83) create(obj, (dy2) obj2)).invokeSuspend(jec.a);
+        return ((e83) create(obj, (dy2) obj2)).invokeSuspend(lec.a);
     }
 
     @Override

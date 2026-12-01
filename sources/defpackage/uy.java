@@ -23,7 +23,7 @@ public final class uy implements View.OnClickListener {
                 int e = (int) fzVar.c2.e();
                 if (value < e) {
                     gl.A3(fzVar.R1);
-                    m00.v(ve6.G(e, "Gift2AuctionMinimumBidIncreased", new Object[0]), new p31(fzVar.c, fzVar.H0), 2131624068, 36);
+                    m00.v(ue6.G(e, "Gift2AuctionMinimumBidIncreased", new Object[0]), new p31(fzVar.c, fzVar.H0), 2131624068, 36);
                     return;
                 }
                 fzVar.W0(value);

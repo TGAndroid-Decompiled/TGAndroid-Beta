@@ -1,30 +1,29 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.PointF;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.PhotoViewer;
-public final class p16 extends w8b {
-    public final z16 A0;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class p16 extends AnimatorListenerAdapter {
+    public final byte a;
+    public final y16 b;
 
-    public p16(z16 z16Var, Context context, PointF pointF, float f, float f2, pra praVar, TLRPC.Document document, Object obj) {
-        super(context, pointF, f, f2, praVar, document, obj);
-        this.A0 = z16Var;
+    public p16(y16 y16Var, byte b) {
+        this.a = b;
+        this.b = y16Var;
     }
 
     @Override
-    public final void q(r69 r69Var) {
-        PhotoViewer photoViewer = ((tg8) this.A0).j2;
-        okc okcVar = photoViewer.G2;
-        if (okcVar == null) {
-            return;
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        y16 y16Var = this.b;
+        switch (b) {
+            case 0:
+                y16Var.Z1.setTranslationY(0.0f);
+                return;
+            default:
+                y16Var.c2 = false;
+                y16Var.Z1.setTranslationY(0.0f);
+                y16Var.j0();
+                return;
         }
-        long S = okcVar.S();
-        long j = photoViewer.s8;
-        long j2 = 0;
-        if (j > 0) {
-            j2 = j / 1000;
-        }
-        r69Var.P(S - j2);
     }
 }

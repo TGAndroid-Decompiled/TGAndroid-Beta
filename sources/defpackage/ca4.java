@@ -1,24 +1,13 @@
 package defpackage;
 
 import java.util.Random;
-public final class ca4 extends ThreadLocal {
-    public final byte a;
+public final class ca4 extends s3 {
+    public final ba4 b = new ba4((byte) 0);
 
     @Override
-    public final Object initialValue() {
-        switch (this.a) {
-            case 0:
-                return new Random();
-            case 1:
-                ?? obj = new Object();
-                obj.a = new byte[4096];
-                return obj;
-            case 2:
-                return Long.valueOf(System.currentTimeMillis() - 1000);
-            case 3:
-                return Boolean.FALSE;
-            default:
-                return 0L;
-        }
+    public final Random a() {
+        Object obj = this.b.get();
+        obj.getClass();
+        return (Random) obj;
     }
 }

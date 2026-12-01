@@ -1,15 +1,6 @@
 package defpackage;
+public interface jz9 {
+    void onScrollLimit(int i, int i2, int i3, boolean z);
 
-import android.os.Build;
-import androidx.core.widget.NestedScrollView;
-public final class jz9 {
-    public final iz9 a;
-
-    public jz9(NestedScrollView nestedScrollView) {
-        if (Build.VERSION.SDK_INT >= 35) {
-            this.a = new hz9(nestedScrollView);
-        } else {
-            this.a = new wff((byte) 25);
-        }
-    }
+    void onScrollProgress(int i, int i2, int i3, int i4);
 }

@@ -1,4 +1,3 @@
 package defpackage;
-public interface eb9 {
-    int run();
+public final class eb9 extends zc9 {
 }

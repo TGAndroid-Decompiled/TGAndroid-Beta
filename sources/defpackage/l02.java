@@ -6,7 +6,7 @@ import android.view.View;
 import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
-public final class l02 implements ed, pf9, jb9, yl0, g15, h15, m7, n52, gj, a82, q22 {
+public final class l02 implements ed, qf9, kb9, yl0, f15, g15, m7, n52, gj, a82, q22 {
     public final byte a;
     public final j22 b;
 
@@ -16,8 +16,8 @@ public final class l02 implements ed, pf9, jb9, yl0, g15, h15, m7, n52, gj, a82,
     }
 
     @Override
-    public final void a(org.telegram.tgnet.TLRPC.MessageMedia r87, android.text.Editable r88, defpackage.xl8 r89, java.util.ArrayList r90, final boolean r91, final int r92, final long r93) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.l02.a(org.telegram.tgnet.TLRPC$MessageMedia, android.text.Editable, xl8, java.util.ArrayList, boolean, int, long):void");
+    public final void a(org.telegram.tgnet.TLRPC.MessageMedia r87, android.text.Editable r88, defpackage.yl8 r89, java.util.ArrayList r90, final boolean r91, final int r92, final long r93) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.l02.a(org.telegram.tgnet.TLRPC$MessageMedia, android.text.Editable, yl8, java.util.ArrayList, boolean, int, long):void");
     }
 
     @Override
@@ -53,7 +53,7 @@ public final class l02 implements ed, pf9, jb9, yl0, g15, h15, m7, n52, gj, a82,
     }
 
     @Override
-    public final void e(qf9 qf9Var) {
+    public final void e(rf9 rf9Var) {
         this.b.B0();
     }
 
@@ -69,8 +69,8 @@ public final class l02 implements ed, pf9, jb9, yl0, g15, h15, m7, n52, gj, a82,
         e eVar = j22Var.k1;
         if (eVar != null && (eVar instanceof ov1)) {
             ov1 ov1Var = (ov1) eVar;
-            if (ov1Var.q5()) {
-                ov1Var.E6(editable, null);
+            if (ov1Var.r5()) {
+                ov1Var.F6(editable, null);
                 k5 accountInstance = ov1Var.getAccountInstance();
                 if (editable != null) {
                     editable2 = editable;
@@ -78,13 +78,13 @@ public final class l02 implements ed, pf9, jb9, yl0, g15, h15, m7, n52, gj, a82,
                     editable2 = null;
                 }
                 long j3 = ov1Var.l6;
-                a87 a87Var = ov1Var.F5;
-                a87 a87Var2 = ov1Var.m4;
-                a87 a87Var3 = ov1Var.H5;
-                x9a W6 = ov1Var.W6();
-                aq3 aq3Var = nca.J;
-                new Thread(new jaa(null, arrayList, j3, accountInstance, editable2, false, null, a87Var3, a87Var, a87Var2, z, i, i2, null, W6, j, z2, j2, null)).start();
-                ov1Var.D4();
+                z77 z77Var = ov1Var.F5;
+                z77 z77Var2 = ov1Var.m4;
+                z77 z77Var3 = ov1Var.H5;
+                y9a X6 = ov1Var.X6();
+                zp3 zp3Var = oca.J;
+                new Thread(new kaa(null, arrayList, j3, accountInstance, editable2, false, null, z77Var3, z77Var, z77Var2, z, i, i2, null, X6, j, z2, j2, null)).start();
+                ov1Var.E4();
                 return;
             }
             return;
@@ -97,11 +97,16 @@ public final class l02 implements ed, pf9, jb9, yl0, g15, h15, m7, n52, gj, a82,
 
     @Override
     public final int g() {
-        return ctb.v0(ctb.d6, this.b.a);
+        return etb.v0(etb.d6, this.b.a);
     }
 
     @Override
-    public final int l(ysb ysbVar, boolean z) {
+    public final void k(int i) {
+        this.b.g2.getActionBarMenuOnItemClick().b(i);
+    }
+
+    @Override
+    public final int m(atb atbVar, boolean z) {
         float f;
         int i;
         byte b = this.a;
@@ -114,16 +119,16 @@ public final class l02 implements ed, pf9, jb9, yl0, g15, h15, m7, n52, gj, a82,
                     f = 0.76f;
                 }
                 if (z) {
-                    i = ctb.a7;
+                    i = etb.a7;
                 } else {
-                    i = ctb.i5;
+                    i = etb.i5;
                 }
-                int v0 = ctb.v0(i, ysbVar);
-                int v02 = ctb.v0(ctb.d6, ysbVar);
+                int v0 = etb.v0(i, atbVar);
+                int v02 = etb.v0(etb.d6, atbVar);
                 if (j22Var.l3) {
                     return yn2.f(0.75f, v02, j22Var.m3);
                 }
-                return hzd.m(f, v0, v02);
+                return izd.m(f, v0, v02);
             case 5:
                 if (j22Var.l3) {
                     return 0;
@@ -153,37 +158,32 @@ public final class l02 implements ed, pf9, jb9, yl0, g15, h15, m7, n52, gj, a82,
     }
 
     @Override
-    public final void m(int i) {
-        this.b.g2.getActionBarMenuOnItemClick().b(i);
-    }
-
-    @Override
     public final void o(int i) {
         boolean z;
         j22 j22Var = this.b;
-        k15 k15Var = j22Var.e;
-        y05 y05Var = j22Var.H4;
-        if (Build.VERSION.SDK_INT >= 31 && y05Var != null && k15.f().a) {
-            if (azd.a(i, 4) || azd.a(i, 2)) {
-                u15 e = k15Var.e();
+        j15 j15Var = j22Var.e;
+        x05 x05Var = j22Var.H4;
+        if (Build.VERSION.SDK_INT >= 31 && x05Var != null && j15.f().a) {
+            if (bzd.a(i, 4) || bzd.a(i, 2)) {
+                t15 e = j15Var.e();
                 e.b(0.0f, j22Var.d.getWidth(), j22Var.d.getHeight());
-                y05Var.g(e);
+                x05Var.g(e);
             }
-            y05Var.c = j22Var.L4;
-            y05Var.d = j22Var.d;
-            if (k15Var.j > 0) {
+            x05Var.c = j22Var.L4;
+            x05Var.d = j22Var.d;
+            if (j15Var.j > 0) {
                 z = true;
             } else {
                 z = false;
             }
-            y05Var.f(!z);
-            int i2 = k15Var.k;
-            int i3 = k15Var.l;
-            y05Var.t = i2;
-            y05Var.u = i3;
-            y05Var.h();
+            x05Var.f(!z);
+            int i2 = j15Var.k;
+            int i3 = j15Var.l;
+            x05Var.t = i2;
+            x05Var.u = i3;
+            x05Var.h();
             j22Var.M4++;
-            y05Var.e();
+            x05Var.e();
         }
     }
 

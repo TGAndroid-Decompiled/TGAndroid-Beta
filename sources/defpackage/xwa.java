@@ -1,45 +1,27 @@
 package defpackage;
+public final class xwa implements ed {
+    public final byte a;
+    public final xza b;
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class xwa implements RequestDelegate {
-    public final byte a = 1;
-    public final wza b;
-    public final long c;
-    public final long d;
-    public final long e;
-    public final Object f;
-
-    public xwa(wza wzaVar, long j, long j2, shc shcVar, long j3) {
-        this.b = wzaVar;
-        this.c = j;
-        this.d = j2;
-        this.f = shcVar;
-        this.e = j3;
+    public xwa(xza xzaVar, byte b) {
+        this.a = b;
+        this.b = xzaVar;
     }
 
     @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+    public final void r(hd hdVar, int i) {
         byte b = this.a;
-        Object obj = this.f;
+        xza xzaVar = this.b;
         switch (b) {
             case 0:
-                wza wzaVar = this.b;
-                wzaVar.getClass();
-                gl.d3(new dxa(wzaVar, (hd) obj, tLObject, this.c, this.d, this.e, tL_error));
+                xzaVar.S1();
+                return;
+            case 1:
+                dwc.O0(xzaVar.a, xzaVar.H0, xzaVar.getContext());
                 return;
             default:
-                gl.d3(new dxa(this.b, tLObject, this.c, this.d, (shc) obj, tL_error, this.e));
+                xzaVar.S1();
                 return;
         }
-    }
-
-    public xwa(wza wzaVar, hd hdVar, long j, long j2, long j3) {
-        this.b = wzaVar;
-        this.f = hdVar;
-        this.c = j;
-        this.d = j2;
-        this.e = j3;
     }
 }

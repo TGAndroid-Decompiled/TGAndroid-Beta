@@ -24,7 +24,7 @@ public final class q96 {
         this.c = view;
     }
 
-    public static be6 j(Layout layout, CharacterStyle characterStyle, float f) {
+    public static ae6 j(Layout layout, CharacterStyle characterStyle, float f) {
         if (layout != null && characterStyle != null && (layout.getText() instanceof Spanned)) {
             Spanned spanned = (Spanned) layout.getText();
             j96 j96Var = new j96(true);
@@ -32,12 +32,12 @@ public final class q96 {
             int spanEnd = spanned.getSpanEnd(characterStyle);
             j96Var.d(layout, spanStart, f);
             layout.getSelectionPath(spanStart, spanEnd, j96Var);
-            be6 be6Var = new be6();
-            be6Var.l(j96Var);
-            be6Var.D = true;
-            be6Var.j(4.0f);
-            be6Var.k();
-            return be6Var;
+            ae6 ae6Var = new ae6();
+            ae6Var.l(j96Var);
+            ae6Var.D = true;
+            ae6Var.j(4.0f);
+            ae6Var.k();
+            return ae6Var;
         }
         return null;
     }
@@ -48,13 +48,13 @@ public final class q96 {
         i(obj, true);
     }
 
-    public final void b(be6 be6Var, Object obj) {
-        ((ArrayList) this.f).add(new Pair(be6Var, obj));
+    public final void b(ae6 ae6Var, Object obj) {
+        ((ArrayList) this.f).add(new Pair(ae6Var, obj));
         this.b++;
         i(obj, true);
     }
 
-    public final b29 c() {
+    public final c29 c() {
         String str;
         String str2;
         if (this.a == 3) {
@@ -71,7 +71,7 @@ public final class q96 {
                     str = null;
                     str2 = str3;
                 }
-                if (!TextUtils.isEmpty(str2) && str2.indexOf(58) < 0 && str2.indexOf(63) < 0 && str2.indexOf(35) < 0 && (str == null || (str.length() <= 128 && b29.g.matcher(str).matches()))) {
+                if (!TextUtils.isEmpty(str2) && str2.indexOf(58) < 0 && str2.indexOf(63) < 0 && str2.indexOf(35) < 0 && (str == null || (str.length() <= 128 && c29.g.matcher(str).matches()))) {
                     try {
                         String lowerCase = IDN.toASCII(str2, 3).toLowerCase(Locale.US);
                         if (str == null) {
@@ -89,7 +89,7 @@ public final class q96 {
             }
             String str4 = (String) this.f;
             if (z) {
-                String b = b29.b(str4);
+                String b = c29.b(str4);
                 if (b == null) {
                     b = ((String) this.f).toLowerCase(Locale.US);
                 }
@@ -98,7 +98,7 @@ public final class q96 {
                 this.f = str4.toLowerCase(Locale.US);
             }
         }
-        return new b29(this);
+        return new c29(this);
     }
 
     public final void d() {
@@ -132,7 +132,7 @@ public final class q96 {
         int i = 0;
         boolean z = false;
         while (i < this.b) {
-            ((be6) ((Pair) ((ArrayList) this.f).get(i)).first).draw(canvas);
+            ((ae6) ((Pair) ((ArrayList) this.f).get(i)).first).draw(canvas);
             i++;
             z = true;
         }
@@ -153,7 +153,7 @@ public final class q96 {
         boolean z2 = false;
         for (int i = 0; i < this.b; i++) {
             if (((Pair) arrayList2.get(i)).second == obj) {
-                ((be6) ((Pair) arrayList2.get(i)).first).draw(canvas);
+                ((ae6) ((Pair) arrayList2.get(i)).first).draw(canvas);
                 z2 = true;
             }
         }
@@ -238,10 +238,10 @@ public final class q96 {
         }
     }
 
-    public final void m(be6 be6Var, boolean z) {
-        if (be6Var != null) {
+    public final void m(ae6 ae6Var, boolean z) {
+        if (ae6Var != null) {
             for (int i = 0; i < this.b; i++) {
-                if (((Pair) ((ArrayList) this.f).get(i)).first == be6Var) {
+                if (((Pair) ((ArrayList) this.f).get(i)).first == ae6Var) {
                     n(i, z);
                     return;
                 }
@@ -253,26 +253,26 @@ public final class q96 {
         Pair pair;
         ArrayList arrayList = (ArrayList) this.f;
         if (i >= 0 && i < this.b && (pair = (Pair) arrayList.get(i)) != null) {
-            be6 be6Var = (be6) pair.first;
+            ae6 ae6Var = (ae6) pair.first;
             if (z) {
-                if (!be6Var.c()) {
-                    if (!be6Var.d()) {
-                        be6Var.a();
+                if (!ae6Var.c()) {
+                    if (!ae6Var.d()) {
+                        ae6Var.a();
                     }
-                    d96 d96Var = new d96(this, be6Var, (byte) 3);
+                    c96 c96Var = new c96(this, ae6Var, (byte) 3);
                     long j = 0;
-                    if (be6Var.c > 0) {
-                        j = 320 - (SystemClock.elapsedRealtime() - be6Var.c);
+                    if (ae6Var.c > 0) {
+                        j = 320 - (SystemClock.elapsedRealtime() - ae6Var.c);
                     }
-                    gl.e3(d96Var, j);
+                    gl.e3(c96Var, j);
                     return;
                 }
-                m(be6Var, false);
+                m(ae6Var, false);
                 return;
             }
             arrayList.remove(pair);
-            be6Var.b = -1L;
-            be6Var.c = -1L;
+            ae6Var.b = -1L;
+            ae6Var.c = -1L;
             this.b = arrayList.size();
             i(pair.second, true);
         }

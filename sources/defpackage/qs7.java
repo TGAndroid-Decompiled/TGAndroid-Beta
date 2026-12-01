@@ -1,15 +1,13 @@
 package defpackage;
 
 import android.content.ComponentName;
-import java.util.ArrayDeque;
+import android.os.IBinder;
 public final class qs7 {
     public final ComponentName a;
-    public ao5 c;
-    public boolean b = false;
-    public final ArrayDeque d = new ArrayDeque();
-    public int e = 0;
+    public final IBinder b;
 
-    public qs7(ComponentName componentName) {
+    public qs7(ComponentName componentName, IBinder iBinder) {
         this.a = componentName;
+        this.b = iBinder;
     }
 }

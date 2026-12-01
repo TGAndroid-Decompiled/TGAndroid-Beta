@@ -20,14 +20,14 @@ public final class tc2 {
     public int j;
     public rf0 k;
     public int l;
-    public be6 m;
+    public ae6 m;
     public boolean n;
     public final float[] o;
 
     public tc2(yc2 yc2Var, boolean z) {
         ImageReceiver imageReceiver = new ImageReceiver(yc2Var);
         this.b = imageReceiver;
-        this.c = new bc0((ysb) null);
+        this.c = new bc0((atb) null);
         this.d = new RectF();
         this.e = new h51(yc2Var);
         this.o = new float[8];
@@ -52,7 +52,7 @@ public final class tc2 {
         if (X2 != null) {
             int M3 = gl.M(4.0f) + yc2.N1(X2);
             M2 -= M3;
-            this.j = mm9.v(6.0f, M3, this.j);
+            this.j = nm9.v(6.0f, M3, this.j);
         }
         int i4 = 0;
         if (tLObject != null && (!(tLObject instanceof TLRPC.User) ? !(!(tLObject instanceof TLRPC.Chat) || (chatPhoto = ((TLRPC.Chat) tLObject).photo) == null || chatPhoto.photo_small == null) : !((userProfilePhoto = ((TLRPC.User) tLObject).photo) == null || userProfilePhoto.photo_small == null))) {
@@ -74,7 +74,7 @@ public final class tc2 {
             } else {
                 i3 = 0;
             }
-            this.j = mm9.v(21.0f, i3, i5);
+            this.j = nm9.v(21.0f, i3, i5);
         } else {
             imageReceiver.f();
         }

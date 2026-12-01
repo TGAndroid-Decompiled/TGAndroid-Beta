@@ -20,34 +20,34 @@ public final class fn7 extends FrameLayout {
 
     public fn7(Context context, nl0 nl0Var) {
         super(context);
-        f4f.a(this);
+        g4f.a(this);
         FrameLayout frameLayout = new FrameLayout(context);
         this.a = frameLayout;
-        vib vibVar = new vib();
-        vibVar.a = nl0Var;
-        vibVar.a();
-        vibVar.g.setColor(-14670806);
-        vibVar.invalidateSelf();
-        vibVar.f = gl.M(1.0f);
-        frameLayout.setBackground(vibVar);
-        addView(frameLayout, uxe.e(40, 40, 17));
+        wib wibVar = new wib();
+        wibVar.a = nl0Var;
+        wibVar.a();
+        wibVar.g.setColor(-14670806);
+        wibVar.invalidateSelf();
+        wibVar.f = gl.M(1.0f);
+        frameLayout.setBackground(wibVar);
+        addView(frameLayout, vxe.e(40, 40, 17));
         View view = new View(context);
         this.b = view;
-        view.setBackground(ctb.K(gl.M(40.0f), -13522392));
-        frameLayout.addView(view, uxe.e(38, 38, 17));
+        view.setBackground(etb.K(gl.M(40.0f), -13522392));
+        frameLayout.addView(view, vxe.e(38, 38, 17));
         view.setAlpha(0.0f);
         view.setScaleX(0.0f);
         view.setScaleY(0.0f);
         qo0 qo0Var = new qo0(context);
         this.d = qo0Var;
-        addView(qo0Var, uxe.e(42, 42, 17));
+        addView(qo0Var, vxe.e(42, 42, 17));
         ImageView imageView = new ImageView(context);
         this.c = imageView;
         imageView.setScaleType(ImageView.ScaleType.CENTER);
         imageView.setScaleX(0.75f);
         imageView.setScaleY(0.75f);
         imageView.setColorFilter(new PorterDuffColorFilter(-2960428, PorterDuff.Mode.SRC_IN));
-        frameLayout.addView(imageView, uxe.e(40, 40, 17));
+        frameLayout.addView(imageView, vxe.e(40, 40, 17));
         b(false, false);
     }
 

@@ -1,34 +1,27 @@
 package defpackage;
-public final class bpb extends yob {
-    public final Runnable c;
 
-    public bpb(long j, boolean z, Runnable runnable) {
-        super(j, z);
-        this.c = runnable;
-    }
+import com.google.android.gms.tasks.TaskCompletionSource;
+public abstract class bpb {
+    public final ga4[] a;
+    public final boolean b;
+    public final char c;
 
-    @Override
-    public final void run() {
-        this.c.run();
-    }
-
-    public final String toString() {
-        String str;
-        StringBuilder sb = new StringBuilder("Task[");
-        Runnable runnable = this.c;
-        sb.append(runnable.getClass().getSimpleName());
-        sb.append('@');
-        sb.append(ra3.a(runnable));
-        sb.append(", ");
-        sb.append(this.a);
-        sb.append(", ");
-        if (this.b) {
-            str = "Blocking";
-        } else {
-            str = "Non-blocking";
+    public bpb(ga4[] ga4VarArr, boolean z, int i) {
+        this.a = ga4VarArr;
+        boolean z2 = false;
+        if (ga4VarArr != null && z) {
+            z2 = true;
         }
-        sb.append(str);
-        sb.append(']');
-        return sb.toString();
+        this.b = z2;
+        this.c = i;
     }
+
+    public static apb b() {
+        ?? obj = new Object();
+        obj.b = true;
+        obj.d = (char) 0;
+        return obj;
+    }
+
+    public abstract void c(s25 s25Var, TaskCompletionSource taskCompletionSource);
 }

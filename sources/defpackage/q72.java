@@ -4,12 +4,12 @@ import android.content.Intent;
 import java.util.ArrayList;
 import org.telegram.ui.ActionBar.e;
 public final class q72 implements f42 {
-    public final shc a;
+    public final vhc a;
     public final r41 b;
     public final e c;
 
-    public q72(r41 r41Var, shc shcVar, e eVar) {
-        this.a = shcVar;
+    public q72(r41 r41Var, vhc vhcVar, e eVar) {
+        this.a = vhcVar;
         this.b = r41Var;
         this.c = eVar;
     }
@@ -17,7 +17,7 @@ public final class q72 implements f42 {
     @Override
     public final void k(ArrayList arrayList, String str, ArrayList arrayList2, ArrayList arrayList3, boolean z, int i, long j, boolean z2, long j2) {
         if (!arrayList.isEmpty()) {
-            this.a.a(new rl8((String) arrayList.get(0)));
+            this.a.a(new sl8((String) arrayList.get(0)));
         }
         this.b.W(true);
     }
@@ -25,7 +25,7 @@ public final class q72 implements f42 {
     @Override
     public final void m(ArrayList arrayList, boolean z, int i, long j) {
         if (!arrayList.isEmpty()) {
-            this.a.a(new sl8((mca) arrayList.get(0)));
+            this.a.a(new tl8((nca) arrayList.get(0)));
         }
         this.b.W(true);
     }
@@ -37,11 +37,11 @@ public final class q72 implements f42 {
             intent.setType("*/*");
             this.c.getParentActivity().startActivityForResult(intent, 28);
         } catch (Exception e) {
-            ae4.g(e, true);
+            zd4.g(e, true);
         }
     }
 
     @Override
-    public final void S() {
+    public final void T() {
     }
 }

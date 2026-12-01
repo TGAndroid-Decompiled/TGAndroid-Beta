@@ -20,7 +20,7 @@ public final class ml2 extends CharacterStyle {
         } else {
             length = str2.length();
         }
-        nr8 nr8Var = pl2.a;
+        or8 or8Var = pl2.a;
         if (length > 120) {
             i = 5;
         } else if (length > 50) {
@@ -34,9 +34,9 @@ public final class ml2 extends CharacterStyle {
     @Override
     public final void updateDrawState(TextPaint textPaint) {
         if (this.d) {
-            textPaint.setTextSize(gl.M(vja.S0 - this.c));
+            textPaint.setTextSize(gl.M(wja.S0 - this.c));
         }
-        textPaint.setColor(ctb.w0(null, ctb.Vc, false));
+        textPaint.setColor(etb.w0(null, etb.Vc, false));
         textPaint.setTypeface(Typeface.MONOSPACE);
         textPaint.setUnderlineText(false);
     }

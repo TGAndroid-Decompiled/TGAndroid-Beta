@@ -1,28 +1,17 @@
 package defpackage;
+public final class tae implements hv7 {
+    public static final tae a = new Object();
 
-import java.lang.ref.WeakReference;
-public final class tae extends WeakReference {
-    public final int a;
-
-    public tae(Exception exc) {
-        super(exc, null);
-        this.a = System.identityHashCode(exc);
+    static {
+        psb.z(psb.q(rsd.class, psb.u(psb.q(rsd.class, psb.u(psb.q(rsd.class, new lqd(1)), 2)), 3)));
     }
 
-    public final boolean equals(Object obj) {
-        if (obj != null && obj.getClass() == tae.class) {
-            if (this == obj) {
-                return true;
-            }
-            tae taeVar = (tae) obj;
-            if (this.a == taeVar.a && get() == taeVar.get()) {
-                return true;
-            }
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            iv7 iv7Var = (iv7) obj2;
+            throw null;
         }
-        return false;
-    }
-
-    public final int hashCode() {
-        return this.a;
+        throw new ClassCastException();
     }
 }

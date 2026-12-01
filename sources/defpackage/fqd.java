@@ -1,37 +1,17 @@
 package defpackage;
+public final class fqd implements hv7 {
+    public static final fqd a = new Object();
 
-import java.util.Iterator;
-public final class fqd extends mnd {
-    public final transient pqd h;
-    public final transient jqd n;
-
-    public fqd(pqd pqdVar, jqd jqdVar) {
-        super((byte) 1);
-        this.h = pqdVar;
-        this.n = jqdVar;
+    static {
+        psb.z(psb.o(shd.class, psb.s(psb.o(shd.class, psb.s(psb.o(shd.class, psb.s(psb.o(shd.class, psb.s(psb.o(shd.class, new pgd(1)), 2)), 3)), 4)), 5)));
     }
 
     @Override
-    public final boolean contains(Object obj) {
-        if (this.h.get(obj) != null) {
-            return true;
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            iv7 iv7Var = (iv7) obj2;
+            throw null;
         }
-        return false;
-    }
-
-    @Override
-    public final int h(Object[] objArr) {
-        return this.n.h(objArr);
-    }
-
-    @Override
-    public final Iterator iterator() {
-        return this.n.listIterator(0);
-    }
-
-    @Override
-    public final int size() {
-        this.h.getClass();
-        return 1;
+        throw new ClassCastException();
     }
 }

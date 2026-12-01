@@ -44,7 +44,7 @@ public final class tp0 extends Drawable {
         float M = (rectF.right + gl.M(8.0f)) - this.h.e(false, this.f);
         if (d > 0.0f) {
             canvas.save();
-            canvas.translate(M, of4.A(1.0f, d, gl.M(6.16f), gl.M(8.0f)));
+            canvas.translate(M, nf4.A(1.0f, d, gl.M(6.16f), gl.M(8.0f)));
             canvas.drawPath(this.d, paint);
             canvas.restore();
         }

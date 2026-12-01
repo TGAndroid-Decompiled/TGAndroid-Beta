@@ -1,6 +1,14 @@
 package defpackage;
-public abstract class qse {
-    public static final java.io.Serializable a(defpackage.mo4 r4, defpackage.no4 r5, defpackage.dy2 r6) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.qse.a(mo4, no4, dy2):java.io.Serializable");
+public final class qse {
+    public final l3f a;
+    public final sre b;
+    public final ere c;
+    public final rye d;
+
+    public qse(sda sdaVar) {
+        this.a = (l3f) sdaVar.a;
+        this.b = (sre) sdaVar.b;
+        this.c = (ere) sdaVar.c;
+        this.d = (rye) sdaVar.d;
     }
 }

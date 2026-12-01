@@ -1,18 +1,31 @@
 package defpackage;
 
-import android.content.Context;
+import android.graphics.drawable.ShapeDrawable;
 import android.view.View;
-public final class o9b extends x7b {
-    public final p9b P;
+import android.widget.FrameLayout;
+import java.util.HashSet;
+public final class o9b extends FrameLayout implements xsb {
+    public atb a;
+    public ShapeDrawable b;
+    public View c;
 
-    public o9b(p9b p9bVar, Context context, ysb ysbVar) {
-        super(ysbVar, context, false);
-        this.P = p9bVar;
+    @Override
+    public final void updateColors() {
+        try {
+            ShapeDrawable shapeDrawable = this.b;
+            if (shapeDrawable != null) {
+                etb.A1(etb.p1(0.12f, etb.v0(etb.Ef, this.a)), shapeDrawable);
+                View view = this.c;
+                if (view != null) {
+                    view.invalidate();
+                }
+            }
+        } catch (Exception e) {
+            zd4.g(e, true);
+        }
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        t9b t9bVar = this.P.r;
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(t9bVar.E1, 1073741824), View.MeasureSpec.makeMeasureSpec(t9bVar.E1, 1073741824));
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

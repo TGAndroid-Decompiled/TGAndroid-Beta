@@ -1,15 +1,15 @@
 package defpackage;
 
 import java.io.Serializable;
-public final class nj9 extends ly7 implements Serializable {
-    public final ly7 a;
+public final class nj9 extends my7 implements Serializable {
+    public final my7 a;
 
-    public nj9(ly7 ly7Var) {
-        this.a = ly7Var;
+    public nj9(my7 my7Var) {
+        this.a = my7Var;
     }
 
     @Override
-    public final ly7 a() {
+    public final my7 a() {
         return this.a;
     }
 

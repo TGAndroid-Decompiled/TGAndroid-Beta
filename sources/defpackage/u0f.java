@@ -1,49 +1,17 @@
 package defpackage;
+public final class u0f implements hv7 {
+    public static final u0f a = new Object();
 
-import java.nio.BufferUnderflowException;
-import java.nio.ByteBuffer;
-import java.util.ArrayList;
-public abstract class u0f {
-    public static int a(ByteBuffer byteBuffer) {
-        int i = 0;
-        for (int i2 = 0; i2 < 8; i2++) {
-            byte b = byteBuffer.get();
-            i |= (b & Byte.MAX_VALUE) << (i2 * 7);
-            if ((b & 128) == 0) {
-                return i;
-            }
-        }
-        return i;
+    static {
+        psb.z(psb.q(rsd.class, psb.u(psb.q(rsd.class, psb.u(psb.q(rsd.class, psb.u(psb.q(rsd.class, psb.u(psb.q(rsd.class, new lqd(1)), 2)), 3)), 4)), 5)));
     }
 
-    public static ArrayList b(ByteBuffer byteBuffer) {
-        int remaining;
-        ByteBuffer asReadOnlyBuffer = byteBuffer.asReadOnlyBuffer();
-        ArrayList arrayList = new ArrayList();
-        while (asReadOnlyBuffer.hasRemaining()) {
-            ByteBuffer duplicate = asReadOnlyBuffer.duplicate();
-            try {
-                byte b = asReadOnlyBuffer.get();
-                int i = (b >> 3) & 15;
-                if (((b >> 2) & 1) != 0) {
-                    asReadOnlyBuffer.get();
-                }
-                if (((b >> 1) & 1) != 0) {
-                    remaining = a(asReadOnlyBuffer);
-                } else {
-                    remaining = asReadOnlyBuffer.remaining();
-                }
-                if (asReadOnlyBuffer.position() + remaining > asReadOnlyBuffer.limit()) {
-                    break;
-                }
-                duplicate.limit(asReadOnlyBuffer.position());
-                ByteBuffer duplicate2 = asReadOnlyBuffer.duplicate();
-                duplicate2.limit(asReadOnlyBuffer.position() + remaining);
-                arrayList.add(new lv7(i, duplicate2));
-                asReadOnlyBuffer.position(asReadOnlyBuffer.position() + remaining);
-            } catch (BufferUnderflowException unused) {
-            }
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            iv7 iv7Var = (iv7) obj2;
+            throw null;
         }
-        return arrayList;
+        throw new ClassCastException();
     }
 }

@@ -1,11 +1,11 @@
 package defpackage;
 
 import android.content.Context;
-public final class ggb extends w43 {
-    public final ugb G;
+public final class ggb extends r43 {
+    public final vgb F;
 
-    public ggb(ugb ugbVar, Context context, jgb jgbVar) {
-        super(context, jgbVar);
-        this.G = ugbVar;
+    public ggb(vgb vgbVar, Context context, kgb kgbVar) {
+        super(context, kgbVar);
+        this.F = vgbVar;
     }
 }

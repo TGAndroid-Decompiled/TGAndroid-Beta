@@ -1,38 +1,34 @@
 package defpackage;
 public final class df9 implements Runnable {
     public final byte a;
-    public final ef9 b;
+    public final jf9 b;
 
-    public df9(ef9 ef9Var, byte b) {
+    public df9(jf9 jf9Var, byte b) {
         this.a = b;
-        this.b = ef9Var;
+        this.b = jf9Var;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        ef9 ef9Var = this.b;
+        jf9 jf9Var = this.b;
         switch (b) {
             case 0:
-                gf9 gf9Var = ef9Var.b.d;
-                if (gf9Var != null) {
-                    gf9Var.postRunnable(gf9Var.x);
+                if9 if9Var = jf9Var.a;
+                if (if9Var != null) {
+                    if9Var.i();
                     return;
                 }
                 return;
             case 1:
-                gf9 gf9Var2 = ef9Var.b.d;
-                if (gf9Var2 != null) {
-                    gf9Var2.postRunnable(gf9Var2.x);
-                    return;
-                }
+                jf9Var.c.a(jf9Var.r);
+                hf9 hf9Var = jf9Var.d;
+                hf9Var.getClass();
+                hf9Var.postRunnable(new gf9(hf9Var, (byte) 1));
+                jf9Var.d = null;
                 return;
             default:
-                if9 if9Var = ef9Var.b;
-                gf9 gf9Var3 = if9Var.d;
-                gf9Var3.getClass();
-                gf9Var3.postRunnable(new ff9(gf9Var3, (byte) 1));
-                if9Var.d = null;
+                jf9Var.c.q(jf9Var.y);
                 return;
         }
     }

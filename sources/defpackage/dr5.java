@@ -1,56 +1,36 @@
 package defpackage;
 
-import java.util.concurrent.Executor;
-import java.util.concurrent.TimeUnit;
-import java.util.logging.Level;
-import java.util.logging.Logger;
-public final class dr5 implements bb6 {
-    public static final dr5 b = new dr5(null);
-    public static final m56 c = new m56(dr5.class, (byte) 0);
-    public final Object a;
-
-    public dr5(Object obj) {
-        this.a = obj;
-    }
-
-    @Override
-    public final void b(Runnable runnable, Executor executor) {
-        try {
-            executor.execute(runnable);
-        } catch (Exception e) {
-            Logger a = c.a();
-            Level level = Level.SEVERE;
-            a.log(level, "RuntimeException while executing runnable " + runnable + " with executor " + executor, (Throwable) e);
+import java.util.Set;
+public final class dr5 extends jp {
+    public final ce9 D() {
+        if (this.b == 0) {
+            return ce9.r;
         }
+        return new ce9(this.b, (Object[]) this.c);
+    }
+
+    public final void E(y6c y6cVar, String str) {
+        super.x(y6cVar, str);
+    }
+
+    public final void F(Set set) {
+        super.y(set);
     }
 
     @Override
-    public final boolean cancel(boolean z) {
-        return false;
+    public final sr5 f() {
+        throw new UnsupportedOperationException("Not supported for bimaps");
     }
 
     @Override
-    public final Object get(long j, TimeUnit timeUnit) {
-        timeUnit.getClass();
-        return this.a;
+    public final jp x(Object obj, Object obj2) {
+        super.x(obj, obj2);
+        return this;
     }
 
     @Override
-    public final boolean isCancelled() {
-        return false;
-    }
-
-    @Override
-    public final boolean isDone() {
-        return true;
-    }
-
-    public final String toString() {
-        return super.toString() + "[status=SUCCESS, result=[" + this.a + "]]";
-    }
-
-    @Override
-    public final Object get() {
-        return this.a;
+    public final jp y(Set set) {
+        super.y(set);
+        return this;
     }
 }

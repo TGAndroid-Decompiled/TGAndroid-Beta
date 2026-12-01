@@ -1,9 +1,8 @@
 package defpackage;
-public enum sbe implements kye {
-    LANDMARK_UNKNOWN(0),
-    LANDMARK_NONE(1),
-    LANDMARK_ALL(2),
-    LANDMARK_CONTOUR(3);
+public enum sbe implements lye {
+    CLASSIFICATION_UNKNOWN(0),
+    CLASSIFICATION_NONE(1),
+    CLASSIFICATION_ALL(2);
     
     public final byte a;
 

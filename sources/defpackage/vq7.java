@@ -1,22 +1,22 @@
 package defpackage;
-public final class vq7 implements lq3, zh2 {
-    public static final vq7 a = new Object();
-
+public final class vq7 extends bh6 implements gs5 {
     @Override
-    public final boolean a(Throwable th) {
+    public final boolean i() {
         return false;
     }
 
     @Override
-    public final hy5 getParent() {
-        return null;
-    }
-
-    public final String toString() {
-        return "NonDisposableHandle";
+    public final boolean isActive() {
+        return true;
     }
 
     @Override
-    public final void dispose() {
+    public final String toString() {
+        return super.toString();
+    }
+
+    @Override
+    public final vq7 b() {
+        return this;
     }
 }

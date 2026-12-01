@@ -1,29 +1,37 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-import android.widget.FrameLayout;
-public final class c44 extends FrameLayout {
-    public int a;
+import java.io.Serializable;
+public final class c44 implements qy2, Serializable {
+    public static final c44 a = new Object();
 
-    public c44(Context context) {
-        this(context, 8);
+    @Override
+    public final oy2 get(py2 py2Var) {
+        py2Var.getClass();
+        return null;
+    }
+
+    public final int hashCode() {
+        return 0;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(this.a, 1073741824));
+    public final qy2 minusKey(py2 py2Var) {
+        py2Var.getClass();
+        return this;
     }
 
-    public void setHeight(int i) {
-        if (this.a != i) {
-            this.a = i;
-            requestLayout();
-        }
+    @Override
+    public final qy2 plus(qy2 qy2Var) {
+        qy2Var.getClass();
+        return qy2Var;
     }
 
-    public c44(Context context, int i) {
-        super(context);
-        this.a = i;
+    public final String toString() {
+        return "EmptyCoroutineContext";
+    }
+
+    @Override
+    public final Object fold(Object obj, gu4 gu4Var) {
+        return obj;
     }
 }

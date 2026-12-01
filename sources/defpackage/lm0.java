@@ -25,12 +25,12 @@ public final class lm0 implements Runnable {
             case 0:
                 e S = LaunchActivity.S();
                 if (S != null) {
-                    S.presentFragment(ov1.ea(i, j));
+                    S.presentFragment(ov1.fa(i, j));
                     return;
                 }
                 return;
             case 1:
-                nca.B(i).q0(lca.b("/privacy", this.c, null, null, null, false, null, null, null, true, 0, 0, null, false));
+                oca.B(i).q0(mca.b("/privacy", this.c, null, null, null, false, null, null, null, true, 0, 0, null, false));
                 return;
             case 2:
                 try {
@@ -42,7 +42,7 @@ public final class lm0 implements Runnable {
                     executeFast.dispose();
                     return;
                 } catch (Exception e) {
-                    ae4.g(e, true);
+                    zd4.g(e, true);
                     return;
                 }
             default:
@@ -54,14 +54,14 @@ public final class lm0 implements Runnable {
                     }
                     long j2 = -j;
                     if (ae2.V(fg7.s1(i).M0(Long.valueOf(j2)))) {
-                        S2.presentFragment(new yn8(j2));
+                        S2.presentFragment(new zn8(j2));
                         return;
                     }
                     Bundle bundle = new Bundle();
                     bundle.putLong("chat_id", j2);
                     bundle.putInt("type", 3);
                     eh2 eh2Var = new eh2(bundle);
-                    eh2Var.A0(fg7.s1(i).N0(j2));
+                    eh2Var.B0(fg7.s1(i).N0(j2));
                     S2.presentFragment(eh2Var);
                     return;
                 }

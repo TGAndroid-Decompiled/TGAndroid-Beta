@@ -1,31 +1,26 @@
 package defpackage;
-public final class dhe extends uhe {
-    public final char[] e;
+public final class dhe extends eee {
+    public final transient Object[] r;
+    public final transient boolean s;
+    public final transient int w;
 
-    public dhe(xge xgeVar) {
-        super(xgeVar, (Character) null);
-        this.e = new char[512];
-        if (xgeVar.b.length == 16) {
-            for (int i = 0; i < 256; i++) {
-                char[] cArr = this.e;
-                char[] cArr2 = xgeVar.b;
-                cArr[i] = cArr2[i >>> 4];
-                cArr[i | 256] = cArr2[i & 15];
-            }
-            return;
-        }
-        ze8.d();
-        throw null;
+    public dhe(int i, int i2, Object[] objArr) {
+        super((byte) 5);
+        this.r = objArr;
+        this.s = i;
+        this.w = i2;
     }
 
     @Override
-    public final void a(StringBuilder sb, byte[] bArr, int i) {
-        xaf.b(0, i, bArr.length);
-        for (int i2 = 0; i2 < i; i2++) {
-            int i3 = bArr[i2] & 255;
-            char[] cArr = this.e;
-            sb.append(cArr[i3]);
-            sb.append(cArr[i3 | 256]);
-        }
+    public final Object get(int i) {
+        dcf.a(i, this.w);
+        Object obj = this.r[(i << 1) + (this.s ? 1 : 0)];
+        obj.getClass();
+        return obj;
+    }
+
+    @Override
+    public final int size() {
+        return this.w;
     }
 }

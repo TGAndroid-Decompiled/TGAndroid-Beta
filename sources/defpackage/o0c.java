@@ -1,34 +1,31 @@
 package defpackage;
-public enum o0c extends v1c {
+public enum o0c extends x1c {
     public o0c() {
-        super("AfterAttributeValue_quoted", 40);
+        super("Rcdata", 2);
     }
 
     @Override
-    public final void c(fzb fzbVar, wk1 wk1Var) {
-        char d = wk1Var.d();
-        g0c g0cVar = v1c.X;
-        if (d != '\t' && d != '\n' && d != '\f' && d != '\r' && d != ' ') {
-            if (d != '/') {
-                qzb qzbVar = v1c.a;
-                if (d != '>') {
-                    if (d != 65535) {
-                        fzbVar.m(this);
-                        wk1Var.q();
-                        fzbVar.c = g0cVar;
+    public final void c(hzb hzbVar, wk1 wk1Var) {
+        char i = wk1Var.i();
+        if (i != 0) {
+            if (i != '&') {
+                if (i != '<') {
+                    if (i != 65535) {
+                        hzbVar.h(wk1Var.g('&', '<', 0));
+                        return;
+                    } else {
+                        hzbVar.g(new zyb());
                         return;
                     }
-                    fzbVar.l(this);
-                    fzbVar.c = qzbVar;
-                    return;
                 }
-                fzbVar.k();
-                fzbVar.c = qzbVar;
+                hzbVar.a(x1c.s);
                 return;
             }
-            fzbVar.c = v1c.f0;
+            hzbVar.a(x1c.d);
             return;
         }
-        fzbVar.c = g0cVar;
+        hzbVar.m(this);
+        wk1Var.a();
+        hzbVar.f((char) 65533);
     }
 }

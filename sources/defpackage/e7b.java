@@ -1,26 +1,22 @@
 package defpackage;
 
-import android.content.Context;
-import android.widget.FrameLayout;
-public final class e7b extends FrameLayout {
-    public final float a;
-    public final f7b b;
+import com.google.android.gms.common.api.Status;
+import com.google.android.gms.common.api.internal.BasePendingResult;
+public final class e7b extends BasePendingResult {
+    public final byte o;
 
-    public e7b(f7b f7bVar, Context context, float f) {
-        super(context);
-        this.b = f7bVar;
-        this.a = f;
+    public e7b(hcd hcdVar, byte b) {
+        super(hcdVar);
+        this.o = b;
     }
 
     @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        h31.a(this.b.c, new fy(this, (byte) 19));
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        h31.h(this.b.c);
+    public final dj9 d(Status status) {
+        switch (this.o) {
+            case 0:
+                return status;
+            default:
+                return new ind(status, (byte) 0);
+        }
     }
 }

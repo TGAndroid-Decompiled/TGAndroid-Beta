@@ -1,5 +1,5 @@
 package defpackage;
-public final class eq1 implements kb9 {
+public final class eq1 implements lb9 {
     public final ov1 a;
 
     public eq1(ov1 ov1Var) {

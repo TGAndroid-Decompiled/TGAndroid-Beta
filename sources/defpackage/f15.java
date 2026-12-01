@@ -1,9 +1,4 @@
 package defpackage;
-public final class f15 {
-    public boolean a;
-    public final k15 b;
-
-    public f15(k15 k15Var) {
-        this.b = k15Var;
-    }
+public interface f15 {
+    void o(int i);
 }

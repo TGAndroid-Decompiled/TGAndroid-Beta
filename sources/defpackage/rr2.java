@@ -4,18 +4,18 @@ import android.app.Activity;
 import android.os.Bundle;
 import android.view.KeyEvent;
 import android.view.View;
-public abstract class rr2 extends Activity implements l66, r06 {
-    public final n66 a = new n66(this);
+public abstract class rr2 extends Activity implements k66, q06 {
+    public final m66 a = new m66(this);
 
     @Override
     public boolean dispatchKeyEvent(KeyEvent keyEvent) {
         keyEvent.getClass();
         View decorView = getWindow().getDecorView();
         decorView.getClass();
-        if (lmc.d(decorView, keyEvent)) {
+        if (pmc.d(decorView, keyEvent)) {
             return true;
         }
-        return swe.a(this, decorView, this, keyEvent);
+        return twe.a(this, decorView, this, keyEvent);
     }
 
     @Override
@@ -23,7 +23,7 @@ public abstract class rr2 extends Activity implements l66, r06 {
         keyEvent.getClass();
         View decorView = getWindow().getDecorView();
         decorView.getClass();
-        if (lmc.d(decorView, keyEvent)) {
+        if (pmc.d(decorView, keyEvent)) {
             return true;
         }
         return super.dispatchKeyShortcutEvent(keyEvent);
@@ -45,9 +45,9 @@ public abstract class rr2 extends Activity implements l66, r06 {
     @Override
     public void onSaveInstanceState(Bundle bundle) {
         bundle.getClass();
-        n66 n66Var = this.a;
-        n66Var.d("setCurrentState");
-        n66Var.f(c66.c);
+        m66 m66Var = this.a;
+        m66Var.d("setCurrentState");
+        m66Var.f(b66.c);
         super.onSaveInstanceState(bundle);
     }
 }

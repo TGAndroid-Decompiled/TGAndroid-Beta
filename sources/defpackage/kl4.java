@@ -13,7 +13,7 @@ public final class kl4 {
         if (this != obj) {
             if (obj instanceof kl4) {
                 kl4 kl4Var = (kl4) obj;
-                if (!this.a.equals(kl4Var.a) || !vu5.a(this.b, kl4Var.b)) {
+                if (!this.a.equals(kl4Var.a) || !uu5.a(this.b, kl4Var.b)) {
                     return false;
                 }
                 return true;

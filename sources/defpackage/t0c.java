@@ -1,38 +1,22 @@
 package defpackage;
-public enum t0c extends v1c {
+public enum t0c extends x1c {
     public t0c() {
-        super("CommentStartDash", 45);
+        super("MarkupDeclarationOpen", 43);
     }
 
     @Override
-    public final void c(fzb fzbVar, wk1 wk1Var) {
-        vyb vybVar = fzbVar.n;
-        char d = wk1Var.d();
-        u0c u0cVar = v1c.k0;
-        if (d != 0) {
-            if (d != '-') {
-                qzb qzbVar = v1c.a;
-                if (d != '>') {
-                    if (d != 65535) {
-                        vybVar.e.append(d);
-                        fzbVar.c = u0cVar;
-                        return;
-                    }
-                    fzbVar.l(this);
-                    fzbVar.i();
-                    fzbVar.c = qzbVar;
-                    return;
-                }
-                fzbVar.m(this);
-                fzbVar.i();
-                fzbVar.c = qzbVar;
-                return;
-            }
-            fzbVar.c = v1c.j0;
-            return;
+    public final void c(hzb hzbVar, wk1 wk1Var) {
+        if (wk1Var.k("--")) {
+            hzbVar.n.s();
+            hzbVar.c = x1c.i0;
+        } else if (wk1Var.l("DOCTYPE")) {
+            hzbVar.c = x1c.o0;
+        } else if (wk1Var.k("[CDATA[")) {
+            hzbVar.e();
+            hzbVar.c = x1c.E0;
+        } else {
+            hzbVar.m(this);
+            hzbVar.a(x1c.g0);
         }
-        fzbVar.m(this);
-        vybVar.e.append((char) 65533);
-        fzbVar.c = u0cVar;
     }
 }

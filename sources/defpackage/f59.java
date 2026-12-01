@@ -1,120 +1,66 @@
 package defpackage;
 
-import java.io.Closeable;
-import java.io.File;
-import java.io.IOException;
+import java.io.InputStream;
 import java.io.RandomAccessFile;
-import java.util.logging.Level;
-import java.util.logging.Logger;
-public final class f59 implements Closeable {
-    public static final Logger h = Logger.getLogger(f59.class.getName());
-    public final RandomAccessFile a;
-    public final int b;
-    public final int c;
-    public final c59 d;
-    public final c59 e;
-    public final byte[] f = new byte[16];
+public final class f59 extends InputStream {
+    public int a;
+    public int b;
+    public final h59 c;
 
-    public f59(File file) {
-        if (!file.exists()) {
-            File file2 = new File(file.getPath() + ".tmp");
-            RandomAccessFile randomAccessFile = new RandomAccessFile(file2, "rwd");
-            try {
-                randomAccessFile.setLength(4096L);
-                randomAccessFile.seek(0L);
-                byte[] bArr = new byte[16];
-                int[] iArr = {4096, 0, 0, 0};
-                int i = 0;
-                for (int i2 = 0; i2 < 4; i2++) {
-                    int i3 = iArr[i2];
-                    bArr[i] = (byte) (i3 >> 24);
-                    bArr[i + 1] = (byte) (i3 >> 16);
-                    bArr[i + 2] = (byte) (i3 >> 8);
-                    bArr[i + 3] = (byte) i3;
-                    i += 4;
-                }
-                randomAccessFile.write(bArr);
-                randomAccessFile.close();
-                if (!file2.renameTo(file)) {
-                    et3.d("Rename failed!");
-                    throw null;
-                }
-            } catch (Throwable th) {
-                randomAccessFile.close();
-                throw th;
-            }
-        }
-        RandomAccessFile randomAccessFile2 = new RandomAccessFile(file, "rwd");
-        this.a = randomAccessFile2;
-        randomAccessFile2.seek(0L);
-        byte[] bArr2 = this.f;
-        randomAccessFile2.readFully(bArr2);
-        int c = c(0, bArr2);
-        this.b = c;
-        if (c <= randomAccessFile2.length()) {
-            this.c = c(4, bArr2);
-            int c2 = c(8, bArr2);
-            int c3 = c(12, bArr2);
-            this.d = b(c2);
-            this.e = b(c3);
-            return;
-        }
-        throw new IOException("File is truncated. Expected length: " + this.b + ", Actual length: " + randomAccessFile2.length());
-    }
-
-    public static int c(int i, byte[] bArr) {
-        return ((bArr[i] & 255) << 24) + ((bArr[i + 1] & 255) << 16) + ((bArr[i + 2] & 255) << 8) + (bArr[i + 3] & 255);
-    }
-
-    public final synchronized void a(e59 e59Var) {
-        int i = this.d.b;
-        for (int i2 = 0; i2 < this.c; i2++) {
-            c59 b = b(i);
-            e59Var.a(new d59(this, b), b.c);
-            i = d(b.b + 4 + b.c);
-        }
-    }
-
-    public final c59 b(int i) {
-        if (i == 0) {
-            return c59.d;
-        }
-        RandomAccessFile randomAccessFile = this.a;
-        randomAccessFile.seek(i);
-        return new c59(i, randomAccessFile.readInt(), (byte) 0);
+    public f59(h59 h59Var, e59 e59Var) {
+        this.c = h59Var;
+        this.a = h59Var.d(e59Var.b + 4);
+        this.b = e59Var.c;
     }
 
     @Override
-    public final synchronized void close() {
-        this.a.close();
+    public final int read(byte[] bArr, int i, int i2) {
+        if (bArr != null) {
+            if ((i | i2) >= 0 && i2 <= bArr.length - i) {
+                int i3 = this.b;
+                if (i3 > 0) {
+                    if (i2 > i3) {
+                        i2 = i3;
+                    }
+                    int i4 = this.a;
+                    h59 h59Var = this.c;
+                    int d = h59Var.d(i4);
+                    int i5 = d + i2;
+                    int i6 = h59Var.b;
+                    RandomAccessFile randomAccessFile = h59Var.a;
+                    if (i5 <= i6) {
+                        randomAccessFile.seek(d);
+                        randomAccessFile.readFully(bArr, i, i2);
+                    } else {
+                        int i7 = i6 - d;
+                        randomAccessFile.seek(d);
+                        randomAccessFile.readFully(bArr, i, i7);
+                        randomAccessFile.seek(16L);
+                        randomAccessFile.readFully(bArr, i + i7, i2 - i7);
+                    }
+                    this.a = h59Var.d(this.a + i2);
+                    this.b -= i2;
+                    return i2;
+                }
+                return -1;
+            }
+            throw new ArrayIndexOutOfBoundsException();
+        }
+        u5d.j("buffer");
+        return 0;
     }
 
-    public final int d(int i) {
-        int i2 = this.b;
-        if (i < i2) {
-            return i;
+    @Override
+    public final int read() {
+        h59 h59Var = this.c;
+        RandomAccessFile randomAccessFile = h59Var.a;
+        if (this.b == 0) {
+            return -1;
         }
-        return (i + 16) - i2;
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder();
-        sb.append(f59.class.getSimpleName());
-        sb.append("[fileLength=");
-        sb.append(this.b);
-        sb.append(", size=");
-        sb.append(this.c);
-        sb.append(", first=");
-        sb.append(this.d);
-        sb.append(", last=");
-        sb.append(this.e);
-        sb.append(", element lengths=[");
-        try {
-            a(new z31(sb, (byte) 10));
-        } catch (IOException e) {
-            h.log(Level.WARNING, "read error", (Throwable) e);
-        }
-        sb.append("]]");
-        return sb.toString();
+        randomAccessFile.seek(this.a);
+        int read = randomAccessFile.read();
+        this.a = h59Var.d(this.a + 1);
+        this.b--;
+        return read;
     }
 }

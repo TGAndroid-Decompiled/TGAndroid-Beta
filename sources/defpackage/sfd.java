@@ -1,16 +1,53 @@
 package defpackage;
 
-import android.os.IBinder;
-import android.os.IInterface;
-public final class sfd implements IInterface {
-    public final IBinder a;
+import android.content.Context;
+import android.os.Build;
+import android.os.UserManager;
+public abstract class sfd {
+    public static volatile UserManager a;
+    public static volatile boolean b;
 
-    public sfd(IBinder iBinder) {
-        this.a = iBinder;
+    static {
+        boolean z;
+        if (Build.VERSION.SDK_INT >= 24) {
+            z = true;
+        } else {
+            z = false;
+        }
+        b = !z;
     }
 
-    @Override
-    public final IBinder asBinder() {
-        return this.a;
+    public static boolean a(Context context) {
+        if (Build.VERSION.SDK_INT >= 24) {
+            boolean z = b;
+            if (!z) {
+                UserManager userManager = a;
+                if (userManager == null) {
+                    synchronized (sfd.class) {
+                        userManager = a;
+                        if (userManager == null) {
+                            UserManager userManager2 = (UserManager) context.getSystemService(UserManager.class);
+                            a = userManager2;
+                            if (userManager2 == null) {
+                                b = true;
+                                z = true;
+                            } else {
+                                userManager = userManager2;
+                            }
+                        }
+                    }
+                }
+                z = userManager.isUserUnlocked();
+                b = z;
+                if (z) {
+                    a = null;
+                }
+            }
+            if (!z) {
+                return true;
+            }
+            return false;
+        }
+        return false;
     }
 }

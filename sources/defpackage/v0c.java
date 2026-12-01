@@ -1,35 +1,38 @@
 package defpackage;
-public enum v0c extends v1c {
+public enum v0c extends x1c {
     public v0c() {
-        super("CommentEndDash", 47);
+        super("CommentStartDash", 45);
     }
 
     @Override
-    public final void c(fzb fzbVar, wk1 wk1Var) {
-        vyb vybVar = fzbVar.n;
+    public final void c(hzb hzbVar, wk1 wk1Var) {
+        xyb xybVar = hzbVar.n;
         char d = wk1Var.d();
-        u0c u0cVar = v1c.k0;
+        w0c w0cVar = x1c.k0;
         if (d != 0) {
             if (d != '-') {
-                if (d != 65535) {
-                    StringBuilder sb = vybVar.e;
-                    sb.append('-');
-                    sb.append(d);
-                    fzbVar.c = u0cVar;
+                szb szbVar = x1c.a;
+                if (d != '>') {
+                    if (d != 65535) {
+                        xybVar.e.append(d);
+                        hzbVar.c = w0cVar;
+                        return;
+                    }
+                    hzbVar.l(this);
+                    hzbVar.i();
+                    hzbVar.c = szbVar;
                     return;
                 }
-                fzbVar.l(this);
-                fzbVar.i();
-                fzbVar.c = v1c.a;
+                hzbVar.m(this);
+                hzbVar.i();
+                hzbVar.c = szbVar;
                 return;
             }
-            fzbVar.c = v1c.m0;
+            hzbVar.c = x1c.j0;
             return;
         }
-        fzbVar.m(this);
-        StringBuilder sb2 = vybVar.e;
-        sb2.append('-');
-        sb2.append((char) 65533);
-        fzbVar.c = u0cVar;
+        hzbVar.m(this);
+        xybVar.e.append((char) 65533);
+        hzbVar.c = w0cVar;
     }
 }

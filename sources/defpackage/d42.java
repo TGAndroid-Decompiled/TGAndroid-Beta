@@ -4,18 +4,18 @@ import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.Paint;
 import android.view.MotionEvent;
-public final class d42 extends tb9 {
+public final class d42 extends ub9 {
     public final byte f3;
     public final Paint g3;
     public final p42 h3;
 
-    public d42(p42 p42Var, Context context, ysb ysbVar, byte b) {
-        super(context, ysbVar);
+    public d42(p42 p42Var, Context context, atb atbVar, byte b) {
+        super(context, atbVar);
         this.f3 = b;
         switch (b) {
             case 1:
                 this.h3 = p42Var;
-                super(context, ysbVar);
+                super(context, atbVar);
                 this.g3 = new Paint();
                 return;
             default:
@@ -39,7 +39,7 @@ public final class d42 extends tb9 {
                             f = getChildAt(i).getY();
                         }
                     }
-                    paint.setColor(ctb.w0(null, ctb.h5, false));
+                    paint.setColor(etb.w0(null, etb.h5, false));
                 }
                 super.dispatchDraw(canvas);
                 return;
@@ -50,7 +50,7 @@ public final class d42 extends tb9 {
                             f = getChildAt(i2).getY();
                         }
                     }
-                    paint.setColor(ctb.w0(null, ctb.h5, false));
+                    paint.setColor(etb.w0(null, etb.h5, false));
                 }
                 super.dispatchDraw(canvas);
                 return;

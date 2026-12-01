@@ -1,3 +1,3 @@
 package defpackage;
-public interface gpf {
+public interface gpf extends lpf {
 }

@@ -1,9 +1,3 @@
 package defpackage;
-
-import android.widget.EdgeEffect;
-import androidx.recyclerview.widget.RecyclerView;
-public class fc9 {
-    public EdgeEffect a(RecyclerView recyclerView, int i) {
-        return new EdgeEffect(recyclerView.getContext());
-    }
+public interface fc9 {
 }

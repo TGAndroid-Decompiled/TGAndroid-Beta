@@ -1,19 +1,19 @@
 package defpackage;
 
-import android.content.Context;
-public final class mpc extends xs8 {
-    public final spc W;
+import org.webrtc.RendererCommon;
+public final class mpc implements RendererCommon.RendererEvents {
+    public final vpc a;
 
-    public mpc(spc spcVar, Context context, float f, float f2) {
-        super(context, f, f2);
-        this.W = spcVar;
+    public mpc(vpc vpcVar) {
+        this.a = vpcVar;
     }
 
     @Override
-    public final int[] getFloatingViewLocation() {
-        int[] iArr = new int[2];
-        spc spcVar = this.W;
-        spcVar.Z.getLocationOnScreen(iArr);
-        return new int[]{iArr[0], iArr[1], spcVar.Z.getMeasuredWidth()};
+    public final void onFirstFrameRendered() {
+        gl.d3(new lpc(this, (byte) 0));
+    }
+
+    @Override
+    public final void onFrameResolutionChanged(int i, int i2, int i3) {
     }
 }

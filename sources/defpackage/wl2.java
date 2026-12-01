@@ -25,7 +25,7 @@ public final class wl2 extends yl2 {
             byte[] bArr = this.c;
             return (bArr[i] & 255) | ((bArr[i + 1] & 255) << 8) | ((bArr[i + 2] & 255) << 16) | ((bArr[i + 3] & 255) << 24) | ((bArr[i + 4] & 255) << 32) | ((bArr[i + 5] & 255) << 40) | ((bArr[i + 6] & 255) << 48) | ((bArr[i + 7] & 255) << 56);
         }
-        throw cv5.e();
+        throw bv5.e();
     }
 
     public final int B() {
@@ -48,10 +48,10 @@ public final class wl2 extends yl2 {
                     return j;
                 }
             } else {
-                throw cv5.e();
+                throw bv5.e();
             }
         }
-        throw cv5.c();
+        throw bv5.c();
     }
 
     public final void E() {
@@ -76,9 +76,9 @@ public final class wl2 extends yl2 {
                 this.f = i3 + i;
                 return;
             }
-            throw cv5.e();
+            throw bv5.e();
         }
-        throw cv5.d();
+        throw bv5.d();
     }
 
     @Override
@@ -119,11 +119,11 @@ public final class wl2 extends yl2 {
                     E();
                     return i2;
                 }
-                throw cv5.e();
+                throw bv5.e();
             }
             throw new IOException("Failed to parse the message.");
         }
-        throw cv5.d();
+        throw bv5.d();
     }
 
     @Override
@@ -159,12 +159,12 @@ public final class wl2 extends yl2 {
                 this.f = i5;
                 bArr = Arrays.copyOfRange(bArr2, i4, i5);
             } else {
-                throw cv5.e();
+                throw bv5.e();
             }
         } else if (B == 0) {
-            bArr = qu5.b;
+            bArr = pu5.b;
         } else {
-            throw cv5.d();
+            throw bv5.d();
         }
         z51 z51Var = z51.c;
         return new z51(bArr);
@@ -234,7 +234,7 @@ public final class wl2 extends yl2 {
             int i = this.d;
             int i2 = this.f;
             if (B <= i - i2) {
-                String str = new String(this.c, i2, B, qu5.a);
+                String str = new String(this.c, i2, B, pu5.a);
                 this.f += B;
                 return str;
             }
@@ -243,9 +243,9 @@ public final class wl2 extends yl2 {
             return "";
         }
         if (B < 0) {
-            throw cv5.d();
+            throw bv5.d();
         }
-        throw cv5.e();
+        throw bv5.e();
     }
 
     @Override
@@ -255,7 +255,7 @@ public final class wl2 extends yl2 {
             int i = this.d;
             int i2 = this.f;
             if (B <= i - i2) {
-                String a = ihc.a.a(i2, B, this.c);
+                String a = lhc.a.a(i2, B, this.c);
                 this.f += B;
                 return a;
             }
@@ -264,9 +264,9 @@ public final class wl2 extends yl2 {
             return "";
         }
         if (B <= 0) {
-            throw cv5.d();
+            throw bv5.d();
         }
-        throw cv5.e();
+        throw bv5.e();
     }
 
     @Override
@@ -308,7 +308,7 @@ public final class wl2 extends yl2 {
                             F(4);
                             return true;
                         }
-                        throw cv5.b();
+                        throw bv5.b();
                     }
                     y();
                     a(((i >>> 3) << 3) | 4);
@@ -330,7 +330,7 @@ public final class wl2 extends yl2 {
                     i3++;
                 }
             }
-            throw cv5.c();
+            throw bv5.c();
         }
         while (i3 < 10) {
             int i6 = this.f;
@@ -340,10 +340,10 @@ public final class wl2 extends yl2 {
                     i3++;
                 }
             } else {
-                throw cv5.e();
+                throw bv5.e();
             }
         }
-        throw cv5.c();
+        throw bv5.c();
         return true;
     }
 
@@ -354,6 +354,6 @@ public final class wl2 extends yl2 {
             byte[] bArr = this.c;
             return (bArr[i] & 255) | ((bArr[i + 1] & 255) << 8) | ((bArr[i + 2] & 255) << 16) | ((bArr[i + 3] & 255) << 24);
         }
-        throw cv5.e();
+        throw bv5.e();
     }
 }

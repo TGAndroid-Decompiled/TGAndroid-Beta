@@ -15,7 +15,7 @@ public final class rm7 extends r3 implements Serializable {
     public transient qm7 h;
 
     public rm7(Map map) {
-        x1f.f(map.isEmpty());
+        y1f.f(map.isEmpty());
         this.e = map;
     }
 

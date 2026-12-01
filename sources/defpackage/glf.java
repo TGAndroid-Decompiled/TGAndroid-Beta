@@ -1,10 +1,10 @@
 package defpackage;
+public final class glf {
+    public final vff a;
+    public final wmf b;
 
-import java.util.logging.Logger;
-public abstract class glf {
-    public static final int a = 0;
-
-    static {
-        Logger.getLogger(glf.class.getName());
+    public glf(xhb xhbVar) {
+        this.a = (vff) xhbVar.b;
+        this.b = (wmf) xhbVar.c;
     }
 }

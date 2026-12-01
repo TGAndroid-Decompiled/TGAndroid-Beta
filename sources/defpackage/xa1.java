@@ -42,14 +42,14 @@ public final class xa1 extends TextView {
         super.onMeasure(i, i2);
         if (getText() instanceof Spanned) {
             Spanned spanned = (Spanned) getText();
-            jdc[] jdcVarArr = (jdc[]) spanned.getSpans(0, spanned.length(), jdc.class);
-            if (jdcVarArr != null && jdcVarArr.length > 0) {
+            ldc[] ldcVarArr = (ldc[]) spanned.getSpans(0, spanned.length(), ldc.class);
+            if (ldcVarArr != null && ldcVarArr.length > 0) {
                 j96 j96Var = new j96(true);
                 this.a = j96Var;
                 j96Var.n = false;
-                for (int i5 = 0; i5 < jdcVarArr.length; i5++) {
-                    int spanStart = spanned.getSpanStart(jdcVarArr[i5]);
-                    int spanEnd = spanned.getSpanEnd(jdcVarArr[i5]);
+                for (int i5 = 0; i5 < ldcVarArr.length; i5++) {
+                    int spanStart = spanned.getSpanStart(ldcVarArr[i5]);
+                    int spanEnd = spanned.getSpanEnd(ldcVarArr[i5]);
                     this.a.d(getLayout(), spanStart, 0.0f);
                     if (getText() != null) {
                         i3 = getPaint().baselineShift;

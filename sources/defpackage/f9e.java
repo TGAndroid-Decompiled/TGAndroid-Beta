@@ -1,50 +1,41 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-public final class f9e extends c4 {
-    public static final Parcelable.Creator<f9e> CREATOR = new z8e((byte) 12);
-    public final yke a;
-    public final yke b;
+import android.os.Binder;
+import android.os.IBinder;
+import android.os.IInterface;
+import com.google.android.gms.tasks.TaskCompletionSource;
+public final class f9e extends Binder implements IInterface {
+    public final byte a;
+    public final TaskCompletionSource b;
 
-    public f9e(yke ykeVar, yke ykeVar2) {
-        this.a = ykeVar;
-        this.b = ykeVar2;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj instanceof f9e) {
-            f9e f9eVar = (f9e) obj;
-            if (r0f.a(this.a, f9eVar.a) && r0f.a(this.b, f9eVar.b)) {
-                return true;
-            }
-            return false;
+    public f9e(TaskCompletionSource taskCompletionSource, byte b) {
+        this.a = b;
+        switch (b) {
+            case 2:
+                this.b = taskCompletionSource;
+                attachInterface(this, "com.google.android.gms.auth.api.phone.internal.ISmsRetrieverResultCallback");
+                return;
+            default:
+                this.b = taskCompletionSource;
+                attachInterface(this, "com.google.android.gms.fido.fido2.internal.regular.IFido2AppCallbacks");
+                return;
         }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b});
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        byte[] p;
-        int r = x3f.r(parcel, 20293);
-        byte[] bArr = null;
-        yke ykeVar = this.a;
-        if (ykeVar == null) {
-            p = null;
-        } else {
-            p = ykeVar.p();
-        }
-        x3f.c(parcel, 1, p);
-        yke ykeVar2 = this.b;
-        if (ykeVar2 != null) {
-            bArr = ykeVar2.p();
-        }
-        x3f.c(parcel, 2, bArr);
-        x3f.s(parcel, r);
+    public final IBinder asBinder() {
+        byte b = this.a;
+        return this;
+    }
+
+    @Override
+    public final boolean onTransact(int r7, android.os.Parcel r8, android.os.Parcel r9, int r10) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.f9e.onTransact(int, android.os.Parcel, android.os.Parcel, int):boolean");
+    }
+
+    public f9e(nc4 nc4Var, TaskCompletionSource taskCompletionSource) {
+        this.a = (byte) 1;
+        this.b = taskCompletionSource;
+        attachInterface(this, "com.google.android.gms.cloudmessaging.internal.IRegisterCallback");
     }
 }

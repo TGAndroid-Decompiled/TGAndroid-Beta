@@ -2,8 +2,8 @@ package defpackage;
 
 import android.content.Context;
 import android.view.View;
-public abstract class qo7 extends vra implements oo7, View.OnLayoutChangeListener {
-    public final c59 m0;
+public abstract class qo7 extends wra implements oo7, View.OnLayoutChangeListener {
+    public final e59 m0;
     public View n0;
     public po7 o0;
     public wx0 p0;
@@ -12,7 +12,7 @@ public abstract class qo7 extends vra implements oo7, View.OnLayoutChangeListene
 
     public qo7(Context context) {
         super(context, null);
-        this.m0 = new c59((byte) 3);
+        this.m0 = new e59((byte) 3);
     }
 
     public final void X() {
@@ -35,7 +35,7 @@ public abstract class qo7 extends vra implements oo7, View.OnLayoutChangeListene
     public final void l(View view, int i, int i2, int i3, int i4, int i5, int[] iArr) {
         po7 po7Var;
         if (view == this.n0 && (po7Var = this.o0) != null && ((i81) po7Var).getListView() != null) {
-            tb9 listView = ((i81) this.o0).getListView();
+            ub9 listView = ((i81) this.o0).getListView();
             if (this.o0.getTop() == this.q0) {
                 iArr[1] = i4;
                 listView.scrollBy(0, i4);
@@ -95,11 +95,11 @@ public abstract class qo7 extends vra implements oo7, View.OnLayoutChangeListene
             int top = this.o0.getTop();
             if (i2 < 0) {
                 if (top <= this.q0) {
-                    tb9 listView = ((i81) this.o0).getListView();
-                    int K0 = ((b86) listView.getLayoutManager()).K0();
+                    ub9 listView = ((i81) this.o0).getListView();
+                    int K0 = ((a86) listView.getLayoutManager()).K0();
                     int i4 = -1;
                     if (K0 != -1) {
-                        yc9 L = listView.L(K0);
+                        zc9 L = listView.L(K0);
                         if (L != null) {
                             i4 = L.a.getTop();
                         }

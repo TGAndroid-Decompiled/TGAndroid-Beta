@@ -17,7 +17,7 @@ public final class tu1 implements uf7 {
     }
 
     @Override
-    public final void f() {
+    public final void l(boolean z) {
         this.a.c(false);
         this.c.a.presentFragment(this.b);
     }

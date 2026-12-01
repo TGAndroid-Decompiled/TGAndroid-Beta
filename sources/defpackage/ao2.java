@@ -1,5 +1,5 @@
 package defpackage;
-public final class ao2 implements hu4 {
+public final class ao2 implements gu4 {
     public final byte a;
 
     public ao2(byte b) {
@@ -25,15 +25,15 @@ public final class ao2 implements hu4 {
                 qy2Var.getClass();
                 oy2Var2.getClass();
                 qy2 minusKey = qy2Var.minusKey(oy2Var2.getKey());
-                d44 d44Var = d44.a;
-                if (minusKey != d44Var) {
+                c44 c44Var = c44.a;
+                if (minusKey != c44Var) {
                     tk2 tk2Var = tk2.b;
                     ty2 ty2Var = (ty2) minusKey.get(tk2Var);
                     if (ty2Var == null) {
                         bo2Var = new bo2(oy2Var2, minusKey);
                     } else {
                         qy2 minusKey2 = minusKey.minusKey(tk2Var);
-                        if (minusKey2 == d44Var) {
+                        if (minusKey2 == c44Var) {
                             return new bo2(ty2Var, oy2Var2);
                         }
                         bo2Var = new bo2(ty2Var, new bo2(oy2Var2, minusKey2));
@@ -59,11 +59,11 @@ public final class ao2 implements hu4 {
                     oy2 oy2Var6 = (oy2) obj2;
                     return null;
                 }
-                kic.d();
+                nic.d();
                 return null;
             default:
                 oy2 oy2Var7 = (oy2) obj2;
-                return (hwb) obj;
+                return (jwb) obj;
         }
     }
 }

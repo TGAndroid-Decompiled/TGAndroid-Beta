@@ -63,7 +63,7 @@ public final class at2 extends bt2 {
             try {
                 this.i = Math.max(this.e, Math.min(this.f, Double.longBitsToDouble(sharedPreferences.getLong(e(), 0L))));
             } catch (ClassCastException e) {
-                ae4.g(e, true);
+                zd4.g(e, true);
                 this.i = this.d;
             }
         } catch (ClassCastException unused) {

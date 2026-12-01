@@ -7,22 +7,22 @@ import android.text.SpannableStringBuilder;
 import android.text.TextUtils;
 import android.view.View;
 import org.telegram.tgnet.tl.TL_stars;
-public final class jh9 extends edc {
+public final class jh9 extends gdc {
     public static final int b = 0;
 
     static {
-        edc.h(new edc());
+        gdc.h(new gdc());
     }
 
     @Override
-    public final void b(View view, fdc fdcVar, boolean z, oec oecVar, tec tecVar) {
+    public final void b(View view, hdc hdcVar, boolean z, qec qecVar, vec vecVar) {
         kh9 kh9Var = (kh9) view;
-        TL_stars.starGiftAttributeBackdrop stargiftattributebackdrop = (TL_stars.starGiftAttributeBackdrop) fdcVar.H;
-        int i = fdcVar.A;
-        String str = (String) fdcVar.m;
-        boolean z2 = fdcVar.e;
+        TL_stars.starGiftAttributeBackdrop stargiftattributebackdrop = (TL_stars.starGiftAttributeBackdrop) hdcVar.H;
+        int i = hdcVar.A;
+        String str = (String) hdcVar.m;
+        boolean z2 = hdcVar.e;
         kh9Var.getClass();
-        ShapeDrawable K = ctb.K(gl.M(20.0f), stargiftattributebackdrop.center_color | (-16777216));
+        ShapeDrawable K = etb.K(gl.M(20.0f), stargiftattributebackdrop.center_color | (-16777216));
         SpannableStringBuilder spannableStringBuilder = stargiftattributebackdrop.name;
         if (!TextUtils.isEmpty(str)) {
             spannableStringBuilder = gl.v1(spannableStringBuilder, str, kh9Var.P);
@@ -32,7 +32,7 @@ public final class jh9 extends edc {
             spannableStringBuilder2.append((CharSequence) "  ");
             int length = spannableStringBuilder2.length();
             spannableStringBuilder2.append((CharSequence) Integer.toString(i));
-            spannableStringBuilder2.setSpan(new cdc(gl.o()), length, spannableStringBuilder2.length(), 33);
+            spannableStringBuilder2.setSpan(new edc(gl.o()), length, spannableStringBuilder2.length(), 33);
             spannableStringBuilder = spannableStringBuilder2;
         }
         kh9Var.j(spannableStringBuilder, 0, K);
@@ -40,10 +40,10 @@ public final class jh9 extends edc {
     }
 
     @Override
-    public final View d(Context context, tb9 tb9Var, int i, ysb ysbVar) {
-        a8 a8Var = new a8(0, ysbVar, context, false, false);
+    public final View d(Context context, ub9 ub9Var, int i, atb atbVar) {
+        a8 a8Var = new a8(0, atbVar, context, false, false);
         a8Var.setPadding(gl.M(18.0f), 0, gl.M(18.0f), 0);
-        a8Var.c(ctb.E8, ctb.F8);
+        a8Var.c(etb.E8, etb.F8);
         a8Var.g(-1, PorterDuff.Mode.MULTIPLY);
         a8Var.c.setTranslationX(gl.M(2.0f));
         a8Var.a(2);

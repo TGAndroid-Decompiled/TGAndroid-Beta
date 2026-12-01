@@ -1,18 +1,27 @@
 package defpackage;
-public final class y2c extends vra {
-    public boolean m0;
+
+import org.telegram.ui.ActionBar.e;
+public final class y2c implements Runnable {
+    public final byte a;
+    public final d3c b;
+
+    public y2c(d3c d3cVar, byte b) {
+        this.a = b;
+        this.b = d3cVar;
+    }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        Q();
-        if (getKeyboardHeight() == 0 && !this.m0) {
-            int i3 = fg7.d1().getInt("kbd_height", gl.M(200.0f));
-            this.f = i3;
-            setPadding(0, 0, 0, i3);
-        } else {
-            this.m0 = true;
-            setPadding(0, 0, 0, 0);
+    public final void run() {
+        byte b = this.a;
+        d3c d3cVar = this.b;
+        switch (b) {
+            case 0:
+                new op8((e) d3cVar, 11, false).show();
+                return;
+            default:
+                d3cVar.e.requestFocus();
+                gl.F3(d3cVar.e);
+                return;
         }
-        super.onMeasure(i, i2);
     }
 }

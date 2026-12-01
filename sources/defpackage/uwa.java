@@ -1,34 +1,35 @@
 package defpackage;
-public final class uwa implements Runnable {
+public final class uwa implements vhc {
     public final byte a;
-    public final wza b;
-    public final wy4 c;
+    public final xza b;
+    public final vy4 c;
 
-    public uwa(wza wzaVar, wy4 wy4Var, byte b) {
+    public uwa(xza xzaVar, vy4 vy4Var, byte b) {
         this.a = b;
-        this.b = wzaVar;
-        this.c = wy4Var;
+        this.b = xzaVar;
+        this.c = vy4Var;
     }
 
     @Override
-    public final void run() {
+    public final void a(Object obj) {
         byte b = this.a;
-        wy4 wy4Var = this.c;
-        wza wzaVar = this.b;
+        vy4 vy4Var = this.c;
+        xza xzaVar = this.b;
+        Boolean bool = (Boolean) obj;
         switch (b) {
             case 0:
-                if (wy4Var != null) {
-                    wy4Var.dismiss();
-                    wzaVar.M0 = true;
+                xzaVar.b2.setLoading(bool.booleanValue());
+                if (vy4Var != null) {
+                    vy4Var.A0(bool.booleanValue());
+                    return;
                 }
-                wzaVar.dismiss();
                 return;
             default:
-                if (wy4Var != null) {
-                    wy4Var.dismiss();
-                    wzaVar.M0 = true;
+                xzaVar.b2.setLoading(bool.booleanValue());
+                if (vy4Var != null) {
+                    vy4Var.A0(bool.booleanValue());
+                    return;
                 }
-                wzaVar.dismiss();
                 return;
         }
     }

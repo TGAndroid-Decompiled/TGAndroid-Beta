@@ -1,8 +1,8 @@
 package defpackage;
-public final class fi1 extends cwb {
+public final class fi1 extends ewb {
     @Override
     public final String c() {
-        return ve6.M0(2131752304, null);
+        return ue6.M0(2131752304, null);
     }
 
     @Override

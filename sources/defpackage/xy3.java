@@ -1,17 +1,56 @@
 package defpackage;
 
-import android.text.InputFilter;
-import android.widget.TextView;
-public final class xy3 implements InputFilter {
-    public final TextView a;
-    public wy3 b;
+import android.text.Editable;
+import android.text.method.KeyListener;
+import android.text.method.MetaKeyKeyListener;
+import android.view.KeyEvent;
+import android.view.View;
+public final class xy3 implements KeyListener {
+    public final KeyListener a;
 
-    public xy3(TextView textView) {
-        this.a = textView;
+    public xy3(KeyListener keyListener) {
+        this.a = keyListener;
     }
 
     @Override
-    public final java.lang.CharSequence filter(java.lang.CharSequence r4, int r5, int r6, android.text.Spanned r7, int r8, int r9) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.xy3.filter(java.lang.CharSequence, int, int, android.text.Spanned, int, int):java.lang.CharSequence");
+    public final void clearMetaKeyState(View view, Editable editable, int i) {
+        this.a.clearMetaKeyState(view, editable, i);
+    }
+
+    @Override
+    public final int getInputType() {
+        return this.a.getInputType();
+    }
+
+    @Override
+    public final boolean onKeyDown(View view, Editable editable, int i, KeyEvent keyEvent) {
+        boolean j;
+        if (i != 67) {
+            if (i != 112) {
+                j = false;
+            } else {
+                j = ni2.j(editable, keyEvent, true);
+            }
+        } else {
+            j = ni2.j(editable, keyEvent, false);
+        }
+        if (j) {
+            MetaKeyKeyListener.adjustMetaAfterKeypress(editable);
+            return true;
+        } else if (this.a.onKeyDown(view, editable, i, keyEvent)) {
+            return true;
+        } else {
+            return false;
+        }
+    }
+
+    @Override
+    public final boolean onKeyOther(View view, Editable editable, KeyEvent keyEvent) {
+        return this.a.onKeyOther(view, editable, keyEvent);
+    }
+
+    @Override
+    public final boolean onKeyUp(View view, Editable editable, int i, KeyEvent keyEvent) {
+        return this.a.onKeyUp(view, editable, i, keyEvent);
     }
 }

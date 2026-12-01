@@ -37,7 +37,7 @@ public final class fv1 extends n7 {
                     ov1Var = ov1Var2;
                 }
                 if (!ov1Var.yd.f) {
-                    ov1Var.lc(true);
+                    ov1Var.mc(true);
                     return false;
                 }
                 int currentPosition = ov1Var2.E1.a.getCurrentPosition();
@@ -47,7 +47,7 @@ public final class fv1 extends n7 {
                     return false;
                 }
             } else if (ov1Var2.yd.f) {
-                ov1Var2.lc(false);
+                ov1Var2.mc(false);
                 return false;
             }
         }
@@ -63,7 +63,7 @@ public final class fv1 extends n7 {
     public final void f() {
         int i;
         ov1 ov1Var = this.b;
-        ov1Var.b6();
+        ov1Var.c6();
         if (ov1Var.D3 == null && ov1Var.E3 == null) {
             if (ov1Var.C3) {
                 ov1Var.X1.getAdapter().U(null, 0, null, false, true);
@@ -71,12 +71,12 @@ public final class fv1 extends n7 {
                 ov1Var.k0.P("", true);
             }
             r7 r7Var = ov1Var.k0;
-            if (ov1Var.h8()) {
-                i = 2131745588;
+            if (ov1Var.i8()) {
+                i = 2131745586;
             } else {
-                i = 2131745556;
+                i = 2131745554;
             }
-            r7Var.setSearchFieldHint(ve6.M0(i, null));
+            r7Var.setSearchFieldHint(ue6.M0(i, null));
             ov1Var.h3.setVisibility(0);
             ImageView imageView = ov1Var.i3;
             if (imageView != null) {
@@ -97,12 +97,12 @@ public final class fv1 extends n7 {
         int i;
         int i2;
         int i3;
-        a87 a87Var;
+        z77 z77Var;
         TLRPC.Chat chat;
         ov1 ov1Var = this.b;
         ov1Var.H3 = false;
-        ov1Var.bd();
-        ov1Var.od();
+        ov1Var.cd();
+        ov1Var.pd();
         ImageView imageView = ov1Var.h3;
         if (imageView != null) {
             imageView.setVisibility(0);
@@ -117,21 +117,21 @@ public final class fv1 extends n7 {
         }
         ov1Var.X1.setReversed(false);
         ov1Var.X1.getAdapter().l0 = false;
-        ov1Var.x5();
+        ov1Var.y5();
         ov1Var.D3 = null;
         ov1Var.E3 = null;
         ov1Var.J3 = null;
         r7 r7Var = ov1Var.k0;
-        if (ov1Var.h8()) {
-            i = 2131745588;
+        if (ov1Var.i8()) {
+            i = 2131745586;
         } else {
-            i = 2131745556;
+            i = 2131745554;
         }
-        r7Var.setSearchFieldHint(ve6.M0(i, null));
+        r7Var.setSearchFieldHint(ue6.M0(i, null));
         ov1Var.k0.setSearchFieldCaption(null);
         ov1Var.zd.a(false, true);
         ov1Var.Ad.a(false, true);
-        if (ov1Var.a0.L0() && TextUtils.isEmpty(ov1Var.a0.getSlowModeTimer()) && (((chat = ov1Var.e) == null || ae2.q(chat)) && !ov1Var.e8())) {
+        if (ov1Var.a0.L0() && TextUtils.isEmpty(ov1Var.a0.getSlowModeTimer()) && (((chat = ov1Var.e) == null || ae2.q(chat)) && !ov1Var.f8())) {
             r7 r7Var2 = ov1Var.j0;
             if (r7Var2 != null) {
                 r7Var2.setVisibility(8);
@@ -195,42 +195,42 @@ public final class fv1 extends n7 {
             }
         }
         int i4 = ov1Var.g4;
-        if (i4 == 3 || i4 == 8 || ((ov1Var.s4 == 0 && !ogc.B(ov1Var.f)) || ((a87Var = ov1Var.m4) != null && a87Var.M1() < 10))) {
+        if (i4 == 3 || i4 == 8 || ((ov1Var.s4 == 0 && !rgc.B(ov1Var.f)) || ((z77Var = ov1Var.m4) != null && z77Var.M1() < 10))) {
             ov1Var.k0.setVisibility(8);
         }
         ov1Var.r0 = false;
-        ov1Var.Bd();
-        ov6 mediaDataController = ov1Var.getMediaDataController();
+        ov1Var.Cd();
+        nv6 mediaDataController = ov1Var.getMediaDataController();
         mediaDataController.Z0.clear();
         mediaDataController.a1.clear();
         mediaDataController.b1.clear();
         if (ov1Var.d4 == 3) {
             i3 = ((e) ov1Var).currentAccount;
-            di5.a(i3).b(3).a();
+            ci5.a(i3).b(3).a();
         } else {
             i2 = ((e) ov1Var).currentAccount;
-            di5 a = di5.a(i2);
+            ci5 a = ci5.a(i2);
             a.b.a();
             a.c.a();
         }
-        kg7 kg7Var = ov1Var.b4;
-        if (kg7Var != null) {
-            kg7Var.f();
+        jg7 jg7Var = ov1Var.b4;
+        if (jg7Var != null) {
+            jg7Var.f();
         }
-        ov1Var.cb();
-        ov1Var.Nc(false);
-        ov1Var.ed(0, true);
-        ov1Var.Ed(false);
+        ov1Var.db();
+        ov1Var.Oc(false);
+        ov1Var.fd(0, true);
+        ov1Var.Fd(false);
         ValueAnimator ofFloat = ValueAnimator.ofFloat(this.a, 0.0f);
         ofFloat.addUpdateListener(new ev1(this, (byte) 2));
         ofFloat.setInterpolator(q53.h);
         ofFloat.setDuration(320L);
         ofFloat.start();
         ov1Var.yd.a(false, true);
-        ov1Var.nd();
-        ov1Var.F3 = null;
         ov1Var.od();
-        ov1Var.bd();
+        ov1Var.F3 = null;
+        ov1Var.pd();
+        ov1Var.cd();
         ms1 ms1Var = ov1Var.D1;
         if (ms1Var != null) {
             ms1Var.d.N(new q52((byte) 2));
@@ -241,7 +241,7 @@ public final class fv1 extends n7 {
         if (xr1Var != null) {
             xr1Var.b(false);
         }
-        ov1Var.Ib(false);
+        ov1Var.Jb(false);
     }
 
     @Override
@@ -251,10 +251,10 @@ public final class fv1 extends n7 {
         ov1 ov1Var = this.b;
         boolean z = true;
         ov1Var.H3 = true;
-        ov1Var.bd();
-        ov1Var.od();
-        if (((ov1Var.s4 != 0 && ov1Var.g4 != 3) || ogc.B(ov1Var.f)) && !ov1Var.cd) {
-            ov1Var.Aa(null);
+        ov1Var.cd();
+        ov1Var.pd();
+        if (((ov1Var.s4 != 0 && ov1Var.g4 != 3) || rgc.B(ov1Var.f)) && !ov1Var.cd) {
+            ov1Var.Ba(null);
         }
         if (ov1Var.k5) {
             ov1Var.saveKeyboardPositionBeforeTransition();
@@ -264,13 +264,13 @@ public final class fv1 extends n7 {
                 gl.W2(parentActivity, i);
             }
             gl.e3(new no1(this, (byte) 12), 500L);
-            lj5 lj5Var = ov1Var.v2;
-            if (lj5Var != null) {
-                lj5Var.f(true);
+            kj5 kj5Var = ov1Var.v2;
+            if (kj5Var != null) {
+                kj5Var.f(true);
             }
-            lj5 lj5Var2 = ov1Var.x2;
-            if (lj5Var2 != null) {
-                lj5Var2.f(true);
+            kj5 kj5Var2 = ov1Var.x2;
+            if (kj5Var2 != null) {
+                kj5Var2.f(true);
             }
         }
         ValueAnimator ofFloat = ValueAnimator.ofFloat(this.a, 1.0f);
@@ -303,9 +303,9 @@ public final class fv1 extends n7 {
             ms1Var.h = 0L;
         }
         ov1Var.F3 = null;
-        ov1Var.od();
-        ov1Var.bd();
-        ov1Var.Ib(false);
+        ov1Var.pd();
+        ov1Var.cd();
+        ov1Var.Jb(false);
     }
 
     @Override
@@ -315,10 +315,10 @@ public final class fv1 extends n7 {
         int i2;
         int i3;
         int i4;
-        ysb ysbVar;
+        atb atbVar;
         ov1 ov1Var = this.b;
         boolean z = false;
-        ov1Var.ld(0, 0, -1);
+        ov1Var.md(0, 0, -1);
         if (editTextBoldCursor != null) {
             str = editTextBoldCursor.getText().toString();
         } else {
@@ -326,11 +326,11 @@ public final class fv1 extends n7 {
         }
         ov1Var.I3 = str;
         if (!TextUtils.isEmpty(str) && (ov1Var.I3.startsWith("$") || ov1Var.I3.startsWith("#"))) {
-            ov1Var.c6();
+            ov1Var.d6();
             if (ov1Var.I3.contains("@")) {
                 String str2 = ov1Var.I3;
-                ysbVar = ((e) ov1Var).resourceProvider;
-                ov1Var.presentFragment(new uh5(str2, ysbVar));
+                atbVar = ((e) ov1Var).resourceProvider;
+                ov1Var.presentFragment(new th5(str2, atbVar));
                 return;
             }
             if (ov1Var.J3 == null) {
@@ -349,33 +349,33 @@ public final class fv1 extends n7 {
                 }
             }
             ov1Var.J3 = ov1Var.I3;
-            ov1Var.c5(true);
+            ov1Var.d5(true);
             i2 = ((e) ov1Var).currentAccount;
-            di5.a(i2).c(ov1Var.J3);
+            ci5.a(i2).c(ov1Var.J3);
             ov1Var.I1.f.O(true);
             View currentView = ov1Var.F1.getCurrentView();
             if (ov1Var.d4 == 3) {
                 i4 = ((e) ov1Var).currentAccount;
-                di5.a(i4).b(3).a();
+                ci5.a(i4).b(3).a();
             } else {
                 i3 = ((e) ov1Var).currentAccount;
-                di5 a = di5.a(i3);
+                ci5 a = ci5.a(i3);
                 a.b.a();
                 a.c.a();
             }
             if (currentView instanceof wv1) {
-                ((wv1) currentView).a.pd(ov1Var.J3);
+                ((wv1) currentView).a.qd(ov1Var.J3);
             }
-            ov1Var.nd();
+            ov1Var.od();
             ov1Var.s2.e(true, true);
-            ov1Var.lc(true);
+            ov1Var.mc(true);
             z = true;
         } else {
             ov1Var.J3 = null;
             xr1 xr1Var = ov1Var.E1;
             if (xr1Var != null) {
                 xr1Var.b(false);
-                ov1Var.nd();
+                ov1Var.od();
             }
             xr1 xr1Var2 = ov1Var.E1;
             if (xr1Var2 != null && xr1Var2.a.getCurrentPosition() != 0) {
@@ -386,7 +386,7 @@ public final class fv1 extends n7 {
         if (xr1Var3 != null) {
             xr1Var3.b(z);
         }
-        ov6 mediaDataController = ov1Var.getMediaDataController();
+        nv6 mediaDataController = ov1Var.getMediaDataController();
         String str3 = ov1Var.I3;
         long j = ov1Var.l6;
         long j2 = ov1Var.d7;
@@ -400,12 +400,12 @@ public final class fv1 extends n7 {
         ov1 ov1Var = this.b;
         qm0 qm0Var = ov1Var.Ad;
         if (ov1Var.J3 == null) {
-            ov1Var.lc(false);
+            ov1Var.mc(false);
         }
-        ov1Var.b6();
+        ov1Var.c6();
         if (ov1Var.C3) {
             ov1Var.X1.getAdapter().U("@" + editTextBoldCursor.getText().toString(), 0, ov1Var.M6, true, true);
-        } else if (ov1Var.D3 == null && ov1Var.E3 == null && ov1Var.i3 != null && TextUtils.equals(editTextBoldCursor.getText(), ve6.M0(2131745486, null))) {
+        } else if (ov1Var.D3 == null && ov1Var.E3 == null && ov1Var.i3 != null && TextUtils.equals(editTextBoldCursor.getText(), ue6.M0(2131745484, null))) {
             ov1Var.i3.callOnClick();
         }
         if (ov1Var.J3 != null) {
@@ -416,7 +416,7 @@ public final class fv1 extends n7 {
             }
             if (z != qm0Var.f) {
                 if (z) {
-                    ov1Var.c6();
+                    ov1Var.d6();
                 }
                 qm0Var.a(z, true);
                 vr1 vr1Var = ov1Var.F1;
@@ -424,9 +424,9 @@ public final class fv1 extends n7 {
                     vr1Var.E(0);
                 }
                 if (z) {
-                    ov1Var.lc(true);
+                    ov1Var.mc(true);
                 }
-                ov1Var.Nc(false);
+                ov1Var.Oc(false);
             }
         }
     }

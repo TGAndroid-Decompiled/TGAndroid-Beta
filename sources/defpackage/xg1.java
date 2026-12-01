@@ -8,58 +8,58 @@ import android.widget.ImageView;
 import android.widget.TextView;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_payments;
-public final class xg1 extends edc {
+public final class xg1 extends gdc {
     public static final int b = 0;
 
     static {
-        edc.h(new edc());
+        gdc.h(new gdc());
     }
 
     @Override
-    public final void b(View view, fdc fdcVar, boolean z, oec oecVar, tec tecVar) {
+    public final void b(View view, hdc hdcVar, boolean z, qec qecVar, vec vecVar) {
         int i;
         int i2;
         int i3;
         int i4;
         float f;
-        Object obj = fdcVar.H;
+        Object obj = hdcVar.H;
         int i5 = 0;
         if (obj instanceof TL_payments.connectedBotStarRef) {
             yg1 yg1Var = (yg1) view;
             TL_payments.connectedBotStarRef connectedbotstarref = (TL_payments.connectedBotStarRef) obj;
-            boolean z2 = fdcVar.s;
-            ysb ysbVar = yg1Var.b;
+            boolean z2 = hdcVar.s;
+            atb atbVar = yg1Var.b;
             View view2 = yg1Var.e;
             ImageView imageView = yg1Var.f;
             TLRPC.User X1 = fg7.s1(yg1Var.a).X1(Long.valueOf(connectedbotstarref.bot_id));
-            bc0 bc0Var = new bc0((ysb) null);
+            bc0 bc0Var = new bc0((atb) null);
             bc0Var.q(X1);
             yg1Var.c.g(X1, bc0Var);
             TextView textView = yg1Var.h;
-            textView.setText(zw3.m(ogc.r(X1), textView.getPaint().getFontMetricsInt(), false, null, 0));
+            textView.setText(yw3.m(rgc.r(X1), textView.getPaint().getFontMetricsInt(), false, null, 0));
             SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
             if (connectedbotstarref.commission_permille > 0) {
                 spannableStringBuilder.append((CharSequence) " d");
-                kh4 kh4Var = new kh4();
-                int i6 = ctb.lk;
-                kh4Var.f = ctb.v0(i6, null);
-                kh4Var.r = i6;
-                kh4Var.s = null;
-                kh4Var.n = true;
-                kh4Var.w = bc.I0(connectedbotstarref.commission_permille);
-                if (kh4Var.c != null) {
-                    kh4Var.c = null;
-                    kh4Var.a();
+                jh4 jh4Var = new jh4();
+                int i6 = etb.lk;
+                jh4Var.f = etb.v0(i6, null);
+                jh4Var.r = i6;
+                jh4Var.s = null;
+                jh4Var.n = true;
+                jh4Var.w = bc.J0(connectedbotstarref.commission_permille);
+                if (jh4Var.c != null) {
+                    jh4Var.c = null;
+                    jh4Var.a();
                 }
-                spannableStringBuilder.setSpan(kh4Var, 1, 2, 33);
+                spannableStringBuilder.setSpan(jh4Var, 1, 2, 33);
             }
             int i7 = connectedbotstarref.duration_months;
             if (i7 == 0) {
-                spannableStringBuilder.append((CharSequence) ve6.M0(2131748732, null));
+                spannableStringBuilder.append((CharSequence) ue6.M0(2131748732, null));
             } else if (i7 >= 12 && i7 % 12 == 0) {
-                spannableStringBuilder.append((CharSequence) ve6.G(i7 / 12, "Years", new Object[0]));
+                spannableStringBuilder.append((CharSequence) ue6.G(i7 / 12, "Years", new Object[0]));
             } else {
-                spannableStringBuilder.append((CharSequence) ve6.G(i7, "Months", new Object[0]));
+                spannableStringBuilder.append((CharSequence) ue6.G(i7, "Months", new Object[0]));
             }
             yg1Var.n.setText(spannableStringBuilder);
             ImageView imageView2 = yg1Var.r;
@@ -74,19 +74,19 @@ public final class xg1 extends edc {
             view2.setVisibility(0);
             int M = gl.M(9.665f);
             if (connectedbotstarref.revoked) {
-                i2 = ctb.nk;
+                i2 = etb.nk;
             } else {
-                i2 = ctb.lk;
+                i2 = etb.lk;
             }
-            ShapeDrawable K = ctb.K(M, ctb.v0(i2, ysbVar));
+            ShapeDrawable K = etb.K(M, etb.v0(i2, atbVar));
             if (connectedbotstarref.revoked) {
-                i3 = ctb.nk;
+                i3 = etb.nk;
             } else {
-                i3 = ctb.lk;
+                i3 = etb.lk;
             }
-            wtb M2 = aub.M(i3);
+            ytb M2 = cub.M(i3);
             view2.setBackground(K);
-            aub.j(view2, K, M2, null, ysbVar);
+            cub.j(view2, K, M2, null, atbVar);
             if (connectedbotstarref.revoked) {
                 i4 = 2131232214;
             } else {
@@ -109,35 +109,35 @@ public final class xg1 extends edc {
         } else if (obj instanceof TL_payments.starRefProgram) {
             yg1 yg1Var2 = (yg1) view;
             TL_payments.starRefProgram starrefprogram = (TL_payments.starRefProgram) obj;
-            boolean z3 = fdcVar.s;
+            boolean z3 = hdcVar.s;
             TLRPC.User X12 = fg7.s1(yg1Var2.a).X1(Long.valueOf(starrefprogram.bot_id));
-            bc0 bc0Var2 = new bc0((ysb) null);
+            bc0 bc0Var2 = new bc0((atb) null);
             bc0Var2.q(X12);
             yg1Var2.c.g(X12, bc0Var2);
-            yg1Var2.h.setText(ogc.r(X12));
+            yg1Var2.h.setText(rgc.r(X12));
             SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder();
             if (starrefprogram.commission_permille > 0) {
                 spannableStringBuilder2.append((CharSequence) " d");
-                kh4 kh4Var2 = new kh4();
-                int i8 = ctb.lk;
-                kh4Var2.f = ctb.v0(i8, null);
-                kh4Var2.r = i8;
-                kh4Var2.s = null;
-                kh4Var2.n = true;
-                kh4Var2.w = bc.I0(starrefprogram.commission_permille);
-                if (kh4Var2.c != null) {
-                    kh4Var2.c = null;
-                    kh4Var2.a();
+                jh4 jh4Var2 = new jh4();
+                int i8 = etb.lk;
+                jh4Var2.f = etb.v0(i8, null);
+                jh4Var2.r = i8;
+                jh4Var2.s = null;
+                jh4Var2.n = true;
+                jh4Var2.w = bc.J0(starrefprogram.commission_permille);
+                if (jh4Var2.c != null) {
+                    jh4Var2.c = null;
+                    jh4Var2.a();
                 }
-                spannableStringBuilder2.setSpan(kh4Var2, 1, 2, 33);
+                spannableStringBuilder2.setSpan(jh4Var2, 1, 2, 33);
             }
             int i9 = starrefprogram.duration_months;
             if (i9 == 0) {
-                spannableStringBuilder2.append((CharSequence) ve6.M0(2131748732, null));
+                spannableStringBuilder2.append((CharSequence) ue6.M0(2131748732, null));
             } else if (i9 >= 12 && i9 % 12 == 0) {
-                spannableStringBuilder2.append((CharSequence) ve6.G(i9 / 12, "Years", new Object[0]));
+                spannableStringBuilder2.append((CharSequence) ue6.G(i9 / 12, "Years", new Object[0]));
             } else {
-                spannableStringBuilder2.append((CharSequence) ve6.G(i9, "Months", new Object[0]));
+                spannableStringBuilder2.append((CharSequence) ue6.G(i9, "Months", new Object[0]));
             }
             yg1Var2.n.setText(spannableStringBuilder2);
             ImageView imageView3 = yg1Var2.r;
@@ -154,7 +154,7 @@ public final class xg1 extends edc {
     }
 
     @Override
-    public final View d(Context context, tb9 tb9Var, int i, ysb ysbVar) {
-        return new yg1(i, ysbVar, context);
+    public final View d(Context context, ub9 ub9Var, int i, atb atbVar) {
+        return new yg1(i, atbVar, context);
     }
 }

@@ -1,30 +1,64 @@
 package defpackage;
-public final class iy8 implements Runnable {
-    public final byte a;
-    public final sy8 b;
 
-    public iy8(sy8 sy8Var, byte b) {
-        this.a = b;
-        this.b = sy8Var;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
+public final class iy8 extends fv3 {
+    public final kl f2;
+    public int g2;
+    public final gn h2;
+    public final xy8 i2;
+
+    public iy8(xy8 xy8Var, Context context, atb atbVar) {
+        super(context, atbVar);
+        this.i2 = xy8Var;
+        this.f2 = new kl(this);
+        gn gnVar = new gn(false, true, true);
+        this.h2 = gnVar;
+        gnVar.n(0.2f, 160L, q53.h);
+        gnVar.w(gl.M(15.33f));
+        gnVar.setCallback(this);
+        gnVar.b = 5;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        sy8 sy8Var = this.b;
-        switch (b) {
-            case 0:
-                sy8Var.b();
-                return;
-            case 1:
-                sy8Var.c();
-                return;
-            case 2:
-                sy8Var.f(false);
-                return;
-            default:
-                sy8Var.d();
-                return;
+    public final void dispatchDraw(Canvas canvas) {
+        int i;
+        super.dispatchDraw(canvas);
+        if (this.g2 < 0) {
+            i = etb.p7;
+        } else {
+            i = etb.P5;
         }
+        int a = this.f2.a(etb.v0(i, this.i2.f), false);
+        gn gnVar = this.h2;
+        gnVar.u(a);
+        gnVar.setBounds(getScrollX(), 0, getWidth() + getScrollX(), getHeight());
+        gnVar.draw(canvas);
+    }
+
+    @Override
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        String valueOf;
+        super.onTextChanged(charSequence, i, i2, i3);
+        gn gnVar = this.h2;
+        if (gnVar != null) {
+            this.g2 = 12 - charSequence.length();
+            gnVar.a();
+            if (this.g2 > 4) {
+                valueOf = "";
+            } else {
+                valueOf = String.valueOf(this.g2);
+            }
+            gnVar.t(valueOf, true, true);
+        }
+    }
+
+    @Override
+    public final boolean verifyDrawable(Drawable drawable) {
+        if (drawable != this.h2 && !super.verifyDrawable(drawable)) {
+            return false;
+        }
+        return true;
     }
 }

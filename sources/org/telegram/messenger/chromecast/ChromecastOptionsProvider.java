@@ -8,17 +8,17 @@ public class ChromecastOptionsProvider {
 
     static {
         ArrayList arrayList = new ArrayList();
-        i56 i56Var = new i56();
+        h56 h56Var = new h56();
         ArrayList arrayList2 = new ArrayList();
         xd1 xd1Var = zd1.J;
         if (xd1Var != null) {
-            a = new zd1("CC1AD845", arrayList, false, i56Var, true, xd1Var, true, 0.05000000074505806d, false, false, false, arrayList2, true, false, zd1.H, zd1.I);
+            a = new zd1("CC1AD845", arrayList, false, h56Var, true, xd1Var, true, 0.05000000074505806d, false, false, false, arrayList2, true, false, zd1.H, zd1.I);
         } else {
-            s5d.j("use Optional.orNull() instead of Optional.or(null)");
+            u5d.j("use Optional.orNull() instead of Optional.or(null)");
         }
     }
 
-    public List<phd> getAdditionalSessionProviders(Context context) {
+    public List<qhd> getAdditionalSessionProviders(Context context) {
         return null;
     }
 

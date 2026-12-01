@@ -23,8 +23,8 @@ public final class n38 extends Drawable implements Drawable.Callback {
         rectF.set(bounds);
         float min = Math.min(rectF.width(), rectF.height()) / 2.0f;
         float f = this.c / 255.0f;
-        w39.c(canvas, rectF, min, f);
-        w39.a(min, f, 0, canvas, rectF);
+        x39.c(canvas, rectF, min, f);
+        x39.a(min, f, 0, canvas, rectF);
     }
 
     @Override

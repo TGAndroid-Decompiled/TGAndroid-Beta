@@ -74,7 +74,7 @@ public final class qf0 implements Runnable {
                             chatActivityEnterView.Z1(i, true);
                             chatActivityEnterView.R();
                         } else if (!z) {
-                            chatActivityEnterView.a2(false, true, false, true);
+                            chatActivityEnterView.b2(false, true, false, true);
                         }
                     }
                     if (z3 != chatActivityEnterView.m4 || z4 != chatActivityEnterView.n4) {
@@ -87,7 +87,7 @@ public final class qf0 implements Runnable {
             case 2:
                 int i2 = this.b;
                 rf2 rf2Var = (rf2) obj;
-                jc9 layoutManager = rf2Var.r1.getLayoutManager();
+                kc9 layoutManager = rf2Var.r1.getLayoutManager();
                 if (layoutManager != null) {
                     if (i2 > rf2Var.F1) {
                         max = Math.min(i2 + 1, rf2Var.m1.d.size() - 1);
@@ -120,34 +120,34 @@ public final class qf0 implements Runnable {
                     j38Var.e = animatorSet;
                     animatorSet.setDuration(150L);
                     ((AnimatorSet) j38Var.e).playTogether(arrayList);
-                    ((AnimatorSet) j38Var.e).addListener(new gd5(this, (byte) 27));
+                    ((AnimatorSet) j38Var.e).addListener(new fd5(this, (byte) 27));
                     ((AnimatorSet) j38Var.e).start();
                     return;
                 }
                 return;
             case 4:
-                aka akaVar = (aka) obj;
-                if (akaVar.a && akaVar.getParent() != null && this.b == akaVar.c) {
-                    akaVar.a = false;
+                bka bkaVar = (bka) obj;
+                if (bkaVar.a && bkaVar.getParent() != null && this.b == bkaVar.c) {
+                    bkaVar.a = false;
                     try {
-                        akaVar.performHapticFeedback(0);
+                        bkaVar.performHapticFeedback(0);
                     } catch (Exception unused2) {
                     }
-                    int i4 = akaVar.h;
+                    int i4 = bkaVar.h;
                     if (i4 >= 0) {
-                        akaVar.y.c(((CharSequence) akaVar.F.get(i4)).toString(), true);
+                        bkaVar.y.c(((CharSequence) bkaVar.F.get(i4)).toString(), true);
                     }
                     MotionEvent obtain2 = MotionEvent.obtain(0L, 0L, 3, 0.0f, 0.0f, 0);
-                    akaVar.onTouchEvent(obtain2);
+                    bkaVar.onTouchEvent(obtain2);
                     obtain2.recycle();
                     return;
                 }
                 return;
             case 5:
-                ((dcd) obj).b(this.b);
+                ((ecd) obj).b(this.b);
                 return;
             default:
-                ((frf) obj).H.b(this.b);
+                ((grf) obj).H.b(this.b);
                 return;
         }
     }

@@ -6,26 +6,26 @@ import org.telegram.tgnet.tl.TL_keyboard;
 import org.telegram.ui.Components.ChatActivityEnterView;
 import org.telegram.ui.LaunchActivity;
 public final class zy1 implements Runnable {
-    public final a87 a;
+    public final z77 a;
     public final long b;
     public final TL_keyboard.KeyboardButtonProto c;
-    public final a87 d;
+    public final z77 d;
     public final TLRPC.User e;
     public final ChatActivityEnterView f;
 
-    public zy1(ChatActivityEnterView chatActivityEnterView, a87 a87Var, long j, TL_keyboard.KeyboardButtonProto keyboardButtonProto, a87 a87Var2, TLRPC.User user) {
+    public zy1(ChatActivityEnterView chatActivityEnterView, z77 z77Var, long j, TL_keyboard.KeyboardButtonProto keyboardButtonProto, z77 z77Var2, TLRPC.User user) {
         this.f = chatActivityEnterView;
-        this.a = a87Var;
+        this.a = z77Var;
         this.b = j;
         this.c = keyboardButtonProto;
-        this.d = a87Var2;
+        this.d = z77Var2;
         this.e = user;
     }
 
     @Override
     public final void run() {
         int i;
-        long i7;
+        long j7;
         String E1;
         ChatActivityEnterView chatActivityEnterView = this.f;
         ov1 ov1Var = chatActivityEnterView.E3;
@@ -36,19 +36,19 @@ public final class zy1 implements Runnable {
                 TL_keyboard.KeyboardButtonProto keyboardButtonProto = this.c;
                 String text = keyboardButtonProto.getText();
                 String url = keyboardButtonProto.getUrl();
-                boolean c = gmb.c(keyboardButtonProto, TL_keyboard.TL_buttonTypeSimpleWebView.class);
-                a87 a87Var = this.d;
-                if (a87Var != null) {
-                    i = a87Var.k.id;
+                boolean c = hmb.c(keyboardButtonProto, TL_keyboard.TL_buttonTypeSimpleWebView.class);
+                z77 z77Var = this.d;
+                if (z77Var != null) {
+                    i = z77Var.k.id;
                 } else {
                     i = 0;
                 }
                 if (ov1Var == null) {
-                    i7 = 0;
+                    j7 = 0;
                 } else {
-                    i7 = ov1Var.i7();
+                    j7 = ov1Var.j7();
                 }
-                x4d b = x4d.b(i2, j, this.b, text, url, c ? 1 : 0, i, i7, null, false, null, null, 0, false, false);
+                z4d b = z4d.b(i2, j, this.b, text, url, c ? 1 : 0, i, j7, null, false, null, null, 0, false, false);
                 LaunchActivity launchActivity = LaunchActivity.H1;
                 if (launchActivity != null && launchActivity.O() != null && LaunchActivity.H1.O().l(b) != null) {
                     pp0 pp0Var = chatActivityEnterView.m0;

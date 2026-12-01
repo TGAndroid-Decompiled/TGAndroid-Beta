@@ -1,65 +1,139 @@
 package defpackage;
 
-import android.view.View;
-import android.widget.TextView;
-import java.util.HashMap;
-public final class rx7 implements View.OnClickListener {
+import android.text.SpannableStringBuilder;
+import android.text.TextUtils;
+import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.ui.Wallet.c;
+public final class rx7 {
     public final byte a;
-    public final vx7 b;
+    public final int b;
+    public final boolean c;
+    public final int d;
+    public final long e;
+    public final long f;
+    public final long g;
+    public final long h;
+    public long i;
+    public final int j;
+    public boolean k;
+    public final String l;
+    public final int m;
 
-    public rx7(vx7 vx7Var, byte b) {
-        this.a = b;
-        this.b = vx7Var;
+    public rx7(int i, int i2, boolean z, int i3, long j, long j2, long j3, long j4, int i4, String str, int i5) {
+        this.a = i;
+        this.b = i2;
+        this.c = z;
+        this.d = i3;
+        this.e = j;
+        this.f = j2;
+        this.g = j3;
+        this.h = j4;
+        this.j = i4;
+        this.l = TextUtils.isEmpty(str) ? null : str;
+        this.m = i5;
     }
 
-    @Override
-    public final void onClick(View view) {
-        boolean z;
+    public static String a(TL_wallet.WalletOnchainGiftAction walletOnchainGiftAction) {
+        if (walletOnchainGiftAction instanceof TL_wallet.walletOnchainGiftActionOfferCreate) {
+            return ((TL_wallet.walletOnchainGiftActionOfferCreate) walletOnchainGiftAction).counterparty_address;
+        }
+        if (walletOnchainGiftAction instanceof TL_wallet.walletOnchainGiftActionOfferAccept) {
+            return ((TL_wallet.walletOnchainGiftActionOfferAccept) walletOnchainGiftAction).counterparty_address;
+        }
+        if (walletOnchainGiftAction instanceof TL_wallet.walletOnchainGiftActionOfferCancel) {
+            return ((TL_wallet.walletOnchainGiftActionOfferCancel) walletOnchainGiftAction).counterparty_address;
+        }
+        if (walletOnchainGiftAction instanceof TL_wallet.walletOnchainGiftActionOfferDecline) {
+            return ((TL_wallet.walletOnchainGiftActionOfferDecline) walletOnchainGiftAction).counterparty_address;
+        }
+        if (walletOnchainGiftAction instanceof TL_wallet.walletOnchainGiftActionOfferExpire) {
+            return ((TL_wallet.walletOnchainGiftActionOfferExpire) walletOnchainGiftAction).counterparty_address;
+        }
+        return null;
+    }
+
+    public static defpackage.rx7 c(org.telegram.tgnet.tl.TL_wallet.walletTransaction r33) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.rx7.c(org.telegram.tgnet.tl.TL_wallet$walletTransaction):rx7");
+    }
+
+    public static rx7 d(int i, TL_wallet.walletTransaction wallettransaction, long j, long j2, long j3, String str) {
+        long j4;
+        long j5 = wallettransaction.amount;
+        if (j5 != 0) {
+            j4 = Math.abs(j5);
+        } else {
+            j4 = j;
+        }
+        return new rx7(i, 2131232870, true, 0, j4, j2, 0L, j3, 0, str, 2131742661);
+    }
+
+    public static SpannableStringBuilder f(int i, long j) {
+        return m4b.b1(true, ue6.a0(null, null, i, "⭐️ " + c.s(j, false)), 0.7f, null);
+    }
+
+    public final CharSequence b() {
         byte b = this.a;
-        vx7 vx7Var = this.b;
+        long j = this.e;
+        long j2 = this.f;
         switch (b) {
             case 0:
-                TextView textView = vx7Var.q1;
-                ix5 I = ix5.I(vx7Var.c, vx7Var.H0, textView);
-                int[] iArr = vx7.v1;
-                for (int i = 0; i < 6; i++) {
-                    int i2 = iArr[i];
-                    if (i2 == vx7Var.t1) {
-                        z = true;
-                    } else {
-                        z = false;
-                    }
-                    I.h(new zh7(vx7Var, i2, (byte) 4), ve6.G(i2 / 3600, "GiftOfferHours", new Object[0]), z);
+                if (j2 == 0) {
+                    j2 = Math.abs(j);
                 }
-                I.Y(5);
-                vx7Var.w0(textView, I, true);
-                return;
+                return f(2131742701, j2);
             case 1:
-                vx7 vx7Var2 = this.b;
-                o51 o51Var = vx7Var2.r1;
-                if (o51Var.e0 && !o51Var.R) {
-                    if (fg7.s1(vx7Var2.a).x2()) {
-                        i5.b(vx7Var2.a);
-                        return;
-                    }
-                    gl.u1(vx7Var2.n1);
-                    long j = vx7Var2.s1;
-                    int i3 = vx7Var2.t1;
-                    o51Var.setLoading(true);
-                    int i4 = vx7Var2.a;
-                    String str = vx7Var2.h1.slug;
-                    tx7 tx7Var = new tx7(vx7Var2, j, i3, (byte) 0);
-                    HashMap hashMap = cx7.a;
-                    nca.B(i4);
-                    long D = nca.D();
-                    vi7 a0 = vi7.a0(i4);
-                    a0.a.c(new kd2(a0, D, str, j, i3, tx7Var));
-                    return;
+                if (j != 0) {
+                    j2 = Math.abs(j);
                 }
-                return;
+                return f(2131742690, j2);
+            case 2:
+                return f(2131742700, Math.abs(j));
+            case 3:
+                if (j2 != 0) {
+                    return f(2131742694, j2);
+                }
+                return ue6.M0(2131742695, null);
+            case 4:
+                return ue6.M0(2131742693, null);
+            case 5:
+                return ue6.M0(2131742696, null);
+            case 6:
+                return ue6.M0(2131742699, null);
+            case 7:
+                return ue6.M0(2131742698, null);
+            case 8:
+                return ue6.M0(2131742697, null);
+            case 9:
+                return f(2131742692, j2);
             default:
-                cwc.N0(vx7Var.a, vx7Var.H0, vx7Var.getContext());
-                return;
+                return "";
+        }
+    }
+
+    public final String e() {
+        switch (this.a) {
+            case 0:
+                return ue6.M0(2131742687, null);
+            case 1:
+                return ue6.M0(2131742684, null);
+            case 2:
+                return ue6.M0(2131742689, null);
+            case 3:
+                return ue6.M0(2131742686, null);
+            case 4:
+                return ue6.M0(2131742685, null);
+            case 5:
+                return ue6.M0(2131742696, null);
+            case 6:
+                return ue6.M0(2131742699, null);
+            case 7:
+                return ue6.M0(2131742698, null);
+            case 8:
+                return ue6.M0(2131742697, null);
+            case 9:
+                return ue6.M0(2131742688, null);
+            default:
+                return "";
         }
     }
 }

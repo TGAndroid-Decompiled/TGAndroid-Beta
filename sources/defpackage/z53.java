@@ -7,10 +7,10 @@ public final class z53 extends ContentObserver {
     public final byte a;
     public final Object b;
 
-    public z53(ikb ikbVar) {
+    public z53(jkb jkbVar) {
         super(new Handler());
         this.a = (byte) 0;
-        this.b = ikbVar;
+        this.b = jkbVar;
     }
 
     @Override
@@ -28,21 +28,21 @@ public final class z53 extends ContentObserver {
         Cursor cursor;
         switch (this.a) {
             case 0:
-                ikb ikbVar = (ikb) this.b;
-                if (ikbVar.b && (cursor = ikbVar.c) != null && !cursor.isClosed()) {
-                    ikbVar.a = ikbVar.c.requery();
+                jkb jkbVar = (jkb) this.b;
+                if (jkbVar.b && (cursor = jkbVar.c) != null && !cursor.isClosed()) {
+                    jkbVar.a = jkbVar.c.requery();
                     return;
                 }
                 return;
             case 1:
-                gl.d3(new ql4(this, (byte) 12));
+                gl.d3(new lj4(this, (byte) 14));
                 return;
             default:
-                agd agdVar = (agd) this.b;
-                synchronized (agdVar.d) {
-                    agdVar.e = null;
+                bgd bgdVar = (bgd) this.b;
+                synchronized (bgdVar.d) {
+                    bgdVar.e = null;
                 }
-                ((agd) this.b).b();
+                ((bgd) this.b).b();
                 return;
         }
     }

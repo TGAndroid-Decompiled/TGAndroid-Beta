@@ -1,38 +1,15 @@
 package defpackage;
-public enum s0c extends v1c {
+public enum s0c extends x1c {
     public s0c() {
-        super("CommentStart", 44);
+        super("BogusComment", 42);
     }
 
     @Override
-    public final void c(fzb fzbVar, wk1 wk1Var) {
-        vyb vybVar = fzbVar.n;
-        char d = wk1Var.d();
-        u0c u0cVar = v1c.k0;
-        if (d != 0) {
-            if (d != '-') {
-                qzb qzbVar = v1c.a;
-                if (d != '>') {
-                    if (d != 65535) {
-                        vybVar.e.append(d);
-                        fzbVar.c = u0cVar;
-                        return;
-                    }
-                    fzbVar.l(this);
-                    fzbVar.i();
-                    fzbVar.c = qzbVar;
-                    return;
-                }
-                fzbVar.m(this);
-                fzbVar.i();
-                fzbVar.c = qzbVar;
-                return;
-            }
-            fzbVar.c = v1c.j0;
-            return;
-        }
-        fzbVar.m(this);
-        vybVar.e.append((char) 65533);
-        fzbVar.c = u0cVar;
+    public final void c(hzb hzbVar, wk1 wk1Var) {
+        wk1Var.q();
+        xyb xybVar = new xyb();
+        xybVar.e.append(wk1Var.f('>'));
+        hzbVar.g(xybVar);
+        hzbVar.a(x1c.a);
     }
 }

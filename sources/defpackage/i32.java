@@ -3,7 +3,7 @@ package defpackage;
 import android.view.View;
 import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
-public final class i32 implements jb9, n32 {
+public final class i32 implements kb9, n32 {
     public final w32 a;
 
     public i32(w32 w32Var) {
@@ -21,7 +21,7 @@ public final class i32 implements jb9, n32 {
     public final boolean c(int i, View view) {
         Object O;
         w32 w32Var = this.a;
-        bc9 adapter = w32Var.L.getAdapter();
+        cc9 adapter = w32Var.L.getAdapter();
         s32 s32Var = w32Var.R;
         if (adapter == s32Var) {
             O = s32Var.E(i);

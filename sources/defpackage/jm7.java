@@ -4,7 +4,7 @@ import android.os.ParcelFileDescriptor;
 import androidx.datastore.core.NativeSharedCounter;
 import java.io.File;
 import java.io.IOException;
-public final class jm7 extends d26 implements rt4 {
+public final class jm7 extends c26 implements qt4 {
     public final byte b;
     public final mm7 c;
 
@@ -29,13 +29,13 @@ public final class jm7 extends d26 implements rt4 {
                     parcelFileDescriptor = ParcelFileDescriptor.open(file, 939524096);
                     try {
                         int fd = parcelFileDescriptor.getFd();
-                        NativeSharedCounter nativeSharedCounter = wja.b;
+                        NativeSharedCounter nativeSharedCounter = xja.b;
                         if (nativeSharedCounter.nativeTruncateFile(fd) == 0) {
                             long nativeCreateSharedCounter = nativeSharedCounter.nativeCreateSharedCounter(fd);
                             if (nativeCreateSharedCounter >= 0) {
-                                wja wjaVar = new wja(nativeCreateSharedCounter);
+                                xja xjaVar = new xja(nativeCreateSharedCounter);
                                 parcelFileDescriptor.close();
-                                return wjaVar;
+                                return xjaVar;
                             }
                             throw new IOException("Failed to mmap counter file");
                         }

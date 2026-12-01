@@ -7,9 +7,9 @@ public final class zb7 implements RequestDelegate {
     public final long c;
     public final Object d;
 
-    public zb7(g2b g2bVar, fg7 fg7Var, long j) {
+    public zb7(h2b h2bVar, fg7 fg7Var, long j) {
         this.a = (byte) 18;
-        this.d = g2bVar;
+        this.d = h2bVar;
         this.b = fg7Var;
         this.c = j;
     }

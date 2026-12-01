@@ -1,23 +1,17 @@
 package defpackage;
-public enum iee {
-    VOID(Void.class),
-    INT(Integer.class),
-    LONG(Long.class),
-    FLOAT(Float.class),
-    DOUBLE(Double.class),
-    BOOLEAN(Boolean.class),
-    STRING(String.class),
-    BYTE_STRING(i5e.class),
-    ENUM(Integer.class),
-    MESSAGE(Object.class);
-    
-    public final Class a;
+public final class iee implements hv7 {
+    public static final iee a = new Object();
 
     static {
-        i5e i5eVar = i5e.c;
+        psb.z(psb.q(rsd.class, new lqd(1)));
     }
 
-    iee(Class cls) {
-        this.a = cls;
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            iv7 iv7Var = (iv7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

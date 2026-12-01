@@ -1,13 +1,15 @@
 package defpackage;
+public final class rv8 extends ag6 {
+    public final byte X0;
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-public final class rv8 extends kh4 {
+    public rv8(int i, byte b) {
+        super(i);
+        this.X0 = b;
+    }
+
     @Override
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        canvas.save();
-        canvas.translate(gl.M(2.0f), 0.0f);
-        super.draw(canvas, charSequence, i, i2, f, i3, i4, i5, paint);
-        canvas.restore();
+    public final boolean j0() {
+        byte b = this.X0;
+        return true;
     }
 }

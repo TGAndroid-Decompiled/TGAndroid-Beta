@@ -5,13 +5,13 @@ import org.telegram.ui.ActionBar.e;
 public final class ela {
     public final Context a;
     public final e b;
-    public final ysb c;
-    public final eoa d;
+    public final atb c;
+    public final foa d;
 
-    public ela(eoa eoaVar, Context context, e eVar, ysb ysbVar) {
-        this.d = eoaVar;
+    public ela(foa foaVar, Context context, e eVar, atb atbVar) {
+        this.d = foaVar;
         this.a = context;
         this.b = eVar;
-        this.c = ysbVar;
+        this.c = atbVar;
     }
 }

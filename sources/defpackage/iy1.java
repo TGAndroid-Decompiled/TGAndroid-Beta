@@ -18,8 +18,8 @@ public final class iy1 extends lz1 {
     public boolean k2;
     public final ChatActivityEnterView l2;
 
-    public iy1(ChatActivityEnterView chatActivityEnterView, Context context, ysb ysbVar) {
-        super(chatActivityEnterView, context, ysbVar);
+    public iy1(ChatActivityEnterView chatActivityEnterView, Context context, atb atbVar) {
+        super(chatActivityEnterView, context, atbVar);
         this.l2 = chatActivityEnterView;
         this.h2 = true;
     }
@@ -56,11 +56,11 @@ public final class iy1 extends lz1 {
             } else {
                 z = false;
             }
-            chatActivityEnterView.d2(z);
+            chatActivityEnterView.e2(z);
             if (chatActivityEnterView.F0.getLineCount() > 2 && chatActivityEnterView.F0.getText() != null && !TextUtils.isEmpty(chatActivityEnterView.F0.getText().toString().trim())) {
                 z2 = true;
             }
-            chatActivityEnterView.k2(z2);
+            chatActivityEnterView.l2(z2);
         }
     }
 
@@ -82,9 +82,9 @@ public final class iy1 extends lz1 {
                         String htmlText = primaryClip.getItemAt(0).getHtmlText();
                         if (!TextUtils.isEmpty(htmlText)) {
                             HashMap hashMap = new HashMap();
-                            ArrayList z = on9.z(htmlText, hashMap);
+                            ArrayList z = pn9.z(htmlText, hashMap);
                             if (!z.isEmpty()) {
-                                if (mo9.d(z, hashMap)) {
+                                if (oo9.d(z, hashMap)) {
                                     fg7.s1(chatActivityEnterView.R);
                                     boolean z2 = r11.a;
                                     int max = Math.max(0, chatActivityEnterView.F0.getSelectionStart());
@@ -92,8 +92,8 @@ public final class iy1 extends lz1 {
                                     chatActivityEnterView.r1(chatActivityEnterView.F0.getText().subSequence(0, Math.min(max, min)), chatActivityEnterView.F0.getText().subSequence(Math.max(max, min), chatActivityEnterView.F0.getText().length()), htmlText);
                                     return true;
                                 }
-                                SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(mo9.f(z, false));
-                                zw3.m(spannableStringBuilder, chatActivityEnterView.F0.getPaint().getFontMetricsInt(), false, null, 0);
+                                SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(oo9.f(z, false));
+                                yw3.m(spannableStringBuilder, chatActivityEnterView.F0.getPaint().getFontMetricsInt(), false, null, 0);
                                 gm[] gmVarArr = (gm[]) spannableStringBuilder.getSpans(0, spannableStringBuilder.length(), gm.class);
                                 if (gmVarArr != null) {
                                     for (gm gmVar : gmVarArr) {
@@ -102,15 +102,15 @@ public final class iy1 extends lz1 {
                                 }
                                 int max2 = Math.max(0, chatActivityEnterView.F0.getSelectionStart());
                                 int min2 = Math.min(chatActivityEnterView.F0.getText().length(), chatActivityEnterView.F0.getSelectionEnd());
-                                g69[] g69VarArr = (g69[]) chatActivityEnterView.F0.getText().getSpans(max2, min2, g69.class);
-                                if (g69VarArr != null && g69VarArr.length > 0) {
-                                    g69[] g69VarArr2 = (g69[]) spannableStringBuilder.getSpans(0, spannableStringBuilder.length(), g69.class);
-                                    for (int i3 = 0; i3 < g69VarArr2.length; i3++) {
-                                        spannableStringBuilder.removeSpan(g69VarArr2[i3]);
-                                        spannableStringBuilder.removeSpan(g69VarArr2[i3].a);
+                                i69[] i69VarArr = (i69[]) chatActivityEnterView.F0.getText().getSpans(max2, min2, i69.class);
+                                if (i69VarArr != null && i69VarArr.length > 0) {
+                                    i69[] i69VarArr2 = (i69[]) spannableStringBuilder.getSpans(0, spannableStringBuilder.length(), i69.class);
+                                    for (int i3 = 0; i3 < i69VarArr2.length; i3++) {
+                                        spannableStringBuilder.removeSpan(i69VarArr2[i3]);
+                                        spannableStringBuilder.removeSpan(i69VarArr2[i3].a);
                                     }
                                 } else {
-                                    h69.c(spannableStringBuilder);
+                                    j69.c(spannableStringBuilder);
                                 }
                                 iy1 iy1Var = chatActivityEnterView.F0;
                                 iy1Var.setText(iy1Var.getText().replace(max2, min2, spannableStringBuilder));
@@ -120,7 +120,7 @@ public final class iy1 extends lz1 {
                         }
                     }
                 } catch (Exception e) {
-                    ae4.g(e, true);
+                    zd4.g(e, true);
                 }
             }
         }
@@ -141,7 +141,7 @@ public final class iy1 extends lz1 {
                 }
             } else if (this.k2) {
                 if (chatActivityEnterView.O3 != null) {
-                    aub.l(this, 36, ctb.mg, chatActivityEnterView.K4);
+                    cub.l(this, 36, etb.mg, chatActivityEnterView.K4);
                     chatActivityEnterView.O3.W0();
                 }
                 iy1 iy1Var = chatActivityEnterView.F0;
@@ -153,7 +153,7 @@ public final class iy1 extends lz1 {
             return this.k2;
         }
         if (motionEvent.getAction() == 0 && chatActivityEnterView.O3 != null) {
-            aub.l(this, 36, ctb.mg, chatActivityEnterView.K4);
+            cub.l(this, 36, etb.mg, chatActivityEnterView.K4);
             chatActivityEnterView.O3.W0();
         }
         return super.onTouchEvent(motionEvent);

@@ -27,25 +27,25 @@ import java.util.LinkedList;
 import org.telegram.messenger.a;
 import org.telegram.ui.Components.EditTextBoldCursor;
 import org.telegram.ui.LaunchActivity;
-public class o38 extends FrameLayout implements jr7 {
+public class o38 extends FrameLayout implements kr7 {
     public static final int[] j0 = {2131296594, 2131296595, 2131296596, 2131296597, 2131296598, 2131296599, 2131296600, 2131296601, 2131296602, 2131296603, 2131296604, 2131296606};
     public final ImageView E;
     public final ImageView F;
     public final View G;
     public int H;
-    public final d25 I;
+    public final c25 I;
     public final wl0 J;
     public Bitmap K;
     public Canvas L;
     public int M;
-    public final u69 N;
+    public final w69 N;
     public final Rect O;
     public m38 P;
     public boolean Q;
     public AnimatorSet R;
     public AnimatorSet S;
     public ValueAnimator T;
-    public tua U;
+    public uua U;
     public final LinkedList V;
     public final LinkedList W;
     public Drawable a;
@@ -55,11 +55,11 @@ public class o38 extends FrameLayout implements jr7 {
     public final TextView c;
     public int c0;
     public final FrameLayout d;
-    public final g87 d0;
+    public final f87 d0;
     public final b6 e;
     public int e0;
     public final ArrayList f;
-    public t06 f0;
+    public s06 f0;
     public boolean g0;
     public final FrameLayout h;
     public ValueAnimator h0;
@@ -74,20 +74,20 @@ public class o38 extends FrameLayout implements jr7 {
     public o38(Context context) {
         super(context);
         int i;
-        String M0 = ve6.M0(2131743497, null);
+        String M0 = ue6.M0(2131743495, null);
         int i2 = 0;
         this.H = 0;
-        d25 d25Var = new d25();
-        this.I = d25Var;
-        wl0 wl0Var = new wl0(d25Var, d25Var, d25Var);
+        c25 c25Var = new c25();
+        this.I = c25Var;
+        wl0 wl0Var = new wl0(c25Var, c25Var, c25Var);
         this.J = wl0Var;
-        kd9 kd9Var = new kd9(0, false);
+        ld9 ld9Var = new ld9(0, false);
         this.O = new Rect();
         this.V = new LinkedList();
         this.W = new LinkedList();
         this.a0 = new ArrayList();
         this.c0 = -12;
-        this.d0 = new g87(this, (byte) 7);
+        this.d0 = new f87(this, (byte) 7);
         this.g0 = true;
         this.i0 = new int[2];
         setWillNotDraw(false);
@@ -95,18 +95,18 @@ public class o38 extends FrameLayout implements jr7 {
         rt rtVar = new rt(this, context);
         this.w = rtVar;
         rtVar.setWillNotDraw(false);
-        addView(rtVar, uxe.c(-1.0f, -1));
-        wl0Var.h = new aoc(rtVar);
+        addView(rtVar, vxe.c(-1.0f, -1));
+        wl0Var.h = new eoc(rtVar);
         wl0Var.i = rtVar;
-        wl0Var.g = kd9Var;
+        wl0Var.g = ld9Var;
         ?? imageView = new ImageView(context);
         this.N = imageView;
         imageView.f(2131624114, 58, 58, null);
         imageView.setAutoRepeat(false);
-        addView((View) imageView, uxe.e(58, 58, 51));
+        addView((View) imageView, vxe.e(58, 58, 51));
         FrameLayout frameLayout = new FrameLayout(context);
         this.h = frameLayout;
-        rtVar.addView(frameLayout, uxe.c(-1.0f, -1));
+        rtVar.addView(frameLayout, vxe.c(-1.0f, -1));
         TextView textView = new TextView(context);
         this.x = textView;
         textView.setTextColor(-1);
@@ -114,16 +114,16 @@ public class o38 extends FrameLayout implements jr7 {
         textView.setGravity(1);
         textView.setTypeface(gl.o());
         textView.setAlpha(0.0f);
-        TextView l = yo8.l(frameLayout, textView, uxe.d(-2, -2.0f, 81, 0.0f, 0.0f, 0.0f, 128.0f), context);
+        TextView l = zo8.l(frameLayout, textView, vxe.d(-2, -2.0f, 81, 0.0f, 0.0f, 0.0f, 128.0f), context);
         this.y = l;
         l.setTextColor(-1);
         l.setTextSize(1, 15.0f);
         l.setGravity(1);
         l.setVisibility(4);
-        rtVar.addView(l, uxe.e(-2, -2, 17));
+        rtVar.addView(l, vxe.e(-2, -2, 17));
         j38 j38Var = new j38(this, context);
         this.s = j38Var;
-        frameLayout.addView(j38Var, uxe.d(-1, -2.0f, 81, 70.0f, 0.0f, 70.0f, 46.0f));
+        frameLayout.addView(j38Var, vxe.d(-1, -2.0f, 81, 70.0f, 0.0f, 70.0f, 46.0f));
         EditTextBoldCursor editTextBoldCursor = new EditTextBoldCursor(context);
         this.r = editTextBoldCursor;
         editTextBoldCursor.setTextSize(1, 36.0f);
@@ -137,18 +137,18 @@ public class o38 extends FrameLayout implements jr7 {
         editTextBoldCursor.setBackgroundDrawable(null);
         editTextBoldCursor.setCursorColor(-1);
         editTextBoldCursor.setCursorSize(gl.M(32.0f));
-        frameLayout.addView(editTextBoldCursor, uxe.d(-1, -2.0f, 81, 70.0f, 0.0f, 70.0f, 0.0f));
+        frameLayout.addView(editTextBoldCursor, vxe.d(-1, -2.0f, 81, 70.0f, 0.0f, 70.0f, 0.0f));
         editTextBoldCursor.setOnEditorActionListener(new j(this, (byte) 17));
-        editTextBoldCursor.addTextChangedListener(new vk6(this, (byte) 5));
-        editTextBoldCursor.setCustomSelectionActionModeCallback(new z28((byte) 1));
+        editTextBoldCursor.addTextChangedListener(new uk6(this, (byte) 5));
+        editTextBoldCursor.setCustomSelectionActionModeCallback(new a38((byte) 1));
         ImageView imageView2 = new ImageView(context);
         this.E = imageView2;
-        imageView2.setImageResource(2131232531);
+        imageView2.setImageResource(2131232532);
         ImageView.ScaleType scaleType = ImageView.ScaleType.CENTER;
         imageView2.setScaleType(scaleType);
         imageView2.setBackgroundResource(2131230884);
-        frameLayout.addView(imageView2, uxe.d(60, 60.0f, 85, 0.0f, 0.0f, 10.0f, 4.0f));
-        imageView2.setContentDescription(ve6.M0(2131751311, null));
+        frameLayout.addView(imageView2, vxe.d(60, 60.0f, 85, 0.0f, 0.0f, 10.0f, 4.0f));
+        imageView2.setContentDescription(ue6.M0(2131751311, null));
         imageView2.setOnClickListener(new View.OnClickListener(this) {
             public final o38 b;
 
@@ -291,7 +291,7 @@ public class o38 extends FrameLayout implements jr7 {
                                         try {
                                             j38Var2.performHapticFeedback(3);
                                         } catch (Exception e) {
-                                            ae4.g(e, true);
+                                            zd4.g(e, true);
                                         }
                                         ArrayList arrayList3 = new ArrayList();
                                         int length = sb.length() - 1;
@@ -399,7 +399,7 @@ public class o38 extends FrameLayout implements jr7 {
                                             o38Var4.a(tk7Var);
                                         } else {
                                             LinkedList linkedList6 = linkedList2;
-                                            linkedList6.offer(new zu6(o38Var4, z3, tk7Var, (byte) 6));
+                                            linkedList6.offer(new yu6(o38Var4, z3, tk7Var, (byte) 6));
                                             LinkedList linkedList7 = linkedList;
                                             linkedList7.offer(Boolean.valueOf(z3));
                                             ?? arrayList4 = new ArrayList();
@@ -416,7 +416,7 @@ public class o38 extends FrameLayout implements jr7 {
                                             for (int i7 = z; i7 < size; i7++) {
                                                 linkedList6.remove((Runnable) arrayList4.get(i7));
                                             }
-                                            Collections.sort(arrayList5, new yp7((byte) 3));
+                                            Collections.sort(arrayList5, new zp7((byte) 3));
                                             int size2 = arrayList5.size();
                                             for (int i8 = z; i8 < size2; i8++) {
                                                 linkedList7.remove(((Integer) arrayList5.get(i8)).intValue());
@@ -440,8 +440,8 @@ public class o38 extends FrameLayout implements jr7 {
         imageView3.setImageResource(2131231195);
         imageView3.setScaleType(scaleType);
         imageView3.setBackgroundResource(2131230884);
-        frameLayout.addView(imageView3, uxe.d(60, 60.0f, 83, 10.0f, 0.0f, 0.0f, 4.0f));
-        imageView3.setContentDescription(ve6.M0(2131754877, null));
+        frameLayout.addView(imageView3, vxe.d(60, 60.0f, 83, 10.0f, 0.0f, 0.0f, 4.0f));
+        imageView3.setContentDescription(ue6.M0(2131754877, null));
         imageView3.setOnClickListener(new View.OnClickListener(this) {
             public final o38 b;
 
@@ -584,7 +584,7 @@ public class o38 extends FrameLayout implements jr7 {
                                         try {
                                             j38Var2.performHapticFeedback(3);
                                         } catch (Exception e) {
-                                            ae4.g(e, true);
+                                            zd4.g(e, true);
                                         }
                                         ArrayList arrayList3 = new ArrayList();
                                         int length = sb.length() - 1;
@@ -692,7 +692,7 @@ public class o38 extends FrameLayout implements jr7 {
                                             o38Var4.a(tk7Var);
                                         } else {
                                             LinkedList linkedList6 = linkedList2;
-                                            linkedList6.offer(new zu6(o38Var4, z3, tk7Var, (byte) 6));
+                                            linkedList6.offer(new yu6(o38Var4, z3, tk7Var, (byte) 6));
                                             LinkedList linkedList7 = linkedList;
                                             linkedList7.offer(Boolean.valueOf(z3));
                                             ?? arrayList4 = new ArrayList();
@@ -709,7 +709,7 @@ public class o38 extends FrameLayout implements jr7 {
                                             for (int i7 = z; i7 < size; i7++) {
                                                 linkedList6.remove((Runnable) arrayList4.get(i7));
                                             }
-                                            Collections.sort(arrayList5, new yp7((byte) 3));
+                                            Collections.sort(arrayList5, new zp7((byte) 3));
                                             int size2 = arrayList5.size();
                                             for (int i8 = z; i8 < size2; i8++) {
                                                 linkedList7.remove(((Integer) arrayList5.get(i8)).intValue());
@@ -731,60 +731,60 @@ public class o38 extends FrameLayout implements jr7 {
         View view = new View(context);
         this.G = view;
         view.setBackgroundColor(822083583);
-        frameLayout.addView(view, uxe.a(-1.0f, 1.0f / gl.p, 87));
+        frameLayout.addView(view, vxe.a(-1.0f, 1.0f / gl.p, 87));
         FrameLayout frameLayout2 = new FrameLayout(context);
         this.d = frameLayout2;
         frameLayout2.setClipChildren(false);
-        rtVar.addView(frameLayout2, uxe.e(-1, -1, 51));
+        rtVar.addView(frameLayout2, vxe.e(-1, -1, 51));
         b6 b6Var = new b6(context, (byte) 22);
         this.e = b6Var;
         b6Var.setClipChildren(false);
-        frameLayout2.addView(b6Var, uxe.e(-2, -2, 17));
+        frameLayout2.addView(b6Var, vxe.e(-2, -2, 17));
         FrameLayout frameLayout3 = new FrameLayout(context);
         this.b = frameLayout3;
-        b6Var.addView(frameLayout3, uxe.e(-2, -2, 49));
+        b6Var.addView(frameLayout3, vxe.e(-2, -2, 49));
         TextView textView2 = new TextView(context);
         textView2.setTextSize(1, 15.0f);
         textView2.setTypeface(gl.o());
         textView2.setTextColor(-1);
         textView2.setText(M0);
-        TextView l2 = yo8.l(frameLayout3, textView2, uxe.d(-2, -2.0f, 49, 0.0f, 0.0f, 0.0f, 0.0f), context);
+        TextView l2 = zo8.l(frameLayout3, textView2, vxe.d(-2, -2.0f, 49, 0.0f, 0.0f, 0.0f, 0.0f), context);
         this.c = l2;
         l2.setTextSize(1, 14.0f);
         l2.setTextColor(-1);
         l2.setText((CharSequence) null);
-        frameLayout3.addView(l2, uxe.d(-2, -2.0f, 49, 0.0f, 23.0f, 0.0f, 0.0f));
+        frameLayout3.addView(l2, vxe.d(-2, -2.0f, 49, 0.0f, 23.0f, 0.0f, 0.0f));
         this.f = new ArrayList(10);
         while (true) {
             if (i2 >= 12) {
                 break;
             }
             l38 l38Var = new l38(context);
-            f4f.b(l38Var, 0.15f, 1.5f);
+            g4f.b(l38Var, 0.15f, 1.5f);
             l38Var.setTag(Integer.valueOf(i2));
             int[] iArr = j0;
             if (i2 == 11) {
                 l38Var.setBackground(f(l38Var));
                 int M = gl.M(30.0f);
-                l38Var.setForeground(ctb.i0(M, M, M, M, 0, 654311423, 654311423));
+                l38Var.setForeground(etb.i0(M, M, M, M, 0, 654311423, 654311423));
                 l38Var.setImage(2131231106);
                 l38Var.setOnLongClickListener(new xs(this, (byte) 7));
-                l38Var.setContentDescription(ve6.M0(2131754916, null));
+                l38Var.setContentDescription(ue6.M0(2131754916, null));
                 l38Var.setNextFocusForwardId(2131296594);
                 l38Var.setAccessibilityTraversalBefore(2131296594);
             } else if (i2 == 10) {
                 this.n = l38Var;
                 l38Var.setBackground(f(l38Var));
                 int M2 = gl.M(30.0f);
-                l38Var.setForeground(ctb.i0(M2, M2, M2, M2, 0, 654311423, 654311423));
-                l38Var.setContentDescription(ve6.M0(2131754877, null));
+                l38Var.setForeground(etb.i0(M2, M2, M2, M2, 0, 654311423, 654311423));
+                l38Var.setContentDescription(ue6.M0(2131754877, null));
                 l38Var.setImage(2131231195);
                 l38Var.setNextFocusForwardId(2131296595);
                 l38Var.setAccessibilityTraversalBefore(2131296595);
             } else {
                 l38Var.setBackground(f(l38Var));
                 int M3 = gl.M(30.0f);
-                l38Var.setForeground(ctb.i0(M3, M3, M3, M3, 0, 654311423, 654311423));
+                l38Var.setForeground(etb.i0(M3, M3, M3, M3, 0, 654311423, 654311423));
                 l38Var.setContentDescription(i2 + "");
                 l38Var.setNum(i2);
                 if (i2 == 0) {
@@ -947,7 +947,7 @@ public class o38 extends FrameLayout implements jr7 {
                                             try {
                                                 j38Var2.performHapticFeedback(3);
                                             } catch (Exception e) {
-                                                ae4.g(e, true);
+                                                zd4.g(e, true);
                                             }
                                             ArrayList arrayList3 = new ArrayList();
                                             int length = sb.length() - 1;
@@ -1055,7 +1055,7 @@ public class o38 extends FrameLayout implements jr7 {
                                                 o38Var4.a(tk7Var);
                                             } else {
                                                 LinkedList linkedList6 = linkedList2;
-                                                linkedList6.offer(new zu6(o38Var4, z3, tk7Var, (byte) 6));
+                                                linkedList6.offer(new yu6(o38Var4, z3, tk7Var, (byte) 6));
                                                 LinkedList linkedList7 = linkedList;
                                                 linkedList7.offer(Boolean.valueOf(z3));
                                                 ?? arrayList4 = new ArrayList();
@@ -1072,7 +1072,7 @@ public class o38 extends FrameLayout implements jr7 {
                                                 for (int i7 = z; i7 < size; i7++) {
                                                     linkedList6.remove((Runnable) arrayList4.get(i7));
                                                 }
-                                                Collections.sort(arrayList5, new yp7((byte) 3));
+                                                Collections.sort(arrayList5, new zp7((byte) 3));
                                                 int size2 = arrayList5.size();
                                                 for (int i8 = z; i8 < size2; i8++) {
                                                     linkedList7.remove(((Integer) arrayList5.get(i8)).intValue());
@@ -1095,23 +1095,23 @@ public class o38 extends FrameLayout implements jr7 {
             i2++;
         }
         for (i = 11; i >= 0; i--) {
-            this.e.addView((FrameLayout) this.f.get(i), uxe.e(60, 60, 51));
+            this.e.addView((FrameLayout) this.f.get(i), vxe.e(60, 60, 51));
         }
         c();
     }
 
     public final void a(tk7 tk7Var) {
-        tua tuaVar = this.U;
-        if (tuaVar != null && tuaVar.f) {
-            tuaVar.d();
+        uua uuaVar = this.U;
+        if (uuaVar != null && uuaVar.f) {
+            uuaVar.d();
         }
-        wm4 wm4Var = new wm4(0.0f);
-        tk7Var.C = new d38(wm4Var, (byte) 0);
+        vm4 vm4Var = new vm4(0.0f);
+        tk7Var.C = new gp6(vm4Var, (byte) 29);
         tk7Var.x();
-        tua tuaVar2 = new tua(wm4Var);
-        tuaVar2.m = pp1.j(100.0f, 300.0f, 1.0f);
-        this.U = tuaVar2;
-        tuaVar2.a(new j21(this, tk7Var, (byte) 4));
+        uua uuaVar2 = new uua(vm4Var);
+        uuaVar2.m = pp1.j(100.0f, 300.0f, 1.0f);
+        this.U = uuaVar2;
+        uuaVar2.a(new j21(this, tk7Var, (byte) 4));
         this.U.b(new s10(tk7Var, (byte) 9));
         this.U.h();
     }
@@ -1132,17 +1132,17 @@ public class o38 extends FrameLayout implements jr7 {
                 }
             }
             try {
-                if (new qj0(new pj0(getContext())).a(15) == 0 && ere.d() && !ere.a()) {
-                    red redVar = new red(LaunchActivity.H1, qr.g(getContext()), new dp0(this, (byte) 1));
+                if (new qj0(new pj0(getContext())).a(15) == 0 && fre.d() && !fre.a()) {
+                    sed sedVar = new sed(LaunchActivity.H1, qr.g(getContext()), new dp0(this, (byte) 1));
                     tj0 tj0Var = new tj0();
-                    tj0Var.a = ve6.M0(2131743497, null);
-                    tj0Var.c = ve6.M0(2131743439, null);
+                    tj0Var.a = ue6.M0(2131743495, null);
+                    tj0Var.c = ue6.M0(2131743437, null);
                     tj0Var.d = (byte) 15;
-                    redVar.E0(tj0Var.a(), null);
+                    sedVar.E0(tj0Var.a(), null);
                     o(false);
                 }
             } catch (Exception e) {
-                ae4.g(e, true);
+                zd4.g(e, true);
             }
         }
     }
@@ -1158,40 +1158,40 @@ public class o38 extends FrameLayout implements jr7 {
         }
         l38 l38Var = this.n;
         l38Var.setVisibility(i);
-        if (vja.q == 1) {
+        if (wja.q == 1) {
             this.F.setVisibility(l38Var.getVisibility());
         }
-        if (vja.q == 1) {
+        if (wja.q == 1) {
             i2 = 2131751073;
         } else if (g) {
             i2 = 2131751074;
         } else {
             i2 = 2131751075;
         }
-        this.c.setText(ve6.M0(i2, null));
+        this.c.setText(ue6.M0(i2, null));
     }
 
     public final void d() {
         long elapsedRealtime = SystemClock.elapsedRealtime();
-        if (elapsedRealtime > vja.t) {
-            long j = vja.s - (elapsedRealtime - vja.t);
-            vja.s = j;
+        if (elapsedRealtime > wja.t) {
+            long j = wja.s - (elapsedRealtime - wja.t);
+            wja.s = j;
             if (j < 0) {
-                vja.s = 0L;
+                wja.s = 0L;
             }
         }
-        vja.t = elapsedRealtime;
-        vja.x();
-        long j2 = vja.s;
+        wja.t = elapsedRealtime;
+        wja.x();
+        long j2 = wja.s;
         int i = (j2 > 0L ? 1 : (j2 == 0L ? 0 : -1));
         EditTextBoldCursor editTextBoldCursor = this.r;
         FrameLayout frameLayout = this.h;
-        g87 g87Var = this.d0;
+        f87 f87Var = this.d0;
         TextView textView = this.y;
         if (i > 0) {
             int max = Math.max(1, (int) Math.ceil(j2 / 1000.0d));
             if (max != this.e0) {
-                textView.setText(ve6.a0(null, null, 2131743682, ve6.G(max, "Seconds", new Object[0])));
+                textView.setText(ue6.a0(null, null, 2131743680, ue6.G(max, "Seconds", new Object[0])));
                 this.e0 = max;
             }
             if (textView.getVisibility() != 0) {
@@ -1200,16 +1200,16 @@ public class o38 extends FrameLayout implements jr7 {
                 o(false);
                 gl.u1(editTextBoldCursor);
             }
-            gl.r(g87Var);
-            gl.e3(g87Var, 100L);
+            gl.r(f87Var);
+            gl.e3(f87Var, 100L);
             return;
         }
-        gl.r(g87Var);
+        gl.r(f87Var);
         if (textView.getVisibility() == 0) {
             textView.setVisibility(4);
             frameLayout.setVisibility(0);
             o(true);
-            if (vja.q == 1) {
+            if (wja.q == 1) {
                 gl.F3(editTextBoldCursor);
             }
         }
@@ -1217,12 +1217,12 @@ public class o38 extends FrameLayout implements jr7 {
 
     @Override
     public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == nr7.Q1) {
+        if (i == or7.Q1) {
             c();
-            if (((Boolean) objArr[0]).booleanValue() && vja.w) {
+            if (((Boolean) objArr[0]).booleanValue() && wja.w) {
                 b();
             }
-        } else if (i == nr7.o0 && objArr[0] != this) {
+        } else if (i == or7.o0 && objArr[0] != this) {
             setVisibility(8);
             j();
         }
@@ -1258,13 +1258,13 @@ public class o38 extends FrameLayout implements jr7 {
             if (z) {
                 f3 = 0.8f;
             }
-            yo8.t(scaleX.scaleY(f3), q53.h, 320L);
+            zo8.t(scaleX.scaleY(f3), q53.h, 320L);
         }
     }
 
     public final n38 f(l38 l38Var) {
         zl0 zl0Var = new zl0(null);
-        zl0Var.e = new at7((byte) 20);
+        zl0Var.e = new bt7((byte) 20);
         if (Build.VERSION.SDK_INT < 29) {
             zl0Var.f(1308622847, 1308622847);
             zl0Var.e(452984831, 452984831);
@@ -1279,24 +1279,24 @@ public class o38 extends FrameLayout implements jr7 {
     }
 
     public final boolean g() {
-        if (gl.X(getContext()) != null && vja.C) {
+        if (gl.X(getContext()) != null && wja.C) {
             try {
                 Context context = a.b;
-                if (dk4.b(context) && dk4.a(context) && ere.d()) {
-                    if (!ere.a()) {
+                if (dk4.b(context) && dk4.a(context) && fre.d()) {
+                    if (!fre.a()) {
                         return true;
                     }
                 }
             } catch (Throwable th) {
-                ae4.g(th, true);
+                zd4.g(th, true);
             }
         }
         return false;
     }
 
     public final boolean i() {
-        t06 t06Var = this.f0;
-        if (t06Var != null && t06Var.c()) {
+        s06 s06Var = this.f0;
+        if (s06Var != null && s06Var.c()) {
             gl.u1(this.r);
             return false;
         }
@@ -1311,20 +1311,20 @@ public class o38 extends FrameLayout implements jr7 {
         if (!this.Q) {
             d();
             if (this.y.getVisibility() != 0) {
-                if (vja.q == 1) {
+                if (wja.q == 1) {
                     EditTextBoldCursor editTextBoldCursor = this.r;
                     if (editTextBoldCursor != null) {
                         editTextBoldCursor.requestFocus();
                         gl.F3(editTextBoldCursor);
                     }
-                    gl.e3(new b38(this, (byte) 0), 200L);
+                    gl.e3(new c38(this, (byte) 0), 200L);
                 }
                 b();
             }
         }
     }
 
-    public final void m(boolean z, int i, int i2, uj5 uj5Var) {
+    public final void m(boolean z, int i, int i2, tj5 tj5Var) {
         View currentFocus;
         boolean z2;
         ie0 ie0Var;
@@ -1336,7 +1336,7 @@ public class o38 extends FrameLayout implements jr7 {
         c();
         d();
         Activity X = gl.X(getContext());
-        int i5 = vja.q;
+        int i5 = wja.q;
         TextView textView = this.y;
         EditTextBoldCursor editTextBoldCursor = this.r;
         if (i5 == 1) {
@@ -1353,23 +1353,23 @@ public class o38 extends FrameLayout implements jr7 {
         }
         setTranslationY(0.0f);
         this.a = null;
-        boolean z3 = ctb.r0() instanceof tk7;
+        boolean z3 = etb.r0() instanceof tk7;
         rt rtVar = this.w;
         if (z3) {
-            z2 = !ctb.I.o();
-            this.a = ctb.r0();
+            z2 = !etb.I.o();
+            this.a = etb.r0();
             rtVar.setBackgroundColor(-1090519040);
         } else {
-            if (ctb.V && !"CJz3BZ6YGEYBAAAABboWp6SAv04".equals(ctb.I0()) && !"qeZWES8rGVIEAAAARfWlK1lnfiI".equals(ctb.I0())) {
-                xsb xsbVar = ctb.I.j0;
-                if (xsbVar != null && (i3 = xsbVar.d) != 0 && (i4 = xsbVar.e) != 0) {
-                    ie0Var = new ie0(ie0.c(xsbVar.h), new int[]{i3, i4});
+            if (etb.V && !"CJz3BZ6YGEYBAAAABboWp6SAv04".equals(etb.I0()) && !"qeZWES8rGVIEAAAARfWlK1lnfiI".equals(etb.I0())) {
+                zsb zsbVar = etb.I.j0;
+                if (zsbVar != null && (i3 = zsbVar.d) != 0 && (i4 = zsbVar.e) != 0) {
+                    ie0Var = new ie0(ie0.c(zsbVar.h), new int[]{i3, i4});
                 } else {
                     ie0Var = null;
                 }
                 this.a = ie0Var;
                 if (ie0Var == null) {
-                    this.a = ctb.r0();
+                    this.a = etb.r0();
                 }
                 if (this.a instanceof ie0) {
                     rtVar.setBackgroundColor(570425344);
@@ -1377,10 +1377,10 @@ public class o38 extends FrameLayout implements jr7 {
                     rtVar.setBackgroundColor(-1090519040);
                 }
             } else {
-                if (!"d".equals(ctb.I0())) {
-                    String I0 = ctb.I0();
-                    if (!ctb.i0 && !"CJz3BZ6YGEYBAAAABboWp6SAv04".equals(I0) && !"qeZWES8rGVIEAAAARfWlK1lnfiI".equals(I0)) {
-                        Drawable r0 = ctb.r0();
+                if (!"d".equals(etb.I0())) {
+                    String I0 = etb.I0();
+                    if (!etb.i0 && !"CJz3BZ6YGEYBAAAABboWp6SAv04".equals(I0) && !"qeZWES8rGVIEAAAARfWlK1lnfiI".equals(I0)) {
+                        Drawable r0 = etb.r0();
                         this.a = r0;
                         if (r0 instanceof ie0) {
                             rtVar.setBackgroundColor(570425344);
@@ -1402,7 +1402,7 @@ public class o38 extends FrameLayout implements jr7 {
             if (z2) {
                 int[] iArr2 = new int[iArr.length];
                 for (int i6 = 0; i6 < iArr.length; i6++) {
-                    iArr2[i6] = ctb.a(0.14f, 0.0f, iArr[i6]);
+                    iArr2[i6] = etb.a(0.14f, 0.0f, iArr[i6]);
                 }
                 iArr = iArr2;
             }
@@ -1414,8 +1414,8 @@ public class o38 extends FrameLayout implements jr7 {
             }
             ((tk7) this.a).p(rtVar);
         }
-        this.x.setText(ve6.M0(2131754217, null));
-        int i7 = vja.q;
+        this.x.setText(ue6.M0(2131754217, null));
+        int i7 = wja.q;
         ImageView imageView = this.F;
         ImageView imageView2 = this.E;
         b6 b6Var = this.e;
@@ -1445,19 +1445,19 @@ public class o38 extends FrameLayout implements jr7 {
         j38Var.b(false);
         if (z) {
             setAlpha(0.0f);
-            getViewTreeObserver().addOnGlobalLayoutListener(new h38(this, i, i2, uj5Var));
+            getViewTreeObserver().addOnGlobalLayoutListener(new h38(this, i, i2, tj5Var));
             requestLayout();
         } else {
             setAlpha(1.0f);
             this.b0 = 1.0f;
             h(1.0f);
-            u69 u69Var = this.N;
-            u69Var.setScaleX(1.0f);
-            u69Var.setScaleY(1.0f);
-            u69Var.i();
-            u69Var.getAnimatedDrawable().I(38, false, false);
-            if (uj5Var != null) {
-                uj5Var.run();
+            w69 w69Var = this.N;
+            w69Var.setScaleX(1.0f);
+            w69Var.setScaleY(1.0f);
+            w69Var.i();
+            w69Var.getAnimatedDrawable().I(38, false, false);
+            if (tj5Var != null) {
+                tj5Var.run();
             }
         }
         setOnTouchListener(new q02((byte) 15));
@@ -1468,8 +1468,8 @@ public class o38 extends FrameLayout implements jr7 {
         if (!this.Q && getVisibility() == 0) {
             EditTextBoldCursor editTextBoldCursor = this.r;
             if (!z) {
-                if (vja.s <= 0) {
-                    int i = vja.q;
+                if (wja.s <= 0) {
+                    int i = wja.q;
                     j38 j38Var = this.s;
                     if (i == 0) {
                         str = ((StringBuilder) j38Var.d).toString();
@@ -1487,9 +1487,9 @@ public class o38 extends FrameLayout implements jr7 {
                         this.c0 = i2;
                         gl.B3(i2, frameLayout, null);
                         return;
-                    } else if (!vja.g(str)) {
-                        vja.r();
-                        if (vja.s > 0) {
+                    } else if (!wja.g(str)) {
+                        wja.r();
+                        if (wja.s > 0) {
                             d();
                         }
                         editTextBoldCursor.setText("");
@@ -1505,8 +1505,8 @@ public class o38 extends FrameLayout implements jr7 {
                             linkedList.clear();
                             LinkedList linkedList2 = this.W;
                             linkedList2.clear();
-                            tua tuaVar = this.U;
-                            if (tuaVar != null && tuaVar.f) {
+                            uua uuaVar = this.U;
+                            if (uuaVar != null && uuaVar.f) {
                                 linkedList.offer(new sk7(tk7Var, (byte) 1));
                                 linkedList2.offer(Boolean.FALSE);
                                 return;
@@ -1522,25 +1522,25 @@ public class o38 extends FrameLayout implements jr7 {
             }
             this.Q = true;
             k();
-            vja.u = 0;
+            wja.u = 0;
             editTextBoldCursor.clearFocus();
             gl.u1(editTextBoldCursor);
-            if (ere.d() && ere.a()) {
+            if (fre.d() && fre.a()) {
                 try {
-                    ere.c().deleteEntry("tmessages_passcode");
+                    fre.c().deleteEntry("tmessages_passcode");
                 } catch (KeyStoreException e) {
-                    ae4.g(e, true);
+                    zd4.g(e, true);
                 }
-                ere.c = null;
-                ere.b(false);
+                fre.c = null;
+                fre.b(false);
             }
-            vja.w = false;
-            vja.x();
-            nr7.e().k(nr7.n0, new Object[0]);
+            wja.w = false;
+            wja.x();
+            or7.e().k(or7.n0, new Object[0]);
             setOnTouchListener(null);
             m38 m38Var = this.P;
             if (m38Var != null) {
-                m38Var.b(this);
+                m38Var.j(this);
             }
             AnimatorSet animatorSet = this.R;
             if (animatorSet != null) {
@@ -1552,11 +1552,11 @@ public class o38 extends FrameLayout implements jr7 {
                 animatorSet2.cancel();
                 this.S = null;
             }
-            u69 u69Var = this.N;
-            u69Var.getAnimatedDrawable().K(71);
-            u69Var.getAnimatedDrawable().I(37, false, false);
-            u69Var.d();
-            gl.d3(new b38(this, (byte) 1));
+            w69 w69Var = this.N;
+            w69Var.getAnimatedDrawable().K(71);
+            w69Var.getAnimatedDrawable().I(37, false, false);
+            w69Var.d();
+            gl.d3(new c38(this, (byte) 1));
         }
     }
 
@@ -1575,8 +1575,8 @@ public class o38 extends FrameLayout implements jr7 {
         }
         ValueAnimator ofFloat = ValueAnimator.ofFloat(alpha, f);
         this.h0 = ofFloat;
-        ofFloat.addUpdateListener(new c38(this, (byte) 1));
-        this.h0.addListener(new fh4((byte) 19, this, z));
+        ofFloat.addUpdateListener(new d38(this, (byte) 1));
+        this.h0.addListener(new eh4((byte) 19, this, z));
         this.h0.setInterpolator(q53.h);
         this.h0.setDuration(320L);
         this.h0.start();
@@ -1585,10 +1585,10 @@ public class o38 extends FrameLayout implements jr7 {
     @Override
     public final void onAttachedToWindow() {
         super.onAttachedToWindow();
-        nr7.e().b(this, nr7.Q1);
-        nr7.e().b(this, nr7.o0);
+        or7.e().b(this, or7.Q1);
+        or7.e().b(this, or7.o0);
         if (this.f0 == null && (getParent() instanceof View)) {
-            this.f0 = new t06((View) getParent(), false, new vl7(this, (byte) 9));
+            this.f0 = new s06((View) getParent(), false, new vl7(this, (byte) 9));
         }
     }
 
@@ -1611,8 +1611,8 @@ public class o38 extends FrameLayout implements jr7 {
             this.T.cancel();
             this.T = null;
         }
-        nr7.e().n(this, nr7.Q1);
-        nr7.e().n(this, nr7.o0);
+        or7.e().n(this, or7.Q1);
+        or7.e().n(this, or7.o0);
     }
 
     @Override
@@ -1623,7 +1623,7 @@ public class o38 extends FrameLayout implements jr7 {
         Rect rect = this.O;
         getWindowVisibleDisplayFrame(rect);
         this.H = height - (rect.bottom - rect.top);
-        if (vja.q == 1 && (gl.P1() || getContext().getResources().getConfiguration().orientation != 2)) {
+        if (wja.q == 1 && (gl.P1() || getContext().getResources().getConfiguration().orientation != 2)) {
             FrameLayout frameLayout = this.h;
             if (frameLayout.getTag() != null) {
                 i5 = ((Integer) frameLayout.getTag()).intValue();
@@ -1639,16 +1639,16 @@ public class o38 extends FrameLayout implements jr7 {
         int[] iArr = this.i0;
         textView.getLocationInWindow(iArr);
         boolean P1 = gl.P1();
-        u69 u69Var = this.N;
+        w69 w69Var = this.N;
         if (!P1 && getContext().getResources().getConfiguration().orientation == 2) {
             int M = iArr[1] - gl.M(100.0f);
             this.M = M;
-            u69Var.setTranslationY(M);
+            w69Var.setTranslationY(M);
             return;
         }
         int M2 = iArr[1] - gl.M(100.0f);
         this.M = M2;
-        u69Var.setTranslationY(M2);
+        w69Var.setTranslationY(M2);
     }
 
     @Override
@@ -1675,7 +1675,7 @@ public class o38 extends FrameLayout implements jr7 {
         }
         View view = this.G;
         if (view != null) {
-            if (vja.q == 1) {
+            if (wja.q == 1) {
                 i7 = 0;
             } else {
                 i7 = 8;
@@ -1685,26 +1685,26 @@ public class o38 extends FrameLayout implements jr7 {
         b6 b6Var = this.e;
         FrameLayout frameLayout = this.d;
         FrameLayout frameLayout2 = this.h;
-        u69 u69Var = this.N;
+        w69 w69Var = this.N;
         if (z) {
-            if (vja.q == 0) {
+            if (wja.q == 0) {
                 f3 = 29.0f;
                 f4 = size / 2.0f;
             } else {
                 f3 = 29.0f;
                 f4 = size;
             }
-            u69Var.setTranslationX((f4 / 2.0f) - gl.M(f3));
+            w69Var.setTranslationX((f4 / 2.0f) - gl.M(f3));
             FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) frameLayout2.getLayoutParams();
-            if (vja.q == 0) {
+            if (wja.q == 0) {
                 i5 = size / 2;
             } else {
                 i5 = size;
             }
             layoutParams.width = i5;
             layoutParams.height = gl.M(180.0f);
-            int D = yo8.D(140.0f, i8, 2);
-            if (vja.q == 0) {
+            int D = zo8.D(140.0f, i8, 2);
+            if (wja.q == 0) {
                 i6 = gl.M(40.0f);
             } else {
                 i6 = 0;
@@ -1725,18 +1725,18 @@ public class o38 extends FrameLayout implements jr7 {
             b6Var.setLayoutParams(layoutParams3);
             f = 82.0f;
         } else {
-            u69Var.setTranslationX((size / 2.0f) - gl.M(29.0f));
+            w69Var.setTranslationX((size / 2.0f) - gl.M(29.0f));
             int i10 = gl.m;
             if (gl.P1()) {
                 if (size > gl.M(498.0f)) {
-                    i3 = yo8.D(498.0f, size, 2);
+                    i3 = zo8.D(498.0f, size, 2);
                     size = gl.M(498.0f);
                 } else {
                     i3 = 0;
                 }
                 f = 82.0f;
                 if (i8 > gl.M(528.0f)) {
-                    i10 = yo8.D(528.0f, i8, 2);
+                    i10 = zo8.D(528.0f, i8, 2);
                     i8 = gl.M(528.0f);
                 }
             } else {
@@ -1745,7 +1745,7 @@ public class o38 extends FrameLayout implements jr7 {
             }
             FrameLayout.LayoutParams layoutParams4 = (FrameLayout.LayoutParams) frameLayout2.getLayoutParams();
             int i11 = i8 / 3;
-            if (vja.q == 0) {
+            if (wja.q == 0) {
                 i4 = gl.M(40.0f);
             } else {
                 i4 = 0;
@@ -1808,9 +1808,9 @@ public class o38 extends FrameLayout implements jr7 {
         this.P = m38Var;
     }
 
-    public void h(float f) {
+    public void j() {
     }
 
-    public void j() {
+    public void h(float f) {
     }
 }

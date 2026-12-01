@@ -1,13 +1,17 @@
 package defpackage;
-public abstract class y8f {
-    public abstract void a();
+public final class y8f implements hv7 {
+    public static final y8f a = new Object();
 
-    public abstract void c(boolean z);
+    static {
+        psb.z(psb.q(rsd.class, psb.u(psb.q(rsd.class, new lqd(1)), 2)));
+    }
 
-    public abstract void d();
-
-    public abstract void e();
-
-    public void b() {
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            iv7 iv7Var = (iv7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

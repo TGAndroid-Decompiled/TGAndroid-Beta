@@ -1,19 +1,10 @@
 package defpackage;
 
-import java.io.FileDescriptor;
-import java.io.PrintWriter;
+import android.os.Bundle;
 public interface icd {
-    void a();
+    void C0(int i);
 
-    boolean b(eed eedVar);
+    void j1(Bundle bundle);
 
-    ug0 c(ug0 ug0Var);
-
-    void d();
-
-    void e(String str, FileDescriptor fileDescriptor, PrintWriter printWriter, String[] strArr);
-
-    void f();
-
-    boolean g();
+    void v(zt2 zt2Var);
 }

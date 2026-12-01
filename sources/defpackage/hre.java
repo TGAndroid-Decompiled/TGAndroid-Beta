@@ -1,47 +1,17 @@
 package defpackage;
-public final class hre extends ate {
-    public final int e;
-    public final int f;
+public final class hre implements hv7 {
+    public static final hre a = new Object();
 
-    public hre(byte[] bArr, int i, int i2) {
-        super(bArr);
-        ate.l(i, i + i2, bArr.length);
-        this.e = i;
-        this.f = i2;
+    static {
+        psb.z(psb.q(rsd.class, psb.u(psb.q(rsd.class, psb.u(psb.q(rsd.class, psb.u(psb.q(rsd.class, psb.u(psb.q(rsd.class, psb.u(psb.q(rsd.class, psb.u(psb.q(rsd.class, psb.u(psb.q(rsd.class, psb.u(psb.q(rsd.class, new lqd(1)), 2)), 3)), 4)), 5)), 6)), 7)), 8)), 9)));
     }
 
     @Override
-    public final byte h(int i) {
-        int i2 = this.f;
-        if (((i2 - (i + 1)) | i) < 0) {
-            if (i < 0) {
-                StringBuilder sb = new StringBuilder(22);
-                sb.append("Index < 0: ");
-                sb.append(i);
-                throw new ArrayIndexOutOfBoundsException(sb.toString());
-            }
-            StringBuilder sb2 = new StringBuilder(40);
-            sb2.append("Index > length: ");
-            sb2.append(i);
-            sb2.append(", ");
-            sb2.append(i2);
-            throw new ArrayIndexOutOfBoundsException(sb2.toString());
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            iv7 iv7Var = (iv7) obj2;
+            throw null;
         }
-        return this.b[this.e + i];
-    }
-
-    @Override
-    public final int i() {
-        return this.f;
-    }
-
-    @Override
-    public final byte k(int i) {
-        return this.b[this.e + i];
-    }
-
-    @Override
-    public final int m() {
-        return this.e;
+        throw new ClassCastException();
     }
 }

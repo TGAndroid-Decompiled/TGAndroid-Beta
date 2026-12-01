@@ -1,84 +1,157 @@
 package defpackage;
 
 import android.content.Context;
-import android.widget.FrameLayout;
-import androidx.core.widget.NestedScrollView;
-public final class ih8 extends zrb {
-    public boolean a;
-    public float b;
-    public NestedScrollView c;
-    public FrameLayout d;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.drawable.Drawable;
+import android.text.Layout;
+import android.text.Spanned;
+import android.text.style.ClickableSpan;
+import java.util.ArrayList;
+public final class ih8 extends sua {
+    public final prb V;
+    public ArrayList W;
+    public boolean a0;
+    public Layout b0;
+    public cm c0;
+    public boolean d0;
+    public ae6 e0;
+    public Layout f0;
+    private Path g0;
 
-    public ih8(Context context) {
+    public ih8(Context context, gh8 gh8Var, prb prbVar, final ohc ohcVar, final qhc qhcVar) {
         super(context);
-        this.a = false;
-        this.b = 1.0f;
-    }
+        setClearLinkOnLongPress(false);
+        setDisablePaddingsOffsetY(false);
+        this.G = new s96(this) {
+            public final ih8 b;
 
-    public final void b(int i, boolean z) {
-        super.setVisibility(i);
-        if (this.a && z) {
-            this.c.setVisibility(i);
-        }
+            {
+                this.b = this;
+            }
+
+            @Override
+            public final void a(ClickableSpan clickableSpan) {
+                byte b = r3;
+                Object obj = ohcVar;
+                ih8 ih8Var = this.b;
+                switch (b) {
+                    case 0:
+                        ((ohc) obj).a(clickableSpan, ih8Var);
+                        return;
+                    default:
+                        ((qhc) obj).a(clickableSpan, ih8Var, new f58(ih8Var, (byte) 23));
+                        return;
+                }
+            }
+        };
+        this.H = new s96(this) {
+            public final ih8 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override
+            public final void a(ClickableSpan clickableSpan) {
+                byte b = r3;
+                Object obj = qhcVar;
+                ih8 ih8Var = this.b;
+                switch (b) {
+                    case 0:
+                        ((ohc) obj).a(clickableSpan, ih8Var);
+                        return;
+                    default:
+                        ((qhc) obj).a(clickableSpan, ih8Var, new f58(ih8Var, (byte) 23));
+                        return;
+                }
+            }
+        };
+        this.V = prbVar;
+        j8f.a(this, 16.0f, 8.0f, 16.0f, 8.0f);
+        setLinkTextColor(-8796932);
+        setTextColor(-1);
+        setHighlightColor(872415231);
+        setGravity(vxe.y() | 16);
+        setTextSize(1, 16.0f);
+        setOnClickListener(new yu7(gh8Var, (byte) 15));
     }
 
     @Override
-    public float getAlpha() {
-        if (this.a) {
-            return this.b;
-        }
-        return super.getAlpha();
-    }
-
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        if (this.d != null && getParent() == this.d) {
-            this.a = true;
-            this.c.setVisibility(getVisibility());
-            this.c.setAlpha(this.b);
-            super.setAlpha(1.0f);
-        }
+    public final void dispatchDraw(android.graphics.Canvas r21) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ih8.dispatchDraw(android.graphics.Canvas):void");
     }
 
     @Override
     public final void onDetachedFromWindow() {
         super.onDetachedFromWindow();
-        if (this.a) {
-            this.a = false;
-            this.c.setVisibility(8);
-            super.setAlpha(this.b);
+        gm.release(this, this.c0);
+        this.W = j69.g(null, this.W);
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        prb prbVar = this.V;
+        if (prbVar != null && prbVar.w()) {
+            canvas.save();
+            canvas.translate(getPaddingLeft(), getPaddingTop());
+            if (getStaticTextLayout() != null && prbVar.p0 == this) {
+                prbVar.V(canvas);
+            }
+            canvas.restore();
+        }
+        super.onDraw(canvas);
+        if (this.b0 != getLayout()) {
+            boolean z = true;
+            int i = 0;
+            this.c0 = gm.update(0, this, this.c0, getLayout());
+            this.W = j69.g(getLayout(), this.W);
+            if (getLayout() == null || !(getLayout().getText() instanceof Spanned) || ((i69[]) ((Spanned) getLayout().getText()).getSpans(0, getLayout().getText().length(), i69.class)).length <= 0) {
+                z = false;
+            }
+            this.a0 = z;
+            if (z) {
+                i = 32;
+            }
+            j8f.a(this, 16.0f, 8.0f, i + 16, 8.0f);
+            this.b0 = getLayout();
         }
     }
 
     @Override
-    public void setAlpha(float f) {
-        this.b = f;
-        if (this.a) {
-            this.c.setAlpha(f);
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        super.onTextChanged(charSequence, i, i2, i3);
+        this.c0 = gm.update(0, this, this.c0, getLayout());
+        this.W = j69.g(getLayout(), this.W);
+    }
+
+    public void setLoading(boolean z) {
+        if (this.d0 == z) {
+            return;
+        }
+        this.d0 = z;
+        invalidate();
+    }
+
+    @Override
+    public void setPressed(boolean z) {
+        boolean z2;
+        if (z != isPressed()) {
+            z2 = true;
         } else {
-            super.setAlpha(f);
+            z2 = false;
         }
-    }
-
-    public void setContainer(FrameLayout frameLayout) {
-        this.d = frameLayout;
-    }
-
-    public void setScrollView(NestedScrollView nestedScrollView) {
-        this.c = nestedScrollView;
-    }
-
-    @Override
-    public void setTranslationY(float f) {
-        super.setTranslationY(f);
-        if (this.a) {
-            this.c.invalidate();
+        super.setPressed(z);
+        if (z2) {
+            invalidate();
         }
     }
 
     @Override
-    public void setVisibility(int i) {
-        b(i, true);
+    public final boolean verifyDrawable(Drawable drawable) {
+        if (drawable != this.e0 && !super.verifyDrawable(drawable)) {
+            return false;
+        }
+        return true;
     }
 }

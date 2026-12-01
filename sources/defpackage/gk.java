@@ -21,9 +21,9 @@ public final class gk implements Runnable {
         switch (b) {
             case 0:
                 try {
-                    int i = bgc.t0;
+                    int i = dgc.t0;
                     a.v();
-                    if (!gl.o2(false) && !vja.B) {
+                    if (!gl.o2(false) && !wja.B) {
                         String stringExtra = intent.getStringExtra("android.intent.extra.TEXT");
                         if (!TextUtils.isEmpty(stringExtra)) {
                             String stringExtra2 = intent.getStringExtra("com.google.android.voicesearch.extra.RECIPIENT_CONTACT_URI");
@@ -37,7 +37,7 @@ public final class gk implements Runnable {
                                 if (stringExtra2 != null) {
                                     Utilities.h.c(new uv2(stringExtra2, (byte) 0));
                                 }
-                                nca.B(i).q0(lca.b(stringExtra, X1.id, null, null, null, true, null, null, null, true, 0, 0, null, false));
+                                oca.B(i).q0(mca.b(stringExtra, X1.id, null, null, null, true, null, null, null, true, 0, 0, null, false));
                                 return;
                             }
                             return;
@@ -46,7 +46,7 @@ public final class gk implements Runnable {
                     }
                     return;
                 } catch (Exception e) {
-                    ae4.g(e, true);
+                    zd4.g(e, true);
                     return;
                 }
             case 1:

@@ -56,16 +56,16 @@ public final class us2 implements RequestDelegate {
                         N0.available_reactions = tL_messages_setChatAvailableReactions.available_reactions;
                         fg7Var.getMessagesStorage().P1(N0, false);
                     }
-                    gl.d3(new gt6(fg7Var, m92Var, j, (byte) 5));
+                    gl.d3(new ft6(fg7Var, m92Var, j, (byte) 5));
                     return;
                 }
                 gl.d3(new dc7(n92Var, tL_error, (byte) 8));
                 return;
             case 2:
-                gl.d3(new xs6(tL_error, (ov1) obj4, tLObject, (TLRPC.FileLocation[]) obj3, (String) obj2, (TLRPC.FileLocation[]) obj, this.b));
+                gl.d3(new ws6(tL_error, (ov1) obj4, tLObject, (TLRPC.FileLocation[]) obj3, (String) obj2, (TLRPC.FileLocation[]) obj, this.b));
                 return;
             default:
-                gl.d3(new bn1((sbb) obj4, tLObject, this.b, (View) obj3, (qbb) obj2, (fg7) obj, (byte) 6));
+                gl.d3(new bn1((ubb) obj4, tLObject, this.b, (View) obj3, (sbb) obj2, (fg7) obj, (byte) 6));
                 return;
         }
     }

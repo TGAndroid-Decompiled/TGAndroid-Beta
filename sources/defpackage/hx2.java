@@ -4,7 +4,7 @@ import android.graphics.Canvas;
 import android.graphics.RectF;
 import android.view.View;
 import java.util.ArrayList;
-public final class hx2 implements uv7, x89 {
+public final class hx2 implements vv7, z89 {
     public final vx2 a;
 
     public hx2(vx2 vx2Var) {
@@ -12,20 +12,20 @@ public final class hx2 implements uv7, x89 {
     }
 
     @Override
-    public final void j(View view, m99 m99Var, boolean z, boolean z2) {
-        if (m99Var != null) {
+    public final void j(View view, o99 o99Var, boolean z, boolean z2) {
+        if (o99Var != null) {
             vx2 vx2Var = this.a;
             k63 reactionsWindow = vx2Var.P.getReactionsWindow();
-            boolean contains = vx2Var.o.contains(m99Var.f);
+            boolean contains = vx2Var.o.contains(o99Var.f);
             ArrayList arrayList = vx2Var.o;
             if (contains) {
                 if (arrayList.size() > 1) {
-                    vx2Var.o.remove(m99Var.f);
+                    vx2Var.o.remove(o99Var.f);
                 } else {
                     return;
                 }
             } else {
-                arrayList.add(m99Var.f);
+                arrayList.add(o99Var.f);
                 if (vx2Var.o.size() > 7) {
                     vx2Var.o.remove(0);
                 }
@@ -54,9 +54,9 @@ public final class hx2 implements uv7, x89 {
     }
 
     @Override
-    public final e8d q0(View view, e8d e8dVar) {
-        this.a.q = gl.I0(e8dVar, false);
-        return e8dVar;
+    public final f8d q0(View view, f8d f8dVar) {
+        this.a.q = gl.I0(f8dVar, false);
+        return f8dVar;
     }
 
     @Override

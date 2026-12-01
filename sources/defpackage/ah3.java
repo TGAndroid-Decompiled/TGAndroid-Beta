@@ -21,7 +21,7 @@ public abstract class ah3 {
         zn2 zn2Var = (zn2) sparseArray.get(i);
         if (zn2Var == null) {
             zn2Var = new zn2(i, 0);
-            zn2Var.a(ctb.Zl);
+            zn2Var.a(etb.Zl);
             sparseArray.put(i, zn2Var);
         }
         spannableStringBuilder.setSpan(zn2Var, 0, 1, 33);

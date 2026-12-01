@@ -1,24 +1,16 @@
 package defpackage;
+public final class llb {
+    public int a;
+    public float b;
+    public float c;
 
-import org.telegram.messenger.a;
-public final class llb implements ku7, mu7 {
-    public final nlb a;
-
-    @Override
-    public final String c(int i) {
-        return this.a.n[i];
+    public llb(float f, float f2, int i) {
+        this.a = i;
+        this.b = f;
+        this.c = f2;
     }
 
-    @Override
-    public final void e(ou7 ou7Var, int i) {
-        nlb nlbVar = this.a;
-        nlbVar.b();
-        vja.n1 = i;
-        a.b.getSharedPreferences("mainconfig", 0).edit().putInt("ChatSwipeAction", vja.n1).apply();
-        nlbVar.invalidate();
-        try {
-            ou7Var.performHapticFeedback(3, 2);
-        } catch (Exception unused) {
-        }
+    public final Object clone() {
+        return new llb(this.b, this.c, this.a);
     }
 }

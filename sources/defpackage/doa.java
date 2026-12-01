@@ -1,20 +1,35 @@
 package defpackage;
 
 import android.content.Context;
-public final class doa {
-    public final int a;
-    public final int b;
-    public final coa c;
-    public final boa d;
-    public final eoa e;
+public final class doa extends coa {
+    public final eoa H;
 
     public doa(eoa eoaVar, Context context, int i) {
-        this.e = eoaVar;
-        this.b = i;
-        int i2 = eoaVar.o2;
-        eoaVar.o2 = i2 + 1;
-        this.a = (i2 & 65535) | 65536;
-        this.c = new coa(this, context, i);
-        this.d = new boa(eoaVar, context, i, false);
+        super(eoaVar.e, context, i, false);
+        this.H = eoaVar;
+    }
+
+    @Override
+    public final void f() {
+        boolean z;
+        super.f();
+        eoa eoaVar = this.H;
+        foa foaVar = eoaVar.e;
+        int i = eoaVar.a;
+        int[] iArr = foa.t2;
+        zma P = foaVar.P(i);
+        if (P != null && P.n.getVisibility() == 0) {
+            eoaVar.d.f();
+        }
+        if (P != null) {
+            vla vlaVar = P.w;
+            xab xabVar = this.s;
+            if (xabVar != null && (xabVar.k() || (foaVar.d0() && this.s.g() > 0))) {
+                z = true;
+            } else {
+                z = false;
+            }
+            vlaVar.e(z, true);
+        }
     }
 }

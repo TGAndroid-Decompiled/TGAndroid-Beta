@@ -6,7 +6,7 @@ import org.telegram.messenger.support.LongSparseIntArray;
 import org.telegram.ui.NotificationsSettingsActivity;
 public final class ya7 implements Runnable {
     public final byte a;
-    public final jr7 b;
+    public final kr7 b;
     public final Cloneable c;
     public final Cloneable d;
     public final Cloneable e;
@@ -36,17 +36,17 @@ public final class ya7 implements Runnable {
         throw new UnsupportedOperationException("Method not decompiled: defpackage.ya7.run():void");
     }
 
-    public ya7(fg7 fg7Var, LongSparseIntArray longSparseIntArray, LongSparseIntArray longSparseIntArray2, SparseIntArray sparseIntArray, gl6 gl6Var, gl6 gl6Var2, gl6 gl6Var3, gl6 gl6Var4, gl6 gl6Var5, LongSparseIntArray longSparseIntArray3, byte b) {
+    public ya7(fg7 fg7Var, LongSparseIntArray longSparseIntArray, LongSparseIntArray longSparseIntArray2, SparseIntArray sparseIntArray, fl6 fl6Var, fl6 fl6Var2, fl6 fl6Var3, fl6 fl6Var4, fl6 fl6Var5, LongSparseIntArray longSparseIntArray3, byte b) {
         this.a = b;
         this.b = fg7Var;
         this.c = longSparseIntArray;
         this.d = longSparseIntArray2;
         this.e = sparseIntArray;
-        this.f = gl6Var;
-        this.h = gl6Var2;
-        this.n = gl6Var3;
-        this.r = gl6Var4;
-        this.s = gl6Var5;
+        this.f = fl6Var;
+        this.h = fl6Var2;
+        this.n = fl6Var3;
+        this.r = fl6Var4;
+        this.s = fl6Var5;
         this.w = longSparseIntArray3;
     }
 }

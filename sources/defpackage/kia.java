@@ -1,47 +1,34 @@
 package defpackage;
+public final class kia extends xo {
+    public final byte c;
+    public final jja d;
 
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-public final class kia extends oc9 {
-    public final byte a;
-    public final ija b;
-
-    public kia(ija ijaVar, byte b) {
-        this.a = b;
-        this.b = ijaVar;
+    public kia(jja jjaVar, byte b) {
+        this.c = b;
+        this.d = jjaVar;
     }
 
     @Override
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        l21 l21Var;
-        byte b = this.a;
-        ija ijaVar = this.b;
+    public final int i(int i) {
+        byte b = this.c;
+        jja jjaVar = this.d;
         switch (b) {
             case 0:
-                if (i2 != 0) {
-                    ijaVar.P0();
-                    ijaVar.h2 = ijaVar.g2;
+                if (i != 0) {
+                    return 1;
                 }
-                h31 h31Var = h31.x;
-                if (h31Var != null && (l21Var = h31Var.e) != null && (l21Var.getParent() instanceof View) && ((View) h31.x.e.getParent()).getParent() == ijaVar.s1) {
-                    h31.e();
-                    return;
-                }
-                return;
+                return jjaVar.y1.J;
             case 1:
-                if (i2 != 0) {
-                    ijaVar.P0();
-                    ijaVar.h2 = ijaVar.g2;
-                    return;
+                gja gjaVar = jjaVar.D1;
+                if (i != gjaVar.x && i != gjaVar.y && i != gjaVar.E && i != gjaVar.G && gjaVar.d(i) != 0) {
+                    return 1;
                 }
-                return;
+                return 4;
             default:
-                if (i2 != 0) {
-                    ijaVar.P0();
-                    ijaVar.h2 = ijaVar.g2;
-                    return;
+                if (i != 0) {
+                    return 1;
                 }
-                return;
+                return jjaVar.z1.J;
         }
     }
 }

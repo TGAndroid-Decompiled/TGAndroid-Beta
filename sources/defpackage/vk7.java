@@ -49,7 +49,7 @@ public final class vk7 {
                 return paint;
             }
         } else {
-            float a = aze.a((i * (-i2)) / 25500.0f, 0.0f, 1.0f);
+            float a = bze.a((i * (-i2)) / 25500.0f, 0.0f, 1.0f);
             if (b2 || this.i != a || this.h != 2) {
                 this.h = (byte) 2;
                 this.i = a;

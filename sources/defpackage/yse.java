@@ -1,17 +1,15 @@
 package defpackage;
-public final class yse implements gv7 {
-    public static final yse a = new Object();
+public abstract class yse {
+    public final byte a = 1;
 
-    static {
-        nsb.z(nsb.r(uud.class, nsb.v(nsb.r(uud.class, new mtd(1)), 2)));
-    }
+    public abstract Object d();
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            hv7 hv7Var = (hv7) obj2;
-            throw null;
+    public final String toString() {
+        switch (this.a) {
+            case 1:
+                return d().toString();
+            default:
+                return super.toString();
         }
-        throw new ClassCastException();
     }
 }

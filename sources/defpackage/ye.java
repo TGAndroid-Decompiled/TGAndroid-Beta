@@ -27,7 +27,7 @@ public final class ye implements ed {
                     eVar.getParentActivity().startActivityForResult(intent, 500);
                     return;
                 } catch (Exception e) {
-                    ae4.g(e, true);
+                    zd4.g(e, true);
                     return;
                 }
             default:
@@ -35,7 +35,7 @@ public final class ye implements ed {
                     eVar.getParentActivity().startActivityForResult(new Intent("android.intent.action.VIEW", Uri.parse("market://details?id=" + str)), 500);
                     return;
                 } catch (Exception e2) {
-                    ae4.g(e2, true);
+                    zd4.g(e2, true);
                     return;
                 }
         }

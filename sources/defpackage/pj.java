@@ -4,13 +4,13 @@ import java.nio.charset.Charset;
 import java.nio.charset.StandardCharsets;
 import java.util.Arrays;
 import java.util.List;
-public final class pj implements l94 {
+public final class pj implements k94 {
     public static final int[] s = {13, 14, 16, 18, 20, 21, 27, 32, 6, 7, 6, 6, 1, 1, 1, 1};
     public static final int[] t = {18, 24, 33, 37, 41, 47, 51, 59, 61, 6, 1, 1, 1, 1, 1, 1};
     public static final byte[] u;
     public static final byte[] v;
     public final int b;
-    public final wp3 c;
+    public final vp3 c;
     public boolean d;
     public long e;
     public int f;
@@ -18,10 +18,10 @@ public final class pj implements l94 {
     public long h;
     public int j;
     public long k;
-    public n94 l;
-    public a7c m;
-    public a7c n;
-    public t3a o;
+    public m94 l;
+    public c7c m;
+    public c7c n;
+    public u3a o;
     public boolean p;
     public long q;
     public boolean r;
@@ -29,7 +29,7 @@ public final class pj implements l94 {
     public int i = -1;
 
     static {
-        String str = jhc.a;
+        String str = mhc.a;
         Charset charset = StandardCharsets.UTF_8;
         u = "#!AMR\n".getBytes(charset);
         v = "#!AMR-WB\n".getBytes(charset);
@@ -37,19 +37,19 @@ public final class pj implements l94 {
 
     public pj(int i) {
         this.b = i;
-        wp3 wp3Var = new wp3();
-        this.c = wp3Var;
-        this.n = wp3Var;
+        vp3 vp3Var = new vp3();
+        this.c = vp3Var;
+        this.n = vp3Var;
     }
 
     @Override
-    public final int b(defpackage.m94 r28, defpackage.h21 r29) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.pj.b(m94, h21):int");
+    public final int b(defpackage.l94 r28, defpackage.h21 r29) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.pj.b(l94, h21):int");
     }
 
     @Override
-    public final boolean c(m94 m94Var) {
-        return h((ic3) m94Var);
+    public final boolean c(l94 l94Var) {
+        return h((ic3) l94Var);
     }
 
     @Override
@@ -59,14 +59,14 @@ public final class pj implements l94 {
         this.f = 0;
         this.g = 0;
         this.q = j2;
-        t3a t3aVar = this.o;
-        if (t3aVar instanceof ls5) {
-            ls5 ls5Var = (ls5) t3aVar;
-            dd ddVar = ls5Var.b;
+        u3a u3aVar = this.o;
+        if (u3aVar instanceof ks5) {
+            ks5 ks5Var = (ks5) u3aVar;
+            dd ddVar = ks5Var.b;
             if (ddVar.b == 0) {
                 h0 = -9223372036854775807L;
             } else {
-                h0 = ddVar.h0(jhc.c(ls5Var.a, j));
+                h0 = ddVar.h0(mhc.c(ks5Var.a, j));
             }
             this.k = h0;
             if (Math.abs(this.q - h0) < 20000) {
@@ -74,8 +74,8 @@ public final class pj implements l94 {
             }
             this.p = true;
             this.n = this.c;
-        } else if (j != 0 && (t3aVar instanceof mu2)) {
-            mu2 mu2Var = (mu2) t3aVar;
+        } else if (j != 0 && (u3aVar instanceof mu2)) {
+            mu2 mu2Var = (mu2) u3aVar;
             this.k = ((Math.max(0L, j - mu2Var.b) << 3) * 1000000) / mu2Var.e;
         } else {
             this.k = 0L;
@@ -84,17 +84,17 @@ public final class pj implements l94 {
 
     @Override
     public final List e() {
-        nr5 nr5Var = pr5.b;
-        return ce9.e;
+        mr5 mr5Var = or5.b;
+        return de9.e;
     }
 
     @Override
-    public final void f(n94 n94Var) {
-        this.l = n94Var;
-        a7c c0 = n94Var.c0(0, 1);
+    public final void f(m94 m94Var) {
+        this.l = m94Var;
+        c7c c0 = m94Var.c0(0, 1);
         this.m = c0;
         this.n = c0;
-        n94Var.B();
+        m94Var.B();
     }
 
     public final int g(ic3 ic3Var) {
@@ -121,9 +121,9 @@ public final class pj implements l94 {
             sb.append(str);
             sb.append(" frame type ");
             sb.append(i);
-            throw p28.a(sb.toString(), null);
+            throw q28.a(sb.toString(), null);
         }
-        throw p28.a("Invalid padding bits for frame header " + ((int) b), null);
+        throw q28.a("Invalid padding bits for frame header " + ((int) b), null);
     }
 
     public final boolean h(ic3 ic3Var) {
@@ -149,7 +149,7 @@ public final class pj implements l94 {
     }
 
     @Override
-    public final l94 a() {
+    public final k94 a() {
         return this;
     }
 

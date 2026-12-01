@@ -1,44 +1,44 @@
 package defpackage;
-
-import java.nio.ByteBuffer;
-import java.nio.charset.Charset;
-public abstract class pye {
-    public static final Charset a = Charset.forName("UTF-8");
-    public static final byte[] b;
+public final class pye extends mce {
+    private static final pye zzb;
+    private int zzd;
+    private kde zze = yke.e;
+    private String zzf = "";
+    private boolean zzg;
 
     static {
-        Charset.forName("ISO-8859-1");
-        byte[] bArr = new byte[0];
-        b = bArr;
-        ByteBuffer.wrap(bArr);
-        int length = bArr.length;
-        try {
-            if (length >= 0) {
-                if (length <= Integer.MAX_VALUE) {
-                    return;
+        pye pyeVar = new pye();
+        zzb = pyeVar;
+        mce.k(pye.class, pyeVar);
+    }
+
+    public static void n(pye pyeVar, boolean z) {
+        pyeVar.zzd |= 2;
+        pyeVar.zzg = z;
+    }
+
+    public static pye o() {
+        return zzb;
+    }
+
+    @Override
+    public final Object d(int i) {
+        int i2 = i - 1;
+        if (i2 != 0) {
+            if (i2 != 2) {
+                if (i2 != 3) {
+                    if (i2 != 4) {
+                        if (i2 == 5) {
+                            return zzb;
+                        }
+                        throw null;
+                    }
+                    return new oae(zzb);
                 }
-                throw oze.a();
+                return new pye();
             }
-            throw oze.b();
-        } catch (oze e) {
-            throw new IllegalArgumentException(e);
+            return new ele(zzb, "\u0004\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0001\u0000\u0001\u001b\u0002ဈ\u0000\u0003ဇ\u0001", new Object[]{"zzd", "zze", fye.class, "zzf", "zzg"});
         }
-    }
-
-    public static int a(long j) {
-        return (int) (j ^ (j >>> 32));
-    }
-
-    public static wxe b(Object obj, Object obj2) {
-        wxe wxeVar = (wxe) ((yne) obj);
-        sxe sxeVar = (sxe) wxeVar.d(5);
-        sxeVar.a(wxeVar);
-        yne yneVar = (yne) obj2;
-        if (sxeVar.a.getClass().isInstance(yneVar)) {
-            sxeVar.a((wxe) yneVar);
-            return sxeVar.e();
-        }
-        ue6.j("mergeFrom(MessageLite) can only merge messages of the same type.");
-        return null;
+        return (byte) 1;
     }
 }

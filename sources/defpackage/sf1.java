@@ -15,15 +15,15 @@ public final class sf1 implements Runnable {
         switch (b) {
             case 0:
                 kg1Var.I0 = Integer.MAX_VALUE;
-                kg1Var.h1();
+                kg1Var.i1();
                 kg1Var.J0 = null;
                 return;
             case 1:
-                kg1Var.Z0(false);
+                kg1Var.a1(false);
                 kg1Var.F.f();
                 return;
             default:
-                kg1Var.Y0();
+                kg1Var.Z0();
                 return;
         }
     }

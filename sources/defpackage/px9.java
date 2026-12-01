@@ -1,10 +1,33 @@
 package defpackage;
-public final class px9 {
-    public final kq4 a;
-    public final ws3 b;
 
-    public px9(kq4 kq4Var, ws3 ws3Var) {
-        this.a = kq4Var;
-        this.b = ws3Var;
+import java.nio.ByteBuffer;
+import java.nio.channels.WritableByteChannel;
+public final class px9 extends b2 {
+    public px9() {
+        super("stsd");
+    }
+
+    @Override
+    public final void getBox(WritableByteChannel writableByteChannel) {
+        writableByteChannel.write(d());
+        ByteBuffer allocate = ByteBuffer.allocate(8);
+        zve.f(0, allocate);
+        zve.e(0, allocate);
+        allocate.putInt(this.b.size());
+        writableByteChannel.write((ByteBuffer) allocate.rewind());
+        c(writableByteChannel);
+    }
+
+    @Override
+    public final long getSize() {
+        int i;
+        long b = b();
+        long j = 8 + b;
+        if (b + 16 >= 4294967296L) {
+            i = 16;
+        } else {
+            i = 8;
+        }
+        return j + i;
     }
 }

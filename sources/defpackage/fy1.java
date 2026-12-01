@@ -14,7 +14,7 @@ public final class fy1 extends lp0 {
         Paint paint = new Paint(1);
         this.d = paint;
         this.f = true;
-        this.b = new c59((byte) 3);
+        this.b = new e59((byte) 3);
         eu euVar = new eu((byte) 1, context, this);
         this.c = euVar;
         euVar.setOverScrollMode(2);
@@ -22,7 +22,7 @@ public final class fy1 extends lp0 {
         euVar.setClipToOutline(true);
         euVar.j(new y(this, (byte) 7));
         addView(euVar);
-        paint.setColor(ctb.w0(null, ctb.zj, false));
+        paint.setColor(etb.w0(null, etb.zj, false));
         ul0 ul0Var = this.r;
         if (ul0Var != null) {
             ul0Var.updateColors();
@@ -37,7 +37,7 @@ public final class fy1 extends lp0 {
         super.onLayout(z, i, i2, i3, i4);
         if (!this.s) {
             this.s = true;
-            this.w.u2();
+            this.w.v2();
         }
     }
 }

@@ -24,10 +24,10 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_account;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.RadialProgressView;
-public final class fv2 extends e implements jr7, yq5 {
-    public vpb E;
+public final class fv2 extends e implements kr7, xq5 {
+    public xpb E;
     public dv2 F;
-    public vpb G;
+    public xpb G;
     public of7 H;
     public long I;
     public boolean J;
@@ -37,41 +37,41 @@ public final class fv2 extends e implements jr7, yq5 {
     public String N;
     public String O;
     public ev2 P;
-    public final zq5 Q;
+    public final yq5 Q;
     public TLRPC.FileLocation R;
     public byte S;
     public byte T;
     public TLRPC.Photo U;
     public ne0 V;
     public FrameLayout W;
-    public tec X;
+    public vec X;
     public boolean Y;
     public boolean Z;
-    public nqa a;
-    public a87 a0;
-    public iv3 b;
-    public iv3 c;
-    public iv3 d;
+    public oqa a;
+    public z77 a0;
+    public hv3 b;
+    public hv3 c;
+    public hv3 d;
     public ne0 e;
     public TextView f;
     public TextView h;
     public bc0 n;
-    public final ysb r;
+    public final atb r;
     public RadialProgressView s;
     public m81 w;
     public AnimatorSet x;
-    public vpb y;
+    public xpb y;
 
-    public fv2(Bundle bundle, ysb ysbVar) {
+    public fv2(Bundle bundle, atb atbVar) {
         super(bundle);
         this.Y = false;
         this.Z = true;
-        this.r = ysbVar;
-        this.Q = new zq5(0, true, true);
+        this.r = atbVar;
+        this.Q = new yq5(0, true, true);
     }
 
     @Override
-    public final void H(float f) {
+    public final void I(float f) {
         RadialProgressView radialProgressView = this.s;
         if (radialProgressView == null) {
             return;
@@ -80,7 +80,7 @@ public final class fv2 extends e implements jr7, yq5 {
     }
 
     @Override
-    public final void O(boolean z, boolean z2) {
+    public final void P(boolean z, boolean z2) {
         RadialProgressView radialProgressView = this.s;
         if (radialProgressView == null) {
             return;
@@ -90,21 +90,39 @@ public final class fv2 extends e implements jr7, yq5 {
     }
 
     @Override
-    public final void T() {
+    public final void U() {
         gl.d3(new tu2(this, (byte) 0));
     }
 
     @Override
-    public final void U(final TLRPC.InputFile inputFile, final TLRPC.InputFile inputFile2, final double d, String str, final TLRPC.PhotoSize photoSize, final TLRPC.PhotoSize photoSize2, final boolean z, final TLRPC.VideoSize videoSize) {
+    public final void V(final TLRPC.InputFile inputFile, final TLRPC.InputFile inputFile2, final double d, String str, final TLRPC.PhotoSize photoSize, final TLRPC.PhotoSize photoSize2, final boolean z, final TLRPC.VideoSize videoSize) {
         gl.d3(new Runnable() {
             @Override
             public final void run() {
-                fv2.this.e0(photoSize2, inputFile, inputFile2, photoSize, videoSize, d, z);
+                fv2.this.f0(photoSize2, inputFile, inputFile2, photoSize, videoSize, d, z);
             }
         });
     }
 
-    public final String a0() {
+    @Override
+    public final void addThemeColorKeys(HashSet hashSet) {
+        super.addThemeColorKeys(hashSet);
+        hashSet.add(Integer.valueOf(etb.U7));
+        hashSet.add(Integer.valueOf(etb.T7));
+        hashSet.add(Integer.valueOf(etb.S7));
+        hashSet.add(Integer.valueOf(etb.R7));
+        hashSet.add(Integer.valueOf(etb.Q7));
+        hashSet.add(Integer.valueOf(etb.P7));
+        hashSet.add(Integer.valueOf(etb.O7));
+        hashSet.add(Integer.valueOf(etb.J7));
+        hashSet.add(Integer.valueOf(etb.l6));
+        hashSet.add(Integer.valueOf(etb.k6));
+        hashSet.add(Integer.valueOf(etb.H6));
+        hashSet.add(Integer.valueOf(etb.t8));
+        hashSet.add(Integer.valueOf(etb.A8));
+    }
+
+    public final String b0() {
         TLRPC.User X1 = getMessagesController().X1(Long.valueOf(this.I));
         if (X1 != null && !TextUtils.isEmpty(X1.phone)) {
             return X1.phone;
@@ -112,64 +130,11 @@ public final class fv2 extends e implements jr7, yq5 {
         return this.M;
     }
 
-    @Override
-    public final void addThemeColorKeys(HashSet hashSet) {
-        super.addThemeColorKeys(hashSet);
-        hashSet.add(Integer.valueOf(ctb.U7));
-        hashSet.add(Integer.valueOf(ctb.T7));
-        hashSet.add(Integer.valueOf(ctb.S7));
-        hashSet.add(Integer.valueOf(ctb.R7));
-        hashSet.add(Integer.valueOf(ctb.Q7));
-        hashSet.add(Integer.valueOf(ctb.P7));
-        hashSet.add(Integer.valueOf(ctb.O7));
-        hashSet.add(Integer.valueOf(ctb.J7));
-        hashSet.add(Integer.valueOf(ctb.l6));
-        hashSet.add(Integer.valueOf(ctb.k6));
-        hashSet.add(Integer.valueOf(ctb.H6));
-        hashSet.add(Integer.valueOf(ctb.t8));
-        hashSet.add(Integer.valueOf(ctb.A8));
-    }
-
-    public final void b0(TL_account.TL_birthday tL_birthday) {
+    public final void c0(TL_account.TL_birthday tL_birthday) {
         TLRPC.TL_users_suggestBirthday tL_users_suggestBirthday = new TLRPC.TL_users_suggestBirthday();
         tL_users_suggestBirthday.id = getMessagesController().o1(this.I);
         tL_users_suggestBirthday.birthday = tL_birthday;
         ConnectionsManager.getInstance(this.currentAccount).sendRequest(tL_users_suggestBirthday, new xe(this, (byte) 15));
-    }
-
-    public final void c0(TLRPC.User user) {
-        this.R = null;
-        g0(null, null, null, null, null, 0.0d, 2);
-        TLRPC.User X1 = getMessagesController().X1(Long.valueOf(this.I));
-        X1.photo.personal = false;
-        TLRPC.UserFull Y1 = fg7.s1(this.currentAccount).Y1(this.I);
-        if (Y1 != null) {
-            Y1.personal_photo = null;
-            Y1.flags &= -2097153;
-            getMessagesStorage().l2(Y1, true);
-        }
-        TLRPC.Photo photo = this.U;
-        if (photo != null) {
-            X1.photo.photo_id = photo.id;
-            ArrayList<TLRPC.PhotoSize> arrayList = photo.sizes;
-            TLRPC.PhotoSize x = vd4.x(arrayList, 100, false, null, false);
-            TLRPC.PhotoSize x2 = vd4.x(arrayList, 1000, false, null, false);
-            if (x != null) {
-                X1.photo.photo_small = x.location;
-            }
-            if (x2 != null) {
-                X1.photo.photo_big = x2.location;
-            }
-        } else {
-            X1.photo = null;
-            X1.flags &= -33;
-        }
-        ArrayList arrayList2 = new ArrayList();
-        arrayList2.add(user);
-        getMessagesStorage().n1(arrayList2, null, false, true);
-        j0();
-        getNotificationCenter().k(nr7.c0, new Object[0]);
-        getNotificationCenter().k(2, 2);
     }
 
     @Override
@@ -188,49 +153,49 @@ public final class fv2 extends e implements jr7, yq5 {
         setHasOwnBackground(true);
         this.simpleActionBar.setBackButtonImage(2131231246);
         boolean z = this.J;
-        kqa kqaVar = this.simpleActionBar;
+        lqa lqaVar = this.simpleActionBar;
         if (z) {
-            kqaVar.setTitle(ve6.M0(2131748029, null));
+            lqaVar.setTitle(ue6.M0(2131748029, null));
         } else {
-            kqaVar.setTitle(ve6.M0(2131751239, null));
+            lqaVar.setTitle(ue6.M0(2131751239, null));
         }
         this.simpleActionBar.setActionBarMenuOnItemClick(new bv2(this));
-        kqa kqaVar2 = this.simpleActionBar;
+        lqa lqaVar2 = this.simpleActionBar;
         if (this.J) {
             i = 2131751710;
         } else {
-            i = 2131745666;
+            i = 2131745664;
         }
-        this.a = kqaVar2.C(1, ve6.M0(i, null), null, null);
+        this.a = lqaVar2.C(1, ue6.M0(i, null), null, null);
         FrameLayout frameLayout = new FrameLayout(context);
         FrameLayout frameLayout2 = new FrameLayout(context);
         this.W = frameLayout2;
-        int i8 = ctb.d6;
-        ysb ysbVar = this.r;
-        aub.h(i8, ysbVar, frameLayout2);
+        int i8 = etb.d6;
+        atb atbVar = this.r;
+        cub.h(i8, atbVar, frameLayout2);
         ne0 ne0Var = new ne0(context);
         this.e = ne0Var;
         ne0Var.setRoundRadius(gl.M(32.0f));
         FrameLayout frameLayout3 = this.W;
         ne0 ne0Var2 = this.e;
         int i9 = 3;
-        if (ve6.a0) {
+        if (ue6.a0) {
             i2 = 5;
         } else {
             i2 = 3;
         }
-        frameLayout3.addView(ne0Var2, uxe.d(64, 64.0f, i2 | 48, 16.0f, 13.0f, 16.0f, 13.0f));
+        frameLayout3.addView(ne0Var2, vxe.d(64, 64.0f, i2 | 48, 16.0f, 13.0f, 16.0f, 13.0f));
         Paint paint = new Paint(1);
         paint.setColor(1426063360);
         m81 m81Var = new m81(this, context, paint, (byte) 6);
         this.w = m81Var;
         FrameLayout frameLayout4 = this.W;
-        if (ve6.a0) {
+        if (ue6.a0) {
             i3 = 5;
         } else {
             i3 = 3;
         }
-        frameLayout4.addView(m81Var, uxe.d(64, 64.0f, i3 | 48, 16.0f, 13.0f, 16.0f, 13.0f));
+        frameLayout4.addView(m81Var, vxe.d(64, 64.0f, i3 | 48, 16.0f, 13.0f, 16.0f, 13.0f));
         RadialProgressView radialProgressView = new RadialProgressView(context, null);
         this.s = radialProgressView;
         radialProgressView.setSize(gl.M(30.0f));
@@ -238,16 +203,16 @@ public final class fv2 extends e implements jr7, yq5 {
         this.s.setNoProgress(false);
         FrameLayout frameLayout5 = this.W;
         RadialProgressView radialProgressView2 = this.s;
-        if (ve6.a0) {
+        if (ue6.a0) {
             i4 = 5;
         } else {
             i4 = 3;
         }
-        frameLayout5.addView(radialProgressView2, uxe.d(64, 64.0f, i4 | 48, 16.0f, 13.0f, 16.0f, 13.0f));
-        h0(false, false);
+        frameLayout5.addView(radialProgressView2, vxe.d(64, 64.0f, i4 | 48, 16.0f, 13.0f, 16.0f, 13.0f));
+        i0(false, false);
         TextView textView = new TextView(context);
         this.f = textView;
-        aub.X(textView, ctb.G6, ysbVar);
+        cub.X(textView, etb.G6, atbVar);
         this.f.setTextSize(1, 18.0f);
         this.f.setLines(1);
         this.f.setMaxLines(1);
@@ -256,7 +221,7 @@ public final class fv2 extends e implements jr7, yq5 {
         TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
         textView2.setEllipsize(truncateAt);
         TextView textView3 = this.f;
-        if (ve6.a0) {
+        if (ue6.a0) {
             i5 = 5;
         } else {
             i5 = 3;
@@ -265,7 +230,7 @@ public final class fv2 extends e implements jr7, yq5 {
         this.f.setTypeface(gl.o());
         FrameLayout frameLayout6 = this.W;
         TextView textView4 = this.f;
-        boolean z2 = ve6.a0;
+        boolean z2 = ue6.a0;
         if (z2) {
             i6 = 5;
         } else {
@@ -282,16 +247,16 @@ public final class fv2 extends e implements jr7, yq5 {
         } else {
             f2 = 0.0f;
         }
-        TextView l = yo8.l(frameLayout6, textView4, uxe.d(-2, -2.0f, i10, f, 25.66f, f2, 0.0f), context);
+        TextView l = zo8.l(frameLayout6, textView4, vxe.d(-2, -2.0f, i10, f, 25.66f, f2, 0.0f), context);
         this.h = l;
-        aub.X(l, ctb.A6, ysbVar);
+        cub.X(l, etb.A6, atbVar);
         this.h.setTextSize(1, 14.0f);
         this.h.setLines(1);
         this.h.setMaxLines(1);
         this.h.setSingleLine(true);
         this.h.setEllipsize(truncateAt);
         TextView textView5 = this.h;
-        if (ve6.a0) {
+        if (ue6.a0) {
             i7 = 5;
         } else {
             i7 = 3;
@@ -299,7 +264,7 @@ public final class fv2 extends e implements jr7, yq5 {
         textView5.setGravity(i7);
         FrameLayout frameLayout7 = this.W;
         TextView textView6 = this.h;
-        boolean z3 = ve6.a0;
+        boolean z3 = ue6.a0;
         if (z3) {
             i9 = 5;
         }
@@ -314,11 +279,11 @@ public final class fv2 extends e implements jr7, yq5 {
         } else {
             f4 = 0.0f;
         }
-        frameLayout7.addView(textView6, uxe.d(-2, -2.0f, i11, f3, 49.66f, f4, 0.0f));
-        iv3 iv3Var = new iv3(context, ve6.M0(2131750646, null), false, false, -1, this.r);
-        this.b = iv3Var;
-        iv3Var.d.setImeOptions(5);
-        aub.h(i8, ysbVar, this.b);
+        frameLayout7.addView(textView6, vxe.d(-2, -2.0f, i11, f3, 49.66f, f4, 0.0f));
+        hv3 hv3Var = new hv3(context, ue6.M0(2131750646, null), false, false, -1, this.r);
+        this.b = hv3Var;
+        hv3Var.d.setImeOptions(5);
+        cub.h(i8, atbVar, this.b);
         this.b.setDivider(true);
         this.b.d.setOnEditorActionListener(new TextView.OnEditorActionListener(this) {
             public final fv2 b;
@@ -337,8 +302,8 @@ public final class fv2 extends e implements jr7, yq5 {
                             return false;
                         }
                         fv2Var.c.d.requestFocus();
-                        hv3 hv3Var = fv2Var.c.d;
-                        hv3Var.setSelection(hv3Var.length());
+                        gv3 gv3Var = fv2Var.c.d;
+                        gv3Var.setSelection(gv3Var.length());
                         return true;
                     case 1:
                         if (i12 == 6) {
@@ -361,10 +326,10 @@ public final class fv2 extends e implements jr7, yq5 {
         });
         this.b.d.setOnFocusChangeListener(new Object());
         this.b.setText(this.N);
-        iv3 iv3Var2 = new iv3(context, ve6.M0(2131748778, null), false, false, -1, this.r);
-        this.c = iv3Var2;
-        iv3Var2.d.setImeOptions(5);
-        aub.h(i8, ysbVar, this.c);
+        hv3 hv3Var2 = new hv3(context, ue6.M0(2131748778, null), false, false, -1, this.r);
+        this.c = hv3Var2;
+        hv3Var2.d.setImeOptions(5);
+        cub.h(i8, atbVar, this.c);
         this.c.d.setOnEditorActionListener(new TextView.OnEditorActionListener(this) {
             public final fv2 b;
 
@@ -382,8 +347,8 @@ public final class fv2 extends e implements jr7, yq5 {
                             return false;
                         }
                         fv2Var.c.d.requestFocus();
-                        hv3 hv3Var = fv2Var.c.d;
-                        hv3Var.setSelection(hv3Var.length());
+                        gv3 gv3Var = fv2Var.c.d;
+                        gv3Var.setSelection(gv3Var.length());
                         return true;
                     case 1:
                         if (i12 == 6) {
@@ -405,11 +370,11 @@ public final class fv2 extends e implements jr7, yq5 {
             }
         });
         this.c.setText(this.O);
-        iv3 iv3Var3 = new iv3(context, ve6.M0(2131754388, null), true, true, getMessagesController().l4.E.f(), this.r);
-        this.d = iv3Var3;
-        aub.G(iv3Var3.d, ctb.Xc, ysbVar);
+        hv3 hv3Var3 = new hv3(context, ue6.M0(2131754388, null), true, true, getMessagesController().l4.E.f(), this.r);
+        this.d = hv3Var3;
+        cub.G(hv3Var3.d, etb.Xc, atbVar);
         this.d.d.setImeOptions(6);
-        aub.h(i8, ysbVar, this.d);
+        cub.h(i8, atbVar, this.d);
         this.d.d.setOnEditorActionListener(new TextView.OnEditorActionListener(this) {
             public final fv2 b;
 
@@ -427,8 +392,8 @@ public final class fv2 extends e implements jr7, yq5 {
                             return false;
                         }
                         fv2Var.c.d.requestFocus();
-                        hv3 hv3Var = fv2Var.c.d;
-                        hv3Var.setSelection(hv3Var.length());
+                        gv3 gv3Var = fv2Var.c.d;
+                        gv3Var.setSelection(gv3Var.length());
                         return true;
                     case 1:
                         if (i12 == 6) {
@@ -451,17 +416,17 @@ public final class fv2 extends e implements jr7, yq5 {
         });
         if (!this.J) {
             final TLRPC.User X1 = getMessagesController().X1(Long.valueOf(this.I));
-            vpb vpbVar = new vpb(context, ysbVar);
-            this.y = vpbVar;
-            vpbVar.o(2131232055, ve6.a0(null, null, 2131744043, X1.first_name), true);
-            this.y.setBackground(ctb.K0(ysbVar, true));
-            vpb vpbVar2 = this.y;
-            int i12 = ctb.v6;
-            int i13 = ctb.u6;
-            vpbVar2.g(i12, i13);
-            final r69 r69Var = new r69(2131624135, gl.M(50.0f), gl.M(50.0f), false, null);
+            xpb xpbVar = new xpb(context, atbVar);
+            this.y = xpbVar;
+            xpbVar.o(2131232055, ue6.a0(null, null, 2131744041, X1.first_name), true);
+            this.y.setBackground(etb.K0(atbVar, true));
+            xpb xpbVar2 = this.y;
+            int i12 = etb.v6;
+            int i13 = etb.u6;
+            xpbVar2.g(i12, i13);
+            final t69 t69Var = new t69(2131624135, gl.M(50.0f), gl.M(50.0f), false, null);
             this.y.e.setTranslationX(-gl.M(8.0f));
-            this.y.e.setAnimation(r69Var);
+            this.y.e.setAnimation(t69Var);
             this.y.setOnClickListener(new View.OnClickListener(this) {
                 public final fv2 b;
 
@@ -475,14 +440,14 @@ public final class fv2 extends e implements jr7, yq5 {
                     boolean z5;
                     byte b = r4;
                     TLRPC.FileLocation fileLocation = null;
-                    final r69 r69Var2 = r69Var;
+                    final t69 t69Var2 = t69Var;
                     TLRPC.User user = X1;
                     final fv2 fv2Var = this.b;
                     switch (b) {
                         case 0:
                             fv2Var.S = (byte) 1;
-                            zq5 zq5Var = fv2Var.Q;
-                            zq5Var.M = user;
+                            yq5 yq5Var = fv2Var.Q;
+                            yq5Var.M = user;
                             TLRPC.UserProfilePhoto userProfilePhoto = user.photo;
                             if (userProfilePhoto != null) {
                                 fileLocation = userProfilePhoto.photo_small;
@@ -492,40 +457,40 @@ public final class fv2 extends e implements jr7, yq5 {
                             } else {
                                 z4 = false;
                             }
-                            zq5Var.n(z4, new jc((byte) 10), new DialogInterface.OnDismissListener() {
+                            yq5Var.n(z4, new jc((byte) 10), new DialogInterface.OnDismissListener() {
                                 @Override
                                 public final void onDismiss(DialogInterface dialogInterface) {
                                     byte b2 = r3;
-                                    r69 r69Var3 = r69Var2;
+                                    t69 t69Var3 = t69Var2;
                                     fv2 fv2Var2 = fv2Var;
                                     switch (b2) {
                                         case 0:
                                             if (!fv2Var2.Q.g()) {
-                                                r69Var3.K(86);
+                                                t69Var3.K(86);
                                                 fv2Var2.E.e.d();
                                                 return;
                                             }
-                                            r69Var3.I(0, false, false);
+                                            t69Var3.I(0, false, false);
                                             return;
                                         default:
                                             if (!fv2Var2.Q.g()) {
-                                                r69Var3.K(85);
+                                                t69Var3.K(85);
                                                 fv2Var2.y.e.d();
                                                 return;
                                             }
-                                            r69Var3.I(0, false, false);
+                                            t69Var3.I(0, false, false);
                                             return;
                                     }
                                 }
                             }, 2);
-                            r69Var2.H(0);
-                            r69Var2.K(43);
+                            t69Var2.H(0);
+                            t69Var2.K(43);
                             fv2Var.y.e.d();
                             return;
                         default:
                             fv2Var.S = (byte) 2;
-                            zq5 zq5Var2 = fv2Var.Q;
-                            zq5Var2.M = user;
+                            yq5 yq5Var2 = fv2Var.Q;
+                            yq5Var2.M = user;
                             TLRPC.UserProfilePhoto userProfilePhoto2 = user.photo;
                             if (userProfilePhoto2 != null) {
                                 fileLocation = userProfilePhoto2.photo_small;
@@ -535,47 +500,47 @@ public final class fv2 extends e implements jr7, yq5 {
                             } else {
                                 z5 = false;
                             }
-                            zq5Var2.n(z5, new jc((byte) 10), new DialogInterface.OnDismissListener() {
+                            yq5Var2.n(z5, new jc((byte) 10), new DialogInterface.OnDismissListener() {
                                 @Override
                                 public final void onDismiss(DialogInterface dialogInterface) {
                                     byte b2 = r3;
-                                    r69 r69Var3 = r69Var2;
+                                    t69 t69Var3 = t69Var2;
                                     fv2 fv2Var2 = fv2Var;
                                     switch (b2) {
                                         case 0:
                                             if (!fv2Var2.Q.g()) {
-                                                r69Var3.K(86);
+                                                t69Var3.K(86);
                                                 fv2Var2.E.e.d();
                                                 return;
                                             }
-                                            r69Var3.I(0, false, false);
+                                            t69Var3.I(0, false, false);
                                             return;
                                         default:
                                             if (!fv2Var2.Q.g()) {
-                                                r69Var3.K(85);
+                                                t69Var3.K(85);
                                                 fv2Var2.y.e.d();
                                                 return;
                                             }
-                                            r69Var3.I(0, false, false);
+                                            t69Var3.I(0, false, false);
                                             return;
                                     }
                                 }
                             }, 1);
-                            r69Var2.H(0);
-                            r69Var2.K(43);
+                            t69Var2.H(0);
+                            t69Var2.K(43);
                             fv2Var.E.e.d();
                             return;
                     }
                 }
             });
-            vpb vpbVar3 = new vpb(context, ysbVar);
-            this.E = vpbVar3;
-            vpbVar3.o(2131232055, ve6.a0(null, null, 2131743326, X1.first_name), false);
-            this.E.setBackground(ctb.K0(ysbVar, true));
+            xpb xpbVar3 = new xpb(context, atbVar);
+            this.E = xpbVar3;
+            xpbVar3.o(2131232055, ue6.a0(null, null, 2131743324, X1.first_name), false);
+            this.E.setBackground(etb.K0(atbVar, true));
             this.E.g(i12, i13);
-            final r69 r69Var2 = new r69(2131623965, gl.M(50.0f), gl.M(50.0f), false, null);
+            final t69 t69Var2 = new t69(2131623965, gl.M(50.0f), gl.M(50.0f), false, null);
             this.E.e.setTranslationX(-gl.M(8.0f));
-            this.E.e.setAnimation(r69Var2);
+            this.E.e.setAnimation(t69Var2);
             this.E.setOnClickListener(new View.OnClickListener(this) {
                 public final fv2 b;
 
@@ -589,14 +554,14 @@ public final class fv2 extends e implements jr7, yq5 {
                     boolean z5;
                     byte b = r4;
                     TLRPC.FileLocation fileLocation = null;
-                    final r69 r69Var22 = r69Var2;
+                    final t69 t69Var22 = t69Var2;
                     TLRPC.User user = X1;
                     final fv2 fv2Var = this.b;
                     switch (b) {
                         case 0:
                             fv2Var.S = (byte) 1;
-                            zq5 zq5Var = fv2Var.Q;
-                            zq5Var.M = user;
+                            yq5 yq5Var = fv2Var.Q;
+                            yq5Var.M = user;
                             TLRPC.UserProfilePhoto userProfilePhoto = user.photo;
                             if (userProfilePhoto != null) {
                                 fileLocation = userProfilePhoto.photo_small;
@@ -606,40 +571,40 @@ public final class fv2 extends e implements jr7, yq5 {
                             } else {
                                 z4 = false;
                             }
-                            zq5Var.n(z4, new jc((byte) 10), new DialogInterface.OnDismissListener() {
+                            yq5Var.n(z4, new jc((byte) 10), new DialogInterface.OnDismissListener() {
                                 @Override
                                 public final void onDismiss(DialogInterface dialogInterface) {
                                     byte b2 = r3;
-                                    r69 r69Var3 = r69Var22;
+                                    t69 t69Var3 = t69Var22;
                                     fv2 fv2Var2 = fv2Var;
                                     switch (b2) {
                                         case 0:
                                             if (!fv2Var2.Q.g()) {
-                                                r69Var3.K(86);
+                                                t69Var3.K(86);
                                                 fv2Var2.E.e.d();
                                                 return;
                                             }
-                                            r69Var3.I(0, false, false);
+                                            t69Var3.I(0, false, false);
                                             return;
                                         default:
                                             if (!fv2Var2.Q.g()) {
-                                                r69Var3.K(85);
+                                                t69Var3.K(85);
                                                 fv2Var2.y.e.d();
                                                 return;
                                             }
-                                            r69Var3.I(0, false, false);
+                                            t69Var3.I(0, false, false);
                                             return;
                                     }
                                 }
                             }, 2);
-                            r69Var22.H(0);
-                            r69Var22.K(43);
+                            t69Var22.H(0);
+                            t69Var22.K(43);
                             fv2Var.y.e.d();
                             return;
                         default:
                             fv2Var.S = (byte) 2;
-                            zq5 zq5Var2 = fv2Var.Q;
-                            zq5Var2.M = user;
+                            yq5 yq5Var2 = fv2Var.Q;
+                            yq5Var2.M = user;
                             TLRPC.UserProfilePhoto userProfilePhoto2 = user.photo;
                             if (userProfilePhoto2 != null) {
                                 fileLocation = userProfilePhoto2.photo_small;
@@ -649,57 +614,57 @@ public final class fv2 extends e implements jr7, yq5 {
                             } else {
                                 z5 = false;
                             }
-                            zq5Var2.n(z5, new jc((byte) 10), new DialogInterface.OnDismissListener() {
+                            yq5Var2.n(z5, new jc((byte) 10), new DialogInterface.OnDismissListener() {
                                 @Override
                                 public final void onDismiss(DialogInterface dialogInterface) {
                                     byte b2 = r3;
-                                    r69 r69Var3 = r69Var22;
+                                    t69 t69Var3 = t69Var22;
                                     fv2 fv2Var2 = fv2Var;
                                     switch (b2) {
                                         case 0:
                                             if (!fv2Var2.Q.g()) {
-                                                r69Var3.K(86);
+                                                t69Var3.K(86);
                                                 fv2Var2.E.e.d();
                                                 return;
                                             }
-                                            r69Var3.I(0, false, false);
+                                            t69Var3.I(0, false, false);
                                             return;
                                         default:
                                             if (!fv2Var2.Q.g()) {
-                                                r69Var3.K(85);
+                                                t69Var3.K(85);
                                                 fv2Var2.y.e.d();
                                                 return;
                                             }
-                                            r69Var3.I(0, false, false);
+                                            t69Var3.I(0, false, false);
                                             return;
                                     }
                                 }
                             }, 1);
-                            r69Var22.H(0);
-                            r69Var22.K(43);
+                            t69Var22.H(0);
+                            t69Var22.K(43);
                             fv2Var.E.e.d();
                             return;
                     }
                 }
             });
             this.V = new ne0(context);
-            this.F = new dv2(this, context, ysbVar);
+            this.F = new dv2(this, context, atbVar);
             bc0 bc0Var = this.n;
             if (bc0Var == null) {
                 bc0Var = new bc0(0, X1);
                 this.n = bc0Var;
             }
             this.V.g(X1.photo, bc0Var);
-            this.F.addView(this.V, uxe.d(30, 30.0f, 16, 21.0f, 0.0f, 21.0f, 0.0f));
-            this.F.k(ve6.M0(2131745807, null), false);
+            this.F.addView(this.V, vxe.d(30, 30.0f, 16, 21.0f, 0.0f, 21.0f, 0.0f));
+            this.F.k(ue6.M0(2131745805, null), false);
             this.F.getImageView().setVisibility(0);
-            this.F.setBackground(ctb.K0(ysbVar, true));
+            this.F.setBackground(etb.K0(atbVar, true));
             this.F.g(i12, i13);
             this.F.setOnClickListener(new c0(this, context, X1, (byte) 26));
-            vpb vpbVar4 = new vpb(context, ysbVar);
-            this.G = vpbVar4;
-            vpbVar4.o(2131231774, ve6.a0(null, null, 2131743325, new Object[0]), false);
-            this.G.setBackground(ctb.K0(ysbVar, true));
+            xpb xpbVar4 = new xpb(context, atbVar);
+            this.G = xpbVar4;
+            xpbVar4.o(2131231774, ue6.a0(null, null, 2131743323, new Object[0]), false);
+            this.G.setBackground(etb.K0(atbVar, true));
             this.G.g(i12, i13);
             this.G.setNeedDivider(true);
             this.G.e.setTranslationX(gl.M(4.0f));
@@ -712,14 +677,14 @@ public final class fv2 extends e implements jr7, yq5 {
                     this.U = Y1.fallback_photo;
                 }
             }
-            j0();
+            k0();
         }
-        tec tecVar = new tec(this, new o92(this, (byte) 10), new ku2(this, (byte) 1), null);
-        this.X = tecVar;
-        tecVar.x1();
+        vec vecVar = new vec(this, new o92(this, (byte) 10), new ku2(this, (byte) 1), null);
+        this.X = vecVar;
+        vecVar.x1();
         this.X.setSectionsDrawBackground(true);
         this.X.setOnScrollListener(new pj1(this, frameLayout, (byte) 2));
-        frameLayout.addView(this.X, uxe.e(-1, -1, 119));
+        frameLayout.addView(this.X, vxe.e(-1, -1, 119));
         if (this.J && this.L) {
             this.Y = true;
         }
@@ -736,12 +701,39 @@ public final class fv2 extends e implements jr7, yq5 {
         return false;
     }
 
-    public final void d0() {
-        if (this.a0 != null) {
-            ArrayList arrayList = new ArrayList();
-            arrayList.add(Integer.valueOf(this.a0.e1()));
-            nr7.f(this.currentAccount).k(nr7.v, arrayList, 0L, Boolean.FALSE);
+    public final void d0(TLRPC.User user) {
+        this.R = null;
+        h0(null, null, null, null, null, 0.0d, 2);
+        TLRPC.User X1 = getMessagesController().X1(Long.valueOf(this.I));
+        X1.photo.personal = false;
+        TLRPC.UserFull Y1 = fg7.s1(this.currentAccount).Y1(this.I);
+        if (Y1 != null) {
+            Y1.personal_photo = null;
+            Y1.flags &= -2097153;
+            getMessagesStorage().l2(Y1, true);
         }
+        TLRPC.Photo photo = this.U;
+        if (photo != null) {
+            X1.photo.photo_id = photo.id;
+            ArrayList<TLRPC.PhotoSize> arrayList = photo.sizes;
+            TLRPC.PhotoSize x = ud4.x(arrayList, 100, false, null, false);
+            TLRPC.PhotoSize x2 = ud4.x(arrayList, 1000, false, null, false);
+            if (x != null) {
+                X1.photo.photo_small = x.location;
+            }
+            if (x2 != null) {
+                X1.photo.photo_big = x2.location;
+            }
+        } else {
+            X1.photo = null;
+            X1.flags &= -33;
+        }
+        ArrayList arrayList2 = new ArrayList();
+        arrayList2.add(user);
+        getMessagesStorage().n1(arrayList2, null, false, true);
+        k0();
+        getNotificationCenter().k(or7.c0, new Object[0]);
+        getNotificationCenter().k(2, 2);
     }
 
     @Override
@@ -751,9 +743,9 @@ public final class fv2 extends e implements jr7, yq5 {
             int intValue = ((Integer) objArr[0]).intValue();
             int i3 = fg7.s5;
             if ((intValue & 2) != 0 || (intValue & 4) != 0) {
-                i0();
+                j0();
             }
-        } else if (i == nr7.f3 && (of7Var = (of7) objArr[0]) == this.H) {
+        } else if (i == or7.f3 && (of7Var = (of7) objArr[0]) == this.H) {
             ArrayList arrayList = new ArrayList(of7Var.b);
             int i4 = 0;
             while (i4 < arrayList.size()) {
@@ -765,22 +757,30 @@ public final class fv2 extends e implements jr7, yq5 {
             }
             if (arrayList.size() > 0) {
                 this.U = (TLRPC.Photo) arrayList.get(0);
-                j0();
+                k0();
             }
         }
     }
 
-    public final void e0(TLRPC.PhotoSize photoSize, TLRPC.InputFile inputFile, TLRPC.InputFile inputFile2, TLRPC.PhotoSize photoSize2, TLRPC.VideoSize videoSize, double d, boolean z) {
+    public final void e0() {
+        if (this.a0 != null) {
+            ArrayList arrayList = new ArrayList();
+            arrayList.add(Integer.valueOf(this.a0.e1()));
+            or7.f(this.currentAccount).k(or7.v, arrayList, 0L, Boolean.FALSE);
+        }
+    }
+
+    public final void f0(TLRPC.PhotoSize photoSize, TLRPC.InputFile inputFile, TLRPC.InputFile inputFile2, TLRPC.PhotoSize photoSize2, TLRPC.VideoSize videoSize, double d, boolean z) {
         boolean z2;
-        zq5 zq5Var = this.Q;
-        if (zq5Var.U) {
+        yq5 yq5Var = this.Q;
+        if (yq5Var.U) {
             return;
         }
         byte b = this.T;
         if (b == 2) {
             this.R = photoSize.location;
         } else if (b == 1 && getParentLayout() != null) {
-            xn5 parentLayout = getParentLayout();
+            wn5 parentLayout = getParentLayout();
             e lastFragment = getParentLayout().getLastFragment();
             List fragmentStack = lastFragment.getParentLayout().getFragmentStack();
             ArrayList arrayList = new ArrayList();
@@ -794,7 +794,7 @@ public final class fv2 extends e implements jr7, yq5 {
                     ov1 ov1Var = (ov1) eVar;
                     e eVar2 = lastFragment;
                     if (ov1Var.a() == this.I && ov1Var.g4 == 0) {
-                        ov1Var.rb(false, null);
+                        ov1Var.sb(false, null);
                         int size2 = arrayList.size() - 1;
                         while (size2 >= 0) {
                             e eVar3 = eVar2;
@@ -814,13 +814,13 @@ public final class fv2 extends e implements jr7, yq5 {
             }
         }
         if (inputFile == null && inputFile2 == null) {
-            this.e.n(jq5.e(this.R), "50_50", this.n, getMessagesController().X1(Long.valueOf(this.I)));
+            this.e.n(iq5.e(this.R), "50_50", this.n, getMessagesController().X1(Long.valueOf(this.I)));
             if (this.T == 2) {
-                h0(true, false);
+                i0(true, false);
             } else {
                 TLRPC.TL_messageService tL_messageService = new TLRPC.TL_messageService();
-                nca.B(this.currentAccount);
-                tL_messageService.random_id = nca.D();
+                oca.B(this.currentAccount);
+                tL_messageService.random_id = oca.D();
                 tL_messageService.dialog_id = this.I;
                 tL_messageService.unread = true;
                 tL_messageService.out = true;
@@ -844,12 +844,12 @@ public final class fv2 extends e implements jr7, yq5 {
                 tL_messageActionSuggestProfilePhoto.video = z;
                 tL_messageActionSuggestProfilePhoto.photo.file_reference = new byte[0];
                 ArrayList arrayList2 = new ArrayList();
-                a87 a87Var = new a87(this.currentAccount, tL_messageService, false, false);
-                this.a0 = a87Var;
-                arrayList2.add(a87Var);
+                z77 z77Var = new z77(this.currentAccount, tL_messageService, false, false);
+                this.a0 = z77Var;
+                arrayList2.add(z77Var);
                 new ArrayList().add(tL_messageService);
                 fg7.s1(this.currentAccount).z5(0, this.I, arrayList2);
-                getMessagesController().n4.put(tL_messageService.local_id, zq5Var);
+                getMessagesController().n4.put(tL_messageService.local_id, yq5Var);
             }
         } else {
             TLRPC.User X1 = getMessagesController().X1(Long.valueOf(this.I));
@@ -874,18 +874,18 @@ public final class fv2 extends e implements jr7, yq5 {
                 ArrayList arrayList3 = new ArrayList();
                 arrayList3.add(X1);
                 getMessagesStorage().n1(arrayList3, null, false, true);
-                getNotificationCenter().k(nr7.c0, new Object[0]);
-                nr7 notificationCenter = getNotificationCenter();
+                getNotificationCenter().k(or7.c0, new Object[0]);
+                or7 notificationCenter = getNotificationCenter();
                 int i2 = fg7.s5;
                 notificationCenter.k(2, 2);
             }
-            g0(this.R, photoSize2.location, inputFile, inputFile2, videoSize, d, this.T);
-            h0(false, true);
+            h0(this.R, photoSize2.location, inputFile, inputFile2, videoSize, d, this.T);
+            i0(false, true);
         }
-        j0();
+        k0();
     }
 
-    public final void f0(TLRPC.FileLocation fileLocation, TLRPC.InputFile inputFile, TLObject tLObject, TLRPC.FileLocation fileLocation2, int i) {
+    public final void g0(TLRPC.FileLocation fileLocation, TLRPC.InputFile inputFile, TLObject tLObject, TLRPC.FileLocation fileLocation2, int i) {
         if (this.a0 == null) {
             if ((fileLocation != null || inputFile != null) && tLObject != null) {
                 TLRPC.TL_photos_photo tL_photos_photo = (TLRPC.TL_photos_photo) tLObject;
@@ -898,50 +898,75 @@ public final class fv2 extends e implements jr7, yq5 {
                     getMessagesStorage().l2(Y1, true);
                 }
                 if (X1 != null) {
-                    TLRPC.PhotoSize x = vd4.x(arrayList, 100, false, null, false);
-                    TLRPC.PhotoSize x2 = vd4.x(arrayList, 1000, false, null, false);
+                    TLRPC.PhotoSize x = ud4.x(arrayList, 100, false, null, false);
+                    TLRPC.PhotoSize x2 = ud4.x(arrayList, 1000, false, null, false);
                     if (x != null && fileLocation != null) {
-                        vd4.H(this.currentAccount);
-                        File L = vd4.L(x, null, true, true);
-                        vd4.H(this.currentAccount);
-                        vd4.L(fileLocation, null, true, true).renameTo(L);
+                        ud4.H(this.currentAccount);
+                        File L = ud4.L(x, null, true, true);
+                        ud4.H(this.currentAccount);
+                        ud4.L(fileLocation, null, true, true).renameTo(L);
                         StringBuilder sb = new StringBuilder();
                         sb.append(fileLocation.volume_id);
                         sb.append("_");
-                        String k = mm9.k(sb, fileLocation.local_id, "@50_50");
+                        String k = nm9.k(sb, fileLocation.local_id, "@50_50");
                         StringBuilder sb2 = new StringBuilder();
                         sb2.append(x.location.volume_id);
                         sb2.append("_");
-                        iq5.z().O(k, mm9.k(sb2, x.location.local_id, "@50_50"), jq5.l(this.currentAccount, 1, X1));
+                        hq5.z().O(k, nm9.k(sb2, x.location.local_id, "@50_50"), iq5.l(this.currentAccount, 1, X1));
                     }
                     if (x2 != null && fileLocation2 != null) {
-                        vd4.H(this.currentAccount);
-                        File L2 = vd4.L(x2, null, true, true);
-                        vd4.H(this.currentAccount);
-                        vd4.L(fileLocation2, null, true, true).renameTo(L2);
+                        ud4.H(this.currentAccount);
+                        File L2 = ud4.L(x2, null, true, true);
+                        ud4.H(this.currentAccount);
+                        ud4.L(fileLocation2, null, true, true).renameTo(L2);
                     }
-                    de8.a(tL_photos_photo.photo, X1, true);
+                    ee8.a(tL_photos_photo.photo, X1, true);
                     ArrayList arrayList2 = new ArrayList();
                     arrayList2.add(X1);
                     getMessagesStorage().n1(arrayList2, null, false, true);
                     getMessagesController().U0(this.I);
-                    getNotificationCenter().k(nr7.c0, new Object[0]);
+                    getNotificationCenter().k(or7.c0, new Object[0]);
                     getNotificationCenter().k(2, 2);
                     if (getParentActivity() != null) {
                         if (i == 2) {
-                            p31.b0(this).V(arrayList2, gl.T2(ve6.a0("UserCustomPhotoSeted", null, 2131743390, X1.first_name)), null, null).j();
+                            p31.b0(this).V(arrayList2, gl.T2(ue6.a0("UserCustomPhotoSeted", null, 2131743388, X1.first_name)), null, null).j();
                         } else {
-                            p31.b0(this).V(arrayList2, gl.T2(ve6.a0("UserCustomPhotoSeted", null, 2131743390, X1.first_name)), null, null).j();
+                            p31.b0(this).V(arrayList2, gl.T2(ue6.a0("UserCustomPhotoSeted", null, 2131743388, X1.first_name)), null, null).j();
                         }
                     }
                 }
                 this.R = null;
-                j0();
+                k0();
             }
         }
     }
 
-    public final void g0(final TLRPC.FileLocation fileLocation, final TLRPC.FileLocation fileLocation2, TLRPC.InputFile inputFile, final TLRPC.InputFile inputFile2, TLRPC.VideoSize videoSize, double d, final int i) {
+    @Override
+    public final sh8 getCloseIntoObject() {
+        return null;
+    }
+
+    @Override
+    public final String getInitialSearchString() {
+        return null;
+    }
+
+    @Override
+    public final ub9 getListViewForSimpleGlass() {
+        return this.X;
+    }
+
+    @Override
+    public final atb getResourceProvider() {
+        return this.r;
+    }
+
+    @Override
+    public final ArrayList getThemeDescriptions() {
+        return new ArrayList();
+    }
+
+    public final void h0(final TLRPC.FileLocation fileLocation, final TLRPC.FileLocation fileLocation2, TLRPC.InputFile inputFile, final TLRPC.InputFile inputFile2, TLRPC.VideoSize videoSize, double d, final int i) {
         TLRPC.TL_photos_uploadContactProfilePhoto tL_photos_uploadContactProfilePhoto = new TLRPC.TL_photos_uploadContactProfilePhoto();
         tL_photos_uploadContactProfilePhoto.user_id = getMessagesController().o1(this.I);
         if (inputFile != null) {
@@ -973,32 +998,7 @@ public final class fv2 extends e implements jr7, yq5 {
         });
     }
 
-    @Override
-    public final rh8 getCloseIntoObject() {
-        return null;
-    }
-
-    @Override
-    public final String getInitialSearchString() {
-        return null;
-    }
-
-    @Override
-    public final tb9 getListViewForSimpleGlass() {
-        return this.X;
-    }
-
-    @Override
-    public final ysb getResourceProvider() {
-        return this.r;
-    }
-
-    @Override
-    public final ArrayList getThemeDescriptions() {
-        return new ArrayList();
-    }
-
-    public final void h0(boolean z, boolean z2) {
+    public final void i0(boolean z, boolean z2) {
         if (this.s == null) {
             return;
         }
@@ -1041,18 +1041,23 @@ public final class fv2 extends e implements jr7, yq5 {
         this.w.setVisibility(4);
     }
 
-    public final void i0() {
+    @Override
+    public final boolean isSupportEdgeToEdge() {
+        return true;
+    }
+
+    public final void j0() {
         TLRPC.User X1;
         if (this.f != null && (X1 = getMessagesController().X1(Long.valueOf(this.I))) != null) {
-            boolean isEmpty = TextUtils.isEmpty(a0());
+            boolean isEmpty = TextUtils.isEmpty(b0());
             TextView textView = this.f;
             if (isEmpty) {
-                textView.setText(ve6.M0(2131748156, null));
+                textView.setText(ue6.M0(2131748156, null));
             } else {
-                ob8 f = ob8.f();
-                textView.setText(f.e("+" + a0()));
+                pb8 f = pb8.f();
+                textView.setText(f.e("+" + b0()));
             }
-            this.h.setText(ve6.d0(this.currentAccount, X1, null, null));
+            this.h.setText(ue6.d0(this.currentAccount, X1, null, null));
             if (this.R == null) {
                 ne0 ne0Var = this.e;
                 bc0 bc0Var = new bc0(0, X1);
@@ -1062,12 +1067,7 @@ public final class fv2 extends e implements jr7, yq5 {
         }
     }
 
-    @Override
-    public final boolean isSupportEdgeToEdge() {
-        return true;
-    }
-
-    public final void j0() {
+    public final void k0() {
         TLRPC.Photo photo;
         if (this.J) {
             return;
@@ -1075,7 +1075,7 @@ public final class fv2 extends e implements jr7, yq5 {
         TLRPC.User X1 = getMessagesController().X1(Long.valueOf(this.I));
         TLRPC.UserProfilePhoto userProfilePhoto = X1.photo;
         if (userProfilePhoto != null && userProfilePhoto.personal && (photo = this.U) != null) {
-            this.V.n(jq5.i(vd4.x(photo.sizes, 1000, false, null, false), this.U), "50_50", this.n, null);
+            this.V.n(iq5.i(ud4.x(photo.sizes, 1000, false, null, false), this.U), "50_50", this.n, null);
         }
         bc0 bc0Var = this.n;
         if (bc0Var == null) {
@@ -1087,7 +1087,7 @@ public final class fv2 extends e implements jr7, yq5 {
         if (fileLocation == null) {
             ne0Var.g(X1, bc0Var);
         } else {
-            ne0Var.n(jq5.e(fileLocation), "50_50", this.n, getMessagesController().X1(Long.valueOf(this.I)));
+            ne0Var.n(iq5.e(fileLocation), "50_50", this.n, getMessagesController().X1(Long.valueOf(this.I)));
         }
     }
 
@@ -1095,7 +1095,7 @@ public final class fv2 extends e implements jr7, yq5 {
     public final boolean onFragmentCreate() {
         TLRPC.User user;
         getNotificationCenter().b(this, 2);
-        getNotificationCenter().b(this, nr7.f3);
+        getNotificationCenter().b(this, or7.f3);
         this.I = getArguments().getLong("user_id", 0L);
         this.M = getArguments().getString("phone");
         this.N = getArguments().getString("first_name_card");
@@ -1109,10 +1109,10 @@ public final class fv2 extends e implements jr7, yq5 {
         } else {
             user = null;
         }
-        zq5 zq5Var = this.Q;
-        if (zq5Var != null) {
-            zq5Var.a = this;
-            zq5Var.b = this;
+        yq5 yq5Var = this.Q;
+        if (yq5Var != null) {
+            yq5Var.a = this;
+            yq5Var.b = this;
         }
         this.H = fg7.s1(this.currentAccount).U0(this.I);
         if (user == null || !super.onFragmentCreate()) {
@@ -1125,10 +1125,10 @@ public final class fv2 extends e implements jr7, yq5 {
     public final void onFragmentDestroy() {
         super.onFragmentDestroy();
         getNotificationCenter().n(this, 2);
-        getNotificationCenter().n(this, nr7.f3);
-        zq5 zq5Var = this.Q;
-        if (zq5Var != null) {
-            zq5Var.c();
+        getNotificationCenter().n(this, or7.f3);
+        yq5 yq5Var = this.Q;
+        if (yq5Var != null) {
+            yq5Var.c();
         }
     }
 
@@ -1141,7 +1141,7 @@ public final class fv2 extends e implements jr7, yq5 {
     @Override
     public final void onResume() {
         super.onResume();
-        i0();
+        j0();
         this.Q.k();
     }
 
@@ -1155,7 +1155,7 @@ public final class fv2 extends e implements jr7, yq5 {
                 this.e.invalidate();
             }
         } catch (Exception e) {
-            ae4.g(e, true);
+            zd4.g(e, true);
         }
     }
 
@@ -1173,6 +1173,6 @@ public final class fv2 extends e implements jr7, yq5 {
         super(bundle);
         this.Y = false;
         this.Z = true;
-        this.Q = new zq5(0, true, true);
+        this.Q = new yq5(0, true, true);
     }
 }

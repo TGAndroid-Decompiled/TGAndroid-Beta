@@ -8,22 +8,22 @@ public class z21 extends c21 {
     public final ImageView a;
     public final t96 b;
 
-    public z21(Context context, ysb ysbVar) {
-        super(context, ysbVar);
-        int i = ctb.yj;
+    public z21(Context context, atb atbVar) {
+        super(context, atbVar);
+        int i = etb.yj;
         getThemedColor(i);
         ImageView imageView = new ImageView(context);
         this.a = imageView;
-        aub.s(imageView, i, ysbVar, PorterDuff.Mode.MULTIPLY);
-        addView(imageView, uxe.i(24.0f, 24.0f, 8388627, 16.0f, 12.0f, 16.0f, 12.0f));
+        cub.s(imageView, i, atbVar, PorterDuff.Mode.MULTIPLY);
+        addView(imageView, vxe.i(24.0f, 24.0f, 8388627, 16.0f, 12.0f, 16.0f, 12.0f));
         t96 t96Var = new t96(context, null);
         this.b = t96Var;
         t96Var.setDisablePaddingsOffsetY(true);
         t96Var.setSingleLine();
-        aub.X(t96Var, i, ysbVar);
+        cub.X(t96Var, i, atbVar);
         t96Var.setTypeface(Typeface.SANS_SERIF);
         t96Var.setTextSize(1, 15.0f);
-        addView(t96Var, uxe.i(-2.0f, -2.0f, 8388627, 56.0f, 0.0f, 16.0f, 0.0f));
+        addView(t96Var, vxe.i(-2.0f, -2.0f, 8388627, 56.0f, 0.0f, 16.0f, 0.0f));
     }
 
     @Override

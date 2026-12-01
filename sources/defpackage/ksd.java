@@ -1,48 +1,15 @@
 package defpackage;
+public final class ksd {
+    public static final ksd a;
+    public static final ksd[] b;
 
-import java.util.Iterator;
-import java.util.Map;
-public final class ksd extends gqd {
-    public final transient qhd c;
-    public final transient Object[] d;
-    public final transient int e;
-
-    public ksd(qhd qhdVar, Object[] objArr, int i) {
-        this.c = qhdVar;
-        this.d = objArr;
-        this.e = i;
+    static {
+        ?? r0 = new Enum("DEFAULT", 0);
+        a = r0;
+        b = new ksd[]{r0, new Enum("SIGNED", 1), new Enum("FIXED", 2)};
     }
 
-    @Override
-    public final boolean contains(Object obj) {
-        if (obj instanceof Map.Entry) {
-            Map.Entry entry = (Map.Entry) obj;
-            Object key = entry.getKey();
-            Object value = entry.getValue();
-            if (value != null && value.equals(this.c.get(key))) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    @Override
-    public final int h(Object[] objArr) {
-        return k().h(objArr);
-    }
-
-    @Override
-    public final Iterator iterator() {
-        return k().listIterator(0);
-    }
-
-    @Override
-    public final opd n() {
-        return new dsd(this);
-    }
-
-    @Override
-    public final int size() {
-        return this.e;
+    public static ksd[] values() {
+        return (ksd[]) b.clone();
     }
 }

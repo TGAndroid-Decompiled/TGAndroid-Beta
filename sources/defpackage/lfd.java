@@ -1,34 +1,38 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-public final class lfd extends c4 {
-    public static final Parcelable.Creator<lfd> CREATOR = new ujd((byte) 16);
-    public final String a;
+import android.os.Bundle;
+import android.util.Log;
+import com.google.android.gms.tasks.OnFailureListener;
+import com.google.android.gms.tasks.OnSuccessListener;
+public final class lfd implements wr2, OnSuccessListener, OnFailureListener {
+    public final byte a;
 
-    public lfd(String str) {
-        this.a = str;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof lfd)) {
-            return false;
-        }
-        return ee1.d(this.a, ((lfd) obj).a);
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a});
+    public lfd(wd1 wd1Var) {
+        this.a = (byte) 3;
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = x3f.r(parcel, 20293);
-        x3f.l(parcel, 2, this.a);
-        x3f.s(parcel, r);
+    public final Object X(dn2 dn2Var) {
+        switch (this.a) {
+            case 0:
+                vj7 vj7Var = (vj7) dn2Var.a(vj7.class);
+                return new dk7((byte) 0);
+            default:
+                return new se9(dn2Var.H(re9.class));
+        }
+    }
+
+    @Override
+    public final void onFailure(Exception exc) {
+        Log.e("OptionalModuleUtils", "Failed to request modules install request", exc);
+    }
+
+    @Override
+    public final void onSuccess(Object obj) {
+        t9f.a("com.google.android.gms.cast.MAP_CAST_STATUS_CODES_TO_CAST_REASON_CODES", (Bundle) obj);
+    }
+
+    public lfd(byte b) {
+        this.a = b;
     }
 }

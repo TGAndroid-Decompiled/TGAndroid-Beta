@@ -1,89 +1,91 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.MotionEvent;
-import android.view.View;
-import android.widget.FrameLayout;
-public final class ooc extends FrameLayout {
-    public int a;
-    public int b;
-    public int c;
+import java.util.ArrayList;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.tl.TL_stories;
+public class ooc {
+    public static long g;
+    public final ebb a;
+    public final int b;
+    public final long c;
     public int d;
     public boolean e;
+    public final hxb f = new hxb(this, (byte) 28);
 
-    public ooc(Context context) {
-        super(context);
-        this.d = 68;
-        this.e = true;
+    public ooc(int i, long j, ebb ebbVar) {
+        this.b = i;
+        this.a = ebbVar;
+        this.c = j;
     }
 
-    @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        if (!isEnabled()) {
-            return false;
-        }
-        return super.dispatchTouchEvent(motionEvent);
-    }
-
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        int i5;
-        if (this.e) {
-            int childCount = (int) (((getChildCount() - this.a) / 2.0f) * (this.b + (this.c << 1)));
-            for (int i6 = 0; i6 < getChildCount(); i6++) {
-                View childAt = getChildAt(i6);
-                if (childAt.getVisibility() != 8) {
-                    int i7 = this.c;
-                    childAt.layout(childCount + i7, 0, childAt.getMeasuredWidth() + i7 + childCount, childAt.getMeasuredHeight());
-                    childCount = childAt.getMeasuredWidth() + (this.c << 1) + childCount;
-                }
+    public void a(ArrayList arrayList) {
+        TL_stories.PeerStories x = this.a.x(this.c);
+        if (x != null && x.stories != null) {
+            int i = 0;
+            while (i < x.stories.size()) {
+                i = nf4.g(x.stories.get(i).id, i, 1, arrayList);
             }
+        }
+    }
+
+    public final void b(boolean z) {
+        if (this.e == z) {
             return;
         }
-        if (this.a > 0) {
-            i5 = (getMeasuredWidth() - this.b) / (this.a - 1);
-        } else {
-            i5 = 0;
+        if (z) {
+            this.e = true;
+            c();
+            return;
         }
-        int i8 = 0;
-        for (int i9 = 0; i9 < getChildCount(); i9++) {
-            View childAt2 = getChildAt(i9);
-            if (childAt2.getVisibility() != 8) {
-                int i10 = i8 * i5;
-                childAt2.layout(i10, 0, childAt2.getMeasuredWidth() + i10, childAt2.getMeasuredHeight());
-                i8++;
-            }
-        }
+        this.e = false;
+        gl.r(this.f);
+        ConnectionsManager.getInstance(this.b).cancelRequest(this.d, false);
+        this.d = 0;
     }
 
-    @Override
-    public final void onMeasure(int i, int i2) {
-        int size = View.MeasureSpec.getSize(i);
-        this.a = 0;
-        for (int i3 = 0; i3 < getChildCount(); i3++) {
-            if (getChildAt(i3).getVisibility() != 8) {
-                this.a++;
+    public final void c() {
+        if (!this.e) {
+            return;
+        }
+        long currentTimeMillis = 10000 - (System.currentTimeMillis() - g);
+        if (currentTimeMillis > 0) {
+            hxb hxbVar = this.f;
+            gl.r(hxbVar);
+            gl.e3(hxbVar, currentTimeMillis);
+            return;
+        }
+        if (this.d == 0) {
+            TL_stories.TL_stories_getStoriesViews tL_stories_getStoriesViews = new TL_stories.TL_stories_getStoriesViews();
+            a(tL_stories_getStoriesViews.id);
+            if (!tL_stories_getStoriesViews.id.isEmpty()) {
+                int i = this.b;
+                tL_stories_getStoriesViews.peer = fg7.s1(i).j1(this.c);
+                this.d = ConnectionsManager.getInstance(i).sendRequest(tL_stories_getStoriesViews, new gxa(this, tL_stories_getStoriesViews, (byte) 22));
+                return;
             }
         }
-        this.b = gl.M(this.d);
-        this.c = ((size / getChildCount()) - this.b) / 2;
-        int i4 = 0;
-        for (int i5 = 0; i5 < getChildCount(); i5++) {
-            if (getChildAt(i5).getVisibility() != 8) {
-                getChildAt(i5).measure(View.MeasureSpec.makeMeasureSpec(this.b, 1073741824), i2);
-                if (getChildAt(i5).getMeasuredHeight() > i4) {
-                    i4 = getChildAt(i5).getMeasuredHeight();
+        this.d = 0;
+        this.e = false;
+    }
+
+    public boolean d(ArrayList arrayList, TL_stories.TL_stories_storyViews tL_stories_storyViews) {
+        if (tL_stories_storyViews != null && tL_stories_storyViews.views != null) {
+            long j = this.c;
+            ebb ebbVar = this.a;
+            TL_stories.PeerStories x = ebbVar.x(j);
+            if (x != null && !x.stories.isEmpty()) {
+                for (int i = 0; i < tL_stories_storyViews.views.size(); i++) {
+                    for (int i2 = 0; i2 < x.stories.size(); i2++) {
+                        if (x.stories.get(i2).id == ((Integer) arrayList.get(i)).intValue()) {
+                            x.stories.get(i2).views = tL_stories_storyViews.views.get(i);
+                        }
+                    }
                 }
+                qbb qbbVar = ebbVar.k;
+                qbbVar.b.a.c(new obb(qbbVar, x, (byte) 0));
+                return true;
             }
         }
-        setMeasuredDimension(size, Math.max(i4, gl.M(80.0f)));
-    }
-
-    public void setChildSize(int i) {
-        this.d = i;
-    }
-
-    public void setUseStartPadding(boolean z) {
-        this.e = z;
+        return false;
     }
 }

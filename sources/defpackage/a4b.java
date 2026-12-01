@@ -1,139 +1,127 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
 import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.Drawable;
 import android.text.SpannableString;
 import android.view.View;
-import android.view.animation.OvershootInterpolator;
-import android.widget.LinearLayout;
+import android.widget.FrameLayout;
 import android.widget.TextView;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.a;
-public final class a4b extends LinearLayout implements jr7 {
-    public long a;
-    public final int b;
-    public final th2 c;
-    public SpannableString d;
-    public long e;
-    public ValueAnimator f;
+import org.telegram.messenger.Utilities;
+public final class a4b extends FrameLayout {
+    public final atb a;
+    public final Drawable b;
+    public final Drawable c;
+    public final TextView d;
+    public final hn e;
+    public SpannableString f;
+    public boolean h;
+    public int n;
+    public final lm r;
 
-    public a4b(int i, ysb ysbVar, Context context) {
+    public a4b(Context context, atb atbVar) {
         super(context);
-        this.e = -1L;
-        this.b = i;
-        this.a = bgc.h(i).e();
-        setOrientation(1);
-        setGravity(21);
+        int i;
+        this.r = new lm(this, 0L, 500L, q53.h);
+        this.a = atbVar;
+        Drawable e = m00.e(context, 2131232780);
+        this.b = e;
+        cub.x(this, e, etb.h5, atbVar, PorterDuff.Mode.SRC_IN);
+        this.c = m00.e(context, 2131232779);
+        setWillNotDraw(false);
         TextView textView = new TextView(context);
-        int i2 = ctb.G6;
-        aub.X(textView, i2, ysbVar);
-        et2.q(13.0f, 1, 2131744804, textView, null);
-        textView.setGravity(5);
-        textView.setTypeface(gl.o());
-        addView(textView, uxe.r(-2, -2, 5));
-        th2 th2Var = new th2(this, context, context.getResources().getDrawable(2131232778).mutate());
-        this.c = th2Var;
-        th2Var.n = true;
-        th2Var.getDrawable().r(false, true);
-        th2Var.setTypeface(gl.o());
-        aub.U(th2Var, i2, ysbVar);
-        th2Var.setTextSize(gl.M(13.0f));
-        th2Var.setGravity(5);
-        th2Var.setPadding(gl.M(19.0f), 0, 0, 0);
-        addView(th2Var, uxe.t(-2, 20, 5, 0, -2, 0, 0));
-        a(false);
-        setPadding(gl.M(15.0f), gl.M(4.0f), gl.M(15.0f), gl.M(4.0f));
-    }
-
-    public final void a(boolean z) {
-        boolean z2;
-        long j;
-        boolean z3;
-        TLRPC.TL_starsRevenueStatus tL_starsRevenueStatus;
-        int i = this.b;
-        i2b v = i2b.v(i, false);
-        th2 th2Var = this.c;
-        th2Var.a();
-        if (this.a == bgc.h(i).e()) {
-            z3 = !v.e;
-            j = v.m().amount;
+        this.d = textView;
+        zo8.v(textView, 1, 15.0f);
+        cub.X(textView, etb.G6, atbVar);
+        addView(textView, vxe.i(-2.0f, -2.0f, 8388627, 48.0f, 0.0f, 0.0f, 0.0f));
+        hn hnVar = new hn(context, false, false, false);
+        this.e = hnVar;
+        hnVar.setTextSize(gl.M(15.0f));
+        cub.U(hnVar, etb.z6, atbVar);
+        if (ue6.a0) {
+            i = 3;
         } else {
-            TLRPC.TL_payments_starsRevenueStats h = wt0.g(i).h(this.a, false);
-            if (h != null && h.status != null) {
-                z2 = false;
+            i = 5;
+        }
+        hnVar.setGravity(i);
+        addView(hnVar, vxe.i(-2.0f, 21.0f, 8388629, 0.0f, 0.0f, 19.0f, 0.0f));
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        float f;
+        float M;
+        float f2;
+        Paint paint;
+        int i;
+        super.onDraw(canvas);
+        float e = this.r.e(false, this.n);
+        if (ue6.a0) {
+            f = -1.0f;
+        } else {
+            f = 1.0f;
+        }
+        float M2 = gl.M(24.0f);
+        float M3 = gl.M(24.0f);
+        float M4 = gl.M(2.5f);
+        if (ue6.a0) {
+            M = (getWidth() - gl.M(19.0f)) - M2;
+        } else {
+            M = gl.M(19.0f);
+        }
+        int ceil = (int) Math.ceil(e);
+        while (true) {
+            ceil--;
+            f2 = 0.0f;
+            if (ceil < 0) {
+                break;
+            }
+            float i2 = Utilities.i(e - ceil, 1.0f, 0.0f);
+            float f3 = (((ceil - 1) - (1.0f - i2)) * M4 * f) + M;
+            float measuredHeight = (getMeasuredHeight() - M3) / 2.0f;
+            int i3 = (int) f3;
+            int i4 = (int) measuredHeight;
+            int i5 = (int) (f3 + M2);
+            int i6 = (int) (measuredHeight + M3);
+            Drawable drawable = this.b;
+            drawable.setBounds(i3, i4, i5, i6);
+            int i7 = (int) (i2 * 255.0f);
+            drawable.setAlpha(i7);
+            drawable.draw(canvas);
+            Drawable drawable2 = this.c;
+            drawable2.setBounds(i3, i4, i5, i6);
+            drawable2.setAlpha(i7);
+            drawable2.draw(canvas);
+        }
+        if (this.h) {
+            atb atbVar = this.a;
+            if (atbVar != null) {
+                paint = atbVar.e("paintDivider");
             } else {
-                z2 = true;
+                paint = null;
             }
-            if (h != null && (tL_starsRevenueStatus = h.status) != null) {
-                j = tL_starsRevenueStatus.current_balance.amount;
+            if (paint == null) {
+                paint = etb.j0;
+            }
+            Paint paint2 = paint;
+            if (!ue6.a0) {
+                f2 = gl.M(22.0f);
+            }
+            float measuredHeight2 = getMeasuredHeight() - 1;
+            int measuredWidth = getMeasuredWidth();
+            if (ue6.a0) {
+                i = gl.M(22.0f);
             } else {
-                j = 0;
+                i = 0;
             }
-            z3 = z2;
+            canvas.drawRect(f2, measuredHeight2, measuredWidth - i, getMeasuredHeight(), paint2);
         }
-        long j2 = this.e;
-        if (j > j2 && j2 != -1) {
-            ValueAnimator valueAnimator = this.f;
-            if (valueAnimator != null) {
-                valueAnimator.cancel();
-            }
-            ValueAnimator ofFloat = ValueAnimator.ofFloat(0.9f, 1.0f);
-            this.f = ofFloat;
-            ofFloat.addUpdateListener(new mia(this, (byte) 11));
-            this.f.addListener(new ya9(this, (byte) 21));
-            this.f.setDuration(320L);
-            this.f.setInterpolator(new OvershootInterpolator());
-            this.f.start();
-        }
-        if (z3) {
-            if (this.d == null) {
-                SpannableString spannableString = new SpannableString("x");
-                this.d = spannableString;
-                spannableString.setSpan(new ee6(gl.M(48.0f), th2Var), 0, this.d.length(), 33);
-            }
-            th2Var.c(this.d, z, true);
-            this.e = -1L;
-            return;
-        }
-        th2Var.setText(ve6.E(j, ' '));
-        this.e = j;
-    }
-
-    @Override
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == nr7.z3) {
-            a(true);
-        } else if (i == nr7.D3 && ((Long) objArr[0]).longValue() == this.a) {
-            a(true);
-        }
-    }
-
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        a(false);
-        int i = this.b;
-        nr7.f(i).b(this, nr7.z3);
-        nr7.f(i).b(this, nr7.D3);
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        int i = this.b;
-        nr7.f(i).n(this, nr7.z3);
-        nr7.f(i).n(this, nr7.D3);
     }
 
     @Override
     public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(a.getCurrentActionBarHeight(), 1073741824));
-    }
-
-    public void setDialogId(long j) {
-        if (this.a != j) {
-            this.a = j;
-            a(true);
-        }
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(gl.M(48.0f), 1073741824));
     }
 }

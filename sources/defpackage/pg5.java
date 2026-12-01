@@ -1,58 +1,49 @@
 package defpackage;
 
 import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
-public final class pg5 implements Runnable {
-    public final byte a;
-    public final rg5 b;
-    public final String c;
-    public final int d;
+public final class pg5 implements l0a {
+    public final qg5 a;
 
-    public pg5(rg5 rg5Var, String str, int i, byte b) {
-        this.a = b;
-        this.b = rg5Var;
-        this.c = str;
-        this.d = i;
+    public pg5(qg5 qg5Var) {
+        this.a = qg5Var;
     }
 
     @Override
-    public final void run() {
-        long j;
-        ArrayList arrayList = null;
-        switch (this.a) {
-            case 0:
-                rg5 rg5Var = this.b;
-                String str = this.c;
-                int i = this.d;
-                if (rg5Var.e != null) {
-                    rg5Var.e = null;
-                    gl.d3(new pg5(rg5Var, str, i, (byte) 1));
-                    return;
-                }
-                return;
-            default:
-                rg5 rg5Var2 = this.b;
-                String str2 = this.c;
-                int i2 = this.d;
-                rg5Var2.e = null;
-                if (!ae2.T(rg5Var2.x.L1) && rg5Var2.x.M1 != null) {
-                    arrayList = new ArrayList(rg5Var2.x.M1.participants.participants);
-                }
-                ArrayList arrayList2 = arrayList;
-                if (arrayList2 != null) {
-                    Utilities.g.c(new ls6(rg5Var2, str2, i2, arrayList2, (byte) 27));
-                } else {
-                    rg5Var2.h = false;
-                }
-                l0a l0aVar = rg5Var2.d;
-                boolean w = ae2.w(3, rg5Var2.x.L1);
-                if (ae2.T(rg5Var2.x.L1)) {
-                    j = rg5Var2.x.L1.id;
-                } else {
-                    j = 0;
-                }
-                l0aVar.g(str2, w, false, true, false, j, false, 2, i2);
-                return;
+    public final boolean F1(int i) {
+        return true;
+    }
+
+    @Override
+    public final fl6 G0() {
+        return this.a.x.U1;
+    }
+
+    @Override
+    public final fl6 e1() {
+        return null;
+    }
+
+    @Override
+    public final void o(int i) {
+        qg5 qg5Var = this.a;
+        rg5 rg5Var = qg5Var.x;
+        if (i >= 0 && i == qg5Var.n && !qg5Var.h) {
+            boolean z = true;
+            int i2 = qg5Var.f - 1;
+            if (rg5Var.p1.getVisibility() != 0) {
+                z = false;
+            }
+            qg5Var.f();
+            if (qg5Var.f > i2) {
+                rg5Var.E0(i2);
+            }
+            if (!qg5Var.d.e() && rg5Var.j1.W0()) {
+                rg5Var.p1.e(false, z);
+            }
         }
+    }
+
+    @Override
+    public final void a2(ArrayList arrayList) {
     }
 }

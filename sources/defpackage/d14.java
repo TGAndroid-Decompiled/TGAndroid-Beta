@@ -1,60 +1,53 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.view.View;
-import android.widget.FrameLayout;
-public final class d14 extends FrameLayout {
-    public final boolean a;
-    public final x34 b;
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
+public final class d14 implements Runnable {
+    public final byte a;
+    public final q34 b;
 
-    public d14(x34 x34Var, Context context, boolean z) {
-        super(context);
-        this.b = x34Var;
-        this.a = z;
+    public d14(q34 q34Var, byte b) {
+        this.a = b;
+        this.b = q34Var;
     }
 
     @Override
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        x34 x34Var = this.b;
-        k14 k14Var = x34Var.C0;
-        f14 f14Var = x34Var.E0;
-        j14 j14Var = x34Var.H0;
-        if (!this.a && (view == f14Var || view == j14Var)) {
-            canvas.save();
-            float y = k14Var.getY() + k14Var.getMeasuredHeight() + 1.0f;
-            if (view == f14Var) {
-                y = Math.max(y, j14Var.getY() + j14Var.getMeasuredHeight() + 1.0f);
-            }
-            canvas.clipRect(0.0f, y - (gl.M(16.0f) * x34Var.a.e), getMeasuredWidth(), getMeasuredHeight());
-            boolean drawChild = super.drawChild(canvas, view, j);
-            canvas.restore();
-            return drawChild;
-        }
-        return super.drawChild(canvas, view, j);
-    }
-
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        x34 x34Var = this.b;
-        x34Var.L0 = true;
-        x34Var.Z();
-        q14 q14Var = x34Var.U0;
-        if (q14Var != null) {
-            q14Var.a();
-        }
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        x34 x34Var = this.b;
-        x34Var.L0 = false;
-        x34Var.Z();
-        q14 q14Var = x34Var.U0;
-        if (q14Var != null) {
-            q14Var.a();
+    public final void run() {
+        byte b = this.a;
+        q34 q34Var = this.b;
+        switch (b) {
+            case 0:
+                i14 i14Var = q34Var.x.R.H0;
+                if (!i14Var.G) {
+                    i14Var.d(true);
+                    Utilities.B(new d14(q34Var, (byte) 1), new p34(q34Var, (byte) 0));
+                    return;
+                }
+                return;
+            default:
+                ArrayList arrayList = q34Var.r;
+                ArrayList arrayList2 = q34Var.h;
+                r34 r34Var = q34Var.x;
+                w34 w34Var = r34Var.R;
+                if (r34Var.N == q34Var.b) {
+                    arrayList2.remove(arrayList);
+                    r34Var.F = q34Var.c;
+                    r34Var.G = q34Var.d;
+                    r34Var.H = q34Var.e;
+                    r34Var.I = q34Var.f;
+                    r34Var.J = arrayList2;
+                    r34Var.K = q34Var.n;
+                    r34Var.L = new ArrayList(arrayList);
+                    w34Var.H0.d(false);
+                    cc9 adapter = w34Var.E0.getAdapter();
+                    r34 r34Var2 = w34Var.A0;
+                    if (adapter != r34Var2) {
+                        w34Var.E0.setAdapter(r34Var2);
+                    }
+                    r34Var.f();
+                    return;
+                }
+                return;
         }
     }
 }

@@ -1,49 +1,85 @@
 package defpackage;
 
-import android.view.KeyEvent;
-public final class bc8 implements cw4, k8, gj {
-    public final byte a;
-    public final fc8 b;
+import android.animation.AnimatorSet;
+import android.graphics.Paint;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+public final class bc8 extends yx0 {
+    public static final int E1 = 0;
+    public n32 A1;
+    public final ArrayList B1;
+    public final ArrayList C1;
+    public final TLRPC.TL_userContact_old2 D1;
+    public final li4 h1;
+    public final ub8 i1;
+    public final LinearLayout j1;
+    public final vb8 k1;
+    public final View l1;
+    public final View m1;
+    public final TextView n1;
+    public final e o1;
+    public boolean p1;
+    public final Paint q1;
+    public int r1;
+    public AnimatorSet s1;
+    public AnimatorSet t1;
+    public final int u1;
+    public final int v1;
+    public final int w1;
+    public final int x1;
+    public final int y1;
+    public final boolean z1;
 
-    public bc8(fc8 fc8Var, byte b) {
-        this.a = b;
-        this.b = fc8Var;
+    public bc8(org.telegram.ui.ActionBar.e r19, defpackage.mw2 r20, org.telegram.tgnet.TLRPC.User r21, android.net.Uri r22, java.io.File r23, java.lang.String r24, java.lang.String r25, java.lang.String r26, final defpackage.atb r27) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.bc8.<init>(org.telegram.ui.ActionBar.e, mw2, org.telegram.tgnet.TLRPC$User, android.net.Uri, java.io.File, java.lang.String, java.lang.String, java.lang.String, atb):void");
     }
 
     @Override
-    public final boolean c(sr6 sr6Var) {
-        byte b = this.a;
-        fc8 fc8Var = this.b;
-        switch (b) {
-            case 0:
-                return fc8Var.b.containsValue(sr6Var);
-            default:
-                return fc8Var.b.containsValue(sr6Var);
+    public final boolean A() {
+        return false;
+    }
+
+    @Override
+    public final void l0() {
+        super.l0();
+        try {
+            y0();
+        } catch (Exception e) {
+            zd4.g(e, true);
         }
     }
 
     @Override
-    public final void n(KeyEvent keyEvent) {
-        fc8 fc8Var;
-        m8 m8Var;
-        if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0 && (m8Var = (fc8Var = this.b).L) != null && m8Var.isShowing()) {
-            fc8Var.L.d(true);
-        }
+    public final void onStart() {
+        super.onStart();
+        h31.a((FrameLayout) this.b, new az((byte) 11));
     }
 
     @Override
-    public final void y(int i, int i2, boolean z) {
-        byte b = this.a;
-        fc8 fc8Var = this.b;
-        switch (b) {
-            case 3:
-                fc8Var.Z(fc8Var.b, fc8Var.c, z, i);
-                fc8Var.finishFragment();
-                return;
-            default:
-                fc8Var.Z(fc8Var.b, fc8Var.c, z, i);
-                fc8Var.finishFragment();
-                return;
+    public final void onStop() {
+        super.onStop();
+        h31.h((FrameLayout) this.b);
+    }
+
+    public final void y0() {
+        TextView textView = this.n1;
+        if (textView != null) {
+            int v0 = etb.v0(etb.Ji, this.H0);
+            if (!textView.isEnabled()) {
+                v0 &= Integer.MAX_VALUE;
+            }
+            if (textView.getCurrentTextColor() != v0) {
+                textView.setTextColor(v0);
+            }
         }
+    }
+
+    public final void z0(boolean r18) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.bc8.z0(boolean):void");
     }
 }

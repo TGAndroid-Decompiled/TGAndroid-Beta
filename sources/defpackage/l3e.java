@@ -1,4 +1,16 @@
 package defpackage;
-public abstract class l3e {
-    public static final yn a = new yn("AppDataSearch.LIGHTWEIGHT_API", new su5((byte) 15), new Object());
+
+import android.os.IBinder;
+import android.os.IInterface;
+public final class l3e implements IInterface {
+    public final IBinder a;
+
+    public l3e(IBinder iBinder) {
+        this.a = iBinder;
+    }
+
+    @Override
+    public final IBinder asBinder() {
+        return this.a;
+    }
 }

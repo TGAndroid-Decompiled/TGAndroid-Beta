@@ -13,26 +13,26 @@ import androidx.recyclerview.widget.RecyclerView;
 import java.util.ArrayList;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.PhotoViewer;
-public final class jla extends una {
+public final class jla extends vna {
     public float v3;
     public float w3;
     public final gla x3;
     public final hla y3;
-    public final eoa z3;
+    public final foa z3;
 
-    public jla(eoa eoaVar, Context context, ysb ysbVar, gla glaVar, hla hlaVar) {
-        super(context, ysbVar);
-        this.z3 = eoaVar;
+    public jla(foa foaVar, Context context, atb atbVar, gla glaVar, hla hlaVar) {
+        super(context, atbVar);
+        this.z3 = foaVar;
         this.x3 = glaVar;
         this.y3 = hlaVar;
     }
 
     @Override
-    public final void F1(ioa ioaVar) {
+    public final void F1(joa joaVar) {
         float f;
-        int messageId = ioaVar.getMessageId();
+        int messageId = joaVar.getMessageId();
         gla glaVar = this.x3;
-        if (messageId == glaVar.J && ioaVar.c.B()) {
+        if (messageId == glaVar.J && joaVar.c.B()) {
             if (!glaVar.K) {
                 glaVar.L = 0.0f;
                 glaVar.K = true;
@@ -45,10 +45,10 @@ public final class jla extends una {
             } else {
                 f = 1.0f;
             }
-            ioaVar.setHighlightProgress(f);
+            joaVar.setHighlightProgress(f);
             return;
         }
-        ioaVar.setHighlightProgress(0.0f);
+        joaVar.setHighlightProgress(0.0f);
     }
 
     @Override
@@ -58,7 +58,7 @@ public final class jla extends una {
 
     @Override
     public final boolean H1() {
-        return eoa.j0(this.z3.s1);
+        return foa.j0(this.z3.s1);
     }
 
     @Override
@@ -78,14 +78,14 @@ public final class jla extends una {
             }
             return null;
         } catch (Exception e) {
-            ae4.g(e, true);
+            zd4.g(e, true);
             return null;
         }
     }
 
     @Override
     public final Integer a1(int i) {
-        bc9 adapter = getAdapter();
+        cc9 adapter = getAdapter();
         qma qmaVar = this.z3.T;
         if (adapter == qmaVar && qmaVar.e > 0 && i == qmaVar.d.size() - 1) {
             return 0;
@@ -99,16 +99,16 @@ public final class jla extends una {
         int i;
         int i2;
         View childAt2;
-        bc9 adapter = getAdapter();
-        eoa eoaVar = this.z3;
-        e eVar = eoaVar.y1;
-        oma omaVar = eoaVar.f0;
-        zka zkaVar = eoaVar.h0;
+        cc9 adapter = getAdapter();
+        foa foaVar = this.z3;
+        e eVar = foaVar.y1;
+        oma omaVar = foaVar.f0;
+        ala alaVar = foaVar.h0;
         gla glaVar = this.x3;
-        if ((adapter == zkaVar || getAdapter() == omaVar) && getChildCount() > 0 && (childAt = getChildAt(0)) != null && RecyclerView.S(childAt) == 0) {
+        if ((adapter == alaVar || getAdapter() == omaVar) && getChildCount() > 0 && (childAt = getChildAt(0)) != null && RecyclerView.S(childAt) == 0) {
             int top = childAt.getTop();
-            if (eoaVar.r1) {
-                int i3 = eoaVar.s1;
+            if (foaVar.r1) {
+                int i3 = foaVar.s1;
                 if (getAdapter() == omaVar) {
                     i2 = 8;
                 } else {
@@ -117,7 +117,7 @@ public final class jla extends una {
                 if (i3 == i2 && glaVar.n.getChildCount() > 0 && (childAt2 = glaVar.n.getChildAt(0)) != null) {
                     glaVar.n.getClass();
                     if (RecyclerView.S(childAt2) == 0) {
-                        top = gl.V1(eoaVar.q1, top, childAt2.getTop());
+                        top = gl.V1(foaVar.q1, top, childAt2.getTop());
                     }
                 }
             }
@@ -127,22 +127,22 @@ public final class jla extends una {
                     TextPaint textPaint = new TextPaint(1);
                     this.o3 = textPaint;
                     textPaint.setTextSize(gl.M(14.0f));
-                    this.o3.setColor(ctb.v0(ctb.z6, this.o2));
+                    this.o3.setColor(etb.v0(etb.z6, this.o2));
                 }
                 int measuredWidth = getMeasuredWidth() - gl.M(60.0f);
                 StaticLayout staticLayout = this.p3;
                 if (staticLayout == null || staticLayout.getWidth() != measuredWidth) {
-                    z = (eVar == null || !ae2.V(eVar.getMessagesController().M0(Long.valueOf(-eoaVar.m1)))) ? false : false;
-                    if (eoaVar.k0()) {
+                    z = (eVar == null || !ae2.V(eVar.getMessagesController().M0(Long.valueOf(-foaVar.m1)))) ? false : false;
+                    if (foaVar.k0()) {
                         if (z) {
-                            i = 2131746352;
+                            i = 2131746350;
                         } else {
-                            i = 2131746348;
+                            i = 2131746346;
                         }
                     } else {
-                        i = 2131746347;
+                        i = 2131746345;
                     }
-                    this.p3 = new StaticLayout(ve6.M0(i, null), this.o3, measuredWidth, Layout.Alignment.ALIGN_CENTER, 1.0f, 0.0f, false);
+                    this.p3 = new StaticLayout(ue6.M0(i, null), this.o3, measuredWidth, Layout.Alignment.ALIGN_CENTER, 1.0f, 0.0f, false);
                     this.q3 = 0.0f;
                     this.r3 = measuredWidth;
                     for (int i4 = 0; i4 < this.p3.getLineCount(); i4++) {
@@ -151,7 +151,7 @@ public final class jla extends una {
                     }
                 }
                 canvas.save();
-                mm9.m(this.p3.getHeight() + gl.M(64.0f), 2.0f, top, ((getWidth() - this.q3) / 2.0f) - this.r3, canvas);
+                nm9.m(this.p3.getHeight() + gl.M(64.0f), 2.0f, top, ((getWidth() - this.q3) / 2.0f) - this.r3, canvas);
                 this.p3.draw(canvas);
                 canvas.restore();
             }
@@ -167,19 +167,19 @@ public final class jla extends una {
             }
             invalidate();
         }
-        lgc lgcVar = this.s3;
-        if (lgcVar == null) {
+        ngc ngcVar = this.s3;
+        if (ngcVar == null) {
             int currentAccount = eVar.getCurrentAccount();
-            lgc[] lgcVarArr = lgc.f;
-            if (lgcVarArr[currentAccount] == null) {
-                lgcVarArr[currentAccount] = new lgc(currentAccount);
+            ngc[] ngcVarArr = ngc.f;
+            if (ngcVarArr[currentAccount] == null) {
+                ngcVarArr[currentAccount] = new ngc(currentAccount);
             }
-            lgcVar = lgcVarArr[currentAccount];
-            this.s3 = lgcVar;
+            ngcVar = ngcVarArr[currentAccount];
+            this.s3 = ngcVar;
         }
-        lgcVar.a(this);
-        if (!eoaVar.r1) {
-            eoaVar.s1 = -1;
+        ngcVar.a(this);
+        if (!foaVar.r1) {
+            foaVar.s1 = -1;
         }
     }
 
@@ -216,9 +216,9 @@ public final class jla extends una {
 
     @Override
     public final int getColumnsCount() {
-        eoa eoaVar = this.z3;
-        boolean j0 = eoa.j0(eoaVar.s1);
-        int[] iArr = eoaVar.p1;
+        foa foaVar = this.z3;
+        boolean j0 = foa.j0(foaVar.s1);
+        int[] iArr = foaVar.p1;
         if (j0) {
             return iArr[1];
         }
@@ -231,21 +231,21 @@ public final class jla extends una {
     }
 
     @Override
-    public final bb9 getMovingAdapter() {
-        eoa eoaVar = this.z3;
-        if (eoa.j0(eoaVar.s1)) {
-            return eoaVar.v1(eoaVar.s1);
+    public final cb9 getMovingAdapter() {
+        foa foaVar = this.z3;
+        if (foa.j0(foaVar.s1)) {
+            return foaVar.v1(foaVar.s1);
         }
-        return eoaVar.K;
+        return foaVar.K;
     }
 
     @Override
-    public final bb9 getSupportingAdapter() {
-        eoa eoaVar = this.z3;
-        if (eoa.j0(eoaVar.s1)) {
-            return eoaVar.w1(eoaVar.s1);
+    public final cb9 getSupportingAdapter() {
+        foa foaVar = this.z3;
+        if (foa.j0(foaVar.s1)) {
+            return foaVar.w1(foaVar.s1);
         }
-        return eoaVar.L;
+        return foaVar.L;
     }
 
     @Override
@@ -257,13 +257,13 @@ public final class jla extends una {
     public final void o0(int i) {
         e eVar;
         boolean z = this.J1;
-        eoa eoaVar = this.z3;
-        if (z && eoaVar.getSelectedTab() == 11 && (eVar = eoaVar.y1) != null) {
+        foa foaVar = this.z3;
+        if (z && foaVar.getSelectedTab() == 11 && (eVar = foaVar.y1) != null) {
             gl.u1(eVar.getParentActivity().getCurrentFocus());
         }
-        eoaVar.C();
-        bc9 adapter = getAdapter();
-        nna nnaVar = eoaVar.Q;
+        foaVar.C();
+        cc9 adapter = getAdapter();
+        nna nnaVar = foaVar.Q;
         if (adapter == nnaVar) {
             ArrayList arrayList = nnaVar.h;
             arrayList.clear();

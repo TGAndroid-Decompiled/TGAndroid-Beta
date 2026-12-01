@@ -1,17 +1,19 @@
 package defpackage;
-public final class p9f implements gv7 {
-    public static final p9f a = new Object();
-
-    static {
-        nsb.z(nsb.q(qsd.class, nsb.u(nsb.q(qsd.class, new kqd(1)), 2)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            hv7 hv7Var = (hv7) obj2;
-            throw null;
+public abstract class p9f {
+    public static String a(int i) {
+        if (i != 100) {
+            if (i != 102) {
+                if (i != 104) {
+                    if (i == 105) {
+                        return "PASSIVE";
+                    }
+                    af8.d();
+                    return null;
+                }
+                return "LOW_POWER";
+            }
+            return "BALANCED_POWER_ACCURACY";
         }
-        throw new ClassCastException();
+        return "HIGH_ACCURACY";
     }
 }

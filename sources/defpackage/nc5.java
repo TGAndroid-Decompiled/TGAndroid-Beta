@@ -1,69 +1,67 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-public final class nc5 extends soe {
-    public final ArrayList a;
-    public final ArrayList b;
-    public final qc5 c;
+import android.animation.ValueAnimator;
+import android.graphics.LinearGradient;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.Shader;
+import android.view.View;
+public final class nc5 implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final int b;
+    public final int c;
+    public final int d;
+    public final int e;
+    public final View f;
 
-    public nc5(qc5 qc5Var, ArrayList arrayList, ArrayList arrayList2) {
-        this.c = qc5Var;
-        this.a = arrayList;
-        this.b = arrayList2;
+    public nc5(View view, int i, int i2, int i3, int i4, byte b) {
+        this.a = b;
+        this.f = view;
+        this.b = i;
+        this.c = i2;
+        this.d = i3;
+        this.e = i4;
     }
 
     @Override
-    public final boolean a(int i, int i2) {
-        return true;
-    }
-
-    @Override
-    public final boolean b(int i, int i2) {
-        TLRPC.GroupCallParticipant groupCallParticipant;
-        TLRPC.GroupCallParticipant groupCallParticipant2;
-        ArrayList arrayList = this.a;
-        int size = arrayList.size();
-        qc5 qc5Var = this.c;
-        if (i < size && i2 < qc5Var.e.size()) {
-            return ((zd2) arrayList.get(i)).equals(qc5Var.e.get(i2));
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        int i = this.e;
+        int i2 = this.d;
+        int i3 = this.c;
+        int i4 = this.b;
+        View view = this.f;
+        switch (b) {
+            case 0:
+                oc5 oc5Var = (oc5) view;
+                oc5Var.M = yn2.f(((Float) valueAnimator.getAnimatedValue()).floatValue(), i4, i3);
+                oc5Var.N = yn2.f(((Float) valueAnimator.getAnimatedValue()).floatValue(), i2, i);
+                oc5Var.G.setColorFilter(new PorterDuffColorFilter(oc5Var.M, PorterDuff.Mode.MULTIPLY));
+                oc5Var.F.setColor(oc5Var.M);
+                oc5Var.r.setColor(oc5Var.N);
+                oc5Var.K.d(yn2.o(oc5Var.N, 38));
+                oc5Var.invalidate();
+                return;
+            case 1:
+                kd5 kd5Var = (kd5) view;
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                kd5Var.B0 = yn2.f(floatValue, i4, i3);
+                int f = yn2.f(floatValue, i2, i);
+                kd5Var.D0 = f;
+                kd5Var.T.setColor(f);
+                if (kd5Var.S > 0.0f) {
+                    kd5Var.invalidate();
+                    return;
+                }
+                return;
+            default:
+                a5b a5bVar = (a5b) view;
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                a5bVar.r = yn2.f(floatValue2, i4, i3);
+                a5bVar.s = yn2.f(floatValue2, i2, i);
+                a5bVar.E = new LinearGradient(0.0f, 0.0f, 255.0f, 0.0f, new int[]{a5bVar.r, a5bVar.s}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP);
+                a5bVar.invalidate();
+                return;
         }
-        int size2 = i - arrayList.size();
-        ArrayList arrayList2 = qc5Var.e;
-        ArrayList arrayList3 = qc5Var.e;
-        ArrayList arrayList4 = qc5Var.f;
-        int size3 = i2 - arrayList2.size();
-        ArrayList arrayList5 = this.b;
-        if (size3 >= 0 && size3 < arrayList4.size() && size2 >= 0 && size2 < arrayList5.size()) {
-            if (a87.B1(((TLRPC.GroupCallParticipant) arrayList5.get(size2)).peer) == a87.B1(((TLRPC.GroupCallParticipant) arrayList4.get(size3)).peer)) {
-                return true;
-            }
-            return false;
-        }
-        if (i < arrayList.size()) {
-            groupCallParticipant = ((zd2) arrayList.get(i)).a;
-        } else {
-            groupCallParticipant = (TLRPC.GroupCallParticipant) arrayList5.get(size2);
-        }
-        if (i2 < arrayList3.size()) {
-            groupCallParticipant2 = ((zd2) arrayList3.get(i2)).a;
-        } else {
-            groupCallParticipant2 = (TLRPC.GroupCallParticipant) arrayList4.get(size3);
-        }
-        if (a87.B1(groupCallParticipant.peer) == a87.B1(groupCallParticipant2.peer)) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final int c() {
-        qc5 qc5Var = this.c;
-        return qc5Var.f.size() + qc5Var.e.size();
-    }
-
-    @Override
-    public final int d() {
-        return this.b.size() + this.a.size();
     }
 }

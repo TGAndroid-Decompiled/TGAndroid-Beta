@@ -1,5 +1,5 @@
 package defpackage;
-public final class v22 implements ed, c32, cx4 {
+public final class v22 implements ed, c32, bx4 {
     public final e32 a;
 
     public v22(e32 e32Var) {
@@ -15,7 +15,7 @@ public final class v22 implements ed, c32, cx4 {
     }
 
     @Override
-    public final Object i(Object obj) {
+    public final Object j(Object obj) {
         boolean z;
         Void r1 = (Void) obj;
         if (this.a.d.y2.getKeyboardHeight() >= gl.M(20.0f)) {

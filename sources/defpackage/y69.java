@@ -1,151 +1,233 @@
 package defpackage;
 
-import android.animation.ObjectAnimator;
-import android.content.Context;
 import android.graphics.Canvas;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.PathMeasure;
+import android.graphics.RectF;
 import android.graphics.drawable.Drawable;
-import android.text.TextUtils;
-import android.util.Property;
 import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import java.util.ArrayList;
-import org.telegram.ui.Components.RadioButton;
-public class y69 extends FrameLayout {
-    public final TextView a;
-    public final RadioButton b;
-    public boolean c;
+import android.view.animation.DecelerateInterpolator;
+public final class y69 {
+    public static DecelerateInterpolator y;
+    public final View i;
+    public boolean k;
+    public boolean l;
+    public Drawable m;
+    public Drawable n;
+    public final Paint p;
+    public boolean s;
+    public long a = 0;
+    public float b = 0.0f;
+    public float c = 0.0f;
+    public float d = 0.0f;
+    public long e = 0;
+    public float f = 0.0f;
+    public final RectF g = new RectF();
+    public final RectF h = new RectF();
+    public float j = 1.0f;
+    public int o = -1;
+    public int q = gl.M(4.0f);
+    public Paint r = null;
+    public float t = 3000.0f;
+    private final Path u = new Path();
+    public final Matrix v = new Matrix();
+    public final PathMeasure w = new PathMeasure();
+    private final Path x = new Path();
 
-    public y69(Context context, ysb ysbVar) {
-        super(context);
-        int i;
-        int i2;
-        int i3;
-        TextView textView = new TextView(context);
-        this.a = textView;
-        aub.X(textView, ctb.G6, ysbVar);
-        yo8.w(textView, 1, 16.0f, 1, 1);
-        textView.setSingleLine(true);
-        textView.setEllipsize(TextUtils.TruncateAt.END);
-        if (ve6.a0) {
-            i = 5;
-        } else {
-            i = 3;
+    public y69(View view) {
+        if (y == null) {
+            y = new DecelerateInterpolator();
         }
-        textView.setGravity(i | 16);
-        if (ve6.a0) {
-            i2 = 5;
-        } else {
-            i2 = 3;
-        }
-        addView(textView, uxe.d(-1, -1.0f, i2 | 48, 21.0f, 0.0f, 21.0f, 0.0f));
-        RadioButton radioButton = new RadioButton(context);
-        this.b = radioButton;
-        radioButton.setSize(gl.M(20.0f));
-        aub.O(radioButton, ctb.g7, ctb.h7, ysbVar);
-        boolean z = ve6.a0;
-        int i4 = (z ? 3 : 5) | 48;
-        if (z) {
-            i3 = 22;
-        } else {
-            i3 = 0;
-        }
-        addView(radioButton, uxe.d(22, 22.0f, i4, i3, 14.0f, z ? 0 : 22, 0.0f));
+        Paint paint = new Paint(1);
+        this.p = paint;
+        Paint.Style style = Paint.Style.STROKE;
+        paint.setStyle(style);
+        Paint.Cap cap = Paint.Cap.ROUND;
+        paint.setStrokeCap(cap);
+        paint.setStrokeWidth(gl.M(3.0f));
+        Paint paint2 = new Paint(1);
+        paint2.setStyle(style);
+        paint2.setStrokeCap(cap);
+        paint2.setStrokeWidth(gl.M(2.0f));
+        new Paint(1);
+        this.i = view;
     }
 
-    public final void a(boolean z, boolean z2) {
-        this.b.a(z, z2);
-    }
-
-    public final void b(ArrayList arrayList, boolean z) {
-        float f;
-        float f2;
-        super.setEnabled(z);
-        RadioButton radioButton = this.b;
-        float f3 = 0.5f;
-        TextView textView = this.a;
-        if (arrayList != null) {
-            if (z) {
-                f2 = 1.0f;
+    public final void a(Canvas canvas) {
+        Paint paint;
+        Drawable drawable = this.n;
+        RectF rectF = this.g;
+        if (drawable != null) {
+            drawable.setAlpha((int) (this.j * 255.0f * 1.0f));
+            this.n.setBounds((int) rectF.left, (int) rectF.top, (int) rectF.right, (int) rectF.bottom);
+            this.n.draw(canvas);
+        }
+        Drawable drawable2 = this.m;
+        if (drawable2 != null) {
+            if (this.n != null) {
+                drawable2.setAlpha((int) nf4.z(1.0f, this.j, 255.0f, 1.0f));
             } else {
-                f2 = 0.5f;
+                drawable2.setAlpha(255);
             }
-            float[] fArr = {f2};
-            Property property = View.ALPHA;
-            arrayList.add(ObjectAnimator.ofFloat(textView, property, fArr));
-            if (z) {
-                f3 = 1.0f;
-            }
-            arrayList.add(ObjectAnimator.ofFloat(radioButton, property, f3));
+            this.m.setBounds((int) rectF.left, (int) rectF.top, (int) rectF.right, (int) rectF.bottom);
+            this.m.draw(canvas);
+        }
+        if (!this.k && !this.l) {
+            g(false);
             return;
         }
-        if (z) {
-            f = 1.0f;
+        Paint paint2 = this.r;
+        if (paint2 != null) {
+            paint = paint2;
         } else {
-            f = 0.5f;
+            int i = this.o;
+            Paint paint3 = this.p;
+            paint3.setColor(i);
+            if (this.l) {
+                paint3.setAlpha((int) (this.j * 255.0f * 1.0f));
+            } else {
+                paint3.setAlpha(255);
+            }
+            paint = paint3;
         }
-        textView.setAlpha(f);
+        float f = rectF.left;
+        float f2 = this.q;
+        RectF rectF2 = this.h;
+        rectF2.set(f + f2, rectF.top + f2, rectF.right - f2, rectF.bottom - f2);
+        b(this.b - 90.0f, Math.max(4.0f, this.f * 360.0f), canvas, paint, rectF2);
+        g(true);
+    }
+
+    public final void b(float f, float f2, Canvas canvas, Paint paint, RectF rectF) {
+        if (this.s) {
+            float height = rectF.height() * 0.32f;
+            if (Math.abs(f2) == 360.0f) {
+                canvas.drawRoundRect(rectF, height, height, paint);
+                return;
+            }
+            float f3 = ((((int) f) / 90) * 90) + 90;
+            float f4 = (-199.0f) + f3;
+            float f5 = ((f + f2) - f4) / 360.0f;
+            this.u.rewind();
+            this.u.addRoundRect(rectF, height, height, Path.Direction.CW);
+            Matrix matrix = this.v;
+            matrix.reset();
+            matrix.postRotate(f3, rectF.centerX(), rectF.centerY());
+            this.u.transform(matrix);
+            Path path = this.u;
+            PathMeasure pathMeasure = this.w;
+            pathMeasure.setPath(path, false);
+            float length = pathMeasure.getLength();
+            this.x.reset();
+            pathMeasure.getSegment(((f - f4) / 360.0f) * length, length * f5, this.x, true);
+            this.x.rLineTo(0.0f, 0.0f);
+            canvas.drawPath(this.x, paint);
+            if (f5 > 1.0f) {
+                b(f + 90.0f, f2 - 90.0f, canvas, paint, rectF);
+                return;
+            }
+            return;
+        }
+        canvas.drawArc(rectF, f, f2, false, paint);
+    }
+
+    public final void c() {
+        int M = gl.M(2.0f);
+        RectF rectF = this.g;
+        int i = ((int) rectF.left) - M;
+        int i2 = ((int) rectF.top) - M;
+        int i3 = M << 1;
+        this.i.invalidate(i, i2, ((int) rectF.right) + i3, ((int) rectF.bottom) + i3);
+    }
+
+    public final void d(Drawable drawable, boolean z, boolean z2) {
+        Drawable drawable2;
+        this.a = System.currentTimeMillis();
+        if (z2 && (drawable2 = this.m) != drawable) {
+            this.n = drawable2;
+            this.l = this.k;
+            this.j = 1.0f;
+            e(z2, 1.0f);
+        } else {
+            this.n = null;
+            this.l = false;
+        }
+        this.k = z;
+        this.m = drawable;
+        if (!z2) {
+            this.i.invalidate();
+        } else {
+            c();
+        }
+    }
+
+    public final void e(boolean z, float f) {
+        if (f != 1.0f && this.j != 0.0f && this.n != null) {
+            this.j = 0.0f;
+            this.n = null;
+        }
+        if (!z) {
+            this.f = f;
+            this.d = f;
+        } else {
+            float f2 = this.f;
+            if (f2 > f) {
+                this.f = f;
+                f2 = f;
+            }
+            this.d = f2;
+        }
+        this.c = f;
+        this.e = 0L;
+        c();
+    }
+
+    public final void f(int i, int i2, int i3, int i4) {
+        this.g.set(i, i2, i3, i4);
+    }
+
+    public final void g(boolean z) {
+        long currentTimeMillis = System.currentTimeMillis();
+        long j = currentTimeMillis - this.a;
+        this.a = currentTimeMillis;
         if (z) {
-            f3 = 1.0f;
-        }
-        radioButton.setAlpha(f3);
-    }
-
-    public final void c(String str, boolean z, boolean z2) {
-        this.a.setText(str);
-        this.b.a(z, false);
-        this.c = z2;
-        setWillNotDraw(!z2);
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        float M;
-        int i;
-        if (this.c) {
-            if (ve6.a0) {
-                M = 0.0f;
-            } else {
-                M = gl.M(20.0f);
+            if (this.f != 1.0f) {
+                this.b = (((float) (360 * j)) / this.t) + this.b;
+                float f = this.c;
+                float f2 = this.d;
+                float f3 = f - f2;
+                if (f3 > 0.0f) {
+                    long j2 = this.e + j;
+                    this.e = j2;
+                    if (j2 >= 300) {
+                        this.f = f;
+                        this.d = f;
+                        this.e = 0L;
+                    } else {
+                        this.f = (y.getInterpolation(((float) j2) / 300.0f) * f3) + f2;
+                    }
+                }
+                c();
             }
-            float f = M;
-            float measuredHeight = getMeasuredHeight() - 1;
-            int measuredWidth = getMeasuredWidth();
-            if (ve6.a0) {
-                i = gl.M(20.0f);
-            } else {
-                i = 0;
+            if (this.f >= 1.0f && this.n != null) {
+                float f4 = this.j - (((float) j) / 200.0f);
+                this.j = f4;
+                if (f4 <= 0.0f) {
+                    this.j = 0.0f;
+                    this.n = null;
+                }
+                c();
             }
-            canvas.drawLine(f, measuredHeight, measuredWidth - i, getMeasuredHeight() - 1, ctb.j0);
+        } else if (this.n != null) {
+            float f5 = this.j - (((float) j) / 200.0f);
+            this.j = f5;
+            if (f5 <= 0.0f) {
+                this.j = 0.0f;
+                this.n = null;
+            }
+            c();
         }
-    }
-
-    @Override
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        accessibilityNodeInfo.setClassName("android.widget.RadioButton");
-        accessibilityNodeInfo.setCheckable(true);
-        accessibilityNodeInfo.setChecked(this.b.f);
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        setMeasuredDimension(View.MeasureSpec.getSize(i), gl.M(50.0f) + (this.c ? 1 : 0));
-        int measuredWidth = ((getMeasuredWidth() - getPaddingLeft()) - getPaddingRight()) - gl.M(34.0f);
-        this.b.measure(View.MeasureSpec.makeMeasureSpec(gl.M(22.0f), Integer.MIN_VALUE), View.MeasureSpec.makeMeasureSpec(gl.M(22.0f), 1073741824));
-        this.a.measure(View.MeasureSpec.makeMeasureSpec(measuredWidth, 1073741824), View.MeasureSpec.makeMeasureSpec(getMeasuredHeight(), 1073741824));
-    }
-
-    public void setRadioIcon(Drawable drawable) {
-        this.b.setIcon(drawable);
-    }
-
-    public void setTextColor(int i) {
-        this.a.setTextColor(i);
-    }
-
-    public y69(Context context) {
-        this(context, null);
     }
 }

@@ -15,22 +15,22 @@ import java.util.concurrent.CancellationException;
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.atomic.AtomicInteger;
 import org.telegram.messenger.MediaController;
-public final class k70 implements yr6, vu4, a07 {
+public final class k70 implements xr6, uu4, zz6 {
     public long a;
     public Object b;
     public Object c;
     public Object d;
     public final Object e;
 
-    public k70(android.content.Context r23, defpackage.wn8 r24, final defpackage.j70 r25, boolean r26, int r27, defpackage.ysb r28) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.k70.<init>(android.content.Context, wn8, j70, boolean, int, ysb):void");
+    public k70(android.content.Context r23, defpackage.xn8 r24, final defpackage.j70 r25, boolean r26, int r27, defpackage.atb r28) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.k70.<init>(android.content.Context, xn8, j70, boolean, int, atb):void");
     }
 
     @Override
-    public final void a(int i, eea eeaVar) {
+    public final void a(int i, fea feaVar) {
         Bundle bundle = Bundle.EMPTY;
         boolean isEmpty = bundle.isEmpty();
-        Bundle bundle2 = eeaVar.c;
+        Bundle bundle2 = feaVar.c;
         if (isEmpty) {
             bundle = bundle2;
         } else if (!bundle2.isEmpty()) {
@@ -38,78 +38,78 @@ public final class k70 implements yr6, vu4, a07 {
             bundle3.putAll(bundle);
             bundle = bundle3;
         }
-        u07 u07Var = ((u17) this.e).p;
-        String str = eeaVar.b;
-        u07Var.getClass();
+        t07 t07Var = ((t17) this.e).p;
+        String str = feaVar.b;
+        t07Var.getClass();
         if (!TextUtils.isEmpty(str)) {
-            ((k07) u07Var.b).a.sendSessionEvent(str, bundle);
+            ((j07) t07Var.b).a.sendSessionEvent(str, bundle);
         } else {
-            ue6.j("event cannot be null or empty");
+            te6.i("event cannot be null or empty");
         }
     }
 
     @Override
-    public final void f(int i, nk8 nk8Var) {
+    public final void f(int i, pk8 pk8Var) {
         byte b;
-        u17 u17Var = (u17) this.e;
-        c17 c17Var = u17Var.j;
-        c17Var.t();
-        cl8 cl8Var = c17Var.t;
-        if (cl8Var.m0(20)) {
+        t17 t17Var = (t17) this.e;
+        b17 b17Var = t17Var.j;
+        b17Var.t();
+        el8 el8Var = b17Var.t;
+        if (el8Var.m0(20)) {
             b = 4;
         } else {
             b = 0;
         }
-        if (u17Var.v != b) {
-            u17Var.v = b;
-            ((k07) u17Var.p.b).a.setFlags(b | 3);
+        if (t17Var.v != b) {
+            t17Var.v = b;
+            ((j07) t17Var.p.b).a.setFlags(b | 3);
         }
-        u17Var.q0(cl8Var);
+        t17Var.q0(el8Var);
     }
 
     @Override
-    public final void i(int i, afa afaVar, boolean z, boolean z2, int i2) {
-        u17 u17Var = (u17) this.e;
-        c17 c17Var = u17Var.j;
-        c17Var.t();
-        u17Var.q0(c17Var.t);
-    }
-
-    public final boolean j() {
-        return ((sjc) this.b).V;
+    public final void i(int i, bfa bfaVar, boolean z, boolean z2, int i2) {
+        t17 t17Var = (t17) this.e;
+        b17 b17Var = t17Var.j;
+        b17Var.t();
+        t17Var.q0(b17Var.t);
     }
 
     @Override
-    public final void k(Throwable th) {
-        if (this != ((u17) ((k70) this.e).e).u) {
+    public final void j(Throwable th) {
+        if (this != ((t17) ((k70) this.e).e).u) {
             return;
         }
-        ald.f("MediaSessionLegacyStub", "Failed to load bitmap: " + th.getMessage());
+        bld.f("MediaSessionLegacyStub", "Failed to load bitmap: " + th.getMessage());
+    }
+
+    public final boolean k() {
+        return ((vjc) this.b).V;
     }
 
     public final void l(long j, float f) {
         long j2;
         File file = (File) this.c;
-        sjc sjcVar = (sjc) this.b;
-        if (!sjcVar.V) {
+        vjc vjcVar = (vjc) this.b;
+        if (!vjcVar.V) {
             if (j < 0) {
                 j2 = file.length();
             } else {
                 j2 = j;
             }
-            if (!sjcVar.X && this.a == j2) {
+            if (!vjcVar.X && this.a == j2) {
                 return;
             }
             this.a = j2;
             MediaController mediaController = (MediaController) this.e;
-            xr6 xr6Var = (xr6) this.d;
+            wr6 wr6Var = (wr6) this.d;
             ConcurrentHashMap concurrentHashMap = MediaController.W1;
-            sjc sjcVar2 = xr6Var.b;
-            boolean z = sjcVar2.W;
+            vjc vjcVar2 = wr6Var.b;
+            boolean z = vjcVar2.W;
             if (z) {
-                sjcVar2.W = false;
+                vjcVar2.W = false;
             }
-            gl.d3(new uq6(mediaController, false, false, xr6Var, file, f, 0L, z, j2));
+            gl.d3(new tq6(mediaController, false, false, wr6Var, file, f, 0L, z, j2));
         }
     }
 
@@ -120,96 +120,96 @@ public final class k70 implements yr6, vu4, a07 {
 
     public final void n() {
         a00 a00Var;
-        u17 u17Var = (u17) this.e;
-        c17 c17Var = u17Var.j;
-        c17Var.t();
-        cl8 cl8Var = c17Var.t;
-        cl8Var.H().getClass();
-        u07 u07Var = u17Var.p;
-        if (cl8Var.m0(21)) {
-            a00Var = cl8Var.F();
+        t17 t17Var = (t17) this.e;
+        b17 b17Var = t17Var.j;
+        b17Var.t();
+        el8 el8Var = b17Var.t;
+        el8Var.H().getClass();
+        t07 t07Var = t17Var.p;
+        if (el8Var.m0(21)) {
+            a00Var = el8Var.F();
         } else {
             a00Var = a00.i;
         }
-        ((k07) u07Var.b).a.setPlaybackToLocal(a00Var.b());
+        ((j07) t07Var.b).a.setPlaybackToLocal(a00Var.b());
     }
 
-    public final void o(jw6 jw6Var) {
+    public final void o(iw6 iw6Var) {
         v();
-        u17 u17Var = (u17) this.e;
-        u07 u07Var = u17Var.p;
-        if (jw6Var == null) {
-            ((k07) u07Var.b).a.setRatingType(0);
+        t17 t17Var = (t17) this.e;
+        t07 t07Var = t17Var.p;
+        if (iw6Var == null) {
+            ((j07) t07Var.b).a.setRatingType(0);
         } else {
-            ((k07) u07Var.b).a.setRatingType(q56.e(jw6Var.d.i));
+            ((j07) t07Var.b).a.setRatingType(p56.e(iw6Var.d.i));
         }
-        c17 c17Var = u17Var.j;
-        c17Var.t();
-        u17Var.q0(c17Var.t);
+        b17 b17Var = t17Var.j;
+        b17Var.t();
+        t17Var.q0(b17Var.t);
     }
 
     @Override
     public final void onSuccess(Object obj) {
         Bitmap bitmap = (Bitmap) obj;
-        u17 u17Var = (u17) ((k70) this.e).e;
-        if (this != u17Var.u) {
+        t17 t17Var = (t17) ((k70) this.e).e;
+        if (this != t17Var.u) {
             return;
         }
-        u17Var.p.T(q56.b((rw6) this.b, (String) this.c, (Uri) this.d, this.a, bitmap));
-        c17 c17Var = u17Var.j;
-        jhc.X(c17Var.o, new w07(c17Var, (byte) 0));
+        t17Var.p.T(p56.b((qw6) this.b, (String) this.c, (Uri) this.d, this.a, bitmap));
+        b17 b17Var = t17Var.j;
+        mhc.X(b17Var.o, new v07(b17Var, (byte) 0));
     }
 
-    public final void p(int i, cl8 cl8Var) {
-        rw6 rw6Var;
+    public final void p(int i, el8 el8Var) {
+        qw6 qw6Var;
         byte b;
-        u17 u17Var = (u17) this.e;
-        t(cl8Var.T0());
-        if (cl8Var.m0(18)) {
-            rw6Var = cl8Var.g0();
+        t17 t17Var = (t17) this.e;
+        t(el8Var.T0());
+        if (el8Var.m0(18)) {
+            qw6Var = el8Var.g0();
         } else {
-            rw6Var = rw6.M;
+            qw6Var = qw6.M;
         }
-        q(rw6Var);
-        cl8Var.U0();
+        q(qw6Var);
+        el8Var.U0();
         v();
-        s(cl8Var.F0());
-        r(cl8Var.x0());
-        cl8Var.H();
+        s(el8Var.F0());
+        r(el8Var.x0());
+        el8Var.H();
         n();
-        if (cl8Var.m0(20)) {
+        if (el8Var.m0(20)) {
             b = 4;
         } else {
             b = 0;
         }
-        if (u17Var.v != b) {
-            u17Var.v = b;
-            ((k07) u17Var.p.b).a.setFlags(b | 3);
+        if (t17Var.v != b) {
+            t17Var.v = b;
+            ((j07) t17Var.p.b).a.setFlags(b | 3);
         }
-        o(cl8Var.S0());
+        o(el8Var.S0());
     }
 
-    public final void q(rw6 rw6Var) {
-        u17 u17Var = (u17) this.e;
-        u07 u07Var = u17Var.p;
-        CharSequence queueTitle = ((cs6) ((uh4) u07Var.c).b).a.getQueueTitle();
-        CharSequence charSequence = rw6Var.a;
+    public final void q(qw6 qw6Var) {
+        t17 t17Var = (t17) this.e;
+        t07 t07Var = t17Var.p;
+        CharSequence queueTitle = ((bs6) ((th4) t07Var.c).b).a.getQueueTitle();
+        CharSequence charSequence = qw6Var.a;
         if (!TextUtils.equals(queueTitle, charSequence)) {
-            if (!u17Var.l0()) {
+            if (!t17Var.l0()) {
                 charSequence = null;
             }
-            ((k07) u07Var.b).a.setQueueTitle(charSequence);
+            ((j07) t07Var.b).a.setQueueTitle(charSequence);
         }
     }
 
     public final void r(int i) {
-        u07 u07Var = ((u17) this.e).p;
-        int i2 = q56.a;
+        t07 t07Var = ((t17) this.e).p;
+        int i2 = p56.a;
         byte b = 0;
         if (i != 0) {
             if (i != 1) {
                 if (i != 2) {
-                    ald.f("LegacyConversions", "Unrecognized RepeatMode: " + i + " was converted to `PlaybackStateCompat.REPEAT_MODE_NONE`");
+                    bld.f("LegacyConversions", "Unrecognized RepeatMode: " + i + " was converted to `PlaybackStateCompat.REPEAT_MODE_NONE`");
                 } else {
                     b = 2;
                 }
@@ -217,18 +217,18 @@ public final class k70 implements yr6, vu4, a07 {
                 b = 1;
             }
         }
-        k07 k07Var = (k07) u07Var.b;
-        if (k07Var.j != b) {
-            k07Var.j = b;
-            synchronized (k07Var.d) {
-                int beginBroadcast = k07Var.f.beginBroadcast() - 1;
+        j07 j07Var = (j07) t07Var.b;
+        if (j07Var.j != b) {
+            j07Var.j = b;
+            synchronized (j07Var.d) {
+                int beginBroadcast = j07Var.f.beginBroadcast() - 1;
                 while (true) {
-                    RemoteCallbackList remoteCallbackList = k07Var.f;
+                    RemoteCallbackList remoteCallbackList = j07Var.f;
                     if (beginBroadcast >= 0) {
                         try {
-                            ((kn5) remoteCallbackList.getBroadcastItem(beginBroadcast)).g(b);
+                            ((jn5) remoteCallbackList.getBroadcastItem(beginBroadcast)).g(b);
                         } catch (RemoteException | SecurityException e) {
-                            ald.d("MediaSessionCompat", "Dead object in setRepeatMode.", e);
+                            bld.d("MediaSessionCompat", "Dead object in setRepeatMode.", e);
                         }
                         beginBroadcast--;
                     } else {
@@ -240,20 +240,20 @@ public final class k70 implements yr6, vu4, a07 {
     }
 
     public final void s(boolean z) {
-        u07 u07Var = ((u17) this.e).p;
-        int i = q56.a;
-        k07 k07Var = (k07) u07Var.b;
-        if (k07Var.k != z) {
-            k07Var.k = z ? 1 : 0;
-            synchronized (k07Var.d) {
-                int beginBroadcast = k07Var.f.beginBroadcast() - 1;
+        t07 t07Var = ((t17) this.e).p;
+        int i = p56.a;
+        j07 j07Var = (j07) t07Var.b;
+        if (j07Var.k != z) {
+            j07Var.k = z ? 1 : 0;
+            synchronized (j07Var.d) {
+                int beginBroadcast = j07Var.f.beginBroadcast() - 1;
                 while (true) {
-                    RemoteCallbackList remoteCallbackList = k07Var.f;
+                    RemoteCallbackList remoteCallbackList = j07Var.f;
                     if (beginBroadcast >= 0) {
                         try {
-                            ((kn5) remoteCallbackList.getBroadcastItem(beginBroadcast)).i(z ? 1 : 0);
+                            ((jn5) remoteCallbackList.getBroadcastItem(beginBroadcast)).i(z ? 1 : 0);
                         } catch (RemoteException | SecurityException e) {
-                            ald.d("MediaSessionCompat", "Dead object in setShuffleMode.", e);
+                            bld.d("MediaSessionCompat", "Dead object in setShuffleMode.", e);
                         }
                         beginBroadcast--;
                     } else {
@@ -264,8 +264,8 @@ public final class k70 implements yr6, vu4, a07 {
         }
     }
 
-    public final void t(cxb cxbVar) {
-        w(cxbVar);
+    public final void t(exb exbVar) {
+        w(exbVar);
         v();
     }
 
@@ -287,17 +287,17 @@ public final class k70 implements yr6, vu4, a07 {
         Uri uri;
         long j;
         Uri uri2;
-        rw6 rw6Var;
+        qw6 qw6Var;
         Uri uri3;
-        u17 u17Var = (u17) this.e;
-        c17 c17Var = u17Var.j;
-        c17Var.t();
-        cl8 cl8Var = c17Var.t;
-        jw6 S0 = cl8Var.S0();
-        rw6 U0 = cl8Var.U0();
+        t17 t17Var = (t17) this.e;
+        b17 b17Var = t17Var.j;
+        b17Var.t();
+        el8 el8Var = b17Var.t;
+        iw6 S0 = el8Var.S0();
+        qw6 U0 = el8Var.U0();
         long j2 = -9223372036854775807L;
-        if ((!cl8Var.m0(16) || !cl8Var.P0()) && cl8Var.m0(16)) {
-            j2 = cl8Var.getDuration();
+        if ((!el8Var.m0(16) || !el8Var.P0()) && el8Var.m0(16)) {
+            j2 = el8Var.getDuration();
         }
         if (S0 != null) {
             str = S0.a;
@@ -311,69 +311,69 @@ public final class k70 implements yr6, vu4, a07 {
         } else {
             uri = null;
         }
-        if (Objects.equals((rw6) this.b, U0) && Objects.equals((String) this.c, str2) && Objects.equals((Uri) this.d, uri) && this.a == j2) {
+        if (Objects.equals((qw6) this.b, U0) && Objects.equals((String) this.c, str2) && Objects.equals((Uri) this.d, uri) && this.a == j2) {
             return;
         }
         this.c = str2;
         this.d = uri;
         this.b = U0;
         this.a = j2;
-        bb6 G = c17Var.m.G(U0);
+        bb6 G = b17Var.m.G(U0);
         if (G != null) {
-            u17Var.u = null;
+            t17Var.u = null;
             if (G.isDone()) {
                 try {
-                    bitmap = (Bitmap) ete.a(G);
+                    bitmap = (Bitmap) fte.a(G);
                 } catch (CancellationException | ExecutionException e) {
-                    ald.f("MediaSessionLegacyStub", "Failed to load bitmap: " + e.getMessage());
+                    bld.f("MediaSessionLegacyStub", "Failed to load bitmap: " + e.getMessage());
                 }
             } else {
                 j = j2;
                 uri2 = uri;
-                rw6Var = U0;
-                k70 k70Var = new k70(this, rw6Var, str2, uri2, j);
+                qw6Var = U0;
+                k70 k70Var = new k70(this, qw6Var, str2, uri2, j);
                 str2 = str2;
-                u17Var.u = k70Var;
-                Handler handler = c17Var.l;
+                t17Var.u = k70Var;
+                Handler handler = b17Var.l;
                 Objects.requireNonNull(handler);
-                G.b(new wu4(G, k70Var, (byte) 0), new r40(handler, (byte) 1));
-                u17Var.p.T(q56.b(rw6Var, str2, uri2, j, bitmap));
+                G.b(new vu4(G, k70Var, (byte) 0), new r40(handler, (byte) 1));
+                t17Var.p.T(p56.b(qw6Var, str2, uri2, j, bitmap));
             }
         }
         j = j2;
         uri2 = uri;
-        rw6Var = U0;
-        u17Var.p.T(q56.b(rw6Var, str2, uri2, j, bitmap));
+        qw6Var = U0;
+        t17Var.p.T(p56.b(qw6Var, str2, uri2, j, bitmap));
     }
 
-    public final void w(cxb cxbVar) {
-        u17 u17Var = (u17) this.e;
-        c17 c17Var = u17Var.j;
-        if (u17Var.l0() && !cxbVar.p()) {
-            int i = q56.a;
+    public final void w(exb exbVar) {
+        t17 t17Var = (t17) this.e;
+        b17 b17Var = t17Var.j;
+        if (t17Var.l0() && !exbVar.p()) {
+            int i = p56.a;
             ArrayList arrayList = new ArrayList();
-            bxb bxbVar = new bxb();
-            for (int i2 = 0; i2 < cxbVar.o(); i2++) {
-                arrayList.add(cxbVar.m(i2, bxbVar, 0L).b);
+            dxb dxbVar = new dxb();
+            for (int i2 = 0; i2 < exbVar.o(); i2++) {
+                arrayList.add(exbVar.m(i2, dxbVar, 0L).b);
             }
             ArrayList arrayList2 = new ArrayList();
-            s17 s17Var = new s17(this, new AtomicInteger(0), arrayList, arrayList2, (byte) 0);
+            r17 r17Var = new r17(this, new AtomicInteger(0), arrayList, arrayList2, (byte) 0);
             for (int i3 = 0; i3 < arrayList.size(); i3++) {
-                byte[] bArr = ((jw6) arrayList.get(i3)).d.k;
+                byte[] bArr = ((iw6) arrayList.get(i3)).d.k;
                 if (bArr == null) {
                     arrayList2.add(null);
-                    s17Var.run();
+                    r17Var.run();
                 } else {
-                    bb6 O = c17Var.m.O(bArr);
+                    bb6 O = b17Var.m.O(bArr);
                     arrayList2.add(O);
-                    Handler handler = c17Var.l;
+                    Handler handler = b17Var.l;
                     Objects.requireNonNull(handler);
-                    O.b(s17Var, new r40(handler, (byte) 1));
+                    O.b(r17Var, new r40(handler, (byte) 1));
                 }
             }
             return;
         }
-        u17Var.p.W(null);
+        t17Var.p.W(null);
     }
 
     @Override
@@ -385,11 +385,11 @@ public final class k70 implements yr6, vu4, a07 {
     }
 
     @Override
-    public final void d(int i, x56 x56Var) {
+    public final void d(int i, w56 w56Var) {
     }
 
     @Override
-    public final void g(int i, dfa dfaVar) {
+    public final void g(int i, efa efaVar) {
     }
 
     @Override
@@ -397,29 +397,29 @@ public final class k70 implements yr6, vu4, a07 {
     }
 
     @Override
-    public final void h(int i, yk8 yk8Var, nk8 nk8Var, boolean z, boolean z2) {
+    public final void h(int i, al8 al8Var, pk8 pk8Var, boolean z, boolean z2) {
     }
 
-    public k70(u17 u17Var) {
-        this.e = u17Var;
-        this.b = rw6.M;
+    public k70(t17 t17Var) {
+        this.e = t17Var;
+        this.b = qw6.M;
         this.c = "";
         this.a = -9223372036854775807L;
     }
 
-    public k70(k70 k70Var, rw6 rw6Var, String str, Uri uri, long j) {
+    public k70(k70 k70Var, qw6 qw6Var, String str, Uri uri, long j) {
         this.e = k70Var;
-        this.b = rw6Var;
+        this.b = qw6Var;
         this.c = str;
         this.d = uri;
         this.a = j;
     }
 
-    public k70(MediaController mediaController, sjc sjcVar, File file, xr6 xr6Var) {
+    public k70(MediaController mediaController, vjc vjcVar, File file, wr6 wr6Var) {
         this.e = mediaController;
-        this.b = sjcVar;
+        this.b = vjcVar;
         this.c = file;
-        this.d = xr6Var;
+        this.d = wr6Var;
         this.a = 0L;
     }
 }

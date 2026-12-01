@@ -1,128 +1,91 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
+import android.animation.ValueAnimator;
 import android.graphics.Paint;
-import android.graphics.RectF;
-import android.view.View;
-import android.view.animation.DecelerateInterpolator;
-public final class r76 extends View {
-    public static DecelerateInterpolator w;
-    public static Paint x;
-    public long a;
-    public float b;
-    public float c;
-    public long d;
-    public float e;
-    public float f;
-    public int h;
-    public int n;
-    public final RectF r;
-    public te1 s;
+import android.graphics.Path;
+public class r76 {
+    public final bl1 a;
+    public final Paint b;
+    public final Paint c;
+    public final Paint d;
+    public final Path e;
+    public final Path f;
+    public final Path g;
+    public ValueAnimator h;
+    public ValueAnimator i;
+    public int j;
+    public final float[] k;
+    public final float[] l;
+    public int m;
+    public boolean n;
+    public float o;
+    public final atb p;
 
-    public r76(Context context) {
-        super(context);
-        this.f = 1.0f;
-        this.r = new RectF();
-        if (w == null) {
-            w = new DecelerateInterpolator();
-            Paint paint = new Paint(1);
-            x = paint;
-            paint.setStrokeCap(Paint.Cap.ROUND);
-            x.setStrokeWidth(gl.M(2.0f));
+    public r76(bl1 bl1Var, boolean z, atb atbVar) {
+        int i;
+        int i2;
+        Paint paint = new Paint(1);
+        this.b = paint;
+        Paint paint2 = new Paint(1);
+        this.c = paint2;
+        Paint paint3 = new Paint(1);
+        this.d = paint3;
+        this.e = new Path();
+        this.f = new Path();
+        this.g = new Path();
+        this.n = true;
+        this.o = 1.0f;
+        this.p = atbVar;
+        this.a = bl1Var;
+        paint2.setStrokeWidth(gl.O(2.0f));
+        Paint.Style style = Paint.Style.STROKE;
+        paint2.setStyle(style);
+        if (!zf0.B1) {
+            paint2.setStrokeJoin(Paint.Join.ROUND);
         }
-    }
-
-    public final void a(boolean z, float f) {
-        if (!z) {
-            this.e = f;
-            this.c = f;
+        paint2.setColor(bl1Var.h);
+        paint.setStrokeWidth(gl.O(1.0f));
+        paint.setStyle(style);
+        paint.setColor(bl1Var.h);
+        paint3.setStrokeWidth(gl.O(10.0f));
+        paint3.setStyle(style);
+        paint3.setStrokeCap(Paint.Cap.ROUND);
+        paint3.setColor(bl1Var.h);
+        long[] jArr = bl1Var.a;
+        int length = jArr.length;
+        if (z) {
+            i = length << 3;
         } else {
-            this.c = this.e;
+            i = length << 2;
         }
-        if (f != 1.0f) {
-            this.f = 1.0f;
+        this.k = new float[i];
+        int length2 = jArr.length;
+        if (z) {
+            i2 = length2 << 3;
+        } else {
+            i2 = length2 << 2;
         }
-        this.b = f;
-        this.d = 0L;
-        this.a = System.currentTimeMillis();
-        invalidate();
+        this.l = new float[i2];
     }
 
-    public float getCurrentProgress() {
-        return this.b;
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        int i = this.h;
-        RectF rectF = this.r;
-        if (i != 0 && this.e != 1.0f) {
-            x.setColor(i);
-            x.setAlpha((int) (this.f * 255.0f));
-            getWidth();
-            rectF.set(0.0f, 0.0f, getWidth(), getHeight());
-            canvas.drawRoundRect(rectF, getHeight() / 2.0f, getHeight() / 2.0f, x);
-        }
-        x.setColor(this.n);
-        x.setAlpha((int) (this.f * 255.0f));
-        rectF.set(0.0f, 0.0f, getWidth() * this.e, getHeight());
-        canvas.drawRoundRect(rectF, getHeight() / 2.0f, getHeight() / 2.0f, x);
-        if (this.f > 0.0f) {
-            te1 te1Var = this.s;
-            if (te1Var == null) {
-                te1Var = new te1(160, 0);
-                this.s = te1Var;
-                te1Var.k = false;
-                te1Var.n = 0.8f;
-                te1Var.m = 1.2f;
+    public void a() {
+        int i;
+        bl1 bl1Var = this.a;
+        int i2 = bl1Var.g;
+        atb atbVar = this.p;
+        if (i2 >= 0 && etb.d1(i2)) {
+            i = etb.v0(bl1Var.g, atbVar);
+            this.m = i;
+        } else {
+            if (yn2.h(etb.v0(etb.d6, atbVar)) < 0.5d) {
+                i = bl1Var.i;
+            } else {
+                i = bl1Var.h;
             }
-            te1Var.f = getMeasuredWidth();
-            this.s.a(getHeight() / 2.0f, canvas, rectF, null);
-            invalidate();
+            this.m = i;
         }
-        long currentTimeMillis = System.currentTimeMillis();
-        long j = currentTimeMillis - this.a;
-        this.a = currentTimeMillis;
-        float f = this.e;
-        if (f != 1.0f) {
-            float f2 = this.b;
-            if (f != f2) {
-                float f3 = this.c;
-                float f4 = f2 - f3;
-                if (f4 > 0.0f) {
-                    long j2 = this.d + j;
-                    this.d = j2;
-                    if (j2 >= 300) {
-                        this.e = f2;
-                        this.c = f2;
-                        this.d = 0L;
-                    } else {
-                        this.e = (w.getInterpolation(((float) j2) / 300.0f) * f4) + f3;
-                    }
-                }
-                invalidate();
-            }
-        }
-        int i2 = (this.e > 1.0f ? 1 : (this.e == 1.0f ? 0 : -1));
-        if (i2 >= 0 && i2 == 0) {
-            float f5 = this.f;
-            if (f5 != 0.0f) {
-                float f6 = f5 - (((float) j) / 200.0f);
-                this.f = f6;
-                if (f6 <= 0.0f) {
-                    this.f = 0.0f;
-                }
-                invalidate();
-            }
-        }
-    }
-
-    public void setBackColor(int i) {
-        this.h = i;
-    }
-
-    public void setProgressColor(int i) {
-        this.n = i;
+        this.c.setColor(i);
+        this.b.setColor(this.m);
+        this.d.setColor(this.m);
     }
 }

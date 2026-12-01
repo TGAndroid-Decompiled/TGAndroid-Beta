@@ -189,14 +189,14 @@ public final class cc1 extends Drawable {
     }
 
     @Override
-    public final void setAlpha(int i) {
-    }
-
-    @Override
     public final void setBounds(int i, int i2, int i3, int i4) {
         super.setBounds(i, i2, i3, i4);
         this.n = getBounds().centerX();
         this.o = getBounds().centerY();
+    }
+
+    @Override
+    public final void setAlpha(int i) {
     }
 
     @Override

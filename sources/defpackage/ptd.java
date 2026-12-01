@@ -1,50 +1,45 @@
 package defpackage;
 
-import java.util.Iterator;
-import java.util.Map;
-public final class ptd extends wsd {
-    public final xtd s;
+import java.io.IOException;
+import java.nio.ByteBuffer;
+import java.nio.charset.Charset;
+public abstract class ptd {
+    public static final Charset a = Charset.forName("UTF-8");
+    public static final byte[] b;
 
-    public ptd(xtd xtdVar) {
-        super((byte) 4);
-        this.s = xtdVar;
-    }
-
-    @Override
-    public final gsd B() {
-        return new jtd(this);
-    }
-
-    @Override
-    public final boolean contains(Object obj) {
-        if (obj instanceof Map.Entry) {
-            Map.Entry entry = (Map.Entry) obj;
-            Object obj2 = this.s.get(entry.getKey());
-            if (obj2 != null && obj2.equals(entry.getValue())) {
-                return true;
+    static {
+        Charset.forName("ISO-8859-1");
+        byte[] bArr = new byte[0];
+        b = bArr;
+        ByteBuffer.wrap(bArr);
+        int length = bArr.length;
+        try {
+            if (length >= 0) {
+                if ((0 - 0) + length <= Integer.MAX_VALUE) {
+                    return;
+                }
+                throw gvd.a();
             }
-            return false;
+            throw new IOException("CodedInputStream encountered an embedded string or message which claimed to have negative size.");
+        } catch (gvd e) {
+            throw new IllegalArgumentException(e);
         }
-        return false;
     }
 
-    @Override
-    public final int hashCode() {
-        return pbf.a(this.s.entrySet());
+    public static gtd a(Object obj, Object obj2) {
+        gtd gtdVar = (gtd) ((sjd) obj);
+        etd etdVar = (etd) gtdVar.a(5);
+        etdVar.a(gtdVar);
+        sjd sjdVar = (sjd) obj2;
+        if (etdVar.a.getClass().isInstance(sjdVar)) {
+            etdVar.a((gtd) sjdVar);
+            return etdVar.c();
+        }
+        te6.i("mergeFrom(MessageLite) can only merge messages of the same type.");
+        return null;
     }
 
-    @Override
-    public final Iterator iterator() {
-        return A().listIterator(0);
-    }
-
-    @Override
-    public final int size() {
-        return this.s.d.size();
-    }
-
-    @Override
-    public final yec u() {
-        return A().listIterator(0);
+    public static int b(long j) {
+        return (int) (j ^ (j >>> 32));
     }
 }

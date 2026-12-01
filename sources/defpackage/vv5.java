@@ -1,35 +1,42 @@
 package defpackage;
 
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-public final class vv5 implements Runnable {
-    public final byte a;
-    public final Object b;
-    public final Object c;
-    public final Object d;
+import org.telegram.ui.ActionBar.e;
+public final class vv5 implements x86 {
+    public final wv5 a;
 
-    public vv5(TLRPC.TL_error tL_error, ov1 ov1Var, TLRPC.User user) {
-        this.a = (byte) 3;
-        this.b = tL_error;
-        this.d = ov1Var;
-        this.c = user;
+    public vv5(wv5 wv5Var) {
+        this.a = wv5Var;
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.vv5.run():void");
+    public final void b(TLRPC.TL_chatInviteExported tL_chatInviteExported, TLObject tLObject) {
+        int i;
+        zf1 zf1Var = this.a.a.c.Z1;
+        if (zf1Var != null) {
+            TLRPC.TL_channelAdminLogEvent tL_channelAdminLogEvent = new TLRPC.TL_channelAdminLogEvent();
+            TLRPC.TL_channelAdminLogEventActionExportedInviteEdit tL_channelAdminLogEventActionExportedInviteEdit = new TLRPC.TL_channelAdminLogEventActionExportedInviteEdit();
+            tL_channelAdminLogEventActionExportedInviteEdit.new_invite = tL_chatInviteExported;
+            tL_channelAdminLogEventActionExportedInviteEdit.prev_invite = tL_chatInviteExported;
+            tL_channelAdminLogEvent.action = tL_channelAdminLogEventActionExportedInviteEdit;
+            tL_channelAdminLogEvent.date = (int) (System.currentTimeMillis() / 1000);
+            kg1 kg1Var = zf1Var.a;
+            tL_channelAdminLogEvent.user_id = dgc.h(kg1Var.getAccountInstance().a).n;
+            i = ((e) kg1Var).currentAccount;
+            if (new z77(i, tL_channelAdminLogEvent, kg1Var.p0, kg1Var.o0, kg1Var.f, kg1Var.U, true).U >= 0) {
+                kg1Var.O0();
+                kg1Var.F.f();
+                kg1Var.Y0();
+            }
+        }
     }
 
-    public vv5(Object obj, Object obj2, Object obj3, boolean z, byte b) {
-        this.a = b;
-        this.d = obj;
-        this.c = obj2;
-        this.b = obj3;
+    @Override
+    public final void a(TLRPC.TL_chatInviteExported tL_chatInviteExported) {
     }
 
-    public vv5(Object obj, Object obj2, Object obj3, byte b) {
-        this.a = b;
-        this.d = obj;
-        this.b = obj2;
-        this.c = obj3;
+    @Override
+    public final void c(TLObject tLObject) {
     }
 }

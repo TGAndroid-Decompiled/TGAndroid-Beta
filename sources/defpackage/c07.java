@@ -1,32 +1,23 @@
 package defpackage;
 
-import java.util.List;
+import android.content.Context;
+import android.os.Bundle;
+import java.util.HashMap;
 public final class c07 {
-    public final pr5 a;
-    public final int b;
-    public final long c;
+    public static final Object c = new Object();
+    public static final HashMap d = new HashMap();
+    public final b17 a;
+    public yz6 b;
 
-    public c07(List list, int i, long j) {
-        this.a = pr5.q(list);
-        this.b = i;
-        this.c = j;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    public c07(Context context, String str, tk8 tk8Var, de9 de9Var, de9 de9Var2, de9 de9Var3, kpf kpfVar, Bundle bundle, Bundle bundle2, ik0 ik0Var) {
+        synchronized (c) {
+            HashMap hashMap = d;
+            if (!hashMap.containsKey(str)) {
+                hashMap.put(str, this);
+            } else {
+                throw new IllegalStateException("Session ID must be unique. ID=".concat(str));
+            }
         }
-        if (!(obj instanceof c07)) {
-            return false;
-        }
-        c07 c07Var = (c07) obj;
-        if (this.a.equals(c07Var.a) && this.b == c07Var.b && this.c == c07Var.c) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return sye.b(this.c) + (((this.a.hashCode() * 31) + this.b) * 31);
+        this.a = new b17(this, context, str, tk8Var, de9Var, de9Var2, de9Var3, kpfVar, bundle, bundle2, ik0Var);
     }
 }

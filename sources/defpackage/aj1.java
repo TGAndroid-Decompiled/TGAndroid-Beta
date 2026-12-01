@@ -2,7 +2,7 @@ package defpackage;
 
 import android.view.View;
 import java.io.Serializable;
-public final class aj1 implements spa, ed, qhc {
+public final class aj1 implements tpa, ed, thc {
     public final wj1 a;
 
     public aj1(wj1 wj1Var) {
@@ -10,12 +10,12 @@ public final class aj1 implements spa, ed, qhc {
     }
 
     @Override
-    public final int b() {
+    public final int c() {
         return this.a.R0;
     }
 
     @Override
-    public final void k(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
+    public final void f(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
         View view = (View) obj2;
         Integer num = (Integer) number;
         Float f = (Float) serializable;
@@ -24,15 +24,15 @@ public final class aj1 implements spa, ed, qhc {
         bj1 bj1Var = wj1Var.s1;
         int i = wj1Var.o0;
         long j = wj1Var.p0;
-        int i2 = ((fdc) obj).d;
+        int i2 = ((hdc) obj).d;
         if (i2 == 1) {
             if (wj1Var.r0 < fg7.s1(i).l4.c2.f()) {
                 if (wj1Var.q0 != null) {
-                    v6b v6bVar = wj1Var.m0;
-                    p76 p76Var = new p76(30, wj1Var.o0, wj1Var.n0, wj1Var.getContext(), v6bVar);
-                    p76Var.n1(j);
-                    p76Var.l1(wj1Var.q0, true);
-                    fg7.s1(i).G0().b(j, wj1Var.q0, new y0(wj1Var, p76Var, (byte) 16));
+                    w6b w6bVar = wj1Var.m0;
+                    o76 o76Var = new o76(30, wj1Var.o0, wj1Var.n0, wj1Var.getContext(), w6bVar);
+                    o76Var.n1(j);
+                    o76Var.l1(wj1Var.q0, true);
+                    fg7.s1(i).G0().b(j, wj1Var.q0, new y0(wj1Var, o76Var, (byte) 16));
                     return;
                 }
                 return;
@@ -48,6 +48,6 @@ public final class aj1 implements spa, ed, qhc {
 
     @Override
     public final void r(hd hdVar, int i) {
-        this.a.m0.presentFragment(new scc(6, null));
+        this.a.m0.presentFragment(new ucc(6, null));
     }
 }

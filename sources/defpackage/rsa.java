@@ -1,46 +1,57 @@
 package defpackage;
-public final class rsa implements ej7 {
-    public final float a;
-    public final short b;
 
-    public rsa(float f, int i) {
-        this.a = f;
-        this.b = i;
+import android.content.Context;
+import android.graphics.PointF;
+import android.view.View;
+public class rsa extends b86 {
+    public final q53 r;
+    public int s;
+    public float t;
+
+    public rsa(Context context) {
+        super(context);
+        this.r = q53.f;
+        this.t = 1.0f;
     }
 
     @Override
-    public final kq4 a() {
-        return null;
-    }
-
-    @Override
-    public final byte[] c() {
-        return null;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj != null && rsa.class == obj.getClass()) {
-                rsa rsaVar = (rsa) obj;
-                if (this.a == rsaVar.a && this.b == rsaVar.b) {
-                    return true;
-                }
-                return false;
-            }
-            return false;
+    public final void g(View view, uc9 uc9Var) {
+        int j = j(o(), view);
+        int k = k(p(), view);
+        int m = m((int) Math.sqrt((k * k) + (j * j)));
+        if (m > 0) {
+            uc9Var.b(-j, -k, m, this.r);
         }
-        return true;
-    }
-
-    public final int hashCode() {
-        return ((Float.valueOf(this.a).hashCode() + 527) * 31) + this.b;
-    }
-
-    public final String toString() {
-        return "smta: captureFrameRate=" + this.a + ", svcTemporalLayerCount=" + ((int) this.b);
+        gl.e3(new wj6(this, (byte) 28), Math.max(0, m));
     }
 
     @Override
-    public final void b(pw6 pw6Var) {
+    public final int k(int i, View view) {
+        return super.k(i, view) - this.s;
+    }
+
+    @Override
+    public final int m(int i) {
+        return Math.round(Math.min(super.m(i), 500) * this.t);
+    }
+
+    @Override
+    public final int n(int i) {
+        return Math.round(Math.min(super.n(i), 150) * this.t);
+    }
+
+    @Override
+    public final void q(uc9 uc9Var) {
+        PointF a = a(this.a);
+        if (a != null && (a.x != 0.0f || a.y != 0.0f)) {
+            vc9.b(a);
+            this.k = a;
+            this.o = (int) (a.x * 10000.0f);
+            this.p = (int) (a.y * 10000.0f);
+            uc9Var.b((int) (this.o * 1.2f), (int) (this.p * 1.2f), (int) (n(10000) * 1.2f), this.r);
+            return;
+        }
+        uc9Var.d = this.a;
+        h();
     }
 }

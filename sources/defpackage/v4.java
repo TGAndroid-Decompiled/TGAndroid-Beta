@@ -313,7 +313,7 @@ public final class v4 {
         sb.append(accessibilityNodeInfo.getMaxTextLength());
         sb.append("; stateDescription: ");
         if (i >= 30) {
-            charSequence = mpa.l(accessibilityNodeInfo);
+            charSequence = npa.l(accessibilityNodeInfo);
         } else {
             charSequence = accessibilityNodeInfo.getExtras().getCharSequence("androidx.view.accessibility.AccessibilityNodeInfoCompat.STATE_DESCRIPTION_KEY");
         }

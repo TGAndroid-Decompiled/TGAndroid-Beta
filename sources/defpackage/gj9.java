@@ -5,19 +5,19 @@ import android.os.Bundle;
 import android.os.IBinder;
 import android.os.Parcel;
 import android.os.Parcelable;
-public final class gj9 extends Binder implements do5 {
+public final class gj9 extends Binder implements co5 {
     public static final int b = 0;
     public final hj9 a;
 
     public gj9(hj9 hj9Var) {
         this.a = hj9Var;
-        attachInterface(this, do5.h);
+        attachInterface(this, co5.h);
     }
 
     @Override
     public final boolean onTransact(int i, Parcel parcel, Parcel parcel2, int i2) {
         Object obj;
-        String str = do5.h;
+        String str = co5.h;
         if (i >= 1 && i <= 16777215) {
             parcel.enforceInterface(str);
         }

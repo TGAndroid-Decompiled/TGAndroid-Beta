@@ -6,8 +6,8 @@ import org.telegram.ui.ActionBar.e;
 public final class er1 extends g92 {
     public final ov1 B0;
 
-    public er1(ov1 ov1Var, Context context, ov1 ov1Var2, boolean z, ysb ysbVar) {
-        super(context, ov1Var2, z, ysbVar);
+    public er1(ov1 ov1Var, Context context, ov1 ov1Var2, boolean z, atb atbVar) {
+        super(context, ov1Var2, z, atbVar);
         this.B0 = ov1Var;
     }
 
@@ -18,7 +18,7 @@ public final class er1 extends g92 {
         if (!ov1Var.ob && !ov1Var.isInPreviewMode()) {
             z = ((e) ov1Var).inBubbleMode;
             if (!z && ov1Var.k0 != null && !ov1Var.H3) {
-                if (!ov1Var.i8() || ov1Var.x4) {
+                if (!ov1Var.j8() || ov1Var.x4) {
                     return true;
                 }
                 return false;
@@ -48,12 +48,12 @@ public final class er1 extends g92 {
     public final void f() {
         String str;
         ov1 ov1Var = this.B0;
-        if (ov1Var.h8()) {
+        if (ov1Var.i8()) {
             str = "";
         } else {
             str = null;
         }
-        ov1Var.Aa(str);
+        ov1Var.Ba(str);
     }
 
     @Override

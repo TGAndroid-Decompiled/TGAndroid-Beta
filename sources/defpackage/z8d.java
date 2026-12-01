@@ -1,121 +1,71 @@
 package defpackage;
 
-import android.content.Context;
-import android.os.Build;
-import android.os.Process;
-import android.os.WorkSource;
-import android.util.Log;
-import java.lang.reflect.Method;
-public abstract class z8d {
-    public static final Method a;
-    public static final Method b;
-    public static final Method c;
-    public static final Method d;
-    public static Boolean e;
+import java.util.concurrent.atomic.AtomicIntegerFieldUpdater;
+import java.util.concurrent.atomic.AtomicReferenceArray;
+import sun.misc.Unsafe;
+public final class z8d {
+    public static final AtomicIntegerFieldUpdater b;
+    public static final AtomicIntegerFieldUpdater c;
+    public static final long d;
+    public static final long e;
+    public static final long f;
+    public static final long g;
+    public final AtomicReferenceArray a = new AtomicReferenceArray(128);
+    private volatile int blockingTasksInBuffer$volatile;
+    private volatile int consumerIndex$volatile;
+    private volatile Object lastScheduledTask$volatile;
+    private volatile int producerIndex$volatile;
 
     static {
-        Method method;
-        Method method2;
-        Method method3;
-        Method method4;
-        Class<?> cls = Integer.TYPE;
-        Process.myUid();
-        try {
-            method = WorkSource.class.getMethod("add", cls);
-        } catch (Exception unused) {
-            method = null;
-        }
-        a = method;
-        try {
-            method2 = WorkSource.class.getMethod("add", cls, String.class);
-        } catch (Exception unused2) {
-            method2 = null;
-        }
-        b = method2;
-        try {
-            method3 = WorkSource.class.getMethod("size", null);
-        } catch (Exception unused3) {
-            method3 = null;
-        }
-        c = method3;
-        try {
-            WorkSource.class.getMethod("get", cls);
-        } catch (Exception unused4) {
-        }
-        try {
-            WorkSource.class.getMethod("getName", cls);
-        } catch (Exception unused5) {
-        }
-        if (Build.VERSION.SDK_INT >= 28) {
-            try {
-                WorkSource.class.getMethod("createWorkChain", null);
-            } catch (Exception e2) {
-                Log.w("WorkSourceUtil", "Missing WorkChain API createWorkChain", e2);
+        Unsafe unsafe = dx.a;
+        f = unsafe.objectFieldOffset(z8d.class.getDeclaredField("lastScheduledTask$volatile"));
+        b = AtomicIntegerFieldUpdater.newUpdater(z8d.class, "producerIndex$volatile");
+        g = unsafe.objectFieldOffset(z8d.class.getDeclaredField("producerIndex$volatile"));
+        e = unsafe.objectFieldOffset(z8d.class.getDeclaredField("consumerIndex$volatile"));
+        c = AtomicIntegerFieldUpdater.newUpdater(z8d.class, "blockingTasksInBuffer$volatile");
+        d = unsafe.objectFieldOffset(z8d.class.getDeclaredField("blockingTasksInBuffer$volatile"));
+    }
+
+    public final int a() {
+        return dx.a.getIntVolatile(this, g) - dx.a.getIntVolatile(this, e);
+    }
+
+    public final zob b() {
+        zob zobVar;
+        while (true) {
+            Unsafe unsafe = dx.a;
+            long j = e;
+            int intVolatile = unsafe.getIntVolatile(this, j);
+            if (intVolatile - unsafe.getIntVolatile(this, g) == 0) {
+                return null;
             }
-        }
-        if (Build.VERSION.SDK_INT >= 28) {
-            try {
-                Class.forName("android.os.WorkSource$WorkChain").getMethod("addNode", cls, String.class);
-            } catch (Exception e3) {
-                Log.w("WorkSourceUtil", "Missing WorkChain class", e3);
-            }
-        }
-        if (Build.VERSION.SDK_INT >= 28) {
-            try {
-                method4 = WorkSource.class.getMethod("isEmpty", null);
-                try {
-                    method4.setAccessible(true);
-                } catch (Exception unused6) {
+            int i = intVolatile & 127;
+            z8d z8dVar = this;
+            if (unsafe.compareAndSwapInt(z8dVar, j, intVolatile, intVolatile + 1) && (zobVar = (zob) z8dVar.a.getAndSet(i, null)) != null) {
+                if (zobVar.b) {
+                    c.decrementAndGet(z8dVar);
                 }
-            } catch (Exception unused7) {
+                return zobVar;
             }
-            d = method4;
-            e = null;
-        }
-        method4 = null;
-        d = method4;
-        e = null;
-    }
-
-    public static void a(WorkSource workSource, int i, String str) {
-        Method method = b;
-        if (method != null) {
-            if (str == null) {
-                str = "";
-            }
-            try {
-                method.invoke(workSource, Integer.valueOf(i), str);
-                return;
-            } catch (Exception e2) {
-                Log.wtf("WorkSourceUtil", "Unable to assign blame through WorkSource", e2);
-                return;
-            }
-        }
-        Method method2 = a;
-        if (method2 != null) {
-            try {
-                method2.invoke(workSource, Integer.valueOf(i));
-            } catch (Exception e3) {
-                Log.wtf("WorkSourceUtil", "Unable to assign blame through WorkSource", e3);
-            }
+            this = z8dVar;
         }
     }
 
-    public static synchronized boolean b(Context context) {
-        synchronized (z8d.class) {
-            Boolean bool = e;
-            if (bool != null) {
-                return bool.booleanValue();
-            }
-            boolean z = false;
-            if (context == null) {
-                return false;
-            }
-            if (qr.b(context, "android.permission.UPDATE_DEVICE_STATS") == 0) {
-                z = true;
-            }
-            e = Boolean.valueOf(z);
-            return z;
+    public final zob c(int i, boolean z) {
+        int i2 = i & 127;
+        AtomicReferenceArray atomicReferenceArray = this.a;
+        zob zobVar = (zob) atomicReferenceArray.get(i2);
+        if (zobVar == null || zobVar.b != z) {
+            return null;
         }
+        while (!atomicReferenceArray.compareAndSet(i2, zobVar, null)) {
+            if (atomicReferenceArray.get(i2) != zobVar) {
+                return null;
+            }
+        }
+        if (z) {
+            c.decrementAndGet(this);
+        }
+        return zobVar;
     }
 }

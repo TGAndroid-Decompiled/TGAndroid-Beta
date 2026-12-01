@@ -1,45 +1,16 @@
 package defpackage;
+public interface c7c {
+    void a(long j, int i, int i2, int i3, b7c b7cVar);
 
-import java.util.Collections;
-import java.util.List;
-public final class c7c {
-    public static final String c;
-    public static final String d;
-    public final w6c a;
-    public final pr5 b;
+    void b(n28 n28Var, int i, int i2);
 
-    static {
-        String str = jhc.a;
-        c = "0";
-        d = "1";
-    }
+    int c(f83 f83Var, int i, boolean z);
 
-    public c7c(w6c w6cVar, List list) {
-        if (!list.isEmpty() && (((Integer) Collections.min(list)).intValue() < 0 || ((Integer) Collections.max(list)).intValue() >= w6cVar.a)) {
-            throw new IndexOutOfBoundsException();
-        }
-        this.a = w6cVar;
-        this.b = pr5.q(list);
-    }
+    void d(long j);
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && c7c.class == obj.getClass()) {
-            c7c c7cVar = (c7c) obj;
-            if (this.a.equals(c7cVar.a) && this.b.equals(c7cVar.b)) {
-                return true;
-            }
-        }
-        return false;
-    }
+    void e(int i, n28 n28Var);
 
-    public final int hashCode() {
-        return (this.b.hashCode() * 31) + this.a.hashCode();
-    }
+    int f(f83 f83Var, int i, boolean z);
 
-    public c7c(w6c w6cVar, int i) {
-        this(w6cVar, pr5.u(Integer.valueOf(i)));
-    }
+    void g(jq4 jq4Var);
 }

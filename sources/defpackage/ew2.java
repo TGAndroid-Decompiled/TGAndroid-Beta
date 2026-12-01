@@ -8,7 +8,7 @@ public final class ew2 implements Runnable {
     public final Object d;
     public final Serializable e;
 
-    public ew2(byte b, int i, Serializable serializable, Object obj, Object obj2) {
+    public ew2(Object obj, Object obj2, int i, Serializable serializable, byte b) {
         this.a = b;
         this.c = obj;
         this.d = obj2;

@@ -5,7 +5,7 @@ import android.graphics.Canvas;
 import android.view.accessibility.AccessibilityNodeInfo;
 import java.util.concurrent.atomic.AtomicReference;
 import org.telegram.ui.ProfileActivity;
-public final class bt1 extends dra {
+public final class bt1 extends era {
     public final byte N0;
     public final Object O0;
 
@@ -17,12 +17,12 @@ public final class bt1 extends dra {
 
     @Override
     public final boolean k(CharSequence charSequence) {
-        dra draVar;
+        era eraVar;
         switch (this.N0) {
             case 1:
                 AtomicReference atomicReference = (AtomicReference) this.O0;
-                if (atomicReference != null && (draVar = (dra) atomicReference.get()) != null) {
-                    draVar.k(charSequence);
+                if (atomicReference != null && (eraVar = (era) atomicReference.get()) != null) {
+                    eraVar.k(charSequence);
                 }
                 return l(charSequence, false);
             default:
@@ -35,7 +35,7 @@ public final class bt1 extends dra {
         switch (this.N0) {
             case 2:
                 super.onAttachedToWindow();
-                ((o88) this.O0).s.a();
+                ((p88) this.O0).s.a();
                 return;
             default:
                 super.onAttachedToWindow();
@@ -48,7 +48,7 @@ public final class bt1 extends dra {
         switch (this.N0) {
             case 2:
                 super.onDetachedFromWindow();
-                ((o88) this.O0).s.b();
+                ((p88) this.O0).s.b();
                 return;
             default:
                 super.onDetachedFromWindow();
@@ -63,7 +63,7 @@ public final class bt1 extends dra {
                 int rightDrawableX = getRightDrawableX();
                 super.onDraw(canvas);
                 if (rightDrawableX != getRightDrawableX()) {
-                    ((ProfileActivity) this.O0).J3();
+                    ((ProfileActivity) this.O0).K3();
                     return;
                 }
                 return;
@@ -112,7 +112,7 @@ public final class bt1 extends dra {
             case 3:
                 ProfileActivity profileActivity = (ProfileActivity) this.O0;
                 profileActivity.J5 = i;
-                super.setTextColor(yn2.f(profileActivity.G5, i, ctb.v0(ctb.G6, profileActivity.A0)));
+                super.setTextColor(yn2.f(profileActivity.G5, i, etb.v0(etb.G6, profileActivity.A0)));
                 return;
             default:
                 super.setTextColor(i);
@@ -122,7 +122,7 @@ public final class bt1 extends dra {
 
     @Override
     public final void setTranslationY(float f) {
-        dra draVar;
+        era eraVar;
         byte b = this.N0;
         Object obj = this.O0;
         switch (b) {
@@ -141,8 +141,8 @@ public final class bt1 extends dra {
                 return;
             case 1:
                 AtomicReference atomicReference = (AtomicReference) obj;
-                if (atomicReference != null && (draVar = (dra) atomicReference.get()) != null) {
-                    draVar.setTranslationY(f);
+                if (atomicReference != null && (eraVar = (era) atomicReference.get()) != null) {
+                    eraVar.setTranslationY(f);
                 }
                 super.setTranslationY(f);
                 return;

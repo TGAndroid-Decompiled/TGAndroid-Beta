@@ -1,10 +1,6 @@
 package defpackage;
-
-import android.text.InputFilter;
 public abstract class xpe {
-    public abstract InputFilter[] a(InputFilter[] inputFilterArr);
+    public abstract void a(Throwable th);
 
-    public abstract void b(boolean z);
-
-    public abstract void c(boolean z);
+    public abstract void b(sda sdaVar);
 }

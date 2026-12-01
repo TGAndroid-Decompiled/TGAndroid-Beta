@@ -2,17 +2,14 @@ package defpackage;
 public final class wt9 {
     public static final wt9 a;
     public static final wt9 b;
-    public static final wt9 c;
-    public static final wt9[] d;
+    public static final wt9[] c;
 
     static {
-        ?? r0 = new Enum("HIGH", 0);
+        ?? r0 = new Enum("FRONT", 0);
         a = r0;
-        ?? r1 = new Enum("MEDIUM", 1);
+        ?? r1 = new Enum("BACK", 1);
         b = r1;
-        ?? r3 = new Enum("LOW", 2);
-        c = r3;
-        d = new wt9[]{r0, r1, r3};
+        c = new wt9[]{r0, r1};
     }
 
     public static wt9 valueOf(String str) {
@@ -20,6 +17,6 @@ public final class wt9 {
     }
 
     public static wt9[] values() {
-        return (wt9[]) d.clone();
+        return (wt9[]) c.clone();
     }
 }

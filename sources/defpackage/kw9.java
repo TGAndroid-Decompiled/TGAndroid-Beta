@@ -1,10 +1,12 @@
 package defpackage;
+public final class kw9 extends gq6 {
+    @Override
+    public final boolean V0(sp6 sp6Var) {
+        return false;
+    }
 
-import android.view.Surface;
-public interface kw9 {
-    void a(int i, int i2);
-
-    boolean b();
-
-    Surface getSurface();
+    @Override
+    public final boolean W0(sp6 sp6Var) {
+        return false;
+    }
 }

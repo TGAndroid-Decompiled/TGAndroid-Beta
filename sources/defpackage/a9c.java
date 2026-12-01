@@ -1,30 +1,111 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.RectF;
-public final class a9c extends rua {
-    public final vn3 V;
-    public final d9c W;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+public final class a9c extends gdc {
+    static {
+        gdc.h(new gdc());
+    }
 
-    public a9c(d9c d9cVar, Context context) {
-        super(context);
-        this.W = d9cVar;
-        this.V = new vn3((byte) 8);
+    public static hdc i(int i, String str, String str2, String str3, y8c y8cVar) {
+        return j(i, str, str2, str3, y8cVar, false, null, null);
+    }
+
+    public static hdc j(int i, String str, String str2, String str3, View.OnClickListener onClickListener, boolean z, View.OnClickListener onClickListener2, b0 b0Var) {
+        hdc L = hdc.L(a9c.class);
+        L.d = i;
+        L.m = str;
+        L.n = str2;
+        L.o = str3;
+        L.E = onClickListener;
+        L.e = z;
+        L.F = onClickListener2;
+        L.H = b0Var;
+        return L;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        int M = gl.M(8.0f) + this.W.d.getWidth();
-        canvas.saveLayerAlpha(getScrollX(), 0.0f, (getWidth() + getScrollX()) - M, getHeight(), 255, 31);
-        super.onDraw(canvas);
-        canvas.save();
-        canvas.translate(getPaddingLeft(), getPaddingTop());
-        vua.a(canvas, getLayout());
-        canvas.restore();
-        RectF rectF = gl.P;
-        rectF.set((getWidth() - M) - gl.M(24.0f), 0.0f, getWidth() - M, getHeight());
-        this.V.s(canvas, rectF, 2, 1.0f);
-        canvas.restore();
+    public final void b(View view, hdc hdcVar, boolean z, qec qecVar, vec vecVar) {
+        View.OnClickListener onClickListener;
+        int i;
+        boolean z2;
+        int i2;
+        b9c b9cVar = (b9c) view;
+        CharSequence charSequence = hdcVar.m;
+        CharSequence charSequence2 = hdcVar.n;
+        CharSequence charSequence3 = hdcVar.o;
+        View.OnClickListener onClickListener2 = hdcVar.E;
+        boolean z3 = hdcVar.e;
+        View.OnClickListener onClickListener3 = hdcVar.F;
+        Object obj = hdcVar.H;
+        if (obj instanceof View.OnClickListener) {
+            onClickListener = (View.OnClickListener) obj;
+        } else {
+            onClickListener = null;
+        }
+        LinearLayout linearLayout = b9cVar.r;
+        LinearLayout linearLayout2 = b9cVar.h;
+        LinearLayout linearLayout3 = b9cVar.b;
+        b9cVar.c.setText(charSequence);
+        b9cVar.d.setText(charSequence2);
+        b9cVar.e.setText(charSequence3);
+        ImageView imageView = b9cVar.f;
+        int i3 = 8;
+        if (onClickListener2 != null) {
+            i = 0;
+        } else {
+            i = 8;
+        }
+        imageView.setVisibility(i);
+        linearLayout3.setOnClickListener(onClickListener2);
+        if (onClickListener2 != null) {
+            z2 = true;
+        } else {
+            z2 = false;
+        }
+        linearLayout3.setClickable(z2);
+        b9cVar.n.a(z3, false);
+        if (onClickListener3 != null) {
+            i2 = 0;
+        } else {
+            i2 = 8;
+        }
+        linearLayout2.setVisibility(i2);
+        linearLayout2.setOnClickListener(onClickListener3);
+        if (onClickListener != null) {
+            i3 = 0;
+        }
+        linearLayout.setVisibility(i3);
+        linearLayout.setOnClickListener(new hnb(b9cVar, onClickListener, (byte) 6));
+        b9cVar.updateColors();
+    }
+
+    @Override
+    public final boolean c(hdc hdcVar, hdc hdcVar2) {
+        if (TextUtils.equals(hdcVar.m, hdcVar2.m) && TextUtils.equals(hdcVar.n, hdcVar2.n) && TextUtils.equals(hdcVar.o, hdcVar2.o) && hdcVar.F == hdcVar2.F) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final View d(Context context, ub9 ub9Var, int i, atb atbVar) {
+        return new b9c(context, atbVar);
+    }
+
+    @Override
+    public final boolean e(hdc hdcVar, hdc hdcVar2) {
+        if (hdcVar.d == hdcVar2.d) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final boolean f() {
+        return false;
     }
 }

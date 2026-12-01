@@ -1,35 +1,40 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-import android.widget.FrameLayout;
-public final class aza extends FrameLayout {
-    public final int[] a;
-    public final bza b;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+public final class aza {
+    public final oj a;
+    public final TLRPC.TL_payments_paymentFormStarGift b;
+    public final nj c;
 
-    public aza(bza bzaVar, Context context) {
-        super(context);
-        this.b = bzaVar;
-        this.a = new int[2];
-    }
-
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        FrameLayout frameLayout;
-        super.onLayout(z, i, i2, i3, i4);
-        bza bzaVar = this.b;
-        al5 al5Var = bzaVar.i;
-        if (al5Var != null && al5Var.d.getChildCount() >= 2 && bzaVar.u != null && (frameLayout = bzaVar.n) != null) {
-            int[] iArr = this.a;
-            frameLayout.getLocationInWindow(iArr);
-            float translationX = iArr[0] - bzaVar.n.getTranslationX();
-            float translationY = iArr[1] - bzaVar.n.getTranslationY();
-            View childAt = al5Var.d.getChildAt(1);
-            childAt.getLocationInWindow(iArr);
-            float translationY2 = iArr[1] - childAt.getTranslationY();
-            lj5 lj5Var = bzaVar.u;
-            lj5Var.setTranslationY(((translationY2 - translationY) - lj5Var.getMeasuredHeight()) - al5Var.getMeasuredHeight());
-            bzaVar.u.p(0.0f, ((childAt.getMeasuredWidth() / 2.0f) + ((iArr[0] - childAt.getTranslationX()) - translationX)) - gl.M(12.0f));
+    public aza(oj ojVar, TLRPC.TL_payments_paymentFormStarGift tL_payments_paymentFormStarGift) {
+        long j;
+        this.a = ojVar;
+        this.b = tL_payments_paymentFormStarGift;
+        j2b[][] j2bVarArr = j2b.S;
+        if (tL_payments_paymentFormStarGift != null) {
+            ArrayList<TLRPC.TL_labeledPrice> arrayList = tL_payments_paymentFormStarGift.invoice.prices;
+            int size = arrayList.size();
+            int i = 0;
+            j = 0;
+            while (i < size) {
+                TLRPC.TL_labeledPrice tL_labeledPrice = arrayList.get(i);
+                i++;
+                j += tL_labeledPrice.amount;
+            }
+        } else {
+            j = 0;
+        }
+        oj ojVar2 = oj.a;
+        if (ojVar == ojVar2) {
+            this.c = nj.h(j, ojVar2);
+            return;
+        }
+        oj ojVar3 = oj.b;
+        if (ojVar == ojVar3) {
+            this.c = nj.j(j, ojVar3);
+        } else {
+            this.c = nj.j(0L, ojVar2);
         }
     }
 }

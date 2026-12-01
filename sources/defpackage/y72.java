@@ -3,7 +3,7 @@ package defpackage;
 import android.content.Context;
 import android.view.ActionMode;
 import android.view.Menu;
-public final class y72 extends om8 {
+public final class y72 extends pm8 {
     public final c30 G;
 
     public y72(c30 c30Var, Context context, int i) {
@@ -16,7 +16,7 @@ public final class y72 extends om8 {
         if (bzVar.isFocused() && bzVar.hasSelection()) {
             Menu menu = actionMode.getMenu();
             if (menu.findItem(16908321) != null) {
-                ov1.D6(menu, ((ov1) ((b82) this.G.e).d.k1).h, false, true, true, true);
+                ov1.E6(menu, ((ov1) ((b82) this.G.e).d.k1).h, false, true, true, true);
             }
         }
     }
@@ -28,9 +28,9 @@ public final class y72 extends om8 {
     }
 
     @Override
-    public final void k(om8 om8Var) {
+    public final void k(pm8 pm8Var) {
         q53 q53Var = b82.E1;
-        ((b82) this.G.e).q0(om8Var);
+        ((b82) this.G.e).q0(pm8Var);
     }
 
     @Override

@@ -1,24 +1,30 @@
 package defpackage;
 
 import android.content.Context;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-public final class bw5 extends yfc {
-    public final TextView c0;
-    public final TextView d0;
+public final class bw5 extends nqb {
+    public final cw5 E;
+    public final lv3 x;
+    public boolean y;
 
-    public bw5(Context context) {
-        super(context, 6, 0, true);
-        LinearLayout i = mm9.i(context, 1);
-        TextView textView = new TextView(context);
-        this.c0 = textView;
-        of4.x(textView, ctb.G6, null, 1, 16.0f);
-        i.addView(textView, uxe.r(-2, -2, 5));
-        TextView textView2 = new TextView(context);
-        this.d0 = textView2;
-        aub.X(textView2, ctb.z6, null);
-        textView2.setTextSize(1, 13.0f);
-        i.addView(textView2, uxe.t(-2, -2, 5, 0, 1, 0, 0));
-        addView(i, uxe.d(-2, -2.0f, (ve6.a0 ? 3 : 5) | 16, 18.0f, 0.0f, 18.0f, 0.0f));
+    public bw5(cw5 cw5Var, Context context) {
+        super(context);
+        this.E = cw5Var;
+        this.x = new lv3(this, (byte) 18);
+    }
+
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        lv3 lv3Var = this.x;
+        gl.r(lv3Var);
+        if (this.y) {
+            gl.e3(lv3Var, 500L);
+        }
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        gl.r(this.x);
     }
 }

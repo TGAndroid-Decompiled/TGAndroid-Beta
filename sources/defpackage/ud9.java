@@ -1,27 +1,8 @@
 package defpackage;
+public interface ud9 {
+    int a();
 
-import android.os.Handler;
-import android.os.Looper;
-public class ud9 extends Handler {
-    public ud9(Looper looper, byte b) {
-        super(looper);
-        switch (b) {
-            case 3:
-                super(looper);
-                Looper.getMainLooper();
-                return;
-            case 4:
-                super(looper);
-                Looper.getMainLooper();
-                return;
-            default:
-                Looper.getMainLooper();
-                return;
-        }
-    }
+    void b(td9 td9Var);
 
-    public ud9(Looper looper, Handler.Callback callback) {
-        super(looper, callback);
-        Looper.getMainLooper();
-    }
+    void c();
 }

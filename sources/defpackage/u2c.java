@@ -1,125 +1,288 @@
 package defpackage;
 
+import android.app.Activity;
 import android.content.Context;
+import android.content.ContextWrapper;
+import android.content.res.Resources;
+import android.graphics.Rect;
+import android.os.Build;
+import android.util.DisplayMetrics;
+import android.util.Log;
 import android.view.View;
-import android.widget.LinearLayout;
-import java.util.HashSet;
-public final class u2c extends LinearLayout implements vsb {
-    public final ysb a;
-    public final ne0 b;
-    public final t96 c;
-    public final t96 d;
-    public int e;
+import android.view.ViewConfiguration;
+import android.view.ViewGroup;
+import android.view.WindowManager;
+import android.widget.TextView;
+import java.lang.reflect.Method;
+import java.util.WeakHashMap;
+public final class u2c implements View.OnLongClickListener, View.OnHoverListener, View.OnAttachStateChangeListener {
+    public static u2c w;
+    public static u2c x;
+    public final View a;
+    public final CharSequence b;
+    public final int c;
+    public final t2c d = new Runnable(this) {
+        public final u2c b;
+
+        {
+            this.b = this;
+        }
+
+        @Override
+        public final void run() {
+            byte b = r2;
+            u2c u2cVar = this.b;
+            switch (b) {
+                case 0:
+                    u2cVar.c(false);
+                    return;
+                default:
+                    u2cVar.a();
+                    return;
+            }
+        }
+    };
+    public final t2c e = new Runnable(this) {
+        public final u2c b;
+
+        {
+            this.b = this;
+        }
+
+        @Override
+        public final void run() {
+            byte b = r2;
+            u2c u2cVar = this.b;
+            switch (b) {
+                case 0:
+                    u2cVar.c(false);
+                    return;
+                default:
+                    u2cVar.a();
+                    return;
+            }
+        }
+    };
     public int f;
+    public int h;
+    public v2c n;
+    public boolean r;
+    public boolean s;
 
-    public u2c(Context context, ysb ysbVar) {
-        super(context);
-        this.e = 90;
-        this.a = ysbVar;
-        setOrientation(1);
-        ne0 ne0Var = new ne0(context);
-        this.b = ne0Var;
-        ne0Var.getImageReceiver().N(1);
-        ne0Var.getImageReceiver().M(1);
-        ne0Var.setOnClickListener(new mxa(this, (byte) 21));
-        addView(ne0Var, uxe.t(90, 90, 17, 0, 9, 0, 9));
-        t96 t96Var = new t96(context, null);
-        this.c = t96Var;
-        t96Var.setTextSize(1, 20.0f);
-        t96Var.setGravity(17);
-        t96Var.setTypeface(gl.o());
-        t96Var.setTextAlignment(4);
-        addView(t96Var, uxe.t(-1, -2, 17, 48, 0, 48, 10));
-        t96 t96Var2 = new t96(context, null);
-        this.d = t96Var2;
-        t96Var2.setTextSize(1, 14.0f);
-        t96Var2.setGravity(17);
-        t96Var2.setTextAlignment(4);
-        addView(t96Var2, uxe.t(-1, -2, 17, 48, 0, 48, 17));
-        updateColors();
-    }
-
-    public final void a(CharSequence charSequence, CharSequence charSequence2) {
-        t96 t96Var = this.c;
-        t96Var.setText(charSequence);
-        t96Var.setVisibility(0);
-        t96 t96Var2 = this.d;
-        t96Var2.setText(charSequence2);
-        t96Var2.setMaxWidth(lj5.a(charSequence2, t96Var2.getPaint()));
-        t96Var2.requestLayout();
-        updateColors();
-    }
-
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(ctb.G6));
-        hashSet.add(Integer.valueOf(ctb.Xc));
-        hashSet.add(Integer.valueOf(ctb.B6));
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), i2);
-    }
-
-    public void setEmoji(int i) {
-        if (this.f != i) {
-            this.f = i;
-            r69 r69Var = new r69(i, gl.M(90.0f), gl.M(90.0f));
-            ne0 ne0Var = this.b;
-            ne0Var.setImageDrawable(r69Var);
-            ne0Var.getImageReceiver().M(2);
-        }
-    }
-
-    public void setEmojiSize(int i) {
-        if (this.e != i) {
-            this.e = i;
-            updateColors();
-        }
-    }
-
-    public void setEmojiStatic(int i) {
-        if (this.f != i) {
-            ne0 ne0Var = this.b;
-            ne0Var.b();
-            this.f = i;
-            ne0Var.setImageResource(i);
-        }
-    }
-
-    public void setText(CharSequence charSequence) {
-        this.c.setVisibility(8);
-        t96 t96Var = this.d;
-        t96Var.setText(charSequence);
-        t96Var.setMaxWidth(lj5.a(charSequence, t96Var.getPaint()));
-        t96Var.requestLayout();
-        updateColors();
-    }
-
-    @Override
-    public final void updateColors() {
-        int i;
-        int i2 = ctb.G6;
-        ysb ysbVar = this.a;
-        int v0 = ctb.v0(i2, ysbVar);
-        t96 t96Var = this.c;
-        t96Var.setTextColor(v0);
-        int i3 = ctb.Xc;
-        t96Var.setLinkTextColor(ctb.v0(i3, ysbVar));
-        if (t96Var.getVisibility() != 0) {
-            i2 = ctb.B6;
-        }
-        int v02 = ctb.v0(i2, ysbVar);
-        t96 t96Var2 = this.d;
-        t96Var2.setTextColor(v02);
-        t96Var2.setLinkTextColor(ctb.v0(i3, ysbVar));
-        int i4 = this.e;
-        if (t96Var.getVisibility() == 0) {
-            i = 0;
+    public u2c(View view, CharSequence charSequence) {
+        int scaledTouchSlop;
+        this.a = view;
+        this.b = charSequence;
+        ViewConfiguration viewConfiguration = ViewConfiguration.get(view.getContext());
+        Method method = qmc.a;
+        if (Build.VERSION.SDK_INT >= 28) {
+            scaledTouchSlop = fo.q(viewConfiguration);
         } else {
-            i = 9;
+            scaledTouchSlop = viewConfiguration.getScaledTouchSlop() / 2;
         }
-        this.b.setLayoutParams(uxe.t(i4, i4, 17, 0, i, 0, 9));
+        this.c = scaledTouchSlop;
+        this.s = true;
+        view.setOnLongClickListener(this);
+        view.setOnHoverListener(this);
+    }
+
+    public static void b(u2c u2cVar) {
+        u2c u2cVar2 = w;
+        if (u2cVar2 != null) {
+            u2cVar2.a.removeCallbacks(u2cVar2.d);
+        }
+        w = u2cVar;
+        if (u2cVar != null) {
+            u2cVar.a.postDelayed(u2cVar.d, ViewConfiguration.getLongPressTimeout());
+        }
+    }
+
+    public final void a() {
+        u2c u2cVar = x;
+        View view = this.a;
+        if (u2cVar == this) {
+            x = null;
+            v2c v2cVar = this.n;
+            if (v2cVar != null) {
+                View view2 = (View) v2cVar.b;
+                if (view2.getParent() != null) {
+                    ((WindowManager) ((Context) v2cVar.a).getSystemService("window")).removeView(view2);
+                }
+                this.n = null;
+                this.s = true;
+                view.removeOnAttachStateChangeListener(this);
+            } else {
+                Log.e("TooltipCompatHandler", "sActiveHandler.mPopup == null");
+            }
+        }
+        if (w == this) {
+            b(null);
+        }
+        view.removeCallbacks(this.e);
+    }
+
+    public final void c(boolean z) {
+        int height;
+        int i;
+        int i2;
+        int i3;
+        boolean z2;
+        int i4;
+        int i5;
+        int i6;
+        long longPressTimeout;
+        long j;
+        long j2;
+        WeakHashMap weakHashMap = pmc.a;
+        View view = this.a;
+        if (!view.isAttachedToWindow()) {
+            return;
+        }
+        b(null);
+        u2c u2cVar = x;
+        if (u2cVar != null) {
+            u2cVar.a();
+        }
+        x = this;
+        this.r = z;
+        v2c v2cVar = new v2c(view.getContext());
+        View view2 = (View) v2cVar.b;
+        Context context = (Context) v2cVar.a;
+        this.n = v2cVar;
+        int i7 = this.f;
+        int i8 = this.h;
+        boolean z3 = this.r;
+        WindowManager.LayoutParams layoutParams = (WindowManager.LayoutParams) v2cVar.d;
+        if (view2.getParent() != null && view2.getParent() != null) {
+            ((WindowManager) context.getSystemService("window")).removeView(view2);
+        }
+        ((TextView) v2cVar.c).setText(this.b);
+        int[] iArr = (int[]) v2cVar.h;
+        int[] iArr2 = (int[]) v2cVar.f;
+        Rect rect = (Rect) v2cVar.e;
+        layoutParams.token = view.getApplicationWindowToken();
+        int dimensionPixelOffset = context.getResources().getDimensionPixelOffset(2131165359);
+        if (view.getWidth() < dimensionPixelOffset) {
+            i7 = view.getWidth() / 2;
+        }
+        if (view.getHeight() >= dimensionPixelOffset) {
+            int dimensionPixelOffset2 = context.getResources().getDimensionPixelOffset(2131165358);
+            height = i8 + dimensionPixelOffset2;
+            i = i8 - dimensionPixelOffset2;
+        } else {
+            height = view.getHeight();
+            i = 0;
+        }
+        layoutParams.gravity = 49;
+        Resources resources = context.getResources();
+        if (z3) {
+            i2 = 2131165362;
+        } else {
+            i2 = 2131165361;
+        }
+        int dimensionPixelOffset3 = resources.getDimensionPixelOffset(i2);
+        View rootView = view.getRootView();
+        ViewGroup.LayoutParams layoutParams2 = rootView.getLayoutParams();
+        int i9 = i7;
+        if (!(layoutParams2 instanceof WindowManager.LayoutParams) || ((WindowManager.LayoutParams) layoutParams2).type != 2) {
+            Context context2 = view.getContext();
+            while (true) {
+                if (!(context2 instanceof ContextWrapper)) {
+                    break;
+                } else if (context2 instanceof Activity) {
+                    rootView = ((Activity) context2).getWindow().getDecorView();
+                    break;
+                } else {
+                    context2 = ((ContextWrapper) context2).getBaseContext();
+                }
+            }
+        }
+        if (rootView == null) {
+            Log.e("TooltipPopup", "Cannot find app view");
+            i5 = 1;
+        } else {
+            rootView.getWindowVisibleDisplayFrame(rect);
+            if (rect.left < 0 && rect.top < 0) {
+                Resources resources2 = context.getResources();
+                i5 = 1;
+                i3 = i;
+                z2 = z3;
+                int identifier = resources2.getIdentifier("status_bar_height", "dimen", "android");
+                if (identifier != 0) {
+                    i6 = resources2.getDimensionPixelSize(identifier);
+                } else {
+                    i6 = 0;
+                }
+                DisplayMetrics displayMetrics = resources2.getDisplayMetrics();
+                i4 = 0;
+                rect.set(0, i6, displayMetrics.widthPixels, displayMetrics.heightPixels);
+            } else {
+                i3 = i;
+                z2 = z3;
+                i4 = 0;
+                i5 = 1;
+            }
+            rootView.getLocationOnScreen(iArr);
+            view.getLocationOnScreen(iArr2);
+            int i10 = iArr2[i4] - iArr[i4];
+            iArr2[i4] = i10;
+            iArr2[i5] = iArr2[i5] - iArr[i5];
+            layoutParams.x = (i10 + i9) - (rootView.getWidth() / 2);
+            view2.measure(i4, i4);
+            int measuredHeight = view2.getMeasuredHeight();
+            int i11 = iArr2[i5];
+            int i12 = ((i11 + i3) - dimensionPixelOffset3) - measuredHeight;
+            int i13 = i11 + height + dimensionPixelOffset3;
+            if (z2) {
+                if (i12 >= 0) {
+                    layoutParams.y = i12;
+                } else {
+                    layoutParams.y = i13;
+                }
+            } else if (measuredHeight + i13 <= rect.height()) {
+                layoutParams.y = i13;
+            } else {
+                layoutParams.y = i12;
+            }
+        }
+        ((WindowManager) context.getSystemService("window")).addView(view2, layoutParams);
+        view.addOnAttachStateChangeListener(this);
+        if (this.r) {
+            j2 = 2500;
+        } else {
+            if ((view.getWindowSystemUiVisibility() & 1) == i5) {
+                longPressTimeout = ViewConfiguration.getLongPressTimeout();
+                j = 3000;
+            } else {
+                longPressTimeout = ViewConfiguration.getLongPressTimeout();
+                j = 15000;
+            }
+            j2 = j - longPressTimeout;
+        }
+        t2c t2cVar = this.e;
+        view.removeCallbacks(t2cVar);
+        view.postDelayed(t2cVar, j2);
+    }
+
+    @Override
+    public final boolean onHover(android.view.View r4, android.view.MotionEvent r5) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.u2c.onHover(android.view.View, android.view.MotionEvent):boolean");
+    }
+
+    @Override
+    public final boolean onLongClick(View view) {
+        this.f = view.getWidth() / 2;
+        this.h = view.getHeight() / 2;
+        c(true);
+        return true;
+    }
+
+    @Override
+    public final void onViewDetachedFromWindow(View view) {
+        a();
+    }
+
+    @Override
+    public final void onViewAttachedToWindow(View view) {
     }
 }

@@ -1,156 +1,95 @@
 package defpackage;
-public final class g1e {
-    public static final g1e b = new g1e((byte) 0);
-    public static final g1e c = new g1e((byte) 1);
-    public static final g1e d = new g1e((byte) 2);
-    public static final g1e e = new g1e((byte) 3);
-    public static final g1e f = new g1e((byte) 4);
-    public static final g1e g = new g1e((byte) 5);
-    public static final g1e h = new g1e((byte) 6);
-    public static final g1e i = new g1e((byte) 7);
-    public final byte a;
-
-    public g1e(byte b2) {
-        this.a = b2;
-    }
-
-    public final boolean a(int i2) {
-        mue mueVar;
-        switch (this.a) {
-            case 0:
-                switch (i2) {
-                    case 0:
-                    case 1:
-                    case 2:
-                    case 3:
-                    case 4:
-                    case 5:
-                    case 6:
-                    case 7:
-                        return true;
-                    default:
-                        return false;
-                }
-            case 1:
-                switch (i2) {
-                    case 0:
-                    case 1:
-                    case 2:
-                    case 3:
-                    case 4:
-                    case 5:
-                    case 6:
-                    case 7:
-                    case 8:
-                    case 9:
-                    case 10:
-                    case 11:
-                    case 12:
-                    case 13:
-                    case 14:
-                    case 15:
+public abstract class g1e {
+    public static void a(long j, n28 n28Var, c7c[] c7cVarArr) {
+        int i;
+        int i2;
+        boolean z;
+        while (true) {
+            boolean z2 = true;
+            if (n28Var.a() > 1) {
+                int i3 = 0;
+                while (true) {
+                    if (n28Var.a() == 0) {
+                        i = -1;
                         break;
-                    default:
-                        switch (i2) {
-                            case 22:
-                            case 23:
-                            case 24:
-                            case 25:
-                            case 26:
-                            case 27:
-                            case 28:
-                            case 29:
-                            case 30:
-                            case 31:
-                            case 32:
-                            case 33:
-                            case 34:
-                            case 35:
-                            case 36:
-                                break;
-                            default:
-                                return false;
-                        }
+                    }
+                    int A = n28Var.A();
+                    i3 += A;
+                    if (A != 255) {
+                        i = i3;
+                        break;
+                    }
                 }
-                return true;
-            case 2:
-                if (nsb.d(i2) == 0) {
-                    return false;
+                int i4 = 0;
+                while (true) {
+                    if (n28Var.a() == 0) {
+                        i4 = -1;
+                        break;
+                    }
+                    int A2 = n28Var.A();
+                    i4 += A2;
+                    if (A2 != 255) {
+                        break;
+                    }
                 }
-                return true;
-            case 3:
-                if (i2 != 0) {
-                    if (i2 != 1) {
-                        if (i2 != 2) {
-                            if (i2 != 3) {
-                                mueVar = null;
-                            } else {
-                                mueVar = mue.ALTERNATIVE_BILLING_ACTION;
-                            }
+                int i5 = n28Var.b + i4;
+                if (i4 != -1 && i4 <= n28Var.a()) {
+                    if (i == 4 && i4 >= 8) {
+                        int A3 = n28Var.A();
+                        int H = n28Var.H();
+                        if (H == 49) {
+                            i2 = n28Var.m();
                         } else {
-                            mueVar = mue.LOCAL_PURCHASES_UPDATED_ACTION;
+                            i2 = 0;
                         }
-                    } else {
-                        mueVar = mue.PURCHASES_UPDATED_ACTION;
+                        int A4 = n28Var.A();
+                        if (H == 47) {
+                            n28Var.O(1);
+                        }
+                        if (A3 == 181 && ((H == 49 || H == 47) && A4 == 3)) {
+                            z = true;
+                        } else {
+                            z = false;
+                        }
+                        if (H == 49) {
+                            if (i2 != 1195456820) {
+                                z2 = false;
+                            }
+                            z &= z2;
+                        }
+                        if (z) {
+                            b(j, n28Var, c7cVarArr);
+                        }
                     }
                 } else {
-                    mueVar = mue.BROADCAST_ACTION_UNSPECIFIED;
+                    bld.f("CeaUtil", "Skipping remainder of malformed SEI NAL unit.");
+                    i5 = n28Var.c;
                 }
-                if (mueVar == null) {
-                    return false;
+                n28Var.N(i5);
+            } else {
+                return;
+            }
+        }
+    }
+
+    public static void b(long j, n28 n28Var, c7c[] c7cVarArr) {
+        boolean z;
+        int A = n28Var.A();
+        if ((A & 64) != 0) {
+            n28Var.O(1);
+            int i = (A & 31) * 3;
+            int i2 = n28Var.b;
+            for (c7c c7cVar : c7cVarArr) {
+                n28Var.N(i2);
+                c7cVar.e(i, n28Var);
+                if (j != -9223372036854775807L) {
+                    z = true;
+                } else {
+                    z = false;
                 }
-                return true;
-            case 4:
-                if (i2 != 0 && i2 != 1 && i2 != 2 && i2 != 3) {
-                    return false;
-                }
-                return true;
-            case 5:
-                switch (i2) {
-                    case 0:
-                    case 1:
-                    case 2:
-                    case 3:
-                    case 4:
-                    case 5:
-                    case 6:
-                    case 7:
-                    case 8:
-                    case 9:
-                    case 10:
-                    case 11:
-                    case 12:
-                    case 13:
-                    case 17:
-                    case 18:
-                    case 19:
-                    case 20:
-                        return true;
-                    case 14:
-                    case 15:
-                    case 16:
-                    default:
-                        return false;
-                }
-            case 6:
-                switch (i2) {
-                    case 0:
-                    case 1:
-                    case 2:
-                    case 3:
-                    case 4:
-                    case 5:
-                    case 6:
-                    case 7:
-                        return true;
-                    default:
-                        return false;
-                }
-            default:
-                if (i2 != 0 && i2 != 1) {
-                    return false;
-                }
-                return true;
+                y1f.p(z);
+                c7cVar.a(j, 1, i, 0, null);
+            }
         }
     }
 }

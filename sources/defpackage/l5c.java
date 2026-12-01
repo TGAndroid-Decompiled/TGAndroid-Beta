@@ -1,48 +1,46 @@
 package defpackage;
 
-import android.view.ViewGroup;
-import java.util.ArrayList;
-public final class l5c extends sb9 {
-    public final ArrayList c = new ArrayList();
-    public String d;
-    public final q5c e;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+public final class l5c extends Drawable {
+    public final Paint a = new Paint(1);
+    public final RectF b = new RectF();
+    public final int c;
+    public final s5c d;
 
-    public l5c(q5c q5cVar) {
-        this.e = q5cVar;
+    public l5c(s5c s5cVar, int i) {
+        this.d = s5cVar;
+        this.c = i;
     }
 
     @Override
-    public final boolean D(yc9 yc9Var) {
-        return true;
-    }
-
-    public final void E(ArrayList arrayList, boolean z) {
-        tb9 tb9Var = this.e.r;
-        if (!z) {
-            f();
-            return;
-        }
-        boolean canScrollVertically = tb9Var.canScrollVertically(-1);
-        k28.a(new h62(this, arrayList, (byte) 6), true).c(this);
-        if (!canScrollVertically) {
-            tb9Var.z0(0);
-        }
+    public final void draw(Canvas canvas) {
+        Rect bounds = getBounds();
+        RectF rectF = this.b;
+        rectF.set(bounds);
+        float f = this.c;
+        rectF.inset(f, f);
+        float height = rectF.height() / 2.0f;
+        int v0 = etb.v0(etb.O5, this.d.e);
+        Paint paint = this.a;
+        paint.setColor(v0);
+        canvas.drawRoundRect(rectF, height, height, paint);
     }
 
     @Override
-    public final int b() {
-        return this.c.size();
+    public final int getOpacity() {
+        return -3;
     }
 
     @Override
-    public final void t(defpackage.yc9 r34, int r35) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.l5c.t(yc9, int):void");
+    public final void setAlpha(int i) {
     }
 
     @Override
-    public final yc9 x(ViewGroup viewGroup, int i) {
-        p5c p5cVar = new p5c(this.e, viewGroup.getContext());
-        p5cVar.setLayoutParams(new kc9(-1, -2));
-        return new yc9(p5cVar);
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

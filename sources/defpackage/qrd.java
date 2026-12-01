@@ -1,8 +1,10 @@
 package defpackage;
+public final class qrd {
+    public final u3e a;
+    public final w64 b;
 
-import android.os.StrictMode;
-public abstract class qrd {
-    public static StrictMode.VmPolicy.Builder a(StrictMode.VmPolicy.Builder builder) {
-        return builder.permitUnsafeIntentLaunch();
+    public qrd(u3e u3eVar, w64 w64Var) {
+        this.a = u3eVar;
+        this.b = w64Var;
     }
 }

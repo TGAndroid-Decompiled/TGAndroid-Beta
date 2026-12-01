@@ -1,16 +1,8 @@
 package defpackage;
 
-import android.os.IBinder;
-import android.os.IInterface;
-public final class rrd implements j3e, IInterface {
-    public final IBinder a;
-
-    public rrd(IBinder iBinder) {
-        this.a = iBinder;
-    }
-
-    @Override
-    public final IBinder asBinder() {
-        return this.a;
+import android.os.StrictMode;
+public abstract class rrd {
+    public static StrictMode.VmPolicy.Builder a(StrictMode.VmPolicy.Builder builder) {
+        return builder.permitUnsafeIntentLaunch();
     }
 }

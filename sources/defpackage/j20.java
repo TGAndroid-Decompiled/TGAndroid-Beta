@@ -24,37 +24,37 @@ public final class j20 extends m20 {
         Context context = this.F;
         switch (b) {
             case 0:
-                no6 no6Var = new no6((Activity) context);
-                aub.X(no6Var, ctb.Fj, ((s20) callback).H0);
-                no6Var.setTextSize(1, 17.0f);
-                no6Var.setTypeface(gl.o());
-                no6Var.setEllipsize(TextUtils.TruncateAt.END);
-                no6Var.setSingleLine(true);
-                return no6Var;
+                mo6 mo6Var = new mo6((Activity) context);
+                cub.X(mo6Var, etb.Fj, ((s20) callback).H0);
+                mo6Var.setTextSize(1, 17.0f);
+                mo6Var.setTypeface(gl.o());
+                mo6Var.setEllipsize(TextUtils.TruncateAt.END);
+                mo6Var.setSingleLine(true);
+                return mo6Var;
             case 1:
-                no6 no6Var2 = new no6((Activity) context);
+                mo6 mo6Var2 = new mo6((Activity) context);
                 s20 s20Var = (s20) callback;
-                aub.X(no6Var2, ctb.Jj, s20Var.H0);
-                no6Var2.setTextSize(1, 13.0f);
-                no6Var2.setEllipsize(TextUtils.TruncateAt.END);
-                no6Var2.setSingleLine(true);
-                no6Var2.setPadding(gl.M(6.0f), 0, gl.M(6.0f), gl.M(1.0f));
-                int i = ctb.i6;
-                rf0 Y = ctb.Y(ctb.v0(i, s20Var.H0), gl.M(4.0f), gl.M(4.0f));
-                wtb M = aub.M(i);
-                ysb ysbVar = s20Var.H0;
-                no6Var2.setBackground(Y);
-                aub.j(no6Var2, Y, null, M, ysbVar);
-                no6Var2.setOnClickListener(new t(this, no6Var2, (byte) 21));
-                return no6Var2;
+                cub.X(mo6Var2, etb.Jj, s20Var.H0);
+                mo6Var2.setTextSize(1, 13.0f);
+                mo6Var2.setEllipsize(TextUtils.TruncateAt.END);
+                mo6Var2.setSingleLine(true);
+                mo6Var2.setPadding(gl.M(6.0f), 0, gl.M(6.0f), gl.M(1.0f));
+                int i = etb.i6;
+                rf0 Y = etb.Y(etb.v0(i, s20Var.H0), gl.M(4.0f), gl.M(4.0f));
+                ytb M = cub.M(i);
+                atb atbVar = s20Var.H0;
+                mo6Var2.setBackground(Y);
+                cub.j(mo6Var2, Y, null, M, atbVar);
+                mo6Var2.setOnClickListener(new t(this, mo6Var2, (byte) 21));
+                return mo6Var2;
             default:
-                no6 no6Var3 = new no6(context);
-                aub.X(no6Var3, ctb.Jj, ((o3a) callback).O);
-                no6Var3.setTextSize(1, 12.0f);
-                no6Var3.setEllipsize(TextUtils.TruncateAt.END);
-                no6Var3.setSingleLine(true);
-                no6Var3.setPadding(gl.M(0.0f), 0, gl.M(0.0f), gl.M(0.0f));
-                return no6Var3;
+                mo6 mo6Var3 = new mo6(context);
+                cub.X(mo6Var3, etb.Jj, ((p3a) callback).O);
+                mo6Var3.setTextSize(1, 12.0f);
+                mo6Var3.setEllipsize(TextUtils.TruncateAt.END);
+                mo6Var3.setSingleLine(true);
+                mo6Var3.setPadding(gl.M(0.0f), 0, gl.M(0.0f), gl.M(0.0f));
+                return mo6Var3;
         }
     }
 }

@@ -16,7 +16,7 @@ public final class nk3 implements Runnable {
 
     @Override
     public final void run() {
-        e mh4Var;
+        e lh4Var;
         byte b = this.a;
         boolean z = this.d;
         lf7 lf7Var = this.c;
@@ -25,11 +25,11 @@ public final class nk3 implements Runnable {
             case 0:
                 yk3 yk3Var = pk3Var.b;
                 if (z) {
-                    mh4Var = new FiltersSetupActivity();
+                    lh4Var = new FiltersSetupActivity();
                 } else {
-                    mh4Var = new mh4(lf7Var, null);
+                    lh4Var = new lh4(lf7Var, null);
                 }
-                yk3Var.presentFragment(mh4Var);
+                yk3Var.presentFragment(lh4Var);
                 return;
             default:
                 pk3Var.b.getMessagesController().W4(lf7Var, !z);

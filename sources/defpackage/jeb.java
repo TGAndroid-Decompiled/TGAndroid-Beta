@@ -1,52 +1,121 @@
 package defpackage;
-public final class jeb implements Runnable {
-    public final byte a;
-    public final teb b;
 
-    public jeb(teb tebVar, byte b) {
-        this.a = b;
-        this.b = tebVar;
+import android.graphics.drawable.BitmapDrawable;
+import android.text.TextUtils;
+import org.telegram.tgnet.TLRPC;
+public final class jeb extends ja {
+    public byte c;
+    public BitmapDrawable d;
+    public CharSequence e;
+    public CharSequence f;
+    public TLRPC.User g;
+    public TLRPC.Chat h;
+    public byte i;
+    public int j;
+    public boolean k;
+    public boolean l;
+    public boolean m;
+    public boolean n;
+    public int o;
+    public int p;
+    public byte q;
+
+    public jeb(int i, boolean z) {
+        super(i, z);
+        this.p = -1;
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        teb tebVar = this.b;
-        switch (b) {
-            case 0:
-                tebVar.V = false;
-                return;
-            case 1:
-                yeb yebVar = tebVar.a0;
-                h31.h(yebVar.c);
-                super/*yx0*/.dismiss();
-                return;
-            case 2:
-                tebVar.w.setLoading(false);
-                yeb yebVar2 = tebVar.a0;
-                yebVar2.A0();
-                yebVar2.h1.E(0);
-                return;
-            case 3:
-                yeb yebVar3 = tebVar.a0;
-                yebVar3.C1 = 6;
-                yebVar3.h1.E(1);
-                return;
-            case 4:
-                tebVar.n.g(2);
-                tebVar.f.forceLayout();
-                tebVar.k();
-                return;
-            default:
-                int i = tebVar.a;
-                yeb yebVar4 = tebVar.a0;
-                if (i == 0) {
-                    yebVar4.dismiss();
-                    return;
-                } else {
-                    yebVar4.onBackPressed();
-                    return;
+    public static jeb b(String str, CharSequence charSequence, int i) {
+        jeb jebVar = new jeb(9, false);
+        jebVar.e = str;
+        jebVar.f = charSequence;
+        jebVar.q = i;
+        return jebVar;
+    }
+
+    public static jeb c() {
+        return new jeb(0, false);
+    }
+
+    public static jeb d() {
+        jeb jebVar = new jeb(-1, false);
+        jebVar.o = -1;
+        return jebVar;
+    }
+
+    public static jeb e() {
+        return new jeb(1, false);
+    }
+
+    public static jeb f() {
+        return new jeb(2, false);
+    }
+
+    public static jeb g(CharSequence charSequence) {
+        jeb jebVar = new jeb(6, false);
+        jebVar.e = charSequence;
+        return jebVar;
+    }
+
+    public static jeb h(int i, int i2, boolean z) {
+        jeb jebVar = new jeb(3, false);
+        jebVar.i = i;
+        jebVar.k = z;
+        jebVar.j = i2;
+        return jebVar;
+    }
+
+    public static jeb i(TLRPC.User user, boolean z, boolean z2) {
+        jeb jebVar = new jeb(3, true);
+        jebVar.g = user;
+        jebVar.k = z;
+        jebVar.l = z2;
+        return jebVar;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj != null && jeb.class == obj.getClass()) {
+                jeb jebVar = (jeb) obj;
+                int i = this.a;
+                if (i == jebVar.a) {
+                    if (i != -1 || (this.o == jebVar.o && this.p == jebVar.p)) {
+                        if (i != 3 || (this.g == jebVar.g && this.h == jebVar.h && this.i == jebVar.i && this.j == jebVar.j && this.k == jebVar.k && this.m == jebVar.m && this.n == jebVar.n)) {
+                            if (i != 0 || this.c == jebVar.c) {
+                                if (i != 2 || TextUtils.equals(this.e, jebVar.e)) {
+                                    if (this.a != 8 || TextUtils.equals(this.e, jebVar.e)) {
+                                        int i2 = this.a;
+                                        if ((i2 != 4 && i2 != 11) || (TextUtils.equals(this.e, jebVar.e) && TextUtils.equals(this.f, jebVar.f))) {
+                                            if (this.a != 6 || (TextUtils.equals(this.e, jebVar.e) && this.c == jebVar.c)) {
+                                                if (this.a != 7 || (this.c == jebVar.c && TextUtils.equals(this.e, jebVar.e) && this.k == jebVar.k)) {
+                                                    if (this.a != 9 || (this.q == jebVar.q && this.d == jebVar.d && TextUtils.equals(this.e, jebVar.e) && TextUtils.equals(this.f, jebVar.f))) {
+                                                        if (this.a != 10 || this.q == jebVar.q) {
+                                                            return true;
+                                                        }
+                                                        return false;
+                                                    }
+                                                    return false;
+                                                }
+                                                return false;
+                                            }
+                                            return false;
+                                        }
+                                        return false;
+                                    }
+                                    return false;
+                                }
+                                return false;
+                            }
+                            return false;
+                        }
+                        return false;
+                    }
+                    return false;
                 }
+                return false;
+            }
+            return false;
         }
+        return true;
     }
 }

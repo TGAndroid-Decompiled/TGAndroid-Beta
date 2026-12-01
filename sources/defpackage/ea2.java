@@ -1,7 +1,7 @@
 package defpackage;
 
 import org.telegram.tgnet.TLRPC;
-public final class ea2 extends kh8 {
+public final class ea2 extends lh8 {
     public final ha2 a;
 
     public ea2(ha2 ha2Var) {
@@ -14,8 +14,8 @@ public final class ea2 extends kh8 {
     }
 
     @Override
-    public final defpackage.rh8 M(defpackage.a87 r7, org.telegram.tgnet.TLRPC.FileLocation r8, int r9, boolean r10, boolean r11) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ea2.M(a87, org.telegram.tgnet.TLRPC$FileLocation, int, boolean, boolean):rh8");
+    public final defpackage.sh8 M(defpackage.z77 r7, org.telegram.tgnet.TLRPC.FileLocation r8, int r9, boolean r10, boolean r11) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ea2.M(z77, org.telegram.tgnet.TLRPC$FileLocation, int, boolean, boolean):sh8");
     }
 
     @Override

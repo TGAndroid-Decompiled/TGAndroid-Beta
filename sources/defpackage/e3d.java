@@ -1,88 +1,78 @@
 package defpackage;
 
-import android.webkit.WebResourceResponse;
+import android.webkit.ValueCallback;
 import android.webkit.WebView;
-import android.webkit.WebViewClient;
-import java.io.ByteArrayInputStream;
-import java.io.IOException;
-import java.io.InputStream;
-import java.nio.charset.StandardCharsets;
+import java.io.File;
 import java.util.ArrayList;
-import java.util.HashMap;
-public final class e3d extends WebViewClient {
-    public boolean a = true;
-    public boolean b;
-    public final InputStream c;
-    public final j3d d;
+import org.telegram.ui.web.a;
+public final class e3d implements ValueCallback {
+    public final byte a;
+    public final Object b;
+    public final Object c;
+    public final Object d;
+    public final Object e;
 
-    public e3d(j3d j3dVar, InputStream inputStream) {
-        this.d = j3dVar;
-        this.c = inputStream;
+    public e3d(Object obj, Object obj2, Object obj3, Object obj4, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
+        this.d = obj3;
+        this.e = obj4;
     }
 
     @Override
-    public final WebResourceResponse shouldInterceptRequest(WebView webView, String str) {
-        ul6 ul6Var;
-        String str2;
-        InputStream a;
-        String str3;
-        ul6 ul6Var2;
-        if (this.a) {
-            this.a = false;
-            String w2 = gl.w2(null, 2131624069);
-            boolean z = r11.a;
-            return new WebResourceResponse("text/html", "UTF-8", new ByteArrayInputStream(sw6.o("<script>\n", w2.replace("$DEBUG$", "true"), "\n</script>").getBytes(StandardCharsets.UTF_8)));
-        }
-        j3d j3dVar = this.d;
-        if (str != null && str.endsWith("/index.html")) {
-            str3 = "application/octet-stream";
-            if (this.b) {
-                d4d d4dVar = j3dVar.b;
-                if (d4dVar != null) {
-                    ul6Var2 = (ul6) ((ArrayList) d4dVar.c).get(0);
-                } else {
-                    ul6Var2 = null;
-                }
-                if (ul6Var2 == null) {
-                    return new WebResourceResponse("text/plain", "utf-8", 404, "Not Found", null, null);
-                }
+    public final void onReceiveValue(Object obj) {
+        switch (this.a) {
+            case 0:
+                k3d k3dVar = (k3d) this.b;
+                yv0 yv0Var = (yv0) this.c;
+                File file = (File) this.d;
+                String str = (String) obj;
+                yv0Var.saveWebArchive(file.getAbsolutePath(), false, new e3d(k3dVar, yv0Var, file, (a) this.e, (byte) 1));
+                return;
+            case 1:
+                k3d k3dVar2 = (k3d) this.b;
+                File file2 = (File) this.d;
+                a aVar = (a) this.e;
+                String str2 = (String) obj;
+                ((yv0) this.c).evaluateJavascript(gl.w2(null, 2131624112).replace("$OPEN$", "false"), new Object());
                 try {
-                    a = ul6Var2.a();
-                } catch (IOException e) {
-                    ae4.g(e, true);
-                    return new WebResourceResponse("text/plain", "utf-8", 503, "Server error", null, null);
+                    e4d e4dVar = new e4d(file2);
+                    k3dVar2.b = e4dVar;
+                    if (!((ArrayList) e4dVar.c).isEmpty()) {
+                        aVar.a(((tl6) ((ArrayList) k3dVar2.b.c).get(0)).a());
+                        return;
+                    }
+                } catch (Exception e) {
+                    zd4.g(e, true);
                 }
-            } else {
-                this.b = true;
-                a = this.c;
-            }
-        } else {
-            d4d d4dVar2 = j3dVar.b;
-            if (d4dVar2 != null) {
-                ul6Var = (ul6) ((HashMap) d4dVar2.d).get(str);
-            } else {
-                ul6Var = null;
-            }
-            if (ul6Var == null) {
-                return new WebResourceResponse("text/plain", "utf-8", 404, "Not Found", null, null);
-            }
-            vl6 vl6Var = (vl6) ul6Var.a.get("content-type");
-            if (vl6Var == null) {
-                str2 = null;
-            } else {
-                str2 = vl6Var.a;
-            }
-            if (!"text/html".equalsIgnoreCase(str2) && !"text/css".equalsIgnoreCase(str2)) {
-                return new WebResourceResponse("text/plain", "utf-8", 404, "Not Found", null, null);
-            }
-            try {
-                a = ul6Var.a();
-                str3 = str2;
-            } catch (IOException e2) {
-                ae4.g(e2, true);
-                return new WebResourceResponse("text/plain", "utf-8", 503, "Server error", null, null);
-            }
+                aVar.a(null);
+                return;
+            default:
+                j4d j4dVar = (j4d) this.b;
+                WebView webView = (WebView) this.d;
+                ey5 ey5Var = (ey5) this.e;
+                String str3 = (String) obj;
+                gl.r((pxc) this.c);
+                synchronized (j4dVar.a) {
+                    if (!j4dVar.u && j4dVar.o == webView && j4dVar.p == ey5Var && !j4dVar.r) {
+                        if (!"true".equals(str3)) {
+                            zd4.d("WEB proxy: Base64 bridge installation failed; transport stopped");
+                            j4dVar.q();
+                            return;
+                        } else if (!j4dVar.j(webView)) {
+                            j4dVar.h();
+                            return;
+                        } else {
+                            j4dVar.s = false;
+                            j4dVar.r = true;
+                            zd4.b("WEB proxy: Base64 bridge ready");
+                            j4dVar.n(16, 0, new byte[]{1});
+                            return;
+                        }
+                    }
+                    return;
+                }
         }
-        return new WebResourceResponse(str3, null, a);
     }
 }

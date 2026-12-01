@@ -1,59 +1,144 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.drawable.ShapeDrawable;
-import android.graphics.drawable.shapes.RectShape;
+import android.graphics.Rect;
+import android.view.ActionMode;
+import android.view.Menu;
+import android.view.MenuItem;
+import android.view.View;
+import java.lang.reflect.Field;
 import org.telegram.ui.Components.EditTextBoldCursor;
-public final class zu3 extends ShapeDrawable {
-    public final byte a = 1;
-    public final EditTextBoldCursor b;
+public final class zu3 extends ActionMode.Callback2 {
+    public final byte a;
+    public final ActionMode.Callback b;
+    public final Object c;
 
-    public zu3(EditTextBoldCursor editTextBoldCursor, RectShape rectShape) {
-        super(rectShape);
-        this.b = editTextBoldCursor;
+    public zu3(EditTextBoldCursor editTextBoldCursor, ActionMode.Callback callback) {
+        this.a = (byte) 0;
+        this.c = editTextBoldCursor;
+        this.b = callback;
     }
 
     @Override
-    public final void draw(Canvas canvas) {
+    public final boolean onActionItemClicked(ActionMode actionMode, MenuItem menuItem) {
         byte b = this.a;
-        EditTextBoldCursor editTextBoldCursor = this.b;
+        ActionMode.Callback callback = this.b;
         switch (b) {
             case 0:
-                super.draw(canvas);
-                editTextBoldCursor.H0 = true;
+                return callback.onActionItemClicked(actionMode, menuItem);
+            case 1:
+                return ((cv3) this.c).onActionItemClicked(actionMode, menuItem);
+            default:
+                ((cv3) callback).onActionItemClicked(actionMode, menuItem);
+                return true;
+        }
+    }
+
+    @Override
+    public final boolean onCreateActionMode(ActionMode actionMode, Menu menu) {
+        byte b = this.a;
+        ActionMode.Callback callback = this.b;
+        switch (b) {
+            case 0:
+                return callback.onCreateActionMode(actionMode, menu);
+            case 1:
+                return ((cv3) this.c).onCreateActionMode(actionMode, menu);
+            default:
+                ((cv3) callback).onCreateActionMode(actionMode, menu);
+                return true;
+        }
+    }
+
+    @Override
+    public final void onDestroyActionMode(ActionMode actionMode) {
+        byte b = this.a;
+        Object obj = this.c;
+        switch (b) {
+            case 0:
+                this.b.onDestroyActionMode(actionMode);
+                EditTextBoldCursor editTextBoldCursor = (EditTextBoldCursor) obj;
+                Field field = EditTextBoldCursor.F1;
+                editTextBoldCursor.m();
+                editTextBoldCursor.Z0 = null;
+                return;
+            case 1:
+                ((cv3) obj).onDestroyActionMode(actionMode);
                 return;
             default:
-                if (editTextBoldCursor.e1) {
-                    editTextBoldCursor.H0 = true;
+                return;
+        }
+    }
+
+    @Override
+    public final void onGetContentRect(ActionMode actionMode, View view, Rect rect) {
+        int i;
+        byte b = this.a;
+        ActionMode.Callback callback = this.b;
+        switch (b) {
+            case 0:
+                if (callback instanceof ActionMode.Callback2) {
+                    ((ActionMode.Callback2) callback).onGetContentRect(actionMode, view, rect);
                     return;
                 } else {
-                    super.draw(canvas);
+                    super.onGetContentRect(actionMode, view, rect);
                     return;
                 }
+            case 1:
+                if (callback instanceof ActionMode.Callback2) {
+                    ((ActionMode.Callback2) callback).onGetContentRect(actionMode, view, rect);
+                    return;
+                } else {
+                    super.onGetContentRect(actionMode, view, rect);
+                    return;
+                }
+            default:
+                srb srbVar = (srb) this.c;
+                if (srbVar.w()) {
+                    srbVar.N();
+                    int[] k = srbVar.k();
+                    int i2 = 1;
+                    if (srbVar.W != null) {
+                        int[] A = srbVar.A(srbVar.u);
+                        i = A[0] + srbVar.a;
+                        int M = (((-srbVar.l()) / 2) + ((A[1] + srbVar.b) + k[1])) - gl.M(4.0f);
+                        if (M >= 1) {
+                            i2 = M;
+                        }
+                    } else {
+                        i = 0;
+                    }
+                    int width = srbVar.F.getWidth();
+                    srbVar.M();
+                    if (srbVar.W != null) {
+                        width = srbVar.A(srbVar.v)[0] + srbVar.a;
+                    }
+                    rect.set(Math.min(i, width), i2, Math.max(i, width), i2 + 1);
+                    return;
+                }
+                return;
         }
     }
 
     @Override
-    public final int getIntrinsicHeight() {
-        switch (this.a) {
+    public final boolean onPrepareActionMode(ActionMode actionMode, Menu menu) {
+        byte b = this.a;
+        ActionMode.Callback callback = this.b;
+        switch (b) {
+            case 0:
+                return callback.onPrepareActionMode(actionMode, menu);
             case 1:
-                return gl.M(this.b.j0 + 20);
+                return ((ActionMode.Callback) ((cv3) this.c).b).onPrepareActionMode(actionMode, menu);
             default:
-                return super.getIntrinsicHeight();
+                ((cv3) callback).onPrepareActionMode(actionMode, menu);
+                return true;
         }
     }
 
-    @Override
-    public final int getIntrinsicWidth() {
-        switch (this.a) {
-            case 1:
-                return gl.M(this.b.F0);
-            default:
-                return super.getIntrinsicWidth();
-        }
+    public zu3(Object obj, ActionMode.Callback callback, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = callback;
     }
 
-    public zu3(EditTextBoldCursor editTextBoldCursor) {
-        this.b = editTextBoldCursor;
+    private final void a(ActionMode actionMode) {
     }
 }

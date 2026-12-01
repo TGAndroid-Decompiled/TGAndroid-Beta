@@ -1,4 +1,6 @@
 package defpackage;
+
+import java.util.ArrayList;
 public interface d89 {
-    void f(f89 f89Var, int i);
+    void d(ArrayList arrayList);
 }

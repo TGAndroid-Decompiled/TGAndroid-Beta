@@ -17,7 +17,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.UndoView;
-public final class uk3 extends dm0 implements jbb {
+public final class uk3 extends dm0 implements kbb {
     public static final int C3 = 0;
     public int A3;
     public final yk3 B3;
@@ -36,7 +36,7 @@ public final class uk3 extends dm0 implements jbb {
     public float w3;
     public float x3;
     public boolean y3;
-    public lgc z3;
+    public ngc z3;
 
     public uk3(yk3 yk3Var, Context context, xk3 xk3Var) {
         super(context, null);
@@ -64,13 +64,13 @@ public final class uk3 extends dm0 implements jbb {
     }
 
     public final void I1(boolean z, tg3 tg3Var) {
-        vja.m1 = !vja.m1;
+        wja.m1 = !wja.m1;
         SharedPreferences.Editor edit = fg7.e1().edit();
-        edit.putBoolean("archiveHidden", vja.m1);
+        edit.putBoolean("archiveHidden", wja.m1);
         edit.apply();
         yk3 yk3Var = this.B3;
-        UndoView v3 = yk3Var.v3();
-        if (vja.m1) {
+        UndoView w3 = yk3Var.w3();
+        if (wja.m1) {
             if (tg3Var != null) {
                 yk3Var.g2 = true;
                 yk3Var.d1 = true;
@@ -86,10 +86,10 @@ public final class uk3 extends dm0 implements jbb {
                     J1();
                 }
             }
-            v3.l(0L, 6, null, null);
+            w3.l(0L, 6, null, null);
             return;
         }
-        v3.l(0L, 7, null, null);
+        w3.l(0L, 7, null, null);
         J1();
         if (z && tg3Var != null) {
             tg3Var.c0();
@@ -99,7 +99,7 @@ public final class uk3 extends dm0 implements jbb {
 
     @Override
     public final boolean J0(View view) {
-        if ((view instanceof mi5) && !view.isClickable()) {
+        if ((view instanceof li5) && !view.isClickable()) {
             return false;
         }
         return true;
@@ -108,7 +108,7 @@ public final class uk3 extends dm0 implements jbb {
     public final void J1() {
         byte b;
         boolean z = false;
-        if (vja.m1) {
+        if (wja.m1) {
             b = 2;
         } else {
             b = 0;
@@ -219,13 +219,13 @@ public final class uk3 extends dm0 implements jbb {
         float f2 = 0.0f;
         yk3 yk3Var = this.B3;
         if (K0 != -1 && xk3Var.e.E == 0 && xk3Var.c.y < 0 && xk3Var.a.getScrollState() != 1) {
-            yc9 L = xk3Var.a.L(K0);
+            zc9 L = xk3Var.a.L(K0);
             if (L == null) {
                 L = xk3Var.a.M(K0, false);
             }
             if (L != null) {
                 int top = L.a.getTop();
-                if (xk3Var.s == 0 && yk3Var.x3() && xk3Var.w == 2) {
+                if (xk3Var.s == 0 && yk3Var.y3() && xk3Var.w == 2) {
                     K0 = Math.max(1, K0);
                 }
                 this.m3 = true;
@@ -234,7 +234,7 @@ public final class uk3 extends dm0 implements jbb {
             }
         } else if (K0 == -1 && this.l3) {
             zi3 zi3Var = xk3Var.c;
-            if (xk3Var.s == 0 && yk3Var.x3()) {
+            if (xk3Var.s == 0 && yk3Var.y3()) {
                 i3 = 1;
             } else {
                 i3 = 0;
@@ -257,7 +257,7 @@ public final class uk3 extends dm0 implements jbb {
             i5 += gl.M(48.0f);
         }
         this.A3 = 0;
-        float o3 = yk3Var.o3(false);
+        float p3 = yk3Var.p3(false);
         bl3 bl3Var = yk3Var.L1;
         if (bl3Var != null) {
             f = bl3Var.getMetadata().c.a;
@@ -269,27 +269,27 @@ public final class uk3 extends dm0 implements jbb {
         if (mk3Var != null) {
             f2 = mk3Var.getUnreadOnlyBannerHeight();
         }
-        int i6 = (int) ((M + f2) * o3);
+        int i6 = (int) ((M + f2) * p3);
         int i7 = i5 + i6;
         this.A3 += i6;
         bl3 bl3Var2 = yk3Var.L1;
         if (bl3Var2 != null) {
-            int c = (int) bl3Var2.c(gl.S1(gl.M(14.0f), gl.M(7.0f), o3));
+            int c = (int) bl3Var2.c(gl.S1(gl.M(14.0f), gl.M(7.0f), p3));
             i7 += c;
             this.A3 += c;
         }
-        int M2 = i7 - gl.M(Math.max(o3, f) * 5.0f);
-        this.A3 -= gl.M(Math.max(o3, f) * 5.0f);
-        int E2 = yk3Var.E2();
-        if (M2 != this.g3 || E2 != getPaddingBottom()) {
+        int M2 = i7 - gl.M(Math.max(p3, f) * 5.0f);
+        this.A3 -= gl.M(Math.max(p3, f) * 5.0f);
+        int F2 = yk3Var.F2();
+        if (M2 != this.g3 || F2 != getPaddingBottom()) {
             setTopGlowOffset(M2);
-            setPadding(0, M2, 0, E2);
+            setPadding(0, M2, 0, F2);
             boolean z = yk3Var.L;
-            sm4 sm4Var = xk3Var.x;
+            rm4 rm4Var = xk3Var.x;
             if (z) {
-                sm4Var.setPaddingTop(M2 - gl.M(81.0f));
+                rm4Var.setPaddingTop(M2 - gl.M(81.0f));
             } else {
-                sm4Var.setPaddingTop(M2);
+                rm4Var.setPaddingTop(M2);
             }
             for (int i8 = 0; i8 < getChildCount(); i8++) {
                 if (getChildAt(i8) instanceof il3) {
@@ -299,9 +299,9 @@ public final class uk3 extends dm0 implements jbb {
         }
         this.m3 = false;
         if (this.l3 && yk3Var.getMessagesController().R1) {
-            if (xk3Var.s == 0 && yk3Var.x3()) {
+            if (xk3Var.s == 0 && yk3Var.y3()) {
                 this.m3 = true;
-                ((b86) getLayoutManager()).g1(1, (int) yk3Var.O);
+                ((a86) getLayoutManager()).g1(1, (int) yk3Var.O);
                 this.m3 = false;
             }
             this.l3 = false;
@@ -314,7 +314,7 @@ public final class uk3 extends dm0 implements jbb {
 
     @Override
     public final boolean onTouchEvent(MotionEvent motionEvent) {
-        yc9 yc9Var;
+        zc9 zc9Var;
         int i;
         int i2;
         int i3;
@@ -333,13 +333,13 @@ public final class uk3 extends dm0 implements jbb {
                 }
                 xk3 xk3Var = this.n3;
                 if (action == 1 || action == 3) {
-                    ox5 ox5Var = xk3Var.e;
-                    if (ox5Var.E != 0) {
+                    nx5 nx5Var = xk3Var.e;
+                    if (nx5Var.E != 0) {
                         wk3 wk3Var = xk3Var.f;
                         if (wk3Var.f) {
                             wk3Var.g = true;
-                            if (ox5Var.i(null, 4) != 0 && (yc9Var = xk3Var.f.e) != null) {
-                                View view = yc9Var.a;
+                            if (nx5Var.i(null, 4) != 0 && (zc9Var = xk3Var.f.e) != null) {
+                                View view = zc9Var.a;
                                 if (view instanceof tg3) {
                                     tg3 tg3Var = (tg3) view;
                                     long dialogId = tg3Var.getDialogId();
@@ -350,25 +350,25 @@ public final class uk3 extends dm0 implements jbb {
                                         if (dialog != null) {
                                             if (!ae2.Y(yk3Var.getMessagesController().M0(Long.valueOf(-dialogId)))) {
                                                 i = ((e) yk3Var).currentAccount;
-                                                if (vja.m(i) != 1) {
+                                                if (wja.m(i) != 1) {
                                                     i2 = ((e) yk3Var).currentAccount;
-                                                    if (vja.m(i2) != 3) {
+                                                    if (wja.m(i2) != 3) {
                                                         i3 = ((e) yk3Var).currentAccount;
-                                                        if (vja.m(i3) != 0) {
+                                                        if (wja.m(i3) != 0) {
                                                             i4 = ((e) yk3Var).currentAccount;
-                                                            if (vja.m(i4) == 4) {
+                                                            if (wja.m(i4) == 4) {
                                                                 ArrayList arrayList = new ArrayList();
                                                                 arrayList.add(Long.valueOf(dialogId));
-                                                                yk3Var.J4(arrayList, 102, true, false, null);
+                                                                yk3Var.K4(arrayList, 102, true, false, null);
                                                             }
                                                         } else {
                                                             ArrayList arrayList2 = new ArrayList();
                                                             arrayList2.add(Long.valueOf(dialogId));
-                                                            yk3Var.Q2 = !yk3Var.G3(dialog);
-                                                            yk3Var.J4(arrayList2, 100, true, false, null);
+                                                            yk3Var.Q2 = !yk3Var.H3(dialog);
+                                                            yk3Var.K4(arrayList2, 100, true, false, null);
                                                         }
                                                     } else if (!yk3Var.getMessagesController().p2(dialogId, 0L, null)) {
-                                                        ot7.n(bgc.t0).T(dialogId, 3, 0L);
+                                                        pt7.n(dgc.t0).T(dialogId, 3, 0L);
                                                         if (p31.a(yk3Var)) {
                                                             p31.z(yk3Var, 3, 0, null).j();
                                                         }
@@ -383,7 +383,7 @@ public final class uk3 extends dm0 implements jbb {
                                                             i6 = 1;
                                                         }
                                                         yk3Var.S2 = i6;
-                                                        yk3Var.J4(arrayList3, 104, true, false, null);
+                                                        yk3Var.K4(arrayList3, 104, true, false, null);
                                                     }
                                                 } else {
                                                     ArrayList arrayList4 = new ArrayList();
@@ -394,12 +394,12 @@ public final class uk3 extends dm0 implements jbb {
                                                         i7 = 1;
                                                     }
                                                     yk3Var.P2 = i7;
-                                                    yk3Var.J4(arrayList4, 101, true, false, null);
+                                                    yk3Var.K4(arrayList4, 101, true, false, null);
                                                 }
                                             } else {
                                                 ArrayList arrayList5 = new ArrayList();
                                                 arrayList5.add(Long.valueOf(dialogId));
-                                                yk3Var.J4(arrayList5, 111, true, false, null);
+                                                yk3Var.K4(arrayList5, 111, true, false, null);
                                             }
                                         }
                                     }
@@ -409,23 +409,23 @@ public final class uk3 extends dm0 implements jbb {
                     }
                 }
                 boolean onTouchEvent = super.onTouchEvent(motionEvent);
-                if (xk3Var.s == 0 && ((action == 1 || action == 3) && xk3Var.w == 2 && yk3Var.x3() && ((b86) getLayoutManager()).K0() == 0)) {
+                if (xk3Var.s == 0 && ((action == 1 || action == 3) && xk3Var.w == 2 && yk3Var.y3() && ((a86) getLayoutManager()).K0() == 0)) {
                     int paddingTop = getPaddingTop();
-                    tg3 m3 = yk3.m3(xk3Var);
-                    if (m3 != null) {
-                        if (vja.l1) {
+                    tg3 n3 = yk3.n3(xk3Var);
+                    if (n3 != null) {
+                        if (wja.l1) {
                             f = 76.0f;
                         } else {
                             f = 70.0f;
                         }
                         int M = (int) (gl.M(f) * 0.85f);
-                        int measuredHeight = m3.getMeasuredHeight() + (m3.getTop() - paddingTop);
+                        int measuredHeight = n3.getMeasuredHeight() + (n3.getTop() - paddingTop);
                         long currentTimeMillis = System.currentTimeMillis() - yk3Var.f3;
                         if (measuredHeight >= M && currentTimeMillis >= 200) {
                             if (xk3Var.w != 1) {
                                 if (getViewOffset() == 0.0f) {
                                     yk3Var.g2 = true;
-                                    A0(0, m3.getTop() - paddingTop, q53.h);
+                                    A0(0, n3.getTop() - paddingTop, q53.h);
                                 }
                                 if (!yk3Var.h3) {
                                     yk3Var.h3 = true;
@@ -438,10 +438,10 @@ public final class uk3 extends dm0 implements jbb {
                                         cj3Var.a(true);
                                     }
                                 }
-                                m3.i0();
+                                n3.i0();
                                 xk3Var.w = (byte) 1;
                                 if (gl.B1()) {
-                                    gl.h2(ve6.M0(2131754919, null));
+                                    gl.h2(ue6.M0(2131754919, null));
                                 }
                             }
                             i8 = 2;
@@ -457,7 +457,7 @@ public final class uk3 extends dm0 implements jbb {
                             fArr[1] = 0.0f;
                             ValueAnimator ofFloat = ValueAnimator.ofFloat(fArr);
                             ofFloat.addUpdateListener(new ts1(this, (byte) 20));
-                            ofFloat.setDuration(Math.max(100L, mm9.x(getViewOffset(), gl.M(72.0f), 120.0f, 350.0f)));
+                            ofFloat.setDuration(Math.max(100L, nm9.x(getViewOffset(), gl.M(72.0f), 120.0f, 350.0f)));
                             ofFloat.setInterpolator(q53.h);
                             setScrollEnabled(false);
                             ofFloat.addListener(new rh2(this, (byte) 12));
@@ -488,8 +488,8 @@ public final class uk3 extends dm0 implements jbb {
     }
 
     @Override
-    public void setAdapter(bc9 bc9Var) {
-        super.setAdapter(bc9Var);
+    public void setAdapter(cc9 cc9Var) {
+        super.setAdapter(cc9Var);
         this.l3 = true;
     }
 

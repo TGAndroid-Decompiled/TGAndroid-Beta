@@ -16,28 +16,28 @@ public final class q10 implements Runnable {
     @Override
     public final void run() {
         FrameLayout frameLayout;
-        ysb ysbVar;
+        atb atbVar;
         byte b = this.a;
         TLRPC.TL_error tL_error = this.c;
         s20 s20Var = this.b;
         switch (b) {
             case 0:
                 frameLayout = (FrameLayout) s20Var.b;
-                ysbVar = s20Var.H0;
+                atbVar = s20Var.H0;
                 break;
             case 1:
                 frameLayout = (FrameLayout) s20Var.b;
-                ysbVar = s20Var.H0;
+                atbVar = s20Var.H0;
                 break;
             case 2:
                 frameLayout = (FrameLayout) s20Var.b;
-                ysbVar = s20Var.H0;
+                atbVar = s20Var.H0;
                 break;
             default:
                 frameLayout = (FrameLayout) s20Var.b;
-                ysbVar = s20Var.H0;
+                atbVar = s20Var.H0;
                 break;
         }
-        yo8.u(frameLayout, ysbVar, tL_error, false);
+        zo8.u(frameLayout, atbVar, tL_error, false);
     }
 }

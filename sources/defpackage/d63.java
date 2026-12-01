@@ -11,7 +11,7 @@ public class d63 extends i33 {
                 if (str.length() > 0) {
                     return;
                 }
-                ue6.j("password should not be empty");
+                te6.i("password should not be empty");
                 throw null;
             case 3:
                 super("androidx.credentials.TYPE_PUBLIC_KEY_CREDENTIAL", bundle);
@@ -22,14 +22,14 @@ public class d63 extends i33 {
                     } catch (Exception unused) {
                     }
                 }
-                ue6.j("authenticationResponseJson must not be empty, and must be a valid JSON");
+                te6.i("authenticationResponseJson must not be empty, and must be a valid JSON");
                 throw null;
             default:
                 bundle.getClass();
                 if (str.length() > 0) {
                     return;
                 }
-                ue6.j("type should not be empty");
+                te6.i("type should not be empty");
                 throw null;
         }
     }

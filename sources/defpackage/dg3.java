@@ -26,10 +26,10 @@ public final class dg3 {
     public final Object g;
     public Object h;
 
-    public dg3(AssetManager assetManager, Executor executor, ez8 ez8Var, String str, File file) {
+    public dg3(AssetManager assetManager, Executor executor, fz8 fz8Var, String str, File file) {
         this.a = false;
         this.b = executor;
-        this.c = ez8Var;
+        this.c = fz8Var;
         this.g = str;
         this.f = file;
         int i = Build.VERSION.SDK_INT;
@@ -38,24 +38,24 @@ public final class dg3 {
             switch (i) {
                 case 24:
                 case 25:
-                    bArr = wmd.e;
+                    bArr = xmd.e;
                     break;
                 case 26:
-                    bArr = wmd.d;
+                    bArr = xmd.d;
                     break;
                 case 27:
-                    bArr = wmd.c;
+                    bArr = xmd.c;
                     break;
                 case 28:
                 case 29:
                 case 30:
-                    bArr = wmd.b;
+                    bArr = xmd.b;
                     break;
                 case 31:
                 case 32:
                 case 33:
                 case 34:
-                    bArr = wmd.a;
+                    bArr = xmd.a;
                     break;
             }
         }
@@ -68,7 +68,7 @@ public final class dg3 {
         } catch (FileNotFoundException e) {
             String message = e.getMessage();
             if (message != null && message.contains("compressed")) {
-                ((ez8) this.c).D();
+                ((fz8) this.c).D();
                 return null;
             }
             return null;
@@ -76,13 +76,13 @@ public final class dg3 {
     }
 
     public final void b(int i, Serializable serializable) {
-        ((Executor) this.b).execute(new qd4(this, i, serializable, (byte) 1));
+        ((Executor) this.b).execute(new pd4(this, i, serializable, (byte) 1));
     }
 
     public final void c() {
         boolean f;
         int i;
-        q25 q25Var = (q25) this.c;
+        p25 p25Var = (p25) this.c;
         PackageManager packageManager = (PackageManager) this.e;
         ArrayList arrayList = (ArrayList) this.f;
         if (this.a) {
@@ -99,10 +99,10 @@ public final class dg3 {
             for (ResolveInfo resolveInfo2 : packageManager.queryIntentServices(new Intent("android.media.MediaRouteProviderService"), 0)) {
                 ServiceInfo serviceInfo = resolveInfo2.serviceInfo;
                 if (serviceInfo != null) {
-                    if (pz6.c == null) {
+                    if (oz6.c == null) {
                         f = false;
                     } else {
-                        f = pz6.c().f();
+                        f = oz6.c().f();
                     }
                     if (f && !arrayList2.isEmpty()) {
                         int size = arrayList2.size();
@@ -121,7 +121,7 @@ public final class dg3 {
                     int i4 = 0;
                     while (true) {
                         if (i4 < size2) {
-                            ComponentName componentName = ((yd9) arrayList.get(i4)).r;
+                            ComponentName componentName = ((zd9) arrayList.get(i4)).r;
                             if (componentName.getPackageName().equals(str) && componentName.getClassName().equals(str2)) {
                                 break;
                             }
@@ -132,24 +132,24 @@ public final class dg3 {
                         }
                     }
                     if (i4 < 0) {
-                        yd9 yd9Var = new yd9((Context) this.b, new ComponentName(serviceInfo.packageName, serviceInfo.name));
-                        yd9Var.G = new d38(this, yd9Var);
-                        if (!yd9Var.x) {
-                            yd9Var.x = true;
-                            yd9Var.r();
+                        zd9 zd9Var = new zd9((Context) this.b, new ComponentName(serviceInfo.packageName, serviceInfo.name));
+                        zd9Var.G = new s38(this, zd9Var);
+                        if (!zd9Var.x) {
+                            zd9Var.x = true;
+                            zd9Var.r();
                         }
                         i = i2 + 1;
-                        arrayList.add(i2, yd9Var);
-                        q25Var.a(yd9Var, false);
+                        arrayList.add(i2, zd9Var);
+                        p25Var.a(zd9Var, false);
                     } else if (i4 >= i2) {
-                        yd9 yd9Var2 = (yd9) arrayList.get(i4);
-                        if (!yd9Var2.x) {
-                            yd9Var2.x = true;
-                            yd9Var2.r();
+                        zd9 zd9Var2 = (zd9) arrayList.get(i4);
+                        if (!zd9Var2.x) {
+                            zd9Var2.x = true;
+                            zd9Var2.r();
                         }
-                        if (yd9Var2.E == null && yd9Var2.x && (((ky6) yd9Var2.h) != null || !yd9Var2.w.isEmpty())) {
-                            yd9Var2.q();
-                            yd9Var2.n();
+                        if (zd9Var2.E == null && zd9Var2.x && (((jy6) zd9Var2.h) != null || !zd9Var2.w.isEmpty())) {
+                            zd9Var2.q();
+                            zd9Var2.n();
                         }
                         i = i2 + 1;
                         Collections.swap(arrayList, i4, i2);
@@ -159,34 +159,34 @@ public final class dg3 {
             }
             if (i2 < arrayList.size()) {
                 for (int size3 = arrayList.size() - 1; size3 >= i2; size3--) {
-                    yd9 yd9Var3 = (yd9) arrayList.get(size3);
-                    mz6 d = q25Var.d(yd9Var3);
+                    zd9 zd9Var3 = (zd9) arrayList.get(size3);
+                    lz6 d = p25Var.d(zd9Var3);
                     if (d != null) {
-                        yd9Var3.getClass();
-                        pz6.b();
-                        yd9Var3.f = null;
-                        yd9Var3.h(null);
-                        q25Var.m(d, null);
-                        q25Var.a.b(514, d);
-                        q25Var.l.remove(d);
+                        zd9Var3.getClass();
+                        oz6.b();
+                        zd9Var3.f = null;
+                        zd9Var3.h(null);
+                        p25Var.m(d, null);
+                        p25Var.a.b(514, d);
+                        p25Var.l.remove(d);
                     }
-                    arrayList.remove(yd9Var3);
-                    yd9Var3.G = null;
-                    if (yd9Var3.x) {
-                        yd9Var3.x = false;
-                        yd9Var3.r();
+                    arrayList.remove(zd9Var3);
+                    zd9Var3.G = null;
+                    if (zd9Var3.x) {
+                        zd9Var3.x = false;
+                        zd9Var3.r();
                     }
                 }
             }
         }
     }
 
-    public dg3(Context context, q25 q25Var) {
+    public dg3(Context context, p25 p25Var) {
         this.f = new ArrayList();
         this.g = new zj(this, (byte) 11);
-        this.h = new g87(this, (byte) 17);
+        this.h = new f87(this, (byte) 17);
         this.b = context;
-        this.c = q25Var;
+        this.c = p25Var;
         this.d = new Handler();
         this.e = context.getPackageManager();
     }

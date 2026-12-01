@@ -23,13 +23,13 @@ public final class fj3 extends qn {
     public final void c(Object obj, float f) {
         switch (this.b) {
             case 0:
-                ((yk3) obj).V4(f);
+                ((yk3) obj).W4(f);
                 return;
             default:
                 yk3 yk3Var = this.c;
                 yk3Var.J0 = f;
                 ((View) obj).setTranslationY(yk3Var.K0 + f);
-                yk3Var.a3();
+                yk3Var.b3();
                 return;
         }
     }

@@ -4,12 +4,12 @@ import java.util.concurrent.CancellationException;
 public final class zq2 {
     public final Object a;
     public final fb1 b;
-    public final ju4 c;
+    public final iu4 c;
     public final Object d;
     public final Throwable e;
 
-    public zq2(java.lang.Object r3, defpackage.fb1 r4, defpackage.ju4 r5, java.util.concurrent.CancellationException r6, int r7) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.zq2.<init>(java.lang.Object, fb1, ju4, java.util.concurrent.CancellationException, int):void");
+    public zq2(java.lang.Object r3, defpackage.fb1 r4, defpackage.iu4 r5, java.util.concurrent.CancellationException r6, int r7) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.zq2.<init>(java.lang.Object, fb1, iu4, java.util.concurrent.CancellationException, int):void");
     }
 
     public static zq2 a(zq2 zq2Var, fb1 fb1Var, CancellationException cancellationException, int i) {
@@ -18,13 +18,13 @@ public final class zq2 {
             fb1Var = zq2Var.b;
         }
         fb1 fb1Var2 = fb1Var;
-        ju4 ju4Var = zq2Var.c;
+        iu4 iu4Var = zq2Var.c;
         Object obj2 = zq2Var.d;
         CancellationException cancellationException2 = cancellationException;
         if ((i & 16) != 0) {
             cancellationException2 = zq2Var.e;
         }
-        return new zq2(obj, fb1Var2, ju4Var, obj2, cancellationException2);
+        return new zq2(obj, fb1Var2, iu4Var, obj2, cancellationException2);
     }
 
     public final boolean equals(Object obj) {
@@ -35,7 +35,7 @@ public final class zq2 {
             return false;
         }
         zq2 zq2Var = (zq2) obj;
-        if (vu5.a(this.a, zq2Var.a) && vu5.a(this.b, zq2Var.b) && vu5.a(this.c, zq2Var.c) && vu5.a(this.d, zq2Var.d) && vu5.a(this.e, zq2Var.e)) {
+        if (uu5.a(this.a, zq2Var.a) && uu5.a(this.b, zq2Var.b) && uu5.a(this.c, zq2Var.c) && uu5.a(this.d, zq2Var.d) && uu5.a(this.e, zq2Var.e)) {
             return true;
         }
         return false;
@@ -61,11 +61,11 @@ public final class zq2 {
             hashCode2 = fb1Var.hashCode();
         }
         int i3 = (i2 + hashCode2) * 31;
-        ju4 ju4Var = this.c;
-        if (ju4Var == null) {
+        iu4 iu4Var = this.c;
+        if (iu4Var == null) {
             hashCode3 = 0;
         } else {
-            hashCode3 = ju4Var.hashCode();
+            hashCode3 = iu4Var.hashCode();
         }
         int i4 = (i3 + hashCode3) * 31;
         Object obj2 = this.d;
@@ -86,10 +86,10 @@ public final class zq2 {
         return "CompletedContinuation(result=" + this.a + ", cancelHandler=" + this.b + ", onCancellation=" + this.c + ", idempotentResume=" + this.d + ", cancelCause=" + this.e + ')';
     }
 
-    public zq2(Object obj, fb1 fb1Var, ju4 ju4Var, Object obj2, Throwable th) {
+    public zq2(Object obj, fb1 fb1Var, iu4 iu4Var, Object obj2, Throwable th) {
         this.a = obj;
         this.b = fb1Var;
-        this.c = ju4Var;
+        this.c = iu4Var;
         this.d = obj2;
         this.e = th;
     }

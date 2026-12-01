@@ -1,7 +1,7 @@
 package defpackage;
 
 import android.graphics.Bitmap;
-public final class hf2 extends svb {
+public final class hf2 extends uvb {
     public final byte m2;
 
     public hf2(Object obj, Bitmap bitmap, boolean z, byte b) {
@@ -10,7 +10,7 @@ public final class hf2 extends svb {
     }
 
     @Override
-    public final boolean V0() {
+    public final boolean W0() {
         byte b = this.m2;
         return true;
     }

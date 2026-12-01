@@ -6,27 +6,27 @@ import android.view.ViewParent;
 import android.widget.FrameLayout;
 import java.util.ArrayList;
 import java.util.HashSet;
-public final class bi1 extends FrameLayout implements vsb {
-    public final ysb a;
-    public final stb b;
-    public final b86 c;
+public final class bi1 extends FrameLayout implements xsb {
+    public final atb a;
+    public final utb b;
+    public final a86 c;
     public final int d;
     public int e;
 
-    public bi1(int i, ysb ysbVar, Activity activity) {
+    public bi1(int i, atb atbVar, Activity activity) {
         super(activity);
         this.d = i;
-        this.a = ysbVar;
-        stb stbVar = new stb(activity, ysbVar, (byte) 1);
-        this.b = stbVar;
-        stbVar.setPadding(gl.M(6.0f), gl.M(5.0f), gl.M(6.0f), 0);
-        stbVar.setClipToPadding(false);
-        stbVar.setAdapter(new zh1(this, activity, ysbVar, i));
-        b86 b86Var = new b86();
-        this.c = b86Var;
-        b86Var.i1(0);
-        stbVar.setLayoutManager(b86Var);
-        addView(stbVar, uxe.c(-1.0f, -1));
+        this.a = atbVar;
+        utb utbVar = new utb(activity, atbVar, (byte) 1);
+        this.b = utbVar;
+        utbVar.setPadding(gl.M(6.0f), gl.M(5.0f), gl.M(6.0f), 0);
+        utbVar.setClipToPadding(false);
+        utbVar.setAdapter(new zh1(this, activity, atbVar, i));
+        a86 a86Var = new a86();
+        this.c = a86Var;
+        a86Var.i1(0);
+        utbVar.setLayoutManager(a86Var);
+        addView(utbVar, vxe.c(-1.0f, -1));
     }
 
     public final void a(int i, boolean z) {

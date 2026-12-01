@@ -1,38 +1,79 @@
 package defpackage;
-public final class apf implements kqf {
-    public static final apf b = new apf((byte) 0);
-    public final byte a;
 
-    public apf(byte b2) {
-        this.a = b2;
+import android.content.Context;
+import android.os.SystemClock;
+import com.google.android.gms.tasks.Task;
+import java.util.ArrayList;
+import java.util.HashMap;
+public final class apf {
+    public static fod k;
+    public static final xod l;
+    public final String a;
+    public final String b;
+    public final vof c;
+    public final loa d;
+    public final Task e;
+    public final Task f;
+    public final String g;
+    public final int h;
+    public final HashMap i = new HashMap();
+    public final HashMap j = new HashMap();
+
+    static {
+        Object[] objArr = {"optional-module-barcode", "com.google.android.gms.vision.barcode"};
+        objArr[0].getClass();
+        objArr[1].getClass();
+        l = new xod(objArr);
     }
 
-    @Override
-    public final zqf zzb(Class cls) {
-        switch (this.a) {
-            case 0:
-                if (cpf.class.isAssignableFrom(cls)) {
-                    try {
-                        return (zqf) cpf.k(cls.asSubclass(cpf.class)).h(3, null);
-                    } catch (Exception e) {
-                        kic.g("Unable to get message info for ".concat(cls.getName()), e);
-                        return null;
-                    }
-                }
-                ue6.j("Unsupported message type: ".concat(cls.getName()));
-                return null;
-            default:
-                throw new IllegalStateException("This should never be called.");
+    public apf(Context context, loa loaVar, vof vofVar) {
+        int i;
+        this.a = context.getPackageName();
+        this.b = ko2.a(context);
+        this.d = loaVar;
+        this.c = vofVar;
+        kpf.T();
+        this.g = "subject-segmentation";
+        xl6.I0();
+        this.e = xl6.O0(new fk7(this, (byte) 9));
+        xl6.I0();
+        loaVar.getClass();
+        this.f = xl6.O0(new r7f(loaVar, (byte) 4));
+        xod xodVar = l;
+        if (xodVar.containsKey("subject-segmentation")) {
+            i = du3.d(context, (String) xodVar.get("subject-segmentation"), false);
+        } else {
+            i = -1;
         }
+        this.h = i;
     }
 
-    @Override
-    public final boolean zzc(Class cls) {
-        switch (this.a) {
-            case 0:
-                return cpf.class.isAssignableFrom(cls);
-            default:
-                return false;
+    public static long a(ArrayList arrayList, double d) {
+        return ((Long) arrayList.get(Math.max(((int) Math.ceil((d / 100.0d) * arrayList.size())) - 1, 0))).longValue();
+    }
+
+    public final void b(yof yofVar, yff yffVar) {
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        if (!d(yffVar, elapsedRealtime)) {
+            return;
         }
+        this.i.put(yffVar, Long.valueOf(elapsedRealtime));
+        psb.c(1, new rd1(this, yofVar.zza(), yffVar, c(), (byte) 5));
+    }
+
+    public final String c() {
+        Task task = this.e;
+        if (task.isSuccessful()) {
+            return (String) task.getResult();
+        }
+        return x56.c.a(this.g);
+    }
+
+    public final boolean d(yff yffVar, long j) {
+        HashMap hashMap = this.i;
+        if (hashMap.get(yffVar) == null || j - ((Long) hashMap.get(yffVar)).longValue() > 30000) {
+            return true;
+        }
+        return false;
     }
 }

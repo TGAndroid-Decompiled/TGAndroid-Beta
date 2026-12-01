@@ -26,9 +26,9 @@ public final class p43 implements y43 {
                 w43Var.e.invalidate();
                 return w43Var.h.j();
             default:
-                sc8 sc8Var = ((tc8) frameLayout).a;
-                if (sc8Var != null) {
-                    PhotoViewer photoViewer = ((ff8) sc8Var).a;
+                tc8 tc8Var = ((uc8) frameLayout).a;
+                if (tc8Var != null) {
+                    PhotoViewer photoViewer = ((gf8) tc8Var).a;
                     Drawable[] drawableArr = PhotoViewer.e9;
                     return photoViewer.K();
                 }
@@ -48,7 +48,7 @@ public final class p43 implements y43 {
                 ((w43) frameLayout).h.o();
                 return;
             default:
-                ((tc8) frameLayout).b.o();
+                ((uc8) frameLayout).b.o();
                 return;
         }
     }
@@ -65,7 +65,7 @@ public final class p43 implements y43 {
                 ((w43) frameLayout).h.a.g(1, true);
                 return;
             default:
-                ((tc8) frameLayout).b.a.g(1, true);
+                ((uc8) frameLayout).b.a.g(1, true);
                 return;
         }
     }
@@ -90,11 +90,11 @@ public final class p43 implements y43 {
                 w43Var.e.invalidate();
                 return m2;
             default:
-                sc8 sc8Var = ((tc8) frameLayout).a;
-                if (sc8Var == null) {
+                tc8 tc8Var = ((uc8) frameLayout).a;
+                if (tc8Var == null) {
                     return false;
                 }
-                PhotoViewer photoViewer = ((ff8) sc8Var).a;
+                PhotoViewer photoViewer = ((gf8) tc8Var).a;
                 Drawable[] drawableArr = PhotoViewer.e9;
                 return photoViewer.L(-90.0f, false, null);
         }
@@ -112,7 +112,7 @@ public final class p43 implements y43 {
                 ((w43) frameLayout).h.k();
                 return;
             default:
-                ((tc8) frameLayout).b.k();
+                ((uc8) frameLayout).b.k();
                 return;
         }
     }
@@ -129,11 +129,11 @@ public final class p43 implements y43 {
                 ((w43) frameLayout).h.setRotation(f);
                 return;
             default:
-                tc8 tc8Var = (tc8) frameLayout;
-                tc8Var.b.setRotation(f);
-                sc8 sc8Var = tc8Var.a;
-                if (sc8Var != null) {
-                    ((ff8) sc8Var).b(false);
+                uc8 uc8Var = (uc8) frameLayout;
+                uc8Var.b.setRotation(f);
+                tc8 tc8Var = uc8Var.a;
+                if (tc8Var != null) {
+                    ((gf8) tc8Var).b(false);
                     return;
                 }
                 return;

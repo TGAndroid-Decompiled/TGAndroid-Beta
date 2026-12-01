@@ -1,15 +1,15 @@
 package defpackage;
-public final class bje implements gv7 {
+public final class bje implements hv7 {
     public static final bje a = new Object();
 
     static {
-        nsb.z(nsb.r(uud.class, nsb.v(nsb.r(uud.class, nsb.v(nsb.r(uud.class, nsb.v(nsb.r(uud.class, new mtd(1)), 2)), 3)), 4)));
+        psb.z(psb.o(shd.class, psb.s(psb.o(shd.class, psb.s(psb.o(shd.class, psb.s(psb.o(shd.class, psb.s(psb.o(shd.class, psb.s(psb.o(shd.class, psb.s(psb.o(shd.class, psb.s(psb.o(shd.class, new pgd(1)), 2)), 3)), 4)), 5)), 6)), 7)), 8)));
     }
 
     @Override
     public final void a(Object obj, Object obj2) {
         if (obj == null) {
-            hv7 hv7Var = (hv7) obj2;
+            iv7 iv7Var = (iv7) obj2;
             throw null;
         }
         throw new ClassCastException();

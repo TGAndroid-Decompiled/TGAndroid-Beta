@@ -1,15 +1,15 @@
 package defpackage;
 public final class dd3 {
-    public yc9 a;
-    public yc9 b;
+    public zc9 a;
+    public zc9 b;
     public final int c;
     public final int d;
     public final int e;
     public final int f;
 
-    public dd3(yc9 yc9Var, yc9 yc9Var2, int i, int i2, int i3, int i4) {
-        this.a = yc9Var;
-        this.b = yc9Var2;
+    public dd3(zc9 zc9Var, zc9 zc9Var2, int i, int i2, int i3, int i4) {
+        this.a = zc9Var;
+        this.b = zc9Var2;
         this.c = i;
         this.d = i2;
         this.e = i3;

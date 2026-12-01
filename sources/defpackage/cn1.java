@@ -20,11 +20,11 @@ public final class cn1 implements Runnable {
                 zArr[0] = true;
                 return;
             case 1:
-                tn3[] tn3VarArr = DictationAsr.a;
+                sn3[] sn3VarArr = DictationAsr.a;
                 zArr[0] = true;
                 return;
             case 2:
-                tn3[] tn3VarArr2 = DictationAsr.a;
+                sn3[] sn3VarArr2 = DictationAsr.a;
                 zArr[0] = true;
                 return;
             case 3:

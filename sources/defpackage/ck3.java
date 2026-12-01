@@ -3,7 +3,7 @@ package defpackage;
 import android.text.TextUtils;
 import android.view.View;
 import java.util.ArrayList;
-public final class ck3 implements gj, ps4 {
+public final class ck3 implements gj, os4 {
     public final yk3 a;
 
     public ck3(yk3 yk3Var) {
@@ -29,7 +29,7 @@ public final class ck3 implements gj, ps4 {
             fk3Var2.N0 = obj;
             fk3Var2.P(currentView, fk3Var2.getCurrentPosition(), obj, z);
         }
-        yk3Var.s5(true, null, null, false, true);
+        yk3Var.t5(true, null, null, false, true);
         yk3Var.Z.a.l(yk3Var.Y.r);
     }
 

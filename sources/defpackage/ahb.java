@@ -1,56 +1,32 @@
 package defpackage;
-public final class ahb implements d21 {
-    public final float[] a = new float[2];
-    public final bhb b;
 
-    public ahb(bhb bhbVar) {
-        this.b = bhbVar;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class ahb extends AnimatorListenerAdapter {
+    public final byte a;
+    public final chb b;
+
+    public ahb(chb chbVar, byte b) {
+        this.a = b;
+        this.b = chbVar;
     }
 
     @Override
-    public final boolean a() {
-        return true;
-    }
-
-    @Override
-    public final boolean d() {
-        return true;
-    }
-
-    @Override
-    public final int e(int i) {
-        bhb bhbVar = this.b;
-        nhb nhbVar = bhbVar.y0;
-        xa8 w = nhbVar.w();
-        if (w == null) {
-            return 0;
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        chb chbVar = this.b;
+        switch (b) {
+            case 0:
+                ohb ohbVar = chbVar.y0;
+                ohbVar.Y = 0.0f;
+                ohbVar.V();
+                return;
+            default:
+                ohb ohbVar2 = chbVar.y0;
+                ohbVar2.X = 0.0f;
+                ohbVar2.a0 = 0.0f;
+                ohbVar2.V();
+                return;
         }
-        ca8 ca8Var = w.S0;
-        bhb bhbVar2 = nhbVar.s;
-        float[] fArr = this.a;
-        gl.q1(ca8Var, bhbVar2, fArr);
-        return (int) (bhbVar.getMeasuredHeight() - (fArr[1] + ca8Var.getMeasuredHeight()));
-    }
-
-    @Override
-    public final boolean f(int i) {
-        return false;
-    }
-
-    @Override
-    public final int h(int i) {
-        return 0;
-    }
-
-    @Override
-    public final void b(float f) {
-    }
-
-    @Override
-    public final void c(h31 h31Var) {
-    }
-
-    @Override
-    public final void g(h31 h31Var) {
     }
 }

@@ -1,17 +1,13 @@
 package defpackage;
-public final class tvd implements gv7 {
-    public static final tvd a = new Object();
-
-    static {
-        nsb.z(nsb.p(tid.class, nsb.t(nsb.p(tid.class, nsb.t(nsb.p(tid.class, nsb.t(nsb.p(tid.class, nsb.t(nsb.p(tid.class, new mhd(1)), 2)), 3)), 4)), 5)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            hv7 hv7Var = (hv7) obj2;
-            throw null;
+public abstract class tvd {
+    public static void a(int i, int i2, int i3) {
+        if (i >= 0 && i2 <= i3) {
+            if (i <= i2) {
+                return;
+            }
+            te6.i(m00.h(i, i2, "fromIndex: ", " > toIndex: "));
+            return;
         }
-        throw new ClassCastException();
+        te6.g(i3, et2.o("fromIndex: ", i, ", toIndex: ", i2, ", size: "));
     }
 }

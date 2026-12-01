@@ -1,38 +1,73 @@
 package defpackage;
-public final class ale implements gv7 {
-    public static final ale a = new Object();
-    public static final qc4 b = new qc4("appId", m00.n(nsb.o(rhd.class, new ogd(1))));
-    public static final qc4 c = new qc4("appVersion", m00.n(nsb.o(rhd.class, new ogd(2))));
-    public static final qc4 d = new qc4("firebaseProjectId", m00.n(nsb.o(rhd.class, new ogd(3))));
-    public static final qc4 e = new qc4("mlSdkVersion", m00.n(nsb.o(rhd.class, new ogd(4))));
-    public static final qc4 f = new qc4("tfliteSchemaVersion", m00.n(nsb.o(rhd.class, new ogd(5))));
-    public static final qc4 g = new qc4("gcmSenderId", m00.n(nsb.o(rhd.class, new ogd(6))));
-    public static final qc4 h = new qc4("apiKey", m00.n(nsb.o(rhd.class, new ogd(7))));
-    public static final qc4 i = new qc4("languages", m00.n(nsb.o(rhd.class, new ogd(8))));
-    public static final qc4 j = new qc4("mlSdkInstanceId", m00.n(nsb.o(rhd.class, new ogd(9))));
-    public static final qc4 k = new qc4("isClearcutClient", m00.n(nsb.o(rhd.class, new ogd(10))));
-    public static final qc4 l = new qc4("isStandaloneMlkit", m00.n(nsb.o(rhd.class, new ogd(11))));
-    public static final qc4 m = new qc4("isJsonLogging", m00.n(nsb.o(rhd.class, new ogd(12))));
-    public static final qc4 n = new qc4("buildLevel", m00.n(nsb.o(rhd.class, new ogd(13))));
-    public static final qc4 o = new qc4("optionalModuleVersion", m00.n(nsb.o(rhd.class, new ogd(14))));
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        x6f x6fVar = (x6f) obj;
-        hv7 hv7Var = (hv7) obj2;
-        hv7Var.a(b, x6fVar.a);
-        hv7Var.a(c, x6fVar.b);
-        hv7Var.a(d, null);
-        hv7Var.a(e, x6fVar.c);
-        hv7Var.a(f, x6fVar.d);
-        hv7Var.a(g, null);
-        hv7Var.a(h, null);
-        hv7Var.a(i, x6fVar.e);
-        hv7Var.a(j, x6fVar.f);
-        hv7Var.a(k, x6fVar.g);
-        hv7Var.a(l, x6fVar.h);
-        hv7Var.a(m, x6fVar.i);
-        hv7Var.a(n, x6fVar.j);
-        hv7Var.a(o, x6fVar.k);
+public abstract class ale {
+    public static z13 a(String str, String str2) {
+        Exception a;
+        try {
+            w23 w23Var = new w23(new i1((byte) 26), null);
+            if (str.equals("androidx.credentials.TYPE_CREATE_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_ABORT_ERROR")) {
+                a = zoe.a(new i1((byte) 0), str2, w23Var);
+            } else if (str.equals("androidx.credentials.TYPE_CREATE_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_CONSTRAINT_ERROR")) {
+                a = zoe.a(new i1((byte) 1), str2, w23Var);
+            } else if (str.equals("androidx.credentials.TYPE_CREATE_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_DATA_CLONE_ERROR")) {
+                a = zoe.a(new i1((byte) 2), str2, w23Var);
+            } else if (str.equals("androidx.credentials.TYPE_CREATE_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_DATA_ERROR")) {
+                a = zoe.a(new i1((byte) 3), str2, w23Var);
+            } else if (str.equals("androidx.credentials.TYPE_CREATE_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_ENCODING_ERROR")) {
+                a = zoe.a(new i1((byte) 4), str2, w23Var);
+            } else if (str.equals("androidx.credentials.TYPE_CREATE_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_HIERARCHY_REQUEST_ERROR")) {
+                a = zoe.a(new i1((byte) 5), str2, w23Var);
+            } else if (str.equals("androidx.credentials.TYPE_CREATE_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_IN_USE_ATTRIBUTE_ERROR")) {
+                a = zoe.a(new i1((byte) 6), str2, w23Var);
+            } else if (str.equals("androidx.credentials.TYPE_CREATE_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_INVALID_CHARACTER_ERROR")) {
+                a = zoe.a(new i1((byte) 7), str2, w23Var);
+            } else if (str.equals("androidx.credentials.TYPE_CREATE_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_INVALID_MODIFICATION_ERROR")) {
+                a = zoe.a(new i1((byte) 8), str2, w23Var);
+            } else if (str.equals("androidx.credentials.TYPE_CREATE_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_INVALID_NODE_TYPE_ERROR")) {
+                a = zoe.a(new i1((byte) 9), str2, w23Var);
+            } else if (str.equals("androidx.credentials.TYPE_CREATE_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_INVALID_STATE_ERROR")) {
+                a = zoe.a(new i1((byte) 10), str2, w23Var);
+            } else if (str.equals("androidx.credentials.TYPE_CREATE_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_NAMESPACE_ERROR")) {
+                a = zoe.a(new i1((byte) 11), str2, w23Var);
+            } else if (str.equals("androidx.credentials.TYPE_CREATE_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_NETWORK_ERROR")) {
+                a = zoe.a(new i1((byte) 12), str2, w23Var);
+            } else if (str.equals("androidx.credentials.TYPE_CREATE_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_NO_MODIFICATION_ALLOWED_ERROR")) {
+                a = zoe.a(new i1((byte) 13), str2, w23Var);
+            } else if (str.equals("androidx.credentials.TYPE_CREATE_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_NOT_ALLOWED_ERROR")) {
+                a = zoe.a(new i1((byte) 14), str2, w23Var);
+            } else if (str.equals("androidx.credentials.TYPE_CREATE_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_NOT_FOUND_ERROR")) {
+                a = zoe.a(new i1((byte) 15), str2, w23Var);
+            } else if (str.equals("androidx.credentials.TYPE_CREATE_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_NOT_READABLE_ERROR")) {
+                a = zoe.a(new i1((byte) 16), str2, w23Var);
+            } else if (str.equals("androidx.credentials.TYPE_CREATE_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_NOT_SUPPORTED_ERROR")) {
+                a = zoe.a(new i1((byte) 17), str2, w23Var);
+            } else if (str.equals("androidx.credentials.TYPE_CREATE_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_OPERATION_ERROR")) {
+                a = zoe.a(new i1((byte) 18), str2, w23Var);
+            } else if (str.equals("androidx.credentials.TYPE_CREATE_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_OPT_OUT_ERROR")) {
+                a = zoe.a(new i1((byte) 19), str2, w23Var);
+            } else if (str.equals("androidx.credentials.TYPE_CREATE_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_QUOTA_EXCEEDED_ERROR")) {
+                a = zoe.a(new i1((byte) 20), str2, w23Var);
+            } else if (str.equals("androidx.credentials.TYPE_CREATE_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_READ_ONLY_ERROR")) {
+                a = zoe.a(new i1((byte) 21), str2, w23Var);
+            } else if (str.equals("androidx.credentials.TYPE_CREATE_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_SECURITY_ERROR")) {
+                a = zoe.a(new i1((byte) 22), str2, w23Var);
+            } else if (str.equals("androidx.credentials.TYPE_CREATE_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_SYNTAX_ERROR")) {
+                a = zoe.a(new i1((byte) 23), str2, w23Var);
+            } else if (str.equals("androidx.credentials.TYPE_CREATE_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_TIMEOUT_ERROR")) {
+                a = zoe.a(new i1((byte) 24), str2, w23Var);
+            } else if (str.equals("androidx.credentials.TYPE_CREATE_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_TRANSACTION_INACTIVE_ERROR")) {
+                a = zoe.a(new i1((byte) 25), str2, w23Var);
+            } else if (str.equals("androidx.credentials.TYPE_CREATE_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_UNKNOWN_ERROR")) {
+                a = zoe.a(new i1((byte) 26), str2, w23Var);
+            } else if (str.equals("androidx.credentials.TYPE_CREATE_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_VERSION_ERROR")) {
+                a = zoe.a(new i1((byte) 27), str2, w23Var);
+            } else if (str.equals("androidx.credentials.TYPE_CREATE_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_WRONG_DOCUMENT_ERROR")) {
+                a = zoe.a(new i1((byte) 28), str2, w23Var);
+            } else {
+                throw new Exception();
+            }
+            return (z13) a;
+        } catch (lt4 unused) {
+            return new y13(str2, str);
+        }
     }
 }

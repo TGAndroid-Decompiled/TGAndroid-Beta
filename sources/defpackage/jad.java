@@ -1,21 +1,36 @@
 package defpackage;
-
-import android.util.Log;
 public final class jad {
-    static {
-        String[] strArr = {"TestSessionManager"};
-        if (strArr.length != 0) {
-            StringBuilder sb = new StringBuilder();
-            sb.append('[');
-            for (String str : strArr) {
-                if (sb.length() > 1) {
-                    sb.append(",");
+    public final byte a;
+    public final long b;
+
+    public jad(int i, long j) {
+        this.a = i;
+        this.b = j;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj != this) {
+            if (obj instanceof jad) {
+                jad jadVar = (jad) obj;
+                if (this.a == jadVar.a && this.b == jadVar.b) {
+                    return true;
                 }
-                sb.append(str);
+                return false;
             }
-            sb.append("] ");
+            return false;
         }
-        for (int i = 2; i <= 7 && !Log.isLoggable("fpnvsdk", i); i++) {
-        }
+        return true;
+    }
+
+    public final int hashCode() {
+        long j = this.b;
+        return ((this.a ^ 1000003) * 1000003) ^ ((int) ((j >>> 32) ^ j));
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("EventRecord{eventType=");
+        sb.append((int) this.a);
+        sb.append(", eventTimestamp=");
+        return rw6.q(sb, this.b, "}");
     }
 }

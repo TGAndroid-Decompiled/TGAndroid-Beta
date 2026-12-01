@@ -1,36 +1,41 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Path;
+import org.telegram.messenger.camera.CameraController;
 import org.telegram.messenger.camera.CameraView;
-public final class it9 extends CameraView {
-    private final Path a;
-    public final jt9 b;
+public final class it9 implements CameraView.CameraViewDelegate, CameraController.VideoTakeCallback {
+    public final kt9 a;
 
-    public it9(jt9 jt9Var, Context context) {
-        super(context, true, false);
-        this.b = jt9Var;
-        this.a = new Path();
+    public it9(kt9 kt9Var) {
+        this.a = kt9Var;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        canvas.save();
-        this.a.rewind();
-        this.a.addCircle(getWidth() / 2.0f, getHeight() / 2.0f, Math.min(getWidth() / 2.0f, getHeight() / 2.0f), Path.Direction.CW);
-        canvas.clipPath(this.a);
-        super.dispatchDraw(canvas);
-        canvas.restore();
+    public final void onCameraInit() {
+        kt9 kt9Var = this.a;
+        jt9 jt9Var = kt9Var.a;
+        if (kt9Var.c > 0) {
+            return;
+        }
+        CameraController.getInstance().recordVideo(jt9Var.getCameraSessionObject(), kt9Var.b, false, new it9(kt9Var), new ht9(kt9Var, (byte) 1), jt9Var, true);
     }
 
     @Override
-    public final void receivedAmplitude(double d) {
-        ((kc1) this.b).G.setAmplitude(d);
-    }
-
-    @Override
-    public final boolean square() {
-        return true;
+    public final void onFinishVideoRecording(String str, long j) {
+        long currentTimeMillis = System.currentTimeMillis();
+        kt9 kt9Var = this.a;
+        kt9Var.d = currentTimeMillis;
+        gl.r(kt9Var.h);
+        if (!kt9Var.y) {
+            if (j > 1000) {
+                kt9Var.a.destroy(true, null);
+                bp0 bp0Var = kt9Var.n;
+                if (bp0Var != null) {
+                    bp0Var.a(kt9Var.b, str, Long.valueOf(j));
+                    return;
+                }
+                return;
+            }
+            kt9Var.a(false);
+        }
     }
 }

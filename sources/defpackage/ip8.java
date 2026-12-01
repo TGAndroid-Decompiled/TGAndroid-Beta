@@ -1,23 +1,14 @@
 package defpackage;
-
-import android.content.Context;
-import android.widget.Scroller;
-public final class ip8 extends Scroller {
-    public final jp8 a;
-
-    public ip8(jp8 jp8Var, Context context) {
-        super(context);
-        this.a = jp8Var;
-    }
-
+public final class ip8 extends vq8 {
     @Override
-    public final void startScroll(int i, int i2, int i3, int i4, int i5) {
-        int i6;
-        if (this.a.y0) {
-            i6 = 3;
+    public final void setOffset(float f) {
+        boolean z;
+        if (f == 0.0f) {
+            z = true;
         } else {
-            i6 = 1;
+            z = false;
         }
-        super.startScroll(i, i2, i3, i4, i5 * i6);
+        setAutoPlayEnabled(z);
+        super.setOffset(f);
     }
 }

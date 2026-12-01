@@ -19,8 +19,8 @@ public final class xy2 implements Executor, Closeable {
     public final long c;
     private volatile long controlState$volatile;
     public final String d;
-    public final s25 e;
-    public final s25 f;
+    public final r25 e;
+    public final r25 f;
     public final li9 h;
     private volatile long parkedWorkersStack$volatile;
 
@@ -33,23 +33,23 @@ public final class xy2 implements Executor, Closeable {
             if (i2 >= i) {
                 if (i2 <= 2097150) {
                     if (j > 0) {
-                        this.e = new dh6();
-                        this.f = new dh6();
+                        this.e = new ch6();
+                        this.f = new ch6();
                         this.h = new li9((i + 1) << 1);
                         this.controlState$volatile = i << 42;
                         this._isTerminated$volatile = 0;
                         return;
                     }
-                    vka.i(yo8.n(j, "Idle worker keep alive time ", " must be positive"));
+                    wka.h(zo8.n(j, "Idle worker keep alive time ", " must be positive"));
                     throw null;
                 }
-                vka.i(of4.o(i2, "Max pool size ", " should not exceed maximal supported number of threads 2097150"));
+                wka.h(nf4.o(i2, "Max pool size ", " should not exceed maximal supported number of threads 2097150"));
                 throw null;
             }
-            vka.i(m00.h(i2, i, "Max pool size ", " should be greater than or equals to core pool size "));
+            wka.h(m00.h(i2, i, "Max pool size ", " should be greater than or equals to core pool size "));
             throw null;
         }
-        vka.i(of4.o(i, "Core pool size ", " should be at least 1"));
+        wka.h(nf4.o(i, "Core pool size ", " should be at least 1"));
         throw null;
     }
 
@@ -93,21 +93,21 @@ public final class xy2 implements Executor, Closeable {
     }
 
     public final void b(Runnable runnable, boolean z) {
-        yob bpbVar;
+        zob cpbVar;
         long j;
         vy2 vy2Var;
         boolean a;
         wy2 wy2Var;
-        cpb.f.getClass();
+        dpb.f.getClass();
         long nanoTime = System.nanoTime();
-        if (runnable instanceof yob) {
-            bpbVar = (yob) runnable;
-            bpbVar.a = nanoTime;
-            bpbVar.b = z;
+        if (runnable instanceof zob) {
+            cpbVar = (zob) runnable;
+            cpbVar.a = nanoTime;
+            cpbVar.b = z;
         } else {
-            bpbVar = new bpb(nanoTime, z, runnable);
+            cpbVar = new cpb(nanoTime, z, runnable);
         }
-        boolean z2 = bpbVar.b;
+        boolean z2 = cpbVar.b;
         AtomicLongFieldUpdater atomicLongFieldUpdater = r;
         if (z2) {
             j = atomicLongFieldUpdater.addAndGet(this, 2097152L);
@@ -123,32 +123,32 @@ public final class xy2 implements Executor, Closeable {
         if (vy2Var == null || vy2Var.n != this) {
             vy2Var = null;
         }
-        if (vy2Var != null && (wy2Var = vy2Var.c) != wy2.e && (bpbVar.b || wy2Var != wy2.b)) {
+        if (vy2Var != null && (wy2Var = vy2Var.c) != wy2.e && (cpbVar.b || wy2Var != wy2.b)) {
             vy2Var.h = true;
-            y8d y8dVar = vy2Var.a;
-            y8dVar.getClass();
-            bpbVar = (yob) dx.a(y8d.f, y8dVar, bpbVar);
-            if (bpbVar != null) {
-                AtomicReferenceArray atomicReferenceArray = y8dVar.a;
-                if (y8dVar.a() != 127) {
-                    if (bpbVar.b) {
-                        y8d.c.incrementAndGet(y8dVar);
+            z8d z8dVar = vy2Var.a;
+            z8dVar.getClass();
+            cpbVar = (zob) dx.a(z8d.f, z8dVar, cpbVar);
+            if (cpbVar != null) {
+                AtomicReferenceArray atomicReferenceArray = z8dVar.a;
+                if (z8dVar.a() != 127) {
+                    if (cpbVar.b) {
+                        z8d.c.incrementAndGet(z8dVar);
                     }
-                    int intVolatile = dx.a.getIntVolatile(y8dVar, y8d.g) & 127;
+                    int intVolatile = dx.a.getIntVolatile(z8dVar, z8d.g) & 127;
                     while (atomicReferenceArray.get(intVolatile) != null) {
                         Thread.yield();
                     }
-                    atomicReferenceArray.lazySet(intVolatile, bpbVar);
-                    y8d.b.incrementAndGet(y8dVar);
+                    atomicReferenceArray.lazySet(intVolatile, cpbVar);
+                    z8d.b.incrementAndGet(z8dVar);
                 }
             }
-            bpbVar = null;
+            cpbVar = null;
         }
-        if (bpbVar != null) {
-            if (bpbVar.b) {
-                a = this.f.a(bpbVar);
+        if (cpbVar != null) {
+            if (cpbVar.b) {
+                a = this.f.a(cpbVar);
             } else {
-                a = this.e.a(bpbVar);
+                a = this.e.a(cpbVar);
             }
             if (!a) {
                 throw new RejectedExecutionException(m00.k(new StringBuilder(), this.d, " was terminated"));
@@ -300,10 +300,10 @@ public final class xy2 implements Executor, Closeable {
         for (int i6 = 1; i6 < a; i6++) {
             vy2 vy2Var = (vy2) li9Var.b(i6);
             if (vy2Var != null) {
-                y8d y8dVar = vy2Var.a;
-                y8dVar.getClass();
-                Object objectVolatile = dx.a.getObjectVolatile(y8dVar, y8d.f);
-                int a2 = y8dVar.a();
+                z8d z8dVar = vy2Var.a;
+                z8dVar.getClass();
+                Object objectVolatile = dx.a.getObjectVolatile(z8dVar, z8d.f);
+                int a2 = z8dVar.a();
                 if (objectVolatile != null) {
                     a2++;
                 }

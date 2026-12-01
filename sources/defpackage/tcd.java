@@ -1,8 +1,16 @@
 package defpackage;
-public final class tcd {
-    public final u07 a;
 
-    public tcd(u07 u07Var) {
-        this.a = u07Var;
+import com.google.android.gms.tasks.TaskCompletionSource;
+public final class tcd extends bpb {
+    public final apb d;
+
+    public tcd(apb apbVar, ga4[] ga4VarArr, boolean z, int i) {
+        super(ga4VarArr, z, i);
+        this.d = apbVar;
+    }
+
+    @Override
+    public final void c(s25 s25Var, TaskCompletionSource taskCompletionSource) {
+        this.d.a.accept(s25Var, taskCompletionSource);
     }
 }

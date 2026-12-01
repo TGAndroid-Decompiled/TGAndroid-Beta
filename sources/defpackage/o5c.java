@@ -1,85 +1,28 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.RectF;
-import android.text.TextPaint;
-import android.view.View;
-import android.widget.FrameLayout;
-public final class o5c extends FrameLayout {
-    public final ne0 a;
-    public final Paint b;
-    public final RectF c;
-    public final lm d;
-    public n5c e;
-    public String f;
-    public vl h;
-    public int n;
-    public boolean r;
-    public final q5c s;
+import org.telegram.tgnet.TLRPC;
+public final class o5c {
+    public TLRPC.TL_forumTopic a;
+    public gy9 b;
+    public final s5c c;
 
-    public o5c(q5c q5cVar, Context context) {
-        super(context);
-        this.s = q5cVar;
-        this.b = new Paint(1);
-        this.c = new RectF();
-        this.d = new lm(this, 0L, 260L, q53.h);
-        setWillNotDraw(false);
-        f4f.a(this);
-        ne0 ne0Var = new ne0(context);
-        this.a = ne0Var;
-        addView(ne0Var, uxe.d(20, 20.0f, 19, 12.0f, 0.0f, 0.0f, 0.0f));
+    public o5c(s5c s5cVar) {
+        this.c = s5cVar;
     }
 
-    public final void a(boolean r7) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.o5c.a(boolean):void");
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        float f;
-        q5c q5cVar = this.s;
-        TextPaint textPaint = q5cVar.l0;
-        ysb ysbVar = q5cVar.e;
-        if (this.r) {
-            f = 1.0f;
-        } else {
-            f = 0.0f;
+    public final long a() {
+        gy9 gy9Var = this.b;
+        if (gy9Var != null) {
+            return gy9Var.a;
         }
-        float e = this.d.e(false, f);
-        int v0 = ctb.v0(ctb.tk, ysbVar);
-        float width = getWidth() - gl.M(3.0f);
-        int height = getHeight();
-        RectF rectF = this.c;
-        rectF.set(gl.M(3.0f), (getHeight() - gl.M(28.0f)) / 2.0f, width, (gl.M(28.0f) + height) / 2.0f);
-        int f2 = yn2.f(e, ctb.v0(ctb.O5, ysbVar), v0);
-        Paint paint = this.b;
-        paint.setColor(f2);
-        canvas.drawRoundRect(rectF, gl.M(10.0f), gl.M(10.0f), paint);
-        int f3 = yn2.f(e, ctb.v0(ctb.G6, ysbVar), ctb.v0(ctb.wk, ysbVar));
-        vl vlVar = this.h;
-        if (vlVar != null && this.n != f3) {
-            this.n = f3;
-            vlVar.setColorFilter(new PorterDuffColorFilter(f3, PorterDuff.Mode.SRC_IN));
-            this.a.invalidate();
+        TLRPC.TL_forumTopic tL_forumTopic = this.a;
+        if (tL_forumTopic == null) {
+            return 0L;
         }
-        if (this.f != null) {
-            textPaint.setColor(f3);
-            canvas.drawText(this.f, gl.M(15.0f), rectF.centerY() - ((textPaint.ascent() + textPaint.descent()) / 2.0f), textPaint);
+        int i = s5c.r0;
+        if (this.c.c) {
+            return bh3.n(tL_forumTopic.from_id);
         }
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        int M;
-        if (this.f == null) {
-            M = gl.M(44.0f);
-        } else {
-            M = gl.M(15.0f) + gl.M(15.0f) + ((int) Math.ceil(this.s.l0.measureText(this.f)));
-        }
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(M, 1073741824), i2);
+        return tL_forumTopic.id;
     }
 }

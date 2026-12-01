@@ -1,7 +1,7 @@
 package defpackage;
 
 import org.telegram.ui.ContactsActivity;
-public final class gv2 implements pi7 {
+public final class gv2 implements oi7 {
     public final byte a;
     public final ContactsActivity b;
 
@@ -24,12 +24,12 @@ public final class gv2 implements pi7 {
                 }
                 contactsActivity.Y = z;
                 if (i != 0) {
-                    contactsActivity.b0(false);
+                    contactsActivity.c0(false);
                     return;
                 }
                 return;
             default:
-                contactsActivity.i0(i);
+                contactsActivity.j0(i);
                 return;
         }
     }

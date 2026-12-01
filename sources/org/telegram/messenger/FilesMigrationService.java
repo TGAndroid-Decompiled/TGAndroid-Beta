@@ -30,7 +30,7 @@ public class FilesMigrationService extends Service {
         if (Environment.isExternalStorageLegacy() && !sharedPreferences.getBoolean("migration_to_scoped_storage_finished", false) && sharedPreferences.getInt("migration_to_scoped_storage_count", 0) < 5 && !f && e == null && !d) {
             if (Build.VERSION.SDK_INT >= 30) {
                 File externalStorageDirectory = Environment.getExternalStorageDirectory();
-                if (!TextUtils.isEmpty(vja.e0)) {
+                if (!TextUtils.isEmpty(wja.e0)) {
                     ArrayList d1 = gl.d1();
                     int size = d1.size();
                     int i = 0;
@@ -39,7 +39,7 @@ public class FilesMigrationService extends Service {
                             break;
                         }
                         File file = (File) d1.get(i);
-                        if (file.getAbsolutePath().startsWith(vja.e0)) {
+                        if (file.getAbsolutePath().startsWith(wja.e0)) {
                             externalStorageDirectory = file;
                             break;
                         }
@@ -53,32 +53,32 @@ public class FilesMigrationService extends Service {
                 kb0Var.i1 = yk3Var;
                 kb0Var.setCanceledOnTouchOutside(false);
                 Activity parentActivity = yk3Var.getParentActivity();
-                LinearLayout l = of4.l(parentActivity, 1);
-                a8b a8bVar = new a8b(parentActivity, kb0Var.a);
-                a8bVar.setStickerNum(7);
-                a8bVar.getImageReceiver().M(1);
-                l.addView(a8bVar, uxe.t(144, 144, 1, 0, 16, 0, 0));
+                LinearLayout l = nf4.l(parentActivity, 1);
+                b8b b8bVar = new b8b(parentActivity, kb0Var.a);
+                b8bVar.setStickerNum(7);
+                b8bVar.getImageReceiver().M(1);
+                l.addView(b8bVar, vxe.t(144, 144, 1, 0, 16, 0, 0));
                 TextView textView = new TextView(parentActivity);
                 textView.setGravity(8388611);
-                int i2 = ctb.j5;
-                of4.x(textView, i2, null, 1, 20.0f);
-                textView.setText(ve6.M0(2131748177, null));
-                l.addView(textView, uxe.d(-1, -2.0f, 0, 21.0f, 30.0f, 21.0f, 0.0f));
+                int i2 = etb.j5;
+                nf4.x(textView, i2, null, 1, 20.0f);
+                textView.setText(ue6.M0(2131748177, null));
+                l.addView(textView, vxe.d(-1, -2.0f, 0, 21.0f, 30.0f, 21.0f, 0.0f));
                 TextView textView2 = new TextView(parentActivity);
                 textView2.setGravity(8388611);
                 textView2.setTextSize(1, 15.0f);
-                aub.X(textView2, i2, null);
-                textView2.setText(gl.T2(ve6.M0(2131748178, null)));
-                l.addView(textView2, uxe.d(-1, -2.0f, 0, 21.0f, 15.0f, 21.0f, 16.0f));
+                cub.X(textView2, i2, null);
+                textView2.setText(gl.T2(ue6.M0(2131748178, null)));
+                l.addView(textView2, vxe.d(-1, -2.0f, 0, 21.0f, 15.0f, 21.0f, 16.0f));
                 TextView textView3 = new TextView(parentActivity);
                 textView3.setPadding(gl.M(34.0f), 0, gl.M(34.0f), 0);
                 textView3.setGravity(17);
                 textView3.setTextSize(1, 14.0f);
                 textView3.setTypeface(gl.o());
-                textView3.setText(ve6.M0(2131748179, null));
-                aub.X(textView3, ctb.Ji, null);
-                textView3.setBackground(usb.f(ctb.Fi, 6.0f));
-                l.addView(textView3, uxe.d(-1, 48.0f, 0, 16.0f, 15.0f, 16.0f, 16.0f));
+                textView3.setText(ue6.M0(2131748179, null));
+                cub.X(textView3, etb.Ji, null);
+                textView3.setBackground(wsb.f(etb.Fi, 6.0f));
+                l.addView(textView3, vxe.d(-1, 48.0f, 0, 16.0f, 15.0f, 16.0f, 16.0f));
                 textView3.setOnClickListener(new ri3(kb0Var, (byte) 10));
                 ScrollView scrollView = new ScrollView(parentActivity);
                 scrollView.addView(l);
@@ -118,12 +118,12 @@ public class FilesMigrationService extends Service {
                     convert.forEach(new yz2(this, file2, (byte) 1));
                     convert.close();
                 } catch (Exception e2) {
-                    ae4.g(e2, true);
+                    zd4.g(e2, true);
                 }
                 try {
                     file.delete();
                 } catch (Exception e3) {
-                    ae4.g(e3, true);
+                    zd4.g(e3, true);
                 }
             }
         }
@@ -136,21 +136,21 @@ public class FilesMigrationService extends Service {
 
     @Override
     public final int onStartCommand(Intent intent, int i, int i2) {
-        ot7.c();
+        pt7.c();
         et2.p();
-        Notification build = fk.b(this, ot7.k0).setContentTitle(ve6.M0(2131748176, null)).setAutoCancel(false).setSmallIcon(2131232471).build();
+        Notification build = fk.b(this, pt7.k0).setContentTitle(ue6.M0(2131748176, null)).setAutoCancel(false).setSmallIcon(2131232472).build();
         d = true;
-        new pf4(this).start();
+        new of4(this).start();
         try {
             startForeground(301, build);
         } catch (Throwable th) {
-            ae4.g(th, true);
+            zd4.g(th, true);
         }
         return super.onStartCommand(intent, i, i2);
     }
 
     public final void onTimeout(int i, int i2) {
-        ae4.b("FilesMigrationService timeout, type = " + i2);
+        zd4.b("FilesMigrationService timeout, type = " + i2);
         try {
             stopForeground(true);
         } catch (Throwable unused) {

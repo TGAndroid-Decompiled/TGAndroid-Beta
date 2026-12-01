@@ -47,7 +47,7 @@ public final class me7 implements RequestDelegate {
                     }
                     fg7Var.W3(tL_messages_affectedHistory.pts, -1, tL_messages_affectedHistory.pts_count);
                     vi7 messagesStorage = fg7Var.getMessagesStorage();
-                    messagesStorage.a.c(new xh7(messagesStorage, j2, (byte) 4));
+                    messagesStorage.a.c(new wh7(messagesStorage, j2, (byte) 4));
                     return;
                 }
                 return;
@@ -60,7 +60,7 @@ public final class me7 implements RequestDelegate {
                     fg7Var2.getMessagesStorage().a.c(new ue7(fg7Var2, this.c, this.d, this.e, this.f, tL_messages_affectedHistory2, this.g, un1Var));
                     return;
                 }
-                gl.d3(new ac6(un1Var, (byte) 29));
+                gl.d3(new ja7(un1Var, (byte) 1));
                 return;
             default:
                 VoIPGroupNotification.lambda$request$1(this.d, this.c, this.f, this.e, this.g, (Context) obj2, (String) obj, tLObject, tL_error);

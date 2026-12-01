@@ -1,15 +1,17 @@
 package defpackage;
+public final class a4f implements hv7 {
+    public static final a4f a = new Object();
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public abstract class a4f {
-    public static jx9 a(byte[] bArr, Parcelable.Creator creator) {
-        w1f.h(creator);
-        Parcel obtain = Parcel.obtain();
-        obtain.unmarshall(bArr, 0, bArr.length);
-        obtain.setDataPosition(0);
-        jx9 jx9Var = (jx9) creator.createFromParcel(obtain);
-        obtain.recycle();
-        return jx9Var;
+    static {
+        psb.z(psb.q(rsd.class, psb.u(psb.q(rsd.class, psb.u(psb.q(rsd.class, new lqd(1)), 2)), 3)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            iv7 iv7Var = (iv7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

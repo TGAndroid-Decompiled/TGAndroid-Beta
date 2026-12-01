@@ -35,12 +35,12 @@ public final class xe2 implements Runnable {
                     } else {
                         i = 0;
                     }
-                    ?? y89Var = new y89(i, ov1Var.getCurrentAccount(), ov1Var.getResourceProvider(), ze2Var.getContext(), ze2Var.a);
-                    y89Var.n1 = 1.0f;
-                    y89Var.setWillNotDraw(false);
-                    ze2Var.b = y89Var;
+                    ?? a99Var = new a99(i, ov1Var.getCurrentAccount(), ov1Var.getResourceProvider(), ze2Var.getContext(), ze2Var.a);
+                    a99Var.n1 = 1.0f;
+                    a99Var.setWillNotDraw(false);
+                    ze2Var.b = a99Var;
                     int M = gl.M(4.0f);
-                    if (ve6.a0) {
+                    if (ue6.a0) {
                         b = 0;
                     } else {
                         b = b4;
@@ -48,14 +48,14 @@ public final class xe2 implements Runnable {
                     int i2 = M + b;
                     int M2 = gl.M(4.0f);
                     int M3 = gl.M(4.0f);
-                    if (!ve6.a0) {
+                    if (!ue6.a0) {
                         b4 = 0;
                     }
-                    y89Var.setPadding(i2, M2, M3 + b4, gl.M(b3));
-                    ze2Var.b.setDelegate(new tr9(ze2Var, (byte) 21));
+                    a99Var.setPadding(i2, M2, M3 + b4, gl.M(b3));
+                    ze2Var.b.setDelegate(new vr9(ze2Var, (byte) 21));
                     ze2Var.b.setClipChildren(false);
                     ze2Var.b.setClipToPadding(false);
-                    ze2Var.addView(ze2Var.b, uxe.e(-2, b3 + 70, 5));
+                    ze2Var.addView(ze2Var.b, vxe.e(-2, b3 + 70, 5));
                 }
                 ze2Var.c(false);
                 if (ze2Var.b.isEnabled()) {

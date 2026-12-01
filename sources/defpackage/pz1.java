@@ -14,7 +14,7 @@ import android.view.View;
 import android.view.animation.OvershootInterpolator;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.Components.ChatActivityEnterView;
-public abstract class pz1 extends View implements hx5 {
+public abstract class pz1 extends View implements gx5 {
     public final gn E;
     public final lm F;
     public final Paint G;
@@ -32,13 +32,13 @@ public abstract class pz1 extends View implements hx5 {
     public final lm S;
     public final h51 T;
     public boolean U;
-    public final ea4 V;
+    public final da4 V;
     public boolean W;
     public boolean a;
     public float a0;
     public final lm b;
     public final lm b0;
-    public final ysb c;
+    public final atb c;
     public final lm c0;
     public int d;
     private final Path d0;
@@ -73,7 +73,7 @@ public abstract class pz1 extends View implements hx5 {
     public boolean y;
     public final RectF y0;
 
-    public pz1(int i, ysb ysbVar, Context context, boolean z) {
+    public pz1(int i, atb atbVar, Context context, boolean z) {
         super(context);
         q53 q53Var = q53.h;
         this.b = new lm(this, 0L, 260L, q53Var);
@@ -85,7 +85,7 @@ public abstract class pz1 extends View implements hx5 {
         this.R = new zn2[1];
         this.S = new lm(this, 0L, 420L, q53Var);
         this.T = new h51(this);
-        this.V = new ea4((byte) 1);
+        this.V = new da4((byte) 1);
         this.b0 = new lm(this, 0L, 420L, q53Var);
         this.c0 = new lm(this, 0L, 500L, q53Var);
         this.d0 = new Path();
@@ -98,7 +98,7 @@ public abstract class pz1 extends View implements hx5 {
         this.q0 = new lm(1.0f, this, 0L, 320L, q53Var);
         this.y0 = new RectF();
         this.d = i;
-        this.c = ysbVar;
+        this.c = atbVar;
         this.H = z;
         gn gnVar2 = new gn(false, false, false);
         this.E = gnVar2;
@@ -161,7 +161,7 @@ public abstract class pz1 extends View implements hx5 {
         float M = gl.M(18.0f) / 2.0f;
         float M2 = (rectF.left + M) - gl.M(6.0f);
         float M3 = (rectF.top + M) - gl.M(6.0f);
-        canvas.drawCircle(M2, M3, gl.M(2.0f) + M, ctb.Gm);
+        canvas.drawCircle(M2, M3, gl.M(2.0f) + M, etb.Gm);
         canvas.drawCircle(M2, M3, M, this.G);
         if (this.J == null) {
             Drawable mutate = getContext().getResources().getDrawable(2131231983).mutate();
@@ -275,7 +275,7 @@ public abstract class pz1 extends View implements hx5 {
     }
 
     public int getFillColor() {
-        return ctb.v0(ctb.Pe, this.c);
+        return etb.v0(etb.Pe, this.c);
     }
 
     public final void h(boolean z) {
@@ -313,7 +313,7 @@ public abstract class pz1 extends View implements hx5 {
         boolean z2 = false;
         gn gnVar = this.E;
         if (i2 > 0) {
-            gnVar.t(l4b.Y0(false, "⭐️".concat(ve6.E(j * Math.max(1, i), ',')), this.R), z, true);
+            gnVar.t(m4b.Z0(false, "⭐️".concat(ue6.E(j * Math.max(1, i), ',')), this.R), z, true);
         } else {
             gnVar.t("", z, true);
         }
@@ -334,14 +334,14 @@ public abstract class pz1 extends View implements hx5 {
     public final void k() {
         int v0;
         boolean z = this.H;
-        ysb ysbVar = this.c;
+        atb atbVar = this.c;
         if (z) {
             v0 = -1;
         } else {
-            v0 = ctb.v0(ctb.Pe, ysbVar);
+            v0 = etb.v0(etb.Pe, atbVar);
         }
-        int v02 = ctb.v0(ctb.Nl, ysbVar);
-        int v03 = ctb.v0(ctb.Tf, ysbVar);
+        int v02 = etb.v0(etb.Nl, atbVar);
+        int v03 = etb.v0(etb.Tf, atbVar);
         if (v0 != this.u0 || v02 != this.v0 || v03 != this.w0) {
             this.u0 = v0;
             this.v0 = v02;
@@ -355,7 +355,7 @@ public abstract class pz1 extends View implements hx5 {
         boolean z2 = this.H;
         Paint paint = this.G;
         if (z2) {
-            paint.setColor(ctb.v0(ctb.Pe, ysbVar));
+            paint.setColor(etb.v0(etb.Pe, atbVar));
         } else if (j()) {
             paint.setColor(getFillColor());
         } else {
@@ -412,14 +412,14 @@ public abstract class pz1 extends View implements hx5 {
     }
 
     public void setEffect(long j) {
-        vw3 vw3Var;
-        TLRPC.TL_availableEffect Z0 = fg7.s1(bgc.t0).Z0(j);
+        uw3 uw3Var;
+        TLRPC.TL_availableEffect Z0 = fg7.s1(dgc.t0).Z0(j);
         if (Z0 != null) {
-            vw3Var = zw3.g(Z0.emoticon);
+            uw3Var = yw3.g(Z0.emoticon);
         } else {
-            vw3Var = null;
+            uw3Var = null;
         }
-        setEmoji(vw3Var);
+        setEmoji(uw3Var);
     }
 
     public void setEmoji(Drawable drawable) {
@@ -473,7 +473,7 @@ public abstract class pz1 extends View implements hx5 {
 
     @Override
     public void setScrimHidden(boolean z) {
-        of4.a(this, z);
+        nf4.a(this, z);
     }
 
     public void setScrimViewBackgroundColor(int i) {

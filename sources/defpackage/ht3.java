@@ -1,16 +1,32 @@
 package defpackage;
-public final class ht3 {
-    public final String a;
-    public final int b;
-    public final int c;
-    public final int d;
-    public final long e;
+public final class ht3 implements Runnable {
+    public final byte a;
+    public final it3 b;
 
-    public ht3(String str, int i, int i2, int i3, long j) {
-        this.a = str;
-        this.c = i;
-        this.b = i2;
-        this.d = i3;
-        this.e = j;
+    public ht3(it3 it3Var, byte b) {
+        this.a = b;
+        this.b = it3Var;
+    }
+
+    @Override
+    public final void run() {
+        byte b = this.a;
+        it3 it3Var = this.b;
+        switch (b) {
+            case 0:
+                if (it3Var.L > 0) {
+                    it3Var.dualToggleShape();
+                    try {
+                        it3Var.performHapticFeedback(0, 1);
+                        return;
+                    } catch (Exception unused) {
+                        return;
+                    }
+                }
+                return;
+            default:
+                it3Var.focusToPoint((int) it3Var.J, (int) it3Var.K);
+                return;
+        }
     }
 }

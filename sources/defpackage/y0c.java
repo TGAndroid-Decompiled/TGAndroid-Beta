@@ -1,42 +1,48 @@
 package defpackage;
-public enum y0c extends v1c {
+public enum y0c extends x1c {
     public y0c() {
-        super("CommentEndBang", 49);
+        super("CommentEnd", 48);
     }
 
     @Override
-    public final void c(fzb fzbVar, wk1 wk1Var) {
-        vyb vybVar = fzbVar.n;
+    public final void c(hzb hzbVar, wk1 wk1Var) {
+        xyb xybVar = hzbVar.n;
         char d = wk1Var.d();
-        u0c u0cVar = v1c.k0;
+        w0c w0cVar = x1c.k0;
         if (d != 0) {
-            if (d != '-') {
-                qzb qzbVar = v1c.a;
-                if (d != '>') {
-                    if (d != 65535) {
-                        StringBuilder sb = vybVar.e;
-                        sb.append("--!");
-                        sb.append(d);
-                        fzbVar.c = u0cVar;
+            if (d != '!') {
+                if (d != '-') {
+                    szb szbVar = x1c.a;
+                    if (d != '>') {
+                        if (d != 65535) {
+                            hzbVar.m(this);
+                            StringBuilder sb = xybVar.e;
+                            sb.append("--");
+                            sb.append(d);
+                            hzbVar.c = w0cVar;
+                            return;
+                        }
+                        hzbVar.l(this);
+                        hzbVar.i();
+                        hzbVar.c = szbVar;
                         return;
                     }
-                    fzbVar.l(this);
-                    fzbVar.i();
-                    fzbVar.c = qzbVar;
+                    hzbVar.i();
+                    hzbVar.c = szbVar;
                     return;
                 }
-                fzbVar.i();
-                fzbVar.c = qzbVar;
+                hzbVar.m(this);
+                xybVar.e.append('-');
                 return;
             }
-            vybVar.e.append("--!");
-            fzbVar.c = v1c.l0;
+            hzbVar.m(this);
+            hzbVar.c = x1c.n0;
             return;
         }
-        fzbVar.m(this);
-        StringBuilder sb2 = vybVar.e;
-        sb2.append("--!");
+        hzbVar.m(this);
+        StringBuilder sb2 = xybVar.e;
+        sb2.append("--");
         sb2.append((char) 65533);
-        fzbVar.c = u0cVar;
+        hzbVar.c = w0cVar;
     }
 }

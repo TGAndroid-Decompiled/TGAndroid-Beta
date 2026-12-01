@@ -1,11 +1,16 @@
 package defpackage;
-public final class ysc {
-    public String a;
-    public long b;
-    public long c = -1;
 
-    public ysc(String str, long j) {
+import java.util.ArrayList;
+public final class ysc {
+    public final String a;
+    public final ArrayList b;
+    public final int c;
+    public final cq2 d;
+
+    public ysc(String str, ArrayList arrayList, int i, cq2 cq2Var) {
         this.a = str;
-        this.b = j;
+        this.b = arrayList;
+        this.c = i;
+        this.d = cq2Var;
     }
 }

@@ -3,34 +3,34 @@ package defpackage;
 import android.content.Context;
 import java.util.ArrayList;
 import org.telegram.messenger.MediaController;
-public final class wla extends tja {
-    public final eoa m0;
+public final class wla extends uja {
+    public final foa m0;
 
-    public wla(eoa eoaVar, Context context) {
+    public wla(foa foaVar, Context context) {
         super(context);
-        this.m0 = eoaVar;
+        this.m0 = foaVar;
     }
 
     @Override
-    public final boolean d(a87 a87Var) {
+    public final boolean d(z77 z77Var) {
         ArrayList arrayList;
         long playlistTopicId;
-        eoa eoaVar = this.m0;
-        tna[] tnaVarArr = eoaVar.w1;
-        if (!a87.Q4(a87Var.k) && !a87Var.g4()) {
-            if (!a87Var.I3()) {
+        foa foaVar = this.m0;
+        una[] unaVarArr = foaVar.w1;
+        if (!z77.Q4(z77Var.k) && !z77Var.g4()) {
+            if (!z77Var.I3()) {
                 return false;
             }
             MediaController z = MediaController.z();
-            ArrayList arrayList2 = tnaVarArr[4].a;
-            long j = eoaVar.f1;
-            playlistTopicId = eoaVar.getPlaylistTopicId();
-            return z.q0(arrayList2, a87Var, j, true, null, playlistTopicId);
+            ArrayList arrayList2 = unaVarArr[4].a;
+            long j = foaVar.f1;
+            playlistTopicId = foaVar.getPlaylistTopicId();
+            return z.q0(arrayList2, z77Var, j, true, null, playlistTopicId);
         }
-        boolean V = MediaController.z().V(a87Var);
+        boolean V = MediaController.z().V(z77Var);
         MediaController z2 = MediaController.z();
         if (V) {
-            arrayList = tnaVarArr[4].a;
+            arrayList = unaVarArr[4].a;
         } else {
             arrayList = null;
         }

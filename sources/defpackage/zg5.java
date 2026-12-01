@@ -1,92 +1,52 @@
 package defpackage;
-public final class zg5 implements kw3 {
-    public static final double[] r = {23.976023976023978d, 24.0d, 25.0d, 29.97002997002997d, 30.0d, 50.0d, 59.94005994005994d, 60.0d};
-    public String a;
-    public a7c b;
-    public final i4a c;
-    public final String d;
-    public final m28 e;
-    public final kn7 f;
-    public final boolean[] g = new boolean[4];
-    public final yg5 h;
-    public long i;
-    public boolean j;
-    public boolean k;
-    public long l;
-    public long m;
-    public long n;
-    public long o;
-    public boolean p;
-    public boolean q;
 
-    public zg5(i4a i4aVar, String str) {
-        this.c = i4aVar;
-        this.d = str;
-        ?? obj = new Object();
-        obj.a = new byte[128];
-        this.h = obj;
-        if (i4aVar != null) {
-            this.f = new kn7(178);
-            this.e = new m28();
-        } else {
-            this.f = null;
-            this.e = null;
+import java.io.Serializable;
+import java.util.Arrays;
+public final class zg5 {
+    public static final byte[] f = {0, 0, 1};
+    public int a;
+    public int b;
+    public boolean c;
+    public byte d;
+    public Serializable e;
+
+    public final n90 a() {
+        String str;
+        if (this.d == 7 && (str = (String) this.e) != null) {
+            return new n90(this.a, this.b, str, this.c);
         }
-        this.m = -9223372036854775807L;
-        this.o = -9223372036854775807L;
-    }
-
-    @Override
-    public final void b(defpackage.m28 r23) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.zg5.b(m28):void");
-    }
-
-    @Override
-    public final void d() {
-        kld.a(this.g);
-        yg5 yg5Var = this.h;
-        yg5Var.d = false;
-        yg5Var.b = 0;
-        yg5Var.c = 0;
-        kn7 kn7Var = this.f;
-        if (kn7Var != null) {
-            kn7Var.c();
+        StringBuilder sb = new StringBuilder();
+        if (((String) this.e) == null) {
+            sb.append(" processName");
         }
-        this.i = 0L;
-        this.j = false;
-        this.m = -9223372036854775807L;
-        this.o = -9223372036854775807L;
-    }
-
-    @Override
-    public final void f() {
-        this.b.getClass();
-        long j = this.o;
-        if (j != -9223372036854775807L) {
-            boolean z = this.p;
-            this.b.a(j, z ? 1 : 0, (int) (this.i - this.n), 0, null);
+        if ((this.d & 1) == 0) {
+            sb.append(" pid");
         }
-    }
-
-    @Override
-    public final void g(int i, long j) {
-        this.m = j;
-    }
-
-    @Override
-    public final void h(n94 n94Var, nbc nbcVar) {
-        nbcVar.a();
-        nbcVar.b();
-        this.a = nbcVar.e;
-        nbcVar.b();
-        this.b = n94Var.c0(nbcVar.d, 2);
-        i4a i4aVar = this.c;
-        if (i4aVar != null) {
-            i4aVar.b(n94Var, nbcVar);
+        if ((this.d & 2) == 0) {
+            sb.append(" importance");
         }
+        if ((this.d & 4) == 0) {
+            sb.append(" defaultProcess");
+        }
+        rmb.g(et2.n("Missing required properties:", sb));
+        return null;
     }
 
-    @Override
-    public final void e() {
+    public final void b(int i, int i2, byte[] bArr) {
+        if (!this.c) {
+            return;
+        }
+        int i3 = i2 - i;
+        byte[] bArr2 = (byte[]) this.e;
+        int length = bArr2.length;
+        int i4 = this.a + i3;
+        byte[] bArr3 = bArr2;
+        if (length < i4) {
+            ?? copyOf = Arrays.copyOf(bArr2, i4 << 1);
+            this.e = copyOf;
+            bArr3 = copyOf;
+        }
+        System.arraycopy(bArr, i, bArr3, this.a, i3);
+        this.a += i3;
     }
 }

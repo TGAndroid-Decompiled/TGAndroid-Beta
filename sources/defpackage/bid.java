@@ -1,50 +1,34 @@
 package defpackage;
 
-import j$.util.Objects;
-public final class bid extends lhd {
-    public static final bid w = new bid(0, new Object[0]);
-    public final transient Object[] r;
-    public final transient int s;
+import android.util.Log;
+public final class bid extends sgd {
+    public final byte i;
 
-    public bid(int i, Object[] objArr) {
-        super((byte) 3);
-        this.r = objArr;
-        this.s = i;
+    public bid(is9 is9Var, String str, Object obj, byte b) {
+        super(is9Var, str, obj);
+        this.i = b;
     }
 
     @Override
-    public final Object get(int i) {
-        qef.a(i, this.s);
-        Object obj = this.r[i];
-        Objects.requireNonNull(obj);
-        return obj;
-    }
-
-    @Override
-    public final Object[] r() {
-        return this.r;
-    }
-
-    @Override
-    public final int s() {
-        return 0;
-    }
-
-    @Override
-    public final int size() {
-        return this.s;
-    }
-
-    @Override
-    public final int t() {
-        return this.s;
-    }
-
-    @Override
-    public final int w(Object[] objArr) {
-        Object[] objArr2 = this.r;
-        int i = this.s;
-        System.arraycopy(objArr2, 0, objArr, 0, i);
-        return i;
+    public final Object d(String str) {
+        switch (this.i) {
+            case 0:
+                if (yrf.c.matcher(str).matches()) {
+                    return Boolean.TRUE;
+                }
+                if (yrf.d.matcher(str).matches()) {
+                    return Boolean.FALSE;
+                }
+                String str2 = this.b;
+                StringBuilder sb = new StringBuilder(str.length() + str2.length() + 28);
+                sb.append("Invalid boolean value for ");
+                sb.append(str2);
+                sb.append(": ");
+                sb.append(str);
+                Log.e("PhenotypeFlag", sb.toString());
+                return null;
+            default:
+                return str;
+        }
     }
 }

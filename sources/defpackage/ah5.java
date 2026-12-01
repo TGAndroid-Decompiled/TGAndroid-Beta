@@ -1,52 +1,52 @@
 package defpackage;
-
-import java.io.Serializable;
-import java.util.Arrays;
 public final class ah5 {
-    public static final byte[] f = {0, 0, 1};
-    public int a;
-    public int b;
+    public final c7c a;
+    public boolean b;
     public boolean c;
-    public byte d;
-    public Serializable e;
+    public boolean d;
+    public int e;
+    public int f;
+    public long g;
+    public long h;
 
-    public final n90 a() {
-        String str;
-        if (this.d == 7 && (str = (String) this.e) != null) {
-            return new n90(this.a, this.b, str, this.c);
-        }
-        StringBuilder sb = new StringBuilder();
-        if (((String) this.e) == null) {
-            sb.append(" processName");
-        }
-        if ((this.d & 1) == 0) {
-            sb.append(" pid");
-        }
-        if ((this.d & 2) == 0) {
-            sb.append(" importance");
-        }
-        if ((this.d & 4) == 0) {
-            sb.append(" defaultProcess");
-        }
-        qmb.g(et2.n("Missing required properties:", sb));
-        return null;
+    public ah5(c7c c7cVar) {
+        this.a = c7cVar;
     }
 
-    public final void b(int i, int i2, byte[] bArr) {
-        if (!this.c) {
-            return;
+    public final void a(int i, int i2, byte[] bArr) {
+        boolean z;
+        if (this.c) {
+            int i3 = this.f;
+            int i4 = (i + 1) - i3;
+            if (i4 < i2) {
+                if (((bArr[i4] & 192) >> 6) == 0) {
+                    z = true;
+                } else {
+                    z = false;
+                }
+                this.d = z;
+                this.c = false;
+                return;
+            }
+            this.f = (i2 - i) + i3;
         }
-        int i3 = i2 - i;
-        byte[] bArr2 = (byte[]) this.e;
-        int length = bArr2.length;
-        int i4 = this.a + i3;
-        byte[] bArr3 = bArr2;
-        if (length < i4) {
-            ?? copyOf = Arrays.copyOf(bArr2, i4 << 1);
-            this.e = copyOf;
-            bArr3 = copyOf;
+    }
+
+    public final void b(int i, long j, boolean z) {
+        boolean z2;
+        if (this.h != -9223372036854775807L) {
+            z2 = true;
+        } else {
+            z2 = false;
         }
-        System.arraycopy(bArr, i, bArr3, this.a, i3);
-        this.a += i3;
+        y1f.p(z2);
+        if (this.e == 182 && z && this.b) {
+            boolean z3 = this.d;
+            long j2 = this.h;
+            this.a.a(j2, z3 ? 1 : 0, (int) (j - this.g), i, null);
+        }
+        if (this.e != 179) {
+            this.g = j;
+        }
     }
 }

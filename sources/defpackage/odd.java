@@ -1,8 +1,12 @@
 package defpackage;
 
-import android.content.DialogInterface;
-public abstract class odd extends f66 implements DialogInterface.OnCancelListener {
-    public abstract void a(zt2 zt2Var, int i);
+import android.app.AlertDialog;
+public final class odd extends l9f {
+    public final AlertDialog a;
+    public final apa b;
 
-    public abstract void b();
+    public odd(apa apaVar, AlertDialog alertDialog) {
+        this.a = alertDialog;
+        this.b = apaVar;
+    }
 }

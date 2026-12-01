@@ -36,7 +36,7 @@ public final class tc implements Runnable {
                     hdVar.dismiss();
                     return;
                 } catch (Exception e) {
-                    ae4.g(e, true);
+                    zd4.g(e, true);
                     return;
                 }
             case 3:
@@ -51,14 +51,14 @@ public final class tc implements Runnable {
                     hdVar.dismiss();
                     return;
                 } catch (Exception e2) {
-                    ae4.g(e2, true);
+                    zd4.g(e2, true);
                     return;
                 }
             default:
                 hdVar.dismiss();
                 e S = LaunchActivity.S();
                 if (S != null) {
-                    h31 Q = p31.b0(S).Q(2131624012, 36, ve6.M0(2131748298, null));
+                    h31 Q = p31.b0(S).Q(2131624012, 36, ue6.M0(2131748298, null));
                     Q.u = true;
                     Q.j();
                     return;

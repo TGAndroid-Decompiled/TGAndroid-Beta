@@ -25,14 +25,14 @@ public final class xc2 {
     public float n;
     public boolean o;
     public StaticLayout p;
-    public spb q;
+    public upb q;
     public cm r;
     public TLRPC.PollAnswer s;
     public TLRPC.TodoItem t;
     public boolean u;
     public int v;
     public rf0 w;
-    public zl8 x;
+    public am8 x;
     public bc0 y;
     public ImageReceiver z;
 
@@ -45,11 +45,11 @@ public final class xc2 {
         if (imageReceiver != null) {
             imageReceiver.I();
         }
-        zl8 zl8Var = this.x;
-        if (zl8Var != null) {
-            zl8Var.b.a();
-            zl8Var.c.I();
-            zl8Var.F.e();
+        am8 am8Var = this.x;
+        if (am8Var != null) {
+            am8Var.b.a();
+            am8Var.c.I();
+            am8Var.F.e();
         }
     }
 
@@ -58,11 +58,11 @@ public final class xc2 {
         if (imageReceiver != null) {
             imageReceiver.K();
         }
-        zl8 zl8Var = this.x;
-        if (zl8Var != null) {
-            zl8Var.b.b();
-            zl8Var.c.K();
-            zl8Var.F.f();
+        am8 am8Var = this.x;
+        if (am8Var != null) {
+            am8Var.b.b();
+            am8Var.c.K();
+            am8Var.F.f();
         }
     }
 }

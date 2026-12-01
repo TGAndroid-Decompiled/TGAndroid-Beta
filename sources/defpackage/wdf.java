@@ -1,26 +1,24 @@
 package defpackage;
+public enum wdf implements dsd {
+    UNKNOWN_FORMAT(0),
+    NV16(1),
+    NV21(2),
+    YV12(3),
+    YUV_420_888(7),
+    JPEG(8),
+    BITMAP(4),
+    CM_SAMPLE_BUFFER_REF(5),
+    UI_IMAGE(6),
+    CV_PIXEL_BUFFER_REF(9);
+    
+    public final byte a;
 
-import android.content.Context;
-import java.util.ArrayList;
-public final class wdf implements fef {
-    public final ArrayList a;
-
-    public wdf(Context context, pdf pdfVar) {
-        ArrayList arrayList = new ArrayList();
-        this.a = arrayList;
-        pdfVar.getClass();
-        arrayList.add(new yef(context, pdfVar));
+    wdf(int i) {
+        this.a = i;
     }
 
     @Override
-    public final void a(px pxVar) {
-        ArrayList arrayList = this.a;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            ((fef) obj).a(pxVar);
-        }
+    public final int zza() {
+        return this.a;
     }
 }

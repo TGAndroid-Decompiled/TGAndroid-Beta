@@ -5,7 +5,7 @@ import android.widget.TextView;
 import java.util.ArrayList;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.ActionBar.e;
-public final class pk3 implements bi4 {
+public final class pk3 implements ai4 {
     public final Context a;
     public final yk3 b;
 
@@ -38,11 +38,11 @@ public final class pk3 implements bi4 {
                 xk3VarArr4[0] = xk3VarArr4[1];
                 xk3VarArr4[1] = xk3Var3;
                 xk3Var3.setVisibility(8);
-                yk3Var.i5(true);
-                yk3Var.o5(false);
-                yk3Var.E5(-1, true);
+                yk3Var.j5(true);
+                yk3Var.p5(false);
+                yk3Var.F5(-1, true);
                 yk3Var.A0.Q = false;
-                yk3Var.L2(yk3Var.f0[0]);
+                yk3Var.M2(yk3Var.f0[0]);
                 yk3Var.f0[0].d.getClass();
                 yk3Var.f0[1].d.getClass();
             }
@@ -58,37 +58,37 @@ public final class pk3 implements bi4 {
         boolean c = lf7Var.c();
         yk3 yk3Var = this.b;
         if (c) {
-            pp4.W0(yk3Var, lf7Var.a, null);
+            op4.W0(yk3Var, lf7Var.a, null);
             return;
         }
         AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(yk3Var.getParentActivity());
-        String M0 = ve6.M0(2131750747, null);
+        String M0 = ue6.M0(2131750747, null);
         hd hdVar = alertDialog$Builder.a;
         hdVar.S = M0;
-        hdVar.U = ve6.M0(2131750746, null);
-        alertDialog$Builder.g(ve6.M0(2131752562, null), null);
-        alertDialog$Builder.j(ve6.M0(2131751555, null), new r82(this, lf7Var, (byte) 27));
+        hdVar.U = ue6.M0(2131750746, null);
+        alertDialog$Builder.g(ue6.M0(2131752562, null), null);
+        alertDialog$Builder.j(ue6.M0(2131751555, null), new r82(this, lf7Var, (byte) 27));
         yk3Var.showDialog(hdVar);
         TextView textView = (TextView) hdVar.c(-1);
         if (textView != null) {
-            aub.X(textView, ctb.q7, yk3Var.getResourceProvider());
+            cub.X(textView, etb.q7, yk3Var.getResourceProvider());
         }
     }
 
     @Override
     public final void e() {
-        this.b.Q4(true, false);
+        this.b.R4(true, false);
     }
 
     @Override
-    public final boolean k(defpackage.ei4 r26) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.pk3.k(ei4):boolean");
+    public final boolean k(defpackage.di4 r26) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.pk3.k(di4):boolean");
     }
 
     @Override
     public final boolean o() {
-        ix5 ix5Var = this.b.M0;
-        if (ix5Var != null && ix5Var.G()) {
+        hx5 hx5Var = this.b.M0;
+        if (hx5Var != null && hx5Var.G()) {
             return true;
         }
         return false;
@@ -136,31 +136,31 @@ public final class pk3 implements bi4 {
     }
 
     @Override
-    public final void z(ci4 ci4Var, boolean z) {
+    public final void z(bi4 bi4Var, boolean z) {
         int i;
         int i2;
         yk3 yk3Var = this.b;
         int i3 = yk3Var.f0[0].h;
-        int i4 = ci4Var.a;
+        int i4 = bi4Var.a;
         if (i3 != i4) {
-            if (ci4Var.f) {
+            if (bi4Var.f) {
                 yk3Var.A0.n(i4);
                 i2 = ((e) yk3Var).currentAccount;
-                yk3Var.showDialog(new p76(3, i2, null, this.a, yk3Var));
+                yk3Var.showDialog(new o76(3, i2, null, this.a, yk3Var));
                 return;
             }
             ArrayList T0 = yk3Var.getMessagesController().T0();
-            if (!ci4Var.e && ((i = ci4Var.a) < 0 || i >= T0.size())) {
+            if (!bi4Var.e && ((i = bi4Var.a) < 0 || i >= T0.size())) {
                 return;
             }
             xk3 xk3Var = yk3Var.f0[1];
-            xk3Var.h = ci4Var.a;
+            xk3Var.h = bi4Var.a;
             xk3Var.setVisibility(0);
             xk3[] xk3VarArr = yk3Var.f0;
             xk3VarArr[1].setTranslationX(xk3VarArr[0].getMeasuredWidth());
-            yk3Var.i5(false);
-            yk3Var.m5(true);
-            yk3Var.E5(ci4Var.a, true);
+            yk3Var.j5(false);
+            yk3Var.n5(true);
+            yk3Var.F5(bi4Var.a, true);
             yk3Var.k3 = z;
         }
     }

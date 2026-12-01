@@ -31,28 +31,28 @@ public final class vy1 implements ValueAnimator.AnimatorUpdateListener {
                 float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
                 ChatActivityEnterView chatActivityEnterView = ((wy1) obj).d;
                 chatActivityEnterView.H = f2 * floatValue;
-                chatActivityEnterView.B2();
+                chatActivityEnterView.C2();
                 chatActivityEnterView.R0.setTranslationX(f * floatValue);
                 return;
             case 1:
                 float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                xu4 xu4Var = ((en3) obj).a;
-                xu4Var.d = f2 * floatValue2;
-                xu4Var.i = f * floatValue2;
+                wu4 wu4Var = ((dn3) obj).a;
+                wu4Var.d = f2 * floatValue2;
+                wu4Var.i = f * floatValue2;
                 return;
             case 2:
-                g04 g04Var = (g04) obj;
+                f04 f04Var = (f04) obj;
                 float floatValue3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                g04Var.L = floatValue3;
-                g04Var.K = gl.S1(f2, f, floatValue3);
-                g04Var.b.invalidate();
+                f04Var.L = floatValue3;
+                f04Var.K = gl.S1(f2, f, floatValue3);
+                f04Var.b.invalidate();
                 return;
             case 3:
-                aa4 aa4Var = (aa4) obj;
-                if (aa4Var.h) {
+                z94 z94Var = (z94) obj;
+                if (z94Var.h) {
                     DecelerateInterpolator decelerateInterpolator = tn.a;
                     float animatedFraction = valueAnimator.getAnimatedFraction();
-                    aa4Var.d((f * animatedFraction) + f2, animatedFraction);
+                    z94Var.d((f * animatedFraction) + f2, animatedFraction);
                     return;
                 }
                 return;
@@ -70,39 +70,39 @@ public final class vy1 implements ValueAnimator.AnimatorUpdateListener {
                 photoViewer.D1.c.b(gl.S1(f, 0.0f, ((Float) valueAnimator.getAnimatedValue()).floatValue()));
                 return;
             case 5:
-                mpc mpcVar = (mpc) obj;
-                mpcVar.E = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                ppc ppcVar = (ppc) obj;
+                ppcVar.E = ((Float) valueAnimator.getAnimatedValue()).floatValue();
                 float M = f2 + gl.M(28.0f);
                 float M2 = f + gl.M(52.0f);
-                float f4 = mpcVar.E;
-                mpcVar.H = M - (M * f4);
-                mpcVar.I = M2 - (f4 * M2);
-                mpcVar.invalidate();
+                float f4 = ppcVar.E;
+                ppcVar.H = M - (M * f4);
+                ppcVar.I = M2 - (f4 * M2);
+                ppcVar.invalidate();
                 return;
             case 6:
-                ugb ugbVar = (ugb) obj;
+                vgb vgbVar = (vgb) obj;
                 float floatValue5 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                ugbVar.r.setTranslationY(f2 * floatValue5);
-                ugbVar.r.b(f * floatValue5);
+                vgbVar.r.setTranslationY(f2 * floatValue5);
+                vgbVar.r.b(f * floatValue5);
                 return;
             case 7:
-                guc gucVar = (guc) obj;
+                iuc iucVar = (iuc) obj;
                 float floatValue6 = 1.0f - ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                gucVar.A = (f2 * floatValue6) + gucVar.g();
-                gucVar.B = (f * floatValue6) + (gucVar.k.F * 0.14f);
+                iucVar.A = (f2 * floatValue6) + iucVar.g();
+                iucVar.B = (f * floatValue6) + (iucVar.k.F * 0.14f);
                 if (floatValue6 > 0.0f) {
                     z = true;
                 } else {
                     z = false;
                 }
-                gucVar.D = z;
-                gucVar.a.invalidate();
+                iucVar.D = z;
+                iucVar.a.invalidate();
                 return;
             default:
-                iwc iwcVar = (iwc) obj;
+                jwc jwcVar = (jwc) obj;
                 float floatValue7 = 1.0f - ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                iwcVar.O = f2 * floatValue7;
-                iwcVar.P = f * floatValue7;
+                jwcVar.O = f2 * floatValue7;
+                jwcVar.P = f * floatValue7;
                 return;
         }
     }

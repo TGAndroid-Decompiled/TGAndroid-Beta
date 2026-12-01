@@ -1,17 +1,10 @@
 package defpackage;
-public final class q9e implements gv7 {
+public final class q9e implements hv7 {
     public static final q9e a = new Object();
-
-    static {
-        nsb.z(nsb.o(rhd.class, nsb.s(nsb.o(rhd.class, new ogd(1)), 2)));
-    }
+    public static final pc4 b = new pc4("identifiedLanguage", m00.n(psb.p(uid.class, new nhd(1))));
 
     @Override
     public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            hv7 hv7Var = (hv7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+        ((iv7) obj2).a(b, ((rxe) obj).a);
     }
 }

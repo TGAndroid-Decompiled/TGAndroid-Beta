@@ -1,38 +1,49 @@
 package defpackage;
-public final class f5c implements Runnable {
-    public final byte a;
-    public final q5c b;
 
-    public f5c(q5c q5cVar, byte b) {
+import android.animation.ValueAnimator;
+import android.view.View;
+import android.widget.FrameLayout;
+public final class f5c implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final s5c b;
+
+    public f5c(s5c s5cVar, byte b) {
         this.a = b;
-        this.b = q5cVar;
+        this.b = s5cVar;
     }
 
     @Override
-    public final void run() {
-        b86 b86Var;
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        int i;
         byte b = this.a;
-        q5c q5cVar = this.b;
+        s5c s5cVar = this.b;
         switch (b) {
             case 0:
-                q5cVar.P = null;
-                q5cVar.j();
+                s5cVar.b(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                return;
+            case 1:
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                s5cVar.a0 = floatValue;
+                utb utbVar = s5cVar.S;
+                if (floatValue > 0.0f) {
+                    i = 0;
+                } else {
+                    i = 8;
+                }
+                utbVar.setVisibility(i);
+                utbVar.setAlpha(floatValue);
+                utbVar.setTranslationY((1.0f - floatValue) * (-gl.M(8.0f)));
+                s5cVar.b(floatValue);
+                int M = gl.M(100.0f) + gl.m + ((int) (gl.M(36.0f) * floatValue));
+                ((FrameLayout.LayoutParams) s5cVar.r.getLayoutParams()).topMargin = M;
+                View view = s5cVar.F;
+                if (view != null) {
+                    ((FrameLayout.LayoutParams) view.getLayoutParams()).topMargin = M;
+                }
+                s5cVar.h.requestLayout();
                 return;
             default:
-                long j = q5cVar.b;
-                if (!q5cVar.d && q5cVar.y > 0.0f && (b86Var = (b86) q5cVar.r.getLayoutManager()) != null && b86Var.M0() >= q5cVar.s.c.size() - 3) {
-                    if (q5cVar.i()) {
-                        q5cVar.j();
-                        return;
-                    }
-                    v3c v3cVar = fg7.s1(q5cVar.a).h4;
-                    long j2 = -j;
-                    if (!v3cVar.e(j2)) {
-                        v3cVar.o(j2);
-                        return;
-                    }
-                    return;
-                }
+                s5cVar.setProgress(((Float) valueAnimator.getAnimatedValue()).floatValue());
                 return;
         }
     }

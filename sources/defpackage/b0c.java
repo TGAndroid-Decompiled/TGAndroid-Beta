@@ -1,17 +1,11 @@
 package defpackage;
-public enum b0c extends v1c {
+public enum b0c extends x1c {
     public b0c() {
-        super("CharacterReferenceInData", 1);
+        super("ScriptDataDoubleEscapeStart", 27);
     }
 
     @Override
-    public final void c(fzb fzbVar, wk1 wk1Var) {
-        int[] c = fzbVar.c(null, false);
-        if (c == null) {
-            fzbVar.f('&');
-        } else {
-            fzbVar.h(new String(c, 0, c.length));
-        }
-        fzbVar.c = v1c.a;
+    public final void c(hzb hzbVar, wk1 wk1Var) {
+        x1c.a(hzbVar, wk1Var, x1c.S, x1c.L);
     }
 }

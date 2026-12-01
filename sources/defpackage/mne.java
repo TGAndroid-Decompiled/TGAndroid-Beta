@@ -1,24 +1,17 @@
 package defpackage;
+public final class mne implements hv7 {
+    public static final mne a = new Object();
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class mne extends c4 {
-    public static final Parcelable.Creator<mne> CREATOR = new z8e((byte) 27);
-    public final int a;
-    public final int b;
-
-    public mne(int i, int i2) {
-        this.a = i;
-        this.b = i2;
+    static {
+        psb.z(psb.q(rsd.class, psb.u(psb.q(rsd.class, psb.u(psb.q(rsd.class, psb.u(psb.q(rsd.class, psb.u(psb.q(rsd.class, psb.u(psb.q(rsd.class, new lqd(1)), 2)), 3)), 4)), 5)), 6)));
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = x3f.r(parcel, 20293);
-        x3f.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        x3f.q(parcel, 3, 4);
-        parcel.writeInt(this.b);
-        x3f.s(parcel, r);
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            iv7 iv7Var = (iv7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

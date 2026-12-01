@@ -8,8 +8,8 @@ public final class yk0 {
     public int c;
     public final Object d;
 
-    public yk0(View view, ArrayList arrayList, pua puaVar) {
-        this.d = new tq3(view.getContext(), new oua(this, view, arrayList, puaVar));
+    public yk0(View view, ArrayList arrayList, qua quaVar) {
+        this.d = new sq3(view.getContext(), new pua(this, view, arrayList, quaVar));
     }
 
     public yk0(y1... y1VarArr) {

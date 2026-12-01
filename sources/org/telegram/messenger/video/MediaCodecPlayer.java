@@ -52,7 +52,7 @@ public class MediaCodecPlayer {
             createDecoderByType.start();
             return;
         }
-        ue6.j("No video track found in file.");
+        te6.i("No video track found in file.");
         throw null;
     }
 

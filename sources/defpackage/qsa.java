@@ -1,57 +1,65 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.PointF;
-import android.view.View;
-public class qsa extends c86 {
-    public final q53 r;
-    public int s;
-    public float t;
+import java.util.Iterator;
+import java.util.Map;
+public final class qsa implements Iterator {
+    public int a = -1;
+    public boolean b;
+    public Iterator c;
+    public final osa d;
 
-    public qsa(Context context) {
-        super(context);
-        this.r = q53.f;
-        this.t = 1.0f;
+    public qsa(osa osaVar) {
+        this.d = osaVar;
     }
 
-    @Override
-    public final void g(View view, tc9 tc9Var) {
-        int j = j(o(), view);
-        int k = k(p(), view);
-        int m = m((int) Math.sqrt((k * k) + (j * j)));
-        if (m > 0) {
-            tc9Var.b(-j, -k, m, this.r);
+    public final Iterator a() {
+        Iterator it = this.c;
+        if (it == null) {
+            Iterator it2 = this.d.b.entrySet().iterator();
+            this.c = it2;
+            return it2;
         }
-        gl.e3(new xj6(this, (byte) 28), Math.max(0, m));
+        return it;
     }
 
     @Override
-    public final int k(int i, View view) {
-        return super.k(i, view) - this.s;
+    public final boolean hasNext() {
+        int i = this.a + 1;
+        osa osaVar = this.d;
+        if (i < osaVar.a.size() || (!osaVar.b.isEmpty() && a().hasNext())) {
+            return true;
+        }
+        return false;
     }
 
     @Override
-    public final int m(int i) {
-        return Math.round(Math.min(super.m(i), 500) * this.t);
+    public final Object next() {
+        this.b = true;
+        int i = this.a + 1;
+        this.a = i;
+        osa osaVar = this.d;
+        if (i < osaVar.a.size()) {
+            return (Map.Entry) osaVar.a.get(this.a);
+        }
+        return (Map.Entry) a().next();
     }
 
     @Override
-    public final int n(int i) {
-        return Math.round(Math.min(super.n(i), 150) * this.t);
-    }
-
-    @Override
-    public final void q(tc9 tc9Var) {
-        PointF a = a(this.a);
-        if (a != null && (a.x != 0.0f || a.y != 0.0f)) {
-            uc9.b(a);
-            this.k = a;
-            this.o = (int) (a.x * 10000.0f);
-            this.p = (int) (a.y * 10000.0f);
-            tc9Var.b((int) (this.o * 1.2f), (int) (this.p * 1.2f), (int) (n(10000) * 1.2f), this.r);
+    public final void remove() {
+        if (this.b) {
+            this.b = false;
+            int i = osa.f;
+            osa osaVar = this.d;
+            osaVar.c();
+            if (this.a < osaVar.a.size()) {
+                int i2 = this.a;
+                this.a = i2 - 1;
+                osaVar.i(i2);
+                return;
+            }
+            a().remove();
             return;
         }
-        tc9Var.d = this.a;
-        h();
+        rmb.g("remove() was called before next()");
     }
 }

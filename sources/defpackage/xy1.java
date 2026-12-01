@@ -30,14 +30,14 @@ public final class xy1 extends AnimatorListenerAdapter {
             int i2 = ChatActivityEnterView.X7;
             chatActivityEnterView.i0();
         }
-        zca zcaVar = chatActivityEnterView.q0;
-        if (zcaVar != null) {
+        ada adaVar = chatActivityEnterView.q0;
+        if (adaVar != null) {
             if (z) {
                 i = 0;
             } else {
                 i = 8;
             }
-            zcaVar.setVisibility(i);
+            adaVar.setVisibility(i);
             chatActivityEnterView.q0.setAlpha(this.d);
             chatActivityEnterView.q0.setTranslationX(this.e);
             f = chatActivityEnterView.q0.getTranslationX();
@@ -46,7 +46,7 @@ public final class xy1 extends AnimatorListenerAdapter {
         }
         chatActivityEnterView.R0.setTranslationX(f);
         chatActivityEnterView.H = f;
-        chatActivityEnterView.B2();
+        chatActivityEnterView.C2();
         chatActivityEnterView.requestLayout();
     }
 
@@ -54,13 +54,13 @@ public final class xy1 extends AnimatorListenerAdapter {
     public final void onAnimationEnd(Animator animator) {
         if (!this.a) {
             ChatActivityEnterView chatActivityEnterView = this.f;
-            zca zcaVar = chatActivityEnterView.q0;
-            if (zcaVar != null) {
-                zcaVar.setVisibility(8);
+            ada adaVar = chatActivityEnterView.q0;
+            if (adaVar != null) {
+                adaVar.setVisibility(8);
             }
             chatActivityEnterView.R0.setTranslationX(0.0f);
             chatActivityEnterView.H = 0.0f;
-            chatActivityEnterView.B2();
+            chatActivityEnterView.C2();
         }
     }
 
@@ -74,9 +74,9 @@ public final class xy1 extends AnimatorListenerAdapter {
             chatActivityEnterView.i0();
             chatActivityEnterView.q0.setVisibility(0);
         }
-        zca zcaVar = chatActivityEnterView.q0;
-        if (zcaVar != null) {
-            zcaVar.setAlpha(this.b);
+        ada adaVar = chatActivityEnterView.q0;
+        if (adaVar != null) {
+            adaVar.setAlpha(this.b);
             chatActivityEnterView.q0.setTranslationX(this.c);
             f = chatActivityEnterView.q0.getTranslationX();
         } else {
@@ -84,7 +84,7 @@ public final class xy1 extends AnimatorListenerAdapter {
         }
         chatActivityEnterView.R0.setTranslationX(f);
         chatActivityEnterView.H = f;
-        chatActivityEnterView.B2();
+        chatActivityEnterView.C2();
         pp0 pp0Var = chatActivityEnterView.m0;
         if (pp0Var != null && pp0Var.getTag() == null) {
             chatActivityEnterView.C0.clear();

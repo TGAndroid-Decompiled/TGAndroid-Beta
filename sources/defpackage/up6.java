@@ -1,19 +1,20 @@
 package defpackage;
-public final class up6 extends Exception {
-    public final String a;
-    public final boolean b;
-    public final tp6 c;
-    public final String d;
+public final class up6 {
+    public static final up6 i = new up6(-9223372036854775807L, -9223372036854775807L, -9223372036854775807L, -9223372036854775807L, 0);
+    public final long a;
+    public final long b;
+    public final long c;
+    public long e;
+    public int f;
+    public boolean g;
+    public final hq d = new hq();
+    public long h = -9223372036854775807L;
 
-    public up6(defpackage.kq4 r10, defpackage.zp6 r11, boolean r12, int r13) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.up6.<init>(kq4, zp6, boolean, int):void");
-    }
-
-    public up6(String str, Throwable th, String str2, boolean z, tp6 tp6Var, String str3) {
-        super(str, th);
-        this.a = str2;
-        this.b = z;
-        this.c = tp6Var;
-        this.d = str3;
+    public up6(long j, long j2, long j3, long j4, int i2) {
+        this.a = j;
+        this.b = j2;
+        this.c = j3;
+        this.e = j4;
+        this.f = i2;
     }
 }

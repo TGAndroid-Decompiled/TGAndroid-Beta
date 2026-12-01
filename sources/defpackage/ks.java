@@ -18,7 +18,7 @@ public final class ks extends AbstractSet {
             case 1:
                 Map.Entry entry = (Map.Entry) obj;
                 if (!contains(entry)) {
-                    ((nsa) this.b).put((Comparable) entry.getKey(), entry.getValue());
+                    ((osa) this.b).put((Comparable) entry.getKey(), entry.getValue());
                     return true;
                 }
                 return false;
@@ -31,7 +31,7 @@ public final class ks extends AbstractSet {
     public final void clear() {
         switch (this.a) {
             case 1:
-                ((nsa) this.b).clear();
+                ((osa) this.b).clear();
                 return;
             default:
                 super.clear();
@@ -44,7 +44,7 @@ public final class ks extends AbstractSet {
         switch (this.a) {
             case 1:
                 Map.Entry entry = (Map.Entry) obj;
-                Object obj2 = ((nsa) this.b).get(entry.getKey());
+                Object obj2 = ((osa) this.b).get(entry.getKey());
                 Object value = entry.getValue();
                 if (obj2 != value && (obj2 == null || !obj2.equals(value))) {
                     return false;
@@ -63,7 +63,7 @@ public final class ks extends AbstractSet {
             case 0:
                 return new ns((os) map);
             default:
-                return new psa((nsa) map);
+                return new qsa((osa) map);
         }
     }
 
@@ -73,7 +73,7 @@ public final class ks extends AbstractSet {
             case 1:
                 Map.Entry entry = (Map.Entry) obj;
                 if (contains(entry)) {
-                    ((nsa) this.b).remove(entry.getKey());
+                    ((osa) this.b).remove(entry.getKey());
                     return true;
                 }
                 return false;
@@ -90,7 +90,7 @@ public final class ks extends AbstractSet {
             case 0:
                 return ((os) map).c;
             default:
-                return ((nsa) map).size();
+                return ((osa) map).size();
         }
     }
 }

@@ -1,20 +1,17 @@
 package defpackage;
+public final class une implements hv7 {
+    public static final une a = new Object();
 
-import android.content.Intent;
-import android.os.Bundle;
-import android.view.KeyEvent;
-public abstract class une {
-    public static KeyEvent a(Intent intent) {
-        Bundle extras = intent.getExtras();
-        if (extras != null) {
-            try {
-                if (extras.containsKey("android.intent.extra.KEY_EVENT")) {
-                    return (KeyEvent) extras.getParcelable("android.intent.extra.KEY_EVENT");
-                }
-            } catch (RuntimeException e) {
-                ald.g("DefaultActionFactory", "Failed to get parcelable key event", e);
-            }
+    static {
+        psb.z(psb.q(rsd.class, new lqd(1)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            iv7 iv7Var = (iv7) obj2;
+            throw null;
         }
-        return null;
+        throw new ClassCastException();
     }
 }

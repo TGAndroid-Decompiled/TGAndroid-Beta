@@ -4,7 +4,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_wallet;
 import org.telegram.ui.Components.ChatActivityEnterView;
 import org.telegram.ui.Wallet.c;
-public final class qw1 implements nhc {
+public final class qw1 implements qhc {
     public final byte a;
     public final Object b;
     public final Object c;
@@ -30,7 +30,7 @@ public final class qw1 implements nhc {
             case 0:
                 ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) obj7;
                 boolean[] zArr = (boolean[]) obj6;
-                ssc sscVar = (ssc) obj5;
+                usc uscVar = (usc) obj5;
                 String str = (String) obj4;
                 Boolean bool = (Boolean) obj;
                 Integer num = (Integer) obj2;
@@ -41,22 +41,22 @@ public final class qw1 implements nhc {
                 if (!zArr[0]) {
                     zArr[0] = true;
                     chatActivityEnterView.N0 = System.currentTimeMillis();
-                    sscVar.run();
-                    long M2 = chatActivityEnterView.M2(str, new po1(chatActivityEnterView, bool, num, num2, (byte) 4));
+                    uscVar.run();
+                    long N2 = chatActivityEnterView.N2(str, new po1(chatActivityEnterView, bool, num, num2, (byte) 4));
                     if (num.intValue() == 0) {
                         z = true;
                     }
                     chatActivityEnterView.o6 = z;
                     gl.r(bw1Var);
-                    gl.e3(bw1Var, M2 + 500);
+                    gl.e3(bw1Var, N2 + 500);
                     return;
                 }
                 return;
             case 1:
                 c cVar = (c) obj7;
-                shc shcVar = (shc) obj6;
+                vhc vhcVar = (vhc) obj6;
                 byte[] bArr = (byte[]) obj5;
-                s55 s55Var = (s55) obj4;
+                r55 r55Var = (r55) obj4;
                 TL_wallet.WalletState walletState = (TL_wallet.WalletState) obj;
                 TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
                 TLRPC.InputCheckPasswordSRP inputCheckPasswordSRP = (TLRPC.InputCheckPasswordSRP) obj3;
@@ -67,28 +67,28 @@ public final class qw1 implements nhc {
                         if (str2 == null) {
                             str2 = "NULL_ERROR";
                         }
-                        shcVar.a(str2);
+                        vhcVar.a(str2);
                         return;
                     }
                     return;
                 }
                 cVar.C0(walletState);
-                new j65(i2, c.C(), cVar.y()).q(bgc.h(i2).e(), bArr, s55Var, shcVar);
+                new i65(i2, c.C(), cVar.y()).q(dgc.h(i2).e(), bArr, r55Var, vhcVar);
                 cVar.c0();
                 return;
             default:
-                vzc vzcVar = (vzc) obj7;
+                xzc xzcVar = (xzc) obj7;
                 c cVar2 = (c) obj6;
                 TLRPC.User user = (TLRPC.User) obj5;
                 String str3 = (String) obj4;
                 String str4 = (String) obj;
                 Boolean bool2 = (Boolean) obj2;
-                shc shcVar2 = (shc) obj3;
-                if (!c.b(vzcVar.f, cVar2.y())) {
-                    shcVar2.a("WALLET_CHANGED");
+                vhc vhcVar2 = (vhc) obj3;
+                if (!c.b(xzcVar.f, cVar2.y())) {
+                    vhcVar2.a("WALLET_CHANGED");
                     return;
                 } else {
-                    cVar2.q0(user, str3, 0L, str4, null, vzcVar.e, null, new yv9(vzcVar, shcVar2, (byte) 24), null);
+                    cVar2.q0(user, str3, 0L, str4, null, xzcVar.e, null, new zv9(xzcVar, vhcVar2, (byte) 24), null);
                     return;
                 }
         }

@@ -3,13 +3,13 @@ package defpackage;
 import android.view.View;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
-public final class b92 extends qbb {
-    public final byte S = 0;
+public final class b92 extends sbb {
+    public final byte S = 2;
     public final View T;
 
-    public b92(yfc yfcVar) {
+    public b92(agc agcVar) {
         super(null, false);
-        this.T = yfcVar;
+        this.T = agcVar;
     }
 
     @Override
@@ -22,23 +22,23 @@ public final class b92 extends qbb {
                 c92Var.I.getOrCreateStoryViewer().H(c92Var.getContext(), j, new fe1(this, (byte) 21));
                 return;
             case 1:
-                ((u79) view).b(j);
+                ((v79) view).b(j);
                 return;
             default:
-                yfc yfcVar = (yfc) view;
+                agc agcVar = (agc) view;
                 e Q = LaunchActivity.Q();
                 if (Q != null) {
                     Q.getOrCreateStoryViewer().getClass();
-                    Q.getOrCreateStoryViewer().H(yfcVar.getContext(), j, lbb.a((tb9) yfcVar.getParent()));
+                    Q.getOrCreateStoryViewer().H(agcVar.getContext(), j, mbb.a((ub9) agcVar.getParent()));
                     return;
                 }
                 return;
         }
     }
 
-    public b92(u79 u79Var, ysb ysbVar) {
-        super(ysbVar, false);
-        this.T = u79Var;
+    public b92(v79 v79Var, atb atbVar) {
+        super(atbVar, false);
+        this.T = v79Var;
     }
 
     public b92(c92 c92Var) {

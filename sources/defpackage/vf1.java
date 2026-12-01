@@ -28,7 +28,7 @@ public final class vf1 extends ve2 {
                 return super.dispatchKeyEvent(keyEvent);
             default:
                 if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0) {
-                    ((ov1) eVar).L5(true);
+                    ((ov1) eVar).M5(true);
                 }
                 return super.dispatchKeyEvent(keyEvent);
         }
@@ -49,7 +49,7 @@ public final class vf1 extends ve2 {
             default:
                 boolean dispatchTouchEvent2 = super.dispatchTouchEvent(motionEvent);
                 if (motionEvent.getAction() == 0 && !dispatchTouchEvent2) {
-                    ((ov1) eVar).L5(true);
+                    ((ov1) eVar).M5(true);
                 }
                 return dispatchTouchEvent2;
         }

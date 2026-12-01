@@ -15,7 +15,7 @@ public final class uq1 extends FrameLayout {
     @Override
     public final boolean dispatchKeyEvent(KeyEvent keyEvent) {
         if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0) {
-            this.a.L5(true);
+            this.a.M5(true);
         }
         return super.dispatchKeyEvent(keyEvent);
     }

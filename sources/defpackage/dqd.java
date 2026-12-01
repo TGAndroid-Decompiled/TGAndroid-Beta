@@ -1,17 +1,14 @@
 package defpackage;
-public final class dqd implements gv7 {
-    public static final dqd a = new Object();
+public abstract class dqd {
+    public static final upd a = new Object();
+    public static final upd b;
 
     static {
-        nsb.z(nsb.p(tid.class, nsb.t(nsb.p(tid.class, nsb.t(nsb.p(tid.class, nsb.t(nsb.p(tid.class, nsb.t(nsb.p(tid.class, new mhd(1)), 2)), 3)), 4)), 5)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            hv7 hv7Var = (hv7) obj2;
-            throw null;
+        upd updVar = null;
+        try {
+            updVar = (upd) Class.forName("com.google.protobuf.ExtensionSchemaFull").getDeclaredConstructor(null).newInstance(null);
+        } catch (Exception unused) {
         }
-        throw new ClassCastException();
+        b = updVar;
     }
 }

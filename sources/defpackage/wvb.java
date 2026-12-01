@@ -1,138 +1,92 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Bitmap;
 import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.RadialGradient;
-import android.graphics.RectF;
-import android.graphics.Shader;
-import android.graphics.drawable.Animatable;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import android.widget.ImageView;
-import java.util.Arrays;
-public final class wvb extends ImageView {
-    public static final ey1 x = new ey1(Float.class, "radius", (byte) 4);
-    public final Paint a;
-    public final Matrix b;
-    public RadialGradient c;
-    public boolean d;
-    public float e;
-    public float f;
-    public float h;
-    public u69 n;
-    public ColorFilter r;
-    public final int[] s;
-    public final int[] w;
+import android.view.GestureDetector;
+import android.view.MotionEvent;
+public final class wvb extends yc2 {
+    public final GestureDetector Md;
+    public final kl Nd;
+    public final kl Od;
+    public final int Pd;
+    public final xvb Qd;
 
-    public wvb(Context context) {
-        super(context);
-        this.a = new Paint(1);
-        this.b = new Matrix();
-        this.s = new int[2];
-        this.w = new int[2];
-    }
-
-    public static void a(Bitmap bitmap, View view, u69 u69Var) {
-        Drawable drawable = u69Var.getDrawable();
-        if (drawable != null && u69Var.isAttachedToWindow() && bitmap.isMutable()) {
-            int[] iArr = new int[2];
-            RectF rectF = new RectF(drawable.getBounds());
-            u69Var.getImageMatrix().mapRect(rectF);
-            u69Var.getLocationInWindow(iArr);
-            rectF.offset(u69Var.getPaddingLeft() + iArr[0], u69Var.getPaddingTop() + iArr[1]);
-            if (view != null) {
-                view.getLocationInWindow(iArr);
-                rectF.offset(-iArr[0], -iArr[1]);
-            }
-            int max = Math.max(1, ((int) Math.floor(rectF.left)) - 1);
-            int min = Math.min(bitmap.getWidth(), ((int) Math.ceil(rectF.right)) + 1);
-            int max2 = Math.max(0, ((int) Math.floor(rectF.top)) - 1);
-            int min2 = Math.min(bitmap.getHeight(), ((int) Math.ceil(rectF.bottom)) + 1);
-            if (max < min && max2 < min2) {
-                int i = min - max;
-                int[] iArr2 = new int[i];
-                for (int i2 = max2; i2 < min2; i2++) {
-                    Arrays.fill(iArr2, bitmap.getPixel(max - 1, i2));
-                    bitmap.setPixels(iArr2, 0, i, max, i2, i, 1);
-                }
-            }
-        }
-    }
-
-    public final void b(float f, float f2, boolean z) {
-        PorterDuff.Mode mode;
-        this.e = f;
-        this.f = f2;
-        this.d = z;
-        RadialGradient radialGradient = this.c;
-        Paint paint = this.a;
-        if (radialGradient == null) {
-            RadialGradient radialGradient2 = new RadialGradient(0.0f, 0.0f, 100.0f, new int[]{-16777216, -16777216, 0}, new float[]{0.0f, 0.6f, 1.0f}, Shader.TileMode.CLAMP);
-            this.c = radialGradient2;
-            paint.setShader(radialGradient2);
-        }
-        if (z) {
-            mode = PorterDuff.Mode.DST_OUT;
-        } else {
-            mode = PorterDuff.Mode.DST_IN;
-        }
-        paint.setXfermode(new PorterDuffXfermode(mode));
+    public wvb(xvb xvbVar, Context context, int i, atb atbVar, Context context2, int i2) {
+        super(context, i, false, null, atbVar);
+        this.Qd = xvbVar;
+        this.Pd = i2;
+        this.Md = new GestureDetector(context2, new cn3(this, (byte) 2));
+        q53 q53Var = q53.g;
+        this.Nd = new kl(this, 180L, q53Var, 0);
+        this.Od = new kl(this, 180L, q53Var, 0);
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        Drawable drawable;
-        if (this.c == null) {
-            super.onDraw(canvas);
-        } else if (this.h < 1.0f && !this.d) {
-        } else {
-            int saveLayer = canvas.saveLayer(0.0f, 0.0f, getWidth(), getHeight(), null);
-            super.onDraw(canvas);
-            u69 u69Var = this.n;
-            if (u69Var != null) {
-                drawable = u69Var.getDrawable();
-            } else {
-                drawable = null;
-            }
-            if (drawable != null && this.n.isAttachedToWindow()) {
-                u69 u69Var2 = this.n;
-                int[] iArr = this.s;
-                u69Var2.getLocationInWindow(iArr);
-                int[] iArr2 = this.w;
-                getLocationInWindow(iArr2);
-                ColorFilter colorFilter = drawable.getColorFilter();
-                canvas.save();
-                canvas.translate(this.n.getPaddingLeft() + (iArr[0] - iArr2[0]), this.n.getPaddingTop() + (iArr[1] - iArr2[1]));
-                canvas.concat(this.n.getImageMatrix());
-                drawable.setColorFilter(this.r);
-                drawable.draw(canvas);
-                drawable.setColorFilter(colorFilter);
-                canvas.restore();
-                if ((drawable instanceof Animatable) && ((Animatable) drawable).isRunning()) {
-                    invalidate();
+    public final void dispatchDraw(Canvas canvas) {
+        int i;
+        int v0;
+        int v02;
+        vf7 vf7Var;
+        z77 messageObject = getMessageObject();
+        kl klVar = this.Od;
+        kl klVar2 = this.Nd;
+        bc0 bc0Var = this.B7;
+        if (messageObject != null && getMessageObject().e1 >= 0) {
+            int i2 = getMessageObject().e1;
+            if (i2 >= 14) {
+                wf7 wf7Var = fg7.s1(dgc.t0).F3;
+                if (wf7Var != null) {
+                    vf7Var = wf7Var.d(i2);
+                } else {
+                    vf7Var = null;
                 }
+                if (vf7Var != null) {
+                    int f = vf7Var.f();
+                    v0 = etb.v0(etb.p8[bc0.e(f)], this.dc);
+                    v02 = etb.v0(etb.q8[bc0.e(f)], this.dc);
+                } else {
+                    long j = i2;
+                    v0 = etb.v0(etb.p8[bc0.d(j)], this.dc);
+                    v02 = etb.v0(etb.q8[bc0.d(j)], this.dc);
+                }
+            } else {
+                long j2 = i2;
+                v0 = etb.v0(etb.p8[bc0.d(j2)], this.dc);
+                v02 = etb.v0(etb.q8[bc0.d(j2)], this.dc);
             }
-            float f = this.h;
-            if (f >= 1.0f) {
-                float f2 = f / 100.0f;
-                Matrix matrix = this.b;
-                matrix.setScale(f2, f2);
-                matrix.postTranslate(this.e, this.f);
-                this.c.setLocalMatrix(matrix);
-                canvas.drawRect(0.0f, 0.0f, getWidth(), getHeight(), this.a);
+            bc0Var.h(klVar2.a(v0, false), klVar.a(v02, false));
+        } else {
+            klVar2.a(bc0Var.b(), false);
+            boolean z = bc0Var.g;
+            int i3 = bc0Var.e;
+            if (z) {
+                ctb i4 = etb.I.i(false);
+                dtb dtbVar = etb.I;
+                if (i4 != null) {
+                    i = i4.c;
+                } else {
+                    i = 0;
+                }
+                i3 = etb.B(dtbVar, i, i3);
             }
-            canvas.restoreToCount(saveLayer);
+            klVar.a(i3, false);
         }
+        if (getAvatarImage() != null && getAvatarImage().O0 != 0.0f) {
+            getAvatarImage().i0(getAvatarImage().L0, (getMeasuredHeight() - getAvatarImage().O0) - gl.M(4.0f), getAvatarImage().N0, getAvatarImage().O0);
+            getAvatarImage().q0((int) (getAvatarImage().O0 / 2.0f));
+            getAvatarImage().h(canvas, null);
+        } else if (this.Pd == 2) {
+            invalidate();
+        }
+        super.dispatchDraw(canvas);
     }
 
-    public void setRadius(float f) {
-        this.h = f;
-        invalidate();
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        if (this.Qd.a()) {
+            return super.onTouchEvent(motionEvent);
+        }
+        this.Md.onTouchEvent(motionEvent);
+        return true;
     }
 }

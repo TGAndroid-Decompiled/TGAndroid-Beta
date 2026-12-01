@@ -25,7 +25,7 @@ public final class w33 implements Runnable {
                     l33Var.a(new w23(new i1((byte) 4), jSONException.getMessage()));
                     return;
                 } else {
-                    vu5.e("callback");
+                    uu5.e("callback");
                     throw null;
                 }
             default:
@@ -40,7 +40,7 @@ public final class w33 implements Runnable {
                     l33Var2.a(w23Var);
                     return;
                 }
-                vu5.e("callback");
+                uu5.e("callback");
                 throw null;
         }
     }

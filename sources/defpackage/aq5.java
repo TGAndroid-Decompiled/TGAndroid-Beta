@@ -1,36 +1,35 @@
 package defpackage;
 public final class aq5 implements Runnable {
     public final byte a;
-    public final dq5 b;
+    public final cq5 b;
+    public final Boolean c;
 
-    public aq5(dq5 dq5Var, byte b) {
+    public aq5(cq5 cq5Var, Boolean bool, byte b) {
         this.a = b;
-        this.b = dq5Var;
+        this.b = cq5Var;
+        this.c = bool;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        dq5 dq5Var = this.b;
+        Boolean bool = this.c;
+        cq5 cq5Var = this.b;
         switch (b) {
             case 0:
-                iq5 iq5Var = dq5Var.h;
-                ThreadLocal threadLocal = iq5.I;
-                iq5Var.Q(true);
-                return;
-            case 1:
-                dq5Var.h.u.remove(dq5Var.a.e);
-                gl.d3(new aq5(dq5Var, (byte) 3));
-                return;
-            case 2:
-                iq5 iq5Var2 = dq5Var.h;
-                ThreadLocal threadLocal2 = iq5.I;
-                iq5Var2.Q(true);
+                cq5Var.h.u.remove(cq5Var.a.e);
+                gl.d3(new aq5(cq5Var, bool, (byte) 1));
                 return;
             default:
-                wp5 wp5Var = dq5Var.a;
-                nr7.f(wp5Var.o).k(144, wp5Var.e, 1);
-                return;
+                boolean booleanValue = bool.booleanValue();
+                vp5 vp5Var = cq5Var.a;
+                if (booleanValue) {
+                    or7.f(vp5Var.o).k(143, vp5Var.e, vp5Var.p);
+                    return;
+                } else {
+                    or7.f(vp5Var.o).k(144, vp5Var.e, 2);
+                    return;
+                }
         }
     }
 }

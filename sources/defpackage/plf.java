@@ -1,39 +1,94 @@
 package defpackage;
-public final class plf extends cpf {
-    private static final gpf zzb = new Object();
-    private static final plf zzd;
-    private int zze;
-    private int zzf;
-    private int zzg;
-    private int zzi;
-    private long zzk;
-    private fpf zzh = dpf.d;
-    private kpf zzj = yqf.d;
 
-    static {
-        plf plfVar = new plf();
-        zzd = plfVar;
-        cpf.e(plf.class, plfVar);
+import android.content.BroadcastReceiver;
+import android.content.Context;
+import android.content.IntentFilter;
+import android.os.Build;
+import android.os.Bundle;
+public final class plf extends BroadcastReceiver {
+    public boolean a;
+    public final boolean b;
+    public final qi0 c;
+
+    public plf(qi0 qi0Var, boolean z) {
+        this.c = qi0Var;
+        this.b = z;
+    }
+
+    public final synchronized void a(Context context, IntentFilter intentFilter) {
+        int i;
+        if (!this.a) {
+            if (Build.VERSION.SDK_INT >= 33) {
+                if (true != this.b) {
+                    i = 4;
+                } else {
+                    i = 2;
+                }
+                context.registerReceiver(this, intentFilter, i);
+            } else {
+                context.registerReceiver(this, intentFilter);
+            }
+            this.a = true;
+        }
+    }
+
+    public final synchronized void b(Context context, IntentFilter intentFilter) {
+        plf plfVar;
+        int i;
+        try {
+            try {
+                if (this.a) {
+                    return;
+                }
+                if (Build.VERSION.SDK_INT >= 33) {
+                    if (true != this.b) {
+                        i = 4;
+                    } else {
+                        i = 2;
+                    }
+                    plfVar = this;
+                    context.registerReceiver(plfVar, intentFilter, "com.google.android.finsky.permission.PLAY_BILLING_LIBRARY_BROADCAST", null, i);
+                } else {
+                    plfVar = this;
+                    context.registerReceiver(plfVar, intentFilter, "com.google.android.finsky.permission.PLAY_BILLING_LIBRARY_BROADCAST", null);
+                }
+                plfVar.a = true;
+            } catch (Throwable th) {
+                th = th;
+                throw th;
+            }
+        } catch (Throwable th2) {
+            th = th2;
+            throw th;
+        }
+    }
+
+    public final void c(Bundle bundle, ri0 ri0Var, int i, nue nueVar, long j, boolean z) {
+        x7e b;
+        try {
+            byte[] byteArray = bundle.getByteArray("FAILURE_LOGGING_PAYLOAD");
+            qi0 qi0Var = this.c;
+            if (byteArray != null) {
+                qob qobVar = (qob) qi0Var.d;
+                byte[] byteArray2 = bundle.getByteArray("FAILURE_LOGGING_PAYLOAD");
+                int i2 = x7e.a;
+                synchronized (x7e.class) {
+                    int i3 = x7e.a;
+                    ske skeVar = ske.c;
+                    b = aae.b();
+                    int i4 = x7e.a;
+                }
+                qobVar.w(ore.n(byteArray2, b), j, z);
+                return;
+            }
+            ((qob) qi0Var.d).w(jtd.b(23, i, ri0Var, null, nueVar), j, z);
+        } catch (Throwable unused) {
+            hrd.h("BillingBroadcastManager", "Failed parsing Api failure.");
+        }
     }
 
     @Override
-    public final Object h(int i, cpf cpfVar) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 != 5) {
-                            return null;
-                        }
-                        return zzd;
-                    }
-                    return new bpf(zzd);
-                }
-                return new plf();
-            }
-            return new zqf(zzd, "\u0001\u0006\u0000\u0001\u0001\u0007\u0006\u0000\u0002\u0000\u0001᠌\u0000\u0002᠌\u0001\u0003ࠞ\u0005᠌\u0002\u0006\u001b\u0007ဂ\u0003", new Object[]{"zze", "zzf", mge.x, "zzg", tk2.r, "zzh", dk7.y, "zzi", dk7.n, "zzj", elf.class, "zzk"});
-        }
-        return (byte) 1;
+    public final void onReceive(android.content.Context r19, android.content.Intent r20) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.plf.onReceive(android.content.Context, android.content.Intent):void");
     }
 }

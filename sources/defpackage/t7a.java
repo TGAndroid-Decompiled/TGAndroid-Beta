@@ -1,38 +1,41 @@
 package defpackage;
 
-import android.view.KeyEvent;
+import android.content.Context;
 import android.view.View;
-import java.util.ArrayList;
-import java.util.HashSet;
-public final class t7a implements View.OnKeyListener {
-    public boolean a;
-    public final HashSet b;
-    public final Runnable c;
-    public final w7a d;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+public final class t7a extends FrameLayout {
+    public final atb a;
+    public final TextView b;
 
-    public t7a(w7a w7aVar, HashSet hashSet, Runnable runnable) {
-        this.d = w7aVar;
-        this.b = hashSet;
-        this.c = runnable;
+    public t7a(Context context, atb atbVar) {
+        super(context);
+        int i;
+        this.a = atbVar;
+        cub.h(etb.e7, atbVar, this);
+        TextView textView = new TextView(getContext());
+        this.b = textView;
+        et2.s(textView, 1, 14.0f);
+        cub.X(textView, etb.f7, atbVar);
+        if (ue6.a0) {
+            i = 5;
+        } else {
+            i = 3;
+        }
+        textView.setGravity(i | 16);
+        addView(textView, vxe.d(-1, -1.0f, (ue6.a0 ? 5 : 3) | 48, 16.0f, 0.0f, 16.0f, 0.0f));
     }
 
     @Override
-    public final boolean onKey(View view, int i, KeyEvent keyEvent) {
-        w7a w7aVar = this.d;
-        ArrayList arrayList = w7aVar.e;
-        if (i == 67) {
-            boolean z = true;
-            if (keyEvent.getAction() == 0) {
-                if (w7aVar.b.length() != 0) {
-                    z = false;
-                }
-                this.a = z;
-                return false;
-            } else if (keyEvent.getAction() == 1 && this.a && !arrayList.isEmpty()) {
-                w7aVar.a((ag5) m00.g(1, arrayList), this.b, this.c);
-                return true;
-            }
-        }
-        return false;
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(gl.M(32.0f), 1073741824));
+    }
+
+    public void setLetter(CharSequence charSequence) {
+        this.b.setText(charSequence);
+    }
+
+    public void setTextColor(int i) {
+        cub.X(this.b, i, this.a);
     }
 }

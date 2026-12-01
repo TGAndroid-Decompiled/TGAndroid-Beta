@@ -1,25 +1,60 @@
 package defpackage;
-public final class k6c {
-    public static final k6c a;
-    public static final k6c b;
-    public static final k6c c;
-    public static final k6c[] d;
+
+import android.content.Context;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
+public final class k6c extends gdc {
+    public static final int b = 0;
 
     static {
-        ?? r0 = new Enum("TOP", 0);
-        a = r0;
-        ?? r1 = new Enum("LEFT", 1);
-        b = r1;
-        ?? r3 = new Enum("BOTTOM", 2);
-        c = r3;
-        d = new k6c[]{r0, r1, r3};
+        gdc.h(new gdc());
     }
 
-    public static k6c valueOf(String str) {
-        return (k6c) Enum.valueOf(k6c.class, str);
+    @Override
+    public final void b(View view, hdc hdcVar, boolean z, qec qecVar, vec vecVar) {
+        boolean z2;
+        int i;
+        l6c l6cVar = (l6c) view;
+        boolean z3 = false;
+        if (hdcVar.s) {
+            l6cVar.f();
+        } else {
+            Object obj = hdcVar.H;
+            if (obj == null) {
+                if (hdcVar.d == -2) {
+                    l6cVar.c();
+                } else {
+                    if ((hdcVar.z & 1) != 0) {
+                        z2 = true;
+                    } else {
+                        z2 = false;
+                    }
+                    l6cVar.d(z2, hdcVar.r, hdcVar.e);
+                }
+            } else if (obj instanceof TLRPC.TL_forumTopic) {
+                boolean z4 = hdcVar.J;
+                long j = hdcVar.y;
+                if (!z4) {
+                    l6cVar.g(j, (TLRPC.TL_forumTopic) obj, hdcVar.e);
+                } else {
+                    l6cVar.b(j, (TLRPC.TL_forumTopic) obj, hdcVar.e);
+                }
+            }
+        }
+        if (bzd.a(hdcVar.z, 8)) {
+            i = gl.M(10.0f);
+        } else {
+            i = 0;
+        }
+        l6cVar.M = i;
+        if (vecVar != null && vecVar.k3 && l6cVar.s) {
+            z3 = true;
+        }
+        l6cVar.setReorder(z3);
     }
 
-    public static k6c[] values() {
-        return (k6c[]) d.clone();
+    @Override
+    public final View d(Context context, ub9 ub9Var, int i, atb atbVar) {
+        return new l6c(i, atbVar, context);
     }
 }

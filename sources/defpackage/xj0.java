@@ -2,9 +2,9 @@ package defpackage;
 
 import android.os.Looper;
 import java.util.concurrent.Executor;
-public class xj0 extends qmc {
+public class xj0 extends umc {
     public Executor b;
-    public vyd c;
+    public wyd c;
     public tj0 d;
     public sj0 e;
     public f50 f;
@@ -39,7 +39,7 @@ public class xj0 extends qmc {
     public final int c() {
         tj0 tj0Var = this.d;
         if (tj0Var != null) {
-            return dyd.a(tj0Var, this.e);
+            return eyd.a(tj0Var, this.e);
         }
         return 0;
     }

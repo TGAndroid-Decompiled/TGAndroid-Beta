@@ -20,10 +20,10 @@ public final class km1 implements Runnable {
         ov1 ov1Var = this.b;
         switch (b) {
             case 0:
-                ov1Var.T9(j2, j);
+                ov1Var.U9(j2, j);
                 return;
             default:
-                ov1Var.r9(j2, j);
+                ov1Var.s9(j2, j);
                 return;
         }
     }

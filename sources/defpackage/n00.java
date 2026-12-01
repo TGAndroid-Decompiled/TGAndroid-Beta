@@ -5,18 +5,18 @@ import android.media.AudioManager;
 import android.os.Handler;
 import android.os.Looper;
 public final class n00 {
-    public final okb a;
+    public final pkb a;
     public final Handler b;
-    public j84 c;
+    public i84 c;
     public a00 d;
     public byte f;
     public q00 h;
     public float g = 1.0f;
     public byte e = 0;
 
-    public n00(Context context, Looper looper, j84 j84Var) {
-        this.a = j5f.a(new l00(context, (byte) 0));
-        this.c = j84Var;
+    public n00(Context context, Looper looper, i84 i84Var) {
+        this.a = k5f.a(new l00(context, (byte) 0));
+        this.c = i84Var;
         this.b = new Handler(looper);
     }
 
@@ -38,9 +38,9 @@ public final class n00 {
             }
             if (this.g != f) {
                 this.g = f;
-                j84 j84Var = this.c;
-                if (j84Var != null) {
-                    j84Var.h.h(34);
+                i84 i84Var = this.c;
+                if (i84Var != null) {
+                    i84Var.h.h(34);
                 }
             }
         }

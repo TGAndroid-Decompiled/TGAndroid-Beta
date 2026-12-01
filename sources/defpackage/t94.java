@@ -1,84 +1,62 @@
 package defpackage;
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-import android.text.SpannableStringBuilder;
-import android.view.ActionMode;
-import android.view.Menu;
-public final class t94 extends gv3 {
-    public final kl f2;
-    public int g2;
-    public final gn h2;
-    public final int i2;
-    public final ysb j2;
+import android.view.KeyEvent;
+import android.view.View;
+import android.widget.TextView;
+import org.telegram.tgnet.TLRPC;
+public final class t94 implements TextView.OnEditorActionListener {
+    public final s94 a;
+    public final int b;
+    public final z77 c;
+    public final boolean d;
+    public final hd[] e;
+    public final View f;
+    public final w94 g;
 
-    public t94(Activity activity, ysb ysbVar, int i, ysb ysbVar2) {
-        super(activity, ysbVar);
-        this.i2 = i;
-        this.j2 = ysbVar2;
-        this.f2 = new kl(this);
-        gn gnVar = new gn(false, true, true);
-        this.h2 = gnVar;
-        gnVar.n(0.2f, 160L, q53.h);
-        gnVar.w(gl.M(15.33f));
-        gnVar.setCallback(this);
-        gnVar.b = 5;
+    public t94(w94 w94Var, s94 s94Var, int i, z77 z77Var, boolean z, hd[] hdVarArr, View view) {
+        this.g = w94Var;
+        this.a = s94Var;
+        this.b = i;
+        this.c = z77Var;
+        this.d = z;
+        this.e = hdVarArr;
+        this.f = view;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        int i;
-        super.dispatchDraw(canvas);
-        if (this.g2 < 0) {
-            i = ctb.p7;
-        } else {
-            i = ctb.P5;
-        }
-        int a = this.f2.a(ctb.v0(i, this.j2), false);
-        gn gnVar = this.h2;
-        gnVar.u(a);
-        gnVar.setBounds(getScrollX(), 0, getWidth() + getScrollX(), getHeight());
-        gnVar.draw(canvas);
-    }
-
-    @Override
-    public final void o(ActionMode actionMode, Menu menu) {
-        if (menu.findItem(2131296493) != null) {
-            return;
-        }
-        menu.removeItem(16908341);
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(ve6.M0(2131753656, null));
-        spannableStringBuilder.setSpan(new cdc(gl.o()), 0, spannableStringBuilder.length(), 33);
-        menu.add(2131296498, 2131296493, 6, spannableStringBuilder);
-        SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder(ve6.M0(2131748833, null));
-        spannableStringBuilder2.setSpan(new cdc(gl.o1("fonts/rmediumitalic.ttf")), 0, spannableStringBuilder2.length(), 33);
-        menu.add(2131296498, 2131296499, 7, spannableStringBuilder2);
-        menu.add(2131296498, 2131296500, 8, ve6.M0(2131751701, null));
-        menu.add(2131296498, 2131296505, 9, ve6.M0(2131746056, null));
-    }
-
-    @Override
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        String valueOf;
-        super.onTextChanged(charSequence, i, i2, i3);
-        gn gnVar = this.h2;
-        if (gnVar != null) {
-            this.g2 = this.i2 - charSequence.length();
-            gnVar.a();
-            if (this.g2 > 4) {
-                valueOf = "";
-            } else {
-                valueOf = String.valueOf(this.g2);
-            }
-            gnVar.t(valueOf, true, true);
-        }
-    }
-
-    @Override
-    public final boolean verifyDrawable(Drawable drawable) {
-        if (drawable != this.h2 && !super.verifyDrawable(drawable)) {
+    public final boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
+        String charSequence;
+        if (i != 6) {
             return false;
+        }
+        s94 s94Var = this.a;
+        if (s94Var.getText().toString().length() > this.b) {
+            gl.A3(s94Var);
+            return true;
+        }
+        TLRPC.TL_textWithEntities tL_textWithEntities = new TLRPC.TL_textWithEntities();
+        CharSequence[] charSequenceArr = {s94Var.getText()};
+        w94 w94Var = this.g;
+        tL_textWithEntities.entities = nv6.d0(w94Var.a).Y(charSequenceArr, true, true);
+        CharSequence charSequence2 = charSequenceArr[0];
+        if (charSequence2 == null) {
+            charSequence = "";
+        } else {
+            charSequence = charSequence2.toString();
+        }
+        tL_textWithEntities.text = charSequence;
+        w94Var.a(this.c, tL_textWithEntities, this.d);
+        hd[] hdVarArr = this.e;
+        hd hdVar = hdVarArr[0];
+        if (hdVar != null) {
+            hdVar.dismiss();
+        }
+        if (hdVarArr[0] == w94.i) {
+            w94.i = null;
+        }
+        View view = this.f;
+        if (view != null) {
+            view.requestFocus();
         }
         return true;
     }

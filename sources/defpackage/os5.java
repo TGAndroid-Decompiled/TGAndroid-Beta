@@ -1,23 +1,23 @@
 package defpackage;
 
-import android.graphics.Paint;
-import android.graphics.RectF;
-public final class os5 {
-    public long a;
-    public float b;
-    public float c;
-    public boolean d;
-    public float e;
-    public final RectF f = new RectF();
-    public int g;
-    public final Paint h;
-    public final int i;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class os5 extends c4 {
+    public static final Parcelable.Creator<os5> CREATOR = new a9e((byte) 0);
 
-    public os5(int i) {
-        this.i = i;
-        Paint paint = new Paint(1);
-        this.h = paint;
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeCap(Paint.Cap.ROUND);
+    public final boolean equals(Object obj) {
+        if (this == obj || (obj instanceof os5)) {
+            return true;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return 0;
+    }
+
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        y3f.s(parcel, y3f.r(parcel, 20293));
     }
 }

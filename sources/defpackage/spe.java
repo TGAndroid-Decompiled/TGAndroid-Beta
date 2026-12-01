@@ -1,20 +1,12 @@
 package defpackage;
+public final class spe {
+    public final Long a;
+    public final kre b;
+    public final Boolean c;
 
-import android.os.Build;
-import android.widget.EdgeEffect;
-public abstract class spe {
-    public static float a(EdgeEffect edgeEffect) {
-        if (Build.VERSION.SDK_INT >= 31) {
-            return ou3.b(edgeEffect);
-        }
-        return 0.0f;
-    }
-
-    public static float b(EdgeEffect edgeEffect, float f, float f2) {
-        if (Build.VERSION.SDK_INT >= 31) {
-            return ou3.c(edgeEffect, f, f2);
-        }
-        nu3.a(edgeEffect, f, f2);
-        return f;
+    public spe(nxd nxdVar) {
+        this.a = (Long) nxdVar.b;
+        this.b = (kre) nxdVar.c;
+        this.c = (Boolean) nxdVar.d;
     }
 }

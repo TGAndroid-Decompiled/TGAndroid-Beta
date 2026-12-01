@@ -1,16 +1,17 @@
 package defpackage;
-public final class iae extends gcf {
-    public final byte a;
+public final class iae implements hv7 {
+    public static final iae a = new Object();
+
+    static {
+        psb.z(psb.q(rsd.class, psb.u(psb.q(rsd.class, psb.u(psb.q(rsd.class, new lqd(1)), 2)), 3)));
+    }
 
     @Override
-    public final void a(Exception exc) {
-        switch (this.a) {
-            case 0:
-                exc.printStackTrace();
-                return;
-            default:
-                exc.printStackTrace();
-                return;
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            iv7 iv7Var = (iv7) obj2;
+            throw null;
         }
+        throw new ClassCastException();
     }
 }

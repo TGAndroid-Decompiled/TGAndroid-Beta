@@ -12,14 +12,14 @@ import org.telegram.messenger.voip.CallAudioDevice;
 import org.webrtc.CallSessionFileRotatingLogSink;
 import org.webrtc.NativeLifecycleLock;
 import org.webrtc.audio.JavaAudioDeviceModule;
-public final class cn0 implements ku7, ed, rhc, yqa, zqa, xz0, xra, JavaAudioDeviceModule.SamplesReadyCallback, NativeLifecycleLock.NativeDisposer, xe9, upa, ync, gb9, yl0, gj, oq5 {
+public final class cn0 implements lu7, ed, uhc, zqa, ara, xz0, yra, JavaAudioDeviceModule.SamplesReadyCallback, NativeLifecycleLock.NativeDisposer, ye9, vpa, coc, hb9, yl0, gj, nq5 {
     public final byte a;
 
-    public static RenderNode h(Object obj) {
+    public static RenderNode g(Object obj) {
         return (RenderNode) obj;
     }
 
-    public static void k(String str) {
+    public static void j(String str) {
         throw new ParseException(str);
     }
 
@@ -29,23 +29,18 @@ public final class cn0 implements ku7, ed, rhc, yqa, zqa, xz0, xra, JavaAudioDev
     }
 
     @Override
-    public final void b(Object obj, float f) {
-        ix0 ix0Var = (ix0) obj;
-        ix0Var.c = f;
-        ix0Var.f.invalidate();
-        ix0Var.Y.setAlpha(f);
-        ix0Var.J();
-        ix0Var.H();
+    public final float b(RecyclerView recyclerView) {
+        return xpa.j(recyclerView);
     }
 
     @Override
     public final void b0(ImageReceiver imageReceiver, boolean z, boolean z2, boolean z3) {
         Drawable t = imageReceiver.t();
-        if (t instanceof r69) {
-            r69 r69Var = (r69) t;
-            r69Var.K(0);
-            r69Var.stop();
-            r69Var.O(false, 0.0f);
+        if (t instanceof t69) {
+            t69 t69Var = (t69) t;
+            t69Var.K(0);
+            t69Var.stop();
+            t69Var.O(false, 0.0f);
         }
     }
 
@@ -60,8 +55,13 @@ public final class cn0 implements ku7, ed, rhc, yqa, zqa, xz0, xra, JavaAudioDev
     }
 
     @Override
-    public final float d(RecyclerView recyclerView) {
-        return wpa.j(recyclerView);
+    public final void d(Object obj, float f) {
+        ix0 ix0Var = (ix0) obj;
+        ix0Var.c = f;
+        ix0Var.f.invalidate();
+        ix0Var.Y.setAlpha(f);
+        ix0Var.J();
+        ix0Var.H();
     }
 
     @Override
@@ -70,14 +70,9 @@ public final class cn0 implements ku7, ed, rhc, yqa, zqa, xz0, xra, JavaAudioDev
     }
 
     @Override
-    public final Boolean e(fdc fdcVar, View view, Integer num, Float f, Float f2) {
+    public final Boolean e(hdc hdcVar, View view, Integer num, Float f, Float f2) {
         byte b = this.a;
         return Boolean.FALSE;
-    }
-
-    @Override
-    public final RecyclerView f(View view) {
-        return ((qj1) view).a;
     }
 
     @Override
@@ -86,20 +81,25 @@ public final class cn0 implements ku7, ed, rhc, yqa, zqa, xz0, xra, JavaAudioDev
     }
 
     @Override
-    public final void j(int i) {
+    public final RecyclerView i(View view) {
+        return ((qj1) view).a;
+    }
+
+    @Override
+    public final void l(int i) {
         if (i == 0) {
-            vja.z(3);
+            wja.z(3);
         } else if (i == 1) {
-            vja.z(0);
+            wja.z(0);
         } else if (i == 2) {
-            vja.z(1);
+            wja.z(1);
         } else if (i == 3) {
-            vja.z(2);
+            wja.z(2);
         }
     }
 
     @Override
-    public final int l(ysb ysbVar, boolean z) {
+    public final int m(atb atbVar, boolean z) {
         return Integer.MIN_VALUE;
     }
 
@@ -110,7 +110,7 @@ public final class cn0 implements ku7, ed, rhc, yqa, zqa, xz0, xra, JavaAudioDev
 
     @Override
     public final void p(RecyclerView recyclerView) {
-        mm9.d(recyclerView);
+        nm9.d(recyclerView);
     }
 
     @Override
@@ -158,15 +158,15 @@ public final class cn0 implements ku7, ed, rhc, yqa, zqa, xz0, xra, JavaAudioDev
     }
 
     @Override
-    public final void L(ImageReceiver imageReceiver) {
-    }
-
-    @Override
     public final void cancel() {
     }
 
     @Override
-    public final void m() {
+    public final void n() {
+    }
+
+    @Override
+    public final void L(ImageReceiver imageReceiver) {
     }
 
     @Override

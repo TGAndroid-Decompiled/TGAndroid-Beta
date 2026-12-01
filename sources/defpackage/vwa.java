@@ -1,34 +1,34 @@
 package defpackage;
-
-import org.telegram.tgnet.tl.TL_stars;
 public final class vwa implements Runnable {
     public final byte a;
-    public final a2b b;
-    public final TL_stars.TL_starGiftUnique c;
+    public final xza b;
+    public final vy4 c;
 
-    public vwa(a2b a2bVar, TL_stars.TL_starGiftUnique tL_starGiftUnique, byte b) {
+    public vwa(xza xzaVar, vy4 vy4Var, byte b) {
         this.a = b;
-        this.b = a2bVar;
-        this.c = tL_starGiftUnique;
+        this.b = xzaVar;
+        this.c = vy4Var;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        TL_stars.TL_starGiftUnique tL_starGiftUnique = this.c;
-        a2b a2bVar = this.b;
+        vy4 vy4Var = this.c;
+        xza xzaVar = this.b;
         switch (b) {
             case 0:
-                if (a2bVar instanceof zh9) {
-                    ((zh9) a2bVar).q(tL_starGiftUnique);
-                    return;
+                if (vy4Var != null) {
+                    vy4Var.dismiss();
+                    xzaVar.M0 = true;
                 }
+                xzaVar.dismiss();
                 return;
             default:
-                if (a2bVar instanceof zh9) {
-                    ((zh9) a2bVar).q(tL_starGiftUnique);
-                    return;
+                if (vy4Var != null) {
+                    vy4Var.dismiss();
+                    xzaVar.M0 = true;
                 }
+                xzaVar.dismiss();
                 return;
         }
     }

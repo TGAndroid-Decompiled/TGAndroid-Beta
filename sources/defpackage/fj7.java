@@ -71,7 +71,7 @@ public final class fj7 {
                     Log.e("FirebaseMessaging", "Google Play services missing or without correct permission.");
                     b = 0;
                 } else {
-                    if (!p1f.a()) {
+                    if (!q1f.a()) {
                         Intent intent = new Intent("com.google.android.c2dm.intent.REGISTER");
                         intent.setPackage("com.google.android.gms");
                         List<ResolveInfo> queryIntentServices = packageManager.queryIntentServices(intent, 0);
@@ -88,7 +88,7 @@ public final class fj7 {
                         b = 2;
                     } else {
                         Log.w("FirebaseMessaging", "Failed to resolve IID implementation package, falling back");
-                        if (p1f.a()) {
+                        if (q1f.a()) {
                             this.a = (byte) 2;
                             b = 2;
                         } else {

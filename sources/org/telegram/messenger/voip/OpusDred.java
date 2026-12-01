@@ -47,8 +47,8 @@ public final class OpusDred {
     }
 
     public static void download(int i) {
-        if (!bgc.h(i).o()) {
-            failed(of4.o(i, "account ", " is not logged in"));
+        if (!dgc.h(i).o()) {
+            failed(nf4.o(i, "account ", " is not logged in"));
             return;
         }
         TLRPC.TL_messages_getVoipModels tL_messages_getVoipModels = new TLRPC.TL_messages_getVoipModels();
@@ -77,7 +77,7 @@ public final class OpusDred {
     }
 
     private static void failed(String str) {
-        ae4.d("OpusDred: no weights: " + str);
+        zd4.d("OpusDred: no weights: " + str);
         lastFailureTime = SystemClock.elapsedRealtime();
         downloadEnded();
     }
@@ -114,7 +114,7 @@ public final class OpusDred {
     }
 
     private static boolean isLowEndDevice() {
-        if (vja.o() == 0) {
+        if (wja.o() == 0) {
             return true;
         }
         return false;
@@ -144,7 +144,7 @@ public final class OpusDred {
                     }
                 }
             } catch (Exception e) {
-                ae4.g(e, true);
+                zd4.g(e, true);
             }
         }
         return false;
@@ -155,20 +155,20 @@ public final class OpusDred {
     }
 
     public static void lambda$download$8(int i, TLObject tLObject, TLRPC.TL_error tL_error) {
-        gl.d3(new k95(tLObject, tL_error, i, (byte) 19));
+        gl.d3(new j95(tLObject, tL_error, i, (byte) 20));
     }
 
     public static void lambda$loadDocument$10(File file) {
         gl.d3(new xj4((byte) 3, save(file)));
     }
 
-    public static void lambda$loadDocument$11(String str, nr7 nr7Var, jr7[] jr7VarArr, int i, TLRPC.Document document, int i2, int i3, Object[] objArr) {
+    public static void lambda$loadDocument$11(String str, or7 or7Var, kr7[] kr7VarArr, int i, TLRPC.Document document, int i2, int i3, Object[] objArr) {
         File L;
         if (objArr.length >= 1 && str.equals(objArr[0])) {
-            nr7Var.n(jr7VarArr[0], nr7.Y1);
-            jr7 jr7Var = jr7VarArr[0];
-            int i4 = nr7.Z1;
-            nr7Var.n(jr7Var, i4);
+            or7Var.n(kr7VarArr[0], or7.Y1);
+            kr7 kr7Var = kr7VarArr[0];
+            int i4 = or7.Z1;
+            or7Var.n(kr7Var, i4);
             if (i2 == i4) {
                 failed("download failed");
                 return;
@@ -177,24 +177,24 @@ public final class OpusDred {
                 Object obj = objArr[1];
                 if (obj instanceof File) {
                     L = (File) obj;
-                    Utilities.e.c(new qo3(L, (byte) 3));
+                    Utilities.e.c(new po3(L, (byte) 3));
                 }
             }
-            vd4.H(i);
-            L = vd4.L(document, null, true, true);
-            Utilities.e.c(new qo3(L, (byte) 3));
+            ud4.H(i);
+            L = ud4.L(document, null, true, true);
+            Utilities.e.c(new po3(L, (byte) 3));
         }
     }
 
-    public static void lambda$loadDocument$12(nr7 nr7Var, jr7[] jr7VarArr) {
-        nr7Var.n(jr7VarArr[0], nr7.Y1);
-        nr7Var.n(jr7VarArr[0], nr7.Z1);
+    public static void lambda$loadDocument$12(or7 or7Var, kr7[] kr7VarArr) {
+        or7Var.n(kr7VarArr[0], or7.Y1);
+        or7Var.n(kr7VarArr[0], or7.Z1);
     }
 
     public static void lambda$loadDocument$9(boolean z) {
         if (z) {
             verifiedPath = weightsFile().getAbsolutePath();
-            ae4.b("OpusDred: weights saved");
+            zd4.b("OpusDred: weights saved");
             downloadEnded();
             return;
         }
@@ -213,7 +213,7 @@ public final class OpusDred {
             File weightsFile = weightsFile();
             if (isSavedBlob(weightsFile) || (weightsFile.exists() && isTheBlob(weightsFile) && markSaved(weightsFile))) {
                 verifiedPath = weightsFile.getAbsolutePath();
-                gl.d3(new xj6((byte) 10));
+                gl.d3(new wj6((byte) 10));
                 return;
             }
         }
@@ -247,14 +247,14 @@ public final class OpusDred {
             return;
         }
         waitedInVain = true;
-        ae4.b("OpusDred: no weights after 2000 ms, the call starts without DRED");
+        zd4.b("OpusDred: no weights after 2000 ms, the call starts without DRED");
         runnableArr[0].run();
     }
 
     public static void lambda$whenReadyForGroupCall$2(Runnable runnable) {
         if (verifiedPath == null && downloading) {
             boolean[] zArr = new boolean[1];
-            Runnable[] runnableArr = {new s17(zArr, runnableArr, r4, runnable, (byte) 15)};
+            Runnable[] runnableArr = {new r17(zArr, runnableArr, r4, runnable, (byte) 15)};
             Runnable[] runnableArr2 = {new hb7(zArr, runnableArr, (byte) 1)};
             waiters.add(runnableArr[0]);
             gl.e3(runnableArr2[0], 2000L);
@@ -264,19 +264,19 @@ public final class OpusDred {
     }
 
     private static void loadDocument(final int i, final TLRPC.Document document) {
-        final String s = vd4.s(null, document);
-        final nr7 f = nr7.f(i);
-        jr7 jr7Var = new jr7() {
+        final String s = ud4.s(null, document);
+        final or7 f = or7.f(i);
+        kr7 kr7Var = new kr7() {
             @Override
             public final void didReceivedNotification(int i2, int i3, Object[] objArr) {
                 OpusDred.lambda$loadDocument$11(s, f, r3, i, document, i2, i3, objArr);
             }
         };
-        final jr7[] jr7VarArr = {jr7Var};
-        f.a(jr7Var, nr7.Y1);
-        f.a(jr7VarArr[0], nr7.Z1);
-        downloadCleanup = new hx7(f, jr7VarArr);
-        vd4.H(i).Z(document, null, 3, 1);
+        final kr7[] kr7VarArr = {kr7Var};
+        f.a(kr7Var, or7.Y1);
+        f.a(kr7VarArr[0], or7.Z1);
+        downloadCleanup = new ix7(f, kr7VarArr);
+        ud4.H(i).Z(document, null, 3, 1);
     }
 
     private static boolean markSaved(File file) {
@@ -331,7 +331,7 @@ public final class OpusDred {
                         throw th;
                     }
                 } catch (Exception e) {
-                    ae4.g(e, true);
+                    zd4.g(e, true);
                     file2.delete();
                     return false;
                 }

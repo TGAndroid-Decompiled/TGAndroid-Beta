@@ -16,7 +16,7 @@ public class CallSessionFileRotatingLogSink {
         if (str != null) {
             this.lifecycleLock = new NativeLifecycleLock("CallSessionFileRotatingLogSink", CallSessionFileRotatingLogSinkJni.get().addSink(str, i, severity.ordinal()));
         } else {
-            ue6.j("dirPath may not be null.");
+            te6.i("dirPath may not be null.");
             throw null;
         }
     }
@@ -25,7 +25,7 @@ public class CallSessionFileRotatingLogSink {
         if (str != null) {
             return CallSessionFileRotatingLogSinkJni.get().getLogData(str);
         }
-        ue6.j("dirPath may not be null.");
+        te6.i("dirPath may not be null.");
         return null;
     }
 

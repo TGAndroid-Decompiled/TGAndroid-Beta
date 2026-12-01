@@ -1,82 +1,34 @@
 package defpackage;
+public final class s8f implements o19 {
+    public final byte a;
+    public final lac b;
 
-import android.graphics.Bitmap;
-import android.graphics.BitmapFactory;
-import android.graphics.Point;
-import j$.util.concurrent.ConcurrentHashMap;
-import java.io.File;
-import java.io.FileOutputStream;
-import org.telegram.messenger.a;
-public abstract class s8f {
-    public static volatile File a;
-
-    public static File a(String str) {
-        File file = a;
-        if (file == null) {
-            file = new File(a.b.getCacheDir(), "wallpaper/image");
-            a = file;
-        }
-        if (!file.exists()) {
-            file.mkdirs();
-        }
-        return new File(file, str);
+    public s8f(lac lacVar, byte b) {
+        this.a = b;
+        this.b = lacVar;
     }
 
-    public static Bitmap b(String str) {
-        File a2 = a(str);
-        Bitmap bitmap = null;
-        if (!a2.exists()) {
-            return null;
-        }
-        try {
-            bitmap = BitmapFactory.decodeFile(a2.getAbsolutePath());
-        } catch (Throwable th) {
-            ae4.g(th, true);
-        }
-        if (bitmap == null) {
-            a2.delete();
-        }
-        return bitmap;
-    }
-
-    public static String c(long j) {
-        StringBuilder o = yo8.o(j, "photo_", "_w");
-        ConcurrentHashMap concurrentHashMap = d1d.a;
-        Point point = gl.q;
-        o.append(Math.min(1440, Math.min(point.x, point.y)));
-        return o.toString();
-    }
-
-    public static void d(String str, Bitmap bitmap) {
-        boolean compress;
-        if (bitmap != null && !bitmap.isRecycled()) {
-            File a2 = a(str);
-            File parentFile = a2.getParentFile();
-            StringBuilder l = m00.l(str, ".");
-            l.append(Thread.currentThread().getId());
-            l.append(".tmp");
-            File file = new File(parentFile, l.toString());
-            try {
-                FileOutputStream fileOutputStream = new FileOutputStream(file);
-                if (bitmap.hasAlpha()) {
-                    compress = bitmap.compress(Bitmap.CompressFormat.PNG, 100, fileOutputStream);
-                } else {
-                    compress = bitmap.compress(Bitmap.CompressFormat.JPEG, 92, fileOutputStream);
-                }
-                if (!compress) {
-                    fileOutputStream.close();
-                } else {
-                    fileOutputStream.flush();
-                    fileOutputStream.getFD().sync();
-                    fileOutputStream.close();
-                    if (file.renameTo(a2)) {
-                    }
-                }
-            } finally {
-                try {
-                } finally {
-                }
-            }
+    @Override
+    public final Object get() {
+        byte b = this.a;
+        lac lacVar = this.b;
+        switch (b) {
+            case 0:
+                return lacVar.a("FIREBASE_ML_SDK", new v44("json"), r9f.y);
+            case 1:
+                return lacVar.a("FIREBASE_ML_SDK", new v44("proto"), dk7.x);
+            case 2:
+                return lacVar.a("FIREBASE_ML_SDK", new v44("json"), mof.y);
+            case 3:
+                return lacVar.a("FIREBASE_ML_SDK", new v44("proto"), rcf.E);
+            case 4:
+                return lacVar.a("FIREBASE_ML_SDK", new v44("json"), pi5.E);
+            case 5:
+                return lacVar.a("FIREBASE_ML_SDK", new v44("proto"), tk2.E);
+            case 6:
+                return lacVar.a("FIREBASE_ML_SDK", new v44("json"), nge.y);
+            default:
+                return lacVar.a("FIREBASE_ML_SDK", new v44("proto"), dk7.E);
         }
     }
 }

@@ -1,25 +1,47 @@
 package defpackage;
-public final class gyd extends cxd {
-    @Override
-    public final void a(long j, Object obj) {
-        ((okd) ((wud) dae.l(j, obj))).a = false;
-    }
+
+import j$.util.DesugarCollections;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+public final class gyd extends dxd {
+    public static final Class c = DesugarCollections.unmodifiableList(Collections.EMPTY_LIST).getClass();
 
     @Override
-    public final void b(ftd ftdVar, ftd ftdVar2, long j) {
-        wud wudVar = (wud) dae.l(j, ftdVar);
-        wud wudVar2 = (wud) dae.l(j, ftdVar2);
-        int size = wudVar.size();
-        int size2 = wudVar2.size();
-        if (size > 0 && size2 > 0) {
-            if (!((okd) wudVar).a) {
-                wudVar = wudVar.f(size2 + size);
+    public final void b(gtd gtdVar, gtd gtdVar2, long j) {
+        ArrayList arrayList;
+        List list = (List) eae.l(j, gtdVar2);
+        int size = list.size();
+        List list2 = (List) eae.l(j, gtdVar);
+        if (list2.isEmpty()) {
+            if (list2 instanceof ywd) {
+                list2 = new nwd(size);
+            } else {
+                list2 = new ArrayList(size);
             }
-            wudVar.addAll(wudVar2);
+            eae.d(j, gtdVar, list2);
+        } else {
+            if (c.isAssignableFrom(list2.getClass())) {
+                ArrayList arrayList2 = new ArrayList(list2.size() + size);
+                arrayList2.addAll(list2);
+                arrayList = arrayList2;
+            } else if (list2 instanceof o9e) {
+                o9e o9eVar = (o9e) list2;
+                List nwdVar = new nwd(o9eVar.a.size() + size);
+                nwdVar.addAll(o9eVar);
+                arrayList = nwdVar;
+            }
+            eae.d(j, gtdVar, arrayList);
+            list2 = arrayList;
         }
-        if (size > 0) {
-            wudVar2 = wudVar;
+        int size2 = list2.size();
+        int size3 = list.size();
+        if (size2 > 0 && size3 > 0) {
+            list2.addAll(list);
         }
-        dae.d(j, ftdVar, wudVar2);
+        if (size2 > 0) {
+            list = list2;
+        }
+        eae.d(j, gtdVar, list);
     }
 }

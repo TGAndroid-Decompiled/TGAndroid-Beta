@@ -36,58 +36,58 @@ public final class cw2 implements RequestDelegate {
                         pw2Var.getUserConfig().u(false);
                         gl.d3(new tv2(pw2Var, (byte) 7));
                         if (r11.a) {
-                            ae4.b("load contacts don't change");
+                            zd4.b("load contacts don't change");
                             return;
                         }
                         return;
                     }
                     pw2Var.getUserConfig().h = contacts_contacts.saved_count;
                     pw2Var.getUserConfig().u(false);
-                    gl.d3(new ew2((byte) 0, 0, contacts_contacts.contacts, pw2Var, contacts_contacts.users));
+                    gl.d3(new ew2(pw2Var, contacts_contacts.users, 0, contacts_contacts.contacts, (byte) 0));
                     return;
                 }
                 return;
             case 1:
-                bg6 bg6Var = (bg6) obj;
+                ag6 ag6Var = (ag6) obj;
                 if (tLObject != null) {
-                    gl.d3(new xf2(bg6Var, tLObject, this.b, (byte) 28));
+                    gl.d3(new xf2(ag6Var, tLObject, this.b, (byte) 28));
                     return;
                 }
                 return;
             case 2:
-                pg6 pg6Var = (pg6) obj;
+                og6 og6Var = (og6) obj;
                 if (tL_error == null) {
-                    gl.d3(new xf2(pg6Var, this.b, tLObject, (byte) 1));
+                    gl.d3(new xf2(og6Var, this.b, tLObject, (byte) 1));
                     return;
                 }
                 return;
             case 3:
-                gl.d3(new gt6((gy9) obj, tLObject, this.b, (byte) 24));
+                gl.d3(new ft6((hy9) obj, tLObject, this.b, (byte) 24));
                 return;
             case 4:
-                q2a q2aVar = (q2a) obj;
+                r2a r2aVar = (r2a) obj;
                 if (j != 0) {
-                    q2aVar.getMessagesStorage().r1(j);
+                    r2aVar.getMessagesStorage().r1(j);
                     return;
                 }
                 return;
             case 5:
-                nca ncaVar = (nca) obj;
+                oca ocaVar = (oca) obj;
                 if (tL_error == null) {
-                    ncaVar.getMessagesController().Y3((TLRPC.Updates) tLObject, false);
+                    ocaVar.getMessagesController().Y3((TLRPC.Updates) tLObject, false);
                 }
                 if (j != 0) {
-                    ncaVar.getMessagesStorage().r1(j);
+                    ocaVar.getMessagesStorage().r1(j);
                     return;
                 }
                 return;
             case 6:
-                gl.d3(new kab((dbb) obj, this.b, tLObject, (byte) 0));
+                gl.d3(new lab((ebb) obj, this.b, tLObject, (byte) 0));
                 return;
             default:
-                v3c v3cVar = (v3c) obj;
-                v3cVar.getClass();
-                gl.d3(new kab(v3cVar, this.b, tLObject, (byte) 7));
+                x3c x3cVar = (x3c) obj;
+                x3cVar.getClass();
+                gl.d3(new lab(x3cVar, this.b, tLObject, (byte) 7));
                 return;
         }
     }

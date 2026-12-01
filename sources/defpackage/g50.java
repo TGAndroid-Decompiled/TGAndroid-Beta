@@ -1,3 +1,3 @@
 package defpackage;
-public class g50 extends tib {
+public class g50 extends uib {
 }

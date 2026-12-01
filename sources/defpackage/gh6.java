@@ -1,61 +1,18 @@
 package defpackage;
+public enum gh6 implements ru7 {
+    LOG_ENVIRONMENT_UNKNOWN(0),
+    LOG_ENVIRONMENT_AUTOPUSH(1),
+    LOG_ENVIRONMENT_STAGING(2),
+    LOG_ENVIRONMENT_PROD(3);
+    
+    public final byte a;
 
-import android.content.LocusId;
-import android.os.Build;
-import android.text.TextUtils;
-public final class gh6 {
-    public final String a;
-    public final LocusId b;
-
-    public gh6(String str) {
-        if (!TextUtils.isEmpty(str)) {
-            this.a = str;
-            if (Build.VERSION.SDK_INT >= 29) {
-                this.b = qr.c(str);
-                return;
-            } else {
-                this.b = null;
-                return;
-            }
-        }
-        ue6.j("id cannot be empty");
-        throw null;
+    gh6(int i) {
+        this.a = i;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || gh6.class != obj.getClass()) {
-            return false;
-        }
-        String str = ((gh6) obj).a;
-        String str2 = this.a;
-        if (str2 == null) {
-            if (str == null) {
-                return true;
-            }
-            return false;
-        }
-        return str2.equals(str);
-    }
-
-    public final int hashCode() {
-        int hashCode;
-        String str = this.a;
-        if (str == null) {
-            hashCode = 0;
-        } else {
-            hashCode = str.hashCode();
-        }
-        return 31 + hashCode;
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("LocusIdCompat[");
-        int length = this.a.length();
-        sb.append(length + "_chars");
-        sb.append("]");
-        return sb.toString();
+    @Override
+    public final int a() {
+        return this.a;
     }
 }

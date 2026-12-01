@@ -1,29 +1,26 @@
 package defpackage;
 
-import android.os.SystemClock;
-public final class sp5 {
-    public final int a;
-    public final iq5 b;
+import android.graphics.Bitmap;
+public abstract class sp5 {
+    public static final int[] a;
 
-    public sp5(iq5 iq5Var, int i) {
-        this.b = iq5Var;
-        this.a = i;
-    }
-
-    public final void a(lf4 lf4Var, final String str, final long j, final long j2, final boolean z) {
-        this.b.u.put(str, new long[]{j, j2});
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        long j3 = lf4Var.S;
-        if (j3 != 0 && j3 >= elapsedRealtime - 100 && j != j2) {
-            return;
+    static {
+        Bitmap.CompressFormat compressFormat;
+        int[] iArr = new int[Bitmap.CompressFormat.values().length];
+        a = iArr;
+        try {
+            iArr[Bitmap.CompressFormat.WEBP.ordinal()] = 1;
+        } catch (NoSuchFieldError unused) {
         }
-        lf4Var.S = elapsedRealtime;
-        final int i = this.a;
-        gl.d3(new Runnable() {
-            @Override
-            public final void run() {
-                nr7.f(i).k(nr7.W1, str, Long.valueOf(j), Long.valueOf(j2), Boolean.valueOf(z));
-            }
-        });
+        try {
+            int[] iArr2 = a;
+            compressFormat = Bitmap.CompressFormat.WEBP_LOSSY;
+            iArr2[compressFormat.ordinal()] = 2;
+        } catch (NoSuchFieldError unused2) {
+        }
+        try {
+            a[Bitmap.CompressFormat.WEBP_LOSSLESS.ordinal()] = 3;
+        } catch (NoSuchFieldError unused3) {
+        }
     }
 }

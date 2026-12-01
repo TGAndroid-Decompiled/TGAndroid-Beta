@@ -1,7 +1,7 @@
 package defpackage;
 
 import org.telegram.ui.o;
-public final class xt extends v5f {
+public final class xt extends w5f {
     public final byte a;
     public final o b;
 
@@ -36,7 +36,7 @@ public final class xt extends v5f {
         switch (this.a) {
             case 0:
                 if (gl.D3()) {
-                    new p31(this.b.h0, null).i(ve6.M0(2131743839, null)).j();
+                    new p31(this.b.h0, null).i(ue6.M0(2131743837, null)).j();
                     return;
                 }
                 return;

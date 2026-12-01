@@ -13,7 +13,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
-public final class dl3 implements shc {
+public final class dl3 implements vhc {
     public final byte a;
     public final Object b;
 
@@ -27,8 +27,8 @@ public final class dl3 implements shc {
         int i;
         boolean z;
         TLRPC.User user;
-        ysb ysbVar;
-        ysb ysbVar2;
+        atb atbVar;
+        atb atbVar2;
         String str;
         byte b = this.a;
         boolean z2 = false;
@@ -45,46 +45,46 @@ public final class dl3 implements shc {
                 return;
             case 2:
                 TLRPC.User user2 = (TLRPC.User) obj;
-                b2a b2aVar = (b2a) ((ym3) obj2);
-                fk3 fk3Var = b2aVar.L0;
+                c2a c2aVar = (c2a) ((xm3) obj2);
+                fk3 fk3Var = c2aVar.L0;
                 if (user2 != null) {
                     yk3 yk3Var = fk3Var.M0;
                     if (yk3Var != null) {
-                        yk3Var.f3();
+                        yk3Var.g3();
                     }
                     fg7.s1(fk3Var.K0).G3(null, user2, null, 0, null, false, false);
-                    b2aVar.Q(user2.id, user2);
+                    c2aVar.Q(user2.id, user2);
                     return;
                 }
                 return;
             case 3:
-                io3 io3Var = (io3) obj2;
+                ho3 ho3Var = (ho3) obj2;
                 CharSequence charSequence = (CharSequence) obj;
                 if (charSequence != null) {
-                    if (io3Var.r == 3) {
+                    if (ho3Var.r == 3) {
                         String charSequence2 = charSequence.toString();
-                        if (!charSequence2.equals(io3Var.B())) {
-                            if (io3Var.J == null) {
-                                io3Var.J = io3Var.B();
+                        if (!charSequence2.equals(ho3Var.B())) {
+                            if (ho3Var.J == null) {
+                                ho3Var.J = ho3Var.B();
                             }
-                            io3Var.G(false);
-                            io3Var.y(charSequence2);
-                            io3Var.w.setRevert(true);
+                            ho3Var.G(false);
+                            ho3Var.y(charSequence2);
+                            ho3Var.w.setRevert(true);
                             return;
                         }
                         return;
                     }
                     return;
                 }
-                io3Var.getClass();
+                ho3Var.getClass();
                 return;
             case 4:
-                kr3 kr3Var = (kr3) obj2;
-                sjc sjcVar = (sjc) obj;
-                a87 a87Var = kr3Var.c;
-                if (a87Var != null) {
-                    a87Var.r0 = sjcVar;
-                    MediaController.z().j0(kr3Var.c, false, true, false);
+                jr3 jr3Var = (jr3) obj2;
+                vjc vjcVar = (vjc) obj;
+                z77 z77Var = jr3Var.c;
+                if (z77Var != null) {
+                    z77Var.r0 = vjcVar;
+                    MediaController.z().j0(jr3Var.c, false, true, false);
                     return;
                 }
                 return;
@@ -93,19 +93,19 @@ public final class dl3 implements shc {
                 ((Runnable) obj2).run();
                 return;
             case 6:
-                px3 px3Var = (px3) obj2;
+                zw3 zw3Var = (zw3) obj2;
                 ArrayList arrayList = (ArrayList) obj;
-                if (px3Var != null) {
-                    px3Var.run();
+                if (zw3Var != null) {
+                    zw3Var.run();
                     return;
                 }
                 return;
             case 7:
-                q44 q44Var = (q44) obj2;
+                p44 p44Var = (p44) obj2;
                 int intValue = ((Integer) obj).intValue();
-                if (q44Var.e) {
+                if (p44Var.e) {
                     i = 2;
-                } else if (q44Var.d) {
+                } else if (p44Var.d) {
                     i = 0;
                 } else {
                     i = 1;
@@ -116,17 +116,17 @@ public final class dl3 implements shc {
                     } else {
                         z = false;
                     }
-                    q44Var.d = z;
+                    p44Var.d = z;
                     if (intValue == 2) {
                         z2 = true;
                     }
-                    q44Var.e = z2;
-                    bp0 bp0Var = q44Var.h;
+                    p44Var.e = z2;
+                    bp0 bp0Var = p44Var.h;
                     if (bp0Var != null) {
-                        bp0Var.a(Boolean.valueOf(q44Var.c), Boolean.valueOf(q44Var.d), Boolean.valueOf(q44Var.e));
+                        bp0Var.a(Boolean.valueOf(p44Var.c), Boolean.valueOf(p44Var.d), Boolean.valueOf(p44Var.e));
                     }
-                    if (q44Var.d && q44Var.getParentLayout() != null) {
-                        for (e eVar : q44Var.getParentLayout().getFragmentStack()) {
+                    if (p44Var.d && p44Var.getParentLayout() != null) {
+                        for (e eVar : p44Var.getParentLayout().getFragmentStack()) {
                             if (eVar instanceof yk3) {
                                 qj3 qj3Var = ((yk3) eVar).H3;
                                 if (qj3Var.c()) {
@@ -141,22 +141,22 @@ public final class dl3 implements shc {
                 return;
             case 8:
                 Boolean bool = (Boolean) obj;
-                ((jj4) obj2).e.f0(true);
+                ((ij4) obj2).e.g0(true);
                 return;
             case 9:
-                qm4 qm4Var = (qm4) obj2;
-                qm4Var.h(-1.0f);
-                gl.e3(new oh4(qm4Var, (Runnable) obj, (byte) 5), 80L);
+                pm4 pm4Var = (pm4) obj2;
+                pm4Var.h(-1.0f);
+                gl.e3(new nh4(pm4Var, (Runnable) obj, (byte) 5), 80L);
                 return;
             case 10:
-                ((zv4) obj2).s.animate().translationY(((-((Integer) obj).intValue()) / 2.0f) + gl.M(80.0f)).setDuration(250L).setInterpolator(gb.w).start();
+                ((yv4) obj2).s.animate().translationY(((-((Integer) obj).intValue()) / 2.0f) + gl.M(80.0f)).setDuration(250L).setInterpolator(gb.w).start();
                 return;
             case 11:
-                ((gy4) obj2).F((TLObject) obj);
+                ((fy4) obj2).F((TLObject) obj);
                 return;
             case 12:
                 Boolean bool2 = (Boolean) obj;
-                ((m05) obj2).a();
+                ((l05) obj2).a();
                 return;
             case 13:
                 ra raVar = (ra) obj2;
@@ -167,13 +167,13 @@ public final class dl3 implements shc {
                 return;
             case 14:
                 String str2 = (String) obj;
-                y75.m("approve session", str2);
-                ((m75) obj2).a(str2);
+                x75.m("approve session", str2);
+                ((l75) obj2).a(str2);
                 return;
             case 15:
-                p85 p85Var = (p85) obj2;
-                p85Var.w = p85Var.d[((Integer) obj).intValue()];
-                p85Var.Y(true);
+                o85 o85Var = (o85) obj2;
+                o85Var.w = o85Var.d[((Integer) obj).intValue()];
+                o85Var.Z(true);
                 return;
             case 16:
                 TLRPC.TL_messages_stickerSet tL_messages_stickerSet2 = (TLRPC.TL_messages_stickerSet) obj;
@@ -181,45 +181,45 @@ public final class dl3 implements shc {
                 return;
             case 17:
                 Object[] objArr = (Object[]) obj;
-                ((fj5) obj2).c(true);
+                ((ej5) obj2).c(true);
                 return;
             case 18:
-                oj5 oj5Var = (oj5) obj2;
-                oj5Var.f = (ArrayList) obj;
-                va vaVar = oj5Var.a;
+                nj5 nj5Var = (nj5) obj2;
+                nj5Var.f = (ArrayList) obj;
+                va vaVar = nj5Var.a;
                 if (vaVar.H) {
                     vaVar.g3.O(true);
                     return;
                 }
                 return;
             case 19:
-                bt5 bt5Var = (bt5) obj2;
-                qha qhaVar = (qha) obj;
-                if9 if9Var = bt5Var.a;
-                if (qhaVar != null) {
-                    float currentWeight = if9Var.getCurrentWeight();
-                    qhaVar.f = currentWeight;
-                    double d = bt5Var.p;
+                at5 at5Var = (at5) obj2;
+                rha rhaVar = (rha) obj;
+                jf9 jf9Var = at5Var.a;
+                if (rhaVar != null) {
+                    float currentWeight = jf9Var.getCurrentWeight();
+                    rhaVar.f = currentWeight;
+                    double d = at5Var.p;
                     if (d > 0.0d) {
-                        qhaVar.f = (float) ((d / bt5Var.q) * currentWeight);
+                        rhaVar.f = (float) ((d / at5Var.q) * currentWeight);
                     }
-                    if (qhaVar.a.n() == 4) {
-                        qhaVar.k *= qhaVar.f;
+                    if (rhaVar.a.n() == 4) {
+                        rhaVar.k *= rhaVar.f;
                     }
                 }
-                v18 painting = if9Var.getPainting();
+                w18 painting = jf9Var.getPainting();
                 if (painting.L == null) {
-                    painting.f.f(new r18(painting, qhaVar, (byte) 1));
+                    painting.f.f(new s18(painting, rhaVar, (byte) 1));
                     return;
                 }
                 return;
             case 20:
                 Boolean bool3 = (Boolean) obj;
                 String str3 = LaunchActivity.C1;
-                ((z36) obj2).run();
+                ((y36) obj2).run();
                 return;
             case 21:
-                ((p76) obj2).k1((HashMap) obj);
+                ((o76) obj2).k1((HashMap) obj);
                 return;
             case 22:
                 i96 i96Var = (i96) obj2;
@@ -235,117 +235,117 @@ public final class dl3 implements shc {
                     vq0.a(LaunchActivity.S(), i3, user);
                     return;
                 } else {
-                    nsb.y(null, 2131747857, i96.d(), null);
+                    psb.y(null, 2131747855, i96.d(), null);
                     return;
                 }
             case 23:
                 Boolean bool4 = (Boolean) obj;
-                ((ub6) obj2).c0();
+                ((ub6) obj2).d0();
                 return;
             case 24:
-                gk6 gk6Var = (gk6) obj2;
+                fk6 fk6Var = (fk6) obj2;
                 String str4 = (String) obj;
-                ae4.b("LoginBilling purchased done " + str4);
+                zd4.b("LoginBilling purchased done " + str4);
                 if ("CANCELLED".equalsIgnoreCase(str4)) {
-                    gk6Var.b.setLoading(false);
+                    fk6Var.b.setLoading(false);
                     return;
                 }
                 return;
             case 25:
-                xk6 xk6Var = (xk6) obj2;
+                wk6 wk6Var = (wk6) obj2;
                 List list = (List) obj;
-                if (xk6Var.o()) {
+                if (wk6Var.o()) {
                     if (list != null && !list.isEmpty()) {
-                        Context context = xk6Var.getContext();
-                        wh0 a = cl4.a(context, (zic) list.get(0));
-                        yk6 yk6Var = xk6Var.h0;
-                        ysbVar = ((e) yk6Var).resourceProvider;
-                        kob kobVar = new kob(context, ysbVar);
+                        Context context = wk6Var.getContext();
+                        wh0 a = cl4.a(context, (cjc) list.get(0));
+                        xk6 xk6Var = wk6Var.h0;
+                        atbVar = ((e) xk6Var).resourceProvider;
+                        lob lobVar = new lob(context, atbVar);
                         if (a.b != null) {
-                            kobVar.g(ve6.M0(2131750480, null), a.b, null, null);
+                            lobVar.g(ue6.M0(2131750480, null), a.b, null, null);
                         }
                         if (a.a >= 0) {
-                            kobVar.g(ve6.M0(2131750477, null), ve6.a0(null, null, 2131750476, Integer.valueOf(a.a + 1)), null, null);
+                            lobVar.g(ue6.M0(2131750477, null), ue6.a0(null, null, 2131750476, Integer.valueOf(a.a + 1)), null, null);
                         }
                         if (a.c != null) {
-                            String M0 = ve6.M0(2131750478, null);
+                            String M0 = ue6.M0(2131750478, null);
                             if (a.c.startsWith("+")) {
-                                str = ob8.f().e(a.c);
+                                str = pb8.f().e(a.c);
                             } else {
                                 str = a.c;
                             }
-                            kobVar.g(M0, str, null, null);
+                            lobVar.g(M0, str, null, null);
                         }
                         FrameLayout frameLayout = new FrameLayout(context);
-                        frameLayout.addView(kobVar, uxe.d(-1, -2.0f, 55, 24.0f, 4.0f, 24.0f, 4.0f));
+                        frameLayout.addView(lobVar, vxe.d(-1, -2.0f, 55, 24.0f, 4.0f, 24.0f, 4.0f));
                         boolean[] zArr = new boolean[1];
-                        ysbVar2 = ((e) yk6Var).resourceProvider;
-                        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, ysbVar2, context);
-                        String M02 = ve6.M0(2131750474, null);
+                        atbVar2 = ((e) xk6Var).resourceProvider;
+                        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, atbVar2, context);
+                        String M02 = ue6.M0(2131750474, null);
                         hd hdVar = alertDialog$Builder.a;
                         hdVar.S = M02;
-                        hdVar.U = ve6.M0(2131750475, null);
+                        hdVar.U = ue6.M0(2131750475, null);
                         alertDialog$Builder.n(frameLayout);
-                        alertDialog$Builder.j(ve6.M0(2131750479, null), new d54(xk6Var, zArr, (byte) 27));
-                        alertDialog$Builder.g(ve6.M0(2131752562, null), null);
-                        hdVar.setOnDismissListener(new bf(xk6Var, hdVar, zArr, (byte) 6));
-                        xk6Var.d0 = hdVar;
+                        alertDialog$Builder.j(ue6.M0(2131750479, null), new c54(wk6Var, zArr, (byte) 27));
+                        alertDialog$Builder.g(ue6.M0(2131752562, null), null);
+                        hdVar.setOnDismissListener(new bf(wk6Var, hdVar, zArr, (byte) 6));
+                        wk6Var.d0 = hdVar;
                         hdVar.show();
                         return;
                     }
-                    xk6Var.t(false);
+                    wk6Var.t(false);
                     return;
                 }
                 return;
             case 26:
-                c18 c18Var = (c18) obj2;
+                d18 d18Var = (d18) obj2;
                 TextureView textureView = (TextureView) obj;
-                c18Var.y0 = textureView;
+                d18Var.y0 = textureView;
                 if (textureView != null) {
-                    c18Var.s0.addView(textureView, 0);
+                    d18Var.s0.addView(textureView, 0);
                     return;
                 }
                 return;
             case 27:
-                c97 c97Var = (c97) obj2;
+                b97 b97Var = (b97) obj2;
                 Integer num = (Integer) obj;
-                ArrayList arrayList2 = c97Var.e.a;
-                h87 h87Var = c97Var.f;
-                if (((z87) arrayList2.get(h87Var.getCurrentPosition())).a != num.intValue()) {
+                ArrayList arrayList2 = b97Var.e.a;
+                g87 g87Var = b97Var.f;
+                if (((y87) arrayList2.get(g87Var.getCurrentPosition())).a != num.intValue()) {
                     int i4 = 0;
                     while (true) {
                         if (i4 < arrayList2.size()) {
-                            if (((z87) arrayList2.get(i4)).a == num.intValue()) {
+                            if (((y87) arrayList2.get(i4)).a == num.intValue()) {
                                 i2 = i4;
                             } else {
                                 i4++;
                             }
                         }
                     }
-                    if (h87Var.getCurrentPosition() != i2) {
-                        h87Var.E(i2);
+                    if (g87Var.getCurrentPosition() != i2) {
+                        g87Var.E(i2);
                         return;
                     }
                     return;
                 }
                 return;
             case 28:
-                w87 w87Var = (w87) obj2;
-                w87Var.n.y(w87Var.f.U((View) obj));
+                v87 v87Var = (v87) obj2;
+                v87Var.n.y(v87Var.f.U((View) obj));
                 return;
             default:
-                aa7 aa7Var = (aa7) obj2;
+                z97 z97Var = (z97) obj2;
                 Integer num2 = (Integer) obj;
-                aa7Var.getClass();
-                if (num2.intValue() - aa7Var.d.d > gl.M(20.0f)) {
+                z97Var.getClass();
+                if (num2.intValue() - z97Var.d.d > gl.M(20.0f)) {
                     z3 = true;
                 }
-                aa7Var.b0 = z3;
-                float f = aa7Var.c0;
+                z97Var.b0 = z3;
+                float f = z97Var.c0;
                 if (z3) {
-                    f = Math.min(f, (aa7Var.F.getHeight() - num2.intValue()) - aa7Var.d0.getMeasuredHeight());
+                    f = Math.min(f, (z97Var.F.getHeight() - num2.intValue()) - z97Var.d0.getMeasuredHeight());
                 }
-                aa7Var.d0.animate().translationY(f - aa7Var.d0.getTop()).setDuration(250L).setInterpolator(gb.w).start();
+                z97Var.d0.animate().translationY(f - z97Var.d0.getTop()).setDuration(250L).setInterpolator(gb.w).start();
                 return;
         }
     }

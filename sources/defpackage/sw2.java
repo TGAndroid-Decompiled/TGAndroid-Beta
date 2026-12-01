@@ -15,7 +15,7 @@ public final class sw2 implements RemoteViewsService.RemoteViewsFactory {
     public k5 d;
     public Paint e;
     public RectF f;
-    public gl6 g;
+    public fl6 g;
     public boolean h;
 
     @Override
@@ -63,15 +63,15 @@ public final class sw2 implements RemoteViewsService.RemoteViewsFactory {
         k5 k5Var = this.d;
         if (k5Var != null) {
             int i = k5Var.a;
-            if (bgc.h(i).o()) {
+            if (dgc.h(i).o()) {
                 ArrayList arrayList2 = new ArrayList();
                 ArrayList arrayList3 = new ArrayList();
-                gl6 gl6Var = new gl6();
+                fl6 fl6Var = new fl6();
                 vi7 a0 = vi7.a0(i);
                 int i2 = this.c;
-                gl6 gl6Var2 = this.g;
+                fl6 fl6Var2 = this.g;
                 CountDownLatch countDownLatch = new CountDownLatch(1);
-                a0.a.c(new di7(a0, i2, arrayList, 1, gl6Var2, gl6Var, arrayList3, arrayList2, countDownLatch));
+                a0.a.c(new ci7(a0, i2, arrayList, 1, fl6Var2, fl6Var, arrayList3, arrayList2, countDownLatch));
                 try {
                     countDownLatch.await();
                 } catch (Exception e) {

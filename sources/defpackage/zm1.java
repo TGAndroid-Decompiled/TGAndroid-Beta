@@ -19,19 +19,19 @@ public final class zm1 implements View.OnClickListener {
             case 0:
                 ov1 ov1Var = this.b;
                 if (ov1Var.getParentActivity() != null && ov1Var.getParentActivity() != null) {
-                    new uz3(ov1Var, ov1Var.getParentActivity(), ov1Var.Da, this.c).show();
-                    ov1Var.L5(true);
+                    new tz3(ov1Var, ov1Var.getParentActivity(), ov1Var.Da, this.c).show();
+                    ov1Var.M5(true);
                     return;
                 }
                 return;
             default:
                 ov1 ov1Var2 = this.b;
                 gq1 gq1Var = new gq1(ov1Var2, ov1Var2, ov1Var2.getParentActivity(), ov1Var2.Da, this.c);
-                boolean W7 = ov1Var2.W7();
-                gq1Var.g0 = W7;
-                gq1Var.h = W7;
+                boolean X7 = ov1Var2.X7();
+                gq1Var.g0 = X7;
+                gq1Var.h = X7;
                 gq1Var.n0 = false;
-                ov1Var2.L5(false);
+                ov1Var2.M5(false);
                 ov1Var2.showDialog(gq1Var);
                 return;
         }

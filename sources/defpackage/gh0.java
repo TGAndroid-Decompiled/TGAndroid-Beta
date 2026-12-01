@@ -3,46 +3,46 @@ package defpackage;
 import android.os.SystemClock;
 import java.util.Arrays;
 import java.util.List;
-public abstract class gh0 implements l84 {
+public abstract class gh0 implements k84 {
     public static final sa g = new sa((byte) 7);
-    public final w6c a;
+    public final y6c a;
     public final int b;
     public final int[] c;
-    public final kq4[] d;
+    public final jq4[] d;
     public final long[] e;
     public int f;
 
-    public gh0(int i, w6c w6cVar, int[] iArr) {
+    public gh0(int i, y6c y6cVar, int[] iArr) {
         boolean z;
-        kq4[] kq4VarArr;
+        jq4[] jq4VarArr;
         int i2 = 0;
         if (iArr.length > 0) {
             z = true;
         } else {
             z = false;
         }
-        x1f.p(z);
-        w6cVar.getClass();
-        this.a = w6cVar;
+        y1f.p(z);
+        y6cVar.getClass();
+        this.a = y6cVar;
         int length = iArr.length;
         this.b = length;
-        this.d = new kq4[length];
+        this.d = new jq4[length];
         int i3 = 0;
         while (true) {
             int length2 = iArr.length;
-            kq4VarArr = this.d;
+            jq4VarArr = this.d;
             if (i3 >= length2) {
                 break;
             }
-            kq4VarArr[i3] = w6cVar.d[iArr[i3]];
+            jq4VarArr[i3] = y6cVar.d[iArr[i3]];
             i3++;
         }
-        Arrays.sort(kq4VarArr, g);
+        Arrays.sort(jq4VarArr, g);
         this.c = new int[this.b];
         while (true) {
             int i4 = this.b;
             if (i2 < i4) {
-                this.c[i2] = w6cVar.a(this.d[i2]);
+                this.c[i2] = y6cVar.a(this.d[i2]);
                 i2++;
             } else {
                 this.e = new long[i4];
@@ -60,14 +60,14 @@ public abstract class gh0 implements l84 {
     }
 
     @Override
-    public final w6c c() {
+    public final y6c c() {
         return this.a;
     }
 
     @Override
-    public final int e(kq4 kq4Var) {
+    public final int e(jq4 jq4Var) {
         for (int i = 0; i < this.b; i++) {
-            if (this.d[i] == kq4Var) {
+            if (this.d[i] == jq4Var) {
                 return i;
             }
         }
@@ -108,7 +108,7 @@ public abstract class gh0 implements l84 {
     }
 
     @Override
-    public final kq4 i(int i) {
+    public final jq4 i(int i) {
         return this.d[i];
     }
 
@@ -133,7 +133,7 @@ public abstract class gh0 implements l84 {
     }
 
     @Override
-    public final kq4 n() {
+    public final jq4 n() {
         return this.d[d()];
     }
 
@@ -152,7 +152,7 @@ public abstract class gh0 implements l84 {
             return false;
         }
         long[] jArr = this.e;
-        jArr[i] = Math.max(jArr[i], jhc.a(elapsedRealtime, j));
+        jArr[i] = Math.max(jArr[i], mhc.a(elapsedRealtime, j));
         return true;
     }
 

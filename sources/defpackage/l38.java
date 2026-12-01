@@ -16,21 +16,21 @@ public final class l38 extends FrameLayout {
         this.a = imageView;
         imageView.setScaleType(ImageView.ScaleType.CENTER);
         imageView.setImageResource(2131231195);
-        addView(imageView, uxe.e(-1, -1, 119));
+        addView(imageView, vxe.e(-1, -1, 119));
         TextView textView = new TextView(context);
         this.b = textView;
         textView.setTypeface(gl.o());
         textView.setTextColor(-1);
         textView.setTextSize(1, 26.0f);
         textView.setGravity(17);
-        addView(textView, uxe.d(-1, -2.0f, 17, 0.0f, -5.33f, 0.0f, 0.0f));
+        addView(textView, vxe.d(-1, -2.0f, 17, 0.0f, -5.33f, 0.0f, 0.0f));
         TextView textView2 = new TextView(context);
         this.c = textView2;
         textView2.setTypeface(gl.o());
         textView2.setTextSize(1, 10.0f);
         textView2.setTextColor(Integer.MAX_VALUE);
         textView2.setGravity(17);
-        addView(textView2, uxe.d(-1, -2.0f, 17, 0.0f, 14.0f, 0.0f, 0.0f));
+        addView(textView2, vxe.d(-1, -2.0f, 17, 0.0f, 14.0f, 0.0f, 0.0f));
     }
 
     @Override

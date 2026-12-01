@@ -1,3 +1,3 @@
 package defpackage;
-public abstract class cl5 {
+public final class cl5 extends l4d {
 }

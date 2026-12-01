@@ -3,19 +3,41 @@ package defpackage;
 import org.telegram.tgnet.RequestDelegate;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stories;
+import org.telegram.ui.TwoStepVerificationActivity;
 public final class nab implements RequestDelegate {
-    public final long a;
-    public final z26 b;
-    public final dbb c;
+    public final byte a = 0;
+    public final boolean b;
+    public final boolean c;
+    public final Object d;
+    public final Object e;
 
-    public nab(dbb dbbVar, long j, z26 z26Var) {
-        this.c = dbbVar;
-        this.a = j;
-        this.b = z26Var;
+    public nab(ebb ebbVar, boolean z, TL_stories.TL_stories_getAllStories tL_stories_getAllStories, boolean z2) {
+        this.d = ebbVar;
+        this.b = z;
+        this.e = tL_stories_getAllStories;
+        this.c = z2;
     }
 
     @Override
     public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        gl.d3(new p59(this, tLObject, this.a, this.b, (byte) 11));
+        byte b = this.a;
+        Object obj = this.e;
+        Object obj2 = this.d;
+        switch (b) {
+            case 0:
+                gl.d3(new p17((ebb) obj2, this.b, (TL_stories.TL_stories_getAllStories) obj, tLObject, this.c));
+                return;
+            default:
+                gl.d3(new xd7((TwoStepVerificationActivity) obj2, tL_error, tLObject, this.b, this.c, (Runnable) obj, (byte) 3));
+                return;
+        }
+    }
+
+    public nab(TwoStepVerificationActivity twoStepVerificationActivity, boolean z, boolean z2, Runnable runnable) {
+        this.d = twoStepVerificationActivity;
+        this.b = z;
+        this.c = z2;
+        this.e = runnable;
     }
 }

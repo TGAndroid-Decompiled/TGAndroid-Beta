@@ -1,27 +1,52 @@
 package defpackage;
 
-import android.content.Context;
-import java.util.ArrayList;
-public final class i4c extends u4c {
-    public final w4c p3;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.app.Activity;
+import org.telegram.ui.ActionBar.e;
+public final class i4c extends AnimatorListenerAdapter {
+    public final byte a;
+    public final boolean b;
+    public final y4c c;
 
-    public i4c(w4c w4cVar, Context context) {
-        super(w4cVar, context);
-        this.p3 = w4cVar;
+    public i4c(y4c y4cVar, boolean z, byte b) {
+        this.a = b;
+        this.c = y4cVar;
+        this.b = z;
     }
 
     @Override
-    public final boolean W0() {
-        ArrayList arrayList = this.p3.b;
-        if (getAdapter() == null || this.W1 || (arrayList == null || arrayList.size() != 1 || arrayList.get(0) == null || ((o4c) arrayList.get(0)).c == null || ((o4c) arrayList.get(0)).c.id != 1 ? getAdapter().b() > 1 : getAdapter().b() > 2)) {
-            return false;
+    public final void onAnimationEnd(Animator animator) {
+        float f;
+        int i;
+        byte b = this.a;
+        y4c y4cVar = this.c;
+        boolean z = this.b;
+        switch (b) {
+            case 0:
+                super.onAnimationEnd(animator);
+                if (z) {
+                    f = 1.0f;
+                } else {
+                    f = 0.0f;
+                }
+                y4cVar.W0(f);
+                if (z) {
+                    y4cVar.r0.setVisibility(8);
+                    return;
+                }
+                Activity parentActivity = y4cVar.getParentActivity();
+                i = ((e) y4cVar).classGuid;
+                gl.h3(parentActivity, i);
+                y4cVar.s0.setVisibility(8);
+                y4cVar.U0(true);
+                return;
+            default:
+                if (!z) {
+                    y4cVar.p0.setVisibility(8);
+                    return;
+                }
+                return;
         }
-        return true;
-    }
-
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        this.p3.y0();
     }
 }

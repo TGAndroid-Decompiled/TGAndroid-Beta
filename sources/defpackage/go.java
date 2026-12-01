@@ -25,7 +25,7 @@ public final class go {
             return false;
         }
         go goVar = (go) obj;
-        if (!r0f.a(this.b, goVar.b) || !r0f.a(this.c, goVar.c) || !r0f.a(this.d, goVar.d)) {
+        if (!s0f.a(this.b, goVar.b) || !s0f.a(this.c, goVar.c) || !s0f.a(this.d, goVar.d)) {
             return false;
         }
         return true;

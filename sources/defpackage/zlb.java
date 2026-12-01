@@ -1,66 +1,24 @@
 package defpackage;
 
-import android.os.Handler;
+import android.os.Message;
 import java.util.ArrayList;
 public final class zlb {
-    public static final ArrayList b = new ArrayList(50);
-    public final Handler a;
+    public Message a;
 
-    public zlb(Handler handler) {
-        this.a = handler;
-    }
-
-    public static ylb d() {
-        ylb ylbVar;
-        ArrayList arrayList = b;
+    public final void a() {
+        this.a = null;
+        ArrayList arrayList = amb.b;
         synchronized (arrayList) {
-            if (arrayList.isEmpty()) {
-                ylbVar = new Object();
-            } else {
-                ylbVar = (ylb) arrayList.remove(arrayList.size() - 1);
+            if (arrayList.size() < 50) {
+                arrayList.add(this);
             }
         }
-        return ylbVar;
     }
 
-    public final ylb a(int i) {
-        ylb d = d();
-        d.a = this.a.obtainMessage(i);
-        return d;
-    }
-
-    public final ylb b(int i, int i2, int i3) {
-        ylb d = d();
-        d.a = this.a.obtainMessage(i, i2, i3);
-        return d;
-    }
-
-    public final ylb c(int i, Object obj) {
-        ylb d = d();
-        d.a = this.a.obtainMessage(i, obj);
-        return d;
-    }
-
-    public final void e(Runnable runnable) {
-        this.a.post(runnable);
-    }
-
-    public final void f() {
-        this.a.removeCallbacksAndMessages(null);
-    }
-
-    public final void g(int i) {
-        boolean z;
-        if (i != 0) {
-            z = true;
-        } else {
-            z = false;
-        }
-        x1f.f(z);
-        this.a.removeMessages(i);
-    }
-
-    public final void h(int i) {
-        this.a.sendEmptyMessage(i);
+    public final void b() {
+        Message message = this.a;
+        message.getClass();
+        message.sendToTarget();
+        a();
     }
 }

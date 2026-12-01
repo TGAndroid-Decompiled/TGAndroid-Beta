@@ -43,19 +43,19 @@ import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.RadialProgressView;
 import org.telegram.ui.Components.UndoView;
-public final class kg1 extends e implements jr7 {
+public final class kg1 extends e implements kr7 {
     public static int R0 = 10;
-    public static final int[] S0 = {nr7.T, nr7.r, nr7.s, nr7.C, nr7.G0};
+    public static final int[] S0 = {or7.T, or7.r, or7.s, or7.C, or7.G0};
     public final HashMap A0;
     public HashMap B0;
     public boolean C0;
     public final yf1 D0;
-    public lz6 E;
+    public kz6 E;
     public bg1 E0;
     public hg1 F;
     public final ArrayList F0;
     public TextView G;
-    public final gl6 G0;
+    public final fl6 G0;
     public uv1 H;
     public wf1 H0;
     public FrameLayout I;
@@ -84,15 +84,15 @@ public final class kg1 extends e implements jr7 {
     public boolean W;
     public xz1 X;
     public ig1 Y;
-    public a87 Z;
-    public final i25 a;
+    public z77 Z;
+    public final h25 a;
     public TLRPC.ChannelParticipant a0;
     public final wl0 b;
     public FrameLayout b0;
     public final wl0 c;
     public ImageView c0;
-    public final bs3 d;
-    public dra d0;
+    public final as3 d;
+    public era d0;
     public final int e;
     public yc e0;
     public final TLRPC.Chat f;
@@ -104,9 +104,9 @@ public final class kg1 extends e implements jr7 {
     public int j0;
     public boolean k0;
     public boolean l0;
-    public final gl6 m0;
+    public final fl6 m0;
     public FrameLayout n;
-    public final gl6 n0;
+    public final fl6 n0;
     public final HashMap o0;
     public final ArrayList p0;
     public final ArrayList q0;
@@ -122,7 +122,7 @@ public final class kg1 extends e implements jr7 {
     public UndoView x;
     public String x0;
     public yr y;
-    public gl6 y0;
+    public fl6 y0;
     public final on z0;
 
     public kg1(TLRPC.Chat chat) {
@@ -135,8 +135,8 @@ public final class kg1 extends e implements jr7 {
         this.j0 = 0;
         this.k0 = true;
         this.l0 = false;
-        this.m0 = new gl6();
-        this.n0 = new gl6();
+        this.m0 = new fl6();
+        this.n0 = new fl6();
         this.o0 = new HashMap();
         this.p0 = new ArrayList();
         this.q0 = new ArrayList();
@@ -147,32 +147,32 @@ public final class kg1 extends e implements jr7 {
         this.A0 = new HashMap();
         this.D0 = new yf1(this);
         this.F0 = new ArrayList();
-        this.G0 = new gl6();
+        this.G0 = new fl6();
         this.I0 = Integer.MAX_VALUE;
         this.M0 = new jg1(this);
         this.O0 = -1;
         this.Q0 = new RectF();
-        k15 k15Var = this.glassEngine;
-        k15Var.a = new pf1(this);
+        j15 j15Var = this.glassEngine;
+        j15Var.a = new pf1(this);
         ?? obj = new Object();
         this.a = obj;
         wl0 wl0Var = new wl0(obj, obj, obj);
         this.b = wl0Var;
-        wl0Var.j = k15Var;
-        if (Build.VERSION.SDK_INT >= 31 && vja.f()) {
-            bs3 bs3Var = new bs3(false);
-            this.d = bs3Var;
-            this.glassEngine.a(bs3Var);
-            h25 h25Var = new h25(obj);
-            h25Var.d = bs3Var;
-            h25Var.e = -3;
-            h25Var.f = obj;
+        wl0Var.j = j15Var;
+        if (Build.VERSION.SDK_INT >= 31 && wja.f()) {
+            as3 as3Var = new as3(false);
+            this.d = as3Var;
+            this.glassEngine.a(as3Var);
+            g25 g25Var = new g25(obj);
+            g25Var.d = as3Var;
+            g25Var.e = -3;
+            g25Var.f = obj;
             if (mb6.e(262144)) {
-                h25 h25Var2 = new h25(obj);
-                h25Var2.d = bs3Var;
-                h25Var2.e = -2;
-                h25Var2.f = obj;
-                wl0 wl0Var2 = new wl0(h25Var2, h25Var2, h25Var2);
+                g25 g25Var2 = new g25(obj);
+                g25Var2.d = as3Var;
+                g25Var2.e = -2;
+                g25Var2.f = obj;
+                wl0 wl0Var2 = new wl0(g25Var2, g25Var2, g25Var2);
                 this.c = wl0Var2;
                 wl0Var2.j = this.glassEngine;
                 if (mb6.e(262144)) {
@@ -185,7 +185,7 @@ public final class kg1 extends e implements jr7 {
                 wl0Var2.k = true;
                 this.e = 0;
             } else {
-                wl0 wl0Var3 = new wl0(h25Var, h25Var, h25Var);
+                wl0 wl0Var3 = new wl0(g25Var, g25Var, g25Var);
                 this.c = wl0Var3;
                 wl0Var3.j = this.glassEngine;
                 if (mb6.e(262144)) {
@@ -207,14 +207,14 @@ public final class kg1 extends e implements jr7 {
         this.f = chat;
     }
 
-    public static yw8 O0(CharSequence charSequence) {
+    public static zw8 P0(CharSequence charSequence) {
         zn2[] zn2VarArr;
         if (charSequence instanceof Spannable) {
             for (zn2 zn2Var : (zn2[]) ((Spannable) charSequence).getSpans(0, charSequence.length(), zn2.class)) {
                 if (zn2Var != null) {
                     Drawable drawable = zn2Var.c;
-                    if (drawable instanceof yw8) {
-                        return (yw8) drawable;
+                    if (drawable instanceof zw8) {
+                        return (zw8) drawable;
                     }
                 }
             }
@@ -223,58 +223,54 @@ public final class kg1 extends e implements jr7 {
         return null;
     }
 
-    public static int b0(kg1 kg1Var) {
-        return kg1Var.currentAccount;
-    }
-
     public static int c0(kg1 kg1Var) {
         return kg1Var.currentAccount;
-    }
-
-    public static void c1(int i, a87 a87Var) {
-        if (a87Var == null) {
-            return;
-        }
-        if (i <= 0) {
-            TLRPC.ReplyMarkup replyMarkup = a87Var.k.reply_markup;
-            if (replyMarkup instanceof TLRPC.TL_replyInlineMarkup) {
-                ((TLRPC.TL_replyInlineMarkup) replyMarkup).rows.clear();
-            }
-            TLRPC.ReplyMarkup replyMarkup2 = a87Var.k.reply_markup;
-            if (replyMarkup2 instanceof TLRPC.TL_replyKeyboardMarkup) {
-                ((TLRPC.TL_replyKeyboardMarkup) replyMarkup2).rows.clear();
-            }
-        } else {
-            TLRPC.TL_replyInlineMarkup tL_replyInlineMarkup = new TLRPC.TL_replyInlineMarkup();
-            a87Var.k.reply_markup = tL_replyInlineMarkup;
-            TL_keyboard.TL_keyboardInlineButtonRow tL_keyboardInlineButtonRow = new TL_keyboard.TL_keyboardInlineButtonRow();
-            tL_replyInlineMarkup.rows.add(tL_keyboardInlineButtonRow);
-            TL_keyboard.TL_keyboardInlineButton tL_keyboardInlineButton = new TL_keyboard.TL_keyboardInlineButton();
-            tL_keyboardInlineButton.text = ve6.G(i, "EventLogExpandMore", new Object[0]);
-            tL_keyboardInlineButtonRow.buttons.add(tL_keyboardInlineButton);
-        }
-        a87Var.h5();
     }
 
     public static int d0(kg1 kg1Var) {
         return kg1Var.currentAccount;
     }
 
+    public static void d1(int i, z77 z77Var) {
+        if (z77Var == null) {
+            return;
+        }
+        if (i <= 0) {
+            TLRPC.ReplyMarkup replyMarkup = z77Var.k.reply_markup;
+            if (replyMarkup instanceof TLRPC.TL_replyInlineMarkup) {
+                ((TLRPC.TL_replyInlineMarkup) replyMarkup).rows.clear();
+            }
+            TLRPC.ReplyMarkup replyMarkup2 = z77Var.k.reply_markup;
+            if (replyMarkup2 instanceof TLRPC.TL_replyKeyboardMarkup) {
+                ((TLRPC.TL_replyKeyboardMarkup) replyMarkup2).rows.clear();
+            }
+        } else {
+            TLRPC.TL_replyInlineMarkup tL_replyInlineMarkup = new TLRPC.TL_replyInlineMarkup();
+            z77Var.k.reply_markup = tL_replyInlineMarkup;
+            TL_keyboard.TL_keyboardInlineButtonRow tL_keyboardInlineButtonRow = new TL_keyboard.TL_keyboardInlineButtonRow();
+            tL_replyInlineMarkup.rows.add(tL_keyboardInlineButtonRow);
+            TL_keyboard.TL_keyboardInlineButton tL_keyboardInlineButton = new TL_keyboard.TL_keyboardInlineButton();
+            tL_keyboardInlineButton.text = ue6.G(i, "EventLogExpandMore", new Object[0]);
+            tL_keyboardInlineButtonRow.buttons.add(tL_keyboardInlineButton);
+        }
+        z77Var.h5();
+    }
+
     public static int e0(kg1 kg1Var) {
+        return kg1Var.currentAccount;
+    }
+
+    public static int f0(kg1 kg1Var) {
         return kg1Var.classGuid;
     }
 
-    public static CharSequence e1(SpannableStringBuilder spannableStringBuilder) {
+    public static CharSequence f1(SpannableStringBuilder spannableStringBuilder) {
         int t = gl.t(spannableStringBuilder, "\n\n");
         if (t >= 0 && Build.VERSION.SDK_INT >= 29) {
             jl1.j();
             spannableStringBuilder.setSpan(jl1.g(gl.M(8.0f)), t + 1, t + 2, 33);
         }
         return spannableStringBuilder;
-    }
-
-    public static int f0(kg1 kg1Var) {
-        return kg1Var.currentAccount;
     }
 
     public static int g0(kg1 kg1Var) {
@@ -289,7 +285,7 @@ public final class kg1 extends e implements jr7 {
         return kg1Var.currentAccount;
     }
 
-    public static int k0(kg1 kg1Var) {
+    public static int j0(kg1 kg1Var) {
         return kg1Var.currentAccount;
     }
 
@@ -306,11 +302,11 @@ public final class kg1 extends e implements jr7 {
     }
 
     public static int o0(kg1 kg1Var) {
-        return kg1Var.classGuid;
+        return kg1Var.currentAccount;
     }
 
-    public static a v0(kg1 kg1Var) {
-        return kg1Var.actionBar;
+    public static int p0(kg1 kg1Var) {
+        return kg1Var.classGuid;
     }
 
     public static a w0(kg1 kg1Var) {
@@ -321,42 +317,46 @@ public final class kg1 extends e implements jr7 {
         return kg1Var.actionBar;
     }
 
-    public final a87 H0(long j, long j2, ArrayList arrayList, boolean z, boolean z2) {
-        a87 a87Var;
-        a87 a87Var2;
+    public static a y0(kg1 kg1Var) {
+        return kg1Var.actionBar;
+    }
+
+    public final z77 I0(long j, long j2, ArrayList arrayList, boolean z, boolean z2) {
+        z77 z77Var;
+        z77 z77Var2;
         String str;
         int i = 0;
         while (true) {
             ArrayList arrayList2 = this.q0;
-            a87Var = null;
+            z77Var = null;
             if (i < arrayList2.size()) {
-                a87Var2 = (a87) arrayList2.get(i);
-                if (a87Var2 != null && a87Var2.U == 1 && a87Var2.J0 == j) {
+                z77Var2 = (z77) arrayList2.get(i);
+                if (z77Var2 != null && z77Var2.U == 1 && z77Var2.J0 == j) {
                     break;
                 }
                 i++;
             } else {
-                a87Var2 = null;
+                z77Var2 = null;
                 break;
             }
         }
-        if (a87Var2 == null) {
+        if (z77Var2 == null) {
             TLRPC.TL_message tL_message = new TLRPC.TL_message();
             tL_message.dialog_id = -this.f.id;
             tL_message.id = -1;
             try {
-                tL_message.date = ((a87) arrayList.get(0)).k.date;
+                tL_message.date = ((z77) arrayList.get(0)).k.date;
             } catch (Exception e) {
-                ae4.g(e, true);
+                zd4.g(e, true);
             }
-            a87Var2 = new a87(this.currentAccount, tL_message, false, false);
+            z77Var2 = new z77(this.currentAccount, tL_message, false, false);
         }
         TLRPC.User X1 = getMessagesController().X1(Long.valueOf(j2));
-        a87Var2.U = 1;
+        z77Var2.U = 1;
         if (z2 && arrayList.size() > 1) {
-            a87Var2.J0 = j;
+            z77Var2.J0 = j;
         } else {
-            a87Var2.J0 = -1L;
+            z77Var2.J0 = -1L;
         }
         String join = TextUtils.join(", ", Collection.EL.stream(arrayList).map(new j00((byte) 2)).distinct().map(new qf1(this, (byte) 0)).filter(new dh((byte) 2)).limit(4L).toArray());
         if (z2) {
@@ -364,75 +364,75 @@ public final class kg1 extends e implements jr7 {
         } else {
             str = "EventLogDeletedMultipleMessages";
         }
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(a87.D5(ve6.G(arrayList.size(), str, join), "un1", X1));
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(z77.D5(ue6.G(arrayList.size(), str, join), "un1", X1));
         if (z2 && arrayList.size() > 1) {
-            yw8 O0 = O0(a87Var2.v);
+            zw8 P0 = P0(z77Var2.v);
             int i2 = 2131750992;
-            if (O0 == null) {
+            if (P0 == null) {
                 if (z) {
                     i2 = 2131750993;
                 }
-                O0 = new yw8(ve6.M0(i2, null));
+                P0 = new zw8(ue6.M0(i2, null));
                 Typeface o = gl.o();
-                gn gnVar = O0.a;
+                gn gnVar = P0.a;
                 gnVar.x(o);
                 gnVar.w(gl.M(10.0f));
-                if (O0.c != -1) {
-                    O0.c = -1;
-                    O0.invalidateSelf();
+                if (P0.c != -1) {
+                    P0.c = -1;
+                    P0.invalidateSelf();
                 }
-                O0.a(503316480);
+                P0.a(503316480);
             } else {
-                gn gnVar2 = O0.a;
+                gn gnVar2 = P0.a;
                 if (z) {
                     i2 = 2131750993;
                 }
-                gnVar2.t(ve6.M0(i2, null), false, true);
+                gnVar2.t(ue6.M0(i2, null), false, true);
             }
-            O0.setBounds(0, 0, O0.getIntrinsicWidth(), gl.M(17.33f));
+            P0.setBounds(0, 0, P0.getIntrinsicWidth(), gl.M(17.33f));
             spannableStringBuilder.append((CharSequence) " S");
-            spannableStringBuilder.setSpan(new zn2(0, O0), spannableStringBuilder.length() - 1, spannableStringBuilder.length(), 33);
+            spannableStringBuilder.setSpan(new zn2(0, P0), spannableStringBuilder.length() - 1, spannableStringBuilder.length(), 33);
         }
-        a87Var2.v = spannableStringBuilder;
+        z77Var2.v = spannableStringBuilder;
         if (arrayList.size() > 0) {
-            a87Var = (a87) m00.g(1, arrayList);
+            z77Var = (z77) m00.g(1, arrayList);
         }
-        if (a87Var != null) {
-            long j3 = a87Var.T;
-            gl6 gl6Var = this.G0;
-            if (!gl6Var.d(j3)) {
-                long j4 = a87Var.T;
+        if (z77Var != null) {
+            long j3 = z77Var.T;
+            fl6 fl6Var = this.G0;
+            if (!fl6Var.d(j3)) {
+                long j4 = z77Var.T;
                 int i3 = R0;
                 R0 = i3 + 1;
-                gl6Var.k(j4, Integer.valueOf(i3));
+                fl6Var.k(j4, Integer.valueOf(i3));
             }
-            a87Var2.m1 = ((Integer) gl6Var.f(a87Var.T)).intValue();
+            z77Var2.m1 = ((Integer) fl6Var.f(z77Var.T)).intValue();
         }
-        return a87Var2;
+        return z77Var2;
     }
 
-    public final void I0(android.os.Bundle r6, long r7) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.kg1.I0(android.os.Bundle, long):void");
+    public final void J0(android.os.Bundle r6, long r7) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.kg1.J0(android.os.Bundle, long):void");
     }
 
-    public final void J0(a87 a87Var) {
+    public final void K0(z77 z77Var) {
         if (getParentActivity() == null) {
             return;
         }
         AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getParentActivity());
-        String M0 = ve6.M0(2131689472, null);
+        String M0 = ue6.M0(2131689472, null);
         hd hdVar = alertDialog$Builder.a;
         hdVar.S = M0;
-        alertDialog$Builder.j(ve6.M0(2131747550, null), null);
-        if (a87Var.D == 3) {
-            hdVar.U = ve6.M0(2131747901, null);
+        alertDialog$Builder.j(ue6.M0(2131747548, null), null);
+        if (z77Var.D == 3) {
+            hdVar.U = ue6.M0(2131747899, null);
         } else {
-            hdVar.U = ve6.a0(null, null, 2131747928, a87Var.F0().mime_type);
+            hdVar.U = ue6.a0(null, null, 2131747926, z77Var.F0().mime_type);
         }
         showDialog(hdVar);
     }
 
-    public final void K0(boolean z) {
+    public final void L0(boolean z) {
         int abs;
         yr yrVar = this.y;
         if (yrVar != null && !this.k0) {
@@ -449,17 +449,17 @@ public final class kg1 extends e implements jr7 {
                     i = 4;
                 }
                 if (K0 <= i && !this.t0 && !this.s0) {
-                    W0(false);
+                    X0(false);
                 }
             }
         }
     }
 
-    public final boolean L0(android.view.View r29, float r30, float r31) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.kg1.L0(android.view.View, float, float):boolean");
+    public final boolean M0(android.view.View r29, float r30, float r31) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.kg1.M0(android.view.View, float, float):boolean");
     }
 
-    public final TextureView M0(boolean z) {
+    public final TextureView N0(boolean z) {
         if (this.parentLayout == null) {
             return null;
         }
@@ -474,12 +474,12 @@ public final class kg1 extends e implements jr7 {
             this.f0 = hxVar;
             hxVar.setBackgroundColor(0);
             if (z) {
-                this.e0.addView(this.f0, uxe.c(-1.0f, -1));
+                this.e0.addView(this.f0, vxe.c(-1.0f, -1));
             }
             TextureView textureView = new TextureView(getParentActivity());
             this.g0 = textureView;
             textureView.setOpaque(false);
-            this.f0.addView(this.g0, uxe.c(-1.0f, -1));
+            this.f0.addView(this.g0, vxe.c(-1.0f, -1));
         }
         if (this.e0.getParent() == null) {
             ig1 ig1Var = this.Y;
@@ -492,9 +492,9 @@ public final class kg1 extends e implements jr7 {
         return this.g0;
     }
 
-    public final void N0() {
+    public final void O0() {
         long j;
-        a87 a87Var;
+        z77 z77Var;
         long j2;
         ArrayList arrayList;
         boolean z;
@@ -511,35 +511,35 @@ public final class kg1 extends e implements jr7 {
         while (true) {
             ArrayList arrayList4 = this.p0;
             if (i3 < arrayList4.size()) {
-                a87 a87Var2 = (a87) arrayList4.get(i3);
-                if (a87Var2 != null && (tL_channelAdminLogEvent2 = a87Var2.L1) != null && (tL_channelAdminLogEvent2.action instanceof TLRPC.TL_channelAdminLogEventActionDeleteMessage)) {
+                z77 z77Var2 = (z77) arrayList4.get(i3);
+                if (z77Var2 != null && (tL_channelAdminLogEvent2 = z77Var2.L1) != null && (tL_channelAdminLogEvent2.action instanceof TLRPC.TL_channelAdminLogEventActionDeleteMessage)) {
                     j = tL_channelAdminLogEvent2.user_id;
                 } else {
                     j = 0;
                 }
-                if (a87Var2.m1 <= 0) {
+                if (z77Var2.m1 <= 0) {
                     int i4 = R0;
                     R0 = i4 + 1;
-                    a87Var2.m1 = i4;
+                    z77Var2.m1 = i4;
                 }
                 int i5 = i3 + 1;
                 if (i5 < arrayList4.size()) {
-                    a87Var = (a87) arrayList4.get(i5);
+                    z77Var = (z77) arrayList4.get(i5);
                 } else {
-                    a87Var = null;
+                    z77Var = null;
                 }
-                if (a87Var != null && (tL_channelAdminLogEvent = a87Var.L1) != null && (tL_channelAdminLogEvent.action instanceof TLRPC.TL_channelAdminLogEventActionDeleteMessage)) {
+                if (z77Var != null && (tL_channelAdminLogEvent = z77Var.L1) != null && (tL_channelAdminLogEvent.action instanceof TLRPC.TL_channelAdminLogEventActionDeleteMessage)) {
                     j2 = tL_channelAdminLogEvent.user_id;
                 } else {
                     j2 = 0;
                 }
                 if (j != 0) {
-                    arrayList3.add(a87Var2);
+                    arrayList3.add(z77Var2);
                 } else {
-                    arrayList2.add(a87Var2);
+                    arrayList2.add(z77Var2);
                 }
                 if (j != j2 && !arrayList3.isEmpty()) {
-                    TLRPC.ReplyMarkup replyMarkup = a87Var2.k.reply_markup;
+                    TLRPC.ReplyMarkup replyMarkup = z77Var2.k.reply_markup;
                     if ((replyMarkup instanceof TLRPC.TL_replyInlineMarkup) && !((TLRPC.TL_replyInlineMarkup) replyMarkup).rows.isEmpty()) {
                         z = true;
                     } else {
@@ -547,35 +547,35 @@ public final class kg1 extends e implements jr7 {
                     }
                     int size = arrayList2.size();
                     ArrayList arrayList5 = new ArrayList();
-                    for (int size2 = arrayList3.size() - 1; size2 >= 0 && ((a87) arrayList3.get(size2)).U == 1; size2--) {
-                        arrayList5.add((a87) arrayList3.remove(size2));
+                    for (int size2 = arrayList3.size() - 1; size2 >= 0 && ((z77) arrayList3.get(size2)).U == 1; size2--) {
+                        arrayList5.add((z77) arrayList3.remove(size2));
                     }
                     if (!arrayList3.isEmpty()) {
-                        a87 a87Var3 = (a87) m00.g(1, arrayList3);
+                        z77 z77Var3 = (z77) m00.g(1, arrayList3);
                         if (TextUtils.isEmpty(this.x0) && arrayList3.size() > 3) {
                             z2 = true;
                         } else {
                             z2 = false;
                         }
-                        Long valueOf = Long.valueOf(a87Var3.T);
+                        Long valueOf = Long.valueOf(z77Var3.T);
                         HashSet hashSet = this.r0;
                         if (!hashSet.contains(valueOf) && z2) {
-                            c1(arrayList3.size() - 1, a87Var3);
-                            arrayList2.add(a87Var3);
+                            d1(arrayList3.size() - 1, z77Var3);
+                            arrayList2.add(z77Var3);
                         } else {
                             for (int i6 = 0; i6 < arrayList3.size(); i6++) {
-                                c1(0, (a87) arrayList3.get(i6));
+                                d1(0, (z77) arrayList3.get(i6));
                             }
                             arrayList2.addAll(arrayList3);
                         }
-                        TLRPC.ReplyMarkup replyMarkup2 = a87Var3.k.reply_markup;
+                        TLRPC.ReplyMarkup replyMarkup2 = z77Var3.k.reply_markup;
                         if ((replyMarkup2 instanceof TLRPC.TL_replyInlineMarkup) && !((TLRPC.TL_replyInlineMarkup) replyMarkup2).rows.isEmpty()) {
                             z3 = true;
                         } else {
                             z3 = false;
                         }
                         if (z != z3) {
-                            a87Var3.M1 = true;
+                            z77Var3.M1 = true;
                             hg1 hg1Var = this.F;
                             if (z) {
                                 i = arrayList3.size() - 1;
@@ -591,16 +591,16 @@ public final class kg1 extends e implements jr7 {
                             }
                             hg1Var2.g(size + i2 + 1);
                         }
-                        long j3 = a87Var2.T;
+                        long j3 = z77Var2.T;
                         arrayList = arrayList3;
-                        arrayList2.add(H0(j3, a87Var2.L1.user_id, arrayList3, hashSet.contains(Long.valueOf(j3)), z2));
+                        arrayList2.add(I0(j3, z77Var2.L1.user_id, arrayList3, hashSet.contains(Long.valueOf(j3)), z2));
                     } else {
                         arrayList = arrayList3;
                     }
                     if (!arrayList5.isEmpty()) {
-                        a87 a87Var4 = (a87) m00.g(1, arrayList5);
+                        z77 z77Var4 = (z77) m00.g(1, arrayList5);
                         arrayList2.addAll(arrayList5);
-                        arrayList2.add(H0(a87Var4.T, a87Var4.L1.user_id, arrayList5, true, false));
+                        arrayList2.add(I0(z77Var4.T, z77Var4.L1.user_id, arrayList5, true, false));
                     }
                     arrayList.clear();
                 } else {
@@ -617,7 +617,7 @@ public final class kg1 extends e implements jr7 {
         }
     }
 
-    public final void P0(boolean z) {
+    public final void Q0(boolean z) {
         if (this.N.getTag() != null && !this.Q) {
             if (!this.T || this.R) {
                 this.N.setTag(null);
@@ -641,41 +641,41 @@ public final class kg1 extends e implements jr7 {
         }
     }
 
-    public final void Q0(int i) {
-        bs3 bs3Var;
-        if (Build.VERSION.SDK_INT >= 31 && (bs3Var = this.d) != null) {
-            if (azd.a(i, 4)) {
-                u15 e = this.glassEngine.e();
+    public final void R0(int i) {
+        as3 as3Var;
+        if (Build.VERSION.SDK_INT >= 31 && (as3Var = this.d) != null) {
+            if (bzd.a(i, 4)) {
+                t15 e = this.glassEngine.e();
                 e.b(this.w.getY(), this.Y.getWidth(), this.w.getY() + this.w.getHeight());
-                bs3Var.h(e);
+                as3Var.h(e);
             }
             ig1 ig1Var = this.Y;
             Objects.requireNonNull(ig1Var);
-            bs3Var.e(new xr0(ig1Var, (byte) 2), this.Y.getWidth(), this.Y.getHeight());
+            as3Var.e(new xr0(ig1Var, (byte) 2), this.Y.getWidth(), this.Y.getHeight());
         }
     }
 
-    public final void R0(int r21, java.util.ArrayList r22, java.lang.Integer r23) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.kg1.R0(int, java.util.ArrayList, java.lang.Integer):void");
+    public final void S0(int r21, java.util.ArrayList r22, java.lang.Integer r23) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.kg1.S0(int, java.util.ArrayList, java.lang.Integer):void");
     }
 
-    public final void S0(ArrayList arrayList, ArrayList arrayList2, ArrayList arrayList3, View view, float f, float f2) {
+    public final void T0(ArrayList arrayList, ArrayList arrayList2, ArrayList arrayList3, View view, float f, float f2) {
         int i;
         boolean z;
         boolean z2;
         ArrayList arrayList4 = arrayList;
         if (!arrayList4.isEmpty() && getParentActivity() != null) {
             int i2 = 0;
-            ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = new ActionBarPopupWindow$ActionBarPopupWindowLayout(2131232583, 0, getResourceProvider(), getParentActivity());
+            ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = new ActionBarPopupWindow$ActionBarPopupWindowLayout(2131232584, 0, getResourceProvider(), getParentActivity());
             actionBarPopupWindow$ActionBarPopupWindowLayout.setMinimumWidth(gl.M(200.0f));
             Rect rect = new Rect();
-            getParentActivity().getResources().getDrawable(2131232583).mutate().getPadding(rect);
-            aub.h(ctb.G8, getResourceProvider(), actionBarPopupWindow$ActionBarPopupWindowLayout);
+            getParentActivity().getResources().getDrawable(2131232584).mutate().getPadding(rect);
+            cub.h(etb.G8, getResourceProvider(), actionBarPopupWindow$ActionBarPopupWindowLayout);
             int size = arrayList2.size();
             int i3 = 0;
             while (i3 < size) {
                 if (arrayList4.get(i3) == null) {
-                    actionBarPopupWindow$ActionBarPopupWindowLayout.a(new j8(getParentActivity(), getResourceProvider()), uxe.o(-1, 8));
+                    actionBarPopupWindow$ActionBarPopupWindowLayout.a(new j8(getParentActivity(), getResourceProvider()), vxe.o(-1, 8));
                 } else {
                     Activity parentActivity = getParentActivity();
                     if (i3 == 0) {
@@ -692,7 +692,7 @@ public final class kg1 extends e implements jr7 {
                     a8Var.setMinimumWidth(gl.M(200.0f));
                     a8Var.j((CharSequence) arrayList2.get(i3), ((Integer) arrayList3.get(i3)).intValue(), null);
                     if (((Integer) arrayList4.get(i3)).intValue() == 35) {
-                        a8Var.d(getThemedColor(ctb.q7), getThemedColor(ctb.p7));
+                        a8Var.d(getThemedColor(etb.q7), getThemedColor(etb.p7));
                     }
                     actionBarPopupWindow$ActionBarPopupWindowLayout.addView(a8Var);
                     a8Var.setOnClickListener(new hf(this, i3, arrayList4, (Integer) arrayList4.get(i3), (byte) 1));
@@ -701,7 +701,7 @@ public final class kg1 extends e implements jr7 {
                 arrayList4 = arrayList;
             }
             vf1 vf1Var = new vf1(this, this.Y.getContext(), (byte) 0);
-            vf1Var.addView(actionBarPopupWindow$ActionBarPopupWindowLayout, uxe.u(-2.0f, -2.0f, 3, 0.0f, 0.0f, 0.0f, 0.0f));
+            vf1Var.addView(actionBarPopupWindow$ActionBarPopupWindowLayout, vxe.u(-2.0f, -2.0f, 3, 0.0f, 0.0f, 0.0f, 0.0f));
             vf1Var.setPopupWindowLayout(actionBarPopupWindow$ActionBarPopupWindowLayout);
             wf1 wf1Var = new wf1(this, vf1Var);
             this.H0 = wf1Var;
@@ -758,7 +758,7 @@ public final class kg1 extends e implements jr7 {
         }
     }
 
-    public final void T0(TLObject tLObject, TLRPC.TL_error tL_error) {
+    public final void U0(TLObject tLObject, TLRPC.TL_error tL_error) {
         TLRPC.ChatFull N0;
         if (tL_error == null) {
             TLRPC.TL_channels_channelParticipants tL_channels_channelParticipants = (TLRPC.TL_channels_channelParticipants) tLObject;
@@ -787,13 +787,13 @@ public final class kg1 extends e implements jr7 {
         }
     }
 
-    public final void U0(TLRPC.TL_channels_adminLogResults tL_channels_adminLogResults) {
+    public final void V0(TLRPC.TL_channels_adminLogResults tL_channels_adminLogResults) {
         TLRPC.Message message;
         TLRPC.MessageReplyHeader messageReplyHeader;
-        a87 a87Var;
+        z77 z77Var;
         int i = 0;
         this.E0.N = false;
-        Z0(false);
+        a1(false);
         fg7.s1(this.currentAccount).j4(tL_channels_adminLogResults.users, false);
         fg7.s1(this.currentAccount).c4(tL_channels_adminLogResults.chats, false);
         ArrayList arrayList = this.p0;
@@ -801,8 +801,8 @@ public final class kg1 extends e implements jr7 {
         for (int i2 = 0; i2 < tL_channels_adminLogResults.events.size(); i2++) {
             TLRPC.TL_channelAdminLogEvent tL_channelAdminLogEvent = tL_channels_adminLogResults.events.get(i2);
             long j = tL_channelAdminLogEvent.id;
-            gl6 gl6Var = this.m0;
-            if (gl6Var.h(j) < 0) {
+            fl6 fl6Var = this.m0;
+            if (fl6Var.h(j) < 0) {
                 TLRPC.ChannelAdminLogEventAction channelAdminLogEventAction = tL_channelAdminLogEvent.action;
                 if (channelAdminLogEventAction instanceof TLRPC.TL_channelAdminLogEventActionParticipantToggleAdmin) {
                     TLRPC.TL_channelAdminLogEventActionParticipantToggleAdmin tL_channelAdminLogEventActionParticipantToggleAdmin = (TLRPC.TL_channelAdminLogEventActionParticipantToggleAdmin) channelAdminLogEventAction;
@@ -810,9 +810,9 @@ public final class kg1 extends e implements jr7 {
                     }
                 }
                 this.P = Math.min(this.P, tL_channelAdminLogEvent.id);
-                a87 a87Var2 = new a87(this.currentAccount, tL_channelAdminLogEvent, arrayList, this.o0, this.f, this.U, false);
-                if (a87Var2.U >= 0) {
-                    gl6Var.k(tL_channelAdminLogEvent.id, a87Var2);
+                z77 z77Var2 = new z77(this.currentAccount, tL_channelAdminLogEvent, arrayList, this.o0, this.f, this.U, false);
+                if (z77Var2.U >= 0) {
+                    fl6Var.k(tL_channelAdminLogEvent.id, z77Var2);
                 }
                 z = true;
             }
@@ -820,38 +820,38 @@ public final class kg1 extends e implements jr7 {
         arrayList.size();
         ArrayList arrayList2 = new ArrayList();
         for (int size = arrayList.size(); size < arrayList.size(); size++) {
-            a87 a87Var3 = (a87) arrayList.get(size);
-            if (a87Var3 != null && a87Var3.U != 0 && a87Var3.L1() >= 0) {
-                this.n0.k(a87Var3.L1(), a87Var3);
+            z77 z77Var3 = (z77) arrayList.get(size);
+            if (z77Var3 != null && z77Var3.U != 0 && z77Var3.L1() >= 0) {
+                this.n0.k(z77Var3.L1(), z77Var3);
             }
-            if (a87Var3 != null && (message = a87Var3.k) != null && (messageReplyHeader = message.reply_to) != null) {
+            if (z77Var3 != null && (message = z77Var3.k) != null && (messageReplyHeader = message.reply_to) != null) {
                 if (messageReplyHeader.reply_to_peer_id == null) {
                     int i3 = 0;
                     while (true) {
                         if (i3 < arrayList.size()) {
                             if (size != i3) {
-                                a87Var = (a87) arrayList.get(i3);
-                                if (a87Var.U != 1 && a87Var.L1() == messageReplyHeader.reply_to_msg_id) {
+                                z77Var = (z77) arrayList.get(i3);
+                                if (z77Var.U != 1 && z77Var.L1() == messageReplyHeader.reply_to_msg_id) {
                                     break;
                                 }
                             }
                             i3++;
                         } else {
-                            a87Var = null;
+                            z77Var = null;
                             break;
                         }
                     }
-                    if (a87Var != null) {
-                        a87Var3.C = a87Var;
+                    if (z77Var != null) {
+                        z77Var3.C = z77Var;
                     }
                 }
-                arrayList2.add(a87Var3);
+                arrayList2.add(z77Var3);
             }
         }
         if (!arrayList2.isEmpty()) {
-            ov6.d0(this.currentAccount).Z0(arrayList2, -this.f.id, 0, 0L, new sf1(this, (byte) 1), getClassGuid(), null);
+            nv6.d0(this.currentAccount).Z0(arrayList2, -this.f.id, 0, 0L, new sf1(this, (byte) 1), getClassGuid(), null);
         }
-        N0();
+        O0();
         this.t0 = false;
         if (!z) {
             this.s0 = true;
@@ -871,11 +871,11 @@ public final class kg1 extends e implements jr7 {
         }
     }
 
-    public final void V0(TLRPC.TL_channels_adminLogResults tL_channels_adminLogResults) {
+    public final void W0(TLRPC.TL_channels_adminLogResults tL_channels_adminLogResults) {
         TLRPC.TL_channelAdminLogEvent tL_channelAdminLogEvent;
         this.u0 = false;
         this.E0.N = false;
-        Z0(false);
+        a1(false);
         fg7.s1(this.currentAccount).j4(tL_channels_adminLogResults.users, false);
         fg7.s1(this.currentAccount).c4(tL_channels_adminLogResults.chats, false);
         ArrayList arrayList = new ArrayList();
@@ -884,8 +884,8 @@ public final class kg1 extends e implements jr7 {
         for (int i = 0; i < tL_channels_adminLogResults.events.size(); i++) {
             TLRPC.TL_channelAdminLogEvent tL_channelAdminLogEvent2 = tL_channels_adminLogResults.events.get(i);
             long j = tL_channelAdminLogEvent2.id;
-            gl6 gl6Var = this.m0;
-            if (gl6Var.h(j) < 0) {
+            fl6 fl6Var = this.m0;
+            if (fl6Var.h(j) < 0) {
                 TLRPC.ChannelAdminLogEventAction channelAdminLogEventAction = tL_channelAdminLogEvent2.action;
                 if (channelAdminLogEventAction instanceof TLRPC.TL_channelAdminLogEventActionParticipantToggleAdmin) {
                     TLRPC.TL_channelAdminLogEventActionParticipantToggleAdmin tL_channelAdminLogEventActionParticipantToggleAdmin = (TLRPC.TL_channelAdminLogEventActionParticipantToggleAdmin) channelAdminLogEventAction;
@@ -893,21 +893,21 @@ public final class kg1 extends e implements jr7 {
                     }
                 }
                 this.P = Math.min(this.P, tL_channelAdminLogEvent2.id);
-                a87 a87Var = new a87(this.currentAccount, tL_channelAdminLogEvent2, arrayList, hashMap, this.f, this.U, false);
-                if (a87Var.U >= 0 && (((tL_channelAdminLogEvent = a87Var.L1) == null || !(tL_channelAdminLogEvent.action instanceof TLRPC.TL_channelAdminLogEventActionDeleteMessage)) && !gl6Var.d(tL_channelAdminLogEvent2.id))) {
-                    this.p0.add(0, a87Var);
-                    gl6Var.k(tL_channelAdminLogEvent2.id, a87Var);
+                z77 z77Var = new z77(this.currentAccount, tL_channelAdminLogEvent2, arrayList, hashMap, this.f, this.U, false);
+                if (z77Var.U >= 0 && (((tL_channelAdminLogEvent = z77Var.L1) == null || !(tL_channelAdminLogEvent.action instanceof TLRPC.TL_channelAdminLogEventActionDeleteMessage)) && !fl6Var.d(tL_channelAdminLogEvent2.id))) {
+                    this.p0.add(0, z77Var);
+                    fl6Var.k(tL_channelAdminLogEvent2.id, z77Var);
                     z = true;
                 }
             }
         }
         if (this.F != null && z) {
-            N0();
+            O0();
             this.F.f();
         }
     }
 
-    public final void W0(boolean z) {
+    public final void X0(boolean z) {
         hg1 hg1Var;
         if (!this.t0) {
             ArrayList arrayList = this.p0;
@@ -922,7 +922,7 @@ public final class kg1 extends e implements jr7 {
                 this.m0.b();
                 arrayList.clear();
                 this.o0.clear();
-                N0();
+                O0();
             }
             this.t0 = true;
             TLRPC.TL_channels_getAdminLog tL_channels_getAdminLog = new TLRPC.TL_channels_getAdminLog();
@@ -946,7 +946,7 @@ public final class kg1 extends e implements jr7 {
                     tL_channels_getAdminLog.admins.add(fg7.s1(this.currentAccount).q1((TLRPC.User) this.y0.n(i)));
                 }
             }
-            f1();
+            g1();
             ConnectionsManager.getInstance(this.currentAccount).sendRequest(tL_channels_getAdminLog, new of1(this, (byte) 3));
             if (z && (hg1Var = this.F) != null) {
                 hg1Var.f();
@@ -954,13 +954,13 @@ public final class kg1 extends e implements jr7 {
         }
     }
 
-    public final void X0() {
+    public final void Y0() {
         if (this.w != null && !this.p0.isEmpty()) {
             this.y.g1(this.q0.size() - 1, (-100000) - this.w.getPaddingTop());
         }
     }
 
-    public final void Y0() {
+    public final void Z0() {
         if (this.u0) {
             return;
         }
@@ -985,7 +985,7 @@ public final class kg1 extends e implements jr7 {
         ConnectionsManager.getInstance(this.currentAccount).sendRequest(tL_channels_getAdminLog, new of1(this, (byte) 0));
     }
 
-    public final void Z0(boolean z) {
+    public final void a1(boolean z) {
         int i;
         long j;
         eu euVar = this.w;
@@ -1033,7 +1033,166 @@ public final class kg1 extends e implements jr7 {
         }
     }
 
-    public final int a1(a87 a87Var) {
+    @Override
+    public final void addThemeColorKeys(HashSet hashSet) {
+        super.addThemeColorKeys(hashSet);
+        hashSet.add(Integer.valueOf(etb.yj));
+        hashSet.add(Integer.valueOf(etb.xj));
+        hashSet.add(Integer.valueOf(etb.wj));
+        hashSet.add(Integer.valueOf(etb.wf));
+        hashSet.add(Integer.valueOf(etb.vf));
+        hashSet.add(Integer.valueOf(etb.Gc));
+        hashSet.add(Integer.valueOf(etb.hf));
+        hashSet.add(Integer.valueOf(etb.Ic));
+        hashSet.add(Integer.valueOf(etb.Hc));
+        hashSet.add(Integer.valueOf(etb.kf));
+        hashSet.add(Integer.valueOf(etb.jf));
+        hashSet.add(Integer.valueOf(etb.md));
+        hashSet.add(Integer.valueOf(etb.af));
+        hashSet.add(Integer.valueOf(etb.ld));
+        hashSet.add(Integer.valueOf(etb.Ze));
+        hashSet.add(Integer.valueOf(etb.Hb));
+        hashSet.add(Integer.valueOf(etb.Fc));
+        hashSet.add(Integer.valueOf(etb.Gb));
+        hashSet.add(Integer.valueOf(etb.Ec));
+        hashSet.add(Integer.valueOf(etb.Rb));
+        hashSet.add(Integer.valueOf(etb.Ld));
+        hashSet.add(Integer.valueOf(etb.Be));
+        hashSet.add(Integer.valueOf(etb.Cc));
+        hashSet.add(Integer.valueOf(etb.Ae));
+        hashSet.add(Integer.valueOf(etb.Bc));
+        hashSet.add(Integer.valueOf(etb.ze));
+        hashSet.add(Integer.valueOf(etb.Ac));
+        hashSet.add(Integer.valueOf(etb.ye));
+        hashSet.add(Integer.valueOf(etb.zc));
+        hashSet.add(Integer.valueOf(etb.xe));
+        hashSet.add(Integer.valueOf(etb.yc));
+        hashSet.add(Integer.valueOf(etb.we));
+        hashSet.add(Integer.valueOf(etb.xc));
+        hashSet.add(Integer.valueOf(etb.ve));
+        hashSet.add(Integer.valueOf(etb.wc));
+        hashSet.add(Integer.valueOf(etb.ue));
+        hashSet.add(Integer.valueOf(etb.vc));
+        hashSet.add(Integer.valueOf(etb.te));
+        hashSet.add(Integer.valueOf(etb.uc));
+        hashSet.add(Integer.valueOf(etb.se));
+        hashSet.add(Integer.valueOf(etb.tc));
+        hashSet.add(Integer.valueOf(etb.re));
+        hashSet.add(Integer.valueOf(etb.sc));
+        hashSet.add(Integer.valueOf(etb.qe));
+        hashSet.add(Integer.valueOf(etb.rc));
+        hashSet.add(Integer.valueOf(etb.pe));
+        hashSet.add(Integer.valueOf(etb.qc));
+        hashSet.add(Integer.valueOf(etb.me));
+        hashSet.add(Integer.valueOf(etb.oe));
+        hashSet.add(Integer.valueOf(etb.ne));
+        hashSet.add(Integer.valueOf(etb.le));
+        hashSet.add(Integer.valueOf(etb.mc));
+        hashSet.add(Integer.valueOf(etb.ke));
+        hashSet.add(Integer.valueOf(etb.lc));
+        hashSet.add(Integer.valueOf(etb.je));
+        hashSet.add(Integer.valueOf(etb.kc));
+        hashSet.add(Integer.valueOf(etb.ie));
+        hashSet.add(Integer.valueOf(etb.cc));
+        hashSet.add(Integer.valueOf(etb.ge));
+        hashSet.add(Integer.valueOf(etb.ec));
+        hashSet.add(Integer.valueOf(etb.fe));
+        hashSet.add(Integer.valueOf(etb.jc));
+        hashSet.add(Integer.valueOf(etb.ee));
+        hashSet.add(Integer.valueOf(etb.be));
+        hashSet.add(Integer.valueOf(etb.ic));
+        hashSet.add(Integer.valueOf(etb.ae));
+        hashSet.add(Integer.valueOf(etb.hc));
+        hashSet.add(Integer.valueOf(etb.Zd));
+        hashSet.add(Integer.valueOf(etb.Yd));
+        hashSet.add(Integer.valueOf(etb.Yb));
+        hashSet.add(Integer.valueOf(etb.Ud));
+        hashSet.add(Integer.valueOf(etb.Xb));
+        hashSet.add(Integer.valueOf(etb.Td));
+        hashSet.add(Integer.valueOf(etb.Sd));
+        hashSet.add(Integer.valueOf(etb.Wb));
+        hashSet.add(Integer.valueOf(etb.Rd));
+        hashSet.add(Integer.valueOf(etb.Vb));
+        hashSet.add(Integer.valueOf(etb.Qd));
+        hashSet.add(Integer.valueOf(etb.Ub));
+        hashSet.add(Integer.valueOf(etb.Pd));
+        hashSet.add(Integer.valueOf(etb.Od));
+        hashSet.add(Integer.valueOf(etb.Md));
+        hashSet.add(Integer.valueOf(etb.Id));
+        hashSet.add(Integer.valueOf(etb.Qb));
+        hashSet.add(Integer.valueOf(etb.Hd));
+        hashSet.add(Integer.valueOf(etb.Pb));
+        hashSet.add(Integer.valueOf(etb.Fd));
+        hashSet.add(Integer.valueOf(etb.Ed));
+        hashSet.add(Integer.valueOf(etb.Dd));
+        hashSet.add(Integer.valueOf(etb.Cd));
+        hashSet.add(Integer.valueOf(etb.Ob));
+        hashSet.add(Integer.valueOf(etb.Bd));
+        hashSet.add(Integer.valueOf(etb.Ad));
+        hashSet.add(Integer.valueOf(etb.zd));
+        hashSet.add(Integer.valueOf(etb.xd));
+        hashSet.add(Integer.valueOf(etb.wd));
+        hashSet.add(Integer.valueOf(etb.qa));
+        hashSet.add(Integer.valueOf(etb.r7));
+        hashSet.add(Integer.valueOf(etb.zb));
+        hashSet.add(Integer.valueOf(etb.vd));
+        hashSet.add(Integer.valueOf(etb.ud));
+        hashSet.add(Integer.valueOf(etb.Nb));
+        hashSet.add(Integer.valueOf(etb.Mb));
+        hashSet.add(Integer.valueOf(etb.td));
+        hashSet.add(Integer.valueOf(etb.sd));
+        hashSet.add(Integer.valueOf(etb.rd));
+        hashSet.add(Integer.valueOf(etb.Lb));
+        hashSet.add(Integer.valueOf(etb.Kb));
+        hashSet.add(Integer.valueOf(etb.qd));
+        hashSet.add(Integer.valueOf(etb.pd));
+        hashSet.add(Integer.valueOf(etb.od));
+        hashSet.add(Integer.valueOf(etb.Jb));
+        hashSet.add(Integer.valueOf(etb.Ib));
+        hashSet.add(Integer.valueOf(etb.jd));
+        hashSet.add(Integer.valueOf(etb.Db));
+        hashSet.add(Integer.valueOf(etb.Cb));
+        hashSet.add(Integer.valueOf(etb.Bb));
+        hashSet.add(Integer.valueOf(etb.Ab));
+        hashSet.add(Integer.valueOf(etb.Yc));
+        hashSet.add(Integer.valueOf(etb.Xc));
+        hashSet.add(Integer.valueOf(etb.Wc));
+        hashSet.add(Integer.valueOf(etb.Vc));
+        hashSet.add(Integer.valueOf(etb.dd));
+        hashSet.add(Integer.valueOf(etb.cd));
+        hashSet.add(Integer.valueOf(etb.bd));
+        hashSet.add(Integer.valueOf(etb.ad));
+        hashSet.add(Integer.valueOf(etb.sb));
+        hashSet.add(Integer.valueOf(etb.wb));
+        hashSet.add(Integer.valueOf(etb.vb));
+        hashSet.add(Integer.valueOf(etb.ub));
+        hashSet.add(Integer.valueOf(etb.rb));
+        hashSet.add(Integer.valueOf(etb.tb));
+        hashSet.add(Integer.valueOf(etb.ta));
+        hashSet.add(Integer.valueOf(etb.Uc));
+        hashSet.add(Integer.valueOf(etb.ra));
+        hashSet.add(Integer.valueOf(etb.o8));
+        hashSet.add(Integer.valueOf(etb.n8));
+        hashSet.add(Integer.valueOf(etb.m8));
+        hashSet.add(Integer.valueOf(etb.l8));
+        hashSet.add(Integer.valueOf(etb.k8));
+        hashSet.add(Integer.valueOf(etb.j8));
+        hashSet.add(Integer.valueOf(etb.i8));
+        hashSet.add(Integer.valueOf(etb.U7));
+        hashSet.add(Integer.valueOf(etb.T7));
+        hashSet.add(Integer.valueOf(etb.S7));
+        hashSet.add(Integer.valueOf(etb.R7));
+        hashSet.add(Integer.valueOf(etb.Q7));
+        hashSet.add(Integer.valueOf(etb.P7));
+        hashSet.add(Integer.valueOf(etb.O7));
+        hashSet.add(Integer.valueOf(etb.J7));
+        hashSet.add(Integer.valueOf(etb.t8));
+        hashSet.add(Integer.valueOf(etb.B8));
+        hashSet.add(Integer.valueOf(etb.v8));
+        hashSet.add(Integer.valueOf(etb.s8));
+    }
+
+    public final int b1(z77 z77Var) {
         yc2 yc2Var = this.K0;
         if (yc2Var != null) {
             yc2Var.ud = 0;
@@ -1042,167 +1201,8 @@ public final class kg1 extends e implements jr7 {
         return 0;
     }
 
-    @Override
-    public final void addThemeColorKeys(HashSet hashSet) {
-        super.addThemeColorKeys(hashSet);
-        hashSet.add(Integer.valueOf(ctb.yj));
-        hashSet.add(Integer.valueOf(ctb.xj));
-        hashSet.add(Integer.valueOf(ctb.wj));
-        hashSet.add(Integer.valueOf(ctb.wf));
-        hashSet.add(Integer.valueOf(ctb.vf));
-        hashSet.add(Integer.valueOf(ctb.Gc));
-        hashSet.add(Integer.valueOf(ctb.hf));
-        hashSet.add(Integer.valueOf(ctb.Ic));
-        hashSet.add(Integer.valueOf(ctb.Hc));
-        hashSet.add(Integer.valueOf(ctb.kf));
-        hashSet.add(Integer.valueOf(ctb.jf));
-        hashSet.add(Integer.valueOf(ctb.md));
-        hashSet.add(Integer.valueOf(ctb.af));
-        hashSet.add(Integer.valueOf(ctb.ld));
-        hashSet.add(Integer.valueOf(ctb.Ze));
-        hashSet.add(Integer.valueOf(ctb.Hb));
-        hashSet.add(Integer.valueOf(ctb.Fc));
-        hashSet.add(Integer.valueOf(ctb.Gb));
-        hashSet.add(Integer.valueOf(ctb.Ec));
-        hashSet.add(Integer.valueOf(ctb.Rb));
-        hashSet.add(Integer.valueOf(ctb.Ld));
-        hashSet.add(Integer.valueOf(ctb.Be));
-        hashSet.add(Integer.valueOf(ctb.Cc));
-        hashSet.add(Integer.valueOf(ctb.Ae));
-        hashSet.add(Integer.valueOf(ctb.Bc));
-        hashSet.add(Integer.valueOf(ctb.ze));
-        hashSet.add(Integer.valueOf(ctb.Ac));
-        hashSet.add(Integer.valueOf(ctb.ye));
-        hashSet.add(Integer.valueOf(ctb.zc));
-        hashSet.add(Integer.valueOf(ctb.xe));
-        hashSet.add(Integer.valueOf(ctb.yc));
-        hashSet.add(Integer.valueOf(ctb.we));
-        hashSet.add(Integer.valueOf(ctb.xc));
-        hashSet.add(Integer.valueOf(ctb.ve));
-        hashSet.add(Integer.valueOf(ctb.wc));
-        hashSet.add(Integer.valueOf(ctb.ue));
-        hashSet.add(Integer.valueOf(ctb.vc));
-        hashSet.add(Integer.valueOf(ctb.te));
-        hashSet.add(Integer.valueOf(ctb.uc));
-        hashSet.add(Integer.valueOf(ctb.se));
-        hashSet.add(Integer.valueOf(ctb.tc));
-        hashSet.add(Integer.valueOf(ctb.re));
-        hashSet.add(Integer.valueOf(ctb.sc));
-        hashSet.add(Integer.valueOf(ctb.qe));
-        hashSet.add(Integer.valueOf(ctb.rc));
-        hashSet.add(Integer.valueOf(ctb.pe));
-        hashSet.add(Integer.valueOf(ctb.qc));
-        hashSet.add(Integer.valueOf(ctb.me));
-        hashSet.add(Integer.valueOf(ctb.oe));
-        hashSet.add(Integer.valueOf(ctb.ne));
-        hashSet.add(Integer.valueOf(ctb.le));
-        hashSet.add(Integer.valueOf(ctb.mc));
-        hashSet.add(Integer.valueOf(ctb.ke));
-        hashSet.add(Integer.valueOf(ctb.lc));
-        hashSet.add(Integer.valueOf(ctb.je));
-        hashSet.add(Integer.valueOf(ctb.kc));
-        hashSet.add(Integer.valueOf(ctb.ie));
-        hashSet.add(Integer.valueOf(ctb.cc));
-        hashSet.add(Integer.valueOf(ctb.ge));
-        hashSet.add(Integer.valueOf(ctb.ec));
-        hashSet.add(Integer.valueOf(ctb.fe));
-        hashSet.add(Integer.valueOf(ctb.jc));
-        hashSet.add(Integer.valueOf(ctb.ee));
-        hashSet.add(Integer.valueOf(ctb.be));
-        hashSet.add(Integer.valueOf(ctb.ic));
-        hashSet.add(Integer.valueOf(ctb.ae));
-        hashSet.add(Integer.valueOf(ctb.hc));
-        hashSet.add(Integer.valueOf(ctb.Zd));
-        hashSet.add(Integer.valueOf(ctb.Yd));
-        hashSet.add(Integer.valueOf(ctb.Yb));
-        hashSet.add(Integer.valueOf(ctb.Ud));
-        hashSet.add(Integer.valueOf(ctb.Xb));
-        hashSet.add(Integer.valueOf(ctb.Td));
-        hashSet.add(Integer.valueOf(ctb.Sd));
-        hashSet.add(Integer.valueOf(ctb.Wb));
-        hashSet.add(Integer.valueOf(ctb.Rd));
-        hashSet.add(Integer.valueOf(ctb.Vb));
-        hashSet.add(Integer.valueOf(ctb.Qd));
-        hashSet.add(Integer.valueOf(ctb.Ub));
-        hashSet.add(Integer.valueOf(ctb.Pd));
-        hashSet.add(Integer.valueOf(ctb.Od));
-        hashSet.add(Integer.valueOf(ctb.Md));
-        hashSet.add(Integer.valueOf(ctb.Id));
-        hashSet.add(Integer.valueOf(ctb.Qb));
-        hashSet.add(Integer.valueOf(ctb.Hd));
-        hashSet.add(Integer.valueOf(ctb.Pb));
-        hashSet.add(Integer.valueOf(ctb.Fd));
-        hashSet.add(Integer.valueOf(ctb.Ed));
-        hashSet.add(Integer.valueOf(ctb.Dd));
-        hashSet.add(Integer.valueOf(ctb.Cd));
-        hashSet.add(Integer.valueOf(ctb.Ob));
-        hashSet.add(Integer.valueOf(ctb.Bd));
-        hashSet.add(Integer.valueOf(ctb.Ad));
-        hashSet.add(Integer.valueOf(ctb.zd));
-        hashSet.add(Integer.valueOf(ctb.xd));
-        hashSet.add(Integer.valueOf(ctb.wd));
-        hashSet.add(Integer.valueOf(ctb.qa));
-        hashSet.add(Integer.valueOf(ctb.r7));
-        hashSet.add(Integer.valueOf(ctb.zb));
-        hashSet.add(Integer.valueOf(ctb.vd));
-        hashSet.add(Integer.valueOf(ctb.ud));
-        hashSet.add(Integer.valueOf(ctb.Nb));
-        hashSet.add(Integer.valueOf(ctb.Mb));
-        hashSet.add(Integer.valueOf(ctb.td));
-        hashSet.add(Integer.valueOf(ctb.sd));
-        hashSet.add(Integer.valueOf(ctb.rd));
-        hashSet.add(Integer.valueOf(ctb.Lb));
-        hashSet.add(Integer.valueOf(ctb.Kb));
-        hashSet.add(Integer.valueOf(ctb.qd));
-        hashSet.add(Integer.valueOf(ctb.pd));
-        hashSet.add(Integer.valueOf(ctb.od));
-        hashSet.add(Integer.valueOf(ctb.Jb));
-        hashSet.add(Integer.valueOf(ctb.Ib));
-        hashSet.add(Integer.valueOf(ctb.jd));
-        hashSet.add(Integer.valueOf(ctb.Db));
-        hashSet.add(Integer.valueOf(ctb.Cb));
-        hashSet.add(Integer.valueOf(ctb.Bb));
-        hashSet.add(Integer.valueOf(ctb.Ab));
-        hashSet.add(Integer.valueOf(ctb.Yc));
-        hashSet.add(Integer.valueOf(ctb.Xc));
-        hashSet.add(Integer.valueOf(ctb.Wc));
-        hashSet.add(Integer.valueOf(ctb.Vc));
-        hashSet.add(Integer.valueOf(ctb.dd));
-        hashSet.add(Integer.valueOf(ctb.cd));
-        hashSet.add(Integer.valueOf(ctb.bd));
-        hashSet.add(Integer.valueOf(ctb.ad));
-        hashSet.add(Integer.valueOf(ctb.sb));
-        hashSet.add(Integer.valueOf(ctb.wb));
-        hashSet.add(Integer.valueOf(ctb.vb));
-        hashSet.add(Integer.valueOf(ctb.ub));
-        hashSet.add(Integer.valueOf(ctb.rb));
-        hashSet.add(Integer.valueOf(ctb.tb));
-        hashSet.add(Integer.valueOf(ctb.ta));
-        hashSet.add(Integer.valueOf(ctb.Uc));
-        hashSet.add(Integer.valueOf(ctb.ra));
-        hashSet.add(Integer.valueOf(ctb.o8));
-        hashSet.add(Integer.valueOf(ctb.n8));
-        hashSet.add(Integer.valueOf(ctb.m8));
-        hashSet.add(Integer.valueOf(ctb.l8));
-        hashSet.add(Integer.valueOf(ctb.k8));
-        hashSet.add(Integer.valueOf(ctb.j8));
-        hashSet.add(Integer.valueOf(ctb.i8));
-        hashSet.add(Integer.valueOf(ctb.U7));
-        hashSet.add(Integer.valueOf(ctb.T7));
-        hashSet.add(Integer.valueOf(ctb.S7));
-        hashSet.add(Integer.valueOf(ctb.R7));
-        hashSet.add(Integer.valueOf(ctb.Q7));
-        hashSet.add(Integer.valueOf(ctb.P7));
-        hashSet.add(Integer.valueOf(ctb.O7));
-        hashSet.add(Integer.valueOf(ctb.J7));
-        hashSet.add(Integer.valueOf(ctb.t8));
-        hashSet.add(Integer.valueOf(ctb.B8));
-        hashSet.add(Integer.valueOf(ctb.v8));
-        hashSet.add(Integer.valueOf(ctb.s8));
-    }
-
-    public final void b1(defpackage.a87 r17) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.kg1.b1(a87):void");
+    public final void c1(defpackage.z77 r17) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.kg1.c1(z77):void");
     }
 
     @Override
@@ -1215,7 +1215,7 @@ public final class kg1 extends e implements jr7 {
         }
         this.V = false;
         this.hasOwnBackground = true;
-        ctb.J(context, false);
+        etb.J(context, false);
         this.actionBar.setAddToContainer(false);
         this.actionBar.setCastShadows(false);
         this.actionBar.setBackground(null);
@@ -1234,36 +1234,36 @@ public final class kg1 extends e implements jr7 {
         }
         g92Var.m0 = true;
         this.J.setOccupyStatusBar(!gl.P1());
-        this.actionBar.addView(this.J, 0, uxe.d(-2, -1.0f, 51, 54.0f, 0.0f, 52.0f, 0.0f));
-        r7 a = this.actionBar.x().a(0, 2131232505);
+        this.actionBar.addView(this.J, 0, vxe.d(-2, -1.0f, 51, 54.0f, 0.0f, 52.0f, 0.0f));
+        r7 a = this.actionBar.x().a(0, 2131232506);
         a.N();
         a.I = new b20(this, (byte) 1);
         this.O = a;
-        a.setSearchFieldHint(ve6.M0(2131745556, null));
+        a.setSearchFieldHint(ue6.M0(2131745554, null));
         this.O.setSearchPaddingStart(7);
         this.J.setEnabled(false);
         g92 g92Var2 = this.J;
         TLRPC.Chat chat = this.f;
         g92Var2.setTitle(chat.title);
-        this.J.setSubtitle(ve6.M0(2131751031, null));
+        this.J.setSubtitle(ue6.M0(2131751031, null));
         this.J.setChatAvatar(chat);
         ag1 ag1Var = new ag1(this, context);
         this.fragmentView = ag1Var;
         this.Y = ag1Var;
         ag1Var.setOccupyStatusBar(!gl.P1());
-        this.Y.U(ctb.r0());
+        this.Y.U(etb.r0());
         a aVar = this.actionBar;
-        bm0 o = hzd.o(this.resourceProvider);
+        bm0 o = izd.o(this.resourceProvider);
         wl0 wl0Var = this.c;
         aVar.T(wl0Var, o, false);
         FrameLayout frameLayout = new FrameLayout(context);
         this.I = frameLayout;
         frameLayout.setVisibility(4);
-        this.Y.addView(this.I, uxe.e(-1, -2, 17));
+        this.Y.addView(this.I, vxe.e(-1, -2, 17));
         this.I.setOnTouchListener(new p8((byte) 24));
         LinearLayout linearLayout = new LinearLayout(context);
         this.K = linearLayout;
-        linearLayout.setBackground(new dz9(this.M, this.Y, gl.M(12.0f), ctb.f2));
+        linearLayout.setBackground(new ez9(this.M, this.Y, gl.M(12.0f), etb.f2));
         this.K.setOrientation(1);
         ImageView imageView = new ImageView(context);
         this.L = imageView;
@@ -1272,20 +1272,20 @@ public final class kg1 extends e implements jr7 {
         this.L.setImageResource(2131231618);
         this.L.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
         this.L.setVisibility(8);
-        this.K.addView(this.L, uxe.t(54, 54, 17, 16, 20, 16, -4));
+        this.K.addView(this.L, vxe.t(54, 54, 17, 16, 20, 16, -4));
         wb wbVar = new wb(context, (byte) 14);
         this.M = wbVar;
         wbVar.setTextSize(1, 14.0f);
         this.M.setGravity(17);
         wb wbVar2 = this.M;
-        int i2 = ctb.Zc;
-        aub.X(wbVar2, i2, null);
+        int i2 = etb.Zc;
+        cub.X(wbVar2, i2, null);
         this.M.setPadding(gl.M(8.0f), gl.M(5.0f), gl.M(8.0f), gl.M(5.0f));
-        this.K.addView(this.M, uxe.t(-2, -2, 17, 0, 0, 0, 0));
-        this.I.addView(this.K, uxe.d(-2, -2.0f, 17, 20.0f, 0.0f, 20.0f, 0.0f));
+        this.K.addView(this.M, vxe.t(-2, -2, 17, 0, 0, 0, 0));
+        this.I.addView(this.K, vxe.d(-2, -2.0f, 17, 20.0f, 0.0f, 20.0f, 0.0f));
         eu euVar = new eu((byte) 5, context, this);
         this.w = euVar;
-        euVar.setOnItemClickListener(new yl6(this, (byte) 15));
+        euVar.setOnItemClickListener(new xl6(this, (byte) 15));
         this.w.setTag(1);
         this.w.setVerticalScrollBarEnabled(true);
         eu euVar2 = this.w;
@@ -1308,11 +1308,11 @@ public final class kg1 extends e implements jr7 {
         yrVar.i1(1);
         this.y.k1(true);
         this.w.setLayoutManager(this.y);
-        lz6 lz6Var = new lz6(this.w, this.y);
-        this.E = lz6Var;
-        lz6Var.n = new pf1(this);
-        lz6Var.r = this.M0;
-        this.Y.addView(this.w, uxe.c(-1.0f, -1));
+        kz6 kz6Var = new kz6(this.w, this.y);
+        this.E = kz6Var;
+        kz6Var.n = new pf1(this);
+        kz6Var.r = this.M0;
+        this.Y.addView(this.w, vxe.c(-1.0f, -1));
         this.w.setOnScrollListener(new y(this));
         this.glassEngine.b(this.w);
         int i5 = this.i0;
@@ -1327,28 +1327,28 @@ public final class kg1 extends e implements jr7 {
         this.X.setFadeHeightTop(gl.M(60.0f));
         this.X.setFadeZoneBottom(gl.M(7.0f) + gl.M(44.0f) + gl.M(9.0f) + gl.n);
         this.X.setFadeHeightBottom(gl.M(60.0f));
-        this.Y.addView(this.X, uxe.c(-1.0f, -1));
+        this.Y.addView(this.X, vxe.c(-1.0f, -1));
         FrameLayout frameLayout2 = new FrameLayout(context);
         this.n = frameLayout2;
         frameLayout2.setVisibility(4);
-        this.Y.addView(this.n, uxe.e(-1, -1, 51));
+        this.Y.addView(this.n, vxe.e(-1, -1, 51));
         View view = new View(context);
         this.r = view;
-        view.setBackground(new dz9(this.r, this.Y, gl.M(18.0f), ctb.f2));
-        this.n.addView(this.r, uxe.e(36, 36, 17));
+        view.setBackground(new ez9(this.r, this.Y, gl.M(18.0f), etb.f2));
+        this.n.addView(this.r, vxe.e(36, 36, 17));
         RadialProgressView radialProgressView = new RadialProgressView(context, null);
         this.s = radialProgressView;
         radialProgressView.setSize(gl.M(28.0f));
-        this.s.setProgressColor(ctb.w0(null, i2, false));
-        this.n.addView(this.s, uxe.e(32, 32, 17));
+        this.s.setProgressColor(etb.w0(null, i2, false));
+        this.n.addView(this.s, vxe.e(32, 32, 17));
         rl1 rl1Var = new rl1(context);
         this.N = rl1Var;
         rl1Var.setAlpha(0.0f);
         this.N.setImportantForAccessibility(2);
-        this.Y.addView(this.N, uxe.d(-2, -2.0f, 49, 0.0f, 4.0f, 0.0f, 0.0f));
+        this.Y.addView(this.N, vxe.d(-2, -2.0f, 49, 0.0f, 4.0f, 0.0f, 0.0f));
         this.Y.addView(this.actionBar);
-        ysb ysbVar = this.resourceProvider;
-        uv1 uv1Var = new uv1(context, ysbVar, hzd.b(ysbVar), wl0Var);
+        atb atbVar = this.resourceProvider;
+        uv1 uv1Var = new uv1(context, atbVar, izd.b(atbVar), wl0Var);
         this.H = uv1Var;
         uv1Var.setTotalVisibilityFactor(1.0f);
         this.H.setTranslationY(-gl.n);
@@ -1356,9 +1356,9 @@ public final class kg1 extends e implements jr7 {
         uv1 uv1Var2 = this.H;
         ul0 c = uv1Var2.n.c(uv1Var2, null, false);
         c.q(uv1Var2.r);
-        yo8.r(c, gl.M(22.0f), 6.0f);
+        zo8.r(c, gl.M(22.0f), 6.0f);
         uv1Var2.w = c;
-        this.Y.addView(this.H, uxe.d(-1, 56.0f, 80, 54.0f, 0.0f, 0.0f, 3.0f));
+        this.Y.addView(this.H, vxe.d(-1, 56.0f, 80, 54.0f, 0.0f, 0.0f, 3.0f));
         TextView textView = new TextView(context);
         this.G = textView;
         textView.setOnClickListener(new View.OnClickListener(this) {
@@ -1387,12 +1387,12 @@ public final class kg1 extends e implements jr7 {
                         boolean z = kg1Var.f.megagroup;
                         hd hdVar = alertDialog$Builder.a;
                         if (z) {
-                            hdVar.U = gl.T2(ve6.M0(2131750934, null));
+                            hdVar.U = gl.T2(ue6.M0(2131750934, null));
                         } else {
-                            hdVar.U = gl.T2(ve6.M0(2131750933, null));
+                            hdVar.U = gl.T2(ue6.M0(2131750933, null));
                         }
-                        alertDialog$Builder.j(ve6.M0(2131747550, null), null);
-                        hdVar.S = ve6.M0(2131750932, null);
+                        alertDialog$Builder.j(ue6.M0(2131747548, null), null);
+                        hdVar.S = ue6.M0(2131750932, null);
                         kg1Var.showDialog(hdVar);
                         return;
                     default:
@@ -1407,10 +1407,10 @@ public final class kg1 extends e implements jr7 {
         });
         this.G.setTextSize(1, 15.0f);
         this.G.setTypeface(gl.o());
-        aub.X(this.G, ctb.sf, null);
-        this.G.setText(ve6.M0(2131745703, null));
+        cub.X(this.G, etb.sf, null);
+        this.G.setText(ue6.M0(2131745701, null));
         this.G.setPadding(gl.M(24.0f), 0, gl.M(24.0f), 0);
-        this.H.getContainer().addView(this.G, uxe.e(-2, -2, 17));
+        this.H.getContainer().addView(this.G, vxe.e(-2, -2, 17));
         this.H.f.add(this.G);
         this.H.d(false);
         this.H.b[4] = new View.OnClickListener(this) {
@@ -1439,12 +1439,12 @@ public final class kg1 extends e implements jr7 {
                         boolean z = kg1Var.f.megagroup;
                         hd hdVar = alertDialog$Builder.a;
                         if (z) {
-                            hdVar.U = gl.T2(ve6.M0(2131750934, null));
+                            hdVar.U = gl.T2(ue6.M0(2131750934, null));
                         } else {
-                            hdVar.U = gl.T2(ve6.M0(2131750933, null));
+                            hdVar.U = gl.T2(ue6.M0(2131750933, null));
                         }
-                        alertDialog$Builder.j(ve6.M0(2131747550, null), null);
-                        hdVar.S = ve6.M0(2131750932, null);
+                        alertDialog$Builder.j(ue6.M0(2131747548, null), null);
+                        hdVar.S = ue6.M0(2131750932, null);
                         kg1Var.showDialog(hdVar);
                         return;
                     default:
@@ -1465,13 +1465,13 @@ public final class kg1 extends e implements jr7 {
         this.b0.setFocusableInTouchMode(true);
         this.b0.setClickable(true);
         this.b0.setPadding(0, gl.M(3.0f), 0, 0);
-        this.Y.addView(this.b0, uxe.e(-1, 51, 80));
+        this.Y.addView(this.b0, vxe.e(-1, 51, 80));
         ImageView imageView2 = new ImageView(context);
         this.c0 = imageView2;
         imageView2.setScaleType(scaleType);
         this.c0.setImageResource(2131232084);
-        aub.s(this.c0, ctb.pf, null, PorterDuff.Mode.MULTIPLY);
-        this.b0.addView(this.c0, uxe.e(48, 48, 53));
+        cub.s(this.c0, etb.pf, null, PorterDuff.Mode.MULTIPLY);
+        this.b0.addView(this.c0, vxe.e(48, 48, 53));
         this.c0.setOnClickListener(new View.OnClickListener(this) {
             public final kg1 b;
 
@@ -1498,12 +1498,12 @@ public final class kg1 extends e implements jr7 {
                         boolean z = kg1Var.f.megagroup;
                         hd hdVar = alertDialog$Builder.a;
                         if (z) {
-                            hdVar.U = gl.T2(ve6.M0(2131750934, null));
+                            hdVar.U = gl.T2(ue6.M0(2131750934, null));
                         } else {
-                            hdVar.U = gl.T2(ve6.M0(2131750933, null));
+                            hdVar.U = gl.T2(ue6.M0(2131750933, null));
                         }
-                        alertDialog$Builder.j(ve6.M0(2131747550, null), null);
-                        hdVar.S = ve6.M0(2131750932, null);
+                        alertDialog$Builder.j(ue6.M0(2131747548, null), null);
+                        hdVar.S = ue6.M0(2131750932, null);
                         kg1Var.showDialog(hdVar);
                         return;
                     default:
@@ -1516,12 +1516,12 @@ public final class kg1 extends e implements jr7 {
                 }
             }
         });
-        dra draVar = new dra(context);
-        this.d0 = draVar;
-        aub.W(draVar, ctb.qf, null);
+        era eraVar = new era(context);
+        this.d0 = eraVar;
+        cub.W(eraVar, etb.qf, null);
         this.d0.setTextSize(15);
         this.d0.setTypeface(gl.o());
-        this.b0.addView(this.d0, uxe.d(-1, -2.0f, 19, 108.0f, 0.0f, 0.0f, 0.0f));
+        this.b0.addView(this.d0, vxe.d(-1, -2.0f, 19, 108.0f, 0.0f, 0.0f, 0.0f));
         this.F.D(true);
         if (this.t0 && this.p0.isEmpty()) {
             gl.U3(this.n, true, 0.3f, true, true);
@@ -1536,30 +1536,21 @@ public final class kg1 extends e implements jr7 {
         UndoView undoView = new UndoView(context);
         this.x = undoView;
         undoView.setAdditionalTranslationY(gl.M(51.0f));
-        this.Y.addView(this.x, uxe.d(-1, -2.0f, 83, 8.0f, 0.0f, 8.0f, 8.0f));
-        f1();
+        this.Y.addView(this.x, vxe.d(-1, -2.0f, 83, 8.0f, 0.0f, 8.0f, 8.0f));
+        g1();
         return this.fragmentView;
-    }
-
-    public final void d1(TLRPC.TL_messages_exportedChatInvite tL_messages_exportedChatInvite, HashMap hashMap) {
-        fg7 messagesController = getMessagesController();
-        TLRPC.Chat chat = this.f;
-        TLRPC.ChatFull N0 = messagesController.N0(chat.id);
-        dw5 dw5Var = new dw5(this.Y.getContext(), (TLRPC.TL_chatInviteExported) tL_messages_exportedChatInvite.invite, N0, hashMap, this, N0.id, false, ae2.T(chat));
-        dw5Var.Z1 = new zf1(this);
-        dw5Var.show();
     }
 
     @Override
     public final void didReceivedNotification(int i, int i2, Object... objArr) {
         yc2 yc2Var;
-        a87 messageObject;
+        z77 messageObject;
         yc2 yc2Var2;
-        a87 messageObject2;
+        z77 messageObject2;
         yc2 yc2Var3;
-        a87 messageObject3;
+        z77 messageObject3;
         boolean z;
-        if (i == nr7.l4) {
+        if (i == or7.l4) {
             eu euVar = this.w;
             if (euVar != null) {
                 euVar.l1();
@@ -1567,9 +1558,9 @@ public final class kg1 extends e implements jr7 {
             }
             return;
         }
-        if (i == nr7.h2) {
-            if (((a87) objArr[0]).g4()) {
-                MediaController.z().s0(M0(true), this.f0, this.e0, true);
+        if (i == or7.h2) {
+            if (((z77) objArr[0]).g4()) {
+                MediaController.z().s0(N0(true), this.f0, this.e0, true);
                 int childCount = this.w.getChildCount();
                 int i3 = 0;
                 while (true) {
@@ -1577,7 +1568,7 @@ public final class kg1 extends e implements jr7 {
                         View childAt = this.w.getChildAt(i3);
                         if (childAt instanceof yc2) {
                             yc2 yc2Var4 = (yc2) childAt;
-                            a87 messageObject4 = yc2Var4.getMessageObject();
+                            z77 messageObject4 = yc2Var4.getMessageObject();
                             if (this.e0 != null && messageObject4.g4() && MediaController.z().H(messageObject4)) {
                                 ImageReceiver photoImage = yc2Var4.getPhotoImage();
                                 this.e0.setTranslationX(photoImage.L0);
@@ -1595,11 +1586,11 @@ public final class kg1 extends e implements jr7 {
                     }
                 }
                 if (this.e0 != null) {
-                    a87 a87Var = MediaController.z().v0;
+                    z77 z77Var = MediaController.z().v0;
                     if (!z) {
                         this.e0.setTranslationY((-gl.u) - 100);
                         this.fragmentView.invalidate();
-                        if (a87Var != null && a87Var.g4() && (this.W || MediaController.z().I0 != null)) {
+                        if (z77Var != null && z77Var.g4() && (this.W || MediaController.z().I0 != null)) {
                             MediaController.z().m0(false);
                         }
                     } else {
@@ -1613,7 +1604,7 @@ public final class kg1 extends e implements jr7 {
                 for (int i4 = 0; i4 < childCount2; i4++) {
                     View childAt2 = this.w.getChildAt(i4);
                     if ((childAt2 instanceof yc2) && (messageObject3 = (yc2Var3 = (yc2) childAt2).getMessageObject()) != null) {
-                        if (!a87.Q4(messageObject3.k) && !messageObject3.I3()) {
+                        if (!z77.Q4(messageObject3.k) && !messageObject3.I3()) {
                             if (messageObject3.g4()) {
                                 yc2Var3.o0(null, false);
                                 if (!MediaController.z().H(messageObject3) && messageObject3.b0 != 0.0f) {
@@ -1627,8 +1618,8 @@ public final class kg1 extends e implements jr7 {
                     }
                 }
             }
-        } else if (i != nr7.f2 && i != nr7.g2) {
-            if (i == nr7.e2) {
+        } else if (i != or7.f2 && i != or7.g2) {
+            if (i == or7.e2) {
                 Integer num = (Integer) objArr[0];
                 eu euVar3 = this.w;
                 if (euVar3 != null) {
@@ -1636,11 +1627,11 @@ public final class kg1 extends e implements jr7 {
                     for (int i5 = 0; i5 < childCount3; i5++) {
                         View childAt3 = this.w.getChildAt(i5);
                         if ((childAt3 instanceof yc2) && (messageObject2 = (yc2Var2 = (yc2) childAt3).getMessageObject()) != null && messageObject2.e1() == num.intValue()) {
-                            a87 a87Var2 = MediaController.z().v0;
-                            if (a87Var2 != null) {
-                                messageObject2.b0 = a87Var2.b0;
-                                messageObject2.i0 = a87Var2.i0;
-                                messageObject2.j0 = a87Var2.j0;
+                            z77 z77Var2 = MediaController.z().v0;
+                            if (z77Var2 != null) {
+                                messageObject2.b0 = z77Var2.b0;
+                                messageObject2.i0 = z77Var2.i0;
+                                messageObject2.j0 = z77Var2.j0;
                                 yc2Var2.W3();
                                 return;
                             }
@@ -1648,8 +1639,8 @@ public final class kg1 extends e implements jr7 {
                         }
                     }
                 }
-            } else if (i == nr7.C4 && this.fragmentView != null) {
-                this.Y.U(ctb.r0());
+            } else if (i == or7.C4 && this.fragmentView != null) {
+                this.Y.U(etb.r0());
                 this.r.invalidate();
                 wb wbVar = this.M;
                 if (wbVar != null) {
@@ -1664,7 +1655,7 @@ public final class kg1 extends e implements jr7 {
                 for (int i6 = 0; i6 < childCount4; i6++) {
                     View childAt4 = this.w.getChildAt(i6);
                     if ((childAt4 instanceof yc2) && (messageObject = (yc2Var = (yc2) childAt4).getMessageObject()) != null) {
-                        if (!a87.Q4(messageObject.k) && !messageObject.I3()) {
+                        if (!z77.Q4(messageObject.k) && !messageObject.I3()) {
                             if (messageObject.g4() && !MediaController.z().H(messageObject)) {
                                 yc2Var.o0(null, true);
                             }
@@ -1682,38 +1673,74 @@ public final class kg1 extends e implements jr7 {
         return false;
     }
 
-    public final void f1() {
+    public final void e1(TLRPC.TL_messages_exportedChatInvite tL_messages_exportedChatInvite, HashMap hashMap) {
+        fg7 messagesController = getMessagesController();
+        TLRPC.Chat chat = this.f;
+        TLRPC.ChatFull N0 = messagesController.N0(chat.id);
+        cw5 cw5Var = new cw5(this.Y.getContext(), (TLRPC.TL_chatInviteExported) tL_messages_exportedChatInvite.invite, N0, hashMap, this, N0.id, false, ae2.T(chat));
+        cw5Var.Z1 = new zf1(this);
+        cw5Var.show();
+    }
+
+    public final void g1() {
         if (this.M == null) {
             return;
         }
         if (!TextUtils.isEmpty(this.x0)) {
             this.L.setVisibility(8);
             this.M.setPadding(gl.M(8.0f), gl.M(3.0f), gl.M(8.0f), gl.M(3.0f));
-            this.M.setText(gl.T2(ve6.M0(2131747924, null)));
+            this.M.setText(gl.T2(ue6.M0(2131747922, null)));
         } else if (this.y0 == null && this.w0 == null) {
             this.L.setVisibility(0);
             this.M.setPadding(gl.M(16.0f), gl.M(16.0f), gl.M(16.0f), gl.M(16.0f));
             boolean z = this.f.megagroup;
             wb wbVar = this.M;
             if (z) {
-                SpannableStringBuilder T2 = gl.T2(ve6.M0(2131750969, null));
-                e1(T2);
+                SpannableStringBuilder T2 = gl.T2(ue6.M0(2131750969, null));
+                f1(T2);
                 wbVar.setText(T2);
                 return;
             }
-            SpannableStringBuilder T22 = gl.T2(ve6.M0(2131750968, null));
-            e1(T22);
+            SpannableStringBuilder T22 = gl.T2(ue6.M0(2131750968, null));
+            f1(T22);
             wbVar.setText(T22);
         } else {
             this.L.setVisibility(8);
             this.M.setPadding(gl.M(8.0f), gl.M(3.0f), gl.M(8.0f), gl.M(3.0f));
-            this.M.setText(gl.T2(ve6.M0(2131747923, null)));
+            this.M.setText(gl.T2(ue6.M0(2131747921, null)));
         }
     }
 
-    public final void g1() {
+    @Override
+    public final ArrayList getThemeDescriptions() {
+        ArrayList arrayList = new ArrayList();
+        arrayList.add(new eub(this.fragmentView, 0, (Class[]) null, (Paint) null, (Drawable[]) null, (dub) null, etb.Ee));
+        arrayList.add(new eub(this.actionBar, Integer.MIN_VALUE, (Class[]) null, (Paint) null, (Drawable[]) null, (dub) null, etb.G8));
+        arrayList.add(new eub(this.actionBar, 1073741824, (Class[]) null, (Paint) null, (Drawable[]) null, (dub) null, etb.E8));
+        arrayList.add(new eub(this.actionBar, 1073741832, (Class[]) null, (Paint) null, (Drawable[]) null, (dub) null, etb.F8));
+        arrayList.add(new eub(this.J.getTitleTextView(), 4, (Class[]) null, (Paint) null, (Drawable[]) null, (dub) null, etb.A8));
+        arrayList.add(new eub(this.w, 0, new Class[]{yc2.class}, (Paint) null, (Drawable[]) null, (dub) null, etb.Sb));
+        arrayList.add(new eub(this.w, 0, new Class[]{yc2.class}, (Paint) null, (Drawable[]) null, (dub) null, etb.Nd));
+        arrayList.add(new eub(this.w, 0, new Class[]{yc2.class}, (Paint) null, (Drawable[]) null, (dub) null, etb.Tb));
+        arrayList.add(new eub(this.w, 0, new Class[]{yc2.class}, (Paint) null, (Drawable[]) null, (dub) null, etb.Vd));
+        arrayList.add(new eub(this.w, 0, new Class[]{yc2.class}, (Paint) null, (Drawable[]) null, (dub) null, etb.Zb));
+        arrayList.add(new eub(this.w, 0, new Class[]{yc2.class}, (Paint) null, (Drawable[]) null, (dub) null, etb.Wd));
+        arrayList.add(new eub(this.w, 0, new Class[]{yc2.class}, (Paint) null, (Drawable[]) null, (dub) null, etb.ac));
+        arrayList.add(new eub(this.w, 0, new Class[]{yc2.class}, (Paint) null, (Drawable[]) null, (dub) null, etb.nc));
+        arrayList.add(new eub(this.w, 0, new Class[]{yc2.class}, (Paint) null, (Drawable[]) null, (dub) null, etb.pc));
+        arrayList.add(new eub(this.w, 0, new Class[]{yc2.class}, (Paint) null, (Drawable[]) null, (dub) null, etb.oc));
+        arrayList.add(new eub(this.w, 0, new Class[]{yc2.class}, (Paint) null, (Drawable[]) null, (dub) null, etb.gf));
+        arrayList.add(new eub(this.w, 131072, new Class[]{eg2.class}, new String[]{"backgroundLayout"}, (Drawable[]) null, (dub) null, etb.xf));
+        View view = this.r;
+        int i = etb.cd;
+        arrayList.add(new eub(view, 536870912, (Class[]) null, (Paint) null, (Drawable[]) null, (dub) null, i));
+        arrayList.add(new eub(this.M, 536870912, (Class[]) null, (Paint) null, (Drawable[]) null, (dub) null, i));
+        return arrayList;
+    }
+
+    public final void h1() {
         rl1 rl1Var;
-        a87 messageObject;
+        z77 messageObject;
         int i;
         eu euVar = this.w;
         if (euVar == null) {
@@ -1750,7 +1777,7 @@ public final class kg1 extends e implements jr7 {
                     measuredHeight2 = i + measuredHeight;
                 }
                 yc2Var2.D3(i, measuredHeight2 - i, (this.Y.getHeightWithKeyboard() - gl.M(48.0f)) - this.w.getTop(), 0.0f, (childAt.getY() + this.actionBar.getMeasuredHeight()) - this.Y.getBackgroundTranslationY(), this.Y.getMeasuredWidth(), this.Y.getBackgroundSizeY(), 0, 0, 0);
-                a87 messageObject2 = yc2Var2.getMessageObject();
+                z77 messageObject2 = yc2Var2.getMessageObject();
                 if (this.e0 != null && messageObject2.g4() && MediaController.z().H(messageObject2)) {
                     ImageReceiver photoImage = yc2Var2.getPhotoImage();
                     this.e0.setTranslationX(photoImage.L0);
@@ -1792,8 +1819,8 @@ public final class kg1 extends e implements jr7 {
             if (!z2) {
                 ycVar.setTranslationY((-gl.u) - 100);
                 this.fragmentView.invalidate();
-                a87 a87Var = MediaController.z().v0;
-                if (a87Var != null && a87Var.g4() && this.W) {
+                z77 z77Var = MediaController.z().v0;
+                if (z77Var != null && z77Var.g4() && this.W) {
                     MediaController.z().m0(false);
                 }
             } else {
@@ -1834,7 +1861,7 @@ public final class kg1 extends e implements jr7 {
                 if (view.getAlpha() != 1.0f) {
                     view.setAlpha(1.0f);
                 }
-                P0(!this.R);
+                Q0(!this.R);
             }
             int bottom2 = view.getBottom() - this.w.getPaddingTop();
             if (bottom2 > this.N.getMeasuredHeight() && bottom2 < (this.N.getMeasuredHeight() << 1)) {
@@ -1844,38 +1871,11 @@ public final class kg1 extends e implements jr7 {
             this.N.setTranslationY(0.0f);
             return;
         }
-        P0(true);
+        Q0(true);
         this.N.setTranslationY(0.0f);
     }
 
-    @Override
-    public final ArrayList getThemeDescriptions() {
-        ArrayList arrayList = new ArrayList();
-        arrayList.add(new cub(this.fragmentView, 0, (Class[]) null, (Paint) null, (Drawable[]) null, (bub) null, ctb.Ee));
-        arrayList.add(new cub(this.actionBar, Integer.MIN_VALUE, (Class[]) null, (Paint) null, (Drawable[]) null, (bub) null, ctb.G8));
-        arrayList.add(new cub(this.actionBar, 1073741824, (Class[]) null, (Paint) null, (Drawable[]) null, (bub) null, ctb.E8));
-        arrayList.add(new cub(this.actionBar, 1073741832, (Class[]) null, (Paint) null, (Drawable[]) null, (bub) null, ctb.F8));
-        arrayList.add(new cub(this.J.getTitleTextView(), 4, (Class[]) null, (Paint) null, (Drawable[]) null, (bub) null, ctb.A8));
-        arrayList.add(new cub(this.w, 0, new Class[]{yc2.class}, (Paint) null, (Drawable[]) null, (bub) null, ctb.Sb));
-        arrayList.add(new cub(this.w, 0, new Class[]{yc2.class}, (Paint) null, (Drawable[]) null, (bub) null, ctb.Nd));
-        arrayList.add(new cub(this.w, 0, new Class[]{yc2.class}, (Paint) null, (Drawable[]) null, (bub) null, ctb.Tb));
-        arrayList.add(new cub(this.w, 0, new Class[]{yc2.class}, (Paint) null, (Drawable[]) null, (bub) null, ctb.Vd));
-        arrayList.add(new cub(this.w, 0, new Class[]{yc2.class}, (Paint) null, (Drawable[]) null, (bub) null, ctb.Zb));
-        arrayList.add(new cub(this.w, 0, new Class[]{yc2.class}, (Paint) null, (Drawable[]) null, (bub) null, ctb.Wd));
-        arrayList.add(new cub(this.w, 0, new Class[]{yc2.class}, (Paint) null, (Drawable[]) null, (bub) null, ctb.ac));
-        arrayList.add(new cub(this.w, 0, new Class[]{yc2.class}, (Paint) null, (Drawable[]) null, (bub) null, ctb.nc));
-        arrayList.add(new cub(this.w, 0, new Class[]{yc2.class}, (Paint) null, (Drawable[]) null, (bub) null, ctb.pc));
-        arrayList.add(new cub(this.w, 0, new Class[]{yc2.class}, (Paint) null, (Drawable[]) null, (bub) null, ctb.oc));
-        arrayList.add(new cub(this.w, 0, new Class[]{yc2.class}, (Paint) null, (Drawable[]) null, (bub) null, ctb.gf));
-        arrayList.add(new cub(this.w, 131072, new Class[]{eg2.class}, new String[]{"backgroundLayout"}, (Drawable[]) null, (bub) null, ctb.xf));
-        View view = this.r;
-        int i = ctb.cd;
-        arrayList.add(new cub(view, 536870912, (Class[]) null, (Paint) null, (Drawable[]) null, (bub) null, i));
-        arrayList.add(new cub(this.M, 536870912, (Class[]) null, (Paint) null, (Drawable[]) null, (bub) null, i));
-        return arrayList;
-    }
-
-    public final void h1() {
+    public final void i1() {
         boolean z;
         eu euVar = this.w;
         if (euVar != null) {
@@ -1885,7 +1885,7 @@ public final class kg1 extends e implements jr7 {
                 boolean z2 = true;
                 if (childAt instanceof yc2) {
                     yc2 yc2Var = (yc2) childAt;
-                    a87 messageObject = yc2Var.getMessageObject();
+                    z77 messageObject = yc2Var.getMessageObject();
                     if (messageObject != null) {
                         if (!this.actionBar.C()) {
                             yc2Var.setDrawSelectionBackground(false);
@@ -1953,13 +1953,13 @@ public final class kg1 extends e implements jr7 {
     @Override
     public final boolean onFragmentCreate() {
         super.onFragmentCreate();
-        nr7.e().b(this, nr7.l4);
-        nr7.f(this.currentAccount).b(this, nr7.h2);
-        nr7.f(this.currentAccount).b(this, nr7.g2);
-        nr7.f(this.currentAccount).b(this, nr7.f2);
-        nr7.f(this.currentAccount).b(this, nr7.e2);
-        nr7.e().b(this, nr7.C4);
-        W0(true);
+        or7.e().b(this, or7.l4);
+        or7.f(this.currentAccount).b(this, or7.h2);
+        or7.f(this.currentAccount).b(this, or7.g2);
+        or7.f(this.currentAccount).b(this, or7.f2);
+        or7.f(this.currentAccount).b(this, or7.e2);
+        or7.e().b(this, or7.C4);
+        X0(true);
         TLRPC.TL_channels_getParticipants tL_channels_getParticipants = new TLRPC.TL_channels_getParticipants();
         tL_channels_getParticipants.channel = fg7.i1(this.f);
         tL_channels_getParticipants.filter = new TLRPC.TL_channelParticipantsAdmins();
@@ -1973,12 +1973,12 @@ public final class kg1 extends e implements jr7 {
     @Override
     public final void onFragmentDestroy() {
         super.onFragmentDestroy();
-        nr7.e().n(this, nr7.l4);
-        nr7.f(this.currentAccount).n(this, nr7.h2);
-        nr7.f(this.currentAccount).n(this, nr7.g2);
-        nr7.f(this.currentAccount).n(this, nr7.f2);
-        nr7.f(this.currentAccount).n(this, nr7.e2);
-        nr7.e().n(this, nr7.C4);
+        or7.e().n(this, or7.l4);
+        or7.f(this.currentAccount).n(this, or7.h2);
+        or7.f(this.currentAccount).n(this, or7.g2);
+        or7.f(this.currentAccount).n(this, or7.f2);
+        or7.f(this.currentAccount).n(this, or7.e2);
+        or7.e().n(this, or7.C4);
         this.z0.e();
     }
 
@@ -1987,9 +1987,9 @@ public final class kg1 extends e implements jr7 {
         super.onPause();
         ig1 ig1Var = this.Y;
         if (ig1Var != null) {
-            f1d f1dVar = ig1Var.w;
-            if (f1dVar != null) {
-                f1dVar.b(false);
+            g1d g1dVar = ig1Var.w;
+            if (g1dVar != null) {
+                g1dVar.b(false);
             }
             ig1Var.G = true;
         }
@@ -2021,14 +2021,14 @@ public final class kg1 extends e implements jr7 {
         System.currentTimeMillis();
         ig1 ig1Var = this.Y;
         if (ig1Var != null) {
-            f1d f1dVar = ig1Var.w;
-            if (f1dVar != null) {
-                f1dVar.b(true);
+            g1d g1dVar = ig1Var.w;
+            if (g1dVar != null) {
+                g1dVar.b(true);
             }
             ig1Var.G = false;
         }
         this.k0 = false;
-        K0(false);
+        L0(false);
         if (this.l0) {
             this.l0 = false;
             hg1 hg1Var = this.F;
@@ -2044,10 +2044,10 @@ public final class kg1 extends e implements jr7 {
             super.onThemeColorsChanged();
             RadialProgressView radialProgressView = this.s;
             if (radialProgressView != null) {
-                radialProgressView.setProgressColor(ctb.w0(null, ctb.Zc, false));
+                radialProgressView.setProgressColor(etb.w0(null, etb.Zc, false));
             }
         } catch (Exception e) {
-            ae4.g(e, true);
+            zd4.g(e, true);
         }
     }
 

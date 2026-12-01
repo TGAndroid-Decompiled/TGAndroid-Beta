@@ -1,10 +1,41 @@
 package defpackage;
-public interface sjb {
-    public static final jpf B = new jpf((byte) 26);
 
-    int B(kq4 kq4Var);
+import java.util.List;
+public abstract class sjb extends ab3 implements ljb {
+    public ljb a;
+    public long b;
 
-    boolean i(kq4 kq4Var);
+    @Override
+    public final void clear() {
+        super.clear();
+        this.a = null;
+    }
 
-    ujb v(kq4 kq4Var);
+    @Override
+    public final int h(long j) {
+        ljb ljbVar = this.a;
+        ljbVar.getClass();
+        return ljbVar.h(j - this.b);
+    }
+
+    @Override
+    public final long u(int i) {
+        ljb ljbVar = this.a;
+        ljbVar.getClass();
+        return ljbVar.u(i) + this.b;
+    }
+
+    @Override
+    public final List w(long j) {
+        ljb ljbVar = this.a;
+        ljbVar.getClass();
+        return ljbVar.w(j - this.b);
+    }
+
+    @Override
+    public final int y() {
+        ljb ljbVar = this.a;
+        ljbVar.getClass();
+        return ljbVar.y();
+    }
 }

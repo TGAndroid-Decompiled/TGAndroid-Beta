@@ -10,13 +10,13 @@ public final class ml7 implements ej7 {
         } else {
             z = false;
         }
-        x1f.e("Invalid latitude or longitude", z);
+        y1f.e("Invalid latitude or longitude", z);
         this.a = f;
         this.b = f2;
     }
 
     @Override
-    public final kq4 a() {
+    public final jq4 a() {
         return null;
     }
 
@@ -47,6 +47,6 @@ public final class ml7 implements ej7 {
     }
 
     @Override
-    public final void b(pw6 pw6Var) {
+    public final void b(ow6 ow6Var) {
     }
 }

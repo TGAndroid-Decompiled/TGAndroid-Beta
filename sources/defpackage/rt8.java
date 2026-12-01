@@ -1,3 +1,32 @@
 package defpackage;
-public interface rt8 {
+public enum rt8 {
+    d(2131231159, 2131232514, "MESSAGE"),
+    e(2131231160, 2131232515, "NOTIFICATION_MUTE"),
+    f(2131231166, 2131232520, "NOTIFICATION_UNMUTE"),
+    h(2131231159, 2131232514, "DISCUSS"),
+    n(2131231222, 2131231510, "GIFT"),
+    r(2131230863, 2131232371, "SHARE"),
+    s(2131231156, 2131232511, "CALL"),
+    w(2131231167, 2131232521, "VIDEO"),
+    x(2131231158, 2131232513, "JOIN"),
+    y(2131232695, 2131232341, "REPORT"),
+    E(2131231627, 2131231627, "LEAVE"),
+    F(2131231640, 2131231640, "VOICE_CHAT"),
+    G(2131231640, 2131231640, "STREAM"),
+    H(2131231165, 2131232519, "STORY"),
+    I(2131231164, 2131232518, "STOP"),
+    J(2131231161, 2131232516, "SET_PHOTO"),
+    EF16(2131231157, 2131232512, "EDIT_USERNAME"),
+    K(2131231157, 2131232512, "EDIT_INFO"),
+    L(2131231163, 2131232517, "SETTINGS");
+    
+    public final int a;
+    public final int b;
+    public final int c;
+
+    rt8(int i, int i2, String str) {
+        this.a = r2;
+        this.b = i;
+        this.c = i2;
+    }
 }

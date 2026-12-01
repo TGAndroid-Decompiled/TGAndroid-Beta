@@ -23,7 +23,7 @@ public final class px0 extends wx0 {
         try {
             return super.drawChild(canvas, view, j);
         } catch (Exception e) {
-            ae4.g(e, true);
+            zd4.g(e, true);
             return true;
         }
     }

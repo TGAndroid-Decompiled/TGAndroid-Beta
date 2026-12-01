@@ -1,49 +1,34 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.view.SurfaceView;
+import android.animation.ValueAnimator;
+import android.graphics.Outline;
 import android.view.View;
-import android.widget.ImageView;
+import android.view.ViewOutlineProvider;
 import org.telegram.ui.PhotoViewer;
-public final class hg8 extends AnimatorListenerAdapter {
+public final class hg8 extends ViewOutlineProvider {
     public final byte a;
-    public final View b;
-    public final PhotoViewer c;
+    public final float b;
+    public final Object c;
 
-    public hg8(PhotoViewer photoViewer, View view, byte b) {
+    public hg8(Object obj, float f, byte b) {
         this.a = b;
-        this.c = photoViewer;
-        this.b = view;
+        this.c = obj;
+        this.b = f;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
+    public final void getOutline(View view, Outline outline) {
         byte b = this.a;
-        View view = this.b;
-        PhotoViewer photoViewer = this.c;
+        float f = this.b;
+        Object obj = this.c;
         switch (b) {
             case 0:
-                photoViewer.B3 = false;
-                photoViewer.i4.run();
-                gl.e3(new l68(this, view, (byte) 12), 100L);
+                float f2 = 1.0f / f;
+                outline.setRoundRect(0, 0, view.getMeasuredWidth(), view.getMeasuredHeight(), f2 * gl.M(10.0f) * ((Float) ((ValueAnimator) obj).getAnimatedValue()).floatValue());
                 return;
             default:
-                photoViewer.B3 = false;
-                view.setOutlineProvider(null);
-                ImageView imageView = photoViewer.x3;
-                if (imageView != null) {
-                    imageView.setOutlineProvider(null);
-                }
-                lh8 lh8Var = photoViewer.F2;
-                if (lh8Var != null) {
-                    lh8Var.setOutlineProvider(null);
-                }
-                SurfaceView surfaceView = photoViewer.D2;
-                if (surfaceView != null) {
-                    surfaceView.setVisibility(0);
-                    return;
-                }
+                float f3 = 1.0f / f;
+                outline.setRoundRect(0, 0, view.getMeasuredWidth(), view.getMeasuredHeight(), f3 * gl.M(10.0f) * (1.0f - ((PhotoViewer) obj).X));
                 return;
         }
     }

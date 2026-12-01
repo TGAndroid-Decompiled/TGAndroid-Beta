@@ -21,7 +21,7 @@ public final class nv extends View {
             return;
         }
         int b = ovVar.c.b();
-        int M2 = gl.M(4.0f) + mm9.y(6.0f, b - 1, gl.M(7.0f) * b);
+        int M2 = gl.M(4.0f) + nm9.y(6.0f, b - 1, gl.M(7.0f) * b);
         float f = ovVar.x + ovVar.w;
         if (M2 < getMeasuredWidth()) {
             M = (getMeasuredWidth() - M2) / 2.0f;

@@ -1,58 +1,37 @@
 package defpackage;
 
-import java.util.Set;
-public abstract class gqd extends xod implements Set, j$.util.Set {
-    public transient opd b;
+import java.util.Iterator;
+public final class gqd extends nnd {
+    public final transient qqd h;
+    public final transient kqd n;
+
+    public gqd(qqd qqdVar, kqd kqdVar) {
+        super((byte) 1);
+        this.h = qqdVar;
+        this.n = kqdVar;
+    }
 
     @Override
-    public final boolean equals(Object obj) {
-        if (obj == this || obj == this) {
+    public final boolean contains(Object obj) {
+        if (this.h.get(obj) != null) {
             return true;
-        }
-        if (obj instanceof Set) {
-            Set set = (Set) obj;
-            try {
-                if (size() == set.size()) {
-                    if (containsAll(set)) {
-                        return true;
-                    }
-                    return false;
-                }
-            } catch (ClassCastException | NullPointerException unused) {
-            }
         }
         return false;
     }
 
     @Override
-    public final int hashCode() {
-        int i;
-        int i2 = 0;
-        for (Object obj : this) {
-            if (obj != null) {
-                i = obj.hashCode();
-            } else {
-                i = 0;
-            }
-            i2 += i;
-        }
-        return i2;
+    public final int h(Object[] objArr) {
+        return this.n.h(objArr);
     }
 
     @Override
-    public opd k() {
-        opd opdVar = this.b;
-        if (opdVar == null) {
-            opd n = n();
-            this.b = n;
-            return n;
-        }
-        return opdVar;
+    public final Iterator iterator() {
+        return this.n.listIterator(0);
     }
 
-    public opd n() {
-        Object[] array = toArray(xod.a);
-        cpd cpdVar = opd.b;
-        return opd.o(array.length, array);
+    @Override
+    public final int size() {
+        this.h.getClass();
+        return 1;
     }
 }

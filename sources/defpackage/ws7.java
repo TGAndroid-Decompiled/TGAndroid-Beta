@@ -1,139 +1,199 @@
 package defpackage;
 
 import android.animation.ValueAnimator;
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
 import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.text.TextPaint;
-import android.view.View;
-import java.util.HashSet;
-public final class ws7 extends View implements vsb {
-    public final Paint a;
-    public final Paint b;
-    public final lm c;
-    public final gn d;
-    public int e;
-    public float f;
-    public ValueAnimator h;
+import android.widget.TextView;
+import org.telegram.ui.PasscodeActivity;
+import org.telegram.ui.PhotoViewer;
+import org.telegram.ui.ProfileActivity;
+import org.telegram.ui.Stories.ProfileStoriesView;
+import org.telegram.ui.v;
+public final class ws7 implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final Object b;
 
-    public ws7(Context context) {
-        super(context);
-        Paint paint = new Paint(1);
-        this.a = paint;
-        Paint paint2 = new Paint(1);
-        this.b = paint2;
-        q53 q53Var = q53.h;
-        this.c = new lm(this, 0L, 320L, q53Var);
-        gn gnVar = new gn(false, true, true);
-        this.d = gnVar;
-        this.f = 1.0f;
-        paint.setColor(ctb.w0(null, ctb.Fi, false));
-        paint2.setColor(ctb.w0(null, ctb.h5, false));
-        paint2.setStyle(Paint.Style.STROKE);
-        paint2.setStrokeWidth(gl.M(4.0f));
-        gnVar.setCallback(this);
-        gnVar.n(0.35f, 200L, q53Var);
-        Paint.Style style = Paint.Style.FILL_AND_STROKE;
-        TextPaint textPaint = gnVar.a;
-        textPaint.setStyle(style);
-        textPaint.setStrokeWidth(gl.M(0.24f));
-        textPaint.setStrokeJoin(Paint.Join.ROUND);
-        gnVar.w(gl.M(13.3f));
-        gnVar.u(ctb.w0(null, ctb.Ji, false));
-        gnVar.N = gl.M(64.0f);
-        gnVar.b = 1;
-    }
-
-    public final boolean a(int i) {
-        boolean z;
-        String str;
-        int i2 = this.e;
-        if (i2 == i) {
-            return false;
-        }
-        if (i2 < i) {
-            z = true;
-        } else {
-            z = false;
-        }
-        this.e = i;
-        if (i > 0) {
-            str = String.valueOf(i);
-        } else {
-            str = "";
-        }
-        this.d.t(str, true, true);
-        if (z) {
-            ValueAnimator valueAnimator = this.h;
-            if (valueAnimator != null) {
-                valueAnimator.cancel();
-                this.h = null;
-            }
-            ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-            this.h = ofFloat;
-            ofFloat.addUpdateListener(new vs7(this, (byte) 0));
-            this.h.addListener(new gd5(this, (byte) 20));
-            m00.o(2.0f, this.h);
-            this.h.setDuration(200L);
-            this.h.start();
-        }
-        return z;
+    public ws7(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        float f;
-        if (this.e > 0) {
-            f = 1.0f;
-        } else {
-            f = 0.0f;
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                xs7 xs7Var = (xs7) obj;
+                xs7Var.f = Math.max(1.0f, ((Float) valueAnimator.getAnimatedValue()).floatValue());
+                xs7Var.invalidate();
+                return;
+            case 1:
+                jz7 jz7Var = (jz7) obj;
+                jz7Var.n = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                jz7Var.invalidate();
+                return;
+            case 2:
+                yz7 yz7Var = (yz7) obj;
+                yz7Var.n = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                yz7Var.invalidate();
+                return;
+            case 3:
+                PasscodeActivity passcodeActivity = (PasscodeActivity) obj;
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                passcodeActivity.w.setAlpha(floatValue);
+                passcodeActivity.w.setTranslationY((1.0f - floatValue) * gl.M(230.0f) * 0.75f);
+                passcodeActivity.fragmentView.requestLayout();
+                return;
+            case 4:
+                o38 o38Var = ((h38) obj).d;
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                o38Var.b0 = floatValue2;
+                o38Var.h(floatValue2);
+                return;
+            case 5:
+                float floatValue3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                TextView[] textViewArr = ((va8) obj).c;
+                textViewArr[0].setAlpha(floatValue3);
+                float f = 1.0f - floatValue3;
+                textViewArr[0].setTranslationY((-gl.M(4.0f)) * f);
+                textViewArr[1].setAlpha(f);
+                textViewArr[1].setTranslationY(floatValue3 * gl.M(4.0f));
+                return;
+            case 6:
+                ((nc8) obj).a();
+                return;
+            case 7:
+                PhotoViewer photoViewer = ((wg8) obj).d;
+                photoViewer.U1.k0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                photoViewer.U1.invalidate();
+                return;
+            case 8:
+                PhotoViewer photoViewer2 = ((wg8) obj).d;
+                photoViewer2.U1.k0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                photoViewer2.U1.invalidate();
+                return;
+            case 9:
+                ((PhotoViewer) ((yg8) obj).b).U1.scrollTo(0, ((Integer) valueAnimator.getAnimatedValue()).intValue());
+                return;
+            case 10:
+                PhotoViewer photoViewer3 = ((v) obj).r;
+                photoViewer3.l6 = 1.0f - ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                photoViewer3.H0();
+                return;
+            case 11:
+                ((mh8) obj).setAlpha(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                return;
+            case 12:
+                si8 si8Var = (si8) obj;
+                si8Var.A = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                si8Var.f();
+                return;
+            case 13:
+                ej8 ej8Var = (ej8) obj;
+                ej8Var.y = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                ej8Var.invalidate();
+                return;
+            case 14:
+                ln2 ln2Var = (ln2) obj;
+                ln2Var.y = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                ln2Var.invalidate();
+                return;
+            case 15:
+                fp8 fp8Var = (fp8) obj;
+                fp8Var.P = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                fp8Var.f.invalidate();
+                dp8 dp8Var = fp8Var.h;
+                if (dp8Var != null) {
+                    dp8Var.invalidate();
+                    return;
+                }
+                return;
+            case 16:
+                ar8 ar8Var = (ar8) obj;
+                ar8Var.getClass();
+                ar8Var.n = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                ar8Var.e();
+                return;
+            case 17:
+                zq8 zq8Var = (zq8) obj;
+                zq8Var.w = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                zq8Var.invalidate();
+                return;
+            case 18:
+                ppc ppcVar = (ppc) obj;
+                ppcVar.F = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                int M = (gl.q.x - gl.M(36.0f)) - gl.M(52.0f);
+                ws8 ws8Var = ppcVar.c;
+                ws8Var.getLayoutParams().width = gl.M(52.0f) + ((int) (M * ppcVar.F));
+                ws8Var.requestLayout();
+                return;
+            case 19:
+                ((tu8) obj).G.a.invalidate();
+                return;
+            case 20:
+                ProfileActivity profileActivity = ((zv8) obj).y2;
+                RectF rectF = ProfileActivity.Z6;
+                profileActivity.J3();
+                return;
+            case 21:
+                qw8 qw8Var = (qw8) obj;
+                float[] fArr = qw8Var.n;
+                float animatedFraction = valueAnimator.getAnimatedFraction();
+                qw8Var.G = animatedFraction;
+                qw8Var.e(true, gl.T1(animatedFraction, fArr));
+                return;
+            case 22:
+                rw8 rw8Var = (rw8) obj;
+                float T1 = gl.T1(valueAnimator.getAnimatedFraction(), rw8Var.e);
+                ProfileActivity profileActivity2 = rw8Var.n;
+                sqa sqaVar = profileActivity2.U0;
+                if (sqaVar != null && !profileActivity2.q2) {
+                    float f2 = 1.0f - T1;
+                    sqaVar.setScaleX(f2);
+                    profileActivity2.U0.setScaleY(f2);
+                    profileActivity2.U0.setAlpha(f2);
+                }
+                rw8Var.setScaleX(T1);
+                rw8Var.setScaleY(T1);
+                rw8Var.setAlpha(T1);
+                return;
+            case 23:
+                sx8 sx8Var = (sx8) obj;
+                sx8Var.I.E = gl.S1(sx8Var.K, 0.0f, valueAnimator.getAnimatedFraction());
+                return;
+            case 24:
+                zz8 zz8Var = (zz8) obj;
+                zz8Var.n = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                zz8Var.b();
+                return;
+            case 25:
+                ProfileStoriesView profileStoriesView = (ProfileStoriesView) obj;
+                int i = ProfileStoriesView.t0;
+                bv8 bv8Var = profileStoriesView.h;
+                float floatValue4 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                profileStoriesView.H = floatValue4;
+                bv8Var.S = floatValue4;
+                bv8Var.invalidate();
+                profileStoriesView.invalidate();
+                return;
+            case 26:
+                i29 i29Var = (i29) obj;
+                i29Var.E = gl.T1(valueAnimator.getAnimatedFraction(), i29Var.F);
+                i29Var.h.setTextColor(yn2.f(i29Var.E, etb.w0(null, etb.z6, false), etb.w0(null, etb.q6, false)));
+                return;
+            case 27:
+                d49 d49Var = (d49) obj;
+                d49Var.T = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                d49Var.invalidate();
+                return;
+            case 28:
+                ((l49) obj).d.setReveal(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                return;
+            default:
+                v79 v79Var = (v79) obj;
+                v79Var.G = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                v79Var.invalidate();
+                return;
         }
-        float e = this.c.e(false, f);
-        canvas.save();
-        float f2 = this.f;
-        canvas.scale(f2 * e, f2 * e, getWidth() / 2.0f, getHeight() / 2.0f);
-        gn gnVar = this.d;
-        float O = gl.O(12.66f) + gnVar.c();
-        float O2 = gl.O(20.3f);
-        RectF rectF = gl.P;
-        rectF.set((getWidth() - O) / 2.0f, (getHeight() - O2) / 2.0f, (getWidth() + O) / 2.0f, (getHeight() + O2) / 2.0f);
-        int i = (int) (e * 255.0f);
-        Paint paint = this.b;
-        paint.setAlpha(i);
-        canvas.drawRoundRect(rectF, gl.M(30.0f), gl.M(30.0f), paint);
-        Paint paint2 = this.a;
-        paint2.setAlpha(i);
-        canvas.drawRoundRect(rectF, gl.M(30.0f), gl.M(30.0f), paint2);
-        canvas.save();
-        canvas.translate(0.0f, -gl.M(1.0f));
-        gnVar.setBounds(0, 0, getWidth(), getHeight());
-        gnVar.draw(canvas);
-        canvas.restore();
-        canvas.restore();
-    }
-
-    @Override
-    public final void updateColors() {
-        try {
-            this.a.setColor(ctb.w0(null, ctb.Fi, false));
-            this.b.setColor(ctb.w0(null, ctb.h5, false));
-            invalidate();
-        } catch (Exception e) {
-            ae4.g(e, true);
-        }
-    }
-
-    @Override
-    public final boolean verifyDrawable(Drawable drawable) {
-        if (drawable != this.d && !super.verifyDrawable(drawable)) {
-            return false;
-        }
-        return true;
-    }
-
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
     }
 }

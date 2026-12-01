@@ -2,16 +2,16 @@ package defpackage;
 
 import java.util.concurrent.CancellationException;
 import java.util.concurrent.ExecutionException;
-public final class e4 extends fp4 implements Runnable {
+public final class e4 extends ep4 implements Runnable {
     public bb6 n;
     public Object r;
 
-    public static e4 o(bb6 bb6Var, du4 du4Var) {
+    public static e4 o(bb6 bb6Var, cu4 cu4Var) {
         ?? obj = new Object();
         bb6Var.getClass();
         obj.n = bb6Var;
-        obj.r = du4Var;
-        bb6Var.b(obj, tp3.a);
+        obj.r = cu4Var;
+        bb6Var.b(obj, sp3.a);
         return obj;
     }
 
@@ -82,7 +82,7 @@ public final class e4 extends fp4 implements Runnable {
         }
         try {
             try {
-                Object apply = ((du4) obj).apply(ete.a(bb6Var));
+                Object apply = ((cu4) obj).apply(fte.a(bb6Var));
                 this.r = null;
                 l(apply);
             } catch (Throwable th) {

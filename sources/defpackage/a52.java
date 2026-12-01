@@ -8,15 +8,15 @@ import android.view.View;
 import java.nio.charset.StandardCharsets;
 import org.telegram.ui.Components.EditTextBoldCursor;
 public final class a52 extends EditTextBoldCursor {
-    public final byte N1 = 1;
+    public final byte N1 = 2;
     public final kl O1;
     public int P1;
     public final gn Q1;
     public final Object R1;
 
-    public a52(nzc nzcVar, Activity activity) {
+    public a52(pzc pzcVar, Activity activity) {
         super(activity);
-        this.R1 = nzcVar;
+        this.R1 = pzcVar;
         this.P1 = 960;
         this.O1 = new kl(this);
         gn gnVar = new gn(false, true, true);
@@ -41,11 +41,11 @@ public final class a52 extends EditTextBoldCursor {
             case 0:
                 super.dispatchDraw(canvas);
                 if (this.P1 <= 0) {
-                    i = ctb.p7;
+                    i = etb.p7;
                 } else {
-                    i = ctb.P5;
+                    i = etb.P5;
                 }
-                gnVar.u(klVar.a(ctb.v0(i, ((c52) obj).c), false));
+                gnVar.u(klVar.a(etb.v0(i, ((c52) obj).c), false));
                 int M = gl.M(48.0f) + ((getWidth() + getScrollX()) - getPaddingRight());
                 int height = getHeight() + getScrollY();
                 gnVar.setBounds(M - gl.M(48.0f), height - Math.min(gl.M(44.0f), getHeight()), M, height);
@@ -54,33 +54,33 @@ public final class a52 extends EditTextBoldCursor {
             case 1:
                 super.dispatchDraw(canvas);
                 if (this.P1 < 0) {
-                    i2 = ctb.p7;
+                    i2 = etb.p7;
                 } else {
-                    i2 = ctb.P5;
+                    i2 = etb.P5;
                 }
-                gnVar.u(klVar.a(ctb.v0(i2, ((ag6) obj).getResourceProvider()), false));
+                gnVar.u(klVar.a(etb.v0(i2, ((zf6) obj).getResourceProvider()), false));
                 gnVar.setBounds(getScrollX(), 0, getWidth() + getScrollX(), getHeight());
                 gnVar.draw(canvas);
                 return;
             case 2:
                 super.dispatchDraw(canvas);
                 if (this.P1 < 0) {
-                    i3 = ctb.p7;
+                    i3 = etb.p7;
                 } else {
-                    i3 = ctb.P5;
+                    i3 = etb.P5;
                 }
-                gnVar.u(klVar.a(ctb.v0(i3, (ysb) obj), false));
+                gnVar.u(klVar.a(etb.v0(i3, (atb) obj), false));
                 gnVar.setBounds(getScrollX(), 0, getWidth() + getScrollX(), getHeight());
                 gnVar.draw(canvas);
                 return;
             default:
                 super.dispatchDraw(canvas);
                 if (this.P1 <= 0) {
-                    i4 = ctb.p7;
+                    i4 = etb.p7;
                 } else {
-                    i4 = ctb.P5;
+                    i4 = etb.P5;
                 }
-                gnVar.u(klVar.a(ctb.v0(i4, ((nzc) obj).getResourceProvider()), false));
+                gnVar.u(klVar.a(etb.v0(i4, ((pzc) obj).getResourceProvider()), false));
                 int M2 = gl.M(48.0f) + ((getWidth() + getScrollX()) - getPaddingRight());
                 int height2 = getHeight() + getScrollY();
                 gnVar.setBounds(M2 - gl.M(48.0f), height2 - Math.min(gl.M(44.0f), getHeight()), M2, height2);
@@ -188,9 +188,9 @@ public final class a52 extends EditTextBoldCursor {
         }
     }
 
-    public a52(Activity activity, ysb ysbVar) {
+    public a52(Activity activity, atb atbVar) {
         super(activity);
-        this.R1 = ysbVar;
+        this.R1 = atbVar;
         this.O1 = new kl(this);
         gn gnVar = new gn(false, true, true);
         this.Q1 = gnVar;
@@ -213,9 +213,9 @@ public final class a52 extends EditTextBoldCursor {
         gnVar.setCallback(this);
     }
 
-    public a52(ag6 ag6Var, Activity activity) {
+    public a52(zf6 zf6Var, Activity activity) {
         super(activity);
-        this.R1 = ag6Var;
+        this.R1 = zf6Var;
         this.O1 = new kl(this);
         gn gnVar = new gn(false, true, true);
         this.Q1 = gnVar;

@@ -1,34 +1,29 @@
 package defpackage;
+public final class eec implements oy2, py2 {
+    public static final eec a = new Object();
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.UUID;
-public final class eec {
-    public dec a;
-    public final HashMap b = new HashMap();
-    public final ArrayList c = new ArrayList();
-
-    public final boolean a() {
-        return !this.c.isEmpty();
+    @Override
+    public final Object fold(Object obj, gu4 gu4Var) {
+        return gu4Var.invoke(obj, this);
     }
 
-    public final void b(UUID uuid, Runnable runnable) {
-        this.b.put(uuid, runnable);
-        this.c.add(uuid);
-        gl.d3(new ixb(this, (byte) 12));
+    @Override
+    public final oy2 get(py2 py2Var) {
+        return lje.a(this, py2Var);
     }
 
-    public final void c() {
-        ArrayList arrayList = this.c;
-        if (arrayList.size() == 0) {
-            return;
-        }
-        int size = arrayList.size() - 1;
-        UUID uuid = (UUID) arrayList.get(size);
-        HashMap hashMap = this.b;
-        hashMap.remove(uuid);
-        arrayList.remove(size);
-        ((Runnable) hashMap.get(uuid)).run();
-        gl.d3(new ixb(this, (byte) 12));
+    @Override
+    public final qy2 minusKey(py2 py2Var) {
+        return lje.b(this, py2Var);
+    }
+
+    @Override
+    public final qy2 plus(qy2 qy2Var) {
+        return lje.c(this, qy2Var);
+    }
+
+    @Override
+    public final py2 getKey() {
+        return this;
     }
 }

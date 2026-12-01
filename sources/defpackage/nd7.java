@@ -8,16 +8,16 @@ public final class nd7 implements Runnable {
     public final byte a;
     public final boolean b;
     public final boolean c;
-    public final jr7 d;
+    public final kr7 d;
     public final Object e;
     public final Object f;
     public final Object h;
     public final Object n;
     public final Object r;
 
-    public nd7(jr7 jr7Var, Object obj, Object obj2, Object obj3, Object obj4, boolean z, boolean z2, Object obj5, byte b) {
+    public nd7(kr7 kr7Var, Object obj, Object obj2, Object obj3, Object obj4, boolean z, boolean z2, Object obj5, byte b) {
         this.a = b;
-        this.d = jr7Var;
+        this.d = kr7Var;
         this.e = obj;
         this.f = obj2;
         this.h = obj3;
@@ -38,10 +38,10 @@ public final class nd7 implements Runnable {
         Object obj3 = this.h;
         Object obj4 = this.f;
         Object obj5 = this.e;
-        jr7 jr7Var = this.d;
+        kr7 kr7Var = this.d;
         switch (b) {
             case 0:
-                fg7 fg7Var = (fg7) jr7Var;
+                fg7 fg7Var = (fg7) kr7Var;
                 TLRPC.TL_error tL_error = (TLRPC.TL_error) obj4;
                 e eVar = (e) obj3;
                 TLObject tLObject = (TLObject) obj2;
@@ -61,14 +61,14 @@ public final class nd7 implements Runnable {
                 }
                 return;
             default:
-                ov1 ov1Var = (ov1) jr7Var;
+                ov1 ov1Var = (ov1) kr7Var;
                 String str = (String) obj5;
                 CharacterStyle characterStyle = (CharacterStyle) obj4;
-                a87 a87Var = (a87) obj3;
+                z77 z77Var = (z77) obj3;
                 yc2 yc2Var = (yc2) obj2;
                 fv0 fv0Var = (fv0) obj;
                 if (str.startsWith("video?")) {
-                    ov1Var.l6(characterStyle, false, a87Var, yc2Var);
+                    ov1Var.m6(characterStyle, false, z77Var, yc2Var);
                     return;
                 } else if (z3 && !z2) {
                     fv0Var.run();
@@ -76,9 +76,9 @@ public final class nd7 implements Runnable {
                     y01.p(str);
                     return;
                 } else {
-                    ov1Var.X9(a87Var, false, false);
+                    ov1Var.Y9(z77Var, false, false);
                     fv0Var.run();
-                    ov1Var.na(characterStyle, str, false, yc2Var, a87Var);
+                    ov1Var.oa(characterStyle, str, false, yc2Var, z77Var);
                     return;
                 }
         }

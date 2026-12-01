@@ -1,15 +1,17 @@
 package defpackage;
-public final class ccd implements zd0 {
-    public final d35 a;
 
-    public ccd(d35 d35Var) {
-        this.a = d35Var;
-    }
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.LinkedBlockingQueue;
+import java.util.concurrent.ThreadPoolExecutor;
+import java.util.concurrent.TimeUnit;
+public abstract class ccd {
+    public static final ExecutorService a;
 
-    @Override
-    public final void a(boolean z) {
-        Boolean valueOf = Boolean.valueOf(z);
-        ud9 ud9Var = this.a.y;
-        ud9Var.sendMessage(ud9Var.obtainMessage(1, valueOf));
+    static {
+        su7 su7Var = new su7();
+        ThreadPoolExecutor threadPoolExecutor = new ThreadPoolExecutor(2, 2, 60L, TimeUnit.SECONDS, new LinkedBlockingQueue(), su7Var);
+        threadPoolExecutor.allowCoreThreadTimeOut(true);
+        a = Executors.unconfigurableExecutorService(threadPoolExecutor);
     }
 }

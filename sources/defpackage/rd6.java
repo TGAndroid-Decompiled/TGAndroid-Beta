@@ -1,12 +1,18 @@
 package defpackage;
+public final class rd6 {
+    public final byte a;
+    public final long b;
 
-import java.io.IOException;
-public interface rd6 {
-    void W0(ud6 ud6Var, long j, long j2, int i);
+    public rd6(int i, long j) {
+        this.a = i;
+        this.b = j;
+    }
 
-    sd6 f2(ud6 ud6Var, long j, long j2, IOException iOException, int i);
-
-    void g0(ud6 ud6Var, long j, long j2);
-
-    void w(ud6 ud6Var, long j, long j2, boolean z);
+    public final boolean a() {
+        byte b = this.a;
+        if (b == 0 || b == 1) {
+            return true;
+        }
+        return false;
+    }
 }

@@ -1,6 +1,4 @@
 package defpackage;
-public final class buc implements jr7 {
-    @Override
-    public final void didReceivedNotification(int i, int i2, Object[] objArr) {
-    }
+public abstract class buc {
+    public static final yn a = new yn("Wallet.API", new ru5((byte) 12), new Object());
 }

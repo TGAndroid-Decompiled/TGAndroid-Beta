@@ -1,9 +1,5 @@
 package defpackage;
-public abstract class b2f {
-    public static void a(Object obj, String str) {
-        if (obj != null) {
-            return;
-        }
-        s5d.j(str);
-    }
+
+import java.util.RandomAccess;
+public abstract class b2f extends xoe implements h6f, RandomAccess {
 }

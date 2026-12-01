@@ -1,32 +1,123 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Bitmap;
 import android.graphics.Canvas;
-import android.graphics.Rect;
 import android.graphics.RectF;
 import android.view.View;
-public final class j09 extends View {
-    public final k09 a;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+public final class j09 extends FrameLayout {
+    public final l09 a;
 
-    public j09(k09 k09Var, Context context) {
+    public j09(l09 l09Var, Context context) {
         super(context);
-        this.a = k09Var;
+        this.a = l09Var;
     }
 
     @Override
-    public final boolean hasOverlappingRendering() {
-        return false;
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        k09 k09Var = this.a;
-        RectF rectF = k09Var.E;
-        Bitmap bitmap = k09Var.H;
-        if (bitmap != null && !bitmap.isRecycled()) {
-            rectF.set(0.0f, 0.0f, getWidth(), getHeight());
-            canvas.drawBitmap(k09Var.H, (Rect) null, rectF, k09Var.y);
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        l09 l09Var = this.a;
+        un3 un3Var = l09Var.M;
+        RectF rectF = l09Var.N;
+        RectF rectF2 = l09Var.O;
+        pwc pwcVar = l09Var.r;
+        if (view == pwcVar && l09Var.K > 0.0f) {
+            rectF2.set(0.0f, 0.0f, pwcVar.getWidth(), pwcVar.getHeight());
+            pwcVar.getMatrix().mapRect(rectF2);
+            rectF2.offset(pwcVar.getLeft(), pwcVar.getTop());
+            rectF2.inset(-gl.M(4.0f), -gl.M(4.0f));
+            float M = gl.M(28.0f);
+            if (rectF2.top < l09Var.K + M && rectF2.intersect(0.0f, 0.0f, getWidth(), getHeight())) {
+                int saveLayer = canvas.saveLayer(rectF2, null);
+                boolean drawChild = super.drawChild(canvas, view, j);
+                rectF.set(rectF2.left, rectF2.top, rectF2.right, Math.min(rectF2.bottom, l09Var.K));
+                if (rectF.height() > 0.0f) {
+                    canvas.drawRect(rectF, un3Var.x(1.0f, 1));
+                }
+                float f = rectF2.left;
+                float f2 = l09Var.K;
+                rectF.set(f, f2, rectF2.right, M + f2);
+                un3Var.s(canvas, rectF, 1, 1.0f);
+                canvas.restoreToCount(saveLayer);
+                return drawChild;
+            }
         }
+        return super.drawChild(canvas, view, j);
+    }
+
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        int i5;
+        int i6;
+        l09 l09Var = this.a;
+        TextView textView = l09Var.x;
+        bw8 bw8Var = l09Var.w;
+        pwc pwcVar = l09Var.r;
+        getLocationOnScreen(l09Var.W);
+        int i7 = l09Var.I.a;
+        int width = getWidth();
+        kt5 kt5Var = l09Var.I;
+        int g = zo8.g(width - kt5Var.a, kt5Var.c, 2, i7);
+        int height = (getHeight() - l09Var.I.d) - gl.M(16.0f);
+        if (l09Var.c()) {
+            i5 = bw8Var.getMeasuredHeight();
+        } else {
+            i5 = 0;
+        }
+        int i8 = height - i5;
+        bw8Var.layout(g - (bw8Var.getMeasuredWidth() / 2), i8, ((bw8Var.getMeasuredWidth() + 1) / 2) + g, bw8Var.getMeasuredHeight() + i8);
+        int M = gl.M(36.0f) + Math.max(l09Var.I.b, gl.m);
+        textView.layout(g - (textView.getMeasuredWidth() / 2), M, ((textView.getMeasuredWidth() + 1) / 2) + g, textView.getMeasuredHeight() + M);
+        l09Var.d();
+        int M2 = gl.M(24.0f) + Math.max(l09Var.I.b, gl.m);
+        if (textView.getVisibility() == 0) {
+            i6 = textView.getMeasuredHeight() + gl.M(12.0f);
+        } else {
+            i6 = 0;
+        }
+        int i9 = i6 + M2;
+        int max = Math.max(i9, Math.min(Math.max(i9, (i8 - gl.M(24.0f)) - pwcVar.getMeasuredHeight()), (getHeight() - pwcVar.getMeasuredHeight()) / 2));
+        int measuredWidth = g - (pwcVar.getMeasuredWidth() / 2);
+        pwcVar.layout(measuredWidth, max, pwcVar.getMeasuredWidth() + measuredWidth, pwcVar.getMeasuredHeight() + max);
+        l09Var.s.layout(0, 0, getWidth(), getHeight());
+        l09Var.n.layout(0, 0, getWidth(), getHeight());
+        fl0.d(l09Var.F, this);
+        l09Var.e();
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        int i3;
+        int size = View.MeasureSpec.getSize(i);
+        int size2 = View.MeasureSpec.getSize(i2);
+        setMeasuredDimension(size, size2);
+        l09 l09Var = this.a;
+        pwc pwcVar = l09Var.r;
+        kt5 kt5Var = l09Var.I;
+        int max = Math.max(1, (size - kt5Var.a) - kt5Var.c);
+        l09Var.w.measure(View.MeasureSpec.makeMeasureSpec(Math.max(1, max - gl.M(24.0f)), Integer.MIN_VALUE), View.MeasureSpec.makeMeasureSpec(gl.M(60.0f), 1073741824));
+        TextView textView = l09Var.x;
+        float f = 48.0f;
+        textView.measure(View.MeasureSpec.makeMeasureSpec(Math.max(1, max - gl.M(48.0f)), Integer.MIN_VALUE), 0);
+        int min = Math.min(gl.M(420.0f), Math.max(1, max - gl.M(24.0f)));
+        int max2 = (size2 - Math.max(l09Var.I.b, gl.m)) - l09Var.I.d;
+        if (l09Var.c()) {
+            f = 120.0f;
+        }
+        int M = max2 - gl.M(f);
+        if (textView.getVisibility() == 0) {
+            i3 = textView.getMeasuredHeight() + gl.M(12.0f);
+        } else {
+            i3 = 0;
+        }
+        int max3 = Math.max(1, M - i3);
+        pwcVar.measure(View.MeasureSpec.makeMeasureSpec(min, 1073741824), 0);
+        if (pwcVar.getMeasuredHeight() > max3) {
+            int paddingRight = pwcVar.getPaddingRight() + pwcVar.getPaddingLeft();
+            int paddingBottom = pwcVar.getPaddingBottom() + pwcVar.getPaddingTop();
+            pwcVar.measure(View.MeasureSpec.makeMeasureSpec(Math.max(1, Math.round((Math.max(0, max3 - paddingBottom) * (min - paddingRight)) / Math.max(1, pwcVar.getMeasuredHeight() - paddingBottom)) + paddingRight), 1073741824), 0);
+        }
+        l09Var.s.measure(View.MeasureSpec.makeMeasureSpec(size, 1073741824), View.MeasureSpec.makeMeasureSpec(size2, 1073741824));
+        l09Var.n.measure(View.MeasureSpec.makeMeasureSpec(size, 1073741824), View.MeasureSpec.makeMeasureSpec(size2, 1073741824));
     }
 }

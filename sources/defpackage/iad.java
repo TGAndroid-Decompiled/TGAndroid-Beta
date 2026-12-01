@@ -1,36 +1,29 @@
 package defpackage;
-public final class iad {
-    public final byte a;
-    public final long b;
 
-    public iad(int i, long j) {
-        this.a = i;
-        this.b = j;
+import android.os.BadParcelableException;
+import android.os.Bundle;
+import android.os.Parcel;
+import android.os.Parcelable;
+public abstract class iad {
+    public static final int a = 0;
+
+    static {
+        iad.class.getClassLoader();
     }
 
-    public final boolean equals(Object obj) {
-        if (obj != this) {
-            if (obj instanceof iad) {
-                iad iadVar = (iad) obj;
-                if (this.a == iadVar.a && this.b == iadVar.b) {
-                    return true;
-                }
-                return false;
-            }
-            return false;
+    public static Parcelable a(Parcel parcel) {
+        Parcelable.Creator creator = Bundle.CREATOR;
+        if (parcel.readInt() == 0) {
+            return null;
         }
-        return true;
+        return (Parcelable) creator.createFromParcel(parcel);
     }
 
-    public final int hashCode() {
-        long j = this.b;
-        return ((this.a ^ 1000003) * 1000003) ^ ((int) ((j >>> 32) ^ j));
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("EventRecord{eventType=");
-        sb.append((int) this.a);
-        sb.append(", eventTimestamp=");
-        return sw6.q(sb, this.b, "}");
+    public static void b(Parcel parcel) {
+        int dataAvail = parcel.dataAvail();
+        if (dataAvail <= 0) {
+            return;
+        }
+        throw new BadParcelableException(nm9.j(dataAvail, "Parcel data not fully consumed, unread size: "));
     }
 }

@@ -4,7 +4,7 @@ import android.os.Parcel;
 import android.os.Parcelable;
 import java.util.Arrays;
 public final class f61 implements Parcelable {
-    public static final Parcelable.Creator<f61> CREATOR = new kaf((byte) 15);
+    public static final Parcelable.Creator<f61> CREATOR = new laf((byte) 15);
     public final jj a;
 
     public f61(jj jjVar) {
@@ -12,33 +12,33 @@ public final class f61 implements Parcelable {
     }
 
     public static f61 a(int i) {
-        fu3[] values;
-        v69 v69Var;
+        eu3[] values;
+        x69 x69Var;
         if (i == -262) {
-            v69Var = v69.RS1;
+            x69Var = x69.RS1;
         } else {
-            v69[] values2 = v69.values();
+            x69[] values2 = x69.values();
             int length = values2.length;
             int i2 = 0;
             while (true) {
                 if (i2 < length) {
-                    v69 v69Var2 = values2[i2];
-                    if (v69Var2.a == i) {
-                        v69Var = v69Var2;
+                    x69 x69Var2 = values2[i2];
+                    if (x69Var2.a == i) {
+                        x69Var = x69Var2;
                         break;
                     }
                     i2++;
                 } else {
-                    for (fu3 fu3Var : fu3.values()) {
-                        if (fu3Var.a == i) {
-                            v69Var = fu3Var;
+                    for (eu3 eu3Var : eu3.values()) {
+                        if (eu3Var.a == i) {
+                            x69Var = eu3Var;
                         }
                     }
-                    throw new Exception(of4.o(i, "Algorithm with COSE value ", " not supported"));
+                    throw new Exception(nf4.o(i, "Algorithm with COSE value ", " not supported"));
                 }
             }
         }
-        return new f61(v69Var);
+        return new f61(x69Var);
     }
 
     @Override
@@ -58,7 +58,7 @@ public final class f61 implements Parcelable {
     }
 
     public final String toString() {
-        return sw6.o("COSEAlgorithmIdentifier{algorithm=", String.valueOf(this.a), "}");
+        return rw6.o("COSEAlgorithmIdentifier{algorithm=", String.valueOf(this.a), "}");
     }
 
     @Override

@@ -21,21 +21,21 @@ public class u1 extends LinearLayout {
                 setPadding(gl.M(16.0f), gl.M(16.0f), gl.M(16.0f), gl.M(16.0f));
                 TextView textView = new TextView(context);
                 textView.setTextSize(1, 14.0f);
-                int i = ctb.G6;
-                aub.X(textView, i, null);
+                int i = etb.G6;
+                cub.X(textView, i, null);
                 textView.setTypeface(gl.o());
-                textView.setText(ve6.M0(2131754940, null));
+                textView.setText(ue6.M0(2131754940, null));
                 addView(textView);
                 TextView textView2 = new TextView(context);
                 textView2.setTextSize(1, 14.0f);
-                aub.X(textView2, i, null);
-                textView2.setText(gl.T2(ve6.M0(2131754942, null)));
-                addView(textView2, uxe.q(-1, -2, 0.0f, 0, 0, 0, 0, 0));
+                cub.X(textView2, i, null);
+                textView2.setText(gl.T2(ue6.M0(2131754942, null)));
+                addView(textView2, vxe.q(-1, -2, 0.0f, 0, 0, 0, 0, 0));
                 TextView textView3 = new TextView(context);
                 textView3.setTextSize(1, 14.0f);
-                aub.X(textView3, i, null);
-                textView3.setText(gl.T2(ve6.M0(2131754941, null)));
-                addView(textView3, uxe.q(-1, -2, 0.0f, 0, 0, 24, 0, 0));
+                cub.X(textView3, i, null);
+                textView3.setText(gl.T2(ue6.M0(2131754941, null)));
+                addView(textView3, vxe.q(-1, -2, 0.0f, 0, 0, 24, 0, 0));
                 return;
         }
     }
@@ -55,8 +55,8 @@ public class u1 extends LinearLayout {
         switch (this.a) {
             case 9:
                 super.onLayout(z, i, i2, i3, i4);
-                if (getParent() instanceof h3a) {
-                    ((h3a) getParent()).invalidate();
+                if (getParent() instanceof i3a) {
+                    ((i3a) getParent()).invalidate();
                     return;
                 }
                 return;

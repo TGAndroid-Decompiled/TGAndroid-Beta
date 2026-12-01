@@ -26,7 +26,7 @@ public final class zk7 extends Drawable {
         this.c = paint2;
         Paint paint3 = new Paint(1);
         this.d = paint3;
-        this.f = new lm(new gg7(this, (byte) 2), 320L, q53.h, 0);
+        this.f = new lm(new ja7(this, (byte) 4), 320L, q53.h, 0);
         Paint.Style style = Paint.Style.STROKE;
         paint.setStyle(style);
         paint.setColor(-1);

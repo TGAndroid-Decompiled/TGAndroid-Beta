@@ -1,17 +1,21 @@
 package defpackage;
-public final class kue implements gv7 {
-    public static final kue a = new Object();
 
-    static {
-        nsb.z(nsb.r(uud.class, nsb.v(nsb.r(uud.class, new mtd(1)), 2)));
+import android.os.Parcel;
+import android.os.Parcelable;
+public abstract class kue {
+    public static Object a(Parcel parcel, Parcelable.Creator creator) {
+        if (parcel.readInt() != 0) {
+            return creator.createFromParcel(parcel);
+        }
+        return null;
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            hv7 hv7Var = (hv7) obj2;
-            throw null;
+    public static void b(Parcel parcel, Parcelable parcelable, int i) {
+        if (parcelable != null) {
+            parcel.writeInt(1);
+            parcelable.writeToParcel(parcel, i);
+            return;
         }
-        throw new ClassCastException();
+        parcel.writeInt(0);
     }
 }

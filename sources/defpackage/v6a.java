@@ -1,82 +1,35 @@
 package defpackage;
 
-import android.text.TextUtils;
-import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-public final class v6a implements jr7 {
-    public final int a;
-    public final TLRPC.Chat b;
-    public TLRPC.ChannelParticipantsFilter c;
-    public boolean f;
-    public boolean h;
-    public boolean r;
-    public boolean s;
-    public final ArrayList d = new ArrayList();
-    public final ArrayList e = new ArrayList();
-    public int n = -1;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.LinearGradient;
+import android.graphics.Paint;
+import android.graphics.Shader;
+import android.view.View;
+public final class v6a extends View {
+    public final Paint a;
+    public int b;
+    public LinearGradient c;
+    public final x6a d;
 
-    public v6a(int i, long j, TLRPC.ChannelParticipantsFilter channelParticipantsFilter) {
-        this.a = i;
-        this.b = fg7.s1(i).M0(Long.valueOf(j));
-        TLRPC.ChatFull N0 = fg7.s1(i).N0(j);
-        this.c = channelParticipantsFilter;
-        if (N0 == null) {
-            if (!this.s) {
-                this.s = true;
-                nr7.f(i).b(this, nr7.T);
-            }
-            fg7.s1(i).e3(0, j, false);
-        }
-    }
-
-    public final void a() {
-        if (!this.s) {
-            return;
-        }
-        this.s = false;
-        int i = this.a;
-        nr7.f(i).n(this, nr7.T);
-        if (this.n >= 0) {
-            ConnectionsManager.getInstance(i).cancelRequest(this.n, true);
-            this.n = -1;
-        }
-        this.f = false;
-    }
-
-    public final void b() {
-        int size;
-        if (!this.f && !this.h) {
-            TLRPC.ChannelParticipantsFilter channelParticipantsFilter = this.c;
-            if (!(channelParticipantsFilter instanceof TLRPC.TL_channelParticipantsSearch) || !TextUtils.isEmpty(channelParticipantsFilter.q)) {
-                this.f = true;
-                TLRPC.Chat chat = this.b;
-                if (ae2.T(chat)) {
-                    TLRPC.TL_channels_getParticipants tL_channels_getParticipants = new TLRPC.TL_channels_getParticipants();
-                    tL_channels_getParticipants.channel = fg7.i1(chat);
-                    tL_channels_getParticipants.filter = this.c;
-                    tL_channels_getParticipants.limit = 30;
-                    if (this.r) {
-                        size = 0;
-                    } else {
-                        size = this.d.size();
-                    }
-                    tL_channels_getParticipants.offset = size;
-                    ConnectionsManager.getInstance(this.a).sendRequestTyped(tL_channels_getParticipants, new hc((byte) 0), new bn8(this, (byte) 18));
-                }
-            }
-        }
+    public v6a(x6a x6aVar, Context context) {
+        super(context);
+        this.d = x6aVar;
+        this.a = new Paint(1);
+        this.b = etb.v0(etb.h5, x6aVar.H0);
+        this.c = new LinearGradient(0.0f, 0.0f, 0.0f, gl.M(68.0f), new int[]{etb.p1(0.0f, this.b), this.b}, new float[]{0.0f, 0.2f}, Shader.TileMode.CLAMP);
     }
 
     @Override
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == nr7.T) {
-            long j = ((TLRPC.ChatFull) objArr[0]).id;
-            TLRPC.Chat chat = this.b;
-            if (j == chat.id && !ae2.T(chat) && this.f) {
-                this.f = false;
-                b();
-            }
+    public final void onDraw(Canvas canvas) {
+        int v0 = etb.v0(etb.h5, this.d.H0);
+        if (v0 != this.b) {
+            this.b = v0;
+            this.c = new LinearGradient(0.0f, 0.0f, 0.0f, gl.M(68.0f), new int[]{etb.p1(0.0f, v0), v0}, new float[]{0.0f, 0.2f}, Shader.TileMode.CLAMP);
         }
+        LinearGradient linearGradient = this.c;
+        Paint paint = this.a;
+        paint.setShader(linearGradient);
+        canvas.drawRect(0.0f, 0.0f, getWidth(), getHeight(), paint);
     }
 }

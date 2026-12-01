@@ -1,29 +1,70 @@
 package defpackage;
-public final class l56 implements n19 {
-    public static final Object c = new Object();
-    public volatile Object a = c;
-    public volatile n19 b;
 
-    public l56(n19 n19Var) {
-        this.b = n19Var;
+import java.util.logging.Logger;
+public final class l56 {
+    public final Object a;
+    public final Object b;
+    public volatile Object c;
+
+    public l56(Class cls, byte b) {
+        switch (b) {
+            case 3:
+                this.b = new Object();
+                this.a = cls.getName();
+                return;
+            default:
+                this.b = new Object();
+                this.a = cls.getName();
+                return;
+        }
     }
 
-    @Override
-    public final Object get() {
-        Object obj;
-        Object obj2 = this.a;
-        Object obj3 = c;
-        if (obj2 == obj3) {
-            synchronized (this) {
-                obj = this.a;
-                if (obj == obj3) {
-                    obj = this.b.get();
-                    this.a = obj;
-                    this.b = null;
-                }
-            }
-            return obj;
+    public final Logger a() {
+        Logger logger = (Logger) this.c;
+        if (logger != null) {
+            return logger;
         }
-        return obj2;
+        synchronized (this.b) {
+            Logger logger2 = (Logger) this.c;
+            if (logger2 != null) {
+                return logger2;
+            }
+            Logger logger3 = Logger.getLogger((String) this.a);
+            this.c = logger3;
+            return logger3;
+        }
+    }
+
+    public final synchronized int[] b() {
+        if (((int[]) this.c) == null) {
+            this.c = ((pr8) this.a).b(this);
+        }
+        return (int[]) this.c;
+    }
+
+    public final Logger c() {
+        Logger logger = (Logger) this.c;
+        if (logger != null) {
+            return logger;
+        }
+        synchronized (((fa1) this.b)) {
+            Logger logger2 = (Logger) this.c;
+            if (logger2 != null) {
+                return logger2;
+            }
+            Logger logger3 = Logger.getLogger((String) this.a);
+            this.c = logger3;
+            return logger3;
+        }
+    }
+
+    public l56(String str, bc9 bc9Var, st4 st4Var, yy2 yy2Var) {
+        this.a = str;
+        this.b = new Object();
+    }
+
+    public l56(int[] iArr, pr8 pr8Var) {
+        this.b = iArr;
+        this.a = pr8Var;
     }
 }

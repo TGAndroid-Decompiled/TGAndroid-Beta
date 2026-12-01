@@ -1,59 +1,24 @@
 package defpackage;
-public final class g2e implements e5e {
-    public final ftd a;
-    public final s8e b;
-    public final tpd c;
 
-    public g2e(s8e s8eVar, tpd tpdVar, ftd ftdVar) {
-        this.b = s8eVar;
-        tpdVar.getClass();
-        this.c = tpdVar;
-        this.a = ftdVar;
+import android.os.Parcel;
+import android.os.ParcelFileDescriptor;
+import android.os.Parcelable;
+public final class g2e extends c4 {
+    public static final Parcelable.Creator<g2e> CREATOR = new a0e((byte) 8);
+    public final int a;
+    public final ParcelFileDescriptor b;
+
+    public g2e(int i, ParcelFileDescriptor parcelFileDescriptor) {
+        this.a = i;
+        this.b = parcelFileDescriptor;
     }
 
     @Override
-    public final Object a() {
-        return ((dtd) this.a.a(5)).c();
-    }
-
-    @Override
-    public final void b(Object obj) {
-        this.b.getClass();
-        ((ftd) obj).zzjp.d = false;
-        this.c.getClass();
-        et2.t(obj);
-        throw null;
-    }
-
-    @Override
-    public final void c(java.lang.Object r7, byte[] r8, int r9, int r10, defpackage.dld r11) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.g2e.c(java.lang.Object, byte[], int, int, dld):void");
-    }
-
-    @Override
-    public final void d(ftd ftdVar, ftd ftdVar2) {
-        p5e.a(this.b, ftdVar, ftdVar2);
-    }
-
-    @Override
-    public final int e(ftd ftdVar) {
-        this.b.getClass();
-        return ftdVar.zzjp.hashCode();
-    }
-
-    @Override
-    public final boolean f(ftd ftdVar, ftd ftdVar2) {
-        this.b.getClass();
-        if (!ftdVar.zzjp.equals(ftdVar2.zzjp)) {
-            return false;
-        }
-        return true;
-    }
-
-    @Override
-    public final boolean g(Object obj) {
-        this.c.getClass();
-        et2.t(obj);
-        throw null;
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = y3f.r(parcel, 20293);
+        y3f.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        y3f.k(parcel, 3, this.b, i);
+        y3f.s(parcel, r);
     }
 }

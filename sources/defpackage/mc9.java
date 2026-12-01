@@ -1,4 +1,8 @@
 package defpackage;
-public abstract class mc9 {
-    public abstract boolean a(int i, int i2);
+
+import android.view.View;
+public interface mc9 {
+    void b(View view);
+
+    void c();
 }

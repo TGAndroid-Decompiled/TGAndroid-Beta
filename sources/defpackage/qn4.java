@@ -1,27 +1,26 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class qn4 extends AnimatorListenerAdapter {
-    public final byte a;
-    public final xn4 b;
+import java.util.ArrayList;
+public final class qn4 implements xt3 {
+    public final ArrayList a;
+    public final s43 b;
 
-    public qn4(xn4 xn4Var, byte b) {
-        this.a = b;
-        this.b = xn4Var;
+    public qn4(s43 s43Var, ArrayList arrayList) {
+        this.b = s43Var;
+        this.a = arrayList;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        xn4 xn4Var = this.b;
-        switch (b) {
-            case 0:
-                xn4Var.a.c(false, true);
-                return;
-            default:
-                xn4Var.y = null;
-                return;
+    public final void a(uua uuaVar, boolean z, float f, float f2) {
+        ArrayList arrayList = uuaVar.k;
+        int indexOf = arrayList.indexOf(this);
+        if (indexOf >= 0) {
+            arrayList.set(indexOf, null);
+        }
+        ArrayList arrayList2 = this.a;
+        arrayList2.add(uuaVar);
+        if (arrayList2.size() == 2) {
+            this.b.b();
         }
     }
 }

@@ -1,16 +1,12 @@
 package defpackage;
-
-import java.util.Set;
 public final class f5d {
-    public final String a;
-    public final int b;
-    public final String c;
-    public final Set d;
+    public final s53 a;
+    public final long b;
+    public final long c;
 
-    public f5d(String str, int i, String str2, Set set) {
-        this.b = i;
-        this.a = str;
-        this.c = str2;
-        this.d = set;
+    public f5d(s53 s53Var, long j, long j2) {
+        this.a = s53Var;
+        this.b = j;
+        this.c = j2;
     }
 }

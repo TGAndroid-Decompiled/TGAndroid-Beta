@@ -1,29 +1,26 @@
 package defpackage;
-public final class egd extends mq2 {
-    public final byte f;
-    public final oq2 h;
+public final class egd extends rpf {
+    public final transient Object[] h;
+    public final transient boolean n;
+    public final transient boolean r;
 
-    public egd(oq2 oq2Var, byte b) {
-        super(oq2Var, (byte) 0);
-        this.f = b;
-        this.h = oq2Var;
+    public egd(int i, Object[] objArr) {
+        super((byte) 3);
+        this.h = objArr;
+        this.n = i;
+        this.r = true;
     }
 
     @Override
-    public final Object b(int i) {
-        byte b = this.f;
-        oq2 oq2Var = this.h;
-        switch (b) {
-            case 0:
-                Object[] objArr = oq2Var.d;
-                objArr.getClass();
-                return objArr[i];
-            case 1:
-                return new vhd(oq2Var, i);
-            default:
-                Object[] objArr2 = oq2Var.e;
-                objArr2.getClass();
-                return objArr2[i];
-        }
+    public final Object get(int i) {
+        odf.a(i, this.r ? 1 : 0);
+        Object obj = this.h[(i << 1) + (this.n ? 1 : 0)];
+        obj.getClass();
+        return obj;
+    }
+
+    @Override
+    public final int size() {
+        return this.r ? 1 : 0;
     }
 }

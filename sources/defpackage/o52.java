@@ -43,7 +43,7 @@ public final class o52 implements TextureView.SurfaceTextureListener {
             surfaceTextureListener.onSurfaceTextureUpdated(surfaceTexture);
         }
         p52 p52Var = this.b;
-        if (p52Var.S && k15.f().a) {
+        if (p52Var.S && j15.f().a) {
             p52Var.d.e.g();
         }
     }

@@ -1,10 +1,17 @@
 package defpackage;
-public abstract class x2f {
-    public static ju5 a(int i, int i2) {
-        if (i2 <= Integer.MIN_VALUE) {
-            ju5 ju5Var = ju5.d;
-            return ju5.d;
+public final class x2f implements hv7 {
+    public static final x2f a = new Object();
+
+    static {
+        psb.z(psb.q(rsd.class, psb.u(psb.q(rsd.class, new lqd(1)), 2)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            iv7 iv7Var = (iv7) obj2;
+            throw null;
         }
-        return new ju5(i, i2 - 1, 1);
+        throw new ClassCastException();
     }
 }

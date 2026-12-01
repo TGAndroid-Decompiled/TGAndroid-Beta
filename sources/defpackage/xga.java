@@ -1,10 +1,7 @@
 package defpackage;
-public interface xga {
-    Object a(dy2 dy2Var);
 
-    Boolean b();
-
-    kt3 c();
-
-    Double d();
+import android.content.SharedPreferences;
+import org.telegram.messenger.a;
+public abstract class xga {
+    public static final SharedPreferences a = a.b.getSharedPreferences("mainconfig", 0);
 }

@@ -20,7 +20,7 @@ public final class eh9 implements ValueAnimator.AnimatorUpdateListener {
         switch (b) {
             case 0:
                 ii9Var.R = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                ii9Var.t0();
+                ii9Var.u0();
                 return;
             default:
                 float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();

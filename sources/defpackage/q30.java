@@ -1,7 +1,7 @@
 package defpackage;
 
 import android.content.Context;
-public final class q30 implements cu3 {
+public final class q30 implements bu3 {
     public int a;
 
     @Override

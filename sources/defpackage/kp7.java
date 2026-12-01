@@ -8,69 +8,92 @@ import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.PhotoViewer;
 public final class kp7 implements Runnable {
     public final byte a;
-    public final gq7 b;
+    public final hq7 b;
 
-    public kp7(gq7 gq7Var, byte b) {
+    public kp7(hq7 hq7Var, byte b) {
         this.a = b;
-        this.b = gq7Var;
+        this.b = hq7Var;
     }
 
     @Override
     public final void run() {
-        c7d c7dVar;
+        d7d d7dVar;
         int i;
-        mm6 mm6Var;
+        lm6 lm6Var;
         boolean z;
         boolean z2;
         boolean z3;
         boolean z4;
         long j;
         boolean z5;
-        dq7[] dq7VarArr;
-        hq7 ad;
-        iq7[] iq7VarArr;
+        eq7[] eq7VarArr;
+        iq7 ad;
+        jq7[] jq7VarArr;
         byte b = this.a;
         boolean z6 = false;
-        boolean z7 = true;
-        gq7 gq7Var = this.b;
+        hq7 hq7Var = this.b;
         switch (b) {
             case 0:
-                gq7Var.R = null;
-                gq7Var.K0(2, true);
+                hq7Var.m0();
                 return;
             case 1:
+                hq7Var.R = null;
+                hq7Var.Q0(2, true);
+                return;
+            case 2:
                 LaunchActivity launchActivity = LaunchActivity.H1;
                 if (launchActivity != null) {
-                    c7dVar = launchActivity.g1;
+                    d7dVar = launchActivity.g1;
                 } else {
-                    c7dVar = null;
+                    d7dVar = null;
                 }
-                if ((c7dVar == null || c7dVar.c <= 0) && gq7Var.O != (i = gq7Var.P)) {
-                    gq7Var.O = i;
-                    gq7Var.d1(false);
+                if ((d7dVar == null || d7dVar.c <= 0) && hq7Var.O != (i = hq7Var.P)) {
+                    hq7Var.O = i;
+                    hq7Var.q1(false);
                     return;
                 }
                 return;
-            case 2:
-                dq7[] dq7VarArr2 = gq7Var.b;
-                lc4 lc4Var = gq7Var.a0;
-                bc4[] bc4VarArr = gq7Var.Y;
-                if (gq7Var.getParentLayout() != null) {
-                    mm6Var = null;
-                    for (e eVar : gq7Var.getParentLayout().getFragmentStack()) {
-                        if (eVar instanceof mm6) {
-                            mm6Var = (mm6) eVar;
+            case 3:
+                hq7Var.M0();
+                return;
+            case 4:
+                hq7Var.v1();
+                hq7Var.n1(0);
+                hq7Var.s1(0, true);
+                hq7Var.Z0(0);
+                hq7Var.X0(0);
+                return;
+            case 5:
+                hq7Var.v1();
+                hq7Var.n1(1);
+                hq7Var.s1(1, true);
+                hq7Var.Z0(1);
+                hq7Var.X0(1);
+                return;
+            case 6:
+                hq7Var.getClass();
+                hq7Var.showDialog(new op8((e) hq7Var, 3, true));
+                return;
+            case 7:
+                eq7[] eq7VarArr2 = hq7Var.b;
+                kc4 kc4Var = hq7Var.a0;
+                ac4[] ac4VarArr = hq7Var.Y;
+                if (hq7Var.getParentLayout() != null) {
+                    lm6Var = null;
+                    for (e eVar : hq7Var.getParentLayout().getFragmentStack()) {
+                        if (eVar instanceof lm6) {
+                            lm6Var = (lm6) eVar;
                         }
                     }
                 } else {
-                    mm6Var = null;
+                    lm6Var = null;
                 }
-                if (mm6Var != null && mm6Var.b0() == gq7Var) {
+                if (lm6Var != null && lm6Var.c0() == hq7Var) {
                     z = true;
                 } else {
                     z = false;
                 }
-                if (cc4.e(mm6Var) && !cc4.b(gq7Var)) {
+                if (bc4.e(lm6Var) && !bc4.b(hq7Var)) {
                     z2 = true;
                 } else {
                     z2 = false;
@@ -85,84 +108,70 @@ public final class kp7 implements Runnable {
                 } else {
                     z4 = false;
                 }
-                lc4Var.c(z2, z3, z4, cc4.l(gq7Var));
-                if (!z && gq7Var.c0) {
-                    lc4Var.b();
+                kc4Var.c(z2, z3, z4, bc4.l(hq7Var));
+                if (!z && hq7Var.c0) {
+                    kc4Var.b();
                 }
-                if (z && !gq7Var.c0) {
-                    for (iq7 iq7Var : gq7Var.d0) {
-                        if (iq7Var != null) {
-                            iq7Var.h = false;
+                if (z && !hq7Var.c0) {
+                    for (jq7 jq7Var : hq7Var.e0) {
+                        if (jq7Var != null) {
+                            jq7Var.h = false;
                         }
                     }
                 }
-                gq7Var.c0 = z;
+                hq7Var.c0 = z;
                 int i2 = 0;
-                boolean z8 = false;
-                while (i2 < bc4VarArr.length) {
-                    if (z2 && cc4.d(dq7VarArr2[i2].f)) {
-                        z5 = z7;
+                boolean z7 = false;
+                while (i2 < ac4VarArr.length) {
+                    if (z2 && bc4.d(eq7VarArr2[i2].g)) {
+                        z5 = true;
                     } else {
                         z5 = z6;
                     }
-                    z8 |= z5;
+                    z7 |= z5;
                     if (z5) {
-                        iq7 e0 = gq7Var.e0(i2);
-                        ?? r12 = dq7VarArr2[i2].f;
-                        if (e0 != null && r12 != 0) {
+                        jq7 f0 = hq7Var.f0(i2);
+                        ?? r12 = eq7VarArr2[i2].g;
+                        if (f0 != null && r12 != 0) {
                             int paddingTop = r12.getPaddingTop();
                             int height = r12.getHeight() - r12.getPaddingBottom();
                             for (int i3 = z6; i3 < r12.getChildCount(); i3++) {
                                 View childAt = r12.getChildAt(i3);
-                                if ((childAt instanceof ya4) && childAt.getHeight() > 0) {
-                                    ya4 ya4Var = (ya4) childAt;
-                                    boolean z9 = z7;
-                                    if (!ya4Var.P) {
-                                        dq7VarArr = dq7VarArr2;
-                                        if (((Math.min(height, childAt.getBottom()) - Math.max(paddingTop, childAt.getTop())) << 1) >= childAt.getHeight() && (ad = ya4Var.getAd()) != null && !ad.k) {
-                                            ad.k = z9;
+                                if ((childAt instanceof xa4) && childAt.getHeight() > 0) {
+                                    xa4 xa4Var = (xa4) childAt;
+                                    if (!xa4Var.P) {
+                                        eq7VarArr = eq7VarArr2;
+                                        if (((Math.min(height, childAt.getBottom()) - Math.max(paddingTop, childAt.getTop())) << 1) >= childAt.getHeight() && (ad = xa4Var.getAd()) != null && !ad.k) {
+                                            ad.k = true;
                                             TLRPC.TL_messages_viewSponsoredMessage tL_messages_viewSponsoredMessage = new TLRPC.TL_messages_viewSponsoredMessage();
                                             tL_messages_viewSponsoredMessage.random_id = ad.b.random_id;
-                                            ConnectionsManager.getInstance(e0.a).sendRequest(tL_messages_viewSponsoredMessage, null);
+                                            ConnectionsManager.getInstance(f0.a).sendRequest(tL_messages_viewSponsoredMessage, null);
                                         }
-                                        dq7VarArr2 = dq7VarArr;
-                                        z7 = true;
+                                        eq7VarArr2 = eq7VarArr;
                                     }
                                 }
-                                dq7VarArr = dq7VarArr2;
-                                dq7VarArr2 = dq7VarArr;
-                                z7 = true;
+                                eq7VarArr = eq7VarArr2;
+                                eq7VarArr2 = eq7VarArr;
                             }
                         }
                     }
-                    gq7Var.f1(i2);
-                    bc4VarArr[i2].a.b(z5);
-                    bc4VarArr[i2].a.c();
+                    hq7Var.u1(i2);
+                    ac4VarArr[i2].a.b(z5);
+                    ac4VarArr[i2].a.c();
                     i2++;
-                    dq7VarArr2 = dq7VarArr2;
+                    eq7VarArr2 = eq7VarArr2;
                     z6 = false;
-                    z7 = true;
                 }
-                kp7 kp7Var = gq7Var.Z;
-                if (!z8 && !z3) {
+                kp7 kp7Var = hq7Var.Z;
+                if (!z7 && !z3) {
                     j = 400;
                 } else {
                     j = 100;
                 }
                 gl.e3(kp7Var, j);
                 return;
-            case 3:
-                gq7Var.G0();
-                return;
-            case 4:
-                gq7Var.H.setVisibility(8);
-                return;
-            case 5:
-                gq7Var.getClass();
-                gq7Var.showDialog(new np8((e) gq7Var, 3, true));
-                return;
             default:
-                gq7Var.k0();
+                hq7Var.H.setVisibility(8);
                 return;
         }
     }

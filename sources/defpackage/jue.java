@@ -1,21 +1,12 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import android.content.SharedPreferences;
 public abstract class jue {
-    public static Object a(Parcel parcel, Parcelable.Creator creator) {
-        if (parcel.readInt() != 0) {
-            return creator.createFromParcel(parcel);
+    public static void a() {
+        SharedPreferences.Editor edit = fg7.e1().edit();
+        for (mj5 mj5Var : mj5.values()) {
+            edit.remove(mj5Var.a);
         }
-        return null;
-    }
-
-    public static void b(Parcel parcel, Parcelable parcelable, int i) {
-        if (parcelable != null) {
-            parcel.writeInt(1);
-            parcelable.writeToParcel(parcel, i);
-            return;
-        }
-        parcel.writeInt(0);
+        edit.apply();
     }
 }

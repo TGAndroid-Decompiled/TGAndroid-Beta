@@ -35,12 +35,12 @@ public abstract class bx {
     }
 
     public static File c(TLObject tLObject) {
-        vd4.H(bgc.t0);
-        File L = vd4.L(tLObject, null, false, true);
+        ud4.H(dgc.t0);
+        File L = ud4.L(tLObject, null, false, true);
         if (L != null && L.exists()) {
             return L;
         }
-        File L2 = vd4.L(tLObject, null, true, true);
+        File L2 = ud4.L(tLObject, null, true, true);
         if (L2 != null && L2.exists()) {
             return L2;
         }
@@ -102,7 +102,7 @@ public abstract class bx {
     public static boolean g(TLRPC.WebPage webPage, TL_iv.PageBlock pageBlock) {
         TLRPC.Document a;
         if ((pageBlock instanceof TL_iv.pageBlockVideo) && (a = a(webPage, ((TL_iv.pageBlockVideo) pageBlock).video_id)) != null) {
-            return a87.J4(a);
+            return z77.J4(a);
         }
         return false;
     }

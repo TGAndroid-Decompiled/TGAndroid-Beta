@@ -1,5 +1,5 @@
 package defpackage;
-public final class lf3 implements lhc {
+public final class lf3 implements ohc {
     public final byte a;
     public final sf3 b;
 

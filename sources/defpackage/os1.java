@@ -6,7 +6,7 @@ public final class os1 extends ha2 {
     public final void onBecomeFullyVisible() {
         super.onBecomeFullyVisible();
         if (!this.U0) {
-            m0();
+            n0();
             this.U0 = true;
         }
     }

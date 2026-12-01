@@ -1,3 +1,4 @@
 package defpackage;
-public final class mjb extends wa3 {
+public interface mjb extends ta3 {
+    void b(long j);
 }

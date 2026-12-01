@@ -7,7 +7,7 @@ public final class gl7 implements ej7 {
     }
 
     @Override
-    public final kq4 a() {
+    public final jq4 a() {
         return null;
     }
 
@@ -35,6 +35,6 @@ public final class gl7 implements ej7 {
     }
 
     @Override
-    public final void b(pw6 pw6Var) {
+    public final void b(ow6 ow6Var) {
     }
 }

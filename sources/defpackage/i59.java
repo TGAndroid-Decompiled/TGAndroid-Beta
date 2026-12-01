@@ -1,28 +1,24 @@
 package defpackage;
 
-import android.view.View;
-import java.io.Serializable;
-public final class i59 implements qhc, rhc {
-    public final n59 a;
+import java.io.File;
+import java.nio.charset.Charset;
+public final class i59 implements ae4 {
+    public static final Charset c = Charset.forName("UTF-8");
+    public final File a;
+    public h59 b;
 
-    @Override
-    public final Boolean e(fdc fdcVar, View view, Integer num, Float f, Float f2) {
-        boolean z = false;
-        if (fdcVar.a == 16) {
-            Object obj = fdcVar.H;
-            if (!(obj instanceof q59) || !((q59) obj).g) {
-                this.a.h0(fdcVar, view);
-                z = true;
-            }
-        }
-        return Boolean.valueOf(z);
+    public i59(File file) {
+        this.a = file;
     }
 
     @Override
-    public final void k(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
-        Integer num = (Integer) number;
-        Float f = (Float) serializable;
-        Float f2 = (Float) serializable2;
-        this.a.f0((fdc) obj, (View) obj2);
+    public final void a() {
+        lo2.b(this.b, "There was a problem closing the Crashlytics log file.");
+        this.b = null;
+    }
+
+    @Override
+    public final java.lang.String b() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.i59.b():java.lang.String");
     }
 }

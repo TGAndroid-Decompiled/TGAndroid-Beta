@@ -24,7 +24,7 @@ public final class do7 extends FrameLayout {
         this.b = paint;
         this.c = new Path();
         setWillNotDraw(false);
-        paint.setColor(ctb.v0(ctb.h5, fo7Var.H0));
+        paint.setColor(etb.v0(etb.h5, fo7Var.H0));
     }
 
     @Override
@@ -36,7 +36,7 @@ public final class do7 extends FrameLayout {
         if (num != null) {
             v0 = num.intValue();
         } else {
-            v0 = ctb.v0(ctb.h5, fo7Var.H0);
+            v0 = etb.v0(etb.h5, fo7Var.H0);
         }
         Paint paint = this.b;
         paint.setColor(v0);

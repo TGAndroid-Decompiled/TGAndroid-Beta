@@ -6,7 +6,7 @@ public final class ka7 extends yx0 {
     public final se0 h1;
     public final boolean i1;
     public final boolean j1;
-    public final ry7 k1;
+    public final sy7 k1;
     public final EditTextBoldCursor l1;
     public final jt0 m1;
     public final o51 n1;
@@ -20,15 +20,15 @@ public final class ka7 extends yx0 {
     public final zn2[] v1;
     public boolean w1;
 
-    public ka7(android.content.Context r38, int r39, long r40, defpackage.la7 r42, defpackage.ov1 r43, defpackage.ysb r44, int r45, defpackage.shc r46) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ka7.<init>(android.content.Context, int, long, la7, ov1, ysb, int, shc):void");
+    public ka7(android.content.Context r38, int r39, long r40, defpackage.la7 r42, defpackage.ov1 r43, defpackage.atb r44, int r45, defpackage.vhc r46) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ka7.<init>(android.content.Context, int, long, la7, ov1, atb, int, vhc):void");
     }
 
     public static String A0(long j) {
         if (j <= 0) {
-            return ve6.M0(2131746811, null);
+            return ue6.M0(2131746809, null);
         }
-        String x = ve6.x(j, true);
+        String x = ue6.x(j, true);
         if (!x.isEmpty()) {
             return Character.toUpperCase(x.charAt(0)) + x.substring(1);
         }
@@ -69,33 +69,33 @@ public final class ka7 extends yx0 {
             z5 = true;
         }
         if (z5) {
-            ry7 ry7Var = this.k1;
+            sy7 sy7Var = this.k1;
             if (this.t1 == 0) {
                 f = 0.0f;
             } else {
                 f = 1.0f;
             }
-            ry7Var.a(f);
-            ry7 ry7Var2 = this.k1;
+            sy7Var.a(f);
+            sy7 sy7Var2 = this.k1;
             int i3 = this.t1;
             if ((i3 & 4) != 0) {
-                ry7Var2.setText(ve6.a0(null, null, 2131744063, this.q1.g()));
+                sy7Var2.setText(ue6.a0(null, null, 2131744061, this.q1.g()));
             } else if ((i3 & 2) != 0) {
-                ry7Var2.setText(ve6.a0(null, null, 2131744062, this.p1.g()));
+                sy7Var2.setText(ue6.a0(null, null, 2131744060, this.p1.g()));
             } else {
-                ry7Var2.setText(ve6.M0(2131746796, null));
+                sy7Var2.setText(ue6.M0(2131746794, null));
             }
         }
         if (z4 || z5) {
             o51 o51Var = this.n1;
             if (!this.j1) {
                 if (!this.r1.l()) {
-                    o51Var.i(l4b.Y0(false, ve6.a0(null, null, 2131746800, ve6.E(this.r1.a(), ',')), this.v1), z3, true);
+                    o51Var.i(m4b.Z0(false, ue6.a0(null, null, 2131746798, ue6.E(this.r1.a(), ',')), this.v1), z3, true);
                 } else {
-                    o51Var.i(ve6.M0(2131746801, null), z3, true);
+                    o51Var.i(ue6.M0(2131746799, null), z3, true);
                 }
             } else {
-                o51Var.i(ve6.M0(2131746802, null), z3, true);
+                o51Var.i(ue6.M0(2131746800, null), z3, true);
             }
             z0(z3);
         }
@@ -137,7 +137,7 @@ public final class ka7 extends yx0 {
     @Override
     public final void show() {
         super.show();
-        gl.e3(new ac6(this, (byte) 28), 50L);
+        gl.e3(new ja7(this, (byte) 0), 50L);
     }
 
     public final void y0() {
@@ -171,7 +171,7 @@ public final class ka7 extends yx0 {
                 if (!z) {
                     f3 = 0.0f;
                 }
-                yo8.s(scaleY, f3, 180L);
+                zo8.s(scaleY, f3, 180L);
             }
         }
     }
@@ -193,7 +193,7 @@ public final class ka7 extends yx0 {
                 if (z2) {
                     f = 1.0f;
                 }
-                yo8.s(animate, f, 180L);
+                zo8.s(animate, f, 180L);
                 return;
             }
             if (z2) {

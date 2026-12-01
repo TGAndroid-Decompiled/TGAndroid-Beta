@@ -1,17 +1,6 @@
 package defpackage;
-public final class cue implements gv7 {
-    public static final cue a = new Object();
-
-    static {
-        nsb.z(nsb.r(uud.class, nsb.v(nsb.r(uud.class, new mtd(1)), 2)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            hv7 hv7Var = (hv7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+public abstract class cue {
+    public static boolean a(defpackage.ic3 r12, boolean r13) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.cue.a(ic3, boolean):boolean");
     }
 }

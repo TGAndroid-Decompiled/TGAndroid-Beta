@@ -1,37 +1,51 @@
 package defpackage;
 
-import java.util.Iterator;
-public final class rrf extends anf {
-    public final transient hsf h;
-    public final transient asf n;
-
-    public rrf(hsf hsfVar, asf asfVar) {
-        super((byte) 2);
-        this.h = hsfVar;
-        this.n = asfVar;
-    }
+import java.util.Set;
+public abstract class rrf extends jjd implements Set {
+    public transient rpf f;
 
     @Override
-    public final boolean contains(Object obj) {
-        if (this.h.get(obj) != null) {
+    public final boolean equals(Object obj) {
+        if (obj == this || obj == this) {
             return true;
+        }
+        if (obj instanceof Set) {
+            Set set = (Set) obj;
+            try {
+                if (size() == set.size()) {
+                    if (containsAll(set)) {
+                        return true;
+                    }
+                    return false;
+                }
+            } catch (ClassCastException | NullPointerException unused) {
+            }
         }
         return false;
     }
 
     @Override
-    public final int h(Object[] objArr) {
-        return this.n.h(objArr);
+    public final int hashCode() {
+        int i;
+        int i2 = 0;
+        for (Object obj : this) {
+            if (obj != null) {
+                i = obj.hashCode();
+            } else {
+                i = 0;
+            }
+            i2 += i;
+        }
+        return i2;
     }
 
-    @Override
-    public final Iterator iterator() {
-        return this.n.listIterator(0);
-    }
-
-    @Override
-    public final int size() {
-        this.h.getClass();
-        return 1;
+    public final rpf l() {
+        rpf rpfVar = this.f;
+        if (rpfVar == null) {
+            hsf hsfVar = new hsf((ofd) this);
+            this.f = hsfVar;
+            return hsfVar;
+        }
+        return rpfVar;
     }
 }

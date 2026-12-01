@@ -1,67 +1,72 @@
 package defpackage;
 
-import android.content.Context;
-import android.os.Parcel;
-import android.os.RemoteException;
-import android.util.Log;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.LinkedHashMap;
+import java.util.Map;
+import java.util.NoSuchElementException;
 public abstract class ao6 {
-    public static boolean a = false;
-    public static int b = 1;
-    public static final jpf c = new jpf((byte) 16);
-
-    public static synchronized int a(Context context) {
-        String str;
-        synchronized (ao6.class) {
-            w1f.i(context, "Context is null");
-            Log.d("ao6", "preferredRenderer: null");
-            if (a) {
-                return 0;
-            }
-            try {
-                q3e a2 = ibf.a(context);
-                try {
-                    sld Z = a2.Z();
-                    w1f.h(Z);
-                    u0e.a = Z;
-                    xre b0 = a2.b0();
-                    if (wyd.a == null) {
-                        w1f.i(b0, "delegate must not be null");
-                        wyd.a = b0;
-                    }
-                    a = true;
-                    try {
-                        Parcel Q = a2.Q(a2.R(), 9);
-                        int readInt = Q.readInt();
-                        Q.recycle();
-                        if (readInt == 2) {
-                            b = 2;
-                        }
-                        iv7 iv7Var = new iv7(context);
-                        Parcel R = a2.R();
-                        brd.c(R, iv7Var);
-                        R.writeInt(0);
-                        a2.V(R, 10);
-                    } catch (RemoteException e) {
-                        Log.e("ao6", "Failed to retrieve renderer type or log initialization.", e);
-                    }
-                    int i = b;
-                    if (i != 1) {
-                        if (i != 2) {
-                            str = "null";
-                        } else {
-                            str = "LATEST";
-                        }
-                    } else {
-                        str = "LEGACY";
-                    }
-                    Log.d("ao6", "loadedRenderer: ".concat(str));
-                    return 0;
-                } catch (RemoteException e2) {
-                    throw new RuntimeException(e2);
-                }
-            } catch (r35 e3) {
-                return e3.a;
-            }
+    public static Object a(Map map, Object obj) {
+        map.getClass();
+        if (map instanceof sn6) {
+            return ((sn6) map).a();
         }
+        Object obj2 = map.get(obj);
+        if (obj2 == null && !map.containsKey(obj)) {
+            throw new NoSuchElementException("Key " + obj + " is missing in the map.");
+        }
+        return obj2;
+    }
+
+    public static int b(int i) {
+        if (i < 0) {
+            return i;
+        }
+        if (i < 3) {
+            return i + 1;
+        }
+        if (i < 1073741824) {
+            return (int) ((i / 0.75f) + 1.0f);
+        }
+        return Integer.MAX_VALUE;
+    }
+
+    public static Map c(a28... a28VarArr) {
+        if (a28VarArr.length > 0) {
+            LinkedHashMap linkedHashMap = new LinkedHashMap(b(a28VarArr.length));
+            d(linkedHashMap, a28VarArr);
+            return linkedHashMap;
+        }
+        return g44.a;
+    }
+
+    public static final void d(LinkedHashMap linkedHashMap, a28[] a28VarArr) {
+        for (a28 a28Var : a28VarArr) {
+            linkedHashMap.put(a28Var.a, a28Var.b);
+        }
+    }
+
+    public static Map e(ArrayList arrayList) {
+        int size = arrayList.size();
+        if (size != 0) {
+            int i = 0;
+            if (size != 1) {
+                LinkedHashMap linkedHashMap = new LinkedHashMap(b(arrayList.size()));
+                int size2 = arrayList.size();
+                while (i < size2) {
+                    Object obj = arrayList.get(i);
+                    i++;
+                    a28 a28Var = (a28) obj;
+                    linkedHashMap.put(a28Var.a, a28Var.b);
+                }
+                return linkedHashMap;
+            }
+            a28 a28Var2 = (a28) arrayList.get(0);
+            a28Var2.getClass();
+            Map singletonMap = Collections.singletonMap(a28Var2.a, a28Var2.b);
+            singletonMap.getClass();
+            return singletonMap;
+        }
+        return g44.a;
     }
 }

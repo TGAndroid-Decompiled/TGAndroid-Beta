@@ -1,79 +1,81 @@
 package defpackage;
 
-import android.text.Layout;
-import android.text.SpannableStringBuilder;
-import android.text.StaticLayout;
-import android.text.TextPaint;
+import android.animation.ValueAnimator;
+import android.view.GestureDetector;
+import android.view.MotionEvent;
 import java.util.ArrayList;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.tl.TL_stories;
-public final class b8a {
-    public final ImageReceiver a;
-    public int b;
-    public StaticLayout c;
-    public final TextPaint d;
-    public a9a e;
-    public final c8a f;
+public final class b8a implements GestureDetector.OnGestureListener {
+    public final w8a a;
 
-    public b8a(c8a c8aVar) {
-        this.f = c8aVar;
-        ImageReceiver imageReceiver = new ImageReceiver(c8aVar);
-        this.a = imageReceiver;
-        TextPaint textPaint = new TextPaint(1);
-        this.d = textPaint;
-        imageReceiver.A1 = true;
-        imageReceiver.q0(gl.M(6.0f));
-        textPaint.setColor(-1);
-        textPaint.setTextSize(gl.M(13.0f));
+    public b8a(w8a w8aVar) {
+        this.a = w8aVar;
     }
 
-    public final void a(int i) {
-        c8a c8aVar = this.f;
-        ArrayList arrayList = c8aVar.F;
-        if (i >= 0 && i < arrayList.size()) {
-            this.e = (a9a) arrayList.get(i);
-            boolean z = c8aVar.w;
-            ImageReceiver imageReceiver = this.a;
-            if (z) {
-                imageReceiver.I();
-            }
-            a9a a9aVar = this.e;
-            TL_stories.StoryItem storyItem = a9aVar.a;
-            if (storyItem != null) {
-                tbb.x(imageReceiver, storyItem);
-            } else {
-                cbb cbbVar = a9aVar.b;
-                e45[] e45VarArr = tbb.a;
-                if (cbbVar.c.K) {
-                    imageReceiver.Z(jq5.g(cbbVar.f), "320_180", null, null, null, 0L, null, null, 0);
+    @Override
+    public final boolean onDown(MotionEvent motionEvent) {
+        w8a w8aVar = this.a;
+        w8aVar.d.abortAnimation();
+        ValueAnimator valueAnimator = w8aVar.N;
+        if (valueAnimator != null) {
+            valueAnimator.removeAllListeners();
+            w8aVar.N.cancel();
+            w8aVar.N = null;
+        }
+        w8aVar.M = false;
+        w8aVar.P.x = false;
+        return true;
+    }
+
+    @Override
+    public final boolean onFling(MotionEvent motionEvent, MotionEvent motionEvent2, float f, float f2) {
+        w8a w8aVar = this.a;
+        w8aVar.d.fling((int) w8aVar.e, 0, (int) (-f), 0, (int) w8aVar.f, (int) w8aVar.h, 0, 0);
+        w8aVar.invalidate();
+        return false;
+    }
+
+    @Override
+    public final boolean onScroll(MotionEvent motionEvent, MotionEvent motionEvent2, float f, float f2) {
+        w8a w8aVar = this.a;
+        float f3 = w8aVar.e + f;
+        w8aVar.e = f3;
+        float f4 = w8aVar.f;
+        if (f3 < f4) {
+            w8aVar.e = f4;
+            f3 = f4;
+        }
+        float f5 = w8aVar.h;
+        if (f3 > f5) {
+            w8aVar.e = f5;
+        }
+        w8aVar.invalidate();
+        return false;
+    }
+
+    @Override
+    public final boolean onSingleTapUp(MotionEvent motionEvent) {
+        w8a w8aVar = this.a;
+        ArrayList arrayList = w8aVar.H;
+        for (int i = 0; i < arrayList.size(); i++) {
+            c8a c8aVar = (c8a) arrayList.get(i);
+            if (((c8a) arrayList.get(i)).a.Q0.contains(motionEvent.getX(), motionEvent.getY())) {
+                int i2 = w8aVar.L;
+                int i3 = c8aVar.b;
+                if (i2 != i3) {
+                    w8aVar.c(i3, true, false);
                 } else {
-                    imageReceiver.Z(jq5.g(cbbVar.e), "320_180", null, null, null, 0L, null, null, 0);
+                    w8aVar.O.k(false);
                 }
             }
-            b();
         }
+        return false;
     }
 
-    public final void b() {
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-        TL_stories.StoryItem storyItem = this.e.a;
-        if (storyItem != null) {
-            c8a.a(spannableStringBuilder, storyItem.views, false);
-        }
-        if (spannableStringBuilder.length() == 0) {
-            this.c = null;
-            return;
-        }
-        c8a c8aVar = this.f;
-        int i = (int) (c8aVar.K + 1.0f);
-        Layout.Alignment alignment = Layout.Alignment.ALIGN_CENTER;
-        TextPaint textPaint = this.d;
-        StaticLayout c = m5b.c(spannableStringBuilder, textPaint, i, alignment, 0.0f, null, Integer.MAX_VALUE, 1, true);
-        this.c = c;
-        if (c.getLineCount() > 1) {
-            SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder("");
-            c8a.a(spannableStringBuilder2, this.e.a.views, true);
-            this.c = m5b.c(spannableStringBuilder2, textPaint, (int) (c8aVar.K + 1.0f), alignment, 0.0f, null, Integer.MAX_VALUE, 2, true);
-        }
+    @Override
+    public final void onLongPress(MotionEvent motionEvent) {
+    }
+
+    @Override
+    public final void onShowPress(MotionEvent motionEvent) {
     }
 }

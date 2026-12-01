@@ -1,184 +1,87 @@
 package defpackage;
 
-import java.math.BigInteger;
-import java.nio.charset.Charset;
-import java.nio.charset.StandardCharsets;
-import java.util.Arrays;
-public abstract class vy7 {
-    public static final byte[] c;
-    public static final byte[] a = {48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 38, 13, 9, 44, 58, 35, 45, 46, 36, 47, 43, 37, 42, 61, 94, 0, 32, 0, 0, 0};
-    public static final byte[] b = {59, 60, 62, 64, 91, 92, 93, 95, 96, 126, 33, 13, 9, 44, 58, 10, 45, 46, 36, 47, 34, 124, 42, 40, 41, 63, 123, 125, 39, 0};
-    public static final byte[] d = new byte[128];
-    public static final Charset e = StandardCharsets.ISO_8859_1;
+import android.content.ContentResolver;
+import android.net.Uri;
+import android.util.Log;
+import java.util.HashMap;
+public final class vy7 implements gu3, sid {
+    public final byte a = 0;
+    public String b;
 
-    static {
-        byte[] bArr = new byte[128];
-        c = bArr;
-        Arrays.fill(bArr, (byte) -1);
-        int i = 0;
-        int i2 = 0;
-        while (true) {
-            byte[] bArr2 = a;
-            if (i2 >= 30) {
-                break;
-            }
-            byte b2 = bArr2[i2];
-            if (b2 > 0) {
-                c[b2] = (byte) i2;
-            }
-            i2++;
-        }
-        Arrays.fill(d, (byte) -1);
-        while (true) {
-            byte[] bArr3 = b;
-            if (i < 30) {
-                byte b3 = bArr3[i];
-                if (b3 > 0) {
-                    d[b3] = (byte) i;
-                }
-                i++;
-            } else {
-                return;
-            }
+    public vy7(String str) {
+        this.b = str;
+    }
+
+    @Override
+    public final int a(int i) {
+        return -1;
+    }
+
+    @Override
+    public final boolean b(int i) {
+        return false;
+    }
+
+    @Override
+    public final char charAt(int i) {
+        return this.b.charAt(i);
+    }
+
+    @Override
+    public final int length() {
+        return this.b.length();
+    }
+
+    @Override
+    public final CharSequence subSequence(int i, int i2) {
+        return this.b.subSequence(i, i2);
+    }
+
+    public final String toString() {
+        switch (this.a) {
+            case 0:
+                return this.b;
+            default:
+                return super.toString();
         }
     }
 
-    public static void a(int i, String str, String str2) {
-        for (int i2 = 0; i2 < str.length(); i2++) {
-            if (str.charAt(i2) > i) {
-                char charAt = str.charAt(i2);
-                char charAt2 = str.charAt(i2);
-                throw new Exception("Non-encodable character detected: " + charAt + " (Unicode: " + ((int) charAt2) + ") at position #" + i2 + " - " + str2);
-            }
+    @Override
+    public final Object zzp() {
+        Object obj;
+        boolean z;
+        String str = this.b;
+        ContentResolver contentResolver = sgd.g.getContentResolver();
+        Uri uri = yrf.a;
+        synchronized (yrf.class) {
+            yrf.c(contentResolver);
+            obj = yrf.k;
         }
-    }
-
-    public static void b(int i, int i2, StringBuilder sb, byte[] bArr) {
-        if (i == 1 && i2 == 0) {
-            sb.append((char) 913);
-        } else if (i % 6 == 0) {
-            sb.append((char) 924);
+        HashMap hashMap = yrf.g;
+        Boolean bool = Boolean.FALSE;
+        Boolean bool2 = (Boolean) yrf.a(hashMap, str, bool);
+        if (bool2 != null) {
+            z = bool2.booleanValue();
         } else {
-            sb.append((char) 901);
-        }
-        int i3 = 0;
-        if (i >= 6) {
-            char[] cArr = new char[5];
-            int i4 = 0;
-            while (i - i4 >= 6) {
-                long j = 0;
-                for (int i5 = 0; i5 < 6; i5++) {
-                    j = (j << 8) + (bArr[i4 + i5] & 255);
+            String b = yrf.b(contentResolver, str);
+            boolean z2 = false;
+            if (b != null && !b.equals("")) {
+                if (yrf.c.matcher(b).matches()) {
+                    bool = Boolean.TRUE;
+                    z2 = true;
+                } else if (!yrf.d.matcher(b).matches()) {
+                    Log.w("Gservices", m00.j("attempt to read gservices key ", str, " (value \"", b, "\") as boolean"));
                 }
-                for (int i6 = 0; i6 < 5; i6++) {
-                    cArr[i6] = (char) (j % 900);
-                    j /= 900;
-                }
-                for (int i7 = 4; i7 >= 0; i7--) {
-                    sb.append(cArr[i7]);
-                }
-                i4 += 6;
+                yrf.e(obj, hashMap, str, bool);
+                z = z2;
             }
-            i3 = i4;
+            bool = bool2;
+            yrf.e(obj, hashMap, str, bool);
+            z = z2;
         }
-        while (i3 < i) {
-            sb.append((char) (bArr[i3] & 255));
-            i3++;
-        }
+        return Boolean.valueOf(z);
     }
 
-    public static void c(int i, int i2, int i3, hu3 hu3Var, StringBuilder sb) {
-        int i4;
-        int min = Math.min(i2 + i, hu3Var.length());
-        int i5 = i;
-        while (true) {
-            if (i5 < min && hu3Var.b(i5)) {
-                f(hu3Var.a(i5), sb);
-                i5++;
-            } else {
-                int i6 = i5;
-                while (i6 < min && !hu3Var.b(i6)) {
-                    i6++;
-                }
-                int i7 = i6 - i5;
-                if (i7 <= 0) {
-                    return;
-                }
-                byte[] bArr = new byte[i7];
-                for (int i8 = i5; i8 < i6; i8++) {
-                    bArr[i8 - i5] = (byte) (hu3Var.charAt(i8) & 255);
-                }
-                if (i5 == i) {
-                    i4 = i3;
-                } else {
-                    i4 = 1;
-                }
-                b(i7, i4, sb, bArr);
-                i5 = i6;
-            }
-        }
-    }
-
-    public static void d(hu3 hu3Var, int i, int i2, StringBuilder sb) {
-        StringBuilder sb2 = new StringBuilder((i2 / 3) + 1);
-        BigInteger valueOf = BigInteger.valueOf(900L);
-        BigInteger valueOf2 = BigInteger.valueOf(0L);
-        int i3 = 0;
-        while (i3 < i2) {
-            sb2.setLength(0);
-            int min = Math.min(44, i2 - i3);
-            StringBuilder sb3 = new StringBuilder("1");
-            int i4 = i + i3;
-            sb3.append((Object) hu3Var.subSequence(i4, i4 + min));
-            BigInteger bigInteger = new BigInteger(sb3.toString());
-            do {
-                sb2.append((char) bigInteger.mod(valueOf).intValue());
-                bigInteger = bigInteger.divide(valueOf);
-            } while (!bigInteger.equals(valueOf2));
-            for (int length = sb2.length() - 1; length >= 0; length--) {
-                sb.append(sb2.charAt(length));
-            }
-            i3 += min;
-        }
-    }
-
-    public static int e(int r17, int r18, int r19, defpackage.hu3 r20, java.lang.StringBuilder r21) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.vy7.e(int, int, int, hu3, java.lang.StringBuilder):int");
-    }
-
-    public static void f(int i, StringBuilder sb) {
-        if (i >= 0 && i < 900) {
-            sb.append((char) 927);
-            sb.append((char) i);
-        } else if (i < 810900) {
-            sb.append((char) 926);
-            sb.append((char) ((i / 900) - 1));
-            sb.append((char) (i % 900));
-        } else if (i < 811800) {
-            sb.append((char) 925);
-            sb.append((char) (810900 - i));
-        } else {
-            throw new Exception(mm9.j(i, "ECI number not in valid range from 0..811799, but was "));
-        }
-    }
-
-    public static boolean g(char c2) {
-        if (c2 != ' ') {
-            if (c2 < 'a' || c2 > 'z') {
-                return false;
-            }
-            return true;
-        }
-        return true;
-    }
-
-    public static boolean h(char c2) {
-        if (c2 != ' ') {
-            if (c2 < 'A' || c2 > 'Z') {
-                return false;
-            }
-            return true;
-        }
-        return true;
+    public vy7() {
     }
 }

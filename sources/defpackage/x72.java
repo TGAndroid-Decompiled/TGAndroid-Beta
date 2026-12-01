@@ -28,12 +28,12 @@ public final class x72 implements TextWatcher {
         } else {
             i = b82Var.y0;
         }
-        yc9 L = b82Var.L.L(i);
+        zc9 L = b82Var.L.L(i);
         if (L != null && b82Var.O != null) {
             for (ImageSpan imageSpan : (ImageSpan[]) editable.getSpans(0, editable.length(), ImageSpan.class)) {
                 editable.removeSpan(imageSpan);
             }
-            zw3.l(editable, w72Var.getEditField().getPaint().getFontMetricsInt(), false);
+            yw3.l(editable, w72Var.getEditField().getPaint().getFontMetricsInt(), false);
             b82Var.O.setDirection(1);
             b82Var.O.setDelegate(w72Var);
             b82Var.O.setTranslationY(L.a.getY());

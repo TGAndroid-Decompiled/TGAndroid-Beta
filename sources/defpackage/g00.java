@@ -11,7 +11,7 @@ import android.provider.Settings;
 import android.view.View;
 import java.util.List;
 import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
-public final class g00 implements t57 {
+public final class g00 implements s57 {
     public boolean a;
     public final Object b;
     public final Object c;
@@ -31,11 +31,11 @@ public final class g00 implements t57 {
         this.c = m0Var;
         this.w = a00Var;
         this.s = audioDeviceInfo;
-        Handler handler = new Handler(jhc.z(), null);
+        Handler handler = new Handler(mhc.z(), null);
         this.d = handler;
         this.e = new e00(this);
         this.f = new zj(this, (byte) 2);
-        ce9 ce9Var = d00.e;
+        de9 de9Var = d00.e;
         String str = Build.MANUFACTURER;
         if (!str.equals("Amazon") && !str.equals("Xiaomi")) {
             uriFor = null;
@@ -51,9 +51,9 @@ public final class g00 implements t57 {
     }
 
     @Override
-    public final void b(tqa tqaVar, r7 r7Var) {
+    public final void b(uqa uqaVar, r7 r7Var) {
         boolean z;
-        if (tqaVar != null) {
+        if (uqaVar != null) {
             z = true;
         } else {
             z = false;
@@ -83,26 +83,26 @@ public final class g00 implements t57 {
         int i2;
         int i3;
         int i4;
-        a8 a8Var = new a8(0, (ysb) this.r, ((es1) this.b).getContext(), false, false);
+        a8 a8Var = new a8(0, (atb) this.r, ((es1) this.b).getContext(), false, false);
         a8Var.setPadding(gl.M(18.0f), 0, gl.M(18.0f), 0);
         a8Var.setMinimumWidth(gl.M(232.0f));
         a8Var.j(str, i, null);
         if (z) {
-            i3 = ctb.p7;
+            i3 = etb.p7;
             i2 = i3;
         } else {
-            i2 = ctb.E8;
-            i3 = ctb.F8;
+            i2 = etb.E8;
+            i3 = etb.F8;
         }
         a8Var.c(i2, i3);
         if (z) {
-            i4 = ctb.p7;
+            i4 = etb.p7;
         } else {
-            i4 = ctb.E8;
+            i4 = etb.E8;
         }
         a8Var.h(0.12f, i4);
         a8Var.setOnClickListener(new fc1(this, runnable, (byte) 2));
-        ((ActionBarPopupWindow$ActionBarPopupWindowLayout) this.s).a(a8Var, uxe.o(-1, 48));
+        ((ActionBarPopupWindow$ActionBarPopupWindowLayout) this.s).a(a8Var, vxe.o(-1, 48));
     }
 
     @Override
@@ -151,8 +151,8 @@ public final class g00 implements t57 {
     }
 
     @Override
-    public final ysb getMenuResourcesProvider() {
-        return (ysb) this.r;
+    public final atb getMenuResourcesProvider() {
+        return (atb) this.r;
     }
 
     @Override
@@ -166,9 +166,9 @@ public final class g00 implements t57 {
     }
 
     @Override
-    public final tqa getOpenMenuOverlay() {
+    public final uqa getOpenMenuOverlay() {
         if (this.a) {
-            return (tqa) this.d;
+            return (uqa) this.d;
         }
         return null;
     }
@@ -189,10 +189,10 @@ public final class g00 implements t57 {
     }
 
     @Override
-    public final ul0 k(tqa tqaVar) {
-        ul0 c = ((wl0) this.e).c(tqaVar, null, false);
+    public final ul0 k(uqa uqaVar) {
+        ul0 c = ((wl0) this.e).c(uqaVar, null, false);
         c.q((ml0) this.h);
-        yo8.r(c, gl.M(22.0f), 6.0f);
+        zo8.r(c, gl.M(22.0f), 6.0f);
         return c;
     }
 
@@ -202,12 +202,12 @@ public final class g00 implements t57 {
     }
 
     public final List m() {
-        lta ltaVar;
-        if (Build.VERSION.SDK_INT >= 32 && (ltaVar = (lta) this.n) != null) {
-            return ltaVar.b();
+        mta mtaVar;
+        if (Build.VERSION.SDK_INT >= 32 && (mtaVar = (mta) this.n) != null) {
+            return mtaVar.b();
         }
-        nr5 nr5Var = pr5.b;
-        return ce9.e;
+        mr5 mr5Var = or5.b;
+        return de9.e;
     }
 
     public final void n(d00 d00Var) {
@@ -229,27 +229,27 @@ public final class g00 implements t57 {
     public final void o() {
         List m = m();
         Context context = (Context) this.b;
-        ce9 ce9Var = d00.e;
+        de9 de9Var = d00.e;
         n(d00.b(context, context.registerReceiver(null, new IntentFilter("android.media.action.HDMI_AUDIO_PLUG")), (a00) this.w, (AudioDeviceInfo) this.s, m));
     }
 
     @Override
     public final void setMenuGlassFrostedProgress(float f) {
-        f25 f25Var = (f25) this.f;
-        if (f25Var != null) {
-            f25Var.k(f);
+        e25 e25Var = (e25) this.f;
+        if (e25Var != null) {
+            e25Var.k(f);
         }
     }
 
-    public g00(es1 es1Var, ks1 ks1Var, tqa tqaVar, wl0 wl0Var, f25 f25Var, ml0 ml0Var, yq1 yq1Var, ysb ysbVar) {
+    public g00(es1 es1Var, ks1 ks1Var, uqa uqaVar, wl0 wl0Var, e25 e25Var, ml0 ml0Var, yq1 yq1Var, atb atbVar) {
         this.b = es1Var;
         this.c = ks1Var;
-        this.d = tqaVar;
+        this.d = uqaVar;
         this.e = wl0Var;
-        this.f = f25Var;
+        this.f = e25Var;
         this.h = ml0Var;
         this.n = yq1Var;
-        this.r = ysbVar;
-        this.s = new ActionBarPopupWindow$ActionBarPopupWindowLayout(es1Var.getContext(), ysbVar);
+        this.r = atbVar;
+        this.s = new ActionBarPopupWindow$ActionBarPopupWindowLayout(es1Var.getContext(), atbVar);
     }
 }

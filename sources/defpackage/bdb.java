@@ -1,19 +1,7 @@
 package defpackage;
-public final class bdb {
-    public int a;
-    public int b;
 
-    public final int a() {
-        if (this.a == 6) {
-            int i = this.b;
-            if (i == 7) {
-                return 1;
-            }
-            if (i == 6) {
-                return 2;
-            }
-            return 0;
-        }
-        return 0;
-    }
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
+public interface bdb {
+    Bitmap h(BitmapFactory.Options options);
 }

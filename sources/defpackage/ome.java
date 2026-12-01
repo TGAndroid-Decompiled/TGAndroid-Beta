@@ -1,14 +1,10 @@
 package defpackage;
 
-import java.util.concurrent.Executor;
-public final class ome {
-    public static final ome d = new ome(null, null);
-    public final Runnable a;
-    public final Executor b;
-    public ome c;
+import java.util.logging.Logger;
+public abstract class ome {
+    public static final int a = 0;
 
-    public ome(Runnable runnable, Executor executor) {
-        this.a = runnable;
-        this.b = executor;
+    static {
+        Logger.getLogger(ome.class.getName());
     }
 }

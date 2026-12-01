@@ -12,34 +12,34 @@ import android.os.Looper;
 import j$.util.Objects;
 import java.util.List;
 public final class w40 implements d10 {
-    public static final okb k = j5f.a(new v40((byte) 0));
+    public static final pkb k = k5f.a(new v40((byte) 0));
     public final Context a;
     public final dk7 b;
     public final lb3 c;
-    public final yl6 d;
+    public final xl6 d;
     public ib6 e;
-    public xlb f;
+    public ylb f;
     public d00 g;
     public g00 h;
     public Looper i;
     public Context j;
 
-    public w40(d4d d4dVar) {
-        yl6 yl6Var;
-        Context context = (Context) d4dVar.b;
+    public w40(e4d e4dVar) {
+        xl6 xl6Var;
+        Context context = (Context) e4dVar.b;
         this.a = context;
-        lb3 lb3Var = (lb3) d4dVar.c;
+        lb3 lb3Var = (lb3) e4dVar.c;
         lb3Var.getClass();
         this.c = lb3Var;
-        this.b = (dk7) d4dVar.d;
-        this.g = (d00) d4dVar.e;
+        this.b = (dk7) e4dVar.d;
+        this.g = (d00) e4dVar.e;
         if (context == null) {
-            yl6Var = null;
+            xl6Var = null;
         } else {
-            yl6Var = new yl6(this, (byte) 7);
+            xl6Var = new xl6(this, (byte) 7);
         }
-        this.d = yl6Var;
-        this.f = xlb.a;
+        this.d = xl6Var;
+        this.f = ylb.a;
     }
 
     public final u40 a(c10 c10Var) {
@@ -90,15 +90,15 @@ public final class w40 implements d10 {
 
     public final z00 b(y00 y00Var) {
         e(y00Var);
-        kq4 kq4Var = (kq4) y00Var.a;
+        jq4 jq4Var = (jq4) y00Var.a;
         a00 a00Var = (a00) y00Var.b;
-        v00 a = this.c.a(a00Var, kq4Var);
+        v00 a = this.c.a(a00Var, jq4Var);
         ?? obj = new Object();
         byte b = 0;
         obj.d = (byte) 0;
-        String str = kq4Var.t;
-        int i = kq4Var.Q;
-        if (!Objects.equals(str, "audio/raw") ? this.g.c(a00Var, kq4Var) != null : i == 2) {
+        String str = jq4Var.t;
+        int i = jq4Var.Q;
+        if (!Objects.equals(str, "audio/raw") ? this.g.c(a00Var, jq4Var) != null : i == 2) {
             b = 2;
         }
         obj.d = b;
@@ -109,7 +109,7 @@ public final class w40 implements d10 {
         boolean z3 = a.c;
         obj.c = z3;
         if (!z && (z2 || z3)) {
-            qmb.g("Secondary offload attribute fields are true but primary isFormatSupportedForOffload is false");
+            rmb.g("Secondary offload attribute fields are true but primary isFormatSupportedForOffload is false");
             return null;
         }
         ?? obj2 = new Object();
@@ -125,7 +125,7 @@ public final class w40 implements d10 {
     }
 
     public final void d() {
-        lta ltaVar;
+        mta mtaVar;
         ib6 ib6Var = this.e;
         if (ib6Var != null) {
             ib6Var.d();
@@ -136,8 +136,8 @@ public final class w40 implements d10 {
             if (g00Var.a) {
                 g00Var.r = null;
                 t00.e(context).unregisterAudioDeviceCallback((e00) g00Var.e);
-                if (Build.VERSION.SDK_INT >= 32 && (ltaVar = (lta) g00Var.n) != null) {
-                    ltaVar.e();
+                if (Build.VERSION.SDK_INT >= 32 && (mtaVar = (mta) g00Var.n) != null) {
+                    mtaVar.e();
                     g00Var.n = null;
                 }
                 context.unregisterReceiver((zj) g00Var.f);
@@ -173,8 +173,8 @@ public final class w40 implements d10 {
                         f00Var.a.registerContentObserver(f00Var.b, false, f00Var);
                     }
                     t00.e(context2).registerAudioDeviceCallback((e00) g00Var2.e, handler);
-                    if (Build.VERSION.SDK_INT >= 32 && ((lta) g00Var2.n) == null) {
-                        g00Var2.n = new lta(context2, new rz(g00Var2, (byte) 3), Boolean.valueOf(jhc.Q(context2)));
+                    if (Build.VERSION.SDK_INT >= 32 && ((mta) g00Var2.n) == null) {
+                        g00Var2.n = new mta(context2, new rz(g00Var2, (byte) 3), Boolean.valueOf(mhc.Q(context2)));
                     }
                     b = d00.b(context2, context2.registerReceiver((zj) g00Var2.f, new IntentFilter("android.media.action.HDMI_AUDIO_PLUG"), null, handler), (a00) g00Var2.w, (AudioDeviceInfo) g00Var2.s, g00Var2.m());
                     g00Var2.r = b;
@@ -186,7 +186,7 @@ public final class w40 implements d10 {
                 g00Var.s = audioDeviceInfo;
                 Context context3 = (Context) g00Var.b;
                 List m = g00Var.m();
-                ce9 ce9Var = d00.e;
+                de9 de9Var = d00.e;
                 g00Var.n(d00.b(context3, context3.registerReceiver(null, new IntentFilter("android.media.action.HDMI_AUDIO_PLUG")), (a00) g00Var.w, audioDeviceInfo, m));
             }
             g00 g00Var3 = this.h;
@@ -194,7 +194,7 @@ public final class w40 implements d10 {
                 g00Var3.w = a00Var;
                 Context context4 = (Context) g00Var3.b;
                 List m2 = g00Var3.m();
-                ce9 ce9Var2 = d00.e;
+                de9 de9Var2 = d00.e;
                 g00Var3.n(d00.b(context4, context4.registerReceiver(null, new IntentFilter("android.media.action.HDMI_AUDIO_PLUG")), a00Var, (AudioDeviceInfo) g00Var3.s, m2));
             }
         }
@@ -226,7 +226,7 @@ public final class w40 implements d10 {
         if (z) {
             this.i = myLooper;
         } else {
-            qmb.g(b5f.a("AudioTrackAudioOutputProvider accessed on multiple threads: %s and %s", name, str));
+            rmb.g(c5f.a("AudioTrackAudioOutputProvider accessed on multiple threads: %s and %s", name, str));
         }
     }
 }

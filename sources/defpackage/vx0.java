@@ -22,7 +22,7 @@ public final class vx0 extends AnimatorListenerAdapter {
                 if (animatorSet != null && animatorSet.equals(animator)) {
                     wx0Var.h = null;
                 }
-                nr7.e().k(100, 512);
+                or7.e().k(100, 512);
                 return;
             case 1:
                 wx0Var.E = 0.0f;

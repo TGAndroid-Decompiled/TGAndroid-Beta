@@ -1,17 +1,24 @@
 package defpackage;
-public final class d9f implements gv7 {
-    public static final d9f a = new Object();
 
-    static {
-        nsb.z(nsb.q(qsd.class, nsb.u(nsb.q(qsd.class, nsb.u(nsb.q(qsd.class, new kqd(1)), 2)), 3)));
+import android.app.AppOpsManager;
+import android.os.Process;
+import android.text.TextUtils;
+import org.telegram.messenger.a;
+public abstract class d9f {
+    public static boolean a() {
+        try {
+            Class cls = Integer.TYPE;
+            if (((Integer) AppOpsManager.class.getMethod("checkOpNoThrow", cls, cls, String.class).invoke((AppOpsManager) a.b.getSystemService("appops"), 10020, Integer.valueOf(Process.myUid()), a.b.getPackageName())).intValue() == 0) {
+                return true;
+            }
+            return false;
+        } catch (Exception e) {
+            zd4.g(e, true);
+            return true;
+        }
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            hv7 hv7Var = (hv7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public static boolean b() {
+        return !TextUtils.isEmpty(gl.k1("ro.miui.ui.version.name"));
     }
 }

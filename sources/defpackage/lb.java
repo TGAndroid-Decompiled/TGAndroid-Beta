@@ -2,24 +2,24 @@ package defpackage;
 
 import java.util.Arrays;
 import java.util.Collections;
-public final class lb implements kw3 {
+public final class lb implements jw3 {
     public static final byte[] x = {73, 68, 51};
     public final boolean a;
     public final String d;
     public final int e;
     public final String f;
     public String g;
-    public a7c h;
-    public a7c i;
+    public c7c h;
+    public c7c i;
     public boolean m;
     public boolean n;
     public int q;
     public boolean r;
     public int t;
-    public a7c v;
+    public c7c v;
     public long w;
     public final ne1 b = new ne1(7, new byte[7]);
-    public final m28 c = new m28(Arrays.copyOf(x, 10));
+    public final n28 c = new n28(Arrays.copyOf(x, 10));
     public int o = -1;
     public int p = -1;
     public long s = -9223372036854775807L;
@@ -36,7 +36,7 @@ public final class lb implements kw3 {
     }
 
     @Override
-    public final void b(m28 m28Var) {
+    public final void b(n28 n28Var) {
         int i;
         int i2;
         byte b;
@@ -47,10 +47,10 @@ public final class lb implements kw3 {
         boolean z;
         int i4;
         this.h.getClass();
-        String str = jhc.a;
-        while (m28Var.a() > 0) {
+        String str = mhc.a;
+        while (n28Var.a() > 0) {
             byte b4 = this.j;
-            m28 m28Var2 = this.c;
+            n28 n28Var2 = this.c;
             byte b5 = 3;
             ne1 ne1Var = this.b;
             int i5 = 0;
@@ -62,15 +62,15 @@ public final class lb implements kw3 {
                     if (b4 != 2) {
                         if (b4 != 3) {
                             if (b4 == 4) {
-                                int min = Math.min(m28Var.a(), this.t - this.k);
-                                this.v.e(min, m28Var);
+                                int min = Math.min(n28Var.a(), this.t - this.k);
+                                this.v.e(min, n28Var);
                                 int i8 = this.k + min;
                                 this.k = i8;
                                 if (i8 == this.t) {
                                     if (this.u == -9223372036854775807L) {
                                         z2 = false;
                                     }
-                                    x1f.p(z2);
+                                    y1f.p(z2);
                                     this.v.a(this.u, 1, this.t, 0, null);
                                     this.u += this.w;
                                     this.j = (byte) 0;
@@ -78,7 +78,7 @@ public final class lb implements kw3 {
                                     this.l = (short) 256;
                                 }
                             } else {
-                                qmb.c();
+                                rmb.c();
                                 return;
                             }
                         } else {
@@ -88,8 +88,8 @@ public final class lb implements kw3 {
                                 i = 5;
                             }
                             byte[] bArr = ne1Var.b;
-                            int min2 = Math.min(m28Var.a(), i - this.k);
-                            m28Var.k(this.k, min2, bArr);
+                            int min2 = Math.min(n28Var.a(), i - this.k);
+                            n28Var.k(this.k, min2, bArr);
                             int i9 = this.k + min2;
                             this.k = i9;
                             if (i9 == i) {
@@ -97,7 +97,7 @@ public final class lb implements kw3 {
                                 if (!this.r) {
                                     int f = ne1Var.f(2) + 1;
                                     if (f != 2) {
-                                        ald.f("AdtsReader", "Detected audio object type: " + f + ", but assuming AAC LC.");
+                                        bld.f("AdtsReader", "Detected audio object type: " + f + ", but assuming AAC LC.");
                                         f = 2;
                                     }
                                     ne1Var.n(5);
@@ -105,19 +105,19 @@ public final class lb implements kw3 {
                                     int i10 = this.p;
                                     byte[] bArr2 = {(byte) (((f << 3) & 248) | ((i10 >> 1) & 7)), (byte) (((i10 << 7) & 128) | ((f2 << 3) & 120))};
                                     h1 j = lo2.j(new ne1(2, bArr2), false);
-                                    jq4 jq4Var = new jq4();
-                                    jq4Var.a = this.g;
-                                    jq4Var.r = pj7.n(this.f);
-                                    jq4Var.s = pj7.n("audio/mp4a-latm");
-                                    jq4Var.k = j.c;
-                                    jq4Var.M = j.b;
-                                    jq4Var.O = j.a;
-                                    jq4Var.v = Collections.singletonList(bArr2);
-                                    jq4Var.d = this.d;
-                                    jq4Var.f = this.e;
-                                    kq4 kq4Var = new kq4(jq4Var);
-                                    this.s = 1024000000 / kq4Var.P;
-                                    this.h.g(kq4Var);
+                                    iq4 iq4Var = new iq4();
+                                    iq4Var.a = this.g;
+                                    iq4Var.r = pj7.n(this.f);
+                                    iq4Var.s = pj7.n("audio/mp4a-latm");
+                                    iq4Var.k = j.c;
+                                    iq4Var.M = j.b;
+                                    iq4Var.O = j.a;
+                                    iq4Var.v = Collections.singletonList(bArr2);
+                                    iq4Var.d = this.d;
+                                    iq4Var.f = this.e;
+                                    jq4 jq4Var = new jq4(iq4Var);
+                                    this.s = 1024000000 / jq4Var.P;
+                                    this.h.g(jq4Var);
                                     this.r = true;
                                 } else {
                                     ne1Var.n(10);
@@ -128,34 +128,34 @@ public final class lb implements kw3 {
                                 if (this.m) {
                                     i11 = f3 - 9;
                                 }
-                                a7c a7cVar = this.h;
+                                c7c c7cVar = this.h;
                                 long j2 = this.s;
                                 this.j = (byte) 4;
                                 this.k = 0;
-                                this.v = a7cVar;
+                                this.v = c7cVar;
                                 this.w = j2;
                                 this.t = i11;
                             }
                         }
                     } else {
-                        byte[] bArr3 = m28Var2.a;
-                        int min3 = Math.min(m28Var.a(), 10 - this.k);
-                        m28Var.k(this.k, min3, bArr3);
+                        byte[] bArr3 = n28Var2.a;
+                        int min3 = Math.min(n28Var.a(), 10 - this.k);
+                        n28Var.k(this.k, min3, bArr3);
                         int i12 = this.k + min3;
                         this.k = i12;
                         if (i12 == 10) {
-                            this.i.e(10, m28Var2);
-                            m28Var2.N(6);
-                            a7c a7cVar2 = this.i;
+                            this.i.e(10, n28Var2);
+                            n28Var2.N(6);
+                            c7c c7cVar2 = this.i;
                             this.j = (byte) 4;
                             this.k = 10;
-                            this.v = a7cVar2;
+                            this.v = c7cVar2;
                             this.w = 0L;
-                            this.t = m28Var2.z() + 10;
+                            this.t = n28Var2.z() + 10;
                         }
                     }
-                } else if (m28Var.a() != 0) {
-                    ne1Var.b[0] = m28Var.a[m28Var.b];
+                } else if (n28Var.a() != 0) {
+                    ne1Var.b[0] = n28Var.a[n28Var.b];
                     ne1Var.l(2);
                     int f4 = ne1Var.f(4);
                     int i13 = this.p;
@@ -175,9 +175,9 @@ public final class lb implements kw3 {
                     }
                 }
             } else {
-                byte[] bArr4 = m28Var.a;
-                int i14 = m28Var.b;
-                int i15 = m28Var.c;
+                byte[] bArr4 = n28Var.a;
+                int i14 = n28Var.b;
+                int i15 = n28Var.c;
                 while (true) {
                     if (i14 < i15) {
                         i2 = i14 + 1;
@@ -189,38 +189,38 @@ public final class lb implements kw3 {
                                 break;
                             }
                             int i17 = i14 - 1;
-                            m28Var.N(i14);
+                            n28Var.N(i14);
                             byte[] bArr5 = ne1Var.b;
-                            if (m28Var.a() >= i7) {
-                                m28Var.k(i5, i7, bArr5);
+                            if (n28Var.a() >= i7) {
+                                n28Var.k(i5, i7, bArr5);
                                 ne1Var.l(i6);
                                 int f5 = ne1Var.f(i7);
                                 int i18 = this.o;
                                 if (i18 == -1 || f5 == i18) {
                                     if (this.p != -1) {
                                         byte[] bArr6 = ne1Var.b;
-                                        if (m28Var.a() < i7) {
+                                        if (n28Var.a() < i7) {
                                             break;
                                         }
-                                        m28Var.k(i5, i7, bArr6);
+                                        n28Var.k(i5, i7, bArr6);
                                         ne1Var.l(2);
                                         i4 = 4;
                                         if (ne1Var.f(4) == this.p) {
-                                            m28Var.N(i2);
+                                            n28Var.N(i2);
                                         }
                                     } else {
                                         i4 = 4;
                                     }
                                     byte[] bArr7 = ne1Var.b;
-                                    if (m28Var.a() < i4) {
+                                    if (n28Var.a() < i4) {
                                         break;
                                     }
-                                    m28Var.k(i5, i4, bArr7);
+                                    n28Var.k(i5, i4, bArr7);
                                     ne1Var.l(14);
                                     int f6 = ne1Var.f(13);
                                     if (f6 >= 7) {
-                                        byte[] bArr8 = m28Var.a;
-                                        int i19 = m28Var.c;
+                                        byte[] bArr8 = n28Var.a;
+                                        int i19 = n28Var.c;
                                         int i20 = i17 + f6;
                                         if (i20 < i19) {
                                             byte b6 = bArr8[i20];
@@ -278,8 +278,8 @@ public final class lb implements kw3 {
                                         this.j = (byte) 2;
                                         this.k = 3;
                                         this.t = 0;
-                                        m28Var2.N(0);
-                                        m28Var.N(i2);
+                                        n28Var2.N(0);
+                                        n28Var.N(i2);
                                         break;
                                     }
                                 } else {
@@ -303,7 +303,7 @@ public final class lb implements kw3 {
                         i5 = i3;
                         b5 = b3;
                     } else {
-                        m28Var.N(i14);
+                        n28Var.N(i14);
                         break;
                     }
                 }
@@ -321,7 +321,7 @@ public final class lb implements kw3 {
                     this.j = b;
                     this.k = 0;
                 }
-                m28Var.N(i2);
+                n28Var.N(i2);
             }
         }
     }
@@ -341,28 +341,28 @@ public final class lb implements kw3 {
     }
 
     @Override
-    public final void h(n94 n94Var, nbc nbcVar) {
-        nbcVar.a();
-        nbcVar.b();
-        this.g = nbcVar.e;
-        nbcVar.b();
-        a7c c0 = n94Var.c0(nbcVar.d, 1);
+    public final void h(m94 m94Var, qbc qbcVar) {
+        qbcVar.a();
+        qbcVar.b();
+        this.g = qbcVar.e;
+        qbcVar.b();
+        c7c c0 = m94Var.c0(qbcVar.d, 1);
         this.h = c0;
         this.v = c0;
         if (this.a) {
-            nbcVar.a();
-            nbcVar.b();
-            a7c c02 = n94Var.c0(nbcVar.d, 5);
+            qbcVar.a();
+            qbcVar.b();
+            c7c c02 = m94Var.c0(qbcVar.d, 5);
             this.i = c02;
-            jq4 jq4Var = new jq4();
-            nbcVar.b();
-            jq4Var.a = nbcVar.e;
-            jq4Var.r = pj7.n(this.f);
-            jq4Var.s = pj7.n("application/id3");
-            nsb.w(jq4Var, c02);
+            iq4 iq4Var = new iq4();
+            qbcVar.b();
+            iq4Var.a = qbcVar.e;
+            iq4Var.r = pj7.n(this.f);
+            iq4Var.s = pj7.n("application/id3");
+            psb.w(iq4Var, c02);
             return;
         }
-        this.i = new wp3();
+        this.i = new vp3();
     }
 
     @Override

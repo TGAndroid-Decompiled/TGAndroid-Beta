@@ -1,27 +1,34 @@
 package defpackage;
 
+import android.graphics.Path;
 import android.view.View;
-import android.view.ViewGroup;
-public final class cx5 extends m8 {
-    public final ViewGroup o;
-    public final ix5 p;
+public final class cx5 implements vhc {
+    public final byte a;
+    public final float b;
+    public final float c;
+    public final View d;
 
-    public cx5(ix5 ix5Var, View view, ViewGroup viewGroup) {
-        super(view, -2, -2);
-        this.p = ix5Var;
-        this.o = viewGroup;
+    public cx5(View view, float f, float f2, byte b) {
+        this.a = b;
+        this.d = view;
+        this.b = f;
+        this.c = f2;
     }
 
     @Override
-    public final void dismiss() {
-        d(true);
-        ViewGroup viewGroup = this.o;
-        ix5 ix5Var = this.p;
-        ix5Var.w(viewGroup);
-        Runnable runnable = ix5Var.p;
-        if (runnable != null) {
-            runnable.run();
-            ix5Var.p = null;
+    public final void a(Object obj) {
+        byte b = this.a;
+        float f = this.c;
+        float f2 = this.b;
+        View view = this.d;
+        switch (b) {
+            case 0:
+                ((dx5) view).a(f2, f, (Path) obj);
+                return;
+            default:
+                Boolean bool = (Boolean) obj;
+                ((joa) view).n(f2, f);
+                return;
         }
     }
 }

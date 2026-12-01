@@ -1,37 +1,28 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-public final class od5 implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final sd5 b;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.tgnet.TLRPC;
+public final class od5 implements Runnable {
+    public final pd5 a;
 
-    public od5(sd5 sd5Var, byte b) {
-        this.a = b;
-        this.b = sd5Var;
+    public od5(pd5 pd5Var) {
+        this.a = pd5Var;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        sd5 sd5Var = this.b;
-        switch (b) {
-            case 0:
-                sd5Var.s.x = (int) ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                sd5Var.i();
-                qd5 qd5Var = sd5Var.a;
-                if (qd5Var.getParent() != null) {
-                    sd5Var.n.updateViewLayout(qd5Var, sd5Var.s);
-                    return;
+    public final void run() {
+        VoIPService sharedInstance = VoIPService.getSharedInstance();
+        if (sharedInstance != null && sharedInstance.isMicMute()) {
+            TLRPC.GroupCallParticipant groupCallParticipant = (TLRPC.GroupCallParticipant) sharedInstance.groupCall.d.f(sharedInstance.getSelfId());
+            if (groupCallParticipant == null || groupCallParticipant.can_self_unmute || !groupCallParticipant.muted || ae2.w(14, sharedInstance.getChat())) {
+                pd5 pd5Var = this.a;
+                gl.e3(pd5Var.f, 90L);
+                try {
+                    pd5Var.performHapticFeedback(3, 2);
+                } catch (Exception unused) {
                 }
-                return;
-            default:
-                sd5Var.s.y = (int) ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                qd5 qd5Var2 = sd5Var.a;
-                if (qd5Var2.getParent() != null) {
-                    sd5Var.n.updateViewLayout(qd5Var2, sd5Var.s);
-                    return;
-                }
-                return;
+                pd5Var.c = true;
+            }
         }
     }
 }

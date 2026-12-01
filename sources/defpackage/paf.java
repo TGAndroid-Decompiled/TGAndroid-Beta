@@ -1,21 +1,17 @@
 package defpackage;
+public final class paf extends hfc {
+    @Override
+    public final void m(Object obj, long j, double d) {
+        this.a.putDouble(obj, j, d);
+    }
 
-import java.util.Iterator;
-import java.util.Map;
-public abstract class paf {
-    public static final void a(StringBuilder sb, Iterator it, smd smdVar) {
-        if (it.hasNext()) {
-            Map.Entry entry = (Map.Entry) it.next();
-            sb.append(smd.a(entry.getKey()));
-            sb.append(" : ");
-            sb.append(smd.a(entry.getValue()));
-            while (it.hasNext()) {
-                sb.append(",\n  ");
-                Map.Entry entry2 = (Map.Entry) it.next();
-                sb.append(smd.a(entry2.getKey()));
-                sb.append(" : ");
-                sb.append(smd.a(entry2.getValue()));
-            }
-        }
+    @Override
+    public final void n(Object obj, long j, float f) {
+        this.a.putFloat(obj, j, f);
+    }
+
+    @Override
+    public final void o(Object obj, long j, boolean z) {
+        this.a.putBoolean(obj, j, z);
     }
 }

@@ -1,15 +1,36 @@
 package defpackage;
 
-import android.os.Build;
 import android.view.animation.Interpolator;
-public final class p7d {
-    public o7d a;
+public abstract class p7d {
+    public final int a;
+    public float b;
+    public final Interpolator c;
+    public final short d;
 
     public p7d(int i, Interpolator interpolator, long j) {
-        if (Build.VERSION.SDK_INT >= 30) {
-            this.a = new n7d(ae3.b(i, interpolator, j));
-        } else {
-            this.a = new o7d(i, interpolator, j);
+        this.a = i;
+        this.c = interpolator;
+        this.d = (int) j;
+    }
+
+    public long a() {
+        return this.d;
+    }
+
+    public float b() {
+        float f = this.b;
+        Interpolator interpolator = this.c;
+        if (interpolator != null) {
+            return interpolator.getInterpolation(f);
         }
+        return f;
+    }
+
+    public int c() {
+        return this.a;
+    }
+
+    public void d(float f) {
+        this.b = f;
     }
 }

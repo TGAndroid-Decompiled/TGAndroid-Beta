@@ -1,5 +1,5 @@
 package defpackage;
-public final class gn1 implements shc {
+public final class gn1 implements vhc {
     public final byte a;
     public final long b;
     public final long c;

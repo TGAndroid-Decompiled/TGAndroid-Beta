@@ -60,22 +60,22 @@ public final class ov0 implements su2 {
                 Path path = (Path) obj3;
                 float[] fArr = (float[]) obj2;
                 Canvas canvas = (Canvas) obj;
-                fq8 fq8Var = ((iq8) obj4).e;
-                View pressedChildView = fq8Var.getPressedChildView();
+                gq8 gq8Var = ((jq8) obj4).e;
+                View pressedChildView = gq8Var.getPressedChildView();
                 if (pressedChildView == null) {
                     b = -1;
                 } else {
-                    b = fq8Var.U(pressedChildView).b();
+                    b = gq8Var.U(pressedChildView).b();
                 }
                 path.rewind();
-                Rect selectorRect = fq8Var.getSelectorRect();
+                Rect selectorRect = gq8Var.getSelectorRect();
                 RectF rectF = gl.P;
                 rectF.set(selectorRect.left, selectorRect.top, selectorRect.right, selectorRect.bottom);
                 Arrays.fill(fArr, 0.0f);
                 if (b == 0) {
                     Arrays.fill(fArr, 0, 4, gl.M(12.0f));
                 }
-                if (b == fq8Var.getAdapter().b() - 1) {
+                if (b == gq8Var.getAdapter().b() - 1) {
                     Arrays.fill(fArr, 4, 8, gl.M(12.0f));
                 }
                 path.addRoundRect(rectF, fArr, Path.Direction.CW);

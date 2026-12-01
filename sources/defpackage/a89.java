@@ -1,21 +1,25 @@
 package defpackage;
 
-import android.content.Context;
-public final class a89 extends sm4 {
-    public final f89 V;
+import androidx.recyclerview.widget.RecyclerView;
+public final class a89 extends pc9 {
+    public final a86 a;
+    public final g89 b;
 
-    public a89(f89 f89Var, Context context, ysb ysbVar) {
-        super(context, ysbVar);
-        this.V = f89Var;
+    public a89(g89 g89Var, a86 a86Var) {
+        this.b = g89Var;
+        this.a = a86Var;
     }
 
     @Override
-    public final int getAdditionalHeight() {
-        v67 v67Var;
-        f89 f89Var = this.V;
-        if (!f89Var.I.isEmpty() && (v67Var = f89Var.K) != null) {
-            return gl.M(8.0f) + v67Var.getMeasuredHeight();
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        int loadCount;
+        g89 g89Var = this.b;
+        if (g89Var.x && g89Var.y && !g89Var.w) {
+            int M0 = this.a.M0();
+            loadCount = g89Var.getLoadCount();
+            if (M0 >= (g89Var.f.b() - 1) - loadCount) {
+                g89Var.c();
+            }
         }
-        return 0;
     }
 }

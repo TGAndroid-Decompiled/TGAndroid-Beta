@@ -1,39 +1,111 @@
 package defpackage;
 
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
 import android.graphics.RectF;
-import org.telegram.messenger.Utilities;
-public final class yta {
-    public float a;
-    public float b;
-    public float c;
-    public float d;
-    public long e;
-    public float f;
-    public final zta g;
+import android.graphics.drawable.Drawable;
+import android.text.TextPaint;
+import android.text.TextUtils;
+public final class yta extends Drawable implements Drawable.Callback {
+    public final gn a;
+    public final Paint b;
 
-    public yta(zta ztaVar) {
-        this.g = ztaVar;
+    public yta() {
+        gn gnVar = new gn(false, true, true);
+        this.a = gnVar;
+        gnVar.setCallback(this);
+        gnVar.n(0.3f, 165L, q53.h);
+        gnVar.b = 1;
+        gnVar.x(gl.o());
+        gnVar.w(gl.M(10.0f));
+        Paint.Style style = Paint.Style.FILL_AND_STROKE;
+        TextPaint textPaint = gnVar.a;
+        textPaint.setStyle(style);
+        textPaint.setStrokeWidth(gl.O(0.6f));
+        Paint paint = new Paint(1);
+        this.b = paint;
+        paint.setStyle(Paint.Style.STROKE);
     }
 
-    public final void a(long j, boolean z) {
-        RectF rectF;
-        zta ztaVar = this.g;
-        RectF rectF2 = ztaVar.a;
-        h9d h9dVar = Utilities.c;
-        this.e = j + 2000 + h9dVar.nextInt(1000);
-        if (z) {
-            rectF = ztaVar.b;
-        } else {
-            rectF = rectF2;
+    public static String a(float f) {
+        float round = Math.round(f * 10.0f) / 10.0f;
+        long j = round;
+        if (round == ((float) j)) {
+            return String.valueOf(j);
         }
-        float abs = Math.abs(((int) h9dVar.nextLong()) % rectF.width()) + rectF.left;
-        float f = rectF.top;
-        this.a = abs;
-        this.b = Math.abs(((int) h9dVar.nextLong()) % rectF.height()) + f;
-        double atan2 = Math.atan2(abs - rectF2.centerX(), this.b - rectF2.centerY());
-        this.c = (float) Math.sin(atan2);
-        this.d = (float) Math.cos(atan2);
-        h9dVar.nextInt(50);
-        this.f = 0.0f;
+        return String.valueOf(round);
+    }
+
+    public final void b(boolean z, float f) {
+        String concat = a(f).concat("X");
+        gn gnVar = this.a;
+        if (z && TextUtils.equals(gnVar.i, concat)) {
+            return;
+        }
+        gnVar.a();
+        gnVar.t(concat, z, true);
+        invalidateSelf();
+    }
+
+    @Override
+    public final void draw(Canvas canvas) {
+        gn gnVar = this.a;
+        Paint paint = this.b;
+        if (paint != null) {
+            paint.setStrokeWidth(gl.O(1.6f));
+            RectF rectF = gl.P;
+            float M = ((gl.M(24.0f) - gnVar.c()) / 2.0f) - gl.O(3.0f);
+            float O = gl.O(0.2f) + ((gl.M(24.0f) - gnVar.e) / 2.0f);
+            float c = gnVar.c();
+            rectF.set(M, O, gl.O(3.0f) + ((c + gl.M(24.0f)) / 2.0f), (gl.M(24.0f) + gnVar.e) / 2.0f);
+            canvas.drawRoundRect(rectF, gl.O(3.0f), gl.O(3.0f), paint);
+        }
+        gnVar.a.setStrokeWidth(gl.O(0.3f));
+        gnVar.setBounds(0, (int) ((gl.M(24.0f) - gnVar.e) / 2.0f), gl.M(24.0f), (int) ((gl.M(24.0f) + gnVar.e) / 2.0f));
+        gnVar.draw(canvas);
+    }
+
+    @Override
+    public final int getIntrinsicHeight() {
+        return gl.M(24.0f);
+    }
+
+    @Override
+    public final int getIntrinsicWidth() {
+        return gl.M(24.0f);
+    }
+
+    @Override
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override
+    public final void invalidateDrawable(Drawable drawable) {
+        invalidateSelf();
+    }
+
+    @Override
+    public final void scheduleDrawable(Drawable drawable, Runnable runnable, long j) {
+        scheduleSelf(runnable, j);
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+        this.a.C = i;
+        Paint paint = this.b;
+        if (paint != null) {
+            paint.setAlpha(i);
+        }
+    }
+
+    @Override
+    public final void unscheduleDrawable(Drawable drawable, Runnable runnable) {
+        unscheduleSelf(runnable);
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

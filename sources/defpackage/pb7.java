@@ -3,7 +3,7 @@ package defpackage;
 import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_account;
-public final class pb7 implements lhc {
+public final class pb7 implements ohc {
     public final byte a;
     public final fg7 b;
 
@@ -65,7 +65,7 @@ public final class pb7 implements lhc {
                 while (i < size) {
                     Object obj3 = arrayList.get(i);
                     i++;
-                    ((shc) obj3).a(Boolean.valueOf(fg7Var.m5 instanceof TLRPC.TL_emojiGameDiceInfo));
+                    ((vhc) obj3).a(Boolean.valueOf(fg7Var.m5 instanceof TLRPC.TL_emojiGameDiceInfo));
                 }
                 fg7Var.l5 = null;
                 return;

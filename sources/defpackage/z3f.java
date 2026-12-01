@@ -1,17 +1,18 @@
 package defpackage;
-public final class z3f implements gv7 {
-    public static final z3f a = new Object();
+public final class z3f {
+    public final mbf a;
+    public final o3f b;
+    public final d3f c;
+    public final k7f d;
+    public final z6f e;
+    public final xzd f;
 
-    static {
-        nsb.z(nsb.q(qsd.class, nsb.u(nsb.q(qsd.class, nsb.u(nsb.q(qsd.class, new kqd(1)), 2)), 3)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            hv7 hv7Var = (hv7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public z3f(dp dpVar) {
+        this.a = (mbf) dpVar.a;
+        this.b = (o3f) dpVar.b;
+        this.c = (d3f) dpVar.c;
+        this.d = (k7f) dpVar.d;
+        this.e = (z6f) dpVar.e;
+        this.f = (xzd) dpVar.f;
     }
 }

@@ -5,16 +5,16 @@ import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.ActionBarLayout;
 import org.telegram.ui.LaunchActivity;
-public final class on1 implements km8, sk3 {
+public final class on1 implements lm8, sk3 {
     public final boolean a;
     public final int b;
     public final Object c;
     public final Object d;
 
-    public on1(ov1 ov1Var, boolean z, a87 a87Var, int i) {
+    public on1(ov1 ov1Var, boolean z, z77 z77Var, int i) {
         this.c = ov1Var;
         this.a = z;
-        this.d = a87Var;
+        this.d = z77Var;
         this.b = i;
     }
 
@@ -27,11 +27,11 @@ public final class on1 implements km8, sk3 {
     public final void a(TLRPC.MessageMedia messageMedia) {
         int i;
         ov1 ov1Var = (ov1) this.c;
-        a87 a87Var = (a87) this.d;
+        z77 z77Var = (z77) this.d;
         if (this.a) {
             TLRPC.TL_messages_appendTodoList tL_messages_appendTodoList = new TLRPC.TL_messages_appendTodoList();
-            tL_messages_appendTodoList.peer = ov1Var.getMessagesController().j1(a87.B0(a87Var.k));
-            tL_messages_appendTodoList.msg_id = a87Var.e1();
+            tL_messages_appendTodoList.peer = ov1Var.getMessagesController().j1(z77.B0(z77Var.k));
+            tL_messages_appendTodoList.msg_id = z77Var.e1();
             if (messageMedia instanceof TLRPC.TL_messageMediaToDo) {
                 TLRPC.TL_messageMediaToDo tL_messageMediaToDo = (TLRPC.TL_messageMediaToDo) messageMedia;
                 int i2 = 0;
@@ -53,27 +53,27 @@ public final class on1 implements km8, sk3 {
                     i3 = Math.max(i3, todoItem.id);
                     i++;
                 }
-                TLRPC.MessageMedia messageMedia2 = a87Var.k.media;
+                TLRPC.MessageMedia messageMedia2 = z77Var.k.media;
                 if (messageMedia2 instanceof TLRPC.TL_messageMediaToDo) {
                     tL_messageMediaToDo.completions = ((TLRPC.TL_messageMediaToDo) messageMedia2).completions;
                 }
             }
-            a87Var.k.media = messageMedia;
+            z77Var.k.media = messageMedia;
             ov1Var.getConnectionsManager().sendRequest(tL_messages_appendTodoList, null);
             return;
         }
         if (messageMedia instanceof TLRPC.TL_messageMediaToDo) {
-            TLRPC.MessageMedia messageMedia3 = a87Var.k.media;
+            TLRPC.MessageMedia messageMedia3 = z77Var.k.media;
             if (messageMedia3 instanceof TLRPC.TL_messageMediaToDo) {
                 ((TLRPC.TL_messageMediaToDo) messageMedia).completions = ((TLRPC.TL_messageMediaToDo) messageMedia3).completions;
             }
         }
-        a87Var.k.media = messageMedia;
-        ov1Var.getSendMessagesHelper().s(a87Var, null, null, null, null, null, null, null, false, false, null);
+        z77Var.k.media = messageMedia;
+        ov1Var.getSendMessagesHelper().s(z77Var, null, null, null, null, null, null, null, false, false, null);
     }
 
     @Override
-    public final boolean q(yk3 yk3Var, ArrayList arrayList, CharSequence charSequence, boolean z, boolean z2, int i, int i2, w4c w4cVar) {
+    public final boolean q(yk3 yk3Var, ArrayList arrayList, CharSequence charSequence, boolean z, boolean z2, int i, int i2, y4c y4cVar) {
         LaunchActivity launchActivity = (LaunchActivity) this.c;
         String str = (String) this.d;
         String str2 = LaunchActivity.C1;
@@ -92,9 +92,9 @@ public final class on1 implements km8, sk3 {
         if (!fg7.s1(i3).C(bundle, yk3Var, null, null)) {
             return true;
         }
-        nr7.f(i3).k(nr7.s, new Object[0]);
-        ov6.d0(i3).U1(j, 0L, str, null, null, null, null, 0L, false, false, null);
-        xn5 N = launchActivity.N();
+        or7.f(i3).k(or7.s, new Object[0]);
+        nv6.d0(i3).U1(j, 0L, str, null, null, null, null, 0L, false, false, null);
+        wn5 N = launchActivity.N();
         ((ActionBarLayout) N).U(new ov1(bundle), true, false);
         return true;
     }

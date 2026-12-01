@@ -1,7 +1,7 @@
 package defpackage;
 
 import org.telegram.ui.ActionBar.e;
-public final class fb2 implements bub {
+public final class fb2 implements dub {
     public final byte a;
 
     public fb2(e eVar, byte b) {

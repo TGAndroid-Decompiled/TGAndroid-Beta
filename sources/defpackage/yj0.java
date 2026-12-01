@@ -70,7 +70,7 @@ public final class yj0 {
                         break;
                     }
                 }
-                if (user != null && !ogc.D(user)) {
+                if (user != null && !rgc.D(user)) {
                     arrayList.add(user);
                 }
             } else {

@@ -1,7 +1,7 @@
 package defpackage;
 
 import org.telegram.ui.ActionBar.e;
-public final class tn1 implements shc {
+public final class tn1 implements vhc {
     public final byte a;
     public final long b;
     public final long c;
@@ -23,13 +23,13 @@ public final class tn1 implements shc {
         Object obj2 = this.e;
         switch (b) {
             case 0:
-                ((ov1) obj2).R9(this.b, this.c, this.d, (Boolean) obj);
+                ((ov1) obj2).S9(this.b, this.c, this.d, (Boolean) obj);
                 return;
             default:
                 Boolean bool = (Boolean) obj;
                 i = ((e) ((cr1) obj2).b).currentAccount;
                 boolean z = false;
-                i2b v = i2b.v(i, false);
+                j2b v = j2b.v(i, false);
                 if (this.d.longValue() > 0 && bool.booleanValue()) {
                     z = true;
                 }

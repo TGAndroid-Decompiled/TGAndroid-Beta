@@ -4,14 +4,14 @@ import android.animation.ValueAnimator;
 import android.app.Activity;
 import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
-public final class us1 extends y89 {
+public final class us1 extends a99 {
     public final int[] n1;
     public ValueAnimator o1;
     public boolean p1;
     public final ov1 q1;
 
-    public us1(ov1 ov1Var, ov1 ov1Var2, Activity activity, int i, ysb ysbVar) {
-        super(3, i, ysbVar, activity, ov1Var2);
+    public us1(ov1 ov1Var, ov1 ov1Var2, Activity activity, int i, atb atbVar) {
+        super(3, i, atbVar, activity, ov1Var2);
         this.q1 = ov1Var;
         this.n1 = new int[2];
         this.p1 = true;
@@ -32,7 +32,7 @@ public final class us1 extends y89 {
             j.getLocationInWindow(iArr);
             float width2 = (j.getWidth() / 2.0f) + iArr[0];
             int M = gl.M(20.0f);
-            boolean z2 = ve6.a0;
+            boolean z2 = ue6.a0;
             if (z2) {
                 i5 = -1;
             } else {

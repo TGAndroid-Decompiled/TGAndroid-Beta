@@ -19,10 +19,10 @@ public final class li3 implements ValueAnimator.AnimatorUpdateListener {
         yk3 yk3Var = this.b;
         switch (b) {
             case 0:
-                yk3Var.e4(f, valueAnimator);
+                yk3Var.f4(f, valueAnimator);
                 return;
             default:
-                yk3Var.S3(f, valueAnimator);
+                yk3Var.T3(f, valueAnimator);
                 return;
         }
     }

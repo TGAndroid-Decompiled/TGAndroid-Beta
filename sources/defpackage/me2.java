@@ -32,7 +32,7 @@ public final class me2 implements Runnable {
                 Bundle l = et2.l("scrollToTopOnResume", true);
                 l.putLong("chat_id", te2Var.x.id);
                 if (!te2Var.getMessagesController().C(l, te2Var, null, null)) {
-                    te2Var.p0(false);
+                    te2Var.q0(false);
                     return;
                 }
                 ov1 ov1Var = new ov1(l);
@@ -43,7 +43,7 @@ public final class me2 implements Runnable {
                             String str = user.first_name;
                             o21 o21Var = new o21(ov1Var.getParentActivity(), ov1Var.Da);
                             o21Var.h(2131624049, "Shield");
-                            mm9.q("UserAddedAsAdminHint", null, 2131743415, new Object[]{str}, o21Var.b);
+                            nm9.q("UserAddedAsAdminHint", null, 2131743413, new Object[]{str}, o21Var.b);
                             h31.g(ov1Var, o21Var, 1500).j();
                             return;
                         }
@@ -57,7 +57,7 @@ public final class me2 implements Runnable {
                 }
                 return;
             case 1:
-                te2Var.n0(false);
+                te2Var.o0(false);
                 return;
             default:
                 if (te2Var.r) {

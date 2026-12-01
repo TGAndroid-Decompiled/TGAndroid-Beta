@@ -1,76 +1,60 @@
 package defpackage;
 
-import java.util.List;
-import java.util.Map;
-public abstract class zod {
-    public static final void a(StringBuilder sb, int i, String str, Object obj) {
-        if (obj instanceof List) {
-            for (Object obj2 : (List) obj) {
-                a(sb, i, str, obj2);
-            }
-        } else if (obj instanceof Map) {
-            for (Map.Entry entry : ((Map) obj).entrySet()) {
-                a(sb, i, str, entry);
-            }
-        } else {
-            sb.append('\n');
-            int i2 = 0;
-            for (int i3 = 0; i3 < i; i3++) {
-                sb.append(' ');
-            }
-            sb.append(str);
-            if (obj instanceof String) {
-                sb.append(": \"");
-                ond ondVar = ond.c;
-                sb.append(acf.a(new ond(((String) obj).getBytes(otd.a))));
-                sb.append('\"');
-            } else if (obj instanceof ond) {
-                sb.append(": \"");
-                sb.append(acf.a((ond) obj));
-                sb.append('\"');
-            } else {
-                if (obj instanceof ftd) {
-                    sb.append(" {");
-                    b((ftd) obj, sb, i + 2);
-                    sb.append("\n");
-                    while (i2 < i) {
-                        sb.append(' ');
-                        i2++;
-                    }
-                } else if (obj instanceof Map.Entry) {
-                    sb.append(" {");
-                    Map.Entry entry2 = (Map.Entry) obj;
-                    int i4 = i + 2;
-                    a(sb, i4, "key", entry2.getKey());
-                    a(sb, i4, "value", entry2.getValue());
-                    sb.append("\n");
-                    while (i2 < i) {
-                        sb.append(' ');
-                        i2++;
-                    }
-                } else {
-                    sb.append(": ");
-                    sb.append(obj.toString());
-                    return;
-                }
-                sb.append("}");
-            }
-        }
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class zod extends c4 implements Parcelable {
+    public static final Parcelable.Creator<zod> CREATOR = new vjd((byte) 25);
+    public final String a;
+    public final String b;
+    public final String c;
+
+    public zod(String str, String str2, String str3) {
+        x1f.h(str);
+        this.a = str;
+        x1f.h(str2);
+        this.b = str2;
+        x1f.h(str3);
+        this.c = str3;
     }
 
-    public static void b(defpackage.ftd r17, java.lang.StringBuilder r18, int r19) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.zod.b(ftd, java.lang.StringBuilder, int):void");
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if (!(obj instanceof zod)) {
+            return false;
+        }
+        zod zodVar = (zod) obj;
+        if (this.a.equals(zodVar.a) && s0f.a(zodVar.b, this.b) && s0f.a(zodVar.c, this.c)) {
+            return true;
+        }
+        return false;
     }
 
-    public static final String c(String str) {
-        StringBuilder sb = new StringBuilder();
-        for (int i = 0; i < str.length(); i++) {
-            char charAt = str.charAt(i);
-            if (Character.isUpperCase(charAt)) {
-                sb.append("_");
-            }
-            sb.append(Character.toLowerCase(charAt));
+    public final int hashCode() {
+        return this.a.hashCode();
+    }
+
+    public final String toString() {
+        String str = this.a;
+        int i = 0;
+        for (char c : str.toCharArray()) {
+            i += c;
         }
-        return sb.toString();
+        String trim = str.trim();
+        int length = trim.length();
+        if (length > 25) {
+            trim = trim.substring(0, 10) + "..." + trim.substring(length - 10, length) + "::" + i;
+        }
+        return m00.k(psb.m("Channel{token=", trim, ", nodeId=", this.b, ", path="), this.c, "}");
+    }
+
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = y3f.r(parcel, 20293);
+        y3f.l(parcel, 2, this.a);
+        y3f.l(parcel, 3, this.b);
+        y3f.l(parcel, 4, this.c);
+        y3f.s(parcel, r);
     }
 }

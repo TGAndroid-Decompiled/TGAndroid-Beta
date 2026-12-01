@@ -1,60 +1,30 @@
 package defpackage;
 
-import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RadialGradient;
 import android.graphics.RectF;
-import android.widget.LinearLayout;
-public final class j3b extends LinearLayout {
-    private final Path a;
-    public final Matrix b;
-    public final RadialGradient c;
-    public final Paint d;
-    public final tl e;
+import androidx.recyclerview.widget.RecyclerView;
+public final class j3b implements wpa {
+    public final byte a;
+    public final a45 b;
 
-    public j3b(Context context, Matrix matrix, RadialGradient radialGradient, Paint paint, tl tlVar) {
-        super(context);
-        this.b = matrix;
-        this.c = radialGradient;
-        this.d = paint;
-        this.e = tlVar;
-        this.a = new Path();
+    public j3b(a45 a45Var, byte b) {
+        this.a = b;
+        this.b = a45Var;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        float M = gl.M(10.0f);
-        RectF rectF = gl.P;
-        rectF.set(0.0f, gl.M(2.0f) + 1, getWidth(), getHeight() + M);
-        this.a.rewind();
-        this.a.addRoundRect(rectF, M, M, Path.Direction.CW);
-        canvas.save();
-        canvas.clipPath(this.a);
-        Matrix matrix = this.b;
-        matrix.reset();
-        matrix.postTranslate(getWidth() / 2.0f, gl.M(100.0f));
-        this.c.setLocalMatrix(matrix);
-        canvas.drawRect(0.0f, 0.0f, getWidth(), getHeight(), this.d);
-        canvas.save();
-        canvas.translate(getWidth() / 2.0f, gl.M(100.0f));
-        vva.a(canvas, 0, this.e, getWidth(), gl.M(180.0f), 1.0f, 1.0f);
-        canvas.restore();
-        super.dispatchDraw(canvas);
-        canvas.restore();
-    }
-
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.e.a();
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.e.b();
+    public final void a(Canvas canvas, RectF rectF, RecyclerView recyclerView) {
+        byte b = this.a;
+        a45 a45Var = this.b;
+        switch (b) {
+            case 0:
+                ub9 ub9Var = (ub9) recyclerView;
+                fl0.a(ub9Var, canvas, rectF, ub9Var, a45Var);
+                return;
+            default:
+                ub9 ub9Var2 = (ub9) recyclerView;
+                fl0.a(ub9Var2, canvas, rectF, ub9Var2, a45Var);
+                return;
+        }
     }
 }

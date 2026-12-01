@@ -1,82 +1,127 @@
 package defpackage;
 
-import java.io.BufferedOutputStream;
-public final class n4d extends BufferedOutputStream {
-    public final void a(m4d m4dVar) {
+import java.net.URI;
+import java.security.SecureRandom;
+import java.util.TreeMap;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+import javax.net.SocketFactory;
+import javax.net.ssl.SSLSocketFactory;
+public final class n4d {
+    public final nge a;
+    public short b;
+
+    public n4d() {
+        ?? obj = new Object();
+        new TreeMap(String.CASE_INSENSITIVE_ORDER).clear();
+        this.a = obj;
+    }
+
+    public final k4d a(String str) {
+        String str2;
+        boolean z;
+        String str3;
         int i;
-        int i2;
-        int i3;
-        int i4;
-        int length;
-        int i5;
-        int length2;
-        byte[] bArr;
-        if (m4dVar.a) {
-            i = 128;
-        } else {
-            i = 0;
-        }
-        if (m4dVar.b) {
-            i2 = 64;
-        } else {
-            i2 = 0;
-        }
-        int i6 = i | i2;
-        if (m4dVar.c) {
-            i3 = 32;
-        } else {
-            i3 = 0;
-        }
-        int i7 = i6 | i3;
-        if (m4dVar.d) {
-            i4 = 16;
-        } else {
-            i4 = 0;
-        }
-        write(i7 | i4 | (m4dVar.e & 15));
-        byte[] bArr2 = m4dVar.g;
-        if (bArr2 == null) {
-            length = 0;
-        } else {
-            length = bArr2.length;
-        }
-        if (length <= 125) {
-            i5 = length | 128;
-        } else if (length <= 65535) {
-            i5 = 254;
-        } else {
-            i5 = 255;
-        }
-        write(i5);
-        byte[] bArr3 = m4dVar.g;
-        if (bArr3 == null) {
-            length2 = 0;
-        } else {
-            length2 = bArr3.length;
-        }
-        if (length2 > 125) {
-            if (length2 <= 65535) {
-                bArr = new byte[]{(byte) ((length2 >> 8) & 255), (byte) (length2 & 255)};
-            } else {
-                bArr = new byte[8];
-                for (int i8 = 7; i8 >= 0; i8--) {
-                    bArr[i8] = (byte) (length2 & 255);
-                    length2 >>>= 8;
+        SocketFactory socketFactory;
+        Matcher matcher;
+        Matcher matcher2;
+        short s = this.b;
+        if (str != null) {
+            if (s >= 0) {
+                URI create = URI.create(str);
+                if (create != null) {
+                    if (s >= 0) {
+                        String scheme = create.getScheme();
+                        String userInfo = create.getUserInfo();
+                        SecureRandom secureRandom = tj7.a;
+                        String host = create.getHost();
+                        if (host == null) {
+                            String rawAuthority = create.getRawAuthority();
+                            if (rawAuthority != null && (matcher2 = Pattern.compile("^(.*@)?([^:]+)(:\\d+)?$").matcher(rawAuthority)) != null && matcher2.matches()) {
+                                host = matcher2.group(2);
+                            } else {
+                                host = null;
+                            }
+                            if (host == null) {
+                                String uri = create.toString();
+                                if (uri != null && (matcher = Pattern.compile("^\\w+://([^@/]*@)?([^:/]+)(:\\d+)?(/.*)?$").matcher(uri)) != null && matcher.matches()) {
+                                    host = matcher.group(2);
+                                } else {
+                                    str2 = null;
+                                    int port = create.getPort();
+                                    String rawPath = create.getRawPath();
+                                    String rawQuery = create.getRawQuery();
+                                    if (scheme == null && scheme.length() != 0) {
+                                        if (!"wss".equalsIgnoreCase(scheme) && !"https".equalsIgnoreCase(scheme)) {
+                                            if (!"ws".equalsIgnoreCase(scheme) && !"http".equalsIgnoreCase(scheme)) {
+                                                te6.i("Bad scheme: ".concat(scheme));
+                                                return null;
+                                            }
+                                            z = false;
+                                        } else {
+                                            z = true;
+                                        }
+                                        if (str2 != null && str2.length() != 0) {
+                                            if (rawPath == null || rawPath.length() == 0) {
+                                                str3 = "/";
+                                            } else {
+                                                if (!rawPath.startsWith("/")) {
+                                                    rawPath = "/".concat(rawPath);
+                                                }
+                                                str3 = rawPath;
+                                            }
+                                            if (port >= 0) {
+                                                i = port;
+                                            } else if (z) {
+                                                i = 443;
+                                            } else {
+                                                i = 80;
+                                            }
+                                            this.a.getClass();
+                                            if (z) {
+                                                socketFactory = SSLSocketFactory.getDefault();
+                                            } else {
+                                                socketFactory = SocketFactory.getDefault();
+                                            }
+                                            xsa xsaVar = new xsa(socketFactory, new qa(str2, i), s, null, null);
+                                            xsaVar.d = 1;
+                                            xsaVar.e = (short) 250;
+                                            xsaVar.f = true;
+                                            if (port >= 0) {
+                                                str2 = str2 + ":" + port;
+                                            }
+                                            if (rawQuery != null) {
+                                                str3 = rw6.o(str3, "?", rawQuery);
+                                            }
+                                            return new k4d(z, userInfo, str2, str3, xsaVar);
+                                        }
+                                        te6.i("The host part is empty.");
+                                        return null;
+                                    }
+                                    te6.i("The scheme part is empty.");
+                                    return null;
+                                }
+                            }
+                        }
+                        str2 = host;
+                        int port2 = create.getPort();
+                        String rawPath2 = create.getRawPath();
+                        String rawQuery2 = create.getRawQuery();
+                        if (scheme == null) {
+                        }
+                        te6.i("The scheme part is empty.");
+                        return null;
+                    }
+                    te6.i("The given timeout value is negative.");
+                    return null;
                 }
+                te6.i("The given URI is null.");
+                return null;
             }
-            write(bArr);
+            te6.i("The given timeout value is negative.");
+            return null;
         }
-        byte[] bArr4 = new byte[4];
-        tj7.a.nextBytes(bArr4);
-        write(bArr4);
-        byte[] bArr5 = m4dVar.g;
-        if (bArr5 == null) {
-            return;
-        }
-        byte[] bArr6 = new byte[bArr5.length];
-        for (int i9 = 0; i9 < bArr5.length; i9++) {
-            bArr6[i9] = (byte) ((bArr5[i9] ^ bArr4[i9 % 4]) & 255);
-        }
-        write(bArr6);
+        te6.i("The given URI is null.");
+        return null;
     }
 }

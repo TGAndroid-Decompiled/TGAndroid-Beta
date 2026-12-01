@@ -10,7 +10,7 @@ public final class op extends RatingBar {
 
     public op(Context context, AttributeSet attributeSet) {
         super(context, attributeSet, 2130968908);
-        ewb.a(getContext(), this);
+        gwb.a(getContext(), this);
         ni2 ni2Var = new ni2(this, (byte) 1);
         this.a = ni2Var;
         ni2Var.z(attributeSet, 2130968908);

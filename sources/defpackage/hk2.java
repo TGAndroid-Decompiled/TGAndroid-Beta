@@ -3,7 +3,7 @@ package defpackage;
 import android.os.Parcel;
 import android.os.Parcelable;
 public final class hk2 extends c4 {
-    public static final Parcelable.Creator<hk2> CREATOR = new q07((byte) 28);
+    public static final Parcelable.Creator<hk2> CREATOR = new p07((byte) 28);
     public final int a;
     public final String b;
 
@@ -20,7 +20,7 @@ public final class hk2 extends c4 {
             return false;
         }
         hk2 hk2Var = (hk2) obj;
-        if (hk2Var.a == this.a && r0f.a(hk2Var.b, this.b)) {
+        if (hk2Var.a == this.a && s0f.a(hk2Var.b, this.b)) {
             return true;
         }
         return false;
@@ -43,10 +43,10 @@ public final class hk2 extends c4 {
 
     @Override
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = x3f.r(parcel, 20293);
-        x3f.q(parcel, 1, 4);
+        int r = y3f.r(parcel, 20293);
+        y3f.q(parcel, 1, 4);
         parcel.writeInt(this.a);
-        x3f.l(parcel, 2, this.b);
-        x3f.s(parcel, r);
+        y3f.l(parcel, 2, this.b);
+        y3f.s(parcel, r);
     }
 }

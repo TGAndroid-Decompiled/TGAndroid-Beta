@@ -527,7 +527,7 @@ public class PeerConnection {
     }
 
     public Boolean lambda$addStream$17(MediaStream mediaStream) {
-        return (Boolean) mediaStream.lifecycleLock.callOrDefault((NativeLifecycleLock.NativePointerCallable<s88>) new s88(this, mediaStream, (byte) 1), (s88) Boolean.FALSE);
+        return (Boolean) mediaStream.lifecycleLock.callOrDefault((NativeLifecycleLock.NativePointerCallable<t88>) new t88(this, mediaStream, (byte) 1), (t88) Boolean.FALSE);
     }
 
     public RtpSender lambda$addTrack$24(List list, long j) {
@@ -536,12 +536,12 @@ public class PeerConnection {
             this.senders.add(addTrack);
             return addTrack;
         }
-        qmb.g("C++ addTrack failed.");
+        rmb.g("C++ addTrack failed.");
         return null;
     }
 
     public RtpSender lambda$addTrack$25(MediaStreamTrack mediaStreamTrack, List list) {
-        return (RtpSender) mediaStreamTrack.lifecycleLock.call((NativeLifecycleLock.NativePointerCallable<Object>) new xp6(this, list, (byte) 20));
+        return (RtpSender) mediaStreamTrack.lifecycleLock.call((NativeLifecycleLock.NativePointerCallable<Object>) new wp6(this, list, (byte) 20));
     }
 
     public RtpTransceiver lambda$addTransceiver$28(RtpTransceiver.RtpTransceiverInit rtpTransceiverInit, long j) {
@@ -550,12 +550,12 @@ public class PeerConnection {
             this.transceivers.add(addTransceiverWithTrack);
             return addTransceiverWithTrack;
         }
-        qmb.g("C++ addTransceiver failed.");
+        rmb.g("C++ addTransceiver failed.");
         return null;
     }
 
     public RtpTransceiver lambda$addTransceiver$29(MediaStreamTrack mediaStreamTrack, RtpTransceiver.RtpTransceiverInit rtpTransceiverInit) {
-        return (RtpTransceiver) mediaStreamTrack.lifecycleLock.call((NativeLifecycleLock.NativePointerCallable<Object>) new xp6(this, rtpTransceiverInit, (byte) 23));
+        return (RtpTransceiver) mediaStreamTrack.lifecycleLock.call((NativeLifecycleLock.NativePointerCallable<Object>) new wp6(this, rtpTransceiverInit, (byte) 23));
     }
 
     public RtpTransceiver lambda$addTransceiver$30(MediaStreamTrack.MediaType mediaType, RtpTransceiver.RtpTransceiverInit rtpTransceiverInit) {
@@ -564,7 +564,7 @@ public class PeerConnection {
             this.transceivers.add(addTransceiverOfType);
             return addTransceiverOfType;
         }
-        qmb.g("C++ addTransceiver failed.");
+        rmb.g("C++ addTransceiver failed.");
         return null;
     }
 
@@ -601,7 +601,7 @@ public class PeerConnection {
     }
 
     public void lambda$dispose$47(MediaStream mediaStream) {
-        mediaStream.lifecycleLock.runIfAlive((NativeLifecycleLock.NativePointerRunnable) new r88(this, (byte) 14));
+        mediaStream.lifecycleLock.runIfAlive((NativeLifecycleLock.NativePointerRunnable) new s88(this, (byte) 14));
     }
 
     public static void lambda$dispose$48(long j) {
@@ -650,7 +650,7 @@ public class PeerConnection {
         if (mediaStreamTrack == null) {
             return Boolean.valueOf(PeerConnectionJni.get().oldGetStats(this, statsObserver, 0L));
         }
-        return (Boolean) mediaStreamTrack.lifecycleLock.callOrDefault((NativeLifecycleLock.NativePointerCallable<xp6>) new xp6(this, statsObserver, (byte) 18), (xp6) Boolean.FALSE);
+        return (Boolean) mediaStreamTrack.lifecycleLock.callOrDefault((NativeLifecycleLock.NativePointerCallable<wp6>) new wp6(this, statsObserver, (byte) 18), (wp6) Boolean.FALSE);
     }
 
     public void lambda$getStats$33(RTCStatsCollectorCallback rTCStatsCollectorCallback) {
@@ -662,7 +662,7 @@ public class PeerConnection {
     }
 
     public void lambda$getStats$35(RtpSender rtpSender, RTCStatsCollectorCallback rTCStatsCollectorCallback) {
-        rtpSender.lifecycleLock.runIfAlive((NativeLifecycleLock.NativePointerRunnable) new u88(this, rTCStatsCollectorCallback, (byte) 1));
+        rtpSender.lifecycleLock.runIfAlive((NativeLifecycleLock.NativePointerRunnable) new v88(this, rTCStatsCollectorCallback, (byte) 1));
     }
 
     public void lambda$getStats$36(RTCStatsCollectorCallback rTCStatsCollectorCallback, long j) {
@@ -670,7 +670,7 @@ public class PeerConnection {
     }
 
     public void lambda$getStats$37(RtpReceiver rtpReceiver, RTCStatsCollectorCallback rTCStatsCollectorCallback) {
-        rtpReceiver.lifecycleLock.runIfAlive((NativeLifecycleLock.NativePointerRunnable) new u88(this, rTCStatsCollectorCallback, (byte) 0));
+        rtpReceiver.lifecycleLock.runIfAlive((NativeLifecycleLock.NativePointerRunnable) new v88(this, rTCStatsCollectorCallback, (byte) 0));
     }
 
     public List lambda$getTransceivers$23() {
@@ -699,7 +699,7 @@ public class PeerConnection {
     }
 
     public void lambda$removeStream$19(MediaStream mediaStream) {
-        mediaStream.lifecycleLock.runIfAlive((NativeLifecycleLock.NativePointerRunnable) new r88(this, (byte) 16));
+        mediaStream.lifecycleLock.runIfAlive((NativeLifecycleLock.NativePointerRunnable) new s88(this, (byte) 16));
         this.localStreams.remove(mediaStream);
     }
 
@@ -708,7 +708,7 @@ public class PeerConnection {
     }
 
     public Boolean lambda$removeTrack$27(RtpSender rtpSender) {
-        return (Boolean) rtpSender.lifecycleLock.callOrDefault((NativeLifecycleLock.NativePointerCallable<r88>) new r88(this, (byte) 2), (r88) Boolean.FALSE);
+        return (Boolean) rtpSender.lifecycleLock.callOrDefault((NativeLifecycleLock.NativePointerCallable<s88>) new s88(this, (byte) 2), (s88) Boolean.FALSE);
     }
 
     public void lambda$restartIce$9() {
@@ -760,18 +760,18 @@ public class PeerConnection {
     }
 
     public boolean addIceCandidate(IceCandidate iceCandidate) {
-        return ((Boolean) callWithNative(new xp6(this, iceCandidate, (byte) 22), Boolean.FALSE)).booleanValue();
+        return ((Boolean) callWithNative(new wp6(this, iceCandidate, (byte) 22), Boolean.FALSE)).booleanValue();
     }
 
     public boolean addStream(MediaStream mediaStream) {
-        return ((Boolean) callWithNative(new s88(this, mediaStream, (byte) 2), Boolean.FALSE)).booleanValue();
+        return ((Boolean) callWithNative(new t88(this, mediaStream, (byte) 2), Boolean.FALSE)).booleanValue();
     }
 
     public RtpSender addTrack(MediaStreamTrack mediaStreamTrack, List<String> list) {
         if (mediaStreamTrack != null && list != null) {
             return (RtpSender) this.lifecycleLock.call(new iv2(this, mediaStreamTrack, list, (byte) 28));
         }
-        s5d.j("No MediaStreamTrack specified in addTrack.");
+        u5d.j("No MediaStreamTrack specified in addTrack.");
         return null;
     }
 
@@ -782,20 +782,20 @@ public class PeerConnection {
             }
             return (RtpTransceiver) this.lifecycleLock.call(new iv2(this, mediaStreamTrack, rtpTransceiverInit, (byte) 25));
         }
-        s5d.j("No MediaStreamTrack specified for addTransceiver.");
+        u5d.j("No MediaStreamTrack specified for addTransceiver.");
         return null;
     }
 
     public void close() {
-        runWithNative(new r88(this, (byte) 6));
+        runWithNative(new s88(this, (byte) 6));
     }
 
     public PeerConnectionState connectionState() {
-        return (PeerConnectionState) callWithNative(new r88(this, (byte) 0), PeerConnectionState.CLOSED);
+        return (PeerConnectionState) callWithNative(new s88(this, (byte) 0), PeerConnectionState.CLOSED);
     }
 
     public void createAnswer(SdpObserver sdpObserver, MediaConstraints mediaConstraints) {
-        runWithNative(new v88(this, sdpObserver, mediaConstraints, (byte) 1));
+        runWithNative(new w88(this, sdpObserver, mediaConstraints, (byte) 1));
     }
 
     public DataChannel createDataChannel(String str, DataChannel.Init init) {
@@ -803,11 +803,11 @@ public class PeerConnection {
     }
 
     public void createOffer(SdpObserver sdpObserver, MediaConstraints mediaConstraints) {
-        runWithNative(new v88(this, sdpObserver, mediaConstraints, (byte) 0));
+        runWithNative(new w88(this, sdpObserver, mediaConstraints, (byte) 0));
     }
 
     public RtpSender createSender(String str, String str2) {
-        return (RtpSender) callWithNative(new x88(this, str, str2, (byte) 0), null);
+        return (RtpSender) callWithNative(new y88(this, str, str2, (byte) 0), null);
     }
 
     public void dispose() {
@@ -816,7 +816,7 @@ public class PeerConnection {
         }
         close();
         for (MediaStream mediaStream : this.localStreams) {
-            runWithNative(new s88(this, mediaStream, (byte) 3));
+            runWithNative(new t88(this, mediaStream, (byte) 3));
             mediaStream.dispose();
         }
         this.localStreams.clear();
@@ -832,15 +832,15 @@ public class PeerConnection {
         }
         this.transceivers.clear();
         this.receivers.clear();
-        this.lifecycleLock.dispose(new at7((byte) 23));
+        this.lifecycleLock.dispose(new bt7((byte) 23));
     }
 
     public RtcCertificatePem getCertificate() {
-        return (RtcCertificatePem) callWithNative(new r88(this, (byte) 15), null);
+        return (RtcCertificatePem) callWithNative(new s88(this, (byte) 15), null);
     }
 
     public SessionDescription getLocalDescription() {
-        return (SessionDescription) callWithNative(new r88(this, (byte) 13), null);
+        return (SessionDescription) callWithNative(new s88(this, (byte) 13), null);
     }
 
     public long getNativeOwnedPeerConnection() {
@@ -848,19 +848,19 @@ public class PeerConnection {
     }
 
     public long getNativePeerConnection() {
-        return ((Long) callWithNative(new r88(this, (byte) 5), 0L)).longValue();
+        return ((Long) callWithNative(new s88(this, (byte) 5), 0L)).longValue();
     }
 
     public List<RtpReceiver> getReceivers() {
-        return (List) callWithNative(new r88(this, (byte) 12), Collections.EMPTY_LIST);
+        return (List) callWithNative(new s88(this, (byte) 12), Collections.EMPTY_LIST);
     }
 
     public SessionDescription getRemoteDescription() {
-        return (SessionDescription) callWithNative(new r88(this, (byte) 4), null);
+        return (SessionDescription) callWithNative(new s88(this, (byte) 4), null);
     }
 
     public List<RtpSender> getSenders() {
-        return (List) callWithNative(new r88(this, (byte) 8), Collections.EMPTY_LIST);
+        return (List) callWithNative(new s88(this, (byte) 8), Collections.EMPTY_LIST);
     }
 
     @Deprecated
@@ -869,43 +869,43 @@ public class PeerConnection {
     }
 
     public List<RtpTransceiver> getTransceivers() {
-        return (List) callWithNative(new r88(this, (byte) 10), Collections.EMPTY_LIST);
+        return (List) callWithNative(new s88(this, (byte) 10), Collections.EMPTY_LIST);
     }
 
     public IceConnectionState iceConnectionState() {
-        return (IceConnectionState) callWithNative(new r88(this, (byte) 3), IceConnectionState.CLOSED);
+        return (IceConnectionState) callWithNative(new s88(this, (byte) 3), IceConnectionState.CLOSED);
     }
 
     public IceGatheringState iceGatheringState() {
-        return (IceGatheringState) callWithNative(new r88(this, (byte) 11), IceGatheringState.COMPLETE);
+        return (IceGatheringState) callWithNative(new s88(this, (byte) 11), IceGatheringState.COMPLETE);
     }
 
     public boolean removeIceCandidates(IceCandidate[] iceCandidateArr) {
-        return ((Boolean) callWithNative(new xp6(this, iceCandidateArr, (byte) 21), Boolean.FALSE)).booleanValue();
+        return ((Boolean) callWithNative(new wp6(this, iceCandidateArr, (byte) 21), Boolean.FALSE)).booleanValue();
     }
 
     public void removeStream(MediaStream mediaStream) {
-        runWithNative(new s88(this, mediaStream, (byte) 0));
+        runWithNative(new t88(this, mediaStream, (byte) 0));
     }
 
     public boolean removeTrack(RtpSender rtpSender) {
         if (rtpSender != null) {
-            return ((Boolean) callWithNative(new xp6(this, rtpSender, (byte) 17), Boolean.FALSE)).booleanValue();
+            return ((Boolean) callWithNative(new wp6(this, rtpSender, (byte) 17), Boolean.FALSE)).booleanValue();
         }
-        s5d.j("No RtpSender specified for removeTrack.");
+        u5d.j("No RtpSender specified for removeTrack.");
         return false;
     }
 
     public void restartIce() {
-        runWithNative(new r88(this, (byte) 7));
+        runWithNative(new s88(this, (byte) 7));
     }
 
     public void setAudioPlayout(boolean z) {
-        runWithNative(new t88(this, z, (byte) 1));
+        runWithNative(new u88(this, z, (byte) 1));
     }
 
     public void setAudioRecording(boolean z) {
-        runWithNative(new t88(this, z, (byte) 0));
+        runWithNative(new u88(this, z, (byte) 0));
     }
 
     public boolean setBitrate(Integer num, Integer num2, Integer num3) {
@@ -913,27 +913,27 @@ public class PeerConnection {
     }
 
     public boolean setConfiguration(RTCConfiguration rTCConfiguration) {
-        return ((Boolean) callWithNative(new xp6(this, rTCConfiguration, (byte) 19), Boolean.FALSE)).booleanValue();
+        return ((Boolean) callWithNative(new wp6(this, rTCConfiguration, (byte) 19), Boolean.FALSE)).booleanValue();
     }
 
     public void setLocalDescription(SdpObserver sdpObserver) {
-        runWithNative(new xp6(this, sdpObserver, (byte) 24));
+        runWithNative(new wp6(this, sdpObserver, (byte) 24));
     }
 
     public void setRemoteDescription(SdpObserver sdpObserver, SessionDescription sessionDescription) {
-        runWithNative(new w88(this, sdpObserver, sessionDescription, (byte) 1));
+        runWithNative(new x88(this, sdpObserver, sessionDescription, (byte) 1));
     }
 
     public SignalingState signalingState() {
-        return (SignalingState) callWithNative(new r88(this, (byte) 9), SignalingState.CLOSED);
+        return (SignalingState) callWithNative(new s88(this, (byte) 9), SignalingState.CLOSED);
     }
 
     public boolean startRtcEventLog(int i, int i2) {
-        return ((Boolean) callWithNative(new ft3(i, i2, this), Boolean.FALSE)).booleanValue();
+        return ((Boolean) callWithNative(new et3(i, i2, this), Boolean.FALSE)).booleanValue();
     }
 
     public void stopRtcEventLog() {
-        runWithNative(new r88(this, (byte) 1));
+        runWithNative(new s88(this, (byte) 1));
     }
 
     public static class IceServer {
@@ -951,7 +951,7 @@ public class PeerConnection {
             if (str != null && list != null && !list.isEmpty()) {
                 for (String str5 : list) {
                     if (str5 == null) {
-                        ue6.h(list, "urls element is null: ");
+                        te6.h(list, "urls element is null: ");
                         throw null;
                     }
                 }
@@ -968,16 +968,16 @@ public class PeerConnection {
                             this.tlsEllipticCurves = list3;
                             return;
                         }
-                        ue6.j("hostname == null");
+                        te6.i("hostname == null");
                         throw null;
                     }
-                    ue6.j("password == null");
+                    te6.i("password == null");
                     throw null;
                 }
-                ue6.j("username == null");
+                te6.i("username == null");
                 throw null;
             }
-            ue6.j("uri == null || urls == null || urls.isEmpty()");
+            te6.i("uri == null || urls == null || urls.isEmpty()");
             throw null;
         }
 
@@ -1059,7 +1059,7 @@ public class PeerConnection {
                 if (list != null && !list.isEmpty()) {
                     this.urls = list;
                 } else {
-                    ue6.h(list, "urls == null || urls.isEmpty(): ");
+                    te6.h(list, "urls == null || urls.isEmpty(): ");
                     throw null;
                 }
             }
@@ -1129,7 +1129,7 @@ public class PeerConnection {
     }
 
     public void setLocalDescription(SdpObserver sdpObserver, SessionDescription sessionDescription) {
-        runWithNative(new w88(this, sdpObserver, sessionDescription, (byte) 0));
+        runWithNative(new x88(this, sdpObserver, sessionDescription, (byte) 0));
     }
 
     public void addIceCandidate(IceCandidate iceCandidate, AddIceObserver addIceObserver) {
@@ -1137,7 +1137,7 @@ public class PeerConnection {
     }
 
     public void getStats(RTCStatsCollectorCallback rTCStatsCollectorCallback) {
-        runWithNative(new u88(this, rTCStatsCollectorCallback, (byte) 2));
+        runWithNative(new v88(this, rTCStatsCollectorCallback, (byte) 2));
     }
 
     public void getStats(RtpSender rtpSender, RTCStatsCollectorCallback rTCStatsCollectorCallback) {
@@ -1167,7 +1167,7 @@ public class PeerConnection {
             }
             return (RtpTransceiver) this.lifecycleLock.call(new iv2(this, mediaType, rtpTransceiverInit, (byte) 29));
         }
-        s5d.j("No MediaType specified for addTransceiver.");
+        u5d.j("No MediaType specified for addTransceiver.");
         return null;
     }
 

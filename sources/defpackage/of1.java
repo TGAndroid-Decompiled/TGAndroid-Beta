@@ -30,10 +30,10 @@ public final class of1 implements RequestDelegate {
                             kg1 kg1Var2 = kg1Var;
                             switch (b2) {
                                 case 0:
-                                    kg1Var2.U0(tL_channels_adminLogResults2);
+                                    kg1Var2.V0(tL_channels_adminLogResults2);
                                     return;
                                 default:
-                                    kg1Var2.V0(tL_channels_adminLogResults2);
+                                    kg1Var2.W0(tL_channels_adminLogResults2);
                                     return;
                             }
                         }
@@ -70,10 +70,10 @@ public final class of1 implements RequestDelegate {
                             kg1 kg1Var2 = kg1Var;
                             switch (b2) {
                                 case 0:
-                                    kg1Var2.U0(tL_channels_adminLogResults22);
+                                    kg1Var2.V0(tL_channels_adminLogResults22);
                                     return;
                                 default:
-                                    kg1Var2.V0(tL_channels_adminLogResults22);
+                                    kg1Var2.W0(tL_channels_adminLogResults22);
                                     return;
                             }
                         }

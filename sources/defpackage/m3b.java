@@ -1,18 +1,30 @@
 package defpackage;
 
+import android.content.Context;
 import android.text.TextPaint;
 import android.text.style.ClickableSpan;
 import android.view.View;
 public final class m3b extends ClickableSpan {
-    public final p2b a;
+    public final yx0[] a;
+    public final Context b;
+    public final boolean c;
 
-    public m3b(p2b p2bVar) {
-        this.a = p2bVar;
+    public m3b(yx0[] yx0VarArr, Context context, boolean z) {
+        this.a = yx0VarArr;
+        this.b = context;
+        this.c = z;
     }
 
     @Override
     public final void onClick(View view) {
-        this.a.run();
+        int i;
+        this.a[0].dismiss();
+        if (this.c) {
+            i = 2131744574;
+        } else {
+            i = 2131744571;
+        }
+        y01.u(this.b, ue6.M0(i, null));
     }
 
     @Override

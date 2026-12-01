@@ -88,7 +88,7 @@ public final class i96 {
     public final boolean a() {
         if (!this.j) {
             LaunchActivity launchActivity = this.a;
-            if (!launchActivity.isFinishing() && !launchActivity.isDestroyed() && LaunchActivity.G1 && !vja.w && !vja.B && bgc.t0 == this.b) {
+            if (!launchActivity.isFinishing() && !launchActivity.isDestroyed() && LaunchActivity.G1 && !wja.w && !wja.B && dgc.t0 == this.b) {
                 return true;
             }
             return false;
@@ -123,12 +123,12 @@ public final class i96 {
         this.g = true;
     }
 
-    public final xn5 e() {
+    public final wn5 e() {
         return this.a.N();
     }
 
-    public final bgc f() {
-        return bgc.h(this.b);
+    public final dgc f() {
+        return dgc.h(this.b);
     }
 
     public final boolean g(Uri uri) {
@@ -146,7 +146,7 @@ public final class i96 {
         boolean z2;
         Uri uri2 = uri;
         if (uri2 != null) {
-            ae4.b("link manager handle " + uri2);
+            zd4.b("link manager handle " + uri2);
             String scheme = uri2.getScheme();
             if ("tonsite".equalsIgnoreCase(scheme)) {
                 y01.r(this.a, uri2, true, true);
@@ -224,7 +224,7 @@ public final class i96 {
                                     }
                                     if ("new".equalsIgnoreCase(str6)) {
                                         if ("group".equalsIgnoreCase(str5)) {
-                                            u(new sf5(new Bundle()), false);
+                                            u(new rf5(new Bundle()), false);
                                             return true;
                                         } else if ("contact".equalsIgnoreCase(str5)) {
                                             new ep7(LaunchActivity.S(), launchActivity).show();
@@ -244,7 +244,7 @@ public final class i96 {
                                         if ("live".equalsIgnoreCase(str5)) {
                                             r1 = -1;
                                         }
-                                        ugb D = ugb.D(launchActivity, this.b);
+                                        vgb D = vgb.D(launchActivity, this.b);
                                         if (D.P1 == r1) {
                                             z = true;
                                         } else {
@@ -324,19 +324,19 @@ public final class i96 {
                                         String r = r(queryParameter4);
                                         boolean booleanQueryParameter = s.getBooleanQueryParameter("encrypted", false);
                                         try {
-                                            nzc nzcVar = new nzc(str4);
+                                            pzc pzcVar = new pzc(str4);
                                             if (l != null && l.longValue() > 0) {
-                                                nzcVar.s = l.longValue();
+                                                pzcVar.s = l.longValue();
                                             }
                                             if (!TextUtils.isEmpty(r)) {
-                                                nzcVar.h0 = r;
-                                                nzcVar.i0 = booleanQueryParameter;
+                                                pzcVar.h0 = r;
+                                                pzcVar.i0 = booleanQueryParameter;
                                             }
-                                            nzcVar.g0 = true;
-                                            u(nzcVar, false);
+                                            pzcVar.g0 = true;
+                                            u(pzcVar, false);
                                             return true;
                                         } catch (Throwable th) {
-                                            ae4.g(th, true);
+                                            zd4.g(th, true);
                                         }
                                     }
                                     return true;
@@ -450,7 +450,7 @@ public final class i96 {
         inputaicomposetoneslug.slug = str;
         gettone.tone = inputaicomposetoneslug;
         o();
-        ConnectionsManager.getInstance(this.b).sendRequestTyped(gettone, new hc((byte) 0), new fw4(this, (byte) 14));
+        ConnectionsManager.getInstance(this.b).sendRequestTyped(gettone, new hc((byte) 0), new ew4(this, (byte) 14));
         return true;
     }
 
@@ -463,7 +463,7 @@ public final class i96 {
         TLRPC.TL_inputInvoiceSlug tL_inputInvoiceSlug = new TLRPC.TL_inputInvoiceSlug();
         tL_inputInvoiceSlug.slug = str;
         tL_payments_getPaymentForm.invoice = tL_inputInvoiceSlug;
-        this.h = ConnectionsManager.getInstance(this.b).sendRequest(tL_payments_getPaymentForm, new l95(this, tL_inputInvoiceSlug, str, (byte) 5));
+        this.h = ConnectionsManager.getInstance(this.b).sendRequest(tL_payments_getPaymentForm, new k95(this, tL_inputInvoiceSlug, str, (byte) 5));
         return true;
     }
 
@@ -482,7 +482,7 @@ public final class i96 {
         if (S != null && S.getContext() != null) {
             o();
             TLRPC.User[] userArr = {null};
-            fg7.s1(this.b).a2().a(str, null, new et(this, userArr, new f95(this, S, userArr, tL_requestPeerTypeCreateBot, (byte) 12), (byte) 26));
+            fg7.s1(this.b).a2().a(str, null, new et(this, userArr, new e95(this, S, userArr, tL_requestPeerTypeCreateBot, (byte) 12), (byte) 26));
         }
     }
 
@@ -538,17 +538,17 @@ public final class i96 {
         j = 0;
         long j2 = j;
         if (TextUtils.isEmpty(queryParameter2)) {
-            u(new cwc(), false);
+            u(new dwc(), false);
             return true;
         }
         if (!queryParameter2.startsWith("@") && !queryParameter2.matches("[a-zA-Z0-9_]{1,32}")) {
             if (WalletEngine2.isValidRecipientAddress(queryParameter2)) {
-                nzc nzcVar = new nzc(queryParameter2);
-                nzcVar.s = j2;
-                nzcVar.h0 = r;
-                nzcVar.i0 = booleanQueryParameter;
-                nzcVar.g0 = true;
-                u(nzcVar, false);
+                pzc pzcVar = new pzc(queryParameter2);
+                pzcVar.s = j2;
+                pzcVar.h0 = r;
+                pzcVar.i0 = booleanQueryParameter;
+                pzcVar.g0 = true;
+                u(pzcVar, false);
                 return true;
             }
         } else {
@@ -603,7 +603,7 @@ public final class i96 {
                         }
                     }
                 } catch (Exception e) {
-                    ae4.g(e, true);
+                    zd4.g(e, true);
                     return false;
                 }
             }
@@ -623,7 +623,7 @@ public final class i96 {
                 hdVar.setOnCancelListener(new os0(this, (byte) 11));
                 this.e.q(300L);
             } else {
-                x01Var.b = new e96(this, (byte) 0);
+                x01Var.b = new d96(this, (byte) 0);
                 x01Var.d();
             }
             this.f = true;
@@ -649,7 +649,7 @@ public final class i96 {
             if (!launchActivity.isFinishing() && !launchActivity.isDestroyed()) {
                 TL_wallet.tonConnectGetPending tonconnectgetpending = new TL_wallet.tonConnectGetPending();
                 tonconnectgetpending.dapp_client_id = str;
-                this.h = ConnectionsManager.getInstance(this.b).sendRequestTyped(tonconnectgetpending, new hc((byte) 0), new e75(this, str, str2, str3, i));
+                this.h = ConnectionsManager.getInstance(this.b).sendRequestTyped(tonconnectgetpending, new hc((byte) 0), new d75(this, str, str2, str3, i));
                 return;
             }
         }

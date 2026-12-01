@@ -1,51 +1,38 @@
 package defpackage;
 
 import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.view.View;
-public final class rpc extends View {
-    public final Paint a;
-    public final sc0 b;
-    public spb c;
+import android.text.TextUtils;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.LinearLayout;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.messenger.voip.VoIPServiceState;
+public final class rpc extends LinearLayout {
+    public final vpc a;
 
-    public rpc(Activity activity) {
+    public rpc(vpc vpcVar, Activity activity) {
         super(activity);
-        Paint paint = new Paint(1);
-        this.a = paint;
-        paint.setColor(-14538189);
-        sc0 sc0Var = new sc0(this, false);
-        this.b = sc0Var;
-        sc0Var.p = gl.M(100.0f);
-        sc0Var.o = gl.M(30.0f);
-        sc0Var.x = false;
-        sc0Var.s = gl.M(24.0f);
-        sc0Var.h(gl.M(18.0f));
-        sc0Var.t = 0.58f;
+        this.a = vpcVar;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        if (this.c == null) {
-            return;
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        VoIPServiceState sharedState = VoIPService.getSharedState();
+        CharSequence text = this.a.F.getText();
+        if (sharedState != null && !TextUtils.isEmpty(text)) {
+            StringBuilder sb = new StringBuilder(text);
+            sb.append(", ");
+            if (sharedState.getPrivateCall() != null && sharedState.getPrivateCall().video) {
+                sb.append(ue6.M0(2131742939, null));
+            } else {
+                sb.append(ue6.M0(2131742942, null));
+            }
+            long callDuration = sharedState.getCallDuration();
+            if (callDuration > 0) {
+                sb.append(", ");
+                sb.append(ue6.z((int) (callDuration / 1000)));
+            }
+            accessibilityNodeInfo.setText(sb);
         }
-        sc0 sc0Var = this.b;
-        float c = sc0Var.c() + gl.M(4.0f) + gl.M(7.0f) + this.c.c + gl.M(13.0f);
-        RectF rectF = gl.P;
-        rectF.set((getWidth() - c) / 2.0f, 0.0f, (getWidth() + c) / 2.0f, getHeight());
-        float M = gl.M(30.0f) / 2.0f;
-        canvas.drawRoundRect(rectF, M, M, this.a);
-        canvas.save();
-        canvas.translate(rectF.left + gl.M(4.0f), 0.0f);
-        sc0Var.g(canvas);
-        canvas.translate(sc0Var.A + gl.M(7.0f), 0.0f);
-        this.c.c(0.0f, M, 1.0f, -1, canvas);
-        canvas.restore();
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        setMeasuredDimension(View.MeasureSpec.getSize(i), gl.M(30.0f));
     }
 }

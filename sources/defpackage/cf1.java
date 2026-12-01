@@ -4,7 +4,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
-public final class cf1 extends sb9 {
+public final class cf1 extends tb9 {
     public final jf1 c;
 
     public cf1(jf1 jf1Var) {
@@ -12,8 +12,8 @@ public final class cf1 extends sb9 {
     }
 
     @Override
-    public final boolean D(yc9 yc9Var) {
-        if (yc9Var.f == 4) {
+    public final boolean D(zc9 zc9Var) {
+        if (zc9Var.f == 4) {
             return true;
         }
         return false;
@@ -23,14 +23,14 @@ public final class cf1 extends sb9 {
     public final int b() {
         int i;
         jf1 jf1Var = this.c;
-        tb9 tb9Var = jf1Var.b;
+        ub9 ub9Var = jf1Var.b;
         ArrayList arrayList = jf1Var.w;
-        if (tb9Var != null) {
-            ArrayList arrayList2 = tb9Var.L2;
+        if (ub9Var != null) {
+            ArrayList arrayList2 = ub9Var.L2;
             if (arrayList2 != null) {
                 arrayList2.clear();
             } else {
-                tb9Var.L2 = new ArrayList();
+                ub9Var.L2 = new ArrayList();
             }
             if (arrayList.size() > 0) {
                 jf1Var.b.L2.add(Long.valueOf(gl.v2(3, arrayList.size() + 3)));
@@ -65,14 +65,14 @@ public final class cf1 extends sb9 {
     }
 
     @Override
-    public final void t(yc9 yc9Var, int i) {
+    public final void t(zc9 zc9Var, int i) {
         int i2;
         int i3;
         boolean z;
         jf1 jf1Var = this.c;
         long j = jf1Var.y;
-        int i4 = yc9Var.f;
-        View view = yc9Var.a;
+        int i4 = zc9Var.f;
+        View view = zc9Var.a;
         if (i4 != 0) {
             if (i4 != 2) {
                 if (i4 != 3) {
@@ -101,30 +101,30 @@ public final class cf1 extends sb9 {
                 jf1Var.n = false;
                 return;
             }
-            lqb lqbVar = (lqb) view;
+            nqb nqbVar = (nqb) view;
             if (j != 0) {
                 i3 = 2131752910;
             } else {
-                i3 = 2131743288;
+                i3 = 2131743286;
             }
-            lqbVar.setText(ve6.M0(i3, null));
+            nqbVar.setText(ue6.M0(i3, null));
             return;
         }
-        mi5 mi5Var = (mi5) view;
+        li5 li5Var = (li5) view;
         if (i == 0) {
             if (j != 0) {
                 i2 = 2131752958;
             } else {
-                i2 = 2131745218;
+                i2 = 2131745216;
             }
         } else {
-            i2 = 2131743289;
+            i2 = 2131743287;
         }
-        mi5Var.setText(ve6.M0(i2, null));
+        li5Var.setText(ue6.M0(i2, null));
     }
 
     @Override
-    public final yc9 x(ViewGroup viewGroup, int i) {
+    public final zc9 x(ViewGroup viewGroup, int i) {
         jf1 jf1Var = this.c;
         if (i != 0) {
             if (i != 1) {
@@ -133,16 +133,16 @@ public final class cf1 extends sb9 {
                         if (i != 4) {
                             return null;
                         }
-                        return new yc9(new bf1(this, jf1Var.getParentActivity(), jf1Var.getResourceProvider()));
+                        return new zc9(new bf1(this, jf1Var.getParentActivity(), jf1Var.getResourceProvider()));
                     }
-                    return new yc9(new df1(jf1Var, jf1Var.getParentActivity()));
+                    return new zc9(new df1(jf1Var, jf1Var.getParentActivity()));
                 }
-                return new yc9(new lqb(jf1Var.getParentActivity()));
+                return new zc9(new nqb(jf1Var.getParentActivity()));
             }
             if1 if1Var = new if1(jf1Var, jf1Var.getParentActivity());
             if1Var.setTag(-33024);
-            return new yc9(if1Var);
+            return new zc9(if1Var);
         }
-        return new yc9(new mi5(jf1Var.getParentActivity()));
+        return new zc9(new li5(jf1Var.getParentActivity()));
     }
 }

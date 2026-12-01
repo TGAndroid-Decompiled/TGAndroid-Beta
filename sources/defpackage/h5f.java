@@ -1,68 +1,87 @@
 package defpackage;
-public abstract class h5f {
-    public static String a(String str) {
-        if (d(str)) {
-            return null;
-        }
-        if ("American Express".equalsIgnoreCase(str)) {
-            return "American Express";
-        }
-        if ("MasterCard".equalsIgnoreCase(str)) {
-            return "MasterCard";
-        }
-        if ("Diners Club".equalsIgnoreCase(str)) {
-            return "Diners Club";
-        }
-        if ("Discover".equalsIgnoreCase(str)) {
-            return "Discover";
-        }
-        if ("JCB".equalsIgnoreCase(str)) {
-            return "JCB";
-        }
-        if ("Visa".equalsIgnoreCase(str)) {
-            return "Visa";
-        }
-        return "Unknown";
+public final class h5f implements g7f {
+    public final zne a;
+    public final v9f b;
+    public final gve c;
+
+    public h5f(v9f v9fVar, gve gveVar, zne zneVar) {
+        this.b = v9fVar;
+        gveVar.getClass();
+        this.c = gveVar;
+        this.a = zneVar;
     }
 
-    public static String b(String str) {
-        if (d(str)) {
-            return null;
-        }
-        if ("credit".equalsIgnoreCase(str)) {
-            return "credit";
-        }
-        if ("debit".equalsIgnoreCase(str)) {
-            return "debit";
-        }
-        if ("prepaid".equalsIgnoreCase(str)) {
-            return "prepaid";
-        }
-        return "unknown";
+    @Override
+    public final boolean a(Object obj) {
+        this.c.getClass();
+        et2.t(obj);
+        throw null;
     }
 
-    public static boolean c(String str, String... strArr) {
-        if (str != null) {
-            for (String str2 : strArr) {
-                if (str.startsWith(str2)) {
-                    return true;
-                }
-            }
-        }
-        return false;
+    @Override
+    public final void b(Object obj) {
+        this.b.getClass();
+        ((xxe) obj).zzb.e = false;
+        this.c.getClass();
+        et2.t(obj);
+        throw null;
     }
 
-    public static boolean d(String str) {
-        if (str != null && str.trim().length() != 0) {
+    @Override
+    public final void c(Object obj, byte[] bArr, int i, int i2, eld eldVar) {
+        xxe xxeVar = (xxe) obj;
+        if (xxeVar.zzb == z9f.f) {
+            xxeVar.zzb = z9f.b();
+        }
+        obj.getClass();
+        throw new ClassCastException();
+    }
+
+    @Override
+    public final void d(xxe xxeVar, xxe xxeVar2) {
+        o7f.h(this.b, xxeVar, xxeVar2);
+    }
+
+    @Override
+    public final void e(Object obj, zed zedVar) {
+        this.c.getClass();
+        et2.t(obj);
+        throw null;
+    }
+
+    @Override
+    public final boolean f(xxe xxeVar, xxe xxeVar2) {
+        this.b.getClass();
+        if (!xxeVar.zzb.equals(xxeVar2.zzb)) {
             return false;
         }
         return true;
     }
 
-    public static String e(String str) {
-        if (d(str)) {
-            return null;
+    @Override
+    public final int g(xxe xxeVar) {
+        this.b.getClass();
+        return xxeVar.zzb.hashCode();
+    }
+
+    @Override
+    public final Object zza() {
+        return ((txe) ((xxe) this.a).d(5)).e();
+    }
+
+    @Override
+    public final int zzb(Object obj) {
+        this.b.getClass();
+        z9f z9fVar = ((xxe) obj).zzb;
+        int i = z9fVar.d;
+        if (i != -1) {
+            return i;
         }
-        return str;
+        int i2 = 0;
+        for (int i3 = 0; i3 < z9fVar.a; i3++) {
+            i2 += vte.i(3, (bte) z9fVar.c[i3]) + vte.s(2, z9fVar.b[i3] >>> 3) + (vte.t(8) << 1);
+        }
+        z9fVar.d = i2;
+        return i2;
     }
 }

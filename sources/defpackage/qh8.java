@@ -1,118 +1,330 @@
 package defpackage;
 
+import android.animation.AnimatorSet;
+import android.animation.ObjectAnimator;
+import android.animation.ValueAnimator;
+import android.app.Activity;
+import android.graphics.Point;
+import android.text.TextPaint;
+import android.text.TextUtils;
+import android.util.Property;
+import android.view.View;
+import android.widget.FrameLayout;
 import java.util.ArrayList;
-import java.util.HashMap;
-import org.telegram.tgnet.TLRPC;
-public interface qh8 {
-    void A(int i);
+public final class qh8 extends FrameLayout implements kr7 {
+    public final FrameLayout a;
+    public final b6 b;
+    public final era[] c;
+    public final hn d;
+    public AnimatorSet e;
+    public AnimatorSet f;
+    public boolean h;
+    public ValueAnimator n;
+    public float r;
+    public int s;
 
-    CharSequence B(int i);
+    public qh8(Activity activity) {
+        super(activity);
+        FrameLayout frameLayout = new FrameLayout(activity);
+        this.a = frameLayout;
+        frameLayout.setPadding(gl.M(56.0f), 0, 0, 0);
+        addView(frameLayout, vxe.e(-1, -1, 119));
+        b6 b6Var = new b6(activity, (byte) 25);
+        this.b = b6Var;
+        b6Var.setPivotX(gl.M(16.0f));
+        b6Var.setPadding(gl.M(16.0f), 0, 0, 0);
+        b6Var.setClipToPadding(false);
+        frameLayout.addView(b6Var, vxe.e(-1, -1, 119));
+        this.c = new era[2];
+        for (int i = 0; i < 2; i++) {
+            this.c[i] = new era(activity);
+            this.c[i].setGravity(19);
+            this.c[i].setTextColor(-1);
+            this.c[i].setTextSize(20);
+            this.c[i].setTypeface(gl.o());
+            this.c[i].setDrawablePadding(gl.M(4.0f));
+            this.c[i].setScrollNonFitText(true);
+            this.b.addView(this.c[i], vxe.e(-1, -2, 19));
+        }
+        hn hnVar = new hn(activity, true, false, false);
+        this.d = hnVar;
+        hnVar.b(0.4f, 320L, q53.h);
+        hnVar.setTextSize(gl.M(14.0f));
+        hnVar.setGravity(19);
+        hnVar.setTextColor(-1);
+        hnVar.setEllipsizeByGradient(true);
+        hnVar.setImportantForAccessibility(1);
+        hnVar.setAccessibilityLiveRegion(1);
+        this.a.addView(hnVar, vxe.d(-1, 20.0f, 51, 16.0f, 0.0f, 0.0f, 0.0f));
+    }
 
-    void C();
+    public final void a(CharSequence charSequence, boolean z) {
+        boolean z2;
+        int i;
+        int i2;
+        float f;
+        float f2;
+        float f3;
+        float f4;
+        boolean isEmpty = TextUtils.isEmpty(charSequence);
+        boolean z3 = !isEmpty;
+        boolean z4 = this.h;
+        hn hnVar = this.d;
+        if (z3 != z4) {
+            this.h = z3;
+            AnimatorSet animatorSet = this.f;
+            if (animatorSet != null) {
+                animatorSet.cancel();
+            }
+            Point point = gl.q;
+            if (point.x > point.y) {
+                z2 = true;
+            } else {
+                z2 = false;
+            }
+            if (!isEmpty) {
+                i = 30;
+            } else {
+                i = 33;
+            }
+            if (z2) {
+                i2 = 6;
+            } else {
+                i2 = 0;
+            }
+            int M = gl.M(i - i2);
+            float f5 = 0.87f;
+            float f6 = 0.0f;
+            b6 b6Var = this.b;
+            if (z) {
+                ArrayList arrayList = new ArrayList();
+                if (!isEmpty) {
+                    f3 = 1.0f;
+                } else {
+                    f3 = 0.0f;
+                }
+                arrayList.add(ObjectAnimator.ofFloat(hnVar, View.ALPHA, f3));
+                float[] fArr = {M};
+                Property property = View.TRANSLATION_Y;
+                arrayList.add(ObjectAnimator.ofFloat(hnVar, property, fArr));
+                if (!isEmpty) {
+                    f6 = gl.M(-12.0f);
+                }
+                arrayList.add(ObjectAnimator.ofFloat(b6Var, property, f6));
+                if (!isEmpty) {
+                    f4 = 0.87f;
+                } else {
+                    f4 = 1.0f;
+                }
+                arrayList.add(ObjectAnimator.ofFloat(b6Var, View.SCALE_X, f4));
+                if (isEmpty) {
+                    f5 = 1.0f;
+                }
+                arrayList.add(ObjectAnimator.ofFloat(b6Var, View.SCALE_Y, f5));
+                AnimatorSet animatorSet2 = new AnimatorSet();
+                this.f = animatorSet2;
+                animatorSet2.playTogether(arrayList);
+                this.f.setInterpolator(q53.h);
+                this.f.start();
+            } else {
+                if (!isEmpty) {
+                    f = 1.0f;
+                } else {
+                    f = 0.0f;
+                }
+                hnVar.setAlpha(f);
+                hnVar.setTranslationY(M);
+                if (!isEmpty) {
+                    f6 = gl.M(-12.0f);
+                }
+                b6Var.setTranslationY(f6);
+                if (!isEmpty) {
+                    f2 = 0.87f;
+                } else {
+                    f2 = 1.0f;
+                }
+                b6Var.setScaleX(f2);
+                if (isEmpty) {
+                    f5 = 1.0f;
+                }
+                b6Var.setScaleY(f5);
+            }
+        }
+        hnVar.c(charSequence, z, true);
+        if (TextUtils.isEmpty(charSequence)) {
+            charSequence = null;
+        }
+        hnVar.setContentDescription(charSequence);
+    }
 
-    int D(int i, sjc sjcVar);
+    public final void b(boolean z) {
+        int i;
+        int i2;
+        era[] eraVarArr = this.c;
+        int i3 = 0;
+        TextPaint paint = eraVarArr[0].getPaint();
+        float O = gl.O(0.66f);
+        if (z) {
+            i = 1912602624;
+        } else {
+            i = 0;
+        }
+        paint.setShadowLayer(O, 0.0f, 1.0f, i);
+        TextPaint paint2 = eraVarArr[1].getPaint();
+        float O2 = gl.O(0.66f);
+        if (z) {
+            i2 = 1912602624;
+        } else {
+            i2 = 0;
+        }
+        paint2.setShadowLayer(O2, 0.0f, 1.0f, i2);
+        gn drawable = this.d.getDrawable();
+        float O3 = gl.O(0.66f);
+        if (z) {
+            i3 = 1912602624;
+        }
+        drawable.s(O3, 1.0f, i3);
+    }
 
-    void E(boolean z);
+    public final void c(CharSequence charSequence) {
+        boolean equals;
+        era[] eraVarArr = this.c;
+        eraVarArr[1].setAlpha(0.0f);
+        eraVarArr[1].setVisibility(8);
+        CharSequence text = eraVarArr[0].getText();
+        if (text == null) {
+            equals = false;
+        } else {
+            equals = TextUtils.equals(text.toString(), charSequence.toString());
+        }
+        if (!equals) {
+            era eraVar = eraVarArr[0];
+            eraVar.S = 0.0f;
+            eraVar.b();
+        }
+        eraVarArr[0].k(charSequence);
+        eraVarArr[0].setAlpha(1.0f);
+        eraVarArr[0].setTranslationX(0.0f);
+        eraVarArr[0].setTranslationY(0.0f);
+    }
 
-    void F();
+    public final void d(CharSequence charSequence, boolean z, boolean z2) {
+        boolean equals;
+        int i;
+        Property property;
+        era[] eraVarArr = this.c;
+        CharSequence text = eraVarArr[0].getText();
+        if (text == null) {
+            equals = false;
+        } else {
+            equals = TextUtils.equals(text.toString(), charSequence.toString());
+        }
+        if (equals) {
+            return;
+        }
+        AnimatorSet animatorSet = this.e;
+        if (animatorSet != null) {
+            animatorSet.cancel();
+            this.e = null;
+        }
+        era eraVar = eraVarArr[1];
+        era eraVar2 = eraVarArr[0];
+        eraVar.getClass();
+        eraVar.S = eraVar2.S;
+        eraVar.b();
+        eraVarArr[1].k(eraVarArr[0].getText());
+        eraVarArr[1].setRightPadding((int) this.r);
+        era eraVar3 = eraVarArr[0];
+        eraVar3.S = 0.0f;
+        eraVar3.b();
+        eraVarArr[0].k(charSequence);
+        int M = gl.M(8.0f);
+        if (z2) {
+            i = 1;
+        } else {
+            i = -1;
+        }
+        float f = M * i;
+        eraVarArr[1].setTranslationX(0.0f);
+        eraVarArr[1].setTranslationY(0.0f);
+        if (z) {
+            eraVarArr[0].setTranslationX(0.0f);
+            eraVarArr[0].setTranslationY(-f);
+        } else {
+            eraVarArr[0].setTranslationX(-f);
+            eraVarArr[0].setTranslationY(0.0f);
+        }
+        eraVarArr[0].setAlpha(0.0f);
+        eraVarArr[1].setAlpha(1.0f);
+        eraVarArr[0].setVisibility(0);
+        eraVarArr[1].setVisibility(0);
+        ArrayList arrayList = new ArrayList();
+        Property property2 = View.ALPHA;
+        arrayList.add(ObjectAnimator.ofFloat(eraVarArr[1], property2, 0.0f));
+        arrayList.add(ObjectAnimator.ofFloat(eraVarArr[0], property2, 1.0f));
+        era eraVar4 = eraVarArr[1];
+        Property property3 = View.TRANSLATION_X;
+        Property property4 = View.TRANSLATION_Y;
+        if (z) {
+            property = property4;
+        } else {
+            property = property3;
+        }
+        arrayList.add(ObjectAnimator.ofFloat(eraVar4, property, f));
+        era eraVar5 = eraVarArr[0];
+        if (z) {
+            property3 = property4;
+        }
+        arrayList.add(ObjectAnimator.ofFloat(eraVar5, property3, 0.0f));
+        AnimatorSet animatorSet2 = new AnimatorSet();
+        this.e = animatorSet2;
+        animatorSet2.playTogether(arrayList);
+        this.e.addListener(new ua8(this, (byte) 13));
+        this.e.setDuration(320L);
+        this.e.setInterpolator(q53.h);
+        this.e.start();
+    }
 
-    int G();
+    @Override
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        if (i == or7.l4) {
+            era[] eraVarArr = this.c;
+            eraVarArr[0].invalidate();
+            eraVarArr[1].invalidate();
+            this.d.invalidate();
+        }
+    }
 
-    boolean H();
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        or7.e().b(this, or7.l4);
+    }
 
-    void I();
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        or7.e().n(this, or7.l4);
+    }
 
-    boolean J();
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        this.a.layout(0, gl.m, i3 - i, i4 - i2);
+    }
 
-    boolean K();
-
-    void L(int i, sjc sjcVar, boolean z, int i2, int i3, boolean z2);
-
-    rh8 M(a87 a87Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2);
-
-    boolean N();
-
-    boolean O();
-
-    boolean P();
-
-    boolean Q();
-
-    int R(Object obj);
-
-    int S(int i);
-
-    boolean T();
-
-    boolean U();
-
-    a87 V();
-
-    void W();
-
-    void X(int i);
-
-    void Y(ov1 ov1Var);
-
-    void Z(int i);
-
-    long a();
-
-    boolean a0();
-
-    boolean b();
-
-    void b0(int i);
-
-    void c(sjc sjcVar);
-
-    String c0();
-
-    ArrayList d();
-
-    CharSequence d0(int i);
-
-    void e();
-
-    void f(CharSequence charSequence);
-
-    void g(String str, String str2, boolean z);
-
-    boolean h();
-
-    boolean i();
-
-    void j();
-
-    mq5 k(int i);
-
-    boolean l();
-
-    void m();
-
-    void n();
-
-    boolean o();
-
-    boolean p();
-
-    boolean q();
-
-    void r();
-
-    boolean s();
-
-    boolean t();
-
-    HashMap u();
-
-    boolean v();
-
-    boolean w(int i);
-
-    int x();
-
-    boolean y();
-
-    boolean z();
+    @Override
+    public final void onMeasure(int i, int i2) {
+        int size = View.MeasureSpec.getSize(i);
+        int size2 = View.MeasureSpec.getSize(i2);
+        int i3 = gl.m;
+        int i4 = this.s;
+        int i5 = gl.q.y;
+        if (i4 != i5) {
+            this.s = i5;
+            this.h = !this.h;
+            a(this.d.getText(), false);
+        }
+        this.a.measure(View.MeasureSpec.makeMeasureSpec(size, 1073741824), View.MeasureSpec.makeMeasureSpec(size2 - i3, 1073741824));
+        setMeasuredDimension(size, size2);
+    }
 }

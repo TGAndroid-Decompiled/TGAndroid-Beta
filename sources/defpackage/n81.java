@@ -12,7 +12,7 @@ public final class n81 extends AnimatorListenerAdapter {
     public final byte a;
     public final Object b;
 
-    public n81(m42 m42Var, jc9 jc9Var) {
+    public n81(m42 m42Var, kc9 kc9Var) {
         this.a = (byte) 28;
         this.b = m42Var;
     }
@@ -192,9 +192,9 @@ public final class n81 extends AnimatorListenerAdapter {
                 ((u92) obj).w.setVisibility(4);
                 return;
             case 23:
-                u77 u77Var = (u77) obj;
-                u77Var.j = false;
-                u77Var.i = false;
+                t77 t77Var = (t77) obj;
+                t77Var.j = false;
+                t77Var.i = false;
                 return;
             case 24:
                 de2 de2Var = (de2) obj;
@@ -224,9 +224,9 @@ public final class n81 extends AnimatorListenerAdapter {
                 return;
             case 26:
                 rf2 rf2Var = (rf2) obj;
-                wvb wvbVar = rf2Var.G1;
-                if (wvbVar != null) {
-                    if (wvbVar.getParent() != null) {
+                yvb yvbVar = rf2Var.G1;
+                if (yvbVar != null) {
+                    if (yvbVar.getParent() != null) {
                         ((ViewGroup) rf2Var.G1.getParent()).removeView(rf2Var.G1);
                     }
                     rf2Var.G1 = null;
@@ -235,20 +235,20 @@ public final class n81 extends AnimatorListenerAdapter {
                 super.onAnimationEnd(animator);
                 return;
             case 27:
-                wvb wvbVar2 = (wvb) obj;
-                wvbVar2.c = null;
-                wvbVar2.a.setShader(null);
-                wvbVar2.n = null;
-                wvbVar2.r = null;
-                wvbVar2.setImageDrawable(null);
-                gl.C2(wvbVar2);
+                yvb yvbVar2 = (yvb) obj;
+                yvbVar2.c = null;
+                yvbVar2.a.setShader(null);
+                yvbVar2.n = null;
+                yvbVar2.r = null;
+                yvbVar2.setImageDrawable(null);
+                gl.C2(yvbVar2);
                 return;
             case 28:
                 m42 m42Var = (m42) obj;
-                sm4 sm4Var = m42Var.b;
-                sm4Var.setAlpha(1.0f);
-                jc9.w0(sm4Var);
-                ((eh2) m42Var.d).c.removeView(sm4Var);
+                rm4 rm4Var = m42Var.b;
+                rm4Var.setAlpha(1.0f);
+                kc9.w0(rm4Var);
+                ((eh2) m42Var.d).c.removeView(rm4Var);
                 return;
             case 29:
                 CheckBox checkBox = (CheckBox) obj;

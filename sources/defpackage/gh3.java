@@ -33,22 +33,22 @@ public final class gh3 extends e {
     public int w;
     public boolean x;
 
-    public static a d0(gh3 gh3Var) {
+    public static a e0(gh3 gh3Var) {
         return gh3Var.actionBar;
     }
 
-    public static a e0(gh3 gh3Var) {
+    public static a f0(gh3 gh3Var) {
         return gh3Var.actionBar;
     }
 
     @Override
     public final void addThemeColorKeys(HashSet hashSet) {
         super.addThemeColorKeys(hashSet);
-        hashSet.add(Integer.valueOf(ctb.t8));
-        hashSet.add(Integer.valueOf(ctb.A8));
-        hashSet.add(Integer.valueOf(ctb.v8));
-        hashSet.add(Integer.valueOf(ctb.s8));
-        hashSet.add(Integer.valueOf(ctb.d6));
+        hashSet.add(Integer.valueOf(etb.t8));
+        hashSet.add(Integer.valueOf(etb.A8));
+        hashSet.add(Integer.valueOf(etb.v8));
+        hashSet.add(Integer.valueOf(etb.s8));
+        hashSet.add(Integer.valueOf(etb.d6));
         yk3 yk3Var = this.a;
         if (yk3Var != null) {
             yk3Var.addThemeColorKeys(hashSet);
@@ -62,16 +62,16 @@ public final class gh3 extends e {
     @Override
     public final View createView(Context context) {
         float f;
-        tb9 tb9Var;
-        b1a b1aVar;
+        ub9 ub9Var;
+        c1a c1aVar;
         ContactsActivity contactsActivity = this.b;
         yk3 yk3Var = this.a;
         fh3[] fh3VarArr = this.f;
         this.actionBar.setBackButtonImage(2131231246);
-        this.actionBar.setTitle(ve6.M0(2131753672, null));
-        xn5 xn5Var = this.parentLayout;
+        this.actionBar.setTitle(ue6.M0(2131753672, null));
+        wn5 wn5Var = this.parentLayout;
         boolean z = false;
-        if (xn5Var != null && ((ActionBarLayout) xn5Var).T0) {
+        if (wn5Var != null && ((ActionBarLayout) wn5Var).T0) {
             this.actionBar.setOccupyStatusBar(false);
         }
         float f2 = 44.0f;
@@ -81,16 +81,16 @@ public final class gh3 extends e {
         this.actionBar.setClipContent(true);
         this.actionBar.setActionBarMenuOnItemClick(new ro2(this, (byte) 11));
         this.hasOwnBackground = true;
-        r7 a = this.actionBar.x().a(0, 2131232505);
+        r7 a = this.actionBar.x().a(0, 2131232506);
         a.N();
         a.I = new b20(this, (byte) 9);
         this.c = a;
-        a.setSearchFieldHint(ve6.M0(2131745556, null));
+        a.setSearchFieldHint(ue6.M0(2131745554, null));
         ScrollSlidingTextTabStrip scrollSlidingTextTabStrip = new ScrollSlidingTextTabStrip(context, null);
         this.e = scrollSlidingTextTabStrip;
         scrollSlidingTextTabStrip.setUseSameWidth(true);
-        this.actionBar.addView(this.e, uxe.e(-1, 44, 83));
-        this.e.setDelegate(new m25(this));
+        this.actionBar.addView(this.e, vxe.e(-1, 44, 83));
+        this.e.setDelegate(new l25(this));
         this.w = ViewConfiguration.get(context).getScaledMaximumFlingVelocity();
         eh3 eh3Var = new eh3(this, context);
         this.fragmentView = eh3Var;
@@ -101,20 +101,20 @@ public final class gh3 extends e {
         while (i < fh3VarArr.length) {
             fh3 fh3Var = new fh3(this, context);
             fh3VarArr[i] = fh3Var;
-            eh3Var.addView(fh3Var, uxe.c(-1.0f, -1));
+            eh3Var.addView(fh3Var, vxe.c(-1.0f, -1));
             if (i == 0) {
                 fh3 fh3Var2 = fh3VarArr[i];
                 fh3Var2.a = yk3Var;
                 f = f2;
                 fh3Var2.d = yk3Var.f0[0].a;
-                yk3Var.h3();
+                yk3Var.i3();
                 fk3 fk3Var = yk3Var.D0;
                 if (fk3Var != null) {
-                    b1aVar = fk3Var.b0;
+                    c1aVar = fk3Var.b0;
                 } else {
-                    b1aVar = null;
+                    c1aVar = null;
                 }
-                fh3Var2.e = b1aVar;
+                fh3Var2.e = c1aVar;
             } else {
                 f = f2;
                 if (i == 1) {
@@ -130,31 +130,31 @@ public final class gh3 extends e {
             fh3 fh3Var5 = fh3VarArr[i];
             fh3Var5.c = fh3Var5.a.getActionBar();
             fh3 fh3Var6 = fh3VarArr[i];
-            fh3Var6.addView(fh3Var6.b, uxe.c(-1.0f, -1));
+            fh3Var6.addView(fh3Var6.b, vxe.c(-1.0f, -1));
             gl.C2(fh3VarArr[i].c);
             fh3 fh3Var7 = fh3VarArr[i];
-            fh3Var7.addView(fh3Var7.c, uxe.c(-2.0f, -1));
+            fh3Var7.addView(fh3Var7.c, vxe.c(-2.0f, -1));
             fh3VarArr[i].c.setVisibility(8);
             for (int i2 = 0; i2 < 2; i2++) {
                 if (i2 == 0) {
-                    tb9Var = fh3VarArr[i].d;
+                    ub9Var = fh3VarArr[i].d;
                 } else {
-                    tb9Var = fh3VarArr[i].e;
+                    ub9Var = fh3VarArr[i].e;
                 }
-                if (tb9Var != null) {
-                    tb9Var.setClipToPadding(false);
-                    tb9Var.setOnScrollListener(new pj1(this, tb9Var.getOnScrollListener(), (byte) 3));
+                if (ub9Var != null) {
+                    ub9Var.setClipToPadding(false);
+                    ub9Var.setOnScrollListener(new pj1(this, ub9Var.getOnScrollListener(), (byte) 3));
                 }
             }
             i++;
             f2 = f;
         }
         float f3 = f2;
-        eh3Var.addView(this.actionBar, uxe.c(-2.0f, -1));
+        eh3Var.addView(this.actionBar, vxe.c(-2.0f, -1));
         ScrollSlidingTextTabStrip scrollSlidingTextTabStrip2 = this.e;
         if (scrollSlidingTextTabStrip2 != null) {
-            scrollSlidingTextTabStrip2.a(0, ve6.M0(2131753675, null), null);
-            this.e.a(1, ve6.M0(2131753674, null), null);
+            scrollSlidingTextTabStrip2.a(0, ue6.M0(2131753675, null), null);
+            this.e.a(1, ue6.M0(2131753674, null), null);
             this.e.setVisibility(0);
             this.actionBar.setExtraHeight(gl.M(f3));
             int currentTabId = this.e.getCurrentTabId();
@@ -163,7 +163,7 @@ public final class gh3 extends e {
             }
             this.e.c();
         }
-        q0(false);
+        r0(false);
         if (this.e.getCurrentTabId() == this.e.getFirstTabId()) {
             z = true;
         }
@@ -174,10 +174,10 @@ public final class gh3 extends e {
     @Override
     public final ArrayList getThemeDescriptions() {
         ArrayList arrayList = new ArrayList();
-        arrayList.add(new cub(this.e.getTabsContainer(), 262148, new Class[]{TextView.class}, (Paint) null, (Drawable[]) null, (bub) null, ctb.I8));
-        arrayList.add(new cub(this.e.getTabsContainer(), 262148, new Class[]{TextView.class}, (Paint) null, (Drawable[]) null, (bub) null, ctb.J8));
-        arrayList.add(new cub(this.e.getTabsContainer(), 65568, new Class[]{TextView.class}, (Paint) null, (Drawable[]) null, (bub) null, ctb.K8));
-        arrayList.add(new cub((View) null, 0, (Class[]) null, (Paint) null, new Drawable[]{this.e.getSelectorDrawable()}, (bub) null, ctb.L8));
+        arrayList.add(new eub(this.e.getTabsContainer(), 262148, new Class[]{TextView.class}, (Paint) null, (Drawable[]) null, (dub) null, etb.I8));
+        arrayList.add(new eub(this.e.getTabsContainer(), 262148, new Class[]{TextView.class}, (Paint) null, (Drawable[]) null, (dub) null, etb.J8));
+        arrayList.add(new eub(this.e.getTabsContainer(), 65568, new Class[]{TextView.class}, (Paint) null, (Drawable[]) null, (dub) null, etb.K8));
+        arrayList.add(new eub((View) null, 0, (Class[]) null, (Paint) null, new Drawable[]{this.e.getSelectorDrawable()}, (dub) null, etb.L8));
         arrayList.addAll(this.a.getThemeDescriptions());
         arrayList.addAll(this.b.getThemeDescriptions());
         return arrayList;
@@ -188,28 +188,14 @@ public final class gh3 extends e {
         return this.x;
     }
 
-    public final void n0(TLRPC.User user) {
+    public final void o0(TLRPC.User user) {
         if (fg7.K2(user)) {
-            ij.t0(ve6.M0(2131751062, null), this);
+            ij.t0(ue6.M0(2131751062, null), this);
         } else {
             fg7.s1(this.currentAccount).u(user.id);
-            ij.t0(ve6.M0(2131743408, null), this);
+            ij.t0(ue6.M0(2131743406, null), this);
         }
         finishFragment();
-    }
-
-    public final void o0(float f) {
-        fh3[] fh3VarArr = this.f;
-        this.actionBar.setTranslationY(f);
-        for (int i = 0; i < fh3VarArr.length; i++) {
-            int i2 = (int) f;
-            fh3VarArr[i].d.setPinnedSectionOffsetY(i2);
-            b1a b1aVar = fh3VarArr[i].e;
-            if (b1aVar != null) {
-                b1aVar.setPinnedSectionOffsetY(i2);
-            }
-        }
-        this.fragmentView.invalidate();
     }
 
     @Override
@@ -260,7 +246,7 @@ public final class gh3 extends e {
                 yk3Var.onThemeColorsChanged();
             }
         } catch (Exception e) {
-            ae4.g(e, true);
+            zd4.g(e, true);
         }
         try {
             ContactsActivity contactsActivity = this.b;
@@ -268,48 +254,62 @@ public final class gh3 extends e {
                 contactsActivity.onThemeColorsChanged();
             }
         } catch (Exception e2) {
-            ae4.g(e2, true);
+            zd4.g(e2, true);
         }
     }
 
-    public final void p0(TLRPC.User user) {
+    public final void p0(float f) {
+        fh3[] fh3VarArr = this.f;
+        this.actionBar.setTranslationY(f);
+        for (int i = 0; i < fh3VarArr.length; i++) {
+            int i2 = (int) f;
+            fh3VarArr[i].d.setPinnedSectionOffsetY(i2);
+            c1a c1aVar = fh3VarArr[i].e;
+            if (c1aVar != null) {
+                c1aVar.setPinnedSectionOffsetY(i2);
+            }
+        }
+        this.fragmentView.invalidate();
+    }
+
+    public final void q0(TLRPC.User user) {
         if (user != null) {
             AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getParentActivity());
-            String M0 = ve6.M0(2131753677, null);
+            String M0 = ue6.M0(2131753677, null);
             hd hdVar = alertDialog$Builder.a;
             hdVar.S = M0;
-            hdVar.U = gl.T2(ve6.a0("AreYouSureBlockContact2", null, 2131754104, pw2.m(0, user.first_name, user.last_name)));
-            alertDialog$Builder.j(ve6.M0(2131753678, null), new r82(this, user, (byte) 23));
-            alertDialog$Builder.g(ve6.M0(2131752562, null), null);
+            hdVar.U = gl.T2(ue6.a0("AreYouSureBlockContact2", null, 2131754104, pw2.m(0, user.first_name, user.last_name)));
+            alertDialog$Builder.j(ue6.M0(2131753678, null), new r82(this, user, (byte) 23));
+            alertDialog$Builder.g(ue6.M0(2131752562, null), null);
             showDialog(hdVar);
             TextView textView = (TextView) hdVar.c(-1);
             if (textView != null) {
-                aub.X(textView, ctb.q7, null);
+                cub.X(textView, etb.q7, null);
             }
         }
     }
 
-    public final void q0(boolean z) {
-        tb9 tb9Var;
+    public final void r0(boolean z) {
+        ub9 ub9Var;
         fh3[] fh3VarArr = this.f;
         for (int i = 0; i < fh3VarArr.length; i++) {
             fh3VarArr[i].d.G0();
-            b1a b1aVar = fh3VarArr[i].e;
-            if (b1aVar != null) {
-                b1aVar.G0();
+            c1a c1aVar = fh3VarArr[i].e;
+            if (c1aVar != null) {
+                c1aVar.G0();
             }
         }
         for (int i2 = 0; i2 < 2; i2++) {
             if (i2 == 0) {
-                tb9Var = fh3VarArr[z ? 1 : 0].d;
+                ub9Var = fh3VarArr[z ? 1 : 0].d;
             } else {
-                tb9Var = fh3VarArr[z ? 1 : 0].e;
+                ub9Var = fh3VarArr[z ? 1 : 0].e;
             }
-            if (tb9Var != null) {
-                tb9Var.getAdapter();
-                tb9Var.setPinnedHeaderShadowDrawable(null);
+            if (ub9Var != null) {
+                ub9Var.getAdapter();
+                ub9Var.setPinnedHeaderShadowDrawable(null);
                 if (this.actionBar.getTranslationY() != 0.0f) {
-                    ((b86) tb9Var.getLayoutManager()).g1(0, (int) this.actionBar.getTranslationY());
+                    ((a86) ub9Var.getLayoutManager()).g1(0, (int) this.actionBar.getTranslationY());
                 }
             }
         }

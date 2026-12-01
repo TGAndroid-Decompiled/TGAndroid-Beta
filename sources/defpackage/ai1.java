@@ -38,23 +38,23 @@ public final class ai1 extends View {
     public final void a(vf7 vf7Var) {
         boolean o;
         boolean z;
-        ysb ysbVar = this.x.a;
-        if (ysbVar != null) {
-            o = ysbVar.b();
+        atb atbVar = this.x.a;
+        if (atbVar != null) {
+            o = atbVar.b();
         } else {
-            o = ctb.I.o();
+            o = etb.I.o();
         }
         boolean z2 = false;
         Paint paint = this.c;
         Paint paint2 = this.b;
         if (o && vf7Var.g() != vf7Var.f() && vf7Var.i() == vf7Var.f()) {
-            paint2.setColor(vf7Var.e(1, ysbVar));
-            paint.setColor(vf7Var.e(0, ysbVar));
+            paint2.setColor(vf7Var.e(1, atbVar));
+            paint.setColor(vf7Var.e(0, atbVar));
         } else {
-            paint2.setColor(vf7Var.e(0, ysbVar));
-            paint.setColor(vf7Var.e(1, ysbVar));
+            paint2.setColor(vf7Var.e(0, atbVar));
+            paint.setColor(vf7Var.e(1, atbVar));
         }
-        this.d.setColor(vf7Var.e(2, ysbVar));
+        this.d.setColor(vf7Var.e(2, atbVar));
         if (vf7Var.g() != vf7Var.f()) {
             z = true;
         } else {

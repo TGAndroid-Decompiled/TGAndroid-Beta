@@ -26,17 +26,17 @@ public final class qw0 implements RequestDelegate {
                 return;
             case 1:
                 String str = LaunchActivity.C1;
-                gl.d3(new e46(tLObject, i, (byte) 1));
+                gl.d3(new d46(tLObject, i, (byte) 1));
                 return;
             case 2:
                 String str2 = LaunchActivity.C1;
-                gl.d3(new e46(tLObject, i, (byte) 0));
+                gl.d3(new d46(tLObject, i, (byte) 0));
                 return;
             case 3:
                 OpusDred.lambda$download$8(i, tLObject, tL_error);
                 return;
             case 4:
-                gl.d3(new e46(i, tLObject));
+                gl.d3(new d46(i, tLObject));
                 return;
             case 5:
                 VoIPGroupNotification.lambda$decline$3(i, tLObject, tL_error);

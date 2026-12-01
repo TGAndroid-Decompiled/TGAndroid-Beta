@@ -1,33 +1,23 @@
 package defpackage;
-public final class ns5 extends pr5 {
-    public final yr5 c;
 
-    public ns5(yr5 yr5Var) {
-        this.c = yr5Var;
-    }
+import android.graphics.Paint;
+import android.graphics.RectF;
+public final class ns5 {
+    public long a;
+    public float b;
+    public float c;
+    public boolean d;
+    public float e;
+    public final RectF f = new RectF();
+    public int g;
+    public final Paint h;
+    public final int i;
 
-    @Override
-    public final Object get(int i) {
-        yr5 yr5Var = this.c;
-        switch (yr5Var.d) {
-            case 0:
-                dv7 dv7Var = ((ie9) yr5Var.e).e;
-                x1f.j(i, dv7Var.c);
-                return new cv7(dv7Var, i);
-            default:
-                dv7 dv7Var2 = ((ie9) yr5Var.e).e;
-                x1f.j(i, dv7Var2.c);
-                return dv7Var2.a[i];
-        }
-    }
-
-    @Override
-    public final boolean m() {
-        return this.c.m();
-    }
-
-    @Override
-    public final int size() {
-        return this.c.size();
+    public ns5(int i) {
+        this.i = i;
+        Paint paint = new Paint(1);
+        this.h = paint;
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeCap(Paint.Cap.ROUND);
     }
 }

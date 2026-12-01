@@ -37,8 +37,8 @@ public abstract class t4 {
         return paint;
     }
 
-    public static void b(Canvas canvas, g7c g7cVar, int i, Paint paint) {
-        canvas.drawVertices(Canvas.VertexMode.TRIANGLES, i << 3, (float[]) g7cVar.c, 0, (float[]) g7cVar.d, 0, (int[]) g7cVar.f, 0, (short[]) g7cVar.e, 0, i * 6, paint);
+    public static void b(Canvas canvas, i7c i7cVar, int i, Paint paint) {
+        canvas.drawVertices(Canvas.VertexMode.TRIANGLES, i << 3, (float[]) i7cVar.c, 0, (float[]) i7cVar.d, 0, (int[]) i7cVar.f, 0, (short[]) i7cVar.e, 0, i * 6, paint);
     }
 
     public static ArrayList c(Context context) {
@@ -54,7 +54,7 @@ public abstract class t4 {
             activityManager = null;
         }
         if (activityManager == null || (list = activityManager.getRunningAppProcesses()) == null) {
-            list = g44.a;
+            list = f44.a;
         }
         ArrayList arrayList = new ArrayList();
         for (Object obj : list) {
@@ -81,35 +81,35 @@ public abstract class t4 {
             ActivityManager.RunningAppProcessInfo runningAppProcessInfo = (ActivityManager.RunningAppProcessInfo) obj3;
             String str2 = runningAppProcessInfo.processName;
             str2.getClass();
-            arrayList3.add(new et8(runningAppProcessInfo.pid, runningAppProcessInfo.importance, str2, vu5.a(runningAppProcessInfo.processName, str)));
+            arrayList3.add(new ft8(runningAppProcessInfo.pid, runningAppProcessInfo.importance, str2, uu5.a(runningAppProcessInfo.processName, str)));
         }
         return arrayList3;
     }
 
-    public static d00 d(AudioManager audioManager, a00 a00Var, pr5 pr5Var, List list) {
+    public static d00 d(AudioManager audioManager, a00 a00Var, or5 or5Var, List list) {
         List directProfilesForAttributes = audioManager.getDirectProfilesForAttributes(a00Var.b());
         HashMap hashMap = new HashMap();
-        hashMap.put(2, new HashSet(vve.a(12)));
+        hashMap.put(2, new HashSet(wve.a(12)));
         for (int i = 0; i < directProfilesForAttributes.size(); i++) {
             AudioProfile audioProfile = (AudioProfile) directProfilesForAttributes.get(i);
             if (audioProfile.getEncapsulationType() != 1) {
                 int format = audioProfile.getFormat();
-                if (jhc.N(format) || d00.h.containsKey(Integer.valueOf(format))) {
+                if (mhc.N(format) || d00.h.containsKey(Integer.valueOf(format))) {
                     if (hashMap.containsKey(Integer.valueOf(format))) {
                         Set set = (Set) hashMap.get(Integer.valueOf(format));
                         set.getClass();
-                        set.addAll(vve.a(audioProfile.getChannelMasks()));
+                        set.addAll(wve.a(audioProfile.getChannelMasks()));
                     } else {
-                        hashMap.put(Integer.valueOf(format), new HashSet(vve.a(audioProfile.getChannelMasks())));
+                        hashMap.put(Integer.valueOf(format), new HashSet(wve.a(audioProfile.getChannelMasks())));
                     }
                 }
             }
         }
-        mr5 p = pr5.p();
+        lr5 p = or5.p();
         for (Map.Entry entry : hashMap.entrySet()) {
             p.c(new c00(((Integer) entry.getKey()).intValue(), (Set) entry.getValue()));
         }
-        return new d00(p.f(), pr5Var, list);
+        return new d00(p.f(), or5Var, list);
     }
 
     public static AudioDeviceInfo e(AudioManager audioManager, a00 a00Var) {
@@ -121,7 +121,7 @@ public abstract class t4 {
         return (AudioDeviceInfo) audioDevicesForAttributes.get(0);
     }
 
-    public static et8 f(Context context) {
+    public static ft8 f(Context context) {
         Object obj;
         String j;
         context.getClass();
@@ -133,7 +133,7 @@ public abstract class t4 {
             if (i < size) {
                 obj = c.get(i);
                 i++;
-                if (((et8) obj).b == myPid) {
+                if (((ft8) obj).b == myPid) {
                     break;
                 }
             } else {
@@ -141,8 +141,8 @@ public abstract class t4 {
                 break;
             }
         }
-        et8 et8Var = (et8) obj;
-        if (et8Var == null) {
+        ft8 ft8Var = (ft8) obj;
+        if (ft8Var == null) {
             int i2 = Build.VERSION.SDK_INT;
             if (i2 > 33) {
                 j = Process.myProcessName();
@@ -150,9 +150,9 @@ public abstract class t4 {
             } else if ((i2 < 28 || (j = Application.getProcessName()) == null) && (j = fo.j()) == null) {
                 j = "";
             }
-            return new et8(myPid, 0, j, false);
+            return new ft8(myPid, 0, j, false);
         }
-        return et8Var;
+        return ft8Var;
     }
 
     public static Object g(Bundle bundle) {
@@ -167,12 +167,12 @@ public abstract class t4 {
         return accessibilityNodeInfo.isTextSelectable();
     }
 
-    public static to j(lpc lpcVar, cpc cpcVar) {
-        OnBackInvokedDispatcher findOnBackInvokedDispatcher = lpcVar.findOnBackInvokedDispatcher();
+    public static to j(opc opcVar, fpc fpcVar) {
+        OnBackInvokedDispatcher findOnBackInvokedDispatcher = opcVar.findOnBackInvokedDispatcher();
         if (findOnBackInvokedDispatcher == null) {
             return null;
         }
-        to toVar = new to(cpcVar, (byte) 6);
+        to toVar = new to(fpcVar, (byte) 6);
         findOnBackInvokedDispatcher.registerOnBackInvokedCallback(0, toVar);
         return toVar;
     }
@@ -181,8 +181,8 @@ public abstract class t4 {
         builder.setExcludedFromSurfaces(0);
     }
 
-    public static void l(lpc lpcVar, to toVar) {
-        OnBackInvokedDispatcher findOnBackInvokedDispatcher = lpcVar.findOnBackInvokedDispatcher();
+    public static void l(opc opcVar, to toVar) {
+        OnBackInvokedDispatcher findOnBackInvokedDispatcher = opcVar.findOnBackInvokedDispatcher();
         if (findOnBackInvokedDispatcher != null) {
             findOnBackInvokedDispatcher.unregisterOnBackInvokedCallback(toVar);
         }

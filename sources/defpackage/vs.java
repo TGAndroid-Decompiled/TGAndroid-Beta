@@ -3,7 +3,7 @@ package defpackage;
 import android.view.KeyEvent;
 import android.view.View;
 import org.telegram.ui.o;
-public final class vs implements pi8, jb9, k8 {
+public final class vs implements qi8, kb9, k8 {
     public final o a;
 
     public vs(o oVar) {
@@ -28,7 +28,7 @@ public final class vs implements pi8, jb9, k8 {
     }
 
     @Override
-    public final void n(KeyEvent keyEvent) {
+    public final void m(KeyEvent keyEvent) {
         o oVar;
         m8 m8Var;
         if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0 && (m8Var = (oVar = this.a).I) != null && m8Var.isShowing()) {

@@ -7,12 +7,12 @@ import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stars;
-public final class s92 extends h6a {
+public final class s92 extends i6a {
     public boolean f2;
     public final u92 g2;
 
-    public s92(u92 u92Var, u92 u92Var2, Activity activity, ysb ysbVar, int i) {
-        super(u92Var2, activity, false, null, 6, false, ysbVar, 16, i);
+    public s92(u92 u92Var, u92 u92Var2, Activity activity, atb atbVar, int i) {
+        super(u92Var2, activity, false, null, 6, false, atbVar, 16, i);
         this.g2 = u92Var;
         this.f2 = true;
         setDrawBackground(false);
@@ -28,28 +28,28 @@ public final class s92 extends h6a {
             arrayList.remove(l);
             gm gmVar = (gm) linkedHashMap.remove(l);
             gmVar.setRemoved(new sy1(this, gmVar, (byte) 23));
-            u92Var.b0(gmVar);
+            u92Var.c0(gmVar);
             u92Var.b.x(l, true);
-            u92Var.d0(false);
+            u92Var.e0(false);
         } else if (linkedHashMap.size() - (linkedHashMap.containsKey(-1L) ? 1 : 0) >= i) {
-            p31.b0(u92Var).t(ve6.G(i, "ReactionMaxCountError", new Object[0]), null).j();
+            p31.b0(u92Var).t(ue6.G(i, "ReactionMaxCountError", new Object[0]), null).j();
         } else {
             try {
                 int editTextSelectionEnd = u92Var.h.getEditTextSelectionEnd();
                 SpannableString spannableString = new SpannableString("b");
-                gm e = p99.e(document, l, u92Var.h.getFontMetricsInt());
+                gm e = r99.e(document, l, u92Var.h.getFontMetricsInt());
                 e.cacheType = vl.f();
                 e.setAdded();
-                arrayList.add(aze.b(editTextSelectionEnd, 0, arrayList.size()), l);
+                arrayList.add(bze.b(editTextSelectionEnd, 0, arrayList.size()), l);
                 linkedHashMap.put(l, e);
                 spannableString.setSpan(e, 0, spannableString.length(), 33);
                 u92Var.h.getText().insert(editTextSelectionEnd, spannableString);
                 u92Var.h.setSelection(editTextSelectionEnd + spannableString.length());
                 u92Var.b.x(l, true);
-                u92Var.d0(true);
-                u92Var.b0(e);
+                u92Var.e0(true);
+                u92Var.c0(e);
             } catch (Exception e2) {
-                ae4.g(e2, true);
+                zd4.g(e2, true);
             }
         }
     }

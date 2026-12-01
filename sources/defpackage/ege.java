@@ -1,45 +1,58 @@
 package defpackage;
 
-import android.accounts.Account;
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-public final class ege extends c4 {
-    public static final Parcelable.Creator<ege> CREATOR = new z8e((byte) 19);
-    public final o2f[] a;
-    public final String b;
-    public final boolean c;
-    public final Account d;
+import java.util.Iterator;
+import java.util.Map;
+public final class ege extends afe {
+    public final transient rhd s;
+    public final transient Object[] w;
+    public final transient int x;
 
-    public ege(o2f[] o2fVarArr, String str, boolean z, Account account) {
-        this.a = o2fVarArr;
-        this.b = str;
-        this.c = z;
-        this.d = account;
+    public ege(rhd rhdVar, Object[] objArr, int i) {
+        super((byte) 5);
+        this.s = rhdVar;
+        this.w = objArr;
+        this.x = i;
     }
 
-    public final boolean equals(Object obj) {
-        if (obj instanceof ege) {
-            ege egeVar = (ege) obj;
-            if (r0f.a(this.b, egeVar.b) && r0f.a(Boolean.valueOf(this.c), Boolean.valueOf(egeVar.c)) && r0f.a(this.d, egeVar.d) && Arrays.equals(this.a, egeVar.a)) {
+    public final eee A() {
+        return new yfe(this);
+    }
+
+    @Override
+    public final boolean contains(Object obj) {
+        if (obj instanceof Map.Entry) {
+            Map.Entry entry = (Map.Entry) obj;
+            Object key = entry.getKey();
+            Object value = entry.getValue();
+            if (value != null && value.equals(this.s.get(key))) {
                 return true;
             }
         }
         return false;
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.b, Boolean.valueOf(this.c), this.d, Integer.valueOf(Arrays.hashCode(this.a))});
+    @Override
+    public final Iterator iterator() {
+        eee eeeVar = this.n;
+        if (eeeVar == null) {
+            eeeVar = A();
+            this.n = eeeVar;
+        }
+        return eeeVar.listIterator(0);
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = x3f.r(parcel, 20293);
-        x3f.o(parcel, 1, this.a, i);
-        x3f.l(parcel, 2, this.b);
-        x3f.q(parcel, 3, 4);
-        parcel.writeInt(this.c ? 1 : 0);
-        x3f.k(parcel, 4, this.d, i);
-        x3f.s(parcel, r);
+    public final int p(Object[] objArr) {
+        eee eeeVar = this.n;
+        if (eeeVar == null) {
+            eeeVar = A();
+            this.n = eeeVar;
+        }
+        return eeeVar.p(objArr);
+    }
+
+    @Override
+    public final int size() {
+        return this.x;
     }
 }

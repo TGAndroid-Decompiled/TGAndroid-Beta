@@ -1,19 +1,45 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class iaf extends c4 {
-    public static final Parcelable.Creator<iaf> CREATOR = new kaf((byte) 4);
-    public final byte[] a;
-
-    public iaf(byte[] bArr) {
-        this.a = bArr;
+import android.os.IBinder;
+import android.os.IInterface;
+public final class iaf extends s25 {
+    @Override
+    public final IInterface b(IBinder iBinder) {
+        iBinder.getClass();
+        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.recaptchabase.internal.IRecaptchaBaseService");
+        if (queryLocalInterface instanceof z8e) {
+            return (z8e) queryLocalInterface;
+        }
+        return new z8e(iBinder);
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = x3f.r(parcel, 20293);
-        x3f.c(parcel, 1, this.a);
-        x3f.s(parcel, r);
+    public final ga4[] f() {
+        return hpd.c;
+    }
+
+    @Override
+    public final int i() {
+        return 17895000;
+    }
+
+    @Override
+    public final String l() {
+        return "com.google.android.gms.recaptchabase.internal.IRecaptchaBaseService";
+    }
+
+    @Override
+    public final String n() {
+        return "com.google.android.gms.recaptchabase.service.START";
+    }
+
+    @Override
+    public final boolean p() {
+        return true;
+    }
+
+    @Override
+    public final boolean x() {
+        return false;
     }
 }

@@ -1,4 +1,6 @@
 package defpackage;
-public final class yhc {
-    public static final yhc a = new Object();
+
+import org.telegram.tgnet.TLObject;
+public interface yhc {
+    void c(int i, TLObject tLObject);
 }

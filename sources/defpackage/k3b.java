@@ -1,43 +1,60 @@
 package defpackage;
 
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RadialGradient;
+import android.graphics.RectF;
 import android.widget.LinearLayout;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLRPC;
-public final class k3b extends kh8 {
-    public final ne0 a;
-    public final LinearLayout b;
-    public final long c;
+public final class k3b extends LinearLayout {
+    private final Path a;
+    public final Matrix b;
+    public final RadialGradient c;
+    public final Paint d;
+    public final tl e;
 
-    public k3b(ne0 ne0Var, LinearLayout linearLayout, long j) {
-        this.a = ne0Var;
-        this.b = linearLayout;
-        this.c = j;
+    public k3b(Context context, Matrix matrix, RadialGradient radialGradient, Paint paint, tl tlVar) {
+        super(context);
+        this.b = matrix;
+        this.c = radialGradient;
+        this.d = paint;
+        this.e = tlVar;
+        this.a = new Path();
     }
 
     @Override
-    public final boolean K() {
-        return true;
+    public final void dispatchDraw(Canvas canvas) {
+        float M = gl.M(10.0f);
+        RectF rectF = gl.P;
+        rectF.set(0.0f, gl.M(2.0f) + 1, getWidth(), getHeight() + M);
+        this.a.rewind();
+        this.a.addRoundRect(rectF, M, M, Path.Direction.CW);
+        canvas.save();
+        canvas.clipPath(this.a);
+        Matrix matrix = this.b;
+        matrix.reset();
+        matrix.postTranslate(getWidth() / 2.0f, gl.M(100.0f));
+        this.c.setLocalMatrix(matrix);
+        canvas.drawRect(0.0f, 0.0f, getWidth(), getHeight(), this.d);
+        canvas.save();
+        canvas.translate(getWidth() / 2.0f, gl.M(100.0f));
+        wva.a(canvas, 0, this.e, getWidth(), gl.M(180.0f), 1.0f, 1.0f);
+        canvas.restore();
+        super.dispatchDraw(canvas);
+        canvas.restore();
     }
 
     @Override
-    public final rh8 M(a87 a87Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
-        ne0 ne0Var = this.a;
-        ImageReceiver imageReceiver = ne0Var.getImageReceiver();
-        int[] iArr = new int[2];
-        ne0Var.getLocationInWindow(iArr);
-        rh8 rh8Var = new rh8();
-        rh8Var.b = iArr[0];
-        rh8Var.c = iArr[1];
-        rh8Var.d = this.b;
-        rh8Var.m = null;
-        rh8Var.a = imageReceiver;
-        if (z) {
-            rh8Var.e = imageReceiver.p();
-        }
-        rh8Var.h = imageReceiver.z();
-        rh8Var.f = this.c;
-        rh8Var.j = 0;
-        rh8Var.i = 0;
-        return rh8Var;
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.e.a();
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.e.b();
     }
 }

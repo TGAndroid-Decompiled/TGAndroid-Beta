@@ -1,5 +1,5 @@
 package defpackage;
-public final class qn1 implements pi7 {
+public final class qn1 implements oi7 {
     public final byte a;
     public final ov1 b;
 
@@ -23,14 +23,14 @@ public final class qn1 implements pi7 {
                 ov1 ov1Var2 = this.b;
                 if (i == 0) {
                     ov1Var2.E6 = false;
-                    ov1Var2.V9();
+                    ov1Var2.W9();
                     return;
                 }
-                ov1Var2.J(i, 0, 0, 0, false, true);
+                ov1Var2.K(i, 0, 0, 0, false, true);
                 return;
             default:
                 if (i == 0) {
-                    ov1Var.xd(true);
+                    ov1Var.yd(true);
                     return;
                 } else {
                     ov1Var.finishFragment();

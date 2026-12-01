@@ -1,274 +1,168 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.Drawable;
-import android.graphics.drawable.ShapeDrawable;
-import android.util.SparseIntArray;
+import android.text.TextUtils;
 import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.HashSet;
-import org.telegram.tgnet.TLRPC;
-public final class xx3 extends bc9 {
-    public final TLRPC.TL_inputStickerSetShortName F;
-    public TLRPC.TL_messages_stickerSet G;
-    public TLRPC.TL_messages_stickerSet H;
-    public String I;
-    public String J;
-    public String[] K;
-    public int L;
-    public final yx3 O;
-    public int c;
-    public boolean x;
-    public final HashMap d = new HashMap();
-    public final HashMap e = new HashMap();
-    public final HashMap f = new HashMap();
-    public final ArrayList h = new ArrayList();
-    public final ArrayList n = new ArrayList();
-    public final ArrayList r = new ArrayList();
-    public final ArrayList s = new ArrayList();
-    public final ArrayList w = new ArrayList();
-    public int y = 0;
-    public final SparseIntArray E = new SparseIntArray();
-    public final HashSet M = new HashSet();
-    public final px3 N = new px3(this, (byte) 1);
+public final class xx3 extends sx3 {
+    public final nx3 b;
+    public final wx3 c;
+    public final r85 d;
+    public final ux3 e;
+    public final by3 f;
+    public byte h;
+    public float n;
+    public boolean r;
+    public final iy3 s;
 
-    public xx3(yx3 yx3Var) {
-        this.O = yx3Var;
-        TLRPC.TL_inputStickerSetShortName tL_inputStickerSetShortName = new TLRPC.TL_inputStickerSetShortName();
-        this.F = tL_inputStickerSetShortName;
-        tL_inputStickerSetShortName.short_name = "StaticEmoji";
-    }
-
-    public final void D(java.lang.String r27) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.xx3.D(java.lang.String):void");
-    }
-
-    @Override
-    public final int b() {
-        return this.y;
-    }
-
-    @Override
-    public final int d(int i) {
-        if (i == 0) {
-            return 0;
-        }
-        if (this.x && i == this.y - 1) {
-            return 3;
-        }
-        if (this.E.get(i, -1) >= 0) {
-            return 1;
-        }
-        if (i >= 0) {
-            ArrayList arrayList = this.s;
-            if (i < arrayList.size() && arrayList.get(i) == this.O.s.j1) {
-                return 4;
-            }
-            return 2;
-        }
-        return 2;
+    public xx3(iy3 iy3Var, Context context) {
+        super(context);
+        this.s = iy3Var;
+        this.h = (byte) 8;
+        this.n = -1.0f;
+        this.r = false;
+        nx3 nx3Var = new nx3(context);
+        this.b = nx3Var;
+        wx3 wx3Var = new wx3(this);
+        this.c = wx3Var;
+        nx3Var.setAdapter(wx3Var);
+        r85 r85Var = new r85(this.h);
+        this.d = r85Var;
+        nx3Var.setLayoutManager(r85Var);
+        nx3Var.setClipToPadding(true);
+        nx3Var.setVerticalScrollBarEnabled(false);
+        r85Var.O = new nr1(this, (byte) 4);
+        nx3Var.setOnItemClickListener(new u(this, (byte) 23));
+        nx3Var.setOnScrollListener(new tp2(this, (byte) 8));
+        fd3 fd3Var = new fd3();
+        fd3Var.c = (short) 220;
+        fd3Var.e = (short) 220;
+        fd3Var.f = (short) 160;
+        fd3Var.g = (short) 160;
+        fd3Var.i = q53.g;
+        nx3Var.setItemAnimator(fd3Var);
+        addView(nx3Var, vxe.c(-1.0f, -1));
+        int i = iy3.y1;
+        by3 by3Var = new by3(context, iy3Var.H0);
+        this.f = by3Var;
+        by3Var.x = new o92(this, (byte) 23);
+        addView(by3Var, vxe.e(-1, -2, 48));
+        ux3 ux3Var = new ux3(this, context, iy3Var.H0);
+        this.e = ux3Var;
+        addView(ux3Var, vxe.c(36.0f, -1));
     }
 
     @Override
-    public final void t(yc9 yc9Var, int i) {
-        TLRPC.Document document;
-        long longValue;
+    public final void a(int i) {
         boolean z;
-        String str;
-        TLRPC.StickerSet stickerSet;
-        yx3 yx3Var = this.O;
-        jy3 jy3Var = yx3Var.s;
-        int i2 = yc9Var.f;
-        View view = yc9Var.a;
-        if (i2 == 0) {
-            view.setTag(34);
-            view.setLayoutParams(new kc9(-1, (int) jy3Var.n1));
-            return;
-        }
-        boolean z2 = false;
-        int i3 = 1;
-        if (i2 == 1) {
-            int i4 = this.E.get(i);
-            if (i4 >= 0) {
-                ArrayList arrayList = this.n;
-                if (i4 < arrayList.size()) {
-                    TLRPC.TL_messages_stickerSet tL_messages_stickerSet = (TLRPC.TL_messages_stickerSet) arrayList.get(i4);
-                    if (tL_messages_stickerSet != null && (stickerSet = tL_messages_stickerSet.set) != null) {
-                        str = stickerSet.title;
-                    } else {
-                        str = "";
-                    }
-                    String str2 = str;
-                    u8b u8bVar = (u8b) view;
-                    if (this.J == null) {
-                        u8bVar.a(0, str2);
-                        return;
-                    }
-                    int indexOf = str2.toLowerCase().indexOf(this.J.toLowerCase());
-                    if (indexOf < 0) {
-                        u8bVar.a(0, str2);
-                        return;
-                    } else {
-                        u8bVar.b(str2, 0, null, indexOf, this.J.length());
-                        return;
-                    }
-                }
-                return;
-            }
-            return;
-        }
-        int i5 = 3;
-        if (i2 == 2) {
-            ArrayList arrayList2 = this.s;
-            if (i >= arrayList2.size()) {
-                document = null;
-            } else {
-                document = (TLRPC.Document) arrayList2.get(i);
-            }
-            mx3 mx3Var = (mx3) view;
-            if (document == jy3Var.k1) {
-                mx3Var.setSticker(null);
-                co2 co2Var = mx3Var.a;
-                if (co2Var == null) {
-                    ShapeDrawable b0 = ctb.b0(gl.M(28.0f), -1);
-                    int i6 = ctb.Ef;
-                    wtb K = aub.K(0.12f, i6);
-                    aub.k(mx3Var, b0, K.a, -1, 2, K.d, jy3Var.H0, PorterDuff.Mode.SRC_IN);
-                    Drawable mutate = yx3Var.getResources().getDrawable(2131231085).mutate();
-                    aub.x(mx3Var, mutate, i6, jy3Var.H0, PorterDuff.Mode.MULTIPLY);
-                    co2Var = new co2(b0, mutate);
-                    int M = gl.M(56.0f);
-                    int M2 = gl.M(56.0f);
-                    co2Var.h = M;
-                    co2Var.n = M2;
-                    int M3 = gl.M(24.0f);
-                    int M4 = gl.M(24.0f);
-                    co2Var.e = M3;
-                    co2Var.f = M4;
-                    co2Var.r = true;
-                    mx3Var.a = co2Var;
-                }
-                mx3Var.setDrawable(co2Var);
-                return;
-            }
-            ArrayList arrayList3 = this.w;
-            if (i >= arrayList3.size()) {
-                longValue = 0;
-            } else {
-                longValue = ((Long) arrayList3.get(i)).longValue();
-            }
-            if (document != null || longValue != 0) {
-                int i7 = yx3Var.a;
-                if (i7 == 0) {
-                    if (document != null) {
-                        mx3Var.setSticker(null);
-                        if (yx3Var.a == 1) {
-                            z2 = true;
-                        }
-                        mx3Var.a(document, z2);
-                        return;
-                    }
-                    mx3Var.setSticker(null);
-                    if (yx3Var.a == 1) {
-                        z = true;
-                    } else {
-                        z = false;
-                    }
-                    if (mx3Var.h != longValue) {
-                        vl vlVar = mx3Var.d;
-                        if (vlVar != null) {
-                            vlVar.o(mx3Var);
-                        }
-                        if (longValue != 0) {
-                            mx3Var.b = true;
-                            mx3Var.h = longValue;
-                            int i8 = mx3Var.c;
-                            if (!z) {
-                                i3 = 16388;
-                            }
-                            if (!mb6.e(i3)) {
-                                i5 = 13;
-                            }
-                            vl m = vl.m(i8, longValue, null, i5);
-                            mx3Var.d = m;
-                            if (mx3Var.w) {
-                                m.b(mx3Var);
-                                return;
-                            }
-                            return;
-                        }
-                        mx3Var.b = false;
-                        mx3Var.h = 0L;
-                        mx3Var.d = null;
-                        return;
-                    }
-                    return;
-                }
-                if (i7 == 1) {
-                    z2 = true;
-                }
-                mx3Var.a(null, z2);
-                mx3Var.setSticker(document);
-            }
-        } else if (i2 == 3) {
-            ux3 ux3Var = (ux3) view;
-            int i9 = this.L;
-            if (ux3Var.b != i9) {
-                ux3Var.b = i9;
-                h6a.D(bgc.t0, ux3Var.a);
-            }
-        }
-    }
-
-    @Override
-    public final yc9 x(ViewGroup viewGroup, int i) {
-        hy3 hy3Var;
-        boolean z;
-        int i2;
-        yx3 yx3Var = this.O;
-        jy3 jy3Var = yx3Var.s;
+        byte b;
+        this.a = i;
+        int i2 = 0;
         if (i == 0) {
-            hy3Var = new View(yx3Var.getContext());
-        } else if (i == 1) {
-            Context context = yx3Var.getContext();
-            int i3 = jy3.y1;
-            hy3Var = new u8b(context, true, false, jy3Var.H0, false);
-        } else if (i == 3) {
-            Context context2 = yx3Var.getContext();
-            if (yx3Var.a == 0) {
-                z = true;
-            } else {
-                z = false;
-            }
-            ?? frameLayout = new FrameLayout(context2);
-            frameLayout.b = -1;
-            ne0 ne0Var = new ne0(context2);
-            frameLayout.a = ne0Var;
-            frameLayout.addView(ne0Var, uxe.e(36, 36, 17));
-            TextView textView = new TextView(context2);
-            textView.setTextSize(1, 14.0f);
-            textView.setTextColor(-8553090);
-            if (z) {
-                i2 = 2131747936;
-            } else {
-                i2 = 2131747872;
-            }
-            textView.setText(ve6.M0(i2, null));
-            frameLayout.addView(textView, uxe.d(-2, -2.0f, 17, 0.0f, 34.0f, 0.0f, 0.0f));
-            hy3Var = frameLayout;
-        } else if (i == 4) {
-            hy3 hy3Var2 = new hy3(jy3Var, yx3Var.getContext());
-            jy3Var.x1.add(hy3Var2);
-            hy3Var2.e = new ex3(jy3Var, (byte) 2);
-            hy3Var = hy3Var2;
+            z = true;
         } else {
-            hy3Var = new mx3(yx3Var.getContext(), yx3Var.b);
+            z = false;
         }
-        return new yc9(hy3Var);
+        this.b.g3 = z;
+        if (i == 0) {
+            b = 8;
+        } else {
+            b = 5;
+        }
+        this.h = b;
+        this.d.x1(b);
+        boolean z2 = this.r;
+        wx3 wx3Var = this.c;
+        if (!z2) {
+            wx3Var.D(null);
+        }
+        iy3 iy3Var = this.s;
+        int i3 = iy3Var.i1;
+        by3 by3Var = this.f;
+        if (i3 >= 0) {
+            by3Var.s = true;
+            by3Var.e.setText("");
+            by3Var.s = false;
+            ay3 ay3Var = by3Var.h;
+            if (ay3Var != null) {
+                ay3Var.N1(iy3Var.i1);
+                by3Var.h.L1();
+                if (by3Var.h.getSelectedCategory() != null) {
+                    wx3Var.I = by3Var.h.getSelectedCategory().a;
+                    zw3 zw3Var = wx3Var.N;
+                    gl.r(zw3Var);
+                    gl.d3(zw3Var);
+                }
+            }
+        } else if (!TextUtils.isEmpty(iy3Var.h1)) {
+            by3Var.e.setText(iy3Var.h1);
+            ay3 ay3Var2 = by3Var.h;
+            if (ay3Var2 != null) {
+                ay3Var2.O1(null);
+                by3Var.h.M1();
+            }
+            gl.r(wx3Var.N);
+            gl.d3(wx3Var.N);
+        } else {
+            by3Var.b();
+        }
+        by3Var.a(i, iy3Var.p1);
+        nv6 d0 = nv6.d0(iy3Var.a);
+        if (i == 0) {
+            i2 = 5;
+        }
+        d0.D(i2);
+    }
+
+    @Override
+    public final float b() {
+        View childAt;
+        float f = this.n;
+        if (f >= 0.0f) {
+            return f;
+        }
+        int i = 0;
+        while (true) {
+            nx3 nx3Var = this.b;
+            if (i >= nx3Var.getChildCount()) {
+                return 0.0f;
+            }
+            Object tag = nx3Var.getChildAt(i).getTag();
+            if ((tag instanceof Integer) && ((Integer) tag).intValue() == 34) {
+                return m00.d(102.0f, childAt.getBottom(), 0);
+            }
+            i++;
+        }
+    }
+
+    @Override
+    public final void c() {
+        float max = Math.max(0.0f, b());
+        this.e.setTranslationY(gl.M(16.0f) + max);
+        this.f.setTranslationY(gl.M(52.0f) + max);
+        nx3 nx3Var = this.b;
+        nx3Var.h3 = max + nx3Var.getPaddingTop();
+        nx3Var.i3 = nx3Var.getHeight() - nx3Var.getPaddingBottom();
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        float f;
+        int i3 = iy3.y1;
+        iy3 iy3Var = this.s;
+        int i4 = iy3Var.s0;
+        setPadding(i4, 0, i4, 0);
+        this.e.setTranslationY(gl.M(16.0f));
+        this.f.setTranslationY(gl.M(52.0f));
+        int M = gl.M(5.0f);
+        int M2 = gl.M(102.0f);
+        int M3 = gl.M(5.0f);
+        int i5 = gl.n;
+        if (iy3Var.o1) {
+            f = 0.0f;
+        } else {
+            f = 40.0f;
+        }
+        this.b.setPadding(M, M2, M3, gl.M(f) + i5);
+        super.onMeasure(i, i2);
     }
 }

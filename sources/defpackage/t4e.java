@@ -1,12 +1,17 @@
 package defpackage;
+public final class t4e implements hv7 {
+    public static final t4e a = new Object();
 
-import android.content.res.Configuration;
-import android.os.Build;
-public abstract class t4e {
-    public static xe6 a(Configuration configuration) {
-        if (Build.VERSION.SDK_INT >= 24) {
-            return new xe6(new af6(vh0.j(configuration)));
+    static {
+        psb.z(psb.r(vud.class, psb.v(psb.r(vud.class, psb.v(psb.r(vud.class, psb.v(psb.r(vud.class, psb.v(psb.r(vud.class, psb.v(psb.r(vud.class, psb.v(psb.r(vud.class, new ntd(1)), 2)), 3)), 4)), 5)), 6)), 7)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            iv7 iv7Var = (iv7) obj2;
+            throw null;
         }
-        return xe6.a(configuration.locale);
+        throw new ClassCastException();
     }
 }

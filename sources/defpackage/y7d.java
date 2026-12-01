@@ -1,57 +1,44 @@
 package defpackage;
 
+import android.view.DisplayCutout;
 import android.view.WindowInsets;
+import j$.util.Objects;
 public class y7d extends x7d {
-    public lt5 o;
-    public lt5 p;
-    public lt5 q;
-
-    public y7d(e8d e8dVar, WindowInsets windowInsets) {
-        super(e8dVar, windowInsets);
-        this.o = null;
-        this.p = null;
-        this.q = null;
+    public y7d(f8d f8dVar, WindowInsets windowInsets) {
+        super(f8dVar, windowInsets);
     }
 
     @Override
-    public lt5 h() {
-        lt5 lt5Var = this.p;
-        if (lt5Var == null) {
-            lt5 c = lt5.c(this.c.getMandatorySystemGestureInsets());
-            this.p = c;
-            return c;
+    public f8d a() {
+        return f8d.h(null, this.c.consumeDisplayCutout());
+    }
+
+    @Override
+    public iq3 e() {
+        DisplayCutout displayCutout = this.c.getDisplayCutout();
+        if (displayCutout == null) {
+            return null;
         }
-        return lt5Var;
+        return new iq3(displayCutout);
     }
 
     @Override
-    public lt5 j() {
-        lt5 lt5Var = this.o;
-        if (lt5Var == null) {
-            lt5 c = lt5.c(this.c.getSystemGestureInsets());
-            this.o = c;
-            return c;
+    public boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        return lt5Var;
-    }
-
-    @Override
-    public lt5 l() {
-        lt5 lt5Var = this.q;
-        if (lt5Var == null) {
-            lt5 c = lt5.c(this.c.getTappableElementInsets());
-            this.q = c;
-            return c;
+        if (!(obj instanceof y7d)) {
+            return false;
         }
-        return lt5Var;
+        y7d y7dVar = (y7d) obj;
+        if (Objects.equals(this.c, y7dVar.c) && Objects.equals(this.g, y7dVar.g) && w7d.B(this.h, y7dVar.h)) {
+            return true;
+        }
+        return false;
     }
 
     @Override
-    public e8d m(int i, int i2, int i3, int i4) {
-        return e8d.h(null, this.c.inset(i, i2, i3, i4));
-    }
-
-    @Override
-    public void s(lt5 lt5Var) {
+    public int hashCode() {
+        return this.c.hashCode();
     }
 }

@@ -12,7 +12,7 @@ public final class qh3 extends ka {
     }
 
     @Override
-    public final boolean D(yc9 yc9Var) {
+    public final boolean D(zc9 zc9Var) {
         return false;
     }
 
@@ -30,8 +30,8 @@ public final class qh3 extends ka {
     }
 
     @Override
-    public final void t(yc9 yc9Var, int i) {
-        th3 th3Var = (th3) yc9Var.a;
+    public final void t(zc9 zc9Var, int i) {
+        th3 th3Var = (th3) zc9Var.a;
         th3Var.b = i;
         boolean z = this.d;
         nj3 nj3Var = this.e;
@@ -43,13 +43,13 @@ public final class qh3 extends ka {
     }
 
     @Override
-    public final yc9 x(ViewGroup viewGroup, int i) {
+    public final zc9 x(ViewGroup viewGroup, int i) {
         th3 th3Var = new th3(this.e, viewGroup.getContext());
         boolean z = this.d;
         th3Var.O = z;
         if (z) {
             th3Var.d(1.0f, 1.0f, 0.0f, false);
         }
-        return new yc9(th3Var);
+        return new zc9(th3Var);
     }
 }

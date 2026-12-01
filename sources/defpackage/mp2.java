@@ -2,21 +2,21 @@ package defpackage;
 
 import android.content.Context;
 import android.view.View;
-public final class mp2 extends edc {
+public final class mp2 extends gdc {
     public static final int b = 0;
 
     static {
-        edc.h(new edc());
+        gdc.h(new gdc());
     }
 
     @Override
-    public final void b(View view, fdc fdcVar, boolean z, oec oecVar, tec tecVar) {
-        long j = fdcVar.C;
-        ((np2) view).a((int) j, (int) (j >>> 32), fdcVar.k, fdcVar.m, fdcVar.o, fdcVar.r);
+    public final void b(View view, hdc hdcVar, boolean z, qec qecVar, vec vecVar) {
+        long j = hdcVar.C;
+        ((np2) view).a((int) j, (int) (j >>> 32), hdcVar.k, hdcVar.m, hdcVar.o, hdcVar.r);
     }
 
     @Override
-    public final View d(Context context, tb9 tb9Var, int i, ysb ysbVar) {
-        return new np2(ysbVar, context, false);
+    public final View d(Context context, ub9 ub9Var, int i, atb atbVar) {
+        return new np2(atbVar, context, false);
     }
 }

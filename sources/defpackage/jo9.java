@@ -1,18 +1,15 @@
 package defpackage;
+public final class jo9 implements Runnable {
+    public final byte a;
+    public final mo9 b;
 
-import org.telegram.tgnet.TLRPC;
-public interface jo9 {
-    void a();
+    public jo9(mo9 mo9Var, byte b) {
+        this.a = b;
+        this.b = mo9Var;
+    }
 
-    void b(int i, int i2);
-
-    void c(TLRPC.Photo photo);
-
-    void d(TLRPC.Document document);
-
-    void e(TLRPC.Document document);
-
-    void f(TLRPC.Document document);
-
-    void g(float f);
+    @Override
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.jo9.run():void");
+    }
 }

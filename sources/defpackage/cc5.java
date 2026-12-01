@@ -1,7 +1,7 @@
 package defpackage;
 
 import android.view.View;
-public final class cc5 extends sc5 {
+public final class cc5 extends rc5 {
     @Override
     public final void onMeasure(int i, int i2) {
         if (gl.P1()) {

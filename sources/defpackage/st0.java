@@ -24,7 +24,7 @@ public final class st0 implements DialogInterface.OnCancelListener {
                 ConnectionsManager.getInstance(((wt0) obj).a).cancelRequest(i, true);
                 return;
             case 1:
-                ((jf1) obj).g0(i);
+                ((jf1) obj).h0(i);
                 return;
             case 2:
                 ((yu1) obj).a.getConnectionsManager().cancelRequest(i, true);
@@ -40,19 +40,19 @@ public final class st0 implements DialogInterface.OnCancelListener {
                 ha2Var.getConnectionsManager().cancelRequest(i, true);
                 return;
             case 5:
-                ConnectionsManager.getInstance(((x24) ((u24) obj).c.b).G.d1).cancelRequest(i, true);
+                ConnectionsManager.getInstance(((w24) ((t24) obj).c.b).G.d1).cancelRequest(i, true);
                 return;
             case 6:
                 ConnectionsManager.getInstance(((jc5) obj).j1.a).cancelRequest(i, true);
                 return;
             case 7:
-                ((bg6) obj).getConnectionsManager().cancelRequest(i, true);
+                ((ag6) obj).getConnectionsManager().cancelRequest(i, true);
                 return;
             case 8:
-                ((q2a) obj).getConnectionsManager().cancelRequest(i, true);
+                ((r2a) obj).getConnectionsManager().cancelRequest(i, true);
                 return;
             default:
-                ((awb) obj).c0(i);
+                ((cwb) obj).d0(i);
                 return;
         }
     }

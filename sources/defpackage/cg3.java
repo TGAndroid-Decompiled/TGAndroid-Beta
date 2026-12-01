@@ -7,7 +7,7 @@ public final class cg3 {
     public final int b = 0;
 
     static {
-        String str = jhc.a;
+        String str = mhc.a;
         d = "1";
         e = "2";
     }

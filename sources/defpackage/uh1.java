@@ -68,9 +68,9 @@ public final class uh1 extends View {
                 return;
             case 1:
                 super.onDraw(canvas);
-                q88 q88Var = (q88) eVar;
-                boolean z2 = q88Var.T;
-                float f7 = q88Var.Z;
+                r88 r88Var = (r88) eVar;
+                boolean z2 = r88Var.T;
+                float f7 = r88Var.Z;
                 if (z2) {
                     if (f7 > 0.0f) {
                         canvas2.drawCircle(f3, f4, f5 * f7, paint);
@@ -81,14 +81,14 @@ public final class uh1 extends View {
                 }
                 canvas.save();
                 canvas.translate(f2, f);
-                q88Var.L.draw(canvas);
+                r88Var.L.draw(canvas);
                 canvas.restore();
                 return;
             default:
                 super.onDraw(canvas);
-                svb svbVar = (svb) eVar;
-                boolean b2 = svbVar.a.b();
-                float f8 = svbVar.k2;
+                uvb uvbVar = (uvb) eVar;
+                boolean b2 = uvbVar.a.b();
+                float f8 = uvbVar.k2;
                 if (b2) {
                     if (f8 > 0.0f) {
                         canvas2.drawCircle(f3, f4, f5 * f8, paint);
@@ -99,7 +99,7 @@ public final class uh1 extends View {
                 }
                 canvas.save();
                 canvas.translate(f2, f);
-                svbVar.Q1.draw(canvas);
+                uvbVar.Q1.draw(canvas);
                 canvas.restore();
                 return;
         }

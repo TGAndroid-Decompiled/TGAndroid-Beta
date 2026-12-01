@@ -1,54 +1,74 @@
 package defpackage;
-
-import j$.util.Objects;
-public final class ce9 extends pr5 {
-    public static final ce9 e = new ce9(0, new Object[0]);
-    public final transient Object[] c;
-    public final transient int d;
+public final class ce9 extends er5 {
+    public static final ce9 r = new ce9();
+    public final transient Object d;
+    public final transient Object[] e;
+    public final transient boolean f;
+    public final transient int h;
+    public final transient ce9 n;
 
     public ce9(int i, Object[] objArr) {
-        this.c = objArr;
-        this.d = i;
+        int i2;
+        this.e = objArr;
+        this.h = i;
+        this.f = false;
+        if (i >= 2) {
+            i2 = as5.o(i);
+        } else {
+            i2 = 0;
+        }
+        Object h = ie9.h(objArr, i, i2, 0);
+        if (!(h instanceof Object[])) {
+            this.d = h;
+            Object h2 = ie9.h(objArr, i, i2, 1);
+            if (!(h2 instanceof Object[])) {
+                this.n = new ce9(h2, objArr, i, this);
+                return;
+            }
+            throw ((rr5) ((Object[]) h2)[2]).a();
+        }
+        throw ((rr5) ((Object[]) h)[2]).a();
     }
 
     @Override
-    public final Object get(int i) {
-        x1f.j(i, this.d);
-        Object obj = this.c[i];
-        Objects.requireNonNull(obj);
-        return obj;
+    public final fe9 c() {
+        boolean z = this.f;
+        return new fe9(this, this.e, z ? 1 : 0, this.h);
     }
 
     @Override
-    public final int i(int i, Object[] objArr) {
-        Object[] objArr2 = this.c;
-        int i2 = this.d;
-        System.arraycopy(objArr2, 0, objArr, i, i2);
-        return i + i2;
+    public final ge9 d() {
+        boolean z = this.f;
+        return new ge9(this, new he9(z ? 1 : 0, this.h, this.e));
     }
 
     @Override
-    public final Object[] j() {
-        return this.c;
-    }
-
-    @Override
-    public final int k() {
-        return this.d;
-    }
-
-    @Override
-    public final int l() {
-        return 0;
-    }
-
-    @Override
-    public final boolean m() {
-        return false;
+    public final Object get(Object obj) {
+        Object i = ie9.i(this.d, this.e, this.h, this.f ? 1 : 0, obj);
+        if (i == null) {
+            return null;
+        }
+        return i;
     }
 
     @Override
     public final int size() {
-        return this.d;
+        return this.h;
+    }
+
+    public ce9() {
+        this.d = null;
+        this.e = new Object[0];
+        this.f = false;
+        this.h = 0;
+        this.n = this;
+    }
+
+    public ce9(Object obj, Object[] objArr, int i, ce9 ce9Var) {
+        this.d = obj;
+        this.e = objArr;
+        this.f = true;
+        this.h = i;
+        this.n = ce9Var;
     }
 }

@@ -1,35 +1,31 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class o5a extends AnimatorListenerAdapter {
+import android.animation.ValueAnimator;
+public final class o5a implements ValueAnimator.AnimatorUpdateListener {
     public final byte a;
-    public final q5a b;
+    public final r5a b;
 
-    public o5a(q5a q5aVar, byte b) {
+    public o5a(r5a r5aVar, byte b) {
         this.a = b;
-        this.b = q5aVar;
+        this.b = r5aVar;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        q5a q5aVar = this.b;
+        r5a r5aVar = this.b;
         switch (b) {
             case 0:
-                super.onAnimationEnd(animator);
-                q5aVar.J = null;
+                r5aVar.O = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                r5aVar.W.i0.invalidate();
                 return;
             case 1:
-                super.onAnimationEnd(animator);
-                q5aVar.J = null;
+                r5aVar.O = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                r5aVar.W.i0.invalidate();
                 return;
             default:
-                super.onAnimationEnd(animator);
-                q5aVar.O = 0.0f;
-                q5aVar.J = null;
-                q5aVar.N = false;
-                q5aVar.d(true, false);
+                r5aVar.O = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                r5aVar.W.i0.invalidate();
                 return;
         }
     }

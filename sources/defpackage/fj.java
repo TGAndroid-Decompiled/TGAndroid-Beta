@@ -9,8 +9,8 @@ public final class fj {
     public final int g;
     public final int h;
 
-    public fj(defpackage.ysb r21) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.fj.<init>(ysb):void");
+    public fj(defpackage.atb r21) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.fj.<init>(atb):void");
     }
 
     public fj(int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8, int i9) {

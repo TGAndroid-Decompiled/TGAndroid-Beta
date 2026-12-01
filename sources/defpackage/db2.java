@@ -32,10 +32,10 @@ public final class db2 implements Runnable {
                             pb2 pb2Var2 = pb2Var;
                             switch (b2) {
                                 case 0:
-                                    pb2Var2.b0(i2);
+                                    pb2Var2.c0(i2);
                                     return;
                                 default:
-                                    pb2Var2.Z(i2);
+                                    pb2Var2.a0(i2);
                                     return;
                             }
                         }
@@ -55,10 +55,10 @@ public final class db2 implements Runnable {
                             pb2 pb2Var2 = pb2Var;
                             switch (b2) {
                                 case 0:
-                                    pb2Var2.b0(i2);
+                                    pb2Var2.c0(i2);
                                     return;
                                 default:
-                                    pb2Var2.Z(i2);
+                                    pb2Var2.a0(i2);
                                     return;
                             }
                         }

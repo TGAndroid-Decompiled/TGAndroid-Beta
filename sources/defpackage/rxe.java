@@ -1,6 +1,4 @@
 package defpackage;
 public final class rxe {
-    static {
-        ave.a();
-    }
+    public final owe a;
 }

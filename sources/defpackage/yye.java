@@ -1,17 +1,16 @@
 package defpackage;
-public final class yye implements gv7 {
-    public static final yye a = new Object();
-
-    static {
-        nsb.z(nsb.q(qsd.class, new kqd(1)));
+public abstract class yye {
+    public static void a(long j, String str) {
+        if (j >= 0) {
+            return;
+        }
+        throw new IllegalArgumentException(str + " (" + j + ") must be >= 0");
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            hv7 hv7Var = (hv7) obj2;
-            throw null;
+    public static void b(boolean z) {
+        if (z) {
+            return;
         }
-        throw new ClassCastException();
+        throw new ArithmeticException("mode was UNNECESSARY, but rounding was necessary");
     }
 }

@@ -215,12 +215,12 @@ public class gn extends Drawable {
             int i3 = 0;
             while (i3 < charSequence.length()) {
                 int i4 = i3 + 1;
-                enVar.e(charSequence.subSequence(i3, i4));
+                enVar.b(charSequence.subSequence(i3, i4));
                 i3 = i4;
             }
             return;
         }
-        enVar.e(charSequence);
+        enVar.b(charSequence);
     }
 
     public final void m(float f, long j, float f2, q53 q53Var) {

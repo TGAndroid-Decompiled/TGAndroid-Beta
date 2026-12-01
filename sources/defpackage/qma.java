@@ -7,27 +7,27 @@ import java.util.ArrayList;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
-public final class qma extends sb9 {
+public final class qma extends tb9 {
     public final Context c;
     public final ArrayList d = new ArrayList();
     public int e;
-    public final eoa f;
+    public final foa f;
 
-    public qma(eoa eoaVar, Context context) {
-        this.f = eoaVar;
+    public qma(foa foaVar, Context context) {
+        this.f = foaVar;
         this.c = context;
         E(false);
     }
 
     @Override
-    public final boolean D(yc9 yc9Var) {
+    public final boolean D(zc9 zc9Var) {
         return true;
     }
 
     public final void E(boolean z) {
-        eoa eoaVar = this.f;
-        long j = eoaVar.m1;
-        e eVar = eoaVar.y1;
+        foa foaVar = this.f;
+        long j = foaVar.m1;
+        e eVar = foaVar.y1;
         if (eVar != null) {
             if (bh3.y(j)) {
                 TLRPC.Chat M0 = fg7.s1(eVar.getCurrentAccount()).M0(Long.valueOf(-j));
@@ -52,7 +52,7 @@ public final class qma extends sb9 {
                     }
                 }
             }
-            if (!arrayList.isEmpty() && !bgc.h(eVar.getCurrentAccount()).p()) {
+            if (!arrayList.isEmpty() && !dgc.h(eVar.getCurrentAccount()).p()) {
                 i = L0.c;
             }
             this.e = i;
@@ -76,62 +76,62 @@ public final class qma extends sb9 {
     }
 
     @Override
-    public final void t(yc9 yc9Var, int i) {
-        tz8 tz8Var;
-        int i2 = yc9Var.f;
-        View view = yc9Var.a;
+    public final void t(zc9 zc9Var, int i) {
+        uz8 uz8Var;
+        int i2 = zc9Var.f;
+        View view = zc9Var.a;
         if (i2 == 17) {
-            if (view instanceof tz8) {
-                tz8Var = (tz8) view;
+            if (view instanceof uz8) {
+                uz8Var = (uz8) view;
             } else {
                 return;
             }
         } else if (i2 == 18) {
             if (view instanceof cna) {
-                tz8Var = ((cna) view).b;
+                uz8Var = ((cna) view).b;
             } else {
                 return;
             }
         } else {
-            tz8Var = null;
+            uz8Var = null;
         }
-        tz8 tz8Var2 = tz8Var;
-        if (tz8Var2 != null) {
+        uz8 uz8Var2 = uz8Var;
+        if (uz8Var2 != null) {
             ArrayList arrayList = this.d;
-            tz8Var2.y(arrayList.get(i), null, null, null, false, false);
+            uz8Var2.y(arrayList.get(i), null, null, null, false, false);
             boolean z = true;
             if (i == arrayList.size() - 1) {
                 z = false;
             }
-            tz8Var2.N = z;
+            uz8Var2.N = z;
         }
     }
 
     @Override
-    public final yc9 x(ViewGroup viewGroup, int i) {
-        View tz8Var;
+    public final zc9 x(ViewGroup viewGroup, int i) {
+        View uz8Var;
         int currentAccount;
         boolean z;
-        eoa eoaVar = this.f;
+        foa foaVar = this.f;
         if (i == 18) {
-            e eVar = eoaVar.y1;
+            e eVar = foaVar.y1;
             if (eVar == null) {
-                currentAccount = bgc.t0;
+                currentAccount = dgc.t0;
             } else {
                 currentAccount = eVar.getCurrentAccount();
             }
             int i2 = currentAccount;
-            if (eoaVar.m1 > 0) {
+            if (foaVar.m1 > 0) {
                 z = true;
             } else {
                 z = false;
             }
             boolean z2 = z;
-            tz8Var = new cna(i2, this.c, z2, eoaVar.I1, new w0a(this, (byte) 26));
+            uz8Var = new cna(i2, this.c, z2, foaVar.I1, new n0a(this, (byte) 28));
         } else {
-            tz8Var = new tz8(this.c, eoaVar.I1);
+            uz8Var = new uz8(this.c, foaVar.I1);
         }
-        tz8Var.setLayoutParams(new kc9(-1, -2));
-        return new yc9(tz8Var);
+        uz8Var.setLayoutParams(new lc9(-1, -2));
+        return new zc9(uz8Var);
     }
 }

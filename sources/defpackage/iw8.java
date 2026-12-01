@@ -1,12 +1,11 @@
 package defpackage;
 
-import android.content.Context;
-import org.telegram.ui.ActionBar.e;
-public final class iw8 extends t1 {
-    public final ow8 f0;
-
-    public iw8(ow8 ow8Var, Context context, e eVar, ysb ysbVar) {
-        super(context, eVar, ysbVar);
-        this.f0 = ow8Var;
+import android.graphics.RectF;
+import org.telegram.ui.ProfileActivity;
+public final class iw8 extends hqb {
+    @Override
+    public final int a(int i) {
+        RectF rectF = ProfileActivity.Z6;
+        return i;
     }
 }

@@ -1,19 +1,15 @@
 package defpackage;
 
-import androidx.recyclerview.widget.RecyclerView;
-public final class t6a extends oc9 {
-    public final w6a a;
+import android.view.View;
+public final class t6a implements View.OnLayoutChangeListener {
+    public final x6a a;
 
-    public t6a(w6a w6aVar) {
-        this.a = w6aVar;
+    public t6a(x6a x6aVar) {
+        this.a = x6aVar;
     }
 
     @Override
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        w6a w6aVar = this.a;
-        if (w6aVar.j1.J1) {
-            gl.u1(w6aVar.T1);
-        }
-        w6aVar.V0();
+    public final void onLayoutChange(View view, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8) {
+        this.a.V0();
     }
 }

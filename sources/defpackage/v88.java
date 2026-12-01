@@ -1,35 +1,36 @@
 package defpackage;
 
-import org.webrtc.MediaConstraints;
 import org.webrtc.NativeLifecycleLock;
 import org.webrtc.PeerConnection;
-import org.webrtc.SdpObserver;
-public final class v88 implements NativeLifecycleLock.NativeRunnable {
+import org.webrtc.RTCStatsCollectorCallback;
+public final class v88 implements NativeLifecycleLock.NativePointerRunnable, NativeLifecycleLock.NativeRunnable {
     public final byte a;
     public final PeerConnection b;
-    public final SdpObserver c;
-    public final MediaConstraints d;
+    public final RTCStatsCollectorCallback c;
 
-    public v88(PeerConnection peerConnection, SdpObserver sdpObserver, MediaConstraints mediaConstraints, byte b) {
+    public v88(PeerConnection peerConnection, RTCStatsCollectorCallback rTCStatsCollectorCallback, byte b) {
         this.a = b;
         this.b = peerConnection;
-        this.c = sdpObserver;
-        this.d = mediaConstraints;
+        this.c = rTCStatsCollectorCallback;
+    }
+
+    @Override
+    public final void run(long j) {
+        byte b = this.a;
+        RTCStatsCollectorCallback rTCStatsCollectorCallback = this.c;
+        PeerConnection peerConnection = this.b;
+        switch (b) {
+            case 0:
+                peerConnection.lambda$getStats$36(rTCStatsCollectorCallback, j);
+                return;
+            default:
+                peerConnection.lambda$getStats$34(rTCStatsCollectorCallback, j);
+                return;
+        }
     }
 
     @Override
     public final void run() {
-        byte b = this.a;
-        MediaConstraints mediaConstraints = this.d;
-        SdpObserver sdpObserver = this.c;
-        PeerConnection peerConnection = this.b;
-        switch (b) {
-            case 0:
-                peerConnection.lambda$createOffer$4(sdpObserver, mediaConstraints);
-                return;
-            default:
-                peerConnection.lambda$createAnswer$5(sdpObserver, mediaConstraints);
-                return;
-        }
+        this.b.lambda$getStats$33(this.c);
     }
 }

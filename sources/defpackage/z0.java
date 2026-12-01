@@ -11,9 +11,9 @@ import java.util.HashSet;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_aicompose;
-public final class z0 extends FrameLayout implements vsb {
+public final class z0 extends FrameLayout implements xsb {
     public final int a;
-    public final ysb b;
+    public final atb b;
     public int c;
     public boolean d;
     public TL_aicompose.AiComposeTone e;
@@ -22,27 +22,27 @@ public final class z0 extends FrameLayout implements vsb {
     public final TextView n;
     public float r;
 
-    public z0(int i, ysb ysbVar, Context context) {
+    public z0(int i, atb atbVar, Context context) {
         super(context);
         this.d = true;
         this.a = i;
-        this.b = ysbVar;
+        this.b = atbVar;
         LinearLayout linearLayout = new LinearLayout(context);
         linearLayout.setClipToPadding(false);
         linearLayout.setOrientation(1);
-        addView(linearLayout, uxe.d(-2, -2.0f, 17, 0.0f, 2.0f, 0.0f, 2.0f));
+        addView(linearLayout, vxe.d(-2, -2.0f, 17, 0.0f, 2.0f, 0.0f, 2.0f));
         ne0 ne0Var = new ne0(context);
         this.h = ne0Var;
-        nr7.i(ne0Var);
-        linearLayout.addView(ne0Var, uxe.t(24, 24, 49, 0, 4, 0, 0));
+        or7.i(ne0Var);
+        linearLayout.addView(ne0Var, vxe.t(24, 24, 49, 0, 4, 0, 0));
         TextView textView = new TextView(context);
         this.n = textView;
         textView.setTypeface(gl.o());
         textView.setTextSize(1, 12.0f);
         textView.setGravity(17);
         textView.setSingleLine();
-        linearLayout.addView(textView, uxe.t(-2, -2, 49, 0, 2, 0, 0));
-        f4f.b(this, 0.05f, 1.5f);
+        linearLayout.addView(textView, vxe.t(-2, -2, 49, 0, 2, 0, 0));
+        g4f.b(this, 0.05f, 1.5f);
         b(true, 0.0f);
     }
 
@@ -51,13 +51,13 @@ public final class z0 extends FrameLayout implements vsb {
         this.f = true;
         ne0 ne0Var = this.h;
         ne0Var.setColorFilter(null);
-        ne0Var.setImageDrawable(zw3.g(str));
+        ne0Var.setImageDrawable(yw3.g(str));
         this.n.setText(charSequence);
         int i2 = this.a;
         if (ConnectionsManager.getInstance(i2).isTestBackend()) {
             i = 0;
             while (i < 4) {
-                if (bgc.h(i).o() && !ConnectionsManager.getInstance(i).isTestBackend()) {
+                if (dgc.h(i).o() && !ConnectionsManager.getInstance(i).isTestBackend()) {
                     break;
                 }
                 i++;
@@ -69,15 +69,15 @@ public final class z0 extends FrameLayout implements vsb {
         } else if (!TextUtils.isEmpty(str)) {
             TLRPC.TL_inputStickerSetShortName tL_inputStickerSetShortName = new TLRPC.TL_inputStickerSetShortName();
             tL_inputStickerSetShortName.short_name = "RestrictedEmoji";
-            ov6.d0(i).m0(tL_inputStickerSetShortName, null, false, false, new y0(this, str, (byte) 0));
+            nv6.d0(i).m0(tL_inputStickerSetShortName, null, false, false, new y0(this, str, (byte) 0));
         }
     }
 
     @Override
     public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(ctb.G6));
-        hashSet.add(Integer.valueOf(ctb.Fi));
-        hashSet.add(Integer.valueOf(ctb.i6));
+        hashSet.add(Integer.valueOf(etb.G6));
+        hashSet.add(Integer.valueOf(etb.Fi));
+        hashSet.add(Integer.valueOf(etb.i6));
     }
 
     public final void b(boolean z, float f) {
@@ -86,12 +86,12 @@ public final class z0 extends FrameLayout implements vsb {
             return;
         }
         this.r = f;
-        int i = ctb.G6;
-        ysb ysbVar = this.b;
-        int v0 = ctb.v0(i, ysbVar);
-        int i2 = ctb.Fi;
-        int f2 = yn2.f(f, v0, ctb.v0(i2, ysbVar));
-        int f3 = yn2.f(f, ctb.v0(i, ysbVar), ctb.v0(i2, ysbVar));
+        int i = etb.G6;
+        atb atbVar = this.b;
+        int v0 = etb.v0(i, atbVar);
+        int i2 = etb.Fi;
+        int f2 = yn2.f(f, v0, etb.v0(i2, atbVar));
+        int f3 = yn2.f(f, etb.v0(i, atbVar), etb.v0(i2, atbVar));
         if (!this.f) {
             porterDuffColorFilter = new PorterDuffColorFilter(f2, PorterDuff.Mode.SRC_IN);
         } else {
@@ -109,13 +109,13 @@ public final class z0 extends FrameLayout implements vsb {
         int v0;
         b(true, this.r);
         boolean z = this.d;
-        ysb ysbVar = this.b;
+        atb atbVar = this.b;
         if (z) {
-            v0 = ctb.p1(0.1f, ctb.v0(ctb.Fi, ysbVar));
+            v0 = etb.p1(0.1f, etb.v0(etb.Fi, atbVar));
         } else {
-            v0 = ctb.v0(ctb.i6, ysbVar);
+            v0 = etb.v0(etb.i6, atbVar);
         }
         int i = this.c;
-        setBackground(ctb.Y(v0, i, i));
+        setBackground(etb.Y(v0, i, i));
     }
 }

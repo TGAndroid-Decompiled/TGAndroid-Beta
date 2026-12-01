@@ -29,7 +29,7 @@ public final class tk extends ClickableSpan {
                 y01.u(a.b, (String) this.c);
                 return;
             case 1:
-                ((yl5) this.b).a((cx) this.c, (sqb) this.d);
+                ((xl5) this.b).a((cx) this.c, (uqb) this.d);
                 return;
             default:
                 hd hdVar = ((hd[]) this.b)[0];
@@ -45,7 +45,7 @@ public final class tk extends ClickableSpan {
     public final void updateDrawState(TextPaint textPaint) {
         switch (this.a) {
             case 0:
-                textPaint.setColor(ctb.v0(ctb.Xc, (ysb) this.d));
+                textPaint.setColor(etb.v0(etb.Xc, (atb) this.d));
                 textPaint.setUnderlineText(false);
                 return;
             case 1:

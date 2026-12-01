@@ -1,17 +1,19 @@
 package defpackage;
-public final class yud implements gv7 {
-    public static final yud a = new Object();
 
-    static {
-        nsb.z(nsb.p(tid.class, nsb.t(nsb.p(tid.class, nsb.t(nsb.p(tid.class, nsb.t(nsb.p(tid.class, new mhd(1)), 2)), 3)), 4)));
+import com.google.android.gms.tasks.TaskCompletionSource;
+public final class yud extends kxe {
+    public final TaskCompletionSource b;
+
+    public yud(TaskCompletionSource taskCompletionSource) {
+        this.b = taskCompletionSource;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            hv7 hv7Var = (hv7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final void t(gge ggeVar) {
+        r5f.a(ggeVar.a, Boolean.TRUE, this.b);
+    }
+
+    @Override
+    public final void zze() {
     }
 }

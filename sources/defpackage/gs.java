@@ -10,18 +10,18 @@ import java.util.HashSet;
 import java.util.List;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
-public final class gs extends e implements jr7 {
+public final class gs extends e implements kr7 {
     public int E;
     public int F;
     public int G;
     public int H;
     public final byte I;
     public boolean J;
-    public final gl6 a;
+    public final fl6 a;
     public fs b;
-    public k44 c;
-    public b86 d;
-    public tb9 e;
+    public j44 c;
+    public a86 d;
+    public ub9 e;
     public final HashSet f;
     public final ArrayList h;
     public boolean n;
@@ -33,20 +33,38 @@ public final class gs extends e implements jr7 {
 
     public gs(int i) {
         super(null);
-        this.a = new gl6();
+        this.a = new fl6();
         this.f = new HashSet();
         this.h = new ArrayList();
         this.I = i;
     }
 
-    public final void a0() {
+    @Override
+    public final void addThemeColorKeys(HashSet hashSet) {
+        super.addThemeColorKeys(hashSet);
+        hashSet.add(Integer.valueOf(etb.Fi));
+        hashSet.add(Integer.valueOf(etb.Ji));
+        hashSet.add(Integer.valueOf(etb.Ii));
+        hashSet.add(Integer.valueOf(etb.B6));
+        hashSet.add(Integer.valueOf(etb.z6));
+        hashSet.add(Integer.valueOf(etb.G6));
+        hashSet.add(Integer.valueOf(etb.d7));
+        hashSet.add(Integer.valueOf(etb.i6));
+        hashSet.add(Integer.valueOf(etb.t8));
+        hashSet.add(Integer.valueOf(etb.A8));
+        hashSet.add(Integer.valueOf(etb.v8));
+        hashSet.add(Integer.valueOf(etb.s8));
+        hashSet.add(Integer.valueOf(etb.d6));
+    }
+
+    public final void b0() {
         long j;
         boolean z;
         if (!this.J && !this.r) {
             this.J = true;
-            k44 k44Var = this.c;
-            if (k44Var != null && !this.n) {
-                k44Var.b();
+            j44 j44Var = this.c;
+            if (j44Var != null && !this.n) {
+                j44Var.b();
             }
             fs fsVar = this.b;
             if (fsVar != null) {
@@ -77,25 +95,7 @@ public final class gs extends e implements jr7 {
         }
     }
 
-    @Override
-    public final void addThemeColorKeys(HashSet hashSet) {
-        super.addThemeColorKeys(hashSet);
-        hashSet.add(Integer.valueOf(ctb.Fi));
-        hashSet.add(Integer.valueOf(ctb.Ji));
-        hashSet.add(Integer.valueOf(ctb.Ii));
-        hashSet.add(Integer.valueOf(ctb.B6));
-        hashSet.add(Integer.valueOf(ctb.z6));
-        hashSet.add(Integer.valueOf(ctb.G6));
-        hashSet.add(Integer.valueOf(ctb.d7));
-        hashSet.add(Integer.valueOf(ctb.i6));
-        hashSet.add(Integer.valueOf(ctb.t8));
-        hashSet.add(Integer.valueOf(ctb.A8));
-        hashSet.add(Integer.valueOf(ctb.v8));
-        hashSet.add(Integer.valueOf(ctb.s8));
-        hashSet.add(Integer.valueOf(ctb.d6));
-    }
-
-    public final void b0(TLRPC.TL_messages_archivedStickers tL_messages_archivedStickers) {
+    public final void c0(TLRPC.TL_messages_archivedStickers tL_messages_archivedStickers) {
         boolean z;
         if (!this.s) {
             ArrayList<TLRPC.StickerSetCovered> arrayList = tL_messages_archivedStickers.sets;
@@ -122,11 +122,11 @@ public final class gs extends e implements jr7 {
             this.r = z;
             this.J = false;
             this.n = true;
-            k44 k44Var = this.c;
-            if (k44Var != null) {
-                k44Var.c();
+            j44 j44Var = this.c;
+            if (j44Var != null) {
+                j44Var.c();
             }
-            c0();
+            d0();
             fs fsVar = this.b;
             if (fsVar != null) {
                 fsVar.f();
@@ -137,7 +137,56 @@ public final class gs extends e implements jr7 {
         this.w = new yf2(this, tL_messages_archivedStickers, (byte) 24);
     }
 
-    public final void c0() {
+    @Override
+    public final View createView(Context context) {
+        setHasOwnBackground(true);
+        this.simpleActionBar.setBackButtonImage(2131231246);
+        lqa lqaVar = this.simpleActionBar;
+        byte b = this.I;
+        if (b == 0) {
+            lqaVar.setTitle(ue6.M0(2131754113, null));
+        } else if (b == 5) {
+            lqaVar.setTitle(ue6.M0(2131754119, null));
+        } else {
+            lqaVar.setTitle(ue6.M0(2131754118, null));
+        }
+        this.simpleActionBar.setActionBarMenuOnItemClick(new r8(this, (byte) 2));
+        this.b = new fs(this, context);
+        FrameLayout frameLayout = new FrameLayout(context);
+        this.fragmentView = frameLayout;
+        j44 j44Var = new j44(context, null);
+        this.c = j44Var;
+        if (b == 0) {
+            j44Var.setText(ue6.M0(2131754110, null));
+        } else {
+            j44Var.setText(ue6.M0(2131754115, null));
+        }
+        boolean z = this.J;
+        j44 j44Var2 = this.c;
+        if (z) {
+            j44Var2.b();
+        } else {
+            j44Var2.c();
+        }
+        ub9 ub9Var = new ub9(context, null);
+        this.e = ub9Var;
+        ub9Var.setFocusable(true);
+        this.e.setEmptyView(this.c);
+        ub9 ub9Var2 = this.e;
+        a86 a86Var = new a86(1, false);
+        this.d = a86Var;
+        ub9Var2.setLayoutManager(a86Var);
+        this.e.x1();
+        this.e.setSectionsDrawBackground(true);
+        frameLayout.addView(this.e, vxe.c(-1.0f, -1));
+        frameLayout.addView(this.c, vxe.c(-1.0f, -1));
+        this.e.setAdapter(this.b);
+        this.e.setOnItemClickListener(new u(this, (byte) 4));
+        this.e.setOnScrollListener(new y(this, (byte) 2));
+        return this.fragmentView;
+    }
+
+    public final void d0() {
         int i;
         this.H = 0;
         ArrayList arrayList = this.h;
@@ -174,61 +223,12 @@ public final class gs extends e implements jr7 {
     }
 
     @Override
-    public final View createView(Context context) {
-        setHasOwnBackground(true);
-        this.simpleActionBar.setBackButtonImage(2131231246);
-        kqa kqaVar = this.simpleActionBar;
-        byte b = this.I;
-        if (b == 0) {
-            kqaVar.setTitle(ve6.M0(2131754113, null));
-        } else if (b == 5) {
-            kqaVar.setTitle(ve6.M0(2131754119, null));
-        } else {
-            kqaVar.setTitle(ve6.M0(2131754118, null));
-        }
-        this.simpleActionBar.setActionBarMenuOnItemClick(new r8(this, (byte) 2));
-        this.b = new fs(this, context);
-        FrameLayout frameLayout = new FrameLayout(context);
-        this.fragmentView = frameLayout;
-        k44 k44Var = new k44(context, null);
-        this.c = k44Var;
-        if (b == 0) {
-            k44Var.setText(ve6.M0(2131754110, null));
-        } else {
-            k44Var.setText(ve6.M0(2131754115, null));
-        }
-        boolean z = this.J;
-        k44 k44Var2 = this.c;
-        if (z) {
-            k44Var2.b();
-        } else {
-            k44Var2.c();
-        }
-        tb9 tb9Var = new tb9(context, null);
-        this.e = tb9Var;
-        tb9Var.setFocusable(true);
-        this.e.setEmptyView(this.c);
-        tb9 tb9Var2 = this.e;
-        b86 b86Var = new b86(1, false);
-        this.d = b86Var;
-        tb9Var2.setLayoutManager(b86Var);
-        this.e.x1();
-        this.e.setSectionsDrawBackground(true);
-        frameLayout.addView(this.e, uxe.c(-1.0f, -1));
-        frameLayout.addView(this.c, uxe.c(-1.0f, -1));
-        this.e.setAdapter(this.b);
-        this.e.setOnItemClickListener(new u(this, (byte) 4));
-        this.e.setOnScrollListener(new y(this, (byte) 2));
-        return this.fragmentView;
-    }
-
-    @Override
     public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        tb9 tb9Var;
+        ub9 ub9Var;
         ds dsVar;
         TLRPC.StickerSetCovered stickersSet;
         ArrayList arrayList;
-        if (i == nr7.Y0) {
+        if (i == or7.Y0) {
             ArrayList arrayList2 = new ArrayList((List) objArr[0]);
             int size = arrayList2.size() - 1;
             while (true) {
@@ -252,23 +252,23 @@ public final class gs extends e implements jr7 {
             }
             if (!arrayList2.isEmpty()) {
                 arrayList.addAll(0, arrayList2);
-                c0();
+                d0();
                 fs fsVar = this.b;
                 if (fsVar != null) {
                     fsVar.p(this.y, arrayList2.size());
                 }
             }
-        } else if (i == nr7.x0 && (tb9Var = this.e) != null) {
-            int childCount = tb9Var.getChildCount();
+        } else if (i == or7.x0 && (ub9Var = this.e) != null) {
+            int childCount = ub9Var.getChildCount();
             for (int i4 = 0; i4 < childCount; i4++) {
                 View childAt = this.e.getChildAt(i4);
                 if ((childAt instanceof ds) && (stickersSet = (dsVar = (ds) childAt).getStickersSet()) != null) {
-                    boolean D0 = ov6.d0(this.currentAccount).D0(stickersSet.set.id, true);
+                    boolean D0 = nv6.d0(this.currentAccount).D0(stickersSet.set.id, true);
                     if (D0) {
                         this.a.l(stickersSet.set.id);
-                        m09 m09Var = dsVar.f;
-                        if (m09Var != null) {
-                            m09Var.a(false, true);
+                        n09 n09Var = dsVar.f;
+                        if (n09Var != null) {
+                            n09Var.a(false, true);
                         }
                     }
                     dsVar.a(D0, true, false);
@@ -278,19 +278,19 @@ public final class gs extends e implements jr7 {
     }
 
     @Override
-    public final tb9 getListViewForSimpleGlass() {
+    public final ub9 getListViewForSimpleGlass() {
         return this.e;
     }
 
     @Override
     public final ArrayList getThemeDescriptions() {
         ArrayList arrayList = new ArrayList();
-        arrayList.add(new cub(this.c, 4, (Class[]) null, (Paint) null, (Drawable[]) null, (bub) null, ctb.c7));
-        k44 k44Var = this.c;
-        int i = ctb.h6;
-        arrayList.add(new cub(k44Var, 2048, (Class[]) null, (Paint) null, (Drawable[]) null, (bub) null, i));
-        arrayList.add(new cub(this.e, 0, new Class[]{ae6.class}, new String[]{"progressBar"}, (Drawable[]) null, (bub) null, i));
-        arrayList.add(new cub(this.e, 196608, new Class[]{ds.class}, new String[]{"addButton"}, (Drawable[]) null, (bub) null, ctb.Hi));
+        arrayList.add(new eub(this.c, 4, (Class[]) null, (Paint) null, (Drawable[]) null, (dub) null, etb.c7));
+        j44 j44Var = this.c;
+        int i = etb.h6;
+        arrayList.add(new eub(j44Var, 2048, (Class[]) null, (Paint) null, (Drawable[]) null, (dub) null, i));
+        arrayList.add(new eub(this.e, 0, new Class[]{zd6.class}, new String[]{"progressBar"}, (Drawable[]) null, (dub) null, i));
+        arrayList.add(new eub(this.e, 196608, new Class[]{ds.class}, new String[]{"addButton"}, (Drawable[]) null, (dub) null, etb.Hi));
         return arrayList;
     }
 
@@ -302,18 +302,18 @@ public final class gs extends e implements jr7 {
     @Override
     public final boolean onFragmentCreate() {
         super.onFragmentCreate();
-        a0();
-        c0();
-        nr7.f(this.currentAccount).b(this, nr7.Y0);
-        nr7.f(this.currentAccount).b(this, nr7.x0);
+        b0();
+        d0();
+        or7.f(this.currentAccount).b(this, or7.Y0);
+        or7.f(this.currentAccount).b(this, or7.x0);
         return true;
     }
 
     @Override
     public final void onFragmentDestroy() {
         super.onFragmentDestroy();
-        nr7.f(this.currentAccount).n(this, nr7.Y0);
-        nr7.f(this.currentAccount).n(this, nr7.x0);
+        or7.f(this.currentAccount).n(this, or7.Y0);
+        or7.f(this.currentAccount).n(this, or7.x0);
     }
 
     @Override
@@ -328,12 +328,12 @@ public final class gs extends e implements jr7 {
     @Override
     public final void onThemeColorsChanged() {
         try {
-            k44 k44Var = this.c;
-            if (k44Var != null) {
-                k44Var.setProgressBarColor(ctb.w0(null, ctb.h6, false));
+            j44 j44Var = this.c;
+            if (j44Var != null) {
+                j44Var.setProgressBarColor(etb.w0(null, etb.h6, false));
             }
         } catch (Exception e) {
-            ae4.g(e, true);
+            zd4.g(e, true);
         }
     }
 

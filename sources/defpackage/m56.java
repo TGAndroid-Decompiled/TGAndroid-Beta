@@ -1,70 +1,30 @@
 package defpackage;
 
-import java.util.logging.Logger;
-public final class m56 {
-    public final Object a;
-    public final Object b;
-    public volatile Object c;
+import j$.util.DesugarCollections;
+import j$.util.concurrent.ConcurrentHashMap;
+import java.util.Collections;
+import java.util.Set;
+public final class m56 implements o19 {
+    public volatile Set a;
+    public volatile Set b;
 
-    public m56(Class cls, byte b) {
-        switch (b) {
-            case 3:
-                this.b = new Object();
-                this.a = cls.getName();
-                return;
-            default:
-                this.b = new Object();
-                this.a = cls.getName();
-                return;
+    public final synchronized void a() {
+        for (o19 o19Var : this.a) {
+            this.b.add(o19Var.get());
         }
+        this.a = null;
     }
 
-    public final Logger a() {
-        Logger logger = (Logger) this.c;
-        if (logger != null) {
-            return logger;
-        }
-        synchronized (this.b) {
-            Logger logger2 = (Logger) this.c;
-            if (logger2 != null) {
-                return logger2;
+    @Override
+    public final Object get() {
+        if (this.b == null) {
+            synchronized (this) {
+                if (this.b == null) {
+                    this.b = Collections.newSetFromMap(new ConcurrentHashMap());
+                    a();
+                }
             }
-            Logger logger3 = Logger.getLogger((String) this.a);
-            this.c = logger3;
-            return logger3;
         }
-    }
-
-    public final synchronized int[] b() {
-        if (((int[]) this.c) == null) {
-            this.c = ((or8) this.a).b(this);
-        }
-        return (int[]) this.c;
-    }
-
-    public final Logger c() {
-        Logger logger = (Logger) this.c;
-        if (logger != null) {
-            return logger;
-        }
-        synchronized (((fa1) this.b)) {
-            Logger logger2 = (Logger) this.c;
-            if (logger2 != null) {
-                return logger2;
-            }
-            Logger logger3 = Logger.getLogger((String) this.a);
-            this.c = logger3;
-            return logger3;
-        }
-    }
-
-    public m56(String str, ac9 ac9Var, tt4 tt4Var, yy2 yy2Var) {
-        this.a = str;
-        this.b = new Object();
-    }
-
-    public m56(int[] iArr, or8 or8Var) {
-        this.b = iArr;
-        this.a = or8Var;
+        return DesugarCollections.unmodifiableSet(this.b);
     }
 }

@@ -1,28 +1,17 @@
 package defpackage;
+public final class q7f implements hv7 {
+    public static final q7f a = new Object();
 
-import java.util.concurrent.Callable;
-public final class q7f implements Callable {
-    public final byte a;
-    public final koa b;
-
-    public q7f(koa koaVar, byte b) {
-        this.a = b;
-        this.b = koaVar;
+    static {
+        psb.z(psb.q(rsd.class, new lqd(1)));
     }
 
     @Override
-    public final Object call() {
-        switch (this.a) {
-            case 0:
-                return this.b.a();
-            case 1:
-                return this.b.a();
-            case 2:
-                return this.b.a();
-            case 3:
-                return this.b.a();
-            default:
-                return this.b.a();
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            iv7 iv7Var = (iv7) obj2;
+            throw null;
         }
+        throw new ClassCastException();
     }
 }

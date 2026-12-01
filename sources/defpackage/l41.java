@@ -14,10 +14,10 @@ public final class l41 implements Runnable {
         s41 s41Var = this.b;
         switch (b) {
             case 0:
-                s41Var.i0();
+                s41Var.j0();
                 return;
             case 1:
-                s41Var.m0();
+                s41Var.n0();
                 return;
             default:
                 l41 l41Var = s41Var.e;

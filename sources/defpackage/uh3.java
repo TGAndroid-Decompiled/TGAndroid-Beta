@@ -21,7 +21,7 @@ import android.widget.ImageView;
 import java.util.ArrayList;
 import org.telegram.tgnet.tl.TL_stories;
 import org.telegram.ui.ActionBar.a;
-public abstract class uh3 extends FrameLayout implements jr7, z94 {
+public abstract class uh3 extends FrameLayout implements kr7, y94 {
     public Paint A0;
     public boolean B0;
     public final float C0;
@@ -38,7 +38,7 @@ public abstract class uh3 extends FrameLayout implements jr7, z94 {
     public ValueAnimator I0;
     public final nb1 J;
     public float J0;
-    public lj5 K;
+    public kj5 K;
     public OvershootInterpolator K0;
     public boolean L;
     public AnimatorSet L0;
@@ -52,7 +52,7 @@ public abstract class uh3 extends FrameLayout implements jr7, z94 {
     public final ArrayList Q;
     public final ArrayList R;
     public final fd3 S;
-    public final b86 T;
+    public final a86 T;
     public final hn U;
     public final c6 V;
     public final ImageView W;
@@ -76,14 +76,14 @@ public abstract class uh3 extends FrameLayout implements jr7, z94 {
     public ValueAnimator k0;
     public sh3 l0;
     public boolean m0;
-    public w69 n;
+    public y69 n;
     public boolean n0;
     public float o0;
     public int p0;
     public th3 q0;
     public final oh3 r;
     public a r0;
-    public final dbb s;
+    public final ebb s;
     public aw0 s0;
     public float t0;
     public final float u0;
@@ -152,13 +152,13 @@ public abstract class uh3 extends FrameLayout implements jr7, z94 {
         fd3Var.n(150L);
         fd3Var.m = false;
         oh3Var.setItemAnimator(fd3Var);
-        b86 b86Var = new b86(0, false);
-        this.T = b86Var;
-        oh3Var.setLayoutManager(b86Var);
+        a86 a86Var = new a86(0, false);
+        this.T = a86Var;
+        oh3Var.setLayoutManager(a86Var);
         oh3Var.setOnItemClickListener(new u(nj3Var, (byte) 20));
         oh3Var.setOnItemLongClickListener(new ku2(nj3Var, (byte) 22));
         oh3Var.setAdapter(qh3Var);
-        addView(oh3Var, uxe.d(-1, -2.0f, 0, 0.0f, 4.0f, 0.0f, 0.0f));
+        addView(oh3Var, vxe.d(-1, -2.0f, 0, 0.0f, 4.0f, 0.0f, 0.0f));
         hn hnVar = new hn(getContext(), true, true, false);
         this.U = hnVar;
         hnVar.setGravity(3);
@@ -173,16 +173,16 @@ public abstract class uh3 extends FrameLayout implements jr7, z94 {
         hnVar.setTextSize(gl.M(f));
         hnVar.setImportantForAccessibility(1);
         hnVar.setFocusableInTouchMode(true);
-        addView(hnVar, uxe.c(-2.0f, -1));
+        addView(hnVar, vxe.c(-2.0f, -1));
         ImageView imageView = new ImageView(context);
         this.W = imageView;
-        imageView.setContentDescription(ve6.M0(2131689472, null));
+        imageView.setContentDescription(ue6.M0(2131689472, null));
         imageView.setScaleType(ImageView.ScaleType.CENTER_INSIDE);
-        imageView.setImageResource(2131232802);
+        imageView.setImageResource(2131232803);
         imageView.setColorFilter(getTextLogoColor(), PorterDuff.Mode.MULTIPLY);
         imageView.setImportantForAccessibility(1);
         imageView.setFocusableInTouchMode(true);
-        addView(imageView, uxe.c(22.0f, 90));
+        addView(imageView, vxe.c(22.0f, 90));
         tl tlVar = new tl(gl.M(26.0f), null);
         this.b0 = tlVar;
         tlVar.a = true;
@@ -191,10 +191,10 @@ public abstract class uh3 extends FrameLayout implements jr7, z94 {
         this.a0 = imageView2;
         imageView2.setScaleType(ImageView.ScaleType.CENTER);
         imageView2.setImageDrawable(tlVar);
-        addView(imageView2, uxe.c(40.0f, 40));
+        addView(imageView2, vxe.c(40.0f, 40));
         c6 c6Var = new c6(nj3Var, context, wj4Var);
         this.V = c6Var;
-        addView(c6Var, uxe.c(-2.0f, -2));
+        addView(c6Var, vxe.c(-2.0f, -2));
         paint.setColor(-2762018);
         paint.setStyle(Paint.Style.STROKE);
         paint.setStrokeWidth(gl.M(1.0f));
@@ -202,7 +202,7 @@ public abstract class uh3 extends FrameLayout implements jr7, z94 {
         oh3 oh3Var2 = new oh3(nj3Var, getContext(), (byte) 1);
         this.r = oh3Var2;
         getContext();
-        oh3Var2.setLayoutManager(new b86(0, false));
+        oh3Var2.setLayoutManager(new a86(0, false));
         oh3Var2.i(new or1((byte) 1));
         ?? fd3Var2 = new fd3();
         this.d = fd3Var2;
@@ -211,7 +211,7 @@ public abstract class uh3 extends FrameLayout implements jr7, z94 {
         oh3Var2.setItemAnimator(fd3Var2);
         oh3Var2.setAdapter(qh3Var2);
         oh3Var2.setClipChildren(false);
-        addView(oh3Var2, uxe.d(-1, -2.0f, 0, 0.0f, 4.0f, 0.0f, 0.0f));
+        addView(oh3Var2, vxe.d(-1, -2.0f, 0, 0.0f, 4.0f, 0.0f, 0.0f));
         setClipChildren(false);
         setClipToPadding(false);
         d();
@@ -220,13 +220,13 @@ public abstract class uh3 extends FrameLayout implements jr7, z94 {
 
     public int getTextColor() {
         if (this.b == 0) {
-            return f(ctb.A8);
+            return f(etb.A8);
         }
-        return f(ctb.P8);
+        return f(etb.P8);
     }
 
     private int getTextLogoColor() {
-        return f(ctb.Xl);
+        return f(etb.Xl);
     }
 
     public final void b() {
@@ -267,7 +267,7 @@ public abstract class uh3 extends FrameLayout implements jr7, z94 {
                         if (i4 >= arrayList2.size()) {
                             break;
                         }
-                        if (((rh3) arrayList2.get(i4)).c != bgc.h(i3).e() || m()) {
+                        if (((rh3) arrayList2.get(i4)).c != dgc.h(i3).e() || m()) {
                             arrayList.add(Long.valueOf(((rh3) arrayList2.get(i4)).c));
                             if (arrayList.size() == 3) {
                                 break;
@@ -281,9 +281,9 @@ public abstract class uh3 extends FrameLayout implements jr7, z94 {
                     oh3Var.setVisibility(0);
                     oh3Var2.setVisibility(4);
                     this.T.g1(0, 0);
-                    zh7 zh7Var = fg7.s1(i3).O1().K;
-                    gl.r(zh7Var);
-                    zh7Var.run();
+                    xh7 xh7Var = fg7.s1(i3).O1().K;
+                    gl.r(xh7Var);
+                    xh7Var.run();
                     aw0 aw0Var = this.s0;
                     if (aw0Var != null) {
                         aw0Var.a();
@@ -298,24 +298,24 @@ public abstract class uh3 extends FrameLayout implements jr7, z94 {
 
     public final void c() {
         int M0;
-        b86 b86Var = this.T;
-        int M02 = b86Var.M0() + 10;
+        a86 a86Var = this.T;
+        int M02 = a86Var.M0() + 10;
         ArrayList arrayList = this.y;
         int size = arrayList.size();
-        dbb dbbVar = this.s;
+        ebb ebbVar = this.s;
         boolean z = false;
-        if (M02 > size || ((M0 = b86Var.M0() + 9) < arrayList.size() && dbbVar.D(0, ((rh3) arrayList.get(M0)).c) == 0)) {
+        if (M02 > size || ((M0 = a86Var.M0() + 9) < arrayList.size() && ebbVar.D(0, ((rh3) arrayList.get(M0)).c) == 0)) {
             if (this.b == 1) {
                 z = true;
             }
             if (z) {
-                if (!dbbVar.z) {
+                if (!ebbVar.z) {
                     return;
                 }
-            } else if (!dbbVar.p) {
+            } else if (!ebbVar.p) {
                 return;
             }
-            dbbVar.S(z);
+            ebbVar.S(z);
         }
     }
 
@@ -323,7 +323,7 @@ public abstract class uh3 extends FrameLayout implements jr7, z94 {
         int i;
         int i2;
         int i3;
-        float a = aze.a(Math.min(this.O, this.e0), 0.0f, 1.0f);
+        float a = bze.a(Math.min(this.O, this.e0), 0.0f, 1.0f);
         float f = this.a.e;
         float f2 = 1.0f - f;
         float f3 = f * a;
@@ -372,7 +372,7 @@ public abstract class uh3 extends FrameLayout implements jr7, z94 {
     @Override
     public final void didReceivedNotification(int i, int i2, Object... objArr) {
         boolean z;
-        if (i == nr7.y5 && this.m0) {
+        if (i == or7.y5 && this.m0) {
             if (getVisibility() == 0) {
                 z = true;
             } else {
@@ -412,7 +412,7 @@ public abstract class uh3 extends FrameLayout implements jr7, z94 {
         if (yk3Var != null && yk3Var.getResourceProvider() != null) {
             return yk3Var.getThemedColor(i);
         }
-        return ctb.w0(null, i, false);
+        return etb.w0(null, i, false);
     }
 
     public final boolean g() {
@@ -431,7 +431,7 @@ public abstract class uh3 extends FrameLayout implements jr7, z94 {
         return this.u0;
     }
 
-    public lj5 getPremiumHint() {
+    public kj5 getPremiumHint() {
         return this.K;
     }
 
@@ -440,8 +440,8 @@ public abstract class uh3 extends FrameLayout implements jr7, z94 {
             return;
         }
         ArrayList arrayList = new ArrayList();
-        arrayList.add(Long.valueOf(bgc.h(this.f).n));
-        this.f0.getOrCreateStoryViewer().K(getContext(), null, arrayList, 0, null, null, lbb.a(this.r), false);
+        arrayList.add(Long.valueOf(dgc.h(this.f).n));
+        this.f0.getOrCreateStoryViewer().K(getContext(), null, arrayList, 0, null, null, mbb.a(this.r), false);
     }
 
     public final void i(th3 th3Var, boolean z) {
@@ -452,15 +452,15 @@ public abstract class uh3 extends FrameLayout implements jr7, z94 {
             } catch (Exception unused) {
             }
             boolean z2 = th3Var.G;
-            dbb dbbVar = this.s;
-            if (z2 && !dbbVar.I()) {
+            ebb ebbVar = this.s;
+            if (z2 && !ebbVar.I()) {
                 if (!fg7.s1(this.f).k5()) {
                     n();
                 } else {
                     j(0L);
                 }
-            } else if (dbbVar.J(th3Var.F) || dbbVar.L(th3Var.F)) {
-                TL_stories.PeerStories x = dbbVar.x(th3Var.F);
+            } else if (ebbVar.J(th3Var.F) || ebbVar.L(th3Var.F)) {
+                TL_stories.PeerStories x = ebbVar.x(th3Var.F);
                 long j = th3Var.F;
                 aw0 aw0Var = this.s0;
                 if (aw0Var != null) {
@@ -472,31 +472,31 @@ public abstract class uh3 extends FrameLayout implements jr7, z94 {
                     xf2Var.run();
                     return;
                 }
-                aw0 n = tbb.n(x, xf2Var);
+                aw0 n = vbb.n(x, xf2Var);
                 th3Var.e = n;
                 this.s0 = n;
                 if (n != null) {
-                    dbbVar.g0(th3Var.F, true);
+                    ebbVar.g0(th3Var.F, true);
                 }
             }
         }
     }
 
     public final void j(long j) {
-        ysb ysbVar;
+        atb atbVar;
         th3 th3Var;
         vx n;
         int i = (j > 0L ? 1 : (j == 0L ? 0 : -1));
         yk3 yk3Var = this.f0;
         int i2 = this.f;
         if (i == 0 && (n = fg7.s1(i2).O1().n()) != null && n.a(i2, 1)) {
-            yk3Var.showDialog(new p76(n.b(), this.f, null, getContext(), this.f0));
+            yk3Var.showDialog(new o76(n.b(), this.f, null, getContext(), this.f0));
             return;
         }
         int i3 = 0;
         while (true) {
             oh3 oh3Var = this.h;
-            ysbVar = null;
+            atbVar = null;
             if (i3 < oh3Var.getChildCount()) {
                 th3Var = (th3) oh3Var.getChildAt(i3);
                 if (i == 0) {
@@ -519,15 +519,15 @@ public abstract class uh3 extends FrameLayout implements jr7, z94 {
         }
         if (i != 0) {
             if (yk3Var != null) {
-                ysbVar = yk3Var.getResourceProvider();
+                atbVar = yk3Var.getResourceProvider();
             }
-            ysb ysbVar2 = ysbVar;
-            hd hdVar = new hd(3, ysbVar2, getContext());
+            atb atbVar2 = atbVar;
+            hd hdVar = new hd(3, atbVar2, getContext());
             hdVar.q(500L);
-            fg7.s1(i2).O1().j(j, new u9c(this, hdVar, j, th3Var, (byte) 2), true, ysbVar2);
+            fg7.s1(i2).O1().j(j, new x9c(this, hdVar, j, th3Var, (byte) 2), true, atbVar2);
             return;
         }
-        ugb.D(yk3Var.getParentActivity(), i2).R(pgb.c(th3Var));
+        vgb.D(yk3Var.getParentActivity(), i2).R(qgb.c(th3Var));
     }
 
     public final boolean k(long j) {
@@ -545,12 +545,12 @@ public abstract class uh3 extends FrameLayout implements jr7, z94 {
             }
         }
         if (i >= 0) {
-            b86 b86Var = this.T;
-            if (i < b86Var.H0()) {
-                b86Var.g1(i, 0);
+            a86 a86Var = this.T;
+            if (i < a86Var.H0()) {
+                a86Var.g1(i, 0);
                 return true;
-            } else if (i > b86Var.L0()) {
-                b86Var.h1(i, 0, true);
+            } else if (i > a86Var.L0()) {
+                a86Var.h1(i, 0, true);
                 return true;
             }
         }
@@ -757,10 +757,10 @@ public abstract class uh3 extends FrameLayout implements jr7, z94 {
     }
 
     public final boolean m() {
-        long j = bgc.h(this.f).n;
-        dbb dbbVar = this.s;
-        if (!dbbVar.K(j)) {
-            if (!dbbVar.I() || dbbVar.g.size() > 3) {
+        long j = dgc.h(this.f).n;
+        ebb ebbVar = this.s;
+        if (!ebbVar.K(j)) {
+            if (!ebbVar.I() || ebbVar.g.size() > 3) {
                 return false;
             }
             return true;
@@ -769,30 +769,30 @@ public abstract class uh3 extends FrameLayout implements jr7, z94 {
     }
 
     public final void n() {
-        lj5 lj5Var = this.K;
-        if (lj5Var == null) {
-            lj5 lj5Var2 = new lj5(getContext(), 1);
-            lj5Var2.i(f(ctb.wj));
-            lj5Var2.q(true);
-            lj5Var2.L = Layout.Alignment.ALIGN_CENTER;
-            lj5Var2.o(0.0f, 29.0f);
-            this.K = lj5Var2;
-            SpannableStringBuilder O2 = gl.O2(ve6.N0("StoriesPremiumHint2").replace('\n', ' '), ctb.xj, 0, new jh3(this, (byte) 1), null);
+        kj5 kj5Var = this.K;
+        if (kj5Var == null) {
+            kj5 kj5Var2 = new kj5(getContext(), 1);
+            kj5Var2.i(f(etb.wj));
+            kj5Var2.q(true);
+            kj5Var2.L = Layout.Alignment.ALIGN_CENTER;
+            kj5Var2.o(0.0f, 29.0f);
+            this.K = kj5Var2;
+            SpannableStringBuilder O2 = gl.O2(ue6.N0("StoriesPremiumHint2").replace('\n', ' '), etb.xj, 0, new jh3(this, (byte) 1), null);
             ClickableSpan[] clickableSpanArr = (ClickableSpan[]) O2.getSpans(0, O2.length(), ClickableSpan.class);
             if (clickableSpanArr != null && clickableSpanArr.length >= 1) {
-                O2.setSpan(new cdc(gl.o()), O2.getSpanStart(clickableSpanArr[0]), O2.getSpanEnd(clickableSpanArr[0]), 33);
+                O2.setSpan(new edc(gl.o()), O2.getSpanStart(clickableSpanArr[0]), O2.getSpanEnd(clickableSpanArr[0]), 33);
             }
-            lj5 lj5Var3 = this.K;
-            lj5Var3.h = lj5.a(O2, lj5Var3.getTextPaint());
+            kj5 kj5Var3 = this.K;
+            kj5Var3.h = kj5.a(O2, kj5Var3.getTextPaint());
             this.K.u(O2);
             this.K.setPadding(gl.M(8.0f), gl.M(24.0f), gl.M(8.0f), 0);
             if (getParent() instanceof FrameLayout) {
-                ((FrameLayout) getParent()).addView(this.K, uxe.e(-1, 150, 51));
+                ((FrameLayout) getParent()).addView(this.K, vxe.e(-1, 150, 51));
             }
-            lj5Var = this.K;
+            kj5Var = this.K;
         }
-        if (lj5Var != null) {
-            if (lj5Var.W) {
+        if (kj5Var != null) {
+            if (kj5Var.W) {
                 jx0.APP_ERROR.a();
             }
             this.K.w();
@@ -800,27 +800,27 @@ public abstract class uh3 extends FrameLayout implements jr7, z94 {
     }
 
     public final void o() {
-        e45 e45Var = tbb.b;
-        if (e45Var != null) {
-            e45Var.d(ctb.w0(null, ctb.cl, false), ctb.w0(null, ctb.dl, false), 0, 0);
+        d45 d45Var = vbb.b;
+        if (d45Var != null) {
+            d45Var.d(etb.w0(null, etb.cl, false), etb.w0(null, etb.dl, false), 0, 0);
         }
-        e45 e45Var2 = tbb.c;
-        if (e45Var2 != null) {
-            e45Var2.d(ctb.w0(null, ctb.el, false), ctb.w0(null, ctb.fl, false), 0, 0);
+        d45 d45Var2 = vbb.c;
+        if (d45Var2 != null) {
+            d45Var2.d(etb.w0(null, etb.el, false), etb.w0(null, etb.fl, false), 0, 0);
         }
-        e45[] e45VarArr = tbb.a;
-        e45 e45Var3 = e45VarArr[0];
-        if (e45Var3 != null) {
-            e45Var3.d(ctb.w0(null, ctb.al, false), ctb.w0(null, ctb.bl, false), 0, 0);
+        d45[] d45VarArr = vbb.a;
+        d45 d45Var3 = d45VarArr[0];
+        if (d45Var3 != null) {
+            d45Var3.d(etb.w0(null, etb.al, false), etb.w0(null, etb.bl, false), 0, 0);
         }
-        e45 e45Var4 = e45VarArr[1];
-        if (e45Var4 != null) {
-            e45Var4.d(ctb.w0(null, ctb.Yk, false), ctb.w0(null, ctb.Zk, false), 0, 0);
+        d45 d45Var4 = d45VarArr[1];
+        if (d45Var4 != null) {
+            d45Var4.d(etb.w0(null, etb.Yk, false), etb.w0(null, etb.Zk, false), 0, 0);
         }
-        if (tbb.d != null) {
-            int w0 = ctb.w0(null, ctb.ok, false);
-            int w02 = ctb.w0(null, ctb.q7, false);
-            tbb.d.d(yn2.f(0.25f, w0, w02), w02, 0, 0);
+        if (vbb.d != null) {
+            int w0 = etb.w0(null, etb.ok, false);
+            int w02 = etb.w0(null, etb.q7, false);
+            vbb.d.d(yn2.f(0.25f, w0, w02), w02, 0, 0);
         }
         int textColor = getTextColor();
         this.U.setTextColor(getTextLogoColor());
@@ -834,14 +834,14 @@ public abstract class uh3 extends FrameLayout implements jr7, z94 {
         try {
             tl tlVar = this.b0;
             if (tlVar != null) {
-                tlVar.k(Integer.valueOf(f(ctb.qi)));
+                tlVar.k(Integer.valueOf(f(etb.qi)));
             }
             ImageView imageView = this.a0;
             if (imageView != null) {
                 imageView.invalidate();
             }
         } catch (Exception e) {
-            ae4.g(e, true);
+            zd4.g(e, true);
         }
     }
 
@@ -849,7 +849,7 @@ public abstract class uh3 extends FrameLayout implements jr7, z94 {
     public final void onAttachedToWindow() {
         super.onAttachedToWindow();
         p(false, false);
-        nr7.f(this.f).b(this, nr7.y5);
+        or7.f(this.f).b(this, or7.y5);
         wj4 wj4Var = this.M0;
         wj4Var.a = true;
         AnimatorSet animatorSet = (AnimatorSet) wj4Var.d;
@@ -862,7 +862,7 @@ public abstract class uh3 extends FrameLayout implements jr7, z94 {
     @Override
     public final void onDetachedFromWindow() {
         super.onDetachedFromWindow();
-        nr7.f(this.f).n(this, nr7.y5);
+        or7.f(this.f).n(this, or7.y5);
         wj4 wj4Var = this.M0;
         wj4Var.a = false;
         ((AnimatorSet) wj4Var.d).cancel();
@@ -934,21 +934,21 @@ public abstract class uh3 extends FrameLayout implements jr7, z94 {
         arrayList4.clear();
         int i = this.b;
         int i2 = this.f;
-        dbb dbbVar = this.s;
+        ebb ebbVar = this.s;
         if (i != 1) {
-            arrayList4.add(new rh3(bgc.h(i2).e()));
-            arrayList = dbbVar.g;
+            arrayList4.add(new rh3(dgc.h(i2).e()));
+            arrayList = ebbVar.g;
         } else {
-            arrayList = dbbVar.h;
+            arrayList = ebbVar.h;
         }
         for (int i3 = 0; i3 < arrayList.size(); i3++) {
             long n = bh3.n(((TL_stories.PeerStories) arrayList.get(i3)).peer);
-            if (n != bgc.h(i2).e()) {
+            if (n != dgc.h(i2).e()) {
                 arrayList4.add(new rh3(n));
             }
         }
         int size = arrayList4.size();
-        if (!dbbVar.I()) {
+        if (!ebbVar.I()) {
             size--;
         }
         if (i == 1) {
@@ -956,22 +956,22 @@ public abstract class uh3 extends FrameLayout implements jr7, z94 {
         } else {
             z3 = false;
         }
-        int max = Math.max(1, Math.max(dbbVar.C(z3), size));
+        int max = Math.max(1, Math.max(ebbVar.C(z3), size));
         this.g0 = null;
-        boolean H = dbbVar.H();
+        boolean H = ebbVar.H();
         hn hnVar = this.U;
         if (H) {
             arrayList2 = arrayList4;
-            if (dbbVar.L(bgc.h(i2).e())) {
-                String M02 = ve6.M0(2131743447, null);
+            if (ebbVar.L(dgc.h(i2).e())) {
+                String M02 = ue6.M0(2131743445, null);
                 if (M02.indexOf("…") > 0) {
                     SpannableStringBuilder spannableStringBuilder = this.j0;
                     if (spannableStringBuilder == null) {
                         spannableStringBuilder = SpannableStringBuilder.valueOf(M02);
-                        tfc tfcVar = new tfc();
-                        spannableStringBuilder.setSpan(tfcVar, spannableStringBuilder.length() - 1, spannableStringBuilder.length(), 0);
-                        tfcVar.a = hnVar;
-                        tfcVar.n = true;
+                        vfc vfcVar = new vfc();
+                        spannableStringBuilder.setSpan(vfcVar, spannableStringBuilder.length() - 1, spannableStringBuilder.length(), 0);
+                        vfcVar.a = hnVar;
+                        vfcVar.n = true;
                         this.j0 = spannableStringBuilder;
                     }
                     this.g0 = spannableStringBuilder;
@@ -982,7 +982,7 @@ public abstract class uh3 extends FrameLayout implements jr7, z94 {
                 if (this.t0 < gl.M(50.0f)) {
                     M0 = null;
                 } else {
-                    M0 = ve6.M0(2131748047, null);
+                    M0 = ue6.M0(2131748047, null);
                 }
                 this.g0 = M0;
             }
@@ -991,13 +991,13 @@ public abstract class uh3 extends FrameLayout implements jr7, z94 {
             if (this.t0 < gl.M(50.0f)) {
                 G = null;
             } else {
-                G = ve6.G(max, "Stories", new Object[0]);
+                G = ue6.G(max, "Stories", new Object[0]);
             }
             this.g0 = G;
         }
         if (!this.h0) {
             CharSequence charSequence = this.g0;
-            if (z && !ve6.a0) {
+            if (z && !ue6.a0) {
                 z6 = true;
             } else {
                 z6 = false;
@@ -1015,7 +1015,7 @@ public abstract class uh3 extends FrameLayout implements jr7, z94 {
         this.a.a(z5, z);
         arrayList6.clear();
         for (int i4 = 0; i4 < arrayList2.size(); i4++) {
-            if (((rh3) arrayList2.get(i4)).c != bgc.h(i2).n || m()) {
+            if (((rh3) arrayList2.get(i4)).c != dgc.h(i2).n || m()) {
                 arrayList6.add((rh3) arrayList2.get(i4));
                 if (arrayList6.size() >= 3) {
                     break;
@@ -1073,14 +1073,14 @@ public abstract class uh3 extends FrameLayout implements jr7, z94 {
     @Override
     public void setTranslationY(float f) {
         super.setTranslationY(f);
-        lj5 lj5Var = this.K;
-        if (lj5Var != null) {
-            lj5Var.setTranslationY(f);
+        kj5 kj5Var = this.K;
+        if (kj5Var != null) {
+            kj5Var.setTranslationY(f);
         }
     }
 
     @Override
-    public final void v(int i, float f, float f2, aa4 aa4Var) {
+    public final void v(int i, float f, float f2, z94 z94Var) {
         if (i == 1) {
             d();
         }

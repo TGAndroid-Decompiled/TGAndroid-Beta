@@ -1,14 +1,24 @@
 package defpackage;
 public final class f84 {
-    public final int a;
-    public final int b;
-    public final int c;
-    public final ppa d;
+    public boolean a;
+    public dk8 b;
+    public int c;
+    public boolean d;
+    public byte e;
 
-    public f84(int i, int i2, int i3, ppa ppaVar) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
-        this.d = ppaVar;
+    public f84(dk8 dk8Var) {
+        this.b = dk8Var;
+    }
+
+    public final void a(int i) {
+        boolean z;
+        boolean z2 = this.a;
+        if (i > 0) {
+            z = true;
+        } else {
+            z = false;
+        }
+        this.a = z2 | z;
+        this.c += i;
     }
 }

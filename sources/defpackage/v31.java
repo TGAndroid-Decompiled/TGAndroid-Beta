@@ -26,7 +26,7 @@ public final class v31 {
             return new v31(sharedMemory);
         } catch (Exception e2) {
             e = e2;
-            ald.g("BundleableByteArray", "Failed to allocate shared memory for byte array, size=" + bArr.length, e);
+            bld.g("BundleableByteArray", "Failed to allocate shared memory for byte array, size=" + bArr.length, e);
             if (sharedMemory != null) {
                 sharedMemory.close();
             }

@@ -1,43 +1,45 @@
 package defpackage;
+public final class cr3 implements i06 {
+    public static final cr3 a = new Object();
+    public static final gr8 b = new gr8("kotlin.Double", fr8.c);
 
-import java.math.RoundingMode;
-public abstract class cr3 {
-    public static final int[] a;
+    @Override
+    public final void b(m30 m30Var, Object obj) {
+        double doubleValue = ((Number) obj).doubleValue();
+        kk1 kk1Var = (kk1) ((z31) m30Var.b).c;
+        if (m30Var.a) {
+            m30Var.k(String.valueOf(doubleValue));
+        } else {
+            kk1Var.c(String.valueOf(doubleValue));
+        }
+        if (!Double.isInfinite(doubleValue) && !Double.isNaN(doubleValue)) {
+            return;
+        }
+        Double valueOf = Double.valueOf(doubleValue);
+        String kk1Var2 = kk1Var.toString();
+        throw new IllegalArgumentException("Unexpected special floating-point value " + valueOf + ". By default, non-finite floating point values are prohibited because they do not conform JSON specification. It is possible to deserialize them using 'JsonBuilder.allowSpecialFloatingPointValues = true'\nCurrent output: " + ((Object) kwe.b(-1, kk1Var2)));
+    }
 
-    static {
-        int[] iArr = new int[RoundingMode.values().length];
-        a = iArr;
+    @Override
+    public final Object c(qqf qqfVar) {
+        i7c i7cVar = (i7c) qqfVar.d;
+        String k = i7cVar.k();
         try {
-            iArr[RoundingMode.UNNECESSARY.ordinal()] = 1;
-        } catch (NoSuchFieldError unused) {
+            double parseDouble = Double.parseDouble(k);
+            if (!Double.isInfinite(parseDouble) && !Double.isNaN(parseDouble)) {
+                return Double.valueOf(parseDouble);
+            }
+            Double valueOf = Double.valueOf(parseDouble);
+            i7c.m(i7cVar, "Unexpected special floating-point value " + valueOf + ". By default, non-finite floating point values are prohibited because they do not conform JSON specification", 0, 2);
+            throw null;
+        } catch (IllegalArgumentException unused) {
+            i7c.m(i7cVar, "Failed to parse type 'double' for input '" + k + '\'', 0, 6);
+            throw null;
         }
-        try {
-            a[RoundingMode.FLOOR.ordinal()] = 2;
-        } catch (NoSuchFieldError unused2) {
-        }
-        try {
-            a[RoundingMode.CEILING.ordinal()] = 3;
-        } catch (NoSuchFieldError unused3) {
-        }
-        try {
-            a[RoundingMode.DOWN.ordinal()] = 4;
-        } catch (NoSuchFieldError unused4) {
-        }
-        try {
-            a[RoundingMode.UP.ordinal()] = 5;
-        } catch (NoSuchFieldError unused5) {
-        }
-        try {
-            a[RoundingMode.HALF_EVEN.ordinal()] = 6;
-        } catch (NoSuchFieldError unused6) {
-        }
-        try {
-            a[RoundingMode.HALF_UP.ordinal()] = 7;
-        } catch (NoSuchFieldError unused7) {
-        }
-        try {
-            a[RoundingMode.HALF_DOWN.ordinal()] = 8;
-        } catch (NoSuchFieldError unused8) {
-        }
+    }
+
+    @Override
+    public final mda d() {
+        return b;
     }
 }

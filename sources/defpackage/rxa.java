@@ -1,25 +1,30 @@
 package defpackage;
 
-import android.content.DialogInterface;
-public final class rxa implements DialogInterface.OnDismissListener {
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.TwoStepVerificationActivity;
+public final class rxa implements RequestDelegate {
     public final byte a;
-    public final wza b;
+    public final xza b;
+    public final TwoStepVerificationActivity c;
+    public final boolean d;
 
-    public rxa(wza wzaVar, byte b) {
+    public rxa(xza xzaVar, TwoStepVerificationActivity twoStepVerificationActivity, boolean z, byte b) {
         this.a = b;
-        this.b = wzaVar;
+        this.b = xzaVar;
+        this.c = twoStepVerificationActivity;
+        this.d = z;
     }
 
     @Override
-    public final void onDismiss(DialogInterface dialogInterface) {
-        byte b = this.a;
-        wza wzaVar = this.b;
-        switch (b) {
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        switch (this.a) {
             case 0:
-                wzaVar.b2.setLoading(false);
+                gl.d3(new xxa(this.b, tLObject, this.c, this.d, tL_error));
                 return;
             default:
-                wzaVar.b2.setLoading(false);
+                gl.d3(new xxa(this.b, tL_error, this.c, tLObject, this.d));
                 return;
         }
     }

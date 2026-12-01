@@ -1,98 +1,99 @@
 package defpackage;
+public abstract class wcc {
+    public static final yd3 a = new yd3("UNDEFINED", (byte) 2);
+    public static final yd3 b = new yd3("REUSABLE_CLAIMED", (byte) 2);
 
-import android.content.Context;
-import android.content.res.Resources;
-import android.graphics.Typeface;
-import android.util.Log;
-import java.io.File;
-import java.lang.reflect.Array;
-import java.lang.reflect.Constructor;
-import java.lang.reflect.InvocationTargetException;
-import java.lang.reflect.Method;
-public class wcc extends o7f {
-    public static Class a = null;
-    public static Constructor b = null;
-    public static Method c = null;
-    public static Method d = null;
-    public static boolean e = false;
-
-    public static boolean f(Object obj, String str, int i, boolean z) {
-        g();
-        try {
-            return ((Boolean) c.invoke(obj, str, Integer.valueOf(i), Boolean.valueOf(z))).booleanValue();
-        } catch (IllegalAccessException | InvocationTargetException e2) {
-            qmb.h(e2);
-            return false;
+    public static void a(int i, Object obj) {
+        if (obj != null && !b(i, obj)) {
+            ClassCastException classCastException = new ClassCastException(rw6.o(obj.getClass().getName(), " cannot be cast to ", nm9.j(i, "kotlin.jvm.functions.Function")));
+            uu5.d(classCastException, wcc.class.getName());
+            throw classCastException;
         }
     }
 
-    public static void g() {
-        Method method;
-        Class<?> cls;
-        Method method2;
-        if (e) {
+    public static boolean b(int i, Object obj) {
+        int i2;
+        if (obj instanceof hu4) {
+            if (obj instanceof qu4) {
+                i2 = ((qu4) obj).getArity();
+            } else if (obj instanceof qt4) {
+                i2 = 0;
+            } else if (obj instanceof st4) {
+                i2 = 1;
+            } else if (obj instanceof gu4) {
+                i2 = 2;
+            } else if (obj instanceof iu4) {
+                i2 = 3;
+            } else {
+                i2 = -1;
+            }
+            if (i2 == i) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public static final void c(dy2 dy2Var, Object obj) {
+        Object br2Var;
+        dec decVar;
+        if (dy2Var instanceof eq3) {
+            eq3 eq3Var = (eq3) dy2Var;
+            ty2 ty2Var = eq3Var.d;
+            ey2 ey2Var = eq3Var.e;
+            Throwable a2 = cj9.a(obj);
+            if (a2 == null) {
+                br2Var = obj;
+            } else {
+                br2Var = new br2(a2, false);
+            }
+            if (ty2Var.d(ey2Var.getContext())) {
+                eq3Var.f = br2Var;
+                eq3Var.c = 1;
+                ty2Var.c(ey2Var.getContext(), eq3Var);
+                return;
+            }
+            f64 a3 = hwb.a();
+            if (a3.c >= 4294967296L) {
+                eq3Var.f = br2Var;
+                eq3Var.c = 1;
+                js jsVar = a3.e;
+                if (jsVar == null) {
+                    jsVar = new js();
+                    a3.e = jsVar;
+                }
+                jsVar.addLast(eq3Var);
+                return;
+            }
+            a3.g(true);
+            try {
+                gy5 gy5Var = (gy5) ey2Var.getContext().get(pi5.c);
+                if (gy5Var != null && !gy5Var.isActive()) {
+                    eq3Var.resumeWith(m3f.a(gy5Var.getCancellationException()));
+                } else {
+                    Object obj2 = eq3Var.h;
+                    qy2 context = ey2Var.getContext();
+                    Object c = xnd.c(context, obj2);
+                    if (c != xnd.a) {
+                        decVar = qje.c(ey2Var, context, c);
+                    } else {
+                        decVar = null;
+                    }
+                    ey2Var.resumeWith(obj);
+                    if (decVar == null || decVar.S()) {
+                        xnd.a(context, c);
+                    }
+                }
+                do {
+                } while (a3.i());
+            } finally {
+                try {
+                    return;
+                } finally {
+                }
+            }
             return;
         }
-        e = true;
-        Constructor<?> constructor = null;
-        try {
-            cls = Class.forName("android.graphics.FontFamily");
-            Constructor<?> constructor2 = cls.getConstructor(null);
-            method2 = cls.getMethod("addFontWeightStyle", String.class, Integer.TYPE, Boolean.TYPE);
-            method = Typeface.class.getMethod("createFromFamiliesWithDefault", Array.newInstance(cls, 1).getClass());
-            constructor = constructor2;
-        } catch (ClassNotFoundException | NoSuchMethodException e2) {
-            Log.e("TypefaceCompatApi21Impl", e2.getClass().getName(), e2);
-            method = null;
-            cls = null;
-            method2 = null;
-        }
-        b = constructor;
-        a = cls;
-        c = method2;
-        d = method;
-    }
-
-    @Override
-    public Typeface a(Context context, cq4 cq4Var, Resources resources, int i) {
-        dq4[] dq4VarArr;
-        g();
-        try {
-            Object newInstance = b.newInstance(null);
-            for (dq4 dq4Var : cq4Var.a) {
-                File c2 = r7f.c(context);
-                if (c2 == null) {
-                    return null;
-                }
-                try {
-                    if (r7f.a(c2, resources, dq4Var.f) && f(newInstance, c2.getPath(), dq4Var.b, dq4Var.c)) {
-                        c2.delete();
-                    }
-                } catch (RuntimeException unused) {
-                } catch (Throwable th) {
-                    c2.delete();
-                    throw th;
-                }
-                c2.delete();
-                return null;
-            }
-            g();
-            try {
-                Object newInstance2 = Array.newInstance(a, 1);
-                Array.set(newInstance2, 0, newInstance);
-                return (Typeface) d.invoke(null, newInstance2);
-            } catch (IllegalAccessException | InvocationTargetException e2) {
-                qmb.h(e2);
-                return null;
-            }
-        } catch (IllegalAccessException | InstantiationException | InvocationTargetException e3) {
-            qmb.h(e3);
-            return null;
-        }
-    }
-
-    @Override
-    public android.graphics.Typeface b(android.content.Context r3, defpackage.gq4[] r4, int r5) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.wcc.b(android.content.Context, gq4[], int):android.graphics.Typeface");
+        dy2Var.resumeWith(obj);
     }
 }

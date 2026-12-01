@@ -1,16 +1,31 @@
 package defpackage;
 
-import java.util.Arrays;
-public final class m2f extends fxe {
-    public final byte[] c;
+import android.os.Bundle;
+import com.google.android.gms.tasks.TaskCompletionSource;
+public final class m2f extends xgd {
+    public final byte c;
+    public final TaskCompletionSource d;
 
-    public m2f(byte[] bArr) {
-        super(Arrays.copyOfRange(bArr, 0, 25));
-        this.c = bArr;
+    public m2f(TaskCompletionSource taskCompletionSource, byte b) {
+        super((byte) 0);
+        this.c = b;
+        this.d = taskCompletionSource;
     }
 
     @Override
-    public final byte[] T() {
-        return this.c;
+    public final void U(Bundle bundle) {
+        byte b = this.c;
+        TaskCompletionSource taskCompletionSource = this.d;
+        switch (b) {
+            case 0:
+                taskCompletionSource.setResult(bundle);
+                return;
+            case 1:
+                taskCompletionSource.setResult(bundle);
+                return;
+            default:
+                taskCompletionSource.setResult(bundle);
+                return;
+        }
     }
 }

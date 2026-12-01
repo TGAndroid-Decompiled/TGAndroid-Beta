@@ -14,29 +14,29 @@ public final class kx implements vf3 {
     }
 
     @Override
-    public final void a(tpb tpbVar, tpb tpbVar2, int i) {
-        y34 y34Var;
+    public final void a(vpb vpbVar, vpb vpbVar2, int i) {
+        x34 x34Var;
         String.valueOf(this.a);
         if (i == 1) {
-            y34Var = new y34((byte) 0);
+            x34Var = new x34((byte) 0);
         } else {
-            y34Var = new y34((byte) 3);
+            x34Var = new x34((byte) 3);
         }
-        for (fm6 fm6Var = (fm6) tpbVar.f; fm6Var != null && fm6Var != tpbVar2; fm6Var = (fm6) fm6Var.f) {
-            y34Var.b(fm6Var);
+        for (em6 em6Var = (em6) vpbVar.f; em6Var != null && em6Var != vpbVar2; em6Var = (em6) em6Var.f) {
+            x34Var.b(em6Var);
         }
-        y34Var.g();
-        fm6 fm6Var2 = (fm6) tpbVar.f;
-        y34Var.f = fm6Var2;
-        if (fm6Var2 != null) {
-            fm6Var2.e = y34Var;
+        x34Var.g();
+        em6 em6Var2 = (em6) vpbVar.f;
+        x34Var.f = em6Var2;
+        if (em6Var2 != null) {
+            em6Var2.e = x34Var;
         }
-        y34Var.e = tpbVar;
-        tpbVar.f = y34Var;
-        fm6 fm6Var3 = (fm6) tpbVar.b;
-        y34Var.b = fm6Var3;
-        if (((fm6) y34Var.f) == null) {
-            fm6Var3.d = y34Var;
+        x34Var.e = vpbVar;
+        vpbVar.f = x34Var;
+        em6 em6Var3 = (em6) vpbVar.b;
+        x34Var.b = em6Var3;
+        if (((em6) x34Var.f) == null) {
+            em6Var3.d = x34Var;
         }
     }
 

@@ -14,11 +14,11 @@ public final class c61 {
     public final String b;
 
     static {
-        String a = a5f.a("hts/frbslgiggolai.o/0clgbthfra=snpoo", "tp:/ieaeogn.ogepscmvc/o/ac?omtjo_rt3");
+        String a = b5f.a("hts/frbslgiggolai.o/0clgbthfra=snpoo", "tp:/ieaeogn.ogepscmvc/o/ac?omtjo_rt3");
         c = a;
-        String a2 = a5f.a("hts/frbslgigp.ogepscmv/ieo/eaybtho", "tp:/ieaeogn-agolai.o/1frlglgc/aclg");
-        String a3 = a5f.a("AzSCki82AwsLzKd5O8zo", "IayckHiZRO1EFl1aGoK");
-        d = DesugarCollections.unmodifiableSet(new HashSet(Arrays.asList(new w44("proto"), new w44("json"))));
+        String a2 = b5f.a("hts/frbslgigp.ogepscmv/ieo/eaybtho", "tp:/ieaeogn-agolai.o/1frlglgc/aclg");
+        String a3 = b5f.a("AzSCki82AwsLzKd5O8zo", "IayckHiZRO1EFl1aGoK");
+        d = DesugarCollections.unmodifiableSet(new HashSet(Arrays.asList(new v44("proto"), new v44("json"))));
         e = new c61(a, null);
         f = new c61(a2, a3);
     }
@@ -42,13 +42,13 @@ public final class c61 {
                     }
                     return new c61(str3, str2);
                 }
-                ue6.j("Missing endpoint in CCTDestination extras");
+                te6.i("Missing endpoint in CCTDestination extras");
                 return null;
             }
-            ue6.j("Extra is not a valid encoded LegacyFlgDestination");
+            te6.i("Extra is not a valid encoded LegacyFlgDestination");
             return null;
         }
-        ue6.j("Version marker missing from extras");
+        te6.i("Version marker missing from extras");
         return null;
     }
 }

@@ -1,53 +1,33 @@
 package defpackage;
 
-import android.content.Context;
-import android.os.Build;
-import android.os.UserManager;
-public abstract class rfd {
-    public static volatile UserManager a;
-    public static volatile boolean b;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Parcel;
+public final class rfd implements IInterface {
+    public final IBinder a;
 
-    static {
-        boolean z;
-        if (Build.VERSION.SDK_INT >= 24) {
-            z = true;
-        } else {
-            z = false;
-        }
-        b = !z;
+    public rfd(IBinder iBinder) {
+        this.a = iBinder;
     }
 
-    public static boolean a(Context context) {
-        if (Build.VERSION.SDK_INT >= 24) {
-            boolean z = b;
-            if (!z) {
-                UserManager userManager = a;
-                if (userManager == null) {
-                    synchronized (rfd.class) {
-                        userManager = a;
-                        if (userManager == null) {
-                            UserManager userManager2 = (UserManager) context.getSystemService(UserManager.class);
-                            a = userManager2;
-                            if (userManager2 == null) {
-                                b = true;
-                                z = true;
-                            } else {
-                                userManager = userManager2;
-                            }
-                        }
-                    }
-                }
-                z = userManager.isUserUnlocked();
-                b = z;
-                if (z) {
-                    a = null;
-                }
-            }
-            if (!z) {
-                return true;
-            }
-            return false;
+    public final void a(yxd yxdVar, ux4 ux4Var) {
+        Parcel obtain = Parcel.obtain();
+        Parcel obtain2 = Parcel.obtain();
+        try {
+            obtain.writeInterfaceToken("com.google.android.gms.common.internal.IGmsServiceBroker");
+            obtain.writeStrongBinder(yxdVar);
+            obtain.writeInt(1);
+            laf.a(ux4Var, obtain, 0);
+            this.a.transact(46, obtain, obtain2, 0);
+            obtain2.readException();
+        } finally {
+            obtain2.recycle();
+            obtain.recycle();
         }
-        return false;
+    }
+
+    @Override
+    public final IBinder asBinder() {
+        return this.a;
     }
 }

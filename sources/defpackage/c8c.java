@@ -1,14 +1,31 @@
 package defpackage;
-public final class c8c {
-    public float a;
-    public float b;
-    public float c;
-    public float d;
-    public float e;
-    public float f;
-    public float[] g;
-    public float[] h;
-    public float[] i;
-    public float[] j;
-    public float[] k;
+
+import java.util.Iterator;
+import java.util.Map;
+public abstract class c8c implements Iterator {
+    public final Iterator a;
+
+    public c8c(Iterator it) {
+        it.getClass();
+        this.a = it;
+    }
+
+    public Object a(Object obj) {
+        return ((Map.Entry) obj).getValue();
+    }
+
+    @Override
+    public final boolean hasNext() {
+        return this.a.hasNext();
+    }
+
+    @Override
+    public final Object next() {
+        return a(this.a.next());
+    }
+
+    @Override
+    public final void remove() {
+        this.a.remove();
+    }
 }

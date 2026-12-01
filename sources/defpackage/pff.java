@@ -1,90 +1,30 @@
 package defpackage;
 
-import android.content.ComponentName;
 import android.content.Context;
-import android.content.Intent;
-import android.content.ServiceConnection;
-import android.os.Build;
-import android.os.IBinder;
-import android.os.StrictMode;
-import java.util.HashMap;
-public final class pff implements ServiceConnection {
-    public final HashMap a = new HashMap();
-    public byte b = 2;
-    public boolean c;
-    public IBinder d;
-    public final fdf e;
-    public ComponentName f;
-    public final rjf h;
+import android.util.Log;
+public abstract class pff {
+    public static final wxd a;
+    public static final wxd b;
+    public static Context c;
 
-    public pff(rjf rjfVar, fdf fdfVar) {
-        this.h = rjfVar;
-        this.e = fdfVar;
+    static {
+        new wxd(gxe.U("0\u0082\u0005È0\u0082\u0003° \u0003\u0002\u0001\u0002\u0002\u0014\u007f¢fú§p\u0085xb±"), (byte) 0);
+        new wxd(gxe.U("0\u0082\u0006\u00040\u0082\u0003ì \u0003\u0002\u0001\u0002\u0002\u0014QÕÛ\u0004÷XçB\u0086<"), (byte) 1);
+        new wxd(gxe.U("0\u0082\u0005È0\u0082\u0003° \u0003\u0002\u0001\u0002\u0002\u0014\u0010\u008ae\bsù/\u008eQí"), (byte) 2);
+        new wxd(gxe.U("0\u0082\u0006\u00040\u0082\u0003ì \u0003\u0002\u0001\u0002\u0002\u0014\u0003£²\u00ad×árÊkì"), (byte) 3);
+        a = new wxd(gxe.U("0\u0082\u0004C0\u0082\u0003+ \u0003\u0002\u0001\u0002\u0002\t\u0000Âà\u0087FdJ0\u008d0"), (byte) 4);
+        b = new wxd(gxe.U("0\u0082\u0004¨0\u0082\u0003\u0090 \u0003\u0002\u0001\u0002\u0002\t\u0000Õ\u0085¸l}ÓNõ0"), (byte) 5);
     }
 
-    public final zt2 a(String str) {
-        try {
-            Intent a = khd.a(this.h.b, this.e);
-            this.b = (byte) 3;
-            StrictMode.VmPolicy vmPolicy = StrictMode.getVmPolicy();
-            if (Build.VERSION.SDK_INT >= 31) {
-                StrictMode.setVmPolicy(qrd.a(new StrictMode.VmPolicy.Builder(vmPolicy)).build());
-            }
-            try {
-                rjf rjfVar = this.h;
-                m25 m25Var = rjfVar.d;
-                Context context = rjfVar.b;
-                fdf fdfVar = this.e;
-                boolean S = m25Var.S(context, str, a, this, 4225);
-                this.c = S;
-                if (S) {
-                    rjfVar.c.sendMessageDelayed(rjfVar.c.obtainMessage(1, fdfVar), rjfVar.f);
-                    return zt2.f;
+    public static synchronized void a(Context context) {
+        synchronized (pff.class) {
+            if (c == null) {
+                if (context != null) {
+                    c = context.getApplicationContext();
                 }
-                this.b = (byte) 2;
-                try {
-                    rjfVar.d.Q(rjfVar.b, this);
-                } catch (IllegalArgumentException unused) {
-                }
-                return new zt2(16, null, null);
-            } finally {
-                StrictMode.setVmPolicy(vmPolicy);
+                return;
             }
-        } catch (zgd e) {
-            return e.a;
-        }
-    }
-
-    @Override
-    public final void onBindingDied(ComponentName componentName) {
-        onServiceDisconnected(componentName);
-    }
-
-    @Override
-    public final void onServiceConnected(ComponentName componentName, IBinder iBinder) {
-        rjf rjfVar = this.h;
-        synchronized (rjfVar.a) {
-            rjfVar.c.removeMessages(1, this.e);
-            this.d = iBinder;
-            this.f = componentName;
-            for (ServiceConnection serviceConnection : this.a.values()) {
-                serviceConnection.onServiceConnected(componentName, iBinder);
-            }
-            this.b = (byte) 1;
-        }
-    }
-
-    @Override
-    public final void onServiceDisconnected(ComponentName componentName) {
-        rjf rjfVar = this.h;
-        synchronized (rjfVar.a) {
-            rjfVar.c.removeMessages(1, this.e);
-            this.d = null;
-            this.f = componentName;
-            for (ServiceConnection serviceConnection : this.a.values()) {
-                serviceConnection.onServiceDisconnected(componentName);
-            }
-            this.b = (byte) 2;
+            Log.w("GoogleCertificates", "GoogleCertificates has been initialized already");
         }
     }
 }

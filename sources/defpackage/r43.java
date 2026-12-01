@@ -8,7 +8,7 @@ import android.widget.TextView;
 import org.telegram.ui.Components.Crop.CropAreaView;
 public abstract class r43 extends FrameLayout {
     public boolean E;
-    public final jgb a;
+    public final kgb a;
     public final lm b;
     public final lm c;
     public final q43 d;
@@ -20,15 +20,15 @@ public abstract class r43 extends FrameLayout {
     public final int[] s;
     public final int[] w;
     public final a53 x;
-    public cdb y;
+    public ddb y;
 
-    public r43(Context context, jgb jgbVar) {
+    public r43(Context context, kgb kgbVar) {
         super(context);
         this.r = 0.0f;
         this.s = new int[2];
         this.w = new int[2];
         this.x = new Object();
-        this.a = jgbVar;
+        this.a = kgbVar;
         q43 q43Var = new q43(this, context);
         this.d = q43Var;
         q53 q53Var = q53.h;
@@ -36,25 +36,25 @@ public abstract class r43 extends FrameLayout {
         this.c = new lm(this, 0L, 360L, q53Var);
         o43 o43Var = new o43(this, context, (byte) 0);
         this.f = o43Var;
-        o43Var.setListener(new m25(this));
+        o43Var.setListener(new l25(this));
         addView(o43Var);
         FrameLayout frameLayout = new FrameLayout(context);
         this.e = frameLayout;
-        addView(frameLayout, uxe.e(-1, -1, 119));
+        addView(frameLayout, vxe.e(-1, -1, 119));
         z43 z43Var = new z43(context);
         this.h = z43Var;
         z43Var.setListener(new p43(this, (byte) 0));
-        frameLayout.addView(z43Var, uxe.d(-1, -2.0f, 81, 0.0f, 0.0f, 0.0f, 52.0f));
+        frameLayout.addView(z43Var, vxe.d(-1, -2.0f, 81, 0.0f, 0.0f, 0.0f, 52.0f));
         FrameLayout frameLayout2 = new FrameLayout(context);
         this.n = frameLayout2;
-        frameLayout.addView(frameLayout2, uxe.d(-1, 52.0f, 80, 0.0f, 0.0f, 0.0f, 0.0f));
+        frameLayout.addView(frameLayout2, vxe.d(-1, 52.0f, 80, 0.0f, 0.0f, 0.0f, 0.0f));
         TextView textView = new TextView(context);
         et2.s(textView, 1, 14.0f);
-        textView.setBackground(ctb.f0(-12763843, 0, -1));
+        textView.setBackground(etb.f0(-12763843, 0, -1));
         textView.setTextColor(-1);
-        textView.setText(ve6.M0(2131752562, null));
+        textView.setText(ue6.M0(2131752562, null));
         textView.setPadding(gl.M(12.0f), 0, gl.M(12.0f), 0);
-        frameLayout2.addView(textView, uxe.e(-2, -1, 115));
+        frameLayout2.addView(textView, vxe.e(-2, -1, 115));
         textView.setOnClickListener(new View.OnClickListener(this) {
             public final r43 b;
 
@@ -68,7 +68,7 @@ public abstract class r43 extends FrameLayout {
                 r43 r43Var = this.b;
                 switch (b) {
                     case 0:
-                        ((fgb) r43Var).F.l0(-1, false, true);
+                        ((ggb) r43Var).F.l0(-1, false, true);
                         return;
                     case 1:
                         r43Var.f.l(true);
@@ -79,14 +79,14 @@ public abstract class r43 extends FrameLayout {
                         r43Var.d.invalidate();
                         return;
                     default:
-                        cdb cdbVar = r43Var.y;
-                        if (cdbVar != null) {
-                            cdbVar.m0 = new kr6();
+                        ddb ddbVar = r43Var.y;
+                        if (ddbVar != null) {
+                            ddbVar.m0 = new jr6();
                             r43Var.f.a(r43Var.y.m0);
-                            cdb cdbVar2 = r43Var.y;
-                            cdbVar2.m0.z = cdbVar2.Q;
+                            ddb ddbVar2 = r43Var.y;
+                            ddbVar2.m0.z = ddbVar2.Q;
                         }
-                        ((fgb) r43Var).F.l0(-1, false, true);
+                        ((ggb) r43Var).F.l0(-1, false, true);
                         return;
                 }
             }
@@ -94,11 +94,11 @@ public abstract class r43 extends FrameLayout {
         TextView textView2 = new TextView(context);
         textView2.setTextSize(1, 14.0f);
         textView2.setTypeface(gl.o());
-        textView2.setBackground(ctb.f0(-12763843, 0, -1));
+        textView2.setBackground(etb.f0(-12763843, 0, -1));
         textView2.setTextColor(-1);
-        textView2.setText(ve6.M0(2131751653, null));
+        textView2.setText(ue6.M0(2131751653, null));
         textView2.setPadding(gl.M(12.0f), 0, gl.M(12.0f), 0);
-        frameLayout2.addView(textView2, uxe.e(-2, -1, 113));
+        frameLayout2.addView(textView2, vxe.e(-2, -1, 113));
         textView2.setOnClickListener(new View.OnClickListener(this) {
             public final r43 b;
 
@@ -112,7 +112,7 @@ public abstract class r43 extends FrameLayout {
                 r43 r43Var = this.b;
                 switch (b) {
                     case 0:
-                        ((fgb) r43Var).F.l0(-1, false, true);
+                        ((ggb) r43Var).F.l0(-1, false, true);
                         return;
                     case 1:
                         r43Var.f.l(true);
@@ -123,14 +123,14 @@ public abstract class r43 extends FrameLayout {
                         r43Var.d.invalidate();
                         return;
                     default:
-                        cdb cdbVar = r43Var.y;
-                        if (cdbVar != null) {
-                            cdbVar.m0 = new kr6();
+                        ddb ddbVar = r43Var.y;
+                        if (ddbVar != null) {
+                            ddbVar.m0 = new jr6();
                             r43Var.f.a(r43Var.y.m0);
-                            cdb cdbVar2 = r43Var.y;
-                            cdbVar2.m0.z = cdbVar2.Q;
+                            ddb ddbVar2 = r43Var.y;
+                            ddbVar2.m0.z = ddbVar2.Q;
                         }
-                        ((fgb) r43Var).F.l0(-1, false, true);
+                        ((ggb) r43Var).F.l0(-1, false, true);
                         return;
                 }
             }
@@ -138,11 +138,11 @@ public abstract class r43 extends FrameLayout {
         TextView textView3 = new TextView(context);
         textView3.setTextSize(1, 14.0f);
         textView3.setTypeface(gl.o());
-        textView3.setBackground(ctb.f0(-12763843, 0, -1));
+        textView3.setBackground(etb.f0(-12763843, 0, -1));
         textView3.setTextColor(-15098625);
-        textView3.setText(ve6.M0(2131744334, null));
+        textView3.setText(ue6.M0(2131744332, null));
         textView3.setPadding(gl.M(12.0f), 0, gl.M(12.0f), 0);
-        frameLayout2.addView(textView3, uxe.e(-2, -1, 117));
+        frameLayout2.addView(textView3, vxe.e(-2, -1, 117));
         textView3.setOnClickListener(new View.OnClickListener(this) {
             public final r43 b;
 
@@ -156,7 +156,7 @@ public abstract class r43 extends FrameLayout {
                 r43 r43Var = this.b;
                 switch (b) {
                     case 0:
-                        ((fgb) r43Var).F.l0(-1, false, true);
+                        ((ggb) r43Var).F.l0(-1, false, true);
                         return;
                     case 1:
                         r43Var.f.l(true);
@@ -167,14 +167,14 @@ public abstract class r43 extends FrameLayout {
                         r43Var.d.invalidate();
                         return;
                     default:
-                        cdb cdbVar = r43Var.y;
-                        if (cdbVar != null) {
-                            cdbVar.m0 = new kr6();
+                        ddb ddbVar = r43Var.y;
+                        if (ddbVar != null) {
+                            ddbVar.m0 = new jr6();
                             r43Var.f.a(r43Var.y.m0);
-                            cdb cdbVar2 = r43Var.y;
-                            cdbVar2.m0.z = cdbVar2.Q;
+                            ddb ddbVar2 = r43Var.y;
+                            ddbVar2.m0.z = ddbVar2.Q;
                         }
-                        ((fgb) r43Var).F.l0(-1, false, true);
+                        ((ggb) r43Var).F.l0(-1, false, true);
                         return;
                 }
             }
@@ -182,29 +182,29 @@ public abstract class r43 extends FrameLayout {
     }
 
     public int getCurrentHeight() {
-        cdb cdbVar = this.y;
-        if (cdbVar == null) {
+        ddb ddbVar = this.y;
+        if (ddbVar == null) {
             return 1;
         }
-        int i = cdbVar.Q;
-        jgb jgbVar = this.a;
+        int i = ddbVar.Q;
+        kgb kgbVar = this.a;
         if (i != 90 && i != 270) {
-            return jgbVar.getContentHeight();
+            return kgbVar.getContentHeight();
         }
-        return jgbVar.getContentWidth();
+        return kgbVar.getContentWidth();
     }
 
     public int getCurrentWidth() {
-        cdb cdbVar = this.y;
-        if (cdbVar == null) {
+        ddb ddbVar = this.y;
+        if (ddbVar == null) {
             return 1;
         }
-        int i = cdbVar.Q;
-        jgb jgbVar = this.a;
+        int i = ddbVar.Q;
+        kgb kgbVar = this.a;
         if (i != 90 && i != 270) {
-            return jgbVar.getContentWidth();
+            return kgbVar.getContentWidth();
         }
-        return jgbVar.getContentHeight();
+        return kgbVar.getContentHeight();
     }
 
     @Override
@@ -239,39 +239,39 @@ public abstract class r43 extends FrameLayout {
         this.a.invalidate();
     }
 
-    public void setEntry(cdb cdbVar) {
+    public void setEntry(ddb ddbVar) {
         a53 a53Var;
         boolean z;
-        if (cdbVar == null) {
+        if (ddbVar == null) {
             return;
         }
-        this.y = cdbVar;
+        this.y = ddbVar;
         this.E = false;
         o43 o43Var = this.f;
         o43Var.K = true;
         getLocationOnScreen(this.s);
         int[] iArr = this.w;
-        jgb jgbVar = this.a;
-        jgbVar.getLocationOnScreen(iArr);
-        kr6 kr6Var = cdbVar.m0;
-        if (kr6Var == null) {
-            kr6Var = null;
+        kgb kgbVar = this.a;
+        kgbVar.getLocationOnScreen(iArr);
+        jr6 jr6Var = ddbVar.m0;
+        if (jr6Var == null) {
+            jr6Var = null;
         }
-        o43Var.p(cdbVar.Q, this.x, kr6Var);
+        o43Var.p(ddbVar.Q, this.x, jr6Var);
         float rotation = o43Var.getRotation();
         z43 z43Var = this.h;
         z43Var.setRotation(rotation);
         lm lmVar = this.b;
-        if (kr6Var != null) {
-            z43Var.b(kr6Var.d);
-            if (kr6Var.k != 0) {
+        if (jr6Var != null) {
+            z43Var.b(jr6Var.d);
+            if (jr6Var.k != 0) {
                 z = true;
             } else {
                 z = false;
             }
             z43Var.setRotated(z);
-            z43Var.setMirrored(kr6Var.l);
-            lmVar.f(kr6Var.l, false);
+            z43Var.setMirrored(jr6Var.l);
+            lmVar.f(jr6Var.l, false);
         } else {
             z43Var.b(0.0f);
             z43Var.setRotated(false);
@@ -284,6 +284,6 @@ public abstract class r43 extends FrameLayout {
         q43 q43Var = this.d;
         q43Var.setVisibility(0);
         q43Var.invalidate();
-        jgbVar.setCropEditorDrawing(this);
+        kgbVar.setCropEditorDrawing(this);
     }
 }

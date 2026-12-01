@@ -1,35 +1,34 @@
 package defpackage;
 
-import org.telegram.messenger.PushListenerController;
-public final class vw7 implements Runnable {
-    public final byte a = 0;
-    public final String b;
+import android.content.Context;
+public final class vw7 implements vhc {
+    public final byte a;
+    public final Context b;
     public final int c;
+    public final atb d;
+    public final uw7 e;
 
-    public vw7(int i, String str) {
+    public vw7(Context context, int i, atb atbVar, uw7 uw7Var, byte b) {
+        this.a = b;
+        this.b = context;
         this.c = i;
-        this.b = str;
+        this.d = atbVar;
+        this.e = uw7Var;
     }
 
     @Override
-    public final void run() {
+    public final void a(Object obj) {
         byte b = this.a;
-        int i = this.c;
-        String str = this.b;
+        uw7 uw7Var = this.e;
         switch (b) {
             case 0:
-                h31 t = cx7.h().t(ve6.a0(null, null, i, str), null);
-                t.u = true;
-                t.j();
+                p31 j = uw7Var.j();
+                qx7.t(this.b, this.c, this.d, j, (String) obj, null);
                 return;
             default:
-                PushListenerController.lambda$sendRegistrationToServer$1(str, i);
+                p31 j2 = uw7Var.j();
+                qx7.t(this.b, this.c, this.d, j2, (String) obj, null);
                 return;
         }
-    }
-
-    public vw7(String str, int i) {
-        this.b = str;
-        this.c = i;
     }
 }

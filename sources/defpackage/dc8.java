@@ -1,85 +1,88 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-public final class dc8 extends vra {
-    public int m0;
-    public boolean n0;
-    public final fc8 o0;
+import android.text.Editable;
+import java.util.ArrayList;
+import java.util.HashMap;
+public final class dc8 implements sd8 {
+    public final byte a;
+    public final HashMap b;
+    public final ArrayList c;
+    public final gc8 d;
 
-    public dc8(fc8 fc8Var, Context context) {
-        super(context, null);
-        this.o0 = fc8Var;
+    public dc8(gc8 gc8Var, HashMap hashMap, ArrayList arrayList, byte b) {
+        this.a = b;
+        this.d = gc8Var;
+        this.b = hashMap;
+        this.c = arrayList;
     }
 
     @Override
-    public final void onLayout(boolean r11, int r12, int r13, int r14, int r15) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.dc8.onLayout(boolean, int, int, int, int):void");
+    public final void b() {
+        byte b = this.a;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        dc8 dc8Var;
-        int i3;
-        float f;
-        int size = View.MeasureSpec.getSize(i);
-        int size2 = View.MeasureSpec.getSize(i2);
-        setMeasuredDimension(size, size2);
-        int M = gl.M(20.0f);
-        int i4 = 0;
-        fc8 fc8Var = this.o0;
-        if (M >= 0) {
-            if (!gl.E) {
-                size2 -= fc8Var.P.getEmojiPadding();
-                i2 = View.MeasureSpec.makeMeasureSpec(size2, 1073741824);
-            }
-        } else {
-            this.n0 = true;
-            fc8Var.P.k();
-            this.n0 = false;
+    public final boolean d() {
+        byte b = this.a;
+        return true;
+    }
+
+    @Override
+    public final void h(Editable editable) {
+        byte b = this.a;
+        gc8 gc8Var = this.d;
+        switch (b) {
+            case 0:
+                tv3 tv3Var = gc8Var.P;
+                gc8Var.a = editable;
+                tv3Var.setText(editable);
+                return;
+            default:
+                tv3 tv3Var2 = gc8Var.P;
+                gc8Var.a = editable;
+                tv3Var2.setText(editable);
+                return;
         }
-        int i5 = i2;
-        int childCount = getChildCount();
-        while (i4 < childCount) {
-            View childAt = this.getChildAt(i4);
-            if (childAt != null && childAt.getVisibility() != 8) {
-                uv3 uv3Var = fc8Var.P;
-                if (uv3Var != null && uv3Var.n(childAt)) {
-                    if (!gl.E && !gl.P1()) {
-                        childAt.measure(View.MeasureSpec.makeMeasureSpec(size, 1073741824), View.MeasureSpec.makeMeasureSpec(childAt.getLayoutParams().height, 1073741824));
-                    } else if (gl.P1()) {
-                        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(size, 1073741824);
-                        if (gl.P1()) {
-                            f = 200.0f;
-                        } else {
-                            f = 320.0f;
-                        }
-                        childAt.measure(makeMeasureSpec, View.MeasureSpec.makeMeasureSpec(Math.min(gl.M(f), this.getPaddingTop() + (size2 - gl.m)), 1073741824));
-                    } else {
-                        childAt.measure(View.MeasureSpec.makeMeasureSpec(size, 1073741824), View.MeasureSpec.makeMeasureSpec(this.getPaddingTop() + (size2 - gl.m), 1073741824));
-                    }
-                } else {
-                    dc8Var = this;
-                    i3 = i;
-                    dc8Var.measureChildWithMargins(childAt, i3, 0, i5, 0);
-                    i4++;
-                    this = dc8Var;
-                    i = i3;
+    }
+
+    @Override
+    public final void o() {
+        byte b = this.a;
+    }
+
+    @Override
+    public final void s(int i, boolean z, boolean z2) {
+        byte b = this.a;
+        ArrayList arrayList = this.c;
+        HashMap hashMap = this.b;
+        gc8 gc8Var = this.d;
+        switch (b) {
+            case 0:
+                gc8Var.removeSelfFromStack();
+                if (!z) {
+                    gc8Var.a0(hashMap, arrayList, z2, i);
+                    return;
                 }
-            }
-            dc8Var = this;
-            i3 = i;
-            i4++;
-            this = dc8Var;
-            i = i3;
+                return;
+            default:
+                gc8Var.removeSelfFromStack();
+                if (!z) {
+                    gc8Var.a0(hashMap, arrayList, z2, i);
+                    return;
+                }
+                return;
         }
     }
 
-    @Override
-    public final void requestLayout() {
-        if (this.n0) {
-            return;
-        }
-        super.requestLayout();
+    private final void a() {
+    }
+
+    private final void c() {
+    }
+
+    private final void e() {
+    }
+
+    private final void f() {
     }
 }

@@ -52,7 +52,7 @@ public final class g3 extends j3 implements NavigableMap {
         return new g3(this.n, e().descendingMap());
     }
 
-    public final kr5 f(Iterator it) {
+    public final jr5 f(Iterator it) {
         if (!it.hasNext()) {
             return null;
         }
@@ -60,7 +60,7 @@ public final class g3 extends j3 implements NavigableMap {
         Collection m = this.n.m();
         m.addAll((Collection) entry.getValue());
         it.remove();
-        return new kr5(entry.getKey(), DesugarCollections.unmodifiableList((List) m));
+        return new jr5(entry.getKey(), DesugarCollections.unmodifiableList((List) m));
     }
 
     @Override

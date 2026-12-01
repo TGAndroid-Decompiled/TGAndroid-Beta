@@ -1,6 +1,6 @@
 package defpackage;
-public final class m11 extends tu4 implements hu4 {
-    public static final m11 a = new tu4(2, n11.class, "createSegment", "createSegment(JLkotlinx/coroutines/channels/ChannelSegment;)Lkotlinx/coroutines/channels/ChannelSegment;", 1);
+public final class m11 extends su4 implements gu4 {
+    public static final m11 a = new su4(2, n11.class, "createSegment", "createSegment(JLkotlinx/coroutines/channels/ChannelSegment;)Lkotlinx/coroutines/channels/ChannelSegment;", 1);
 
     @Override
     public final Object invoke(Object obj, Object obj2) {

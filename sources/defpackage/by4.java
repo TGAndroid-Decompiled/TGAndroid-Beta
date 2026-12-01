@@ -1,6 +1,4 @@
 package defpackage;
-
-import java.util.ArrayList;
 public interface by4 {
-    void c(ArrayList arrayList);
+    void q(yx4 yx4Var);
 }

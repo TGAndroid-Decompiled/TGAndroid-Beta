@@ -1,18 +1,60 @@
 package defpackage;
 
-import android.os.IBinder;
-import android.os.IInterface;
-public final class xmf implements IInterface {
-    public final IBinder a;
-    public final String b;
+import java.util.concurrent.Delayed;
+import java.util.concurrent.Executor;
+import java.util.concurrent.Future;
+import java.util.concurrent.ScheduledFuture;
+import java.util.concurrent.TimeUnit;
+public final class xmf extends icf implements ScheduledFuture, bb6, Future {
+    public final dmf c;
+    public final ScheduledFuture d;
 
-    public xmf(IBinder iBinder, String str) {
-        this.a = iBinder;
-        this.b = str;
+    public xmf(dmf dmfVar, ScheduledFuture scheduledFuture) {
+        this.c = dmfVar;
+        this.d = scheduledFuture;
     }
 
     @Override
-    public final IBinder asBinder() {
-        return this.a;
+    public final void b(Runnable runnable, Executor executor) {
+        this.c.b(runnable, executor);
+    }
+
+    @Override
+    public final boolean cancel(boolean z) {
+        boolean cancel = this.c.cancel(z);
+        if (cancel) {
+            this.d.cancel(z);
+        }
+        return cancel;
+    }
+
+    @Override
+    public final int compareTo(Delayed delayed) {
+        return this.d.compareTo(delayed);
+    }
+
+    @Override
+    public final Object get() {
+        return this.c.get();
+    }
+
+    @Override
+    public final long getDelay(TimeUnit timeUnit) {
+        return this.d.getDelay(timeUnit);
+    }
+
+    @Override
+    public final boolean isCancelled() {
+        return this.c.a instanceof vlf;
+    }
+
+    @Override
+    public final boolean isDone() {
+        return this.c.isDone();
+    }
+
+    @Override
+    public final Object get(long j, TimeUnit timeUnit) {
+        return this.c.get(j, timeUnit);
     }
 }

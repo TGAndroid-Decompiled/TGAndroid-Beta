@@ -28,7 +28,7 @@ public class ContactsWidgetProvider extends AppWidgetProvider {
             int i5 = sharedPreferences.getInt("account" + i, -1);
             if (i5 == -1) {
                 SharedPreferences.Editor edit = sharedPreferences.edit();
-                edit.putInt(mm9.j(i, "account"), bgc.t0);
+                edit.putInt(nm9.j(i, "account"), dgc.t0);
                 edit.putInt("type" + i, 0).commit();
             }
             ArrayList arrayList = new ArrayList();
@@ -68,7 +68,7 @@ public class ContactsWidgetProvider extends AppWidgetProvider {
             int i2 = sharedPreferences.getInt("account" + iArr[i], -1);
             if (i2 >= 0) {
                 vi7 a0 = vi7.a0(k5.a(i2).a);
-                a0.a.c(new ng7(a0, iArr[i], (byte) 1));
+                a0.a.c(new kg7(a0, iArr[i], (byte) 2));
             }
             edit.remove("account" + iArr[i]);
             edit.remove("type" + iArr[i]);

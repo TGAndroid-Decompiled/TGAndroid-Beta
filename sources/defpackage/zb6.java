@@ -89,7 +89,7 @@ public final class zb6 extends Drawable {
         }
         ofFloat.setDuration(j);
         this.f.setInterpolator(q53.h);
-        this.f.addUpdateListener(new dh4(this, (byte) 22));
+        this.f.addUpdateListener(new ch4(this, (byte) 22));
         this.f.start();
     }
 

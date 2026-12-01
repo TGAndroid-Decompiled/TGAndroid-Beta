@@ -51,26 +51,26 @@ public final class i61 {
         if (i == 3) {
             return 6;
         }
-        return vja.F;
+        return wja.F;
     }
 
     public static String f(int i) {
         if (i == 5) {
-            return ve6.G(1, "Minutes", new Object[0]);
+            return ue6.G(1, "Minutes", new Object[0]);
         }
         if (i == 3) {
-            return ve6.G(1, "Days", new Object[0]);
+            return ue6.G(1, "Days", new Object[0]);
         }
         if (i == 6) {
-            return ve6.G(2, "Days", new Object[0]);
+            return ue6.G(2, "Days", new Object[0]);
         }
         if (i == 0) {
-            return ve6.G(1, "Weeks", new Object[0]);
+            return ue6.G(1, "Weeks", new Object[0]);
         }
         if (i == 1) {
-            return ve6.G(1, "Months", new Object[0]);
+            return ue6.G(1, "Months", new Object[0]);
         }
-        return ve6.M0(2131753836, null);
+        return ue6.M0(2131753836, null);
     }
 
     public final int c(int i) {
@@ -79,12 +79,12 @@ public final class i61 {
         if (!z) {
             this.b = true;
             for (int i2 = 0; i2 < 4; i2++) {
-                iArr[i2] = vja.q().getInt(mm9.j(i2, "keep_media_type_"), b(i2));
+                iArr[i2] = wja.q().getInt(nm9.j(i2, "keep_media_type_"), b(i2));
             }
         }
         int i3 = iArr[i];
         if (i3 == -1) {
-            return vja.F;
+            return wja.F;
         }
         return i3;
     }
@@ -92,7 +92,7 @@ public final class i61 {
     public final ArrayList d(int i) {
         ArrayList arrayList = new ArrayList();
         HashSet hashSet = new HashSet();
-        SharedPreferences j = bgc.h(this.a).j();
+        SharedPreferences j = dgc.h(this.a).j();
         String string = j.getString("keep_media_exceptions_" + i, "");
         if (TextUtils.isEmpty(string)) {
             return arrayList;
@@ -125,15 +125,15 @@ public final class i61 {
     public final void g(ArrayList arrayList) {
         int i;
         int i2 = this.a;
-        ge4 ge4Var = vd4.H(i2).d;
-        ge4Var.getClass();
+        fe4 fe4Var = ud4.H(i2).d;
+        fe4Var.getClass();
         CountDownLatch countDownLatch = new CountDownLatch(1);
         LongSparseArray longSparseArray = new LongSparseArray();
-        ge4Var.h(new po1(ge4Var, arrayList, longSparseArray, countDownLatch, (byte) 18));
+        fe4Var.h(new po1(fe4Var, arrayList, longSparseArray, countDownLatch, (byte) 18));
         try {
             countDownLatch.await();
         } catch (InterruptedException e) {
-            ae4.g(e, true);
+            zd4.g(e, true);
         }
         LongSparseArray e2 = e();
         for (int i3 = 0; i3 < longSparseArray.size(); i3++) {
@@ -169,11 +169,11 @@ public final class i61 {
     }
 
     public final void h(int i, ArrayList arrayList) {
-        String j = mm9.j(i, "keep_media_exceptions_");
+        String j = nm9.j(i, "keep_media_exceptions_");
         boolean isEmpty = arrayList.isEmpty();
         int i2 = this.a;
         if (isEmpty) {
-            bgc.h(i2).j().edit().remove(j).apply();
+            dgc.h(i2).j().edit().remove(j).apply();
             return;
         }
         int size = arrayList.size();
@@ -183,7 +183,7 @@ public final class i61 {
             allocate.putLong(((g61) arrayList.get(i3)).a);
             allocate.putInt(((g61) arrayList.get(i3)).b);
         }
-        bgc.h(i2).j().edit().putString(j, Utilities.f(allocate.array())).apply();
+        dgc.h(i2).j().edit().putString(j, Utilities.f(allocate.array())).apply();
         allocate.clear();
     }
 }

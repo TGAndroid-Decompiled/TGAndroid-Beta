@@ -1,17 +1,17 @@
 package defpackage;
-public final class wce implements gv7 {
-    public static final wce a = new Object();
 
-    static {
-        nsb.z(nsb.p(tid.class, nsb.t(nsb.p(tid.class, nsb.t(nsb.p(tid.class, new mhd(1)), 2)), 3)));
+import com.google.android.gms.common.api.Status;
+public final class wce implements dj9 {
+    public final Status a;
+    public final int b;
+
+    public wce(Status status, int i) {
+        this.a = status;
+        this.b = i;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            hv7 hv7Var = (hv7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final Status a() {
+        return this.a;
     }
 }

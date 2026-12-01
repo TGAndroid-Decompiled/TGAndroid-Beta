@@ -1,15 +1,23 @@
 package defpackage;
+public final class yr8 implements Runnable {
+    public final byte a;
+    public final Object b;
+    public final Object c;
 
-import org.telegram.ui.PrivacyControlActivity;
-public final class yr8 extends fd3 {
-    public final PrivacyControlActivity F;
-
-    public yr8(PrivacyControlActivity privacyControlActivity) {
-        this.F = privacyControlActivity;
+    public yr8(jja jjaVar, fl6 fl6Var, int i, byte b) {
+        this.a = b;
+        this.b = jjaVar;
+        this.c = fl6Var;
     }
 
     @Override
-    public final void P(yc9 yc9Var) {
-        this.F.c.invalidate();
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.yr8.run():void");
+    }
+
+    public yr8(Object obj, Object obj2, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
     }
 }

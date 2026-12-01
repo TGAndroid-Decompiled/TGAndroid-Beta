@@ -13,7 +13,7 @@ public class AutoMessageHeardReceiver extends BroadcastReceiver {
         final long longExtra = intent.getLongExtra("dialog_id", 0L);
         final int intExtra = intent.getIntExtra("max_id", 0);
         final int intExtra2 = intent.getIntExtra("currentAccount", 0);
-        if (longExtra != 0 && intExtra != 0 && bgc.q(intExtra2)) {
+        if (longExtra != 0 && intExtra != 0 && dgc.q(intExtra2)) {
             final k5 a2 = k5.a(intExtra2);
             if (bh3.D(longExtra)) {
                 if (fg7.s1(a2.a).X1(Long.valueOf(longExtra)) == null) {

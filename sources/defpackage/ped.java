@@ -1,45 +1,52 @@
 package defpackage;
 
-import j$.util.Objects;
-public final class ped extends ned {
-    public static final ped w = new ped(0, new Object[0]);
-    public final transient Object[] r;
-    public final transient boolean s;
+import android.os.Parcel;
+import com.google.android.gms.auth.api.signin.GoogleSignInOptions;
+import com.google.android.gms.common.api.Status;
+public final class ped extends ug0 {
+    public final byte q;
 
-    public ped(int i, Object[] objArr) {
-        super((byte) 1);
-        this.r = objArr;
-        this.s = i;
+    public ped(hcd hcdVar, byte b) {
+        super(z40.a, hcdVar);
+        this.q = b;
     }
 
     @Override
-    public final Object get(int i) {
-        m9f.a(i, this.s ? 1 : 0);
-        Object obj = this.r[i];
-        Objects.requireNonNull(obj);
-        return obj;
+    public final void a(dj9 dj9Var) {
+        a(dj9Var);
     }
 
     @Override
-    public final int l(Object[] objArr) {
-        Object[] objArr2 = this.r;
-        boolean z = this.s;
-        System.arraycopy(objArr2, 0, objArr, 0, z ? 1 : 0);
-        return z ? 1 : 0;
+    public final dj9 d(Status status) {
+        byte b = this.q;
+        return status;
     }
 
     @Override
-    public final int m() {
-        return this.s ? 1 : 0;
-    }
-
-    @Override
-    public final Object[] o() {
-        return this.r;
-    }
-
-    @Override
-    public final int size() {
-        return this.s ? 1 : 0;
+    public final void n(s25 s25Var) {
+        switch (this.q) {
+            case 0:
+                jed jedVar = (jed) s25Var;
+                ted tedVar = (ted) jedVar.k();
+                med medVar = new med(this, (byte) 0);
+                GoogleSignInOptions googleSignInOptions = jedVar.F;
+                Parcel e = tedVar.e();
+                int i = ged.a;
+                e.writeStrongBinder(medVar);
+                ged.c(e, googleSignInOptions);
+                tedVar.f(e, 102);
+                return;
+            default:
+                jed jedVar2 = (jed) s25Var;
+                ted tedVar2 = (ted) jedVar2.k();
+                med medVar2 = new med(this, (byte) 1);
+                GoogleSignInOptions googleSignInOptions2 = jedVar2.F;
+                Parcel e2 = tedVar2.e();
+                int i2 = ged.a;
+                e2.writeStrongBinder(medVar2);
+                ged.c(e2, googleSignInOptions2);
+                tedVar2.f(e2, 103);
+                return;
+        }
     }
 }

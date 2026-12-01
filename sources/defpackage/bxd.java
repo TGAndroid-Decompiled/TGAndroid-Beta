@@ -1,31 +1,12 @@
 package defpackage;
+
+import java.io.IOException;
 public abstract class bxd {
-    public static final int a(qs qsVar, Object obj, int i) {
-        int i2 = qsVar.c;
-        if (i2 == 0) {
-            return -1;
-        }
+    public static void a(Appendable appendable, char c) {
         try {
-            int a = xr3.a(i2, i, qsVar.a);
-            if (a < 0 || vu5.a(obj, qsVar.b[a])) {
-                return a;
-            }
-            int i3 = a + 1;
-            while (i3 < i2 && qsVar.a[i3] == i) {
-                if (vu5.a(obj, qsVar.b[i3])) {
-                    return i3;
-                }
-                i3++;
-            }
-            for (int i4 = a - 1; i4 >= 0 && qsVar.a[i4] == i; i4--) {
-                if (vu5.a(obj, qsVar.b[i4])) {
-                    return i4;
-                }
-            }
-            return ~i3;
-        } catch (IndexOutOfBoundsException unused) {
-            ag.b();
-            return 0;
+            appendable.append(c);
+        } catch (IOException e) {
+            rmb.h(e);
         }
     }
 }

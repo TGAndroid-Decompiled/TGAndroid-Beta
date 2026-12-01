@@ -1,6 +1,19 @@
 package defpackage;
-public final class jl5 extends kl5 {
-    public final String toString() {
-        return "InlineImpl{name='" + this.a + "', start=" + this.b + ", end=" + this.d + ", attributes=" + this.c + '}';
+
+import java.util.Map;
+public abstract class jl5 {
+    public final String a;
+    public final int b;
+    public final Map c;
+    public int d = -1;
+
+    public jl5(int i, String str, Map map) {
+        this.a = str;
+        this.b = i;
+        this.c = map;
+    }
+
+    public Map a() {
+        return this.c;
     }
 }

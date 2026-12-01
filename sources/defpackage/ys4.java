@@ -1,28 +1,28 @@
 package defpackage;
+public final class ys4 {
+    public int a;
+    public fr4 b;
+    public boolean c = false;
+    public int d;
+    public int e;
+    public int f;
+    public int g;
+    public b66 h;
+    public b66 i;
 
-import android.util.Log;
-public abstract class ys4 {
-    public static final xs4 a = xs4.a;
-
-    public static xs4 a(gr4 gr4Var) {
-        while (gr4Var != null) {
-            if (gr4Var.t()) {
-                gr4Var.p();
-            }
-            gr4Var = gr4Var.N;
-        }
-        return a;
+    public ys4(int i, fr4 fr4Var) {
+        this.a = i;
+        this.b = fr4Var;
+        b66 b66Var = b66.e;
+        this.h = b66Var;
+        this.i = b66Var;
     }
 
-    public static void b(os4 os4Var) {
-        if (js4.K(3)) {
-            Log.d("FragmentManager", "StrictMode violation in ".concat(os4Var.a.getClass().getName()), os4Var);
-        }
-    }
-
-    public static final void c(gr4 gr4Var, String str) {
-        str.getClass();
-        b(new os4(gr4Var, "Attempting to reuse fragment " + gr4Var + " with previous ID " + str));
-        a(gr4Var).getClass();
+    public ys4(int i, fr4 fr4Var, int i2) {
+        this.a = i;
+        this.b = fr4Var;
+        b66 b66Var = b66.e;
+        this.h = b66Var;
+        this.i = b66Var;
     }
 }

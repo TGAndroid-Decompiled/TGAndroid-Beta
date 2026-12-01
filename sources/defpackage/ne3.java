@@ -7,7 +7,7 @@ import android.util.SparseBooleanArray;
 import j$.util.Objects;
 import java.util.ArrayList;
 import java.util.Map;
-public final class ne3 extends f7c {
+public final class ne3 extends h7c {
     public static final ne3 F0 = new ne3(new me3());
     public static final String G0;
     public static final String H0;
@@ -39,7 +39,7 @@ public final class ne3 extends f7c {
     public final boolean z0;
 
     static {
-        String str = jhc.a;
+        String str = mhc.a;
         G0 = "rs";
         H0 = "rt";
         I0 = "ru";
@@ -75,7 +75,7 @@ public final class ne3 extends f7c {
     }
 
     @Override
-    public final e7c a() {
+    public final g7c a() {
         return new me3(this);
     }
 
@@ -107,14 +107,14 @@ public final class ne3 extends f7c {
                 int keyAt = sparseArray2.keyAt(i);
                 for (Map.Entry entry : ((Map) sparseArray2.valueAt(i)).entrySet()) {
                     if (entry.getValue() == null) {
-                        arrayList2.add((x6c) entry.getKey());
+                        arrayList2.add((z6c) entry.getKey());
                         arrayList.add(Integer.valueOf(keyAt));
                     } else {
-                        kic.d();
+                        nic.d();
                         return null;
                     }
                 }
-                c.putIntArray(Q0, vve.e(arrayList));
+                c.putIntArray(Q0, wve.e(arrayList));
                 c.putParcelableArrayList(R0, q31.c(arrayList2, new b41((byte) 5)));
                 SparseArray<? extends Parcelable> sparseArray3 = new SparseArray<>(sparseArray.size());
                 if (sparseArray.size() <= 0) {
@@ -166,9 +166,9 @@ public final class ne3 extends f7c {
                                             Map map2 = (Map) sparseArray.valueAt(indexOfKey);
                                             if (map2.size() == map.size()) {
                                                 for (Map.Entry entry : map.entrySet()) {
-                                                    x6c x6cVar = (x6c) entry.getKey();
-                                                    if (map2.containsKey(x6cVar)) {
-                                                        if (!Objects.equals(entry.getValue(), map2.get(x6cVar))) {
+                                                    z6c z6cVar = (z6c) entry.getKey();
+                                                    if (map2.containsKey(z6cVar)) {
+                                                        if (!Objects.equals(entry.getValue(), map2.get(z6cVar))) {
                                                         }
                                                     }
                                                 }

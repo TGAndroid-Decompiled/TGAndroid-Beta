@@ -1,4 +1,5 @@
 package defpackage;
-public interface ura {
-    void L(int i, boolean z);
+
+import android.graphics.Canvas;
+public abstract class ura extends Canvas {
 }

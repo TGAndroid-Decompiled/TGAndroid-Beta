@@ -15,9 +15,9 @@ public final class p38 extends o38 {
         if (launchActivity == null) {
             return;
         }
-        ls3 ls3Var = launchActivity.y0;
-        ls3Var.setScaleX(gl.S1(1.0f, 1.25f, f));
-        ls3Var.setScaleY(gl.S1(1.0f, 1.25f, f));
+        ks3 ks3Var = launchActivity.y0;
+        ks3Var.setScaleX(gl.S1(1.0f, 1.25f, f));
+        ks3Var.setScaleY(gl.S1(1.0f, 1.25f, f));
     }
 
     @Override
@@ -27,8 +27,8 @@ public final class p38 extends o38 {
         if (launchActivity == null) {
             return;
         }
-        ls3 ls3Var = launchActivity.y0;
-        ls3Var.setScaleX(1.0f);
-        ls3Var.setScaleY(1.0f);
+        ks3 ks3Var = launchActivity.y0;
+        ks3Var.setScaleX(1.0f);
+        ks3Var.setScaleY(1.0f);
     }
 }

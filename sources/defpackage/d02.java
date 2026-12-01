@@ -69,7 +69,7 @@ public final class d02 {
             e eVar = this.a;
             FrameLayout frameLayout = new FrameLayout(eVar.getParentActivity());
             this.d = frameLayout;
-            frameLayout.setBackground(ctb.L0(false));
+            frameLayout.setBackground(etb.L0(false));
             this.d.setOnClickListener(new View.OnClickListener(this) {
                 public final d02 b;
 
@@ -102,7 +102,7 @@ public final class d02 {
             LinearLayout linearLayout = new LinearLayout(eVar.getParentActivity());
             this.f = linearLayout;
             linearLayout.setOrientation(0);
-            this.d.addView(this.f, uxe.d(-1, -1.0f, 48, 0.0f, 0.0f, 100.0f, 0.0f));
+            this.d.addView(this.f, vxe.d(-1, -1.0f, 48, 0.0f, 0.0f, 100.0f, 0.0f));
             a02 a02Var = new a02((byte) 0, eVar.getParentActivity(), false);
             this.e = a02Var;
             a02Var.setAvatarsTextSize(gl.M(18.0f));
@@ -110,29 +110,29 @@ public final class d02 {
             for (int i = 0; i < sc0Var.c.length; i++) {
                 sc0Var.j(0, 0, null);
             }
-            this.f.addView(this.e, uxe.d(-2, -1.0f, 48, 8.0f, 0.0f, 10.0f, 0.0f));
+            this.f.addView(this.e, vxe.d(-2, -1.0f, 48, 8.0f, 0.0f, 10.0f, 0.0f));
             TextView textView = new TextView(eVar.getParentActivity());
             this.g = textView;
             textView.setEllipsize(TextUtils.TruncateAt.END);
             this.g.setGravity(16);
             this.g.setSingleLine();
             this.g.setText((CharSequence) null);
-            aub.X(this.g, ctb.We, eVar.getResourceProvider());
+            cub.X(this.g, etb.We, eVar.getResourceProvider());
             this.g.setTypeface(gl.o());
-            this.f.addView(this.g, uxe.d(-1, -1.0f, 48, 0.0f, 0.0f, 0.0f, 0.0f));
+            this.f.addView(this.g, vxe.d(-1, -1.0f, 48, 0.0f, 0.0f, 0.0f, 0.0f));
             this.h = new ImageView(eVar.getParentActivity());
-            int i2 = ctb.x7;
+            int i2 = etb.x7;
             int themedColor = eVar.getThemedColor(i2);
-            rf0 f0 = ctb.f0(436207615 & themedColor, 1, gl.M(14.0f));
+            rf0 f0 = etb.f0(436207615 & themedColor, 1, gl.M(14.0f));
             int i3 = themedColor >>> 24;
             ImageView imageView = this.h;
             if (i3 == 255) {
-                aub.R(imageView, f0, null, aub.g(i2, 25), eVar.getResourceProvider());
+                cub.R(imageView, f0, null, cub.g(i2, 25), eVar.getResourceProvider());
             } else {
                 imageView.setBackground(f0);
             }
-            aub.s(this.h, ctb.Ue, eVar.getResourceProvider(), PorterDuff.Mode.MULTIPLY);
-            this.h.setContentDescription(ve6.M0(2131751998, null));
+            cub.s(this.h, etb.Ue, eVar.getResourceProvider(), PorterDuff.Mode.MULTIPLY);
+            this.h.setContentDescription(ue6.M0(2131751998, null));
             this.h.setImageResource(2131231990);
             this.h.setScaleType(ImageView.ScaleType.CENTER);
             this.h.setOnClickListener(new View.OnClickListener(this) {
@@ -164,7 +164,7 @@ public final class d02 {
                     }
                 }
             });
-            this.d.addView(this.h, uxe.d(36, -1.0f, 53, 0.0f, 0.0f, 4.0f, 0.0f));
+            this.d.addView(this.h, vxe.d(36, -1.0f, 53, 0.0f, 0.0f, 4.0f, 0.0f));
             TLRPC.ChatFull chatFull = this.j;
             if (chatFull != null) {
                 c(chatFull.requests_pending, chatFull.recent_requesters, false);
@@ -186,7 +186,7 @@ public final class d02 {
                 this.k = 0;
             } else if (this.k != i) {
                 this.k = i;
-                this.g.setText(ve6.G(i, "JoinUsersRequests", new Object[0]));
+                this.g.setText(ue6.G(i, "JoinUsersRequests", new Object[0]));
                 a(true, z);
                 if (list != null && !list.isEmpty()) {
                     int min = Math.min(3, list.size());

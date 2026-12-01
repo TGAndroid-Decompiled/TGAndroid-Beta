@@ -1,30 +1,46 @@
 package defpackage;
-public abstract class kbf {
-    public wtd a(bzd bzdVar) {
-        return (wtd) bud.d.getAndSet(bzdVar, wtd.d);
+public final class kbf {
+    public final byte a;
+
+    public static int a(long j, byte[] bArr, int i, int i2) {
+        int i3;
+        if (i2 != 0) {
+            if (i2 != 1) {
+                if (i2 == 2) {
+                    byte a = saf.a(j, bArr);
+                    byte a2 = saf.a(j + 1, bArr);
+                    kbf kbfVar = zaf.a;
+                    if (i > -12 || a > -65 || a2 > -65) {
+                        return -1;
+                    }
+                    i ^= a << 8;
+                    i3 = a2 << 16;
+                } else {
+                    a95.g();
+                    return 0;
+                }
+            } else {
+                byte a3 = saf.a(j, bArr);
+                kbf kbfVar2 = zaf.a;
+                if (i > -12 || a3 > -65) {
+                    return -1;
+                }
+                i3 = a3 << 8;
+            }
+            return i ^ i3;
+        }
+        kbf kbfVar3 = zaf.a;
+        if (i > -12) {
+            return -1;
+        }
+        return i;
     }
 
-    public eud b(bzd bzdVar) {
-        return (eud) bud.c.getAndSet(bzdVar, eud.c);
+    public final int b(java.lang.String r26, byte[] r27, int r28, int r29) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.kbf.b(java.lang.String, byte[], int, int):int");
     }
 
-    public void c(eud eudVar, eud eudVar2) {
-        bud.b.lazySet(eudVar, eudVar2);
-    }
-
-    public void d(eud eudVar, Thread thread) {
-        bud.a.lazySet(eudVar, thread);
-    }
-
-    public boolean e(bzd bzdVar, wtd wtdVar, wtd wtdVar2) {
-        return mbf.a(bud.d, bzdVar, wtdVar, wtdVar2);
-    }
-
-    public boolean f(kud kudVar, Object obj, Object obj2) {
-        return mbf.a(bud.e, kudVar, obj, obj2);
-    }
-
-    public boolean g(kud kudVar, eud eudVar, eud eudVar2) {
-        return mbf.a(bud.c, kudVar, eudVar, eudVar2);
+    public final boolean c(int r23, int r24, byte[] r25) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.kbf.c(int, int, byte[]):boolean");
     }
 }

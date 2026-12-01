@@ -9,7 +9,7 @@ import android.text.TextUtils;
 import android.util.TypedValue;
 import j$.util.Objects;
 import java.util.ArrayList;
-public class AnimatedPhoneNumberEditText extends gj5 {
+public class AnimatedPhoneNumberEditText extends fj5 {
     public static final int c2 = 0;
     public final ArrayList Q1;
     public final ArrayList R1;
@@ -51,7 +51,7 @@ public class AnimatedPhoneNumberEditText extends gj5 {
         while (i < size) {
             Object obj = arrayList.get(i);
             i++;
-            ((tua) obj).d();
+            ((uua) obj).d();
         }
         if (!z) {
             super.setHintText(str);
@@ -86,7 +86,7 @@ public class AnimatedPhoneNumberEditText extends gj5 {
             while (i < size) {
                 Object obj = arrayList2.get(i);
                 i++;
-                ((tua) obj).d();
+                ((uua) obj).d();
             }
             arrayList2.clear();
             this.Z1 = Boolean.valueOf(z);
@@ -119,18 +119,18 @@ public class AnimatedPhoneNumberEditText extends gj5 {
                 } else {
                     f = 1.0f;
                 }
-                tua tuaVar = new tua(Integer.valueOf(i2), this.W1);
+                uua uuaVar = new uua(Integer.valueOf(i2), this.W1);
                 float f3 = f2 * 100.0f;
-                uua uuaVar = new uua(f3);
-                uuaVar.b(500.0f);
-                uuaVar.a(1.0f);
-                uuaVar.i = f3;
-                tuaVar.m = uuaVar;
-                tuaVar.b = 100.0f * f;
-                tuaVar.c = true;
-                arrayList2.add(tuaVar);
+                vua vuaVar = new vua(f3);
+                vuaVar.b(500.0f);
+                vuaVar.a(1.0f);
+                vuaVar.i = f3;
+                uuaVar.m = vuaVar;
+                uuaVar.b = 100.0f * f;
+                uuaVar.c = true;
+                arrayList2.add(uuaVar);
                 arrayList.add(Float.valueOf(f));
-                postDelayed(new c1(tuaVar, (byte) 16), i2 * 5);
+                postDelayed(new c1(uuaVar, (byte) 16), i2 * 5);
             }
             this.b2 = kd7Var;
             postDelayed(kd7Var, (length * 5) + 150);

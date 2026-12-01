@@ -17,19 +17,19 @@ public final class em1 implements ValueAnimator.AnimatorUpdateListener {
         switch (b) {
             case 0:
                 ov1Var.x3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                ov1Var.Rc();
+                ov1Var.Sc();
                 return;
             case 1:
                 ov1Var.db = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                ov1Var.M7();
+                ov1Var.N7();
                 return;
             case 2:
                 ov1Var.db = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                ov1Var.M7();
+                ov1Var.N7();
                 return;
             case 3:
                 ov1Var.x3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                ov1Var.Rc();
+                ov1Var.Sc();
                 return;
             default:
                 ov1Var.c9 = ((Float) valueAnimator.getAnimatedValue()).floatValue();

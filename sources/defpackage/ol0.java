@@ -34,12 +34,12 @@ public final class ol0 extends ViewOutlineProvider {
                 cs0 cs0Var = (cs0) rtVar.c;
                 RectF rectF = (RectF) rtVar.b;
                 q53 q53Var = cs0.F;
-                cs0Var.h0(rectF);
+                cs0Var.i0(rectF);
                 dp dpVar = cs0Var.s;
                 if (dpVar != null) {
                     float height = ((RectF) dpVar.a).height() / 2.0f;
-                    float l0 = cs0Var.l0();
-                    f2 = Math.min(gl.S1(height, l0, cs0Var.x), Math.max(height, l0));
+                    float m0 = cs0Var.m0();
+                    f2 = Math.min(gl.S1(height, m0, cs0Var.x), Math.max(height, m0));
                 }
                 outline.setRoundRect((int) rectF.left, (int) rectF.top, (int) rectF.right, (int) rectF.bottom, f2);
                 return;
@@ -58,7 +58,7 @@ public final class ol0 extends ViewOutlineProvider {
                     outline.setRoundRect(0, 0, view.getMeasuredWidth(), view.getMeasuredHeight(), i);
                     return;
                 }
-                outline.setOval(0, 0, gl.c3(ov1Var.d8(), ov1Var.S7()), gl.c3(ov1Var.d8(), ov1Var.S7()));
+                outline.setOval(0, 0, gl.c3(ov1Var.e8(), ov1Var.T7()), gl.c3(ov1Var.e8(), ov1Var.T7()));
                 return;
             case 4:
                 ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = (ChatAttachAlertPhotoLayout) obj;
@@ -79,7 +79,7 @@ public final class ol0 extends ViewOutlineProvider {
                 boolean z = chatAttachAlertPhotoLayout.p0;
                 if (z) {
                     RectF rectF2 = gl.P;
-                    rectF2.set(of4.A(1.0f, chatAttachAlertPhotoLayout.q0, 0.0f, chatAttachAlertPhotoLayout.G1), Math.max(chatAttachAlertPhotoLayout.D1, chatAttachAlertPhotoLayout.r0(view)), chatAttachAlertPhotoLayout.F1, Math.min(chatAttachAlertPhotoLayout.E1, chatAttachAlertPhotoLayout.q0(view)));
+                    rectF2.set(nf4.A(1.0f, chatAttachAlertPhotoLayout.q0, 0.0f, chatAttachAlertPhotoLayout.G1), Math.max(chatAttachAlertPhotoLayout.D1, chatAttachAlertPhotoLayout.r0(view)), chatAttachAlertPhotoLayout.F1, Math.min(chatAttachAlertPhotoLayout.E1, chatAttachAlertPhotoLayout.q0(view)));
                     outline.setRect((int) rectF2.left, (int) rectF2.top, (int) rectF2.right, Math.min(min, (int) rectF2.bottom));
                     return;
                 } else if (!z && !chatAttachAlertPhotoLayout.n0) {
@@ -101,7 +101,7 @@ public final class ol0 extends ViewOutlineProvider {
                     return;
                 }
             case 6:
-                outline.setRoundRect(0, ((w87) obj).U + 1, view.getMeasuredWidth(), view.getMeasuredHeight(), gl.M(8.0f));
+                outline.setRoundRect(0, ((v87) obj).U + 1, view.getMeasuredWidth(), view.getMeasuredHeight(), gl.M(8.0f));
                 return;
             case 7:
                 int M3 = gl.M(12.0f);
@@ -109,37 +109,37 @@ public final class ol0 extends ViewOutlineProvider {
                 outline.setRoundRect(M3, gl.M(12.0f) + aVar.getBottom(), view.getWidth() - gl.M(12.0f), gl.M(16.0f) + view.getMeasuredHeight(), gl.M(16.0f));
                 return;
             case 8:
-                zoc zocVar = (zoc) obj;
-                float f4 = zocVar.R;
+                cpc cpcVar = (cpc) obj;
+                float f4 = cpcVar.R;
                 if (f4 >= 0.0f) {
                     if (f4 < 1.0f) {
                         outline.setRect(0, 0, view.getMeasuredWidth(), view.getMeasuredHeight());
                         return;
                     } else {
-                        outline.setRoundRect(0, 0, view.getMeasuredWidth(), view.getMeasuredHeight(), zocVar.R);
+                        outline.setRoundRect(0, 0, view.getMeasuredWidth(), view.getMeasuredHeight(), cpcVar.R);
                         return;
                     }
-                } else if (!zocVar.N) {
+                } else if (!cpcVar.N) {
                     outline.setRect(0, 0, view.getMeasuredWidth(), view.getMeasuredHeight());
                     return;
                 } else {
                     int measuredWidth = view.getMeasuredWidth();
                     int measuredHeight = view.getMeasuredHeight();
-                    if (zocVar.N) {
+                    if (cpcVar.N) {
                         f2 = gl.M(4.0f);
                     }
                     outline.setRoundRect(0, 0, measuredWidth, measuredHeight, f2);
                     return;
                 }
             default:
-                nrc nrcVar = (nrc) obj;
-                int i3 = (nrcVar.b > 1.0f ? 1 : (nrcVar.b == 1.0f ? 0 : -1));
-                float f5 = nrcVar.P;
+                prc prcVar = (prc) obj;
+                int i3 = (prcVar.b > 1.0f ? 1 : (prcVar.b == 1.0f ? 0 : -1));
+                float f5 = prcVar.P;
                 if (i3 < 0) {
-                    outline.setRect((int) f5, (int) nrcVar.O, (int) (view.getMeasuredWidth() - nrcVar.P), (int) (view.getMeasuredHeight() - nrcVar.O));
+                    outline.setRect((int) f5, (int) prcVar.O, (int) (view.getMeasuredWidth() - prcVar.P), (int) (view.getMeasuredHeight() - prcVar.O));
                     return;
                 } else {
-                    outline.setRoundRect((int) f5, (int) nrcVar.O, (int) (view.getMeasuredWidth() - nrcVar.P), (int) (view.getMeasuredHeight() - nrcVar.O), nrcVar.b);
+                    outline.setRoundRect((int) f5, (int) prcVar.O, (int) (view.getMeasuredWidth() - prcVar.P), (int) (view.getMeasuredHeight() - prcVar.O), prcVar.b);
                     return;
                 }
         }

@@ -1,68 +1,55 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
-public final class v98 extends ija {
-    public final xa8 Q2;
+import android.content.Intent;
+import java.util.ArrayList;
+import org.telegram.tgnet.tl.TL_stories;
+import org.telegram.ui.ActionBar.e;
+public final class v98 implements f42 {
+    public final ya8 a;
 
-    public v98(xa8 xa8Var, Context context, String str, String str2, boolean z, bv0 bv0Var) {
-        super(context, null, null, str, null, false, str2, null, false, false, z, null, bv0Var);
-        this.Q2 = xa8Var;
+    public v98(ya8 ya8Var) {
+        this.a = ya8Var;
     }
 
     @Override
-    public final void F() {
-        super.F();
-        this.Q2.P2 = null;
-    }
-
-    @Override
-    public final void G0(gl6 gl6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
-        String str;
-        if (!z) {
-            return;
-        }
-        xa8 xa8Var = this.Q2;
-        p31 p31Var = new p31(xa8Var.S0, this.H0);
-        if (gl6Var.m() == 1) {
-            long j = gl6Var.j(0);
-            if (j == bgc.h(this.a).n) {
-                h31 G = p31Var.G(2131624187, 5000, gl.T2(ve6.a0(null, null, 2131744109, new Object[0])));
-                G.s = false;
-                G.j();
+    public final void k(ArrayList arrayList, String str, ArrayList arrayList2, ArrayList arrayList3, boolean z, int i, long j, boolean z2, long j2) {
+        k5 accountInstance;
+        boolean z3;
+        ya8 ya8Var = this.a;
+        TL_stories.StoryItem storyItem = ya8Var.E1.a;
+        if (storyItem != null && !(storyItem instanceof TL_stories.TL_storyItemSkipped)) {
+            accountInstance = ya8Var.getAccountInstance();
+            oca.U(i, ya8Var.r1, 0L, j2, 0L, accountInstance, null, null, null, null, null, null, null, null, str, null, arrayList, arrayList, null, null, null, null, storyItem, z, false);
+            if (j2 <= 0) {
+                z3 = true;
             } else {
-                int i2 = (j > 0L ? 1 : (j == 0L ? 0 : -1));
-                int i3 = this.a;
-                if (i2 < 0) {
-                    TLRPC.Chat M0 = fg7.s1(i3).M0(Long.valueOf(-j));
-                    if (tL_forumTopic != null) {
-                        str = tL_forumTopic.title;
-                    } else {
-                        str = M0.title;
-                    }
-                    h31 G2 = p31Var.G(2131624029, 5000, gl.T2(ve6.a0(null, null, 2131744122, str)));
-                    G2.s = false;
-                    G2.j();
-                } else {
-                    h31 G3 = p31Var.G(2131624029, 5000, gl.T2(ve6.a0(null, null, 2131744122, fg7.s1(i3).X1(Long.valueOf(j)).first_name)));
-                    G3.s = false;
-                    G3.j();
-                }
+                z3 = false;
             }
-        } else {
-            h31 Q = p31Var.Q(2131624029, 36, gl.T2(ve6.G(gl6Var.m(), "StorySharedToManyChats", Integer.valueOf(gl6Var.m()))));
-            Q.s = false;
-            Q.j();
-        }
-        try {
-            xa8Var.performHapticFeedback(3);
-        } catch (Exception unused) {
+            ya8Var.a0(z3);
         }
     }
 
     @Override
-    public final void H0(View view) {
-        this.Q2.b1();
+    public final void z() {
+        try {
+            Intent intent = new Intent("android.intent.action.GET_CONTENT");
+            intent.putExtra("android.intent.extra.ALLOW_MULTIPLE", true);
+            intent.setType("*/*");
+            e eVar = this.a.z0.f;
+            if (eVar.getParentActivity() == null) {
+                return;
+            }
+            eVar.getParentActivity().startActivityForResult(intent, 21);
+        } catch (Exception e) {
+            zd4.g(e, true);
+        }
+    }
+
+    @Override
+    public final void T() {
+    }
+
+    @Override
+    public final void m(ArrayList arrayList, boolean z, int i, long j) {
     }
 }

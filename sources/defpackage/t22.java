@@ -22,7 +22,7 @@ import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
-public final class t22 extends x12 implements jr7, z94 {
+public final class t22 extends x12 implements kr7, y94 {
     public final qm0 J;
     public final FrameLayout K;
     public final b22 L;
@@ -40,7 +40,7 @@ public final class t22 extends x12 implements jr7, z94 {
     public final ArrayList a0;
     public final ArrayList b0;
     public q22 c0;
-    public a87 d0;
+    public z77 d0;
     public final boolean e0;
     public final byte f0;
     public final byte g0;
@@ -63,8 +63,8 @@ public final class t22 extends x12 implements jr7, z94 {
     public int x0;
     public boolean y0;
 
-    public t22(j22 j22Var, ysb ysbVar, Context context) {
-        super(j22Var, ysbVar, context);
+    public t22(j22 j22Var, atb atbVar, Context context) {
+        super(j22Var, atbVar, context);
         FrameLayout frameLayout;
         this.J = new qm0(0, this, q53.h, 380L, false);
         this.Q = -1;
@@ -140,7 +140,7 @@ public final class t22 extends x12 implements jr7, z94 {
                                 TLRPC.TL_peerUser tL_peerUser = new TLRPC.TL_peerUser();
                                 tL_message.from_id = tL_peerUser;
                                 TLRPC.Peer peer = tL_message.peer_id;
-                                long e = bgc.h(t22Var.d.N2).e();
+                                long e = dgc.h(t22Var.d.N2).e();
                                 tL_peerUser.user_id = e;
                                 peer.user_id = e;
                                 tL_message.date = (int) (System.currentTimeMillis() / 1000);
@@ -151,7 +151,7 @@ public final class t22 extends x12 implements jr7, z94 {
                                 tL_messageMediaDocument.flags |= 3;
                                 tL_messageMediaDocument.document = new TLRPC.TL_document();
                                 tL_message.flags |= 768;
-                                String E = vd4.E(file);
+                                String E = ud4.E(file);
                                 TLRPC.Document document = tL_message.media.document;
                                 document.id = 0L;
                                 document.access_hash = 0L;
@@ -175,7 +175,7 @@ public final class t22 extends x12 implements jr7, z94 {
                                 TLRPC.TL_documentAttributeFilename tL_documentAttributeFilename = new TLRPC.TL_documentAttributeFilename();
                                 tL_documentAttributeFilename.file_name = file.getName();
                                 tL_message.media.document.attributes.add(tL_documentAttributeFilename);
-                                obj.e = new a87(t22Var.d.N2, tL_message, false, true);
+                                obj.e = new z77(t22Var.d.N2, tL_message, false, true);
                                 r00 a = r00.a(file);
                                 if (a != null && a.o != null) {
                                     int M = gl.M(44.0f);
@@ -193,7 +193,7 @@ public final class t22 extends x12 implements jr7, z94 {
                             }
                             query.close();
                         } catch (Exception e2) {
-                            ae4.g(e2, true);
+                            zd4.g(e2, true);
                         }
                         gl.d3(new sy1(t22Var, arrayList, (byte) 9));
                         return;
@@ -277,7 +277,7 @@ public final class t22 extends x12 implements jr7, z94 {
                                 TLRPC.TL_peerUser tL_peerUser = new TLRPC.TL_peerUser();
                                 tL_message.from_id = tL_peerUser;
                                 TLRPC.Peer peer = tL_message.peer_id;
-                                long e = bgc.h(t22Var.d.N2).e();
+                                long e = dgc.h(t22Var.d.N2).e();
                                 tL_peerUser.user_id = e;
                                 peer.user_id = e;
                                 tL_message.date = (int) (System.currentTimeMillis() / 1000);
@@ -288,7 +288,7 @@ public final class t22 extends x12 implements jr7, z94 {
                                 tL_messageMediaDocument.flags |= 3;
                                 tL_messageMediaDocument.document = new TLRPC.TL_document();
                                 tL_message.flags |= 768;
-                                String E = vd4.E(file);
+                                String E = ud4.E(file);
                                 TLRPC.Document document = tL_message.media.document;
                                 document.id = 0L;
                                 document.access_hash = 0L;
@@ -312,7 +312,7 @@ public final class t22 extends x12 implements jr7, z94 {
                                 TLRPC.TL_documentAttributeFilename tL_documentAttributeFilename = new TLRPC.TL_documentAttributeFilename();
                                 tL_documentAttributeFilename.file_name = file.getName();
                                 tL_message.media.document.attributes.add(tL_documentAttributeFilename);
-                                obj.e = new a87(t22Var.d.N2, tL_message, false, true);
+                                obj.e = new z77(t22Var.d.N2, tL_message, false, true);
                                 r00 a = r00.a(file);
                                 if (a != null && a.o != null) {
                                     int M = gl.M(44.0f);
@@ -330,7 +330,7 @@ public final class t22 extends x12 implements jr7, z94 {
                             }
                             query.close();
                         } catch (Exception e2) {
-                            ae4.g(e2, true);
+                            zd4.g(e2, true);
                         }
                         gl.d3(new sy1(t22Var, arrayList, (byte) 9));
                         return;
@@ -414,7 +414,7 @@ public final class t22 extends x12 implements jr7, z94 {
                                 TLRPC.TL_peerUser tL_peerUser = new TLRPC.TL_peerUser();
                                 tL_message.from_id = tL_peerUser;
                                 TLRPC.Peer peer = tL_message.peer_id;
-                                long e = bgc.h(t22Var.d.N2).e();
+                                long e = dgc.h(t22Var.d.N2).e();
                                 tL_peerUser.user_id = e;
                                 peer.user_id = e;
                                 tL_message.date = (int) (System.currentTimeMillis() / 1000);
@@ -425,7 +425,7 @@ public final class t22 extends x12 implements jr7, z94 {
                                 tL_messageMediaDocument.flags |= 3;
                                 tL_messageMediaDocument.document = new TLRPC.TL_document();
                                 tL_message.flags |= 768;
-                                String E = vd4.E(file);
+                                String E = ud4.E(file);
                                 TLRPC.Document document = tL_message.media.document;
                                 document.id = 0L;
                                 document.access_hash = 0L;
@@ -449,7 +449,7 @@ public final class t22 extends x12 implements jr7, z94 {
                                 TLRPC.TL_documentAttributeFilename tL_documentAttributeFilename = new TLRPC.TL_documentAttributeFilename();
                                 tL_documentAttributeFilename.file_name = file.getName();
                                 tL_message.media.document.attributes.add(tL_documentAttributeFilename);
-                                obj.e = new a87(t22Var.d.N2, tL_message, false, true);
+                                obj.e = new z77(t22Var.d.N2, tL_message, false, true);
                                 r00 a = r00.a(file);
                                 if (a != null && a.o != null) {
                                     int M = gl.M(44.0f);
@@ -467,7 +467,7 @@ public final class t22 extends x12 implements jr7, z94 {
                             }
                             query.close();
                         } catch (Exception e2) {
-                            ae4.g(e2, true);
+                            zd4.g(e2, true);
                         }
                         gl.d3(new sy1(t22Var, arrayList, (byte) 9));
                         return;
@@ -487,10 +487,10 @@ public final class t22 extends x12 implements jr7, z94 {
             }
         };
         this.x0 = -1000000000;
-        nr7.f(this.d.N2).b(this, nr7.f2);
-        nr7.f(this.d.N2).b(this, nr7.h2);
-        nr7.f(this.d.N2).b(this, nr7.g2);
-        nr7.f(this.d.N2).b(this, nr7.V3);
+        or7.f(this.d.N2).b(this, or7.f2);
+        or7.f(this.d.N2).b(this, or7.h2);
+        or7.f(this.d.N2).b(this, or7.g2);
+        or7.f(this.d.N2).b(this, or7.V3);
         this.S = true;
         Utilities.e.c(new Runnable(this) {
             public final t22 b;
@@ -556,7 +556,7 @@ public final class t22 extends x12 implements jr7, z94 {
                                 TLRPC.TL_peerUser tL_peerUser = new TLRPC.TL_peerUser();
                                 tL_message.from_id = tL_peerUser;
                                 TLRPC.Peer peer = tL_message.peer_id;
-                                long e = bgc.h(t22Var.d.N2).e();
+                                long e = dgc.h(t22Var.d.N2).e();
                                 tL_peerUser.user_id = e;
                                 peer.user_id = e;
                                 tL_message.date = (int) (System.currentTimeMillis() / 1000);
@@ -567,7 +567,7 @@ public final class t22 extends x12 implements jr7, z94 {
                                 tL_messageMediaDocument.flags |= 3;
                                 tL_messageMediaDocument.document = new TLRPC.TL_document();
                                 tL_message.flags |= 768;
-                                String E = vd4.E(file);
+                                String E = ud4.E(file);
                                 TLRPC.Document document = tL_message.media.document;
                                 document.id = 0L;
                                 document.access_hash = 0L;
@@ -591,7 +591,7 @@ public final class t22 extends x12 implements jr7, z94 {
                                 TLRPC.TL_documentAttributeFilename tL_documentAttributeFilename = new TLRPC.TL_documentAttributeFilename();
                                 tL_documentAttributeFilename.file_name = file.getName();
                                 tL_message.media.document.attributes.add(tL_documentAttributeFilename);
-                                obj.e = new a87(t22Var.d.N2, tL_message, false, true);
+                                obj.e = new z77(t22Var.d.N2, tL_message, false, true);
                                 r00 a = r00.a(file);
                                 if (a != null && a.o != null) {
                                     int M = gl.M(44.0f);
@@ -609,7 +609,7 @@ public final class t22 extends x12 implements jr7, z94 {
                             }
                             query.close();
                         } catch (Exception e2) {
-                            ae4.g(e2, true);
+                            zd4.g(e2, true);
                         }
                         gl.d3(new sy1(t22Var, arrayList, (byte) 9));
                         return;
@@ -630,15 +630,15 @@ public final class t22 extends x12 implements jr7, z94 {
         });
         FrameLayout frameLayout2 = new FrameLayout(context);
         this.K = frameLayout2;
-        b22 b22Var = new b22(this.d, ysbVar, context);
+        b22 b22Var = new b22(this.d, atbVar, context);
         this.L = b22Var;
         h22 h22Var = new h22(context, this.d, new n22(this));
         this.N = h22Var;
         b22Var.setPadding(gl.M(4.0f), gl.M(4.0f), gl.M(4.0f), gl.M(4.0f));
         b22Var.r.addTextChangedListener(new b7(this, (byte) 7));
-        b22Var.r.setHint(ve6.M0(2131745460, null));
-        frameLayout2.addView(h22Var, uxe.g());
-        FrameLayout.LayoutParams d = uxe.d(-1, 48.0f, 51, 7.0f, 8.0f, 7.0f, 4.0f);
+        b22Var.r.setHint(ue6.M0(2131745458, null));
+        frameLayout2.addView(h22Var, vxe.g());
+        FrameLayout.LayoutParams d = vxe.d(-1, 48.0f, 51, 7.0f, 8.0f, 7.0f, 4.0f);
         ((ViewGroup.MarginLayoutParams) d).topMargin += this.d.T.c;
         frameLayout2.addView(b22Var, d);
         ?? bl3Var = new bl3(context);
@@ -708,7 +708,7 @@ public final class t22 extends x12 implements jr7, z94 {
                                 TLRPC.TL_peerUser tL_peerUser = new TLRPC.TL_peerUser();
                                 tL_message.from_id = tL_peerUser;
                                 TLRPC.Peer peer = tL_message.peer_id;
-                                long e = bgc.h(t22Var.d.N2).e();
+                                long e = dgc.h(t22Var.d.N2).e();
                                 tL_peerUser.user_id = e;
                                 peer.user_id = e;
                                 tL_message.date = (int) (System.currentTimeMillis() / 1000);
@@ -719,7 +719,7 @@ public final class t22 extends x12 implements jr7, z94 {
                                 tL_messageMediaDocument.flags |= 3;
                                 tL_messageMediaDocument.document = new TLRPC.TL_document();
                                 tL_message.flags |= 768;
-                                String E = vd4.E(file);
+                                String E = ud4.E(file);
                                 TLRPC.Document document = tL_message.media.document;
                                 document.id = 0L;
                                 document.access_hash = 0L;
@@ -743,7 +743,7 @@ public final class t22 extends x12 implements jr7, z94 {
                                 TLRPC.TL_documentAttributeFilename tL_documentAttributeFilename = new TLRPC.TL_documentAttributeFilename();
                                 tL_documentAttributeFilename.file_name = file.getName();
                                 tL_message.media.document.attributes.add(tL_documentAttributeFilename);
-                                obj.e = new a87(t22Var.d.N2, tL_message, false, true);
+                                obj.e = new z77(t22Var.d.N2, tL_message, false, true);
                                 r00 a = r00.a(file);
                                 if (a != null && a.o != null) {
                                     int M = gl.M(44.0f);
@@ -761,7 +761,7 @@ public final class t22 extends x12 implements jr7, z94 {
                             }
                             query.close();
                         } catch (Exception e2) {
-                            ae4.g(e2, true);
+                            zd4.g(e2, true);
                         }
                         gl.d3(new sy1(t22Var, arrayList, (byte) 9));
                         return;
@@ -784,17 +784,17 @@ public final class t22 extends x12 implements jr7, z94 {
             FrameLayout frameLayout3 = new FrameLayout(context);
             bl3Var.addView(frameLayout3);
             bl3Var.j(frameLayout3, true, false);
-            p22 p22Var = new p22(this, context, j22Var.k1, frameLayout2, ysbVar, frameLayout3);
+            p22 p22Var = new p22(this, context, j22Var.k1, frameLayout2, atbVar, frameLayout3);
             frameLayout = frameLayout2;
             frameLayout3.addView(p22Var);
             bl3Var.setCallFragmentContextView(p22Var);
         } else {
             frameLayout = frameLayout2;
         }
-        FrameLayout.LayoutParams d2 = uxe.d(-1, -2.0f, 51, 0.0f, 8.0f, 0.0f, 4.0f);
-        ((ViewGroup.MarginLayoutParams) d2).topMargin = mm9.v(27.0f, this.d.T.c, ((ViewGroup.MarginLayoutParams) d2).topMargin);
+        FrameLayout.LayoutParams d2 = vxe.d(-1, -2.0f, 51, 0.0f, 8.0f, 0.0f, 4.0f);
+        ((ViewGroup.MarginLayoutParams) d2).topMargin = nm9.v(27.0f, this.d.T.c, ((ViewGroup.MarginLayoutParams) d2).topMargin);
         frameLayout.addView(bl3Var, d2);
-        va vaVar = new va((t22) this, context, j22Var.N2, new c(this, (byte) 27), new n22(this), new n22(this), ysbVar);
+        va vaVar = new va((t22) this, context, j22Var.N2, new c(this, (byte) 27), new n22(this), new n22(this), atbVar);
         this.M = vaVar;
         vaVar.g3.r = false;
         vaVar.x1();
@@ -804,14 +804,14 @@ public final class t22 extends x12 implements jr7, z94 {
         vaVar.setClipToPadding(false);
         vaVar.setHorizontalScrollBarEnabled(false);
         vaVar.setVerticalScrollBarEnabled(false);
-        addView(vaVar, uxe.d(-1, -1.0f, 51, 0.0f, 0.0f, 0.0f, 0.0f));
-        aub.l(vaVar, 21, ctb.A5, ysbVar);
+        addView(vaVar, vxe.d(-1, -1.0f, 51, 0.0f, 0.0f, 0.0f, 0.0f));
+        cub.l(vaVar, 21, etb.A5, atbVar);
         vaVar.setOnScrollListener(new y(this, (byte) 17));
-        addView(frameLayout, uxe.e(-1, 200, 51));
+        addView(frameLayout, vxe.e(-1, 200, 51));
         vaVar.g3.O(false);
         c0();
         int i = this.d.N2;
-        this.V = new ag7(i, bgc.h(i).e());
+        this.V = new ag7(i, dgc.h(i).e());
     }
 
     private void setAllowNestedScrollIfShown(boolean z) {
@@ -830,7 +830,7 @@ public final class t22 extends x12 implements jr7, z94 {
     @Override
     public final void C() {
         if (this.d0 != null && MediaController.z().H(this.d0)) {
-            MediaController.z().l(true, true);
+            MediaController.z().m(true, true, false, false);
         }
         this.d0 = null;
     }
@@ -863,10 +863,10 @@ public final class t22 extends x12 implements jr7, z94 {
             final ArrayList arrayList = new ArrayList();
             Iterator it = hashSet.iterator();
             while (it.hasNext()) {
-                arrayList.add(((jr6) it.next()).e);
+                arrayList.add(((ir6) it.next()).e);
             }
             j22 j22Var = this.d;
-            return ij.Y(j22Var.N2, j22Var.k0(), j22Var.f0() + arrayList.size(), new shc() {
+            return ij.Y(j22Var.N2, j22Var.k0(), j22Var.f0() + arrayList.size(), new vhc() {
                 @Override
                 public final void a(Object obj) {
                     t22 t22Var = t22.this;
@@ -905,9 +905,9 @@ public final class t22 extends x12 implements jr7, z94 {
         this.M.setPadding(0, (int) (this.O.c(0.0f) + gl.M(56.0f) + i3), 0, this.f);
     }
 
-    public final void d0(fdc fdcVar, View view) {
-        if (fdcVar != null) {
-            int i = fdcVar.d;
+    public final void d0(hdc hdcVar, View view) {
+        if (hdcVar != null) {
+            int i = hdcVar.d;
             if (i == this.g0) {
                 this.V.b();
                 return;
@@ -919,44 +919,44 @@ public final class t22 extends x12 implements jr7, z94 {
                 return;
             }
         }
-        if (!(view instanceof tja)) {
+        if (!(view instanceof uja)) {
             return;
         }
-        tja tjaVar = (tja) view;
-        jr6 jr6Var = (jr6) tjaVar.getTag();
+        uja ujaVar = (uja) view;
+        ir6 ir6Var = (ir6) ujaVar.getTag();
         j22 j22Var = this.d;
         j22Var.getClass();
         int i2 = 1;
         if (j22Var.I0) {
             this.R = true;
             ArrayList arrayList = new ArrayList();
-            arrayList.add(jr6Var.e);
+            arrayList.add(ir6Var.e);
             this.c0.f(arrayList, j22Var.j0().getText(), false, 0, 0, 0L, false, 0L);
         } else {
             HashSet hashSet = this.U;
-            if (hashSet.contains(jr6Var)) {
-                hashSet.remove(jr6Var);
-                fdcVar.e = false;
-                tjaVar.e(false, true);
+            if (hashSet.contains(ir6Var)) {
+                hashSet.remove(ir6Var);
+                hdcVar.e = false;
+                ujaVar.e(false, true);
                 i2 = 2;
             } else {
                 if (this.Q >= 0) {
                     int size = hashSet.size();
                     int i3 = this.Q;
                     if (size >= i3) {
-                        String a0 = ve6.a0(null, null, 2131747170, ve6.G(i3, "Files", new Object[0]));
+                        String a0 = ue6.a0(null, null, 2131747168, ue6.G(i3, "Files", new Object[0]));
                         AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, this.c, getContext());
-                        String M0 = ve6.M0(2131689472, null);
+                        String M0 = ue6.M0(2131689472, null);
                         hd hdVar = alertDialog$Builder.a;
                         hdVar.S = M0;
                         hdVar.U = a0;
-                        m00.u(null, 2131747550, alertDialog$Builder, null);
+                        m00.u(null, 2131747548, alertDialog$Builder, null);
                         return;
                     }
                 }
-                fdcVar.e = true;
-                hashSet.add(jr6Var);
-                tjaVar.e(true, true);
+                hdcVar.e = true;
+                hashSet.add(ir6Var);
+                ujaVar.e(true, true);
             }
         }
         j22Var.m1(i2);
@@ -964,23 +964,23 @@ public final class t22 extends x12 implements jr7, z94 {
 
     @Override
     public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        int i3 = nr7.g2;
-        int i4 = nr7.h2;
+        int i3 = or7.g2;
+        int i4 = or7.h2;
         va vaVar = this.M;
-        int i5 = nr7.f2;
+        int i5 = or7.f2;
         if (i != i5 && i != i4 && i != i3) {
-            if (i == nr7.V3 && objArr[0] == this.V && vaVar != null) {
+            if (i == or7.V3 && objArr[0] == this.V && vaVar != null) {
                 vaVar.g3.O(true);
             }
         } else if (i != i5 && i != i3) {
-            if (i == i4 && ((a87) objArr[0]).T == 0) {
+            if (i == i4 && ((z77) objArr[0]).T == 0) {
                 int childCount = vaVar.getChildCount();
                 for (int i6 = 0; i6 < childCount; i6++) {
                     View childAt = vaVar.getChildAt(i6);
-                    if (childAt instanceof tja) {
-                        tja tjaVar = (tja) childAt;
-                        if (tjaVar.getMessage() != null) {
-                            tjaVar.g(false, true);
+                    if (childAt instanceof uja) {
+                        uja ujaVar = (uja) childAt;
+                        if (ujaVar.getMessage() != null) {
+                            ujaVar.g(false, true);
                         }
                     }
                 }
@@ -989,10 +989,10 @@ public final class t22 extends x12 implements jr7, z94 {
             int childCount2 = vaVar.getChildCount();
             for (int i7 = 0; i7 < childCount2; i7++) {
                 View childAt2 = vaVar.getChildAt(i7);
-                if (childAt2 instanceof tja) {
-                    tja tjaVar2 = (tja) childAt2;
-                    if (tjaVar2.getMessage() != null) {
-                        tjaVar2.g(false, true);
+                if (childAt2 instanceof uja) {
+                    uja ujaVar2 = (uja) childAt2;
+                    if (ujaVar2.getMessage() != null) {
+                        ujaVar2.g(false, true);
                     }
                 }
             }
@@ -1047,10 +1047,10 @@ public final class t22 extends x12 implements jr7, z94 {
         }
         tL_messages_searchGlobal.limit = i;
         if (arrayList.size() > 0) {
-            a87 a87Var = ((jr6) m00.g(1, arrayList)).e;
-            tL_messages_searchGlobal.offset_id = a87Var.e1();
+            z77 z77Var = ((ir6) m00.g(1, arrayList)).e;
+            tL_messages_searchGlobal.offset_id = z77Var.e1();
             tL_messages_searchGlobal.offset_rate = this.n0;
-            tL_messages_searchGlobal.offset_peer = s1.j1(a87.B1(a87Var.k.peer_id));
+            tL_messages_searchGlobal.offset_peer = s1.j1(z77.B1(z77Var.k.peer_id));
         } else {
             tL_messages_searchGlobal.offset_rate = 0;
             tL_messages_searchGlobal.offset_id = 0;
@@ -1095,7 +1095,7 @@ public final class t22 extends x12 implements jr7, z94 {
                     }
                     return;
                 }
-                TLRPC.User f = bgc.h(i).f();
+                TLRPC.User f = dgc.h(i).f();
                 TLRPC.TL_messages_getInlineBotResults tL_messages_getInlineBotResults = new TLRPC.TL_messages_getInlineBotResults();
                 tL_messages_getInlineBotResults.bot = s1.q1(this.t0);
                 tL_messages_getInlineBotResults.peer = fg7.n1(f);
@@ -1170,11 +1170,11 @@ public final class t22 extends x12 implements jr7, z94 {
         return (this.M.getPaddingTop() - gl.M(56.0f)) - ((int) this.O.c(0.0f));
     }
 
-    public ArrayList<a87> getSelected() {
-        ArrayList<a87> arrayList = new ArrayList<>();
+    public ArrayList<z77> getSelected() {
+        ArrayList<z77> arrayList = new ArrayList<>();
         Iterator it = this.U.iterator();
         while (it.hasNext()) {
-            arrayList.add(((jr6) it.next()).e);
+            arrayList.add(((ir6) it.next()).e);
         }
         return arrayList;
     }
@@ -1185,17 +1185,17 @@ public final class t22 extends x12 implements jr7, z94 {
     }
 
     @Override
-    public ArrayList<cub> getThemeDescriptions() {
-        ArrayList<cub> arrayList = new ArrayList<>();
-        int i = ctb.A5;
+    public ArrayList<eub> getThemeDescriptions() {
+        ArrayList<eub> arrayList = new ArrayList<>();
+        int i = etb.A5;
         va vaVar = this.M;
-        arrayList.add(new cub(vaVar, 32768, (Class[]) null, (Paint) null, (Drawable[]) null, (bub) null, i));
-        arrayList.add(new cub(vaVar, 4096, (Class[]) null, (Paint) null, (Drawable[]) null, (bub) null, ctb.i6));
-        arrayList.add(new cub(vaVar, 0, new Class[]{View.class}, ctb.j0, (Drawable[]) null, (bub) null, ctb.d7));
-        arrayList.add(new cub(vaVar, 8192, new Class[]{tja.class}, new String[]{"checkBox"}, (Drawable[]) null, (bub) null, ctb.i7));
-        arrayList.add(new cub(vaVar, 16384, new Class[]{tja.class}, new String[]{"checkBox"}, (Drawable[]) null, (bub) null, ctb.k7));
-        arrayList.add(new cub(vaVar, 4, new Class[]{tja.class}, ctb.f3, (Drawable[]) null, (bub) null, ctb.G6));
-        arrayList.add(new cub(vaVar, 4, new Class[]{tja.class}, ctb.g3, (Drawable[]) null, (bub) null, ctb.z6));
+        arrayList.add(new eub(vaVar, 32768, (Class[]) null, (Paint) null, (Drawable[]) null, (dub) null, i));
+        arrayList.add(new eub(vaVar, 4096, (Class[]) null, (Paint) null, (Drawable[]) null, (dub) null, etb.i6));
+        arrayList.add(new eub(vaVar, 0, new Class[]{View.class}, etb.j0, (Drawable[]) null, (dub) null, etb.d7));
+        arrayList.add(new eub(vaVar, 8192, new Class[]{uja.class}, new String[]{"checkBox"}, (Drawable[]) null, (dub) null, etb.i7));
+        arrayList.add(new eub(vaVar, 16384, new Class[]{uja.class}, new String[]{"checkBox"}, (Drawable[]) null, (dub) null, etb.k7));
+        arrayList.add(new eub(vaVar, 4, new Class[]{uja.class}, etb.f3, (Drawable[]) null, (dub) null, etb.G6));
+        arrayList.add(new eub(vaVar, 4, new Class[]{uja.class}, etb.g3, (Drawable[]) null, (dub) null, etb.z6));
         return arrayList;
     }
 
@@ -1222,14 +1222,14 @@ public final class t22 extends x12 implements jr7, z94 {
     }
 
     public void setupBlurredSearchField(wl0 wl0Var) {
-        ysb ysbVar = this.c;
+        atb atbVar = this.c;
         b22 b22Var = this.L;
         if (b22Var != null) {
-            b22Var.setupBlurredBackground(wl0Var.c(b22Var, hzd.n(ysbVar), false));
+            b22Var.setupBlurredBackground(wl0Var.c(b22Var, izd.n(atbVar), false));
         }
         bl3 bl3Var = this.O;
         if (bl3Var != null) {
-            ul0 c = wl0Var.c(bl3Var, hzd.n(ysbVar), false);
+            ul0 c = wl0Var.c(bl3Var, izd.n(atbVar), false);
             c.s(gl.M(24.0f));
             c.r(gl.M(7.0f));
             bl3Var.setBlurredBackground(c);
@@ -1237,7 +1237,7 @@ public final class t22 extends x12 implements jr7, z94 {
     }
 
     @Override
-    public final void v(int i, float f, float f2, aa4 aa4Var) {
+    public final void v(int i, float f, float f2, z94 z94Var) {
         if (i == 0) {
             this.N.setFadeAlpha(f);
         }
@@ -1247,18 +1247,17 @@ public final class t22 extends x12 implements jr7, z94 {
     public final void w() {
         C();
         j22 j22Var = this.d;
-        nr7.f(j22Var.N2).n(this, nr7.f2);
+        or7.f(j22Var.N2).n(this, or7.f2);
         int i = j22Var.N2;
-        nr7.f(i).n(this, nr7.h2);
-        nr7.f(i).n(this, nr7.g2);
-        nr7.f(i).n(this, nr7.V3);
+        or7.f(i).n(this, or7.h2);
+        or7.f(i).n(this, or7.g2);
+        or7.f(i).n(this, or7.V3);
     }
 
     @Override
     public final boolean x() {
         if (this.d0 != null && MediaController.z().H(this.d0)) {
-            MediaController.z().l(true, true);
-            return false;
+            MediaController.z().m(true, true, false, false);
         }
         return false;
     }

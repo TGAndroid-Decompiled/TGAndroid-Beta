@@ -6,7 +6,7 @@ import android.view.View;
 import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
-public final class r21 implements x89 {
+public final class r21 implements z89 {
     public final s21 a;
 
     public r21(s21 s21Var) {
@@ -14,14 +14,14 @@ public final class r21 implements x89 {
     }
 
     @Override
-    public final void j(View view, m99 m99Var, boolean z, boolean z2) {
+    public final void j(View view, o99 o99Var, boolean z, boolean z2) {
         boolean z3;
         s21 s21Var = this.a;
         e eVar = s21Var.f;
         if (s21Var.e == null) {
             return;
         }
-        long e = bgc.h(eVar.getCurrentAccount()).e();
+        long e = dgc.h(eVar.getCurrentAccount()).e();
         if ((eVar instanceof ov1) && ((ov1) eVar).a() == e) {
             z3 = true;
         } else {
@@ -33,15 +33,15 @@ public final class r21 implements x89 {
             TLRPC.Message message = new TLRPC.Message();
             message.dialog_id = eVar.getUserConfig().e();
             message.id = keyAt;
-            a87 a87Var = new a87(eVar.getCurrentAccount(), message, false, false);
+            z77 z77Var = new z77(eVar.getCurrentAccount(), message, false, false);
             ArrayList arrayList = new ArrayList();
-            arrayList.add(m99Var);
-            eVar.getSendMessagesHelper().r0(a87Var, arrayList, m99Var, false, false, s21Var.f, null);
+            arrayList.add(o99Var);
+            eVar.getSendMessagesHelper().r0(z77Var, arrayList, o99Var, false, false, s21Var.f, null);
             i = message.id;
         }
         s21Var.j();
         h31.e();
-        gl.e3(new q21(this, m99Var, !z3, eVar.getCurrentAccount(), i), 300L);
+        gl.e3(new q21(this, o99Var, !z3, eVar.getCurrentAccount(), i), 300L);
     }
 
     @Override

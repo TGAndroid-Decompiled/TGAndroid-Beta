@@ -7,7 +7,7 @@ import android.graphics.Path;
 import android.graphics.RectF;
 import android.view.View;
 import java.util.HashSet;
-public final class ea3 extends View implements vsb {
+public final class ea3 extends View implements xsb {
     Path a;
     public Paint b;
     public boolean c;
@@ -49,10 +49,10 @@ public final class ea3 extends View implements vsb {
     @Override
     public final void updateColors() {
         try {
-            this.b.setColor(ctb.w0(null, ctb.d6, false));
+            this.b.setColor(etb.w0(null, etb.d6, false));
             invalidate();
         } catch (Exception e) {
-            ae4.g(e, true);
+            zd4.g(e, true);
         }
     }
 

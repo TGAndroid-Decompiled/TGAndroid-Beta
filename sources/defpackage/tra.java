@@ -1,5 +1,4 @@
 package defpackage;
-
-import android.graphics.Canvas;
-public abstract class tra extends Canvas {
+public interface tra {
+    void d(Runnable runnable);
 }

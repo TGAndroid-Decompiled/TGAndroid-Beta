@@ -1,14 +1,12 @@
 package defpackage;
 
-import java.io.Closeable;
-import java.io.IOException;
+import android.os.Parcel;
+import android.os.Parcelable;
 public abstract class cve {
-    public static void a(Closeable closeable) {
-        if (closeable != null) {
-            try {
-                closeable.close();
-            } catch (IOException unused) {
-            }
+    public static Object a(Parcel parcel, Parcelable.Creator creator) {
+        if (parcel.readInt() != 0) {
+            return creator.createFromParcel(parcel);
         }
+        return null;
     }
 }

@@ -11,15 +11,15 @@ import android.widget.ImageView;
 import java.util.ArrayList;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-public final class r91 extends edc {
+public final class r91 extends gdc {
     public static final int b = 0;
 
     static {
-        edc.h(new edc());
+        gdc.h(new gdc());
     }
 
     @Override
-    public final void b(View view, fdc fdcVar, boolean z, oec oecVar, tec tecVar) {
+    public final void b(View view, hdc hdcVar, boolean z, qec qecVar, vec vecVar) {
         int i;
         String str;
         byte b2;
@@ -29,12 +29,12 @@ public final class r91 extends edc {
         boolean z3;
         ?? r12;
         int i3;
-        t91 t91Var = (t91) fdcVar.H;
+        t91 t91Var = (t91) hdcVar.H;
         s91 s91Var = (s91) view;
-        View.OnClickListener onClickListener = fdcVar.E;
+        View.OnClickListener onClickListener = hdcVar.E;
         int i4 = s91Var.a;
         tc0 tc0Var = s91Var.b;
-        tz8 tz8Var = s91Var.d;
+        uz8 uz8Var = s91Var.d;
         ImageView imageView = s91Var.c;
         boolean z4 = t91Var.e;
         ArrayList arrayList = t91Var.c;
@@ -46,7 +46,7 @@ public final class r91 extends edc {
         }
         imageView.setImageResource(i);
         TLRPC.Message message = (TLRPC.Message) arrayList.get(0);
-        if (ve6.a0) {
+        if (ue6.a0) {
             str = "\u202b";
         } else {
             str = "";
@@ -54,13 +54,13 @@ public final class r91 extends edc {
         if (arrayList.size() == 1) {
             StringBuilder l = m00.l(str, "  ");
             b2 = 1;
-            l.append(ve6.t(message.date));
+            l.append(ue6.t(message.date));
             spannableString = new SpannableString(l.toString());
             z2 = false;
         } else {
             b2 = 1;
             z2 = false;
-            spannableString = new SpannableString(String.format(str.concat("  (%d) %s"), Integer.valueOf(arrayList.size()), ve6.t(message.date)));
+            spannableString = new SpannableString(String.format(str.concat("  (%d) %s"), Integer.valueOf(arrayList.size()), ue6.t(message.date)));
         }
         byte b3 = t91Var.d;
         Object obj = null;
@@ -71,13 +71,13 @@ public final class r91 extends edc {
                         Drawable mutate = s91Var.getContext().getResources().getDrawable(2131231942).mutate();
                         boolean z5 = z2;
                         mutate.setBounds(z5 ? 1 : 0, z5 ? 1 : 0, mutate.getIntrinsicWidth(), mutate.getIntrinsicHeight());
-                        mutate.setColorFilter(new PorterDuffColorFilter(ctb.w0(null, ctb.r7, z5), PorterDuff.Mode.MULTIPLY));
+                        mutate.setColorFilter(new PorterDuffColorFilter(etb.w0(null, etb.r7, z5), PorterDuff.Mode.MULTIPLY));
                         spannableString.setSpan(new ImageSpan(mutate, z5 ? 1 : 0), str.length(), str.length() + 1, 33);
                     }
                 } else {
                     Drawable mutate2 = s91Var.getContext().getResources().getDrawable(2131231940).mutate();
                     mutate2.setBounds(0, 0, mutate2.getIntrinsicWidth(), mutate2.getIntrinsicHeight());
-                    mutate2.setColorFilter(new PorterDuffColorFilter(ctb.w0(null, ctb.r7, false), PorterDuff.Mode.MULTIPLY));
+                    mutate2.setColorFilter(new PorterDuffColorFilter(etb.w0(null, etb.r7, false), PorterDuff.Mode.MULTIPLY));
                     spannableString.setSpan(new ImageSpan(mutate2, 0), str.length(), str.length() + 1, 33);
                 }
             } else {
@@ -85,7 +85,7 @@ public final class r91 extends edc {
                     Drawable mutate3 = s91Var.getContext().getResources().getDrawable(2131231940).mutate();
                     i3 = 0;
                     mutate3.setBounds(0, 0, mutate3.getIntrinsicWidth(), mutate3.getIntrinsicHeight());
-                    aub.x(tz8Var, mutate3, ctb.A6, null, PorterDuff.Mode.MULTIPLY);
+                    cub.x(uz8Var, mutate3, etb.A6, null, PorterDuff.Mode.MULTIPLY);
                     s91Var.h = mutate3;
                 } else {
                     i3 = 0;
@@ -99,7 +99,7 @@ public final class r91 extends edc {
                 i2 = 0;
                 mutate4.setBounds(0, 0, mutate4.getIntrinsicWidth(), mutate4.getIntrinsicHeight());
                 obj = null;
-                aub.x(tz8Var, mutate4, ctb.A6, null, PorterDuff.Mode.MULTIPLY);
+                cub.x(uz8Var, mutate4, etb.A6, null, PorterDuff.Mode.MULTIPLY);
                 s91Var.f = mutate4;
             } else {
                 i2 = 0;
@@ -118,21 +118,21 @@ public final class r91 extends edc {
             if (arrayList2.size() > 3) {
                 sb.append(" ");
                 r12 = 0;
-                sb.append(ve6.G(arrayList2.size() - 3, "AndOther", new Object[0]));
+                sb.append(ue6.G(arrayList2.size() - 3, "AndOther", new Object[0]));
             } else {
                 r12 = 0;
             }
             ArrayList arrayList3 = new ArrayList(arrayList2);
-            arrayList3.add(bgc.h(i4).f());
-            tz8Var.setAllowEmojiStatus(r12);
-            tz8 tz8Var2 = s91Var.d;
+            arrayList3.add(dgc.h(i4).f());
+            uz8Var.setAllowEmojiStatus(r12);
+            uz8 uz8Var2 = s91Var.d;
             if (!arrayList2.isEmpty()) {
                 obj = arrayList2.get(r12);
             }
-            tz8Var2.y(obj, null, sb.toString(), spannableString, false, false);
+            uz8Var2.y(obj, null, sb.toString(), spannableString, false, false);
             tc0Var.setVisibility(r12);
-            tz8Var.r.f();
-            tz8Var.f = true;
+            uz8Var.r.f();
+            uz8Var.f = true;
             int min = Math.min(3, arrayList3.size());
             for (int i6 = 0; i6 < min; i6++) {
                 tc0Var.b(i6, i4, (TLObject) arrayList3.get(i6));
@@ -142,18 +142,18 @@ public final class r91 extends edc {
         } else {
             SpannableString spannableString2 = spannableString;
             z3 = false;
-            tz8Var.setAllowEmojiStatus(true);
-            tz8 tz8Var3 = s91Var.d;
+            uz8Var.setAllowEmojiStatus(true);
+            uz8 uz8Var3 = s91Var.d;
             if (!arrayList2.isEmpty()) {
                 obj = arrayList2.get(0);
             }
-            tz8Var3.y(obj, null, null, spannableString2, false, false);
+            uz8Var3.y(obj, null, null, spannableString2, false, false);
             tc0Var.setVisibility(8);
-            tz8Var.f = false;
+            uz8Var.f = false;
         }
         imageView.setTag(t91Var);
         imageView.setOnClickListener(onClickListener);
-        boolean z6 = fdcVar.e;
+        boolean z6 = hdcVar.e;
         qh2 qh2Var = s91Var.e;
         if (qh2Var == null) {
             return;
@@ -162,7 +162,7 @@ public final class r91 extends edc {
     }
 
     @Override
-    public final View d(Context context, tb9 tb9Var, int i, ysb ysbVar) {
+    public final View d(Context context, ub9 ub9Var, int i, atb atbVar) {
         return new s91(context, i);
     }
 }

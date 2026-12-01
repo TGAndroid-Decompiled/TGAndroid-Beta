@@ -31,7 +31,7 @@ public final class vj0 extends e50 {
             if (rj0Var.b == -1) {
                 sj0 sj0Var = rj0Var.a;
                 int c = ((xj0) weakReference.get()).c();
-                if ((c & 32767) != 0 && !dyd.b(c)) {
+                if ((c & 32767) != 0 && !eyd.b(c)) {
                     i = 2;
                 }
                 rj0Var = new rj0(sj0Var, i);

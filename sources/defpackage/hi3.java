@@ -16,7 +16,7 @@ public final class hi3 implements Runnable {
 
     @Override
     public final void run() {
-        w4c w4cVar;
+        y4c y4cVar;
         byte b = this.a;
         yk3 yk3Var = this.b;
         switch (b) {
@@ -27,7 +27,7 @@ public final class hi3 implements Runnable {
                 yk3Var.presentFragment(new ThemeActivity(1));
                 return;
             case 2:
-                yk3Var.getMessagesController().W4(yk3Var.w3(), false);
+                yk3Var.getMessagesController().W4(yk3Var.x3(), false);
                 return;
             case 3:
                 if (LaunchActivity.Q() != null) {
@@ -42,7 +42,7 @@ public final class hi3 implements Runnable {
                         xk3Var.a.requestLayout();
                     }
                 }
-                yk3Var.n5();
+                yk3Var.o5();
                 View view = yk3Var.fragmentView;
                 if (view != null) {
                     view.invalidate();
@@ -62,13 +62,13 @@ public final class hi3 implements Runnable {
                 return;
             case 6:
                 if (yk3Var.T0 != 10) {
-                    yk3Var.A3(false);
+                    yk3Var.B3(false);
                 }
-                if (yk3Var.M && yk3Var.u3().H()) {
+                if (yk3Var.M && yk3Var.v3().H()) {
                     yk3Var.F0.h();
                     return;
                 } else {
-                    yk3Var.Q4(true, true);
+                    yk3Var.R4(true, true);
                     return;
                 }
             case 7:
@@ -76,8 +76,8 @@ public final class hi3 implements Runnable {
                 if (bb2Var != null) {
                     bb2Var.d();
                 }
-                yk3Var.N2();
                 yk3Var.O2();
+                yk3Var.P2();
                 ij3 ij3Var = yk3Var.E1;
                 if (ij3Var != null) {
                     ij3Var.setTranslationY(-yk3Var.w.d());
@@ -85,49 +85,49 @@ public final class hi3 implements Runnable {
                 }
                 return;
             case 8:
-                yk3Var.v4();
+                yk3Var.w4();
                 return;
             case 9:
-                yk3Var.T3();
+                yk3Var.U3();
                 return;
             case 10:
                 yk3Var.getNotificationCenter().k(24, new Object[0]);
                 return;
             case 11:
-                yk3Var.h3();
+                yk3Var.i3();
                 return;
             case 12:
-                yk3Var.p5();
+                yk3Var.q5();
                 return;
             case 13:
-                yk3Var.P3();
+                yk3Var.Q3();
                 return;
             case 14:
-                yk3Var.K3();
+                yk3Var.L3();
                 return;
             case 15:
                 yk3Var.getMessagesController().v4(0L, "SETUP_LOGIN_EMAIL");
                 return;
             case 16:
-                lj5 lj5Var = yk3Var.r0;
-                if (lj5Var != null) {
-                    lj5Var.f(true);
+                kj5 kj5Var = yk3Var.r0;
+                if (kj5Var != null) {
+                    kj5Var.f(true);
                 }
                 yk3Var.presentFragment(new PremiumPreviewFragment(0, "stories"));
                 return;
             case 17:
                 yk3Var.f0[0].a.requestLayout();
                 qj3 qj3Var = yk3Var.H3;
-                if (qj3Var != null && (qj3Var.getFragment() instanceof w4c)) {
-                    w4cVar = (w4c) yk3Var.H3.getFragment();
+                if (qj3Var != null && (qj3Var.getFragment() instanceof y4c)) {
+                    y4cVar = (y4c) yk3Var.H3.getFragment();
                 } else {
-                    w4cVar = null;
+                    y4cVar = null;
                 }
-                if (w4cVar != null) {
-                    w4cVar.B0();
+                if (y4cVar != null) {
+                    y4cVar.C0();
                 }
-                yk3Var.b3(false);
-                yk3Var.n5();
+                yk3Var.c3(false);
+                yk3Var.o5();
                 fk3 fk3Var2 = yk3Var.D0;
                 if (fk3Var2 != null) {
                     fk3Var2.invalidate();
@@ -135,7 +135,7 @@ public final class hi3 implements Runnable {
                 }
                 return;
             case 18:
-                yk3Var.x5();
+                yk3Var.y5();
                 return;
             default:
                 h31.e();

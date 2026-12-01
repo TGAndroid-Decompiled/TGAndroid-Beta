@@ -3,9 +3,9 @@ package defpackage;
 import android.util.Log;
 import com.google.android.gms.cast.MediaError;
 import com.google.android.gms.cast.MediaInfo;
-public final class mi2 extends ne9 {
-    public final oe9 a;
-    public final yea b;
+public final class mi2 extends oe9 {
+    public final pe9 a;
+    public final zea b;
     public final ae1 c;
     public si2 d;
     public int e;
@@ -13,10 +13,10 @@ public final class mi2 extends ne9 {
     public int g;
     public int h;
 
-    public mi2(ae1 ae1Var, yea yeaVar, oe9 oe9Var) {
+    public mi2(ae1 ae1Var, zea zeaVar, pe9 pe9Var) {
         this.c = ae1Var;
-        this.b = yeaVar;
-        this.a = oe9Var;
+        this.b = zeaVar;
+        this.a = pe9Var;
     }
 
     @Override
@@ -96,13 +96,13 @@ public final class mi2 extends ne9 {
         } else {
             ri2Var = pi2.l;
         }
-        ow6 ow6Var = new ow6(new MediaInfo(pi2.i(h, ri2Var.d).concat("?index=" + this.g + "&attempt=" + this.h), 1, ri2Var.a, ri2Var.b, -1L, null, null, null, null, null, null, null, -1L, null, null, null, null), null, Boolean.TRUE, -1L, 1.0d, null, null, null, null, null, null, 0L);
-        w1f.e("Must be called from the main thread.");
-        oe9 oe9Var = this.a;
-        if (!oe9Var.w()) {
-            oe9.t();
+        nw6 nw6Var = new nw6(new MediaInfo(pi2.i(h, ri2Var.d).concat("?index=" + this.g + "&attempt=" + this.h), 1, ri2Var.a, ri2Var.b, -1L, null, null, null, null, null, null, null, -1L, null, null, null, null), null, Boolean.TRUE, -1L, 1.0d, null, null, null, null, null, null, 0L);
+        x1f.e("Must be called from the main thread.");
+        pe9 pe9Var = this.a;
+        if (!pe9Var.w()) {
+            pe9.t();
         } else {
-            oe9.x(new zjd(oe9Var, ow6Var, (byte) 1));
+            pe9.x(new akd(pe9Var, nw6Var, (byte) 1));
         }
     }
 

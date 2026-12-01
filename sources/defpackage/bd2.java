@@ -24,7 +24,7 @@ public final class bd2 {
     public LinearGradient p;
     public tk7 q;
     public int r;
-    public be6 s;
+    public ae6 s;
     private Path t;
     public Paint u;
     public boolean v;

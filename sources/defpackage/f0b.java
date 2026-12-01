@@ -1,36 +1,71 @@
 package defpackage;
 
-import android.graphics.RectF;
-import org.telegram.ui.ProfileActivity;
-public final class f0b implements Runnable {
-    public final byte a;
-    public final i0b b;
+import android.os.Bundle;
+import j$.util.Objects;
+public final class f0b extends k79 {
+    public static final String d;
+    public static final String e;
+    public final int b;
+    public final float c;
 
-    public f0b(i0b i0bVar, byte b) {
-        this.a = b;
-        this.b = i0bVar;
+    static {
+        String str = mhc.a;
+        d = "1";
+        e = "2";
+    }
+
+    public f0b(int i, float f) {
+        boolean z;
+        boolean z2 = false;
+        if (i > 0) {
+            z = true;
+        } else {
+            z = false;
+        }
+        y1f.e("maxStars must be a positive integer", z);
+        if (f >= 0.0f && f <= i) {
+            z2 = true;
+        }
+        y1f.e("starRating is out of range [0, maxStars]", z2);
+        this.b = i;
+        this.c = f;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        i0b i0bVar = this.b;
-        switch (b) {
-            case 0:
-                i0bVar.invalidate();
-                gl.d3(new f0b(i0bVar, (byte) 1));
-                return;
-            default:
-                h0b h0bVar = i0bVar.e;
-                if (h0bVar != null) {
-                    i0bVar.getVisibilityFactor();
-                    ProfileActivity profileActivity = ((tt8) h0bVar).b;
-                    RectF rectF = ProfileActivity.Z6;
-                    profileActivity.r.setTranslationX(profileActivity.f2(profileActivity.B6, profileActivity.D6));
-                    profileActivity.r.setTranslationY(profileActivity.g2(profileActivity.E6));
-                    return;
-                }
-                return;
+    public final boolean b() {
+        if (this.c != -1.0f) {
+            return true;
         }
+        return false;
+    }
+
+    @Override
+    public final Bundle c() {
+        Bundle bundle = new Bundle();
+        bundle.putInt(k79.a, 2);
+        bundle.putInt(d, this.b);
+        bundle.putFloat(e, this.c);
+        return bundle;
+    }
+
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof f0b)) {
+            return false;
+        }
+        f0b f0bVar = (f0b) obj;
+        if (this.b != f0bVar.b || this.c != f0bVar.c) {
+            return false;
+        }
+        return true;
+    }
+
+    public final int hashCode() {
+        return Objects.hash(Integer.valueOf(this.b), Float.valueOf(this.c));
+    }
+
+    public f0b(int i) {
+        y1f.e("maxStars must be a positive integer", i > 0);
+        this.b = i;
+        this.c = -1.0f;
     }
 }

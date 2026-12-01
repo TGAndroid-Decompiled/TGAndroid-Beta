@@ -1,4 +1,10 @@
 package defpackage;
+
+import android.view.TextureView;
 public interface pi8 {
-    void a(float[] fArr);
+    TextureView B();
+
+    void c0(z77 z77Var);
+
+    void o(z77 z77Var);
 }

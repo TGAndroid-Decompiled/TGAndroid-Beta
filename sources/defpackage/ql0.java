@@ -4,7 +4,7 @@ import android.graphics.Canvas;
 import android.graphics.Color;
 import android.graphics.Paint;
 import android.graphics.Rect;
-public final class ql0 extends ezd {
+public final class ql0 extends fzd {
     public final Paint a = new Paint(1);
     public final Paint b;
     public final ul0 c;
@@ -17,19 +17,19 @@ public final class ql0 extends ezd {
     }
 
     @Override
-    public final void b(Canvas canvas, c25 c25Var) {
+    public final void b(Canvas canvas, b25 b25Var) {
         boolean z;
         ul0 ul0Var = this.c;
         tl0 tl0Var = ul0Var.S;
         int i = ul0Var.c;
         if (i != 0) {
-            int p1 = ctb.p1(i / 255.0f, ul0Var.y);
+            int p1 = etb.p1(i / 255.0f, ul0Var.y);
             if (Color.alpha(ul0Var.x) > 0 && i == 255) {
                 float f = ul0Var.X;
                 if (f > 0.0f) {
                     float f2 = ul0Var.V;
                     float f3 = ul0Var.W;
-                    int p12 = ctb.p1(f, ul0Var.x);
+                    int p12 = etb.p1(f, ul0Var.x);
                     Paint paint = this.b;
                     paint.setShadowLayer(f2, 0.0f, f3, p12);
                     tl0Var.d(canvas, paint, ul0Var.U);
@@ -59,7 +59,7 @@ public final class ql0 extends ezd {
             canvas.clipPath(tl0Var.k);
             canvas.translate(rect.left, rect.top);
             canvas.translate(-f6, -f9);
-            c25Var.e(f6, f9, f11, f13, canvas);
+            b25Var.e(f6, f9, f11, f13, canvas);
             canvas.restore();
             if (Color.alpha(p1) > 0) {
                 Paint paint2 = this.a;

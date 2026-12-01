@@ -1,17 +1,22 @@
 package defpackage;
-public final class bze implements gv7 {
-    public static final bze a = new Object();
-
-    static {
-        nsb.z(nsb.q(qsd.class, nsb.u(nsb.q(qsd.class, new kqd(1)), 2)));
+public abstract class bze {
+    public static float a(float f, float f2, float f3) {
+        if (f < f2) {
+            return f2;
+        }
+        if (f > f3) {
+            return f3;
+        }
+        return f;
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            hv7 hv7Var = (hv7) obj2;
-            throw null;
+    public static int b(int i, int i2, int i3) {
+        if (i < i2) {
+            return i2;
         }
-        throw new ClassCastException();
+        if (i > i3) {
+            return i3;
+        }
+        return i;
     }
 }

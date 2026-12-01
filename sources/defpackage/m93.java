@@ -1,7 +1,7 @@
 package defpackage;
 public final class m93 extends ey2 {
     public u93 a;
-    public g5b b;
+    public h5b b;
     public boolean c;
     public Object d;
     public final u93 e;

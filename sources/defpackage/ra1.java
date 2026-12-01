@@ -44,19 +44,19 @@ public final class ra1 implements Runnable {
                     za1Var.Z.setDuration(Math.abs(za1Var.a0 - za1Var.b0) * 300.0f);
                     za1Var.Z.setInterpolator(q53.f);
                     za1Var.Z.start();
-                    tua tuaVar = za1Var.c0;
-                    if (tuaVar != null) {
-                        tuaVar.d();
+                    uua uuaVar = za1Var.c0;
+                    if (uuaVar != null) {
+                        uuaVar.d();
                     }
                     boolean z = za1Var.P;
                     float f3 = za1Var.d0;
                     if (!z) {
                         f3 = 1.0f - f3;
                     }
-                    tua tuaVar2 = new tua(new wm4(f3 * 500.0f));
-                    za1Var.c0 = tuaVar2;
-                    tuaVar2.b(new ta1(za1Var, (byte) 0));
-                    za1Var.c0.m = new uua(500.0f);
+                    uua uuaVar2 = new uua(new vm4(f3 * 500.0f));
+                    za1Var.c0 = uuaVar2;
+                    uuaVar2.b(new ta1(za1Var, (byte) 0));
+                    za1Var.c0.m = new vua(500.0f);
                     za1Var.c0.m.a(1.0f);
                     za1Var.c0.m.b(500.0f);
                     za1Var.c0.h();
@@ -78,7 +78,7 @@ public final class ra1 implements Runnable {
             case 3:
                 CameraView cameraView2 = za1Var.d;
                 if (cameraView2 != null) {
-                    za1Var.g0(cameraView2.getTextureView().getBitmap());
+                    za1Var.h0(cameraView2.getTextureView().getBitmap());
                     return;
                 }
                 return;
@@ -93,14 +93,14 @@ public final class ra1 implements Runnable {
                 za1Var.finishFragment();
                 return;
             case 6:
-                za1Var.c0();
+                za1Var.d0();
                 return;
             case 7:
-                za1Var.W = new fo3((byte) 28);
+                za1Var.W = new eo3((byte) 28);
                 Context context = a.b;
                 ?? obj = new Object();
                 obj.a = 256;
-                za1Var.X = new kf0(new uld(context, (i2f) obj));
+                za1Var.X = new kf0(new vld(context, (j2f) obj));
                 return;
             default:
                 if (za1Var.h.getTag() != null) {

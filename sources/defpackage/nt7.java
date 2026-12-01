@@ -1,30 +1,12 @@
 package defpackage;
-
-import android.util.Pair;
-import java.util.HashMap;
 public final class nt7 {
     public final long a;
-    public String b;
-    public final HashMap c;
-    public boolean d;
-    public long e;
+    public final long b;
+    public final boolean c;
 
-    public nt7(String str, long j, int i, long j2, long j3) {
-        HashMap hashMap = new HashMap();
-        this.c = hashMap;
+    public nt7(long j, long j2, boolean z) {
         this.a = j;
-        this.b = str;
-        hashMap.put(Integer.valueOf(i), new Pair(Long.valueOf(j2), Long.valueOf(j3)));
-        this.e = j2;
-    }
-
-    public final long a() {
-        long j = -1;
-        for (Pair pair : this.c.values()) {
-            if (j == -1 || j > ((Long) pair.first).longValue()) {
-                j = ((Long) pair.first).longValue();
-            }
-        }
-        return j;
+        this.b = j2;
+        this.c = z;
     }
 }

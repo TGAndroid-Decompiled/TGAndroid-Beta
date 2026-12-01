@@ -1,38 +1,23 @@
 package defpackage;
-
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.ui.TwoStepVerificationActivity;
-public final class j45 implements ed {
+public final class j45 implements Runnable {
     public final byte a;
-    public final TwoStepVerificationActivity b;
+    public final n45 b;
 
-    public j45(TwoStepVerificationActivity twoStepVerificationActivity, byte b) {
+    public j45(n45 n45Var, byte b) {
         this.a = b;
-        this.b = twoStepVerificationActivity;
+        this.b = n45Var;
     }
 
     @Override
-    public final void r(hd hdVar, int i) {
+    public final void run() {
         byte b = this.a;
-        TwoStepVerificationActivity twoStepVerificationActivity = this.b;
+        n45 n45Var = this.b;
         switch (b) {
             case 0:
-                twoStepVerificationActivity.presentFragment(new scc(6, null));
-                return;
-            case 1:
-                twoStepVerificationActivity.finishFragment();
-                return;
-            case 2:
-                twoStepVerificationActivity.getConnectionsManager().sendRequest(new TL_account.declinePasswordReset(), new vbc(twoStepVerificationActivity, (byte) 2));
-                return;
-            case 3:
-                twoStepVerificationActivity.c0();
-                return;
-            case 4:
-                twoStepVerificationActivity.y0();
+                o45.d(n45Var);
                 return;
             default:
-                twoStepVerificationActivity.y0();
+                o45.d(n45Var);
                 return;
         }
     }

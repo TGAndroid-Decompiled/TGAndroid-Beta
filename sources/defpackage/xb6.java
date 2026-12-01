@@ -5,7 +5,7 @@ import org.telegram.ui.Dictation.DictationLid;
 public final class xb6 {
     public final int a;
     public int c;
-    public xn3 d;
+    public wn3 d;
     public long e;
     public long f;
     public int g;

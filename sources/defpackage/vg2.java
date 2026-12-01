@@ -2,18 +2,18 @@ package defpackage;
 
 import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
-public final class vg2 implements mf5 {
-    public final sf5 a;
+public final class vg2 implements lf5 {
+    public final rf5 a;
     public final eh2 b;
 
-    public vg2(eh2 eh2Var, sf5 sf5Var) {
+    public vg2(eh2 eh2Var, rf5 rf5Var) {
         this.b = eh2Var;
-        this.a = sf5Var;
+        this.a = rf5Var;
     }
 
     @Override
     public final void f(TLRPC.User user) {
-        this.b.w0(user.id, null, null, null, "", true, 0, false);
+        this.b.x0(user.id, null, null, null, "", true, 0, false);
     }
 
     @Override

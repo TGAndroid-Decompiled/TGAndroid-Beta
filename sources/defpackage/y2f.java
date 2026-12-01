@@ -1,16 +1,10 @@
 package defpackage;
-
-import java.util.AbstractCollection;
-public final class y2f {
-    public String a;
-    public String b;
-    public String c;
-    public String d;
-    public String e;
-    public Boolean f;
-    public Boolean g;
-    public Boolean h;
-    public Integer i;
-    public Integer j;
-    public AbstractCollection k;
+public abstract class y2f {
+    public static iu5 a(int i, int i2) {
+        if (i2 <= Integer.MIN_VALUE) {
+            iu5 iu5Var = iu5.d;
+            return iu5.d;
+        }
+        return new iu5(i, i2 - 1, 1);
+    }
 }

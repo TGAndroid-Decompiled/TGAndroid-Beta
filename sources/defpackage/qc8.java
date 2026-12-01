@@ -1,49 +1,85 @@
 package defpackage;
-public final class qc8 extends qn {
-    public final byte b;
-    public final tc8 c;
 
-    public qc8(tc8 tc8Var, byte b) {
-        super("thumbAnimationProgress", (byte) 0);
-        this.b = b;
-        switch (b) {
-            case 1:
-                this.c = tc8Var;
-                super("thumbImageVisibleProgress", (byte) 0);
-                return;
-            default:
-                this.c = tc8Var;
-                return;
-        }
+import android.content.Context;
+import android.graphics.Bitmap;
+import android.graphics.Point;
+import android.graphics.drawable.BitmapDrawable;
+import android.net.Uri;
+import android.view.MotionEvent;
+import android.view.View;
+import android.widget.FrameLayout;
+import org.telegram.ui.ActionBar.e;
+public final class qc8 extends e {
+    public Bitmap a;
+    public BitmapDrawable b;
+    public yq5 c;
+    public pc8 d;
+    public boolean e;
+    public boolean f;
+
+    @Override
+    public final View createView(Context context) {
+        this.actionBar.setBackgroundColor(-13421773);
+        this.actionBar.K(-12763843, false);
+        this.actionBar.setTitleColor(-1);
+        this.actionBar.L(-1, false);
+        this.actionBar.setBackButtonImage(2131231246);
+        this.actionBar.setAllowOverlayTitle(true);
+        this.actionBar.setTitle(ue6.M0(2131751655, null));
+        this.actionBar.setActionBarMenuOnItemClick(new dv5(this, (byte) 19));
+        this.actionBar.x().h(1, 2131231248, gl.M(56.0f), ue6.M0(2131751311, null));
+        pc8 pc8Var = new pc8(this, context);
+        this.d = pc8Var;
+        this.fragmentView = pc8Var;
+        pc8Var.H = getArguments().getBoolean("freeform", false);
+        this.fragmentView.setLayoutParams(new FrameLayout.LayoutParams(-1, -1));
+        return this.fragmentView;
     }
 
     @Override
-    public final void c(Object obj, float f) {
-        byte b = this.b;
-        tc8 tc8Var = this.c;
-        switch (b) {
-            case 0:
-                tc8Var.r = f;
-                ((tc8) obj).invalidate();
-                return;
-            default:
-                tc8Var.n = f;
-                ((tc8) obj).invalidate();
-                return;
-        }
+    public final boolean isSwipeBackEnabled(MotionEvent motionEvent) {
+        return false;
     }
 
     @Override
-    public final Object get(Object obj) {
-        byte b = this.b;
-        tc8 tc8Var = this.c;
-        switch (b) {
-            case 0:
-                tc8 tc8Var2 = (tc8) obj;
-                return Float.valueOf(tc8Var.r);
-            default:
-                tc8 tc8Var3 = (tc8) obj;
-                return Float.valueOf(tc8Var.n);
+    public final boolean onFragmentCreate() {
+        int max;
+        if (this.a == null) {
+            String string = getArguments().getString("photoPath");
+            Uri uri = (Uri) getArguments().getParcelable("photoUri");
+            if (string == null) {
+                if (uri == null) {
+                    return false;
+                }
+            } else if (!pp1.t(string)) {
+                return false;
+            }
+            if (gl.P1()) {
+                max = gl.M(520.0f);
+            } else {
+                Point point = gl.q;
+                max = Math.max(point.x, point.y);
+            }
+            float f = max;
+            Bitmap G = hq5.G(string, uri, f, f, true);
+            this.a = G;
+            if (G == null) {
+                return false;
+            }
         }
+        this.b = new BitmapDrawable(this.a);
+        super.onFragmentCreate();
+        return true;
+    }
+
+    @Override
+    public final void onFragmentDestroy() {
+        super.onFragmentDestroy();
+        Bitmap bitmap = this.a;
+        if (bitmap != null && !this.e) {
+            bitmap.recycle();
+            this.a = null;
+        }
+        this.b = null;
     }
 }

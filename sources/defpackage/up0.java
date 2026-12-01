@@ -20,7 +20,7 @@ public final class up0 extends Drawable {
     public final lm i;
     public final lm j;
     public final lm k;
-    public r69 l;
+    public t69 l;
 
     public up0(Context context, ImageView imageView) {
         Paint paint = new Paint(1);
@@ -34,7 +34,7 @@ public final class up0 extends Drawable {
         this.k = new lm(new rz(this, (byte) 21), 320L, q53Var, 0);
         this.a = imageView;
         this.d = System.currentTimeMillis();
-        this.e = m00.e(context, 2131232705);
+        this.e = m00.e(context, 2131232706);
         paint.setStyle(Paint.Style.STROKE);
         paint.setStrokeWidth(gl.M(2.0f));
         paint.setStrokeCap(Paint.Cap.ROUND);
@@ -45,7 +45,7 @@ public final class up0 extends Drawable {
     public final void draw(Canvas canvas) {
         float f;
         float f2;
-        r69 r69Var;
+        t69 t69Var;
         int i;
         Canvas canvas2 = canvas;
         Rect bounds = getBounds();
@@ -66,12 +66,12 @@ public final class up0 extends Drawable {
             drawable.setAlpha((int) (f4 * 255.0f));
             drawable.draw(canvas2);
             float M = gl.M(14.0f);
-            int p1 = ctb.p1(0.2f * f4, -1);
+            int p1 = etb.p1(0.2f * f4, -1);
             Paint paint = this.b;
             paint.setColor(p1);
             canvas2.drawCircle(f6, f7, M, paint);
             float f8 = f4 * 1.0f;
-            paint.setColor(ctb.p1(f8, -1));
+            paint.setColor(etb.p1(f8, -1));
             float f9 = f6 - M;
             f2 = 255.0f;
             float f10 = f7 - M;
@@ -80,7 +80,7 @@ public final class up0 extends Drawable {
             RectF rectF = this.c;
             rectF.set(f9, f10, f11, f12);
             float d2 = this.i.d(this.f);
-            paint.setColor(ctb.p1((1.0f - d2) * f4 * 0.15f, -1));
+            paint.setColor(etb.p1((1.0f - d2) * f4 * 0.15f, -1));
             long currentTimeMillis = System.currentTimeMillis();
             long j = this.d;
             canvas2.drawArc(rectF, (-(((((float) ((currentTimeMillis - j) % 600)) / 600.0f) - 1.0f) * 360.0f)) - 90.0f, -90.0f, false, paint);
@@ -88,16 +88,16 @@ public final class up0 extends Drawable {
             float max = Math.max(0.0f, ((1520.0f * currentTimeMillis2) / 5400.0f) - 20.0f);
             int i2 = 0;
             while (i2 < 4) {
-                ea4 ea4Var = fj2.h;
+                da4 da4Var = fj2.h;
                 float f13 = f3;
-                ea4Var.getInterpolation((currentTimeMillis2 - (i2 * 1350)) / 667.0f);
-                max += ea4Var.getInterpolation((currentTimeMillis2 - (i + 667)) / 667.0f) * 250.0f;
+                da4Var.getInterpolation((currentTimeMillis2 - (i2 * 1350)) / 667.0f);
+                max += da4Var.getInterpolation((currentTimeMillis2 - (i + 667)) / 667.0f) * 250.0f;
                 i2++;
                 f3 = f13;
                 c = c;
             }
             f = f3;
-            paint.setColor(ctb.p1(f8, -1));
+            paint.setColor(etb.p1(f8, -1));
             canvas2 = canvas;
             canvas2.drawArc(rectF, (-90.0f) - max, Math.max(0.02f, this.j.e(false, this.g)) * (-360.0f) * d2, false, paint);
             invalidateSelf();
@@ -106,10 +106,10 @@ public final class up0 extends Drawable {
             f = 0.0f;
             f2 = 255.0f;
         }
-        if (d > f && (r69Var = this.l) != null) {
-            int i3 = r69Var.b / 2;
-            int i4 = r69Var.c / 2;
-            r69Var.setBounds(centerX - i3, centerY - i4, i3 + centerX, i4 + centerY);
+        if (d > f && (t69Var = this.l) != null) {
+            int i3 = t69Var.b / 2;
+            int i4 = t69Var.c / 2;
+            t69Var.setBounds(centerX - i3, centerY - i4, i3 + centerX, i4 + centerY);
             this.l.setAlpha((int) (d * f2));
             this.l.draw(canvas2);
         }

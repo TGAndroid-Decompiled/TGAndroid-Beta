@@ -7,16 +7,16 @@ import android.graphics.RectF;
 import android.graphics.drawable.Drawable;
 import android.text.TextUtils;
 public final class xb5 {
-    public final spb d;
-    public final spb e;
-    public final spb f;
+    public final upb d;
+    public final upb e;
+    public final upb f;
     public sb g;
     public int j;
     public final Paint a = new Paint(1);
     public final Paint b = new Paint(1);
     public final yb5[] c = new yb5[4];
     public boolean h = true;
-    public final lm i = new lm(new ql4(this, (byte) 29), 320, q53.h, 0);
+    public final lm i = new lm(new tb5(this, (byte) 1), 320, q53.h, 0);
     public final RectF k = new RectF();
     public final RectF l = new RectF();
     private final Path m = new Path();
@@ -29,14 +29,14 @@ public final class xb5 {
                 yb5VarArr[i] = new yb5(i);
                 i++;
             } else {
-                this.a.setColor(ctb.w0(null, ctb.kh, false));
-                this.d = new spb(ve6.M0(2131751778, null), 12.0f, gl.o());
-                spb spbVar = new spb(ve6.M0(2131751776, null), 11.0f, null);
-                spbVar.l(99);
-                spbVar.o(gl.M(200.0f));
-                spbVar.k(gl.M(2.66f));
-                this.e = spbVar;
-                this.f = new spb(ve6.M0(2131751777, null), 14.0f, gl.o());
+                this.a.setColor(etb.w0(null, etb.kh, false));
+                this.d = new upb(ue6.M0(2131751778, null), 12.0f, gl.o());
+                upb upbVar = new upb(ue6.M0(2131751776, null), 11.0f, null);
+                upbVar.l(99);
+                upbVar.o(gl.M(200.0f));
+                upbVar.k(gl.M(2.66f));
+                this.e = upbVar;
+                this.f = new upb(ue6.M0(2131751777, null), 14.0f, gl.o());
                 b(null);
                 return;
             }
@@ -46,13 +46,13 @@ public final class xb5 {
     public final boolean a(Canvas canvas, float f, float f2) {
         int M;
         canvas.save();
-        spb spbVar = this.d;
-        spbVar.p = f - gl.M(132.0f);
-        int f3 = yn2.f(f2, this.j, ctb.w0(null, ctb.kh, false));
+        upb upbVar = this.d;
+        upbVar.p = f - gl.M(132.0f);
+        int f3 = yn2.f(f2, this.j, etb.w0(null, etb.kh, false));
         Paint paint = this.a;
         paint.setColor(f3);
         float d = this.i.d(this.h);
-        float j = spbVar.j() + gl.M(86.0f) + gl.M(14.0f);
+        float j = upbVar.j() + gl.M(86.0f) + gl.M(14.0f);
         float M2 = gl.M(28.0f);
         float M3 = gl.M(232.0f);
         float h = this.e.h() + gl.M(54.0f) + gl.M(50.0f);
@@ -97,7 +97,7 @@ public final class xb5 {
         if (yb5VarArr[1].b(canvas, rectF3, f2)) {
             z = true;
         }
-        spbVar.c(f7 - (spbVar.j() / 2.0f), M2 / 2.0f, gl.S1(1.0f, 0.75f, d) * (1.0f - f2), -1, canvas);
+        upbVar.c(f7 - (upbVar.j() / 2.0f), M2 / 2.0f, gl.S1(1.0f, 0.75f, d) * (1.0f - f2), -1, canvas);
         rectF2.set((gl.M(10.0f) + (((int) rectF.right) - gl.M(47.0f))) - f4, f5, gl.M(10.0f) + (((int) rectF.right) - gl.M(47.0f)) + f4, f6);
         float f12 = (int) ((M9 * 2.5f) + f8);
         rectF3.set(f12 - f10, (int) ((rectF.top + gl.M(27.33f)) - f10), f12 + f10, (int) (rectF.top + gl.M(27.33f) + f10));
@@ -154,8 +154,8 @@ public final class xb5 {
                 if (vlVar != null) {
                     vlVar.n(kc2Var);
                 }
-                yb5Var.c = zw3.g(str);
-                int k = bgc.k();
+                yb5Var.c = yw3.g(str);
+                int k = dgc.k();
                 ?? drawable = new Drawable();
                 drawable.l = 1.0f;
                 drawable.n = null;

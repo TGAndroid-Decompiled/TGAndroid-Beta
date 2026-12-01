@@ -1,39 +1,33 @@
 package defpackage;
 
-import android.text.style.ClickableSpan;
-import java.util.ArrayList;
-import org.telegram.ui.ActionBar.e;
-public final class up8 implements s96 {
+import android.content.Context;
+public final class up8 implements Runnable {
     public final byte a;
-    public final zy0 b;
+    public final bq8 b;
 
-    public up8(zy0 zy0Var, byte b) {
+    public up8(bq8 bq8Var, byte b) {
         this.a = b;
-        this.b = zy0Var;
+        this.b = bq8Var;
     }
 
     @Override
-    public final void a(ClickableSpan clickableSpan) {
+    public final void run() {
         byte b = this.a;
-        zy0 zy0Var = this.b;
+        bq8 bq8Var = this.b;
         switch (b) {
             case 0:
-                aq8 aq8Var = (aq8) zy0Var;
-                ArrayList arrayList = new ArrayList();
-                arrayList.add(aq8Var.t2);
-                cv0 cv0Var = new cv0(aq8Var, (byte) 10);
-                e eVar = aq8Var.k2;
-                if (eVar != null) {
-                    cv0Var.setParentFragment(eVar);
+                Context context = bq8Var.getContext();
+                y01.u(context, "https://" + fg7.s1(bq8Var.P1).N2 + "/nft/" + bq8Var.u2.slug);
+                return;
+            case 1:
+                try {
+                    bq8Var.c.performHapticFeedback(3, 2);
+                } catch (Exception unused) {
                 }
-                new xp8(aq8Var, cv0Var, aq8Var.getContext(), aq8Var.H0, arrayList).show();
+                bq8Var.f2.c(bq8Var.B2);
                 return;
             default:
-                e9c e9cVar = (e9c) zy0Var;
-                if (clickableSpan != null) {
-                    clickableSpan.onClick(e9cVar.b);
-                    return;
-                }
+                bq8Var.F2[0].setVisibility(8);
                 return;
         }
     }

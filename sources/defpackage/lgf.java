@@ -1,30 +1,35 @@
 package defpackage;
+public final class lgf extends dpf {
+    private static final lgf zzb;
+    private int zzd;
+    private int zze;
+    private int zzf;
+    private kdf zzg;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class lgf extends c4 {
-    public static final Parcelable.Creator<lgf> CREATOR = new kaf((byte) 10);
-    public final String a;
-    public final float b;
-    public final String c;
-    public final int d;
-
-    public lgf(float f, int i, String str, String str2) {
-        this.a = str;
-        this.b = f;
-        this.c = str2;
-        this.d = i;
+    static {
+        ?? dpfVar = new dpf();
+        zzb = dpfVar;
+        dpf.e(lgf.class, dpfVar);
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = x3f.r(parcel, 20293);
-        x3f.l(parcel, 1, this.a);
-        x3f.q(parcel, 2, 4);
-        parcel.writeFloat(this.b);
-        x3f.l(parcel, 3, this.c);
-        x3f.q(parcel, 4, 4);
-        parcel.writeInt(this.d);
-        x3f.s(parcel, r);
+    public final Object h(int i, dpf dpfVar) {
+        int i2 = i - 1;
+        if (i2 != 0) {
+            if (i2 != 2) {
+                if (i2 != 3) {
+                    if (i2 != 4) {
+                        if (i2 != 5) {
+                            return null;
+                        }
+                        return zzb;
+                    }
+                    return new cpf(zzb);
+                }
+                return new dpf();
+            }
+            return new arf(zzb, "\u0001\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0000\u0000\u0001᠌\u0000\u0002ဋ\u0001\u0003ဉ\u0002", new Object[]{"zzd", "zze", mof.n, "zzf", "zzg"});
+        }
+        return (byte) 1;
     }
 }

@@ -1,3 +1,4 @@
 package defpackage;
-public final class cnd extends gs9 {
+public interface cnd {
+    byte[] c(int i, int i2, byte[] bArr);
 }

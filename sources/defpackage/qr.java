@@ -32,7 +32,7 @@ public abstract class qr {
             while (true) {
                 z = true;
                 if (i4 < supportedPerformancePoints.size()) {
-                    if (ue6.d(supportedPerformancePoints.get(i4)).covers(performancePoint)) {
+                    if (te6.e(supportedPerformancePoints.get(i4)).covers(performancePoint)) {
                         i3 = 2;
                         break;
                     }
@@ -42,22 +42,22 @@ public abstract class qr {
                     break;
                 }
             }
-            if (i3 == 1 && eze.a == null) {
+            if (i3 == 1 && fze.a == null) {
                 int i5 = Build.VERSION.SDK_INT;
                 if (i5 < 37) {
                     int d2 = d(true);
                     if (i5 < 35) {
-                        eze.a = Boolean.valueOf(z);
+                        fze.a = Boolean.valueOf(z);
                         if (!z) {
                         }
                     } else {
-                        eze.a = Boolean.valueOf(z);
+                        fze.a = Boolean.valueOf(z);
                         if (!z) {
                         }
                     }
                 }
                 z = false;
-                eze.a = Boolean.valueOf(z);
+                fze.a = Boolean.valueOf(z);
                 if (!z) {
                 }
             }
@@ -69,14 +69,14 @@ public abstract class qr {
     public static int b(Context context, String str) {
         if (str != null) {
             if (Build.VERSION.SDK_INT < 33 && TextUtils.equals("android.permission.POST_NOTIFICATIONS", str)) {
-                if (new ss7(context).a()) {
+                if (new ts7(context).a()) {
                     return 0;
                 }
                 return -1;
             }
             return context.checkPermission(str, Process.myPid(), Process.myUid());
         }
-        s5d.j("permission must be non-null");
+        u5d.j("permission must be non-null");
         return 0;
     }
 
@@ -88,17 +88,17 @@ public abstract class qr {
         MediaCodecInfo.VideoCapabilities videoCapabilities;
         List<MediaCodecInfo.VideoCapabilities.PerformancePoint> supportedPerformancePoints;
         try {
-            jq4 jq4Var = new jq4();
-            jq4Var.s = pj7.n("video/avc");
-            kq4 kq4Var = new kq4(jq4Var);
-            if (kq4Var.t != null) {
-                ce9 g = cq6.g(kq4Var, z, false);
+            iq4 iq4Var = new iq4();
+            iq4Var.s = pj7.n("video/avc");
+            jq4 jq4Var = new jq4(iq4Var);
+            if (jq4Var.t != null) {
+                de9 g = bq6.g(jq4Var, z, false);
                 for (int i = 0; i < g.d; i++) {
-                    if (((tp6) g.get(i)).d != null && (videoCapabilities = ((tp6) g.get(i)).d.getVideoCapabilities()) != null && (supportedPerformancePoints = videoCapabilities.getSupportedPerformancePoints()) != null && !supportedPerformancePoints.isEmpty()) {
+                    if (((sp6) g.get(i)).d != null && (videoCapabilities = ((sp6) g.get(i)).d.getVideoCapabilities()) != null && (supportedPerformancePoints = videoCapabilities.getSupportedPerformancePoints()) != null && !supportedPerformancePoints.isEmpty()) {
                         jl1.n();
                         MediaCodecInfo.VideoCapabilities.PerformancePoint performancePoint = new MediaCodecInfo.VideoCapabilities.PerformancePoint(1280, 720, 60);
                         for (int i2 = 0; i2 < supportedPerformancePoints.size(); i2++) {
-                            if (ue6.d(supportedPerformancePoints.get(i2)).covers(performancePoint)) {
+                            if (te6.e(supportedPerformancePoints.get(i2)).covers(performancePoint)) {
                                 return 2;
                             }
                         }
@@ -106,7 +106,7 @@ public abstract class qr {
                     }
                 }
             }
-        } catch (zp6 unused) {
+        } catch (yp6 unused) {
         }
         return 0;
     }
@@ -115,19 +115,19 @@ public abstract class qr {
         throw new UnsupportedOperationException("Method not decompiled: defpackage.qr.e(android.content.Context, int):android.content.res.ColorStateList");
     }
 
-    public static ce9 f(a00 a00Var) {
-        mr5 p = pr5.p();
-        tr5 tr5Var = d00.h;
-        bs5 bs5Var = tr5Var.b;
-        if (bs5Var == null) {
-            bs5Var = tr5Var.d();
-            tr5Var.b = bs5Var;
+    public static de9 f(a00 a00Var) {
+        lr5 p = or5.p();
+        sr5 sr5Var = d00.h;
+        as5 as5Var = sr5Var.b;
+        if (as5Var == null) {
+            as5Var = sr5Var.d();
+            sr5Var.b = as5Var;
         }
-        yec n = bs5Var.n();
+        afc n = as5Var.n();
         while (n.hasNext()) {
             Integer num = (Integer) n.next();
             int intValue = num.intValue();
-            if (Build.VERSION.SDK_INT >= jhc.s(intValue) && AudioTrack.isDirectPlaybackSupported(new AudioFormat.Builder().setChannelMask(12).setEncoding(intValue).setSampleRate(48000).build(), a00Var.b())) {
+            if (Build.VERSION.SDK_INT >= mhc.s(intValue) && AudioTrack.isDirectPlaybackSupported(new AudioFormat.Builder().setChannelMask(12).setEncoding(intValue).setSampleRate(48000).build(), a00Var.b())) {
                 p.c(num);
             }
         }
@@ -144,7 +144,7 @@ public abstract class qr {
 
     public static int h(int i, int i2, a00 a00Var) {
         for (int i3 = 10; i3 > 0; i3--) {
-            int t = jhc.t(i3);
+            int t = mhc.t(i3);
             if (t != 0 && AudioTrack.isDirectPlaybackSupported(new AudioFormat.Builder().setEncoding(i).setSampleRate(i2).setChannelMask(t).build(), a00Var.b())) {
                 return i3;
             }
@@ -182,14 +182,14 @@ public abstract class qr {
 
     public static String l(Context context) {
         String str = context.getApplicationContext().getPackageName() + ".DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION";
-        if (g1f.b(context, str) != 0) {
+        if (h1f.b(context, str) != 0) {
             if (Build.VERSION.SDK_INT >= 29) {
                 str = context.getOpPackageName() + ".DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION";
-                if (g1f.b(context, str) == 0) {
+                if (h1f.b(context, str) == 0) {
                     return str;
                 }
             }
-            kk4.j(sw6.o("Permission ", str, " is required by your application to receive broadcasts, please add it to your manifest"));
+            kk4.i(rw6.o("Permission ", str, " is required by your application to receive broadcasts, please add it to your manifest"));
             return null;
         }
         return str;
@@ -202,7 +202,7 @@ public abstract class qr {
     public static void n(Context context, BroadcastReceiver broadcastReceiver, IntentFilter intentFilter) {
         int i = Build.VERSION.SDK_INT;
         if (i >= 33) {
-            qt5.g(context, broadcastReceiver, intentFilter, 2);
+            pt5.g(context, broadcastReceiver, intentFilter, 2);
         } else if (i >= 26) {
             t00.h(context, broadcastReceiver, intentFilter, 2);
         } else {

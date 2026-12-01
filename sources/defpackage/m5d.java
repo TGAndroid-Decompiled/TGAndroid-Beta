@@ -1,42 +1,51 @@
 package defpackage;
 
-import android.graphics.BlendMode;
-import android.graphics.Paint;
+import java.nio.charset.StandardCharsets;
+import java.util.regex.Pattern;
 public abstract class m5d {
-    public static final BlendMode[] a;
+    public static final Pattern a = Pattern.compile("^NOTE([ \t].*)?$");
 
-    static {
-        BlendMode blendMode;
-        BlendMode blendMode2;
-        BlendMode blendMode3;
-        BlendMode blendMode4;
-        BlendMode blendMode5;
-        BlendMode blendMode6;
-        BlendMode blendMode7;
-        BlendMode blendMode8;
-        BlendMode blendMode9;
-        blendMode = BlendMode.SRC_OVER;
-        blendMode2 = BlendMode.SRC_IN;
-        blendMode3 = BlendMode.DST_IN;
-        blendMode4 = BlendMode.PLUS;
-        blendMode5 = BlendMode.SCREEN;
-        blendMode6 = BlendMode.OVERLAY;
-        blendMode7 = BlendMode.COLOR_DODGE;
-        blendMode8 = BlendMode.COLOR_BURN;
-        blendMode9 = BlendMode.SOFT_LIGHT;
-        a = new BlendMode[]{blendMode, blendMode2, BlendMode.SRC_OUT, BlendMode.SRC_ATOP, BlendMode.DST_OVER, blendMode3, BlendMode.DST_OUT, BlendMode.DST_ATOP, blendMode4, BlendMode.SRC, BlendMode.XOR, BlendMode.MULTIPLY, blendMode5, blendMode6, BlendMode.DARKEN, BlendMode.LIGHTEN, blendMode7, blendMode8, BlendMode.HARD_LIGHT, blendMode9, BlendMode.DIFFERENCE, BlendMode.EXCLUSION, BlendMode.HUE, BlendMode.SATURATION, BlendMode.COLOR, BlendMode.LUMINOSITY};
+    public static boolean a(n28 n28Var) {
+        String n = n28Var.n(StandardCharsets.UTF_8);
+        if (n != null && n.startsWith("WEBVTT")) {
+            return true;
+        }
+        return false;
     }
 
-    public static void a(int i, Paint paint) {
-        BlendMode blendMode;
-        if (i > 0) {
-            BlendMode[] blendModeArr = a;
-            if (i < blendModeArr.length) {
-                blendMode = blendModeArr[i];
-                paint.setBlendMode(blendMode);
+    public static float b(String str) {
+        if (str.endsWith("%")) {
+            return Float.parseFloat(str.substring(0, str.length() - 1)) / 100.0f;
+        }
+        throw new NumberFormatException("Percentages must end with %");
+    }
+
+    public static long c(String str) {
+        String str2 = mhc.a;
+        String[] split = str.split("\\.", 2);
+        long j = 0;
+        for (String str3 : split[0].split(":", -1)) {
+            j = (j * 60) + Long.parseLong(str3);
+        }
+        long j2 = j * 1000;
+        if (split.length == 2) {
+            String trim = split[1].trim();
+            if (trim.length() == 3) {
+                j2 += Long.parseLong(trim);
+            } else {
+                te6.i("Expected 3 decimal places, got: ".concat(trim));
+                return 0L;
             }
         }
-        blendMode = null;
-        paint.setBlendMode(blendMode);
+        return j2 * 1000;
+    }
+
+    public static void d(n28 n28Var) {
+        int i = n28Var.b;
+        if (a(n28Var)) {
+            return;
+        }
+        n28Var.N(i);
+        throw q28.a("Expected WEBVTT. Got " + n28Var.n(StandardCharsets.UTF_8), null);
     }
 }

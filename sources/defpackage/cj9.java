@@ -13,7 +13,7 @@ public final class cj9 implements Serializable {
 
     public final boolean equals(Object obj) {
         if (obj instanceof cj9) {
-            if (!vu5.a(this.a, ((cj9) obj).a)) {
+            if (!uu5.a(this.a, ((cj9) obj).a)) {
                 return false;
             }
             return true;

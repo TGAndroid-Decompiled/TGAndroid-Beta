@@ -7,12 +7,12 @@ import org.telegram.ui.LaunchActivity;
 public final class tm1 implements Runnable {
     public final byte a;
     public final ov1 b;
-    public final a87 c;
+    public final z77 c;
 
-    public tm1(ov1 ov1Var, a87 a87Var, byte b) {
+    public tm1(ov1 ov1Var, z77 z77Var, byte b) {
         this.a = b;
         this.b = ov1Var;
-        this.c = a87Var;
+        this.c = z77Var;
     }
 
     @Override
@@ -25,26 +25,26 @@ public final class tm1 implements Runnable {
         byte b = this.a;
         int i4 = 1;
         ov1 ov1Var = this.b;
-        a87 a87Var = this.c;
+        z77 z77Var = this.c;
         switch (b) {
             case 0:
-                a87 a87Var2 = this.c;
-                TLRPC.MessageMedia messageMedia = a87Var2.k.media;
+                z77 z77Var2 = this.c;
+                TLRPC.MessageMedia messageMedia = z77Var2.k.media;
                 if (messageMedia != null && (webPage = messageMedia.webpage) != null && webPage.cached_page != null) {
                     g02 g02Var = ov1Var.c4;
                     if (g02Var != null) {
                         String str = webPage.url;
-                        kc4 kc4Var = g02Var.n;
+                        jc4 jc4Var = g02Var.n;
                         long uptimeMillis = SystemClock.uptimeMillis();
-                        if (str == null || !str.equals(kc4Var.a) || uptimeMillis - kc4Var.b >= 1000) {
-                            kc4Var.a = str;
-                            kc4Var.b = uptimeMillis;
-                            g02Var.a(a87Var2, "open_iv", null, null, false);
+                        if (str == null || !str.equals(jc4Var.a) || uptimeMillis - jc4Var.b >= 1000) {
+                            jc4Var.a = str;
+                            jc4Var.b = uptimeMillis;
+                            g02Var.a(z77Var2, "open_iv", null, null, false);
                         }
                     }
                     LaunchActivity launchActivity = LaunchActivity.H1;
-                    if (launchActivity == null || launchActivity.O() == null || LaunchActivity.H1.O().k(a87Var2) == null) {
-                        ov1Var.createArticleViewer(false).L(a87Var2, null, null, null);
+                    if (launchActivity == null || launchActivity.O() == null || LaunchActivity.H1.O().k(z77Var2) == null) {
+                        ov1Var.createArticleViewer(false).L(z77Var2, null, null, null);
                         return;
                     }
                     return;
@@ -53,63 +53,63 @@ public final class tm1 implements Runnable {
             case 1:
                 ov1 ov1Var2 = this.b;
                 ov1Var2.getClass();
-                ov1Var2.sb(a87Var.e1(), 0, true, 0, true, 0, null, null, new un1(ov1Var2, (byte) 6));
+                ov1Var2.tb(z77Var.e1(), 0, true, 0, true, 0, null, null, new un1(ov1Var2, (byte) 6));
                 if (ov1Var2.z6.isEmpty()) {
-                    ov1Var2.lc(false);
+                    ov1Var2.mc(false);
                     return;
                 }
                 return;
             case 2:
-                ov1Var.getMessagesController().L3(ov1Var.e, ov1Var.f, a87Var.e1(), true, false, false);
+                ov1Var.getMessagesController().L3(ov1Var.e, ov1Var.f, z77Var.e1(), true, false, false);
                 ov1Var.P3 = null;
                 return;
             case 3:
-                int N1 = a87Var.N1();
-                TLRPC.Message message = a87Var.k;
+                int N1 = z77Var.N1();
+                TLRPC.Message message = z77Var.k;
                 int i5 = message.id;
-                long B0 = a87.B0(message);
+                long B0 = z77.B0(message);
                 ov1 ov1Var3 = this.b;
                 if (B0 == ov1Var3.d7) {
                     i = 1;
                 } else {
                     i = 0;
                 }
-                ov1Var3.sb(N1, i5, true, i, false, 0, null, ((TLRPC.TL_messageActionPollAppendAnswer) a87Var.k.action).answer.option, null);
+                ov1Var3.tb(N1, i5, true, i, false, 0, null, ((TLRPC.TL_messageActionPollAppendAnswer) z77Var.k.action).answer.option, null);
                 return;
             case 4:
-                int N12 = a87Var.N1();
-                TLRPC.Message message2 = a87Var.k;
+                int N12 = z77Var.N1();
+                TLRPC.Message message2 = z77Var.k;
                 int i6 = message2.id;
-                long B02 = a87.B0(message2);
+                long B02 = z77.B0(message2);
                 ov1 ov1Var4 = this.b;
                 if (B02 == ov1Var4.d7) {
                     i2 = 1;
                 } else {
                     i2 = 0;
                 }
-                ov1Var4.sb(N12, i6, true, i2, false, 0, null, null, null);
+                ov1Var4.tb(N12, i6, true, i2, false, 0, null, null, null);
                 return;
             case 5:
-                int N13 = a87Var.N1();
-                TLRPC.Message message3 = a87Var.k;
+                int N13 = z77Var.N1();
+                TLRPC.Message message3 = z77Var.k;
                 int i7 = message3.id;
-                long B03 = a87.B0(message3);
+                long B03 = z77.B0(message3);
                 ov1 ov1Var5 = this.b;
                 if (B03 != ov1Var5.d7) {
                     i4 = 0;
                 }
-                ov1Var5.J(N13, i7, i4, 0, true, false);
+                ov1Var5.K(N13, i7, i4, 0, true, false);
                 return;
             case 6:
-                if (a87.K4(a87Var.k)) {
-                    ov1Var.va(null, a87Var);
+                if (z77.K4(z77Var.k)) {
+                    ov1Var.wa(null, z77Var);
                     return;
                 } else {
-                    MediaController.z().V(a87Var);
+                    MediaController.z().V(z77Var);
                     return;
                 }
             case 7:
-                TLRPC.Message message4 = a87Var.k;
+                TLRPC.Message message4 = z77Var.k;
                 int i8 = message4.ttl;
                 if (i8 != Integer.MAX_VALUE) {
                     i3 = i8;
@@ -119,18 +119,18 @@ public final class tm1 implements Runnable {
                     z = false;
                 }
                 message4.destroyTime = ov1Var.getConnectionsManager().getCurrentTime() + i3;
-                a87Var.k.destroyTimeMillis = ov1Var.getConnectionsManager().getCurrentTimeMillis() + (i3 * 1000);
+                z77Var.k.destroyTimeMillis = ov1Var.getConnectionsManager().getCurrentTimeMillis() + (i3 * 1000);
                 if (ov1Var.h != null) {
-                    ov1Var.getMessagesController().x3(ov1Var.l6, i3, a87Var.k.random_id);
+                    ov1Var.getMessagesController().x3(ov1Var.l6, i3, z77Var.k.random_id);
                     return;
                 } else {
-                    ov1Var.getMessagesController().y3(ov1Var.l6, a87Var.e1(), null, i3, 0L, z);
+                    ov1Var.getMessagesController().y3(ov1Var.l6, z77Var.e1(), null, i3, 0L, z);
                     return;
                 }
             default:
-                p31.b0(ov1Var).c(ve6.M0(2131754481, null)).j();
-                ov1Var.Za(a87Var);
-                ov1Var.bb(a87Var);
+                p31.b0(ov1Var).c(ue6.M0(2131754481, null)).j();
+                ov1Var.ab(z77Var);
+                ov1Var.cb(z77Var);
                 return;
         }
     }

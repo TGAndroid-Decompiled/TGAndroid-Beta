@@ -2,22 +2,22 @@ package defpackage;
 
 import android.content.Context;
 import android.view.View;
-public final class rj9 extends edc {
+public final class rj9 extends gdc {
     public static final int b = 0;
 
     static {
-        edc.h(new edc());
+        gdc.h(new gdc());
     }
 
     @Override
-    public final void b(View view, fdc fdcVar, boolean z, oec oecVar, tec tecVar) {
-        ((sj9) view).i((xk0) fdcVar.H, (bn9) fdcVar.I);
+    public final void b(View view, hdc hdcVar, boolean z, qec qecVar, vec vecVar) {
+        ((sj9) view).i((xk0) hdcVar.H, (cn9) hdcVar.I);
     }
 
     @Override
-    public final View d(Context context, tb9 tb9Var, int i, ysb ysbVar) {
-        sj9 sj9Var = new sj9(i, ysbVar, context);
-        sj9Var.setBackground(new nl9(ctb.v0(ctb.d6, ysbVar)));
+    public final View d(Context context, ub9 ub9Var, int i, atb atbVar) {
+        sj9 sj9Var = new sj9(i, atbVar, context);
+        sj9Var.setBackground(new ol9(etb.v0(etb.d6, atbVar)));
         return sj9Var;
     }
 

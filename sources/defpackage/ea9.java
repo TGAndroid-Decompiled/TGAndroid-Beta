@@ -1,42 +1,19 @@
 package defpackage;
 
-import android.content.Context;
 import android.view.View;
-import org.telegram.tgnet.TLObject;
-public final class ea9 extends edc {
-    public static final int b = 0;
+import org.telegram.ui.ActionBar.e;
+public final class ea9 extends vec {
+    public final int n3;
 
-    static {
-        edc.h(new edc());
+    public ea9(e eVar, da9 da9Var, int i) {
+        super(eVar, da9Var, null, null);
+        this.n3 = i;
     }
 
     @Override
-    public final void b(View view, fdc fdcVar, boolean z, oec oecVar, tec tecVar) {
-        j97 j97Var = (j97) view;
-        j97Var.a((TLObject) fdcVar.H, fdcVar.A, true);
-        j97Var.setOnClickListener(fdcVar.E);
-    }
-
-    @Override
-    public final boolean c(fdc fdcVar, fdc fdcVar2) {
-        if (fdcVar.C == fdcVar2.C) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final View d(Context context, tb9 tb9Var, int i, ysb ysbVar) {
-        j97 j97Var = new j97(context);
-        j97Var.setBackground(ctb.L0(false));
-        return j97Var;
-    }
-
-    @Override
-    public final boolean e(fdc fdcVar, fdc fdcVar2) {
-        if (fdcVar.C == fdcVar2.C) {
-            return true;
-        }
-        return false;
+    public final void onMeasure(int i, int i2) {
+        int min = Math.min(gl.M(220.0f), View.MeasureSpec.getSize(i));
+        View.MeasureSpec.getSize(i2);
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(min, 1073741824), View.MeasureSpec.makeMeasureSpec(gl.M(bze.b(this.n3, 1, 5) * 48), 1073741824));
     }
 }

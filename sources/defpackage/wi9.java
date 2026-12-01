@@ -1,3 +1,3 @@
 package defpackage;
-public abstract class wi9 extends t25 {
+public abstract class wi9 extends s25 {
 }

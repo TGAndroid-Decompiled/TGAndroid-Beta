@@ -2,7 +2,7 @@ package defpackage;
 
 import java.io.Serializable;
 import java.util.Iterator;
-public final class y83 extends alb implements tt4 {
+public final class y83 extends blb implements st4 {
     public Object a;
     public Serializable b;
     public Object c;
@@ -11,12 +11,12 @@ public final class y83 extends alb implements tt4 {
     public int f;
     public byte h;
     public final u93 n;
-    public final rda r;
+    public final sda r;
 
-    public y83(u93 u93Var, rda rdaVar, dy2 dy2Var) {
+    public y83(u93 u93Var, sda sdaVar, dy2 dy2Var) {
         super(1, dy2Var);
         this.n = u93Var;
-        this.r = rdaVar;
+        this.r = sdaVar;
     }
 
     @Override
@@ -26,7 +26,7 @@ public final class y83 extends alb implements tt4 {
 
     @Override
     public final Object invoke(Object obj) {
-        return ((y83) create((dy2) obj)).invokeSuspend(jec.a);
+        return ((y83) create((dy2) obj)).invokeSuspend(lec.a);
     }
 
     @Override

@@ -1,15 +1,10 @@
 package defpackage;
+public final class jwb {
+    public final Object[] a;
+    public final my2[] b;
 
-import android.os.Handler;
-import android.os.Looper;
-public abstract class jwb {
-    public static final Handler a = new Handler(Looper.getMainLooper());
-
-    public static void a(Runnable runnable) {
-        if (Looper.getMainLooper() == Looper.myLooper()) {
-            runnable.run();
-        } else {
-            a.post(runnable);
-        }
+    public jwb(int i, qy2 qy2Var) {
+        this.a = new Object[i];
+        this.b = new my2[i];
     }
 }

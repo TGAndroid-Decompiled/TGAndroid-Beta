@@ -1,6 +1,8 @@
 package defpackage;
 
-import android.graphics.Typeface;
-public interface b08 {
-    Typeface a();
+import android.graphics.fonts.Font;
+public final class b08 {
+    public Font a;
+    public String b;
+    public String c;
 }

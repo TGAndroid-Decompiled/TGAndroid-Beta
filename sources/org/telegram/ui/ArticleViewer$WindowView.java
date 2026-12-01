@@ -21,7 +21,7 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import org.telegram.messenger.video.VideoPlayerHolderBase;
-public class ArticleViewer$WindowView extends FrameLayout implements vsb {
+public class ArticleViewer$WindowView extends FrameLayout implements xsb {
     public int E;
     public int F;
     public int G;
@@ -170,8 +170,8 @@ public class ArticleViewer$WindowView extends FrameLayout implements vsb {
                     velocityTracker4.recycle();
                     this.s = null;
                 }
-                erb erbVar = oVar.Q0;
-                if (erbVar != null && !erbVar.w()) {
+                grb grbVar = oVar.Q0;
+                if (grbVar != null && !grbVar.w()) {
                     oVar.Q0.e(false);
                 }
             }
@@ -184,16 +184,16 @@ public class ArticleViewer$WindowView extends FrameLayout implements vsb {
 
     @Override
     public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(ctb.Gl));
-        hashSet.add(Integer.valueOf(ctb.d6));
-        hashSet.add(Integer.valueOf(ctb.G6));
-        hashSet.add(Integer.valueOf(ctb.y6));
-        hashSet.add(Integer.valueOf(ctb.J6));
-        hashSet.add(Integer.valueOf(ctb.K6));
-        hashSet.add(Integer.valueOf(ctb.k6));
-        hashSet.add(Integer.valueOf(ctb.d7));
-        hashSet.add(Integer.valueOf(ctb.M6));
-        hashSet.add(Integer.valueOf(ctb.Ld));
+        hashSet.add(Integer.valueOf(etb.Gl));
+        hashSet.add(Integer.valueOf(etb.d6));
+        hashSet.add(Integer.valueOf(etb.G6));
+        hashSet.add(Integer.valueOf(etb.y6));
+        hashSet.add(Integer.valueOf(etb.J6));
+        hashSet.add(Integer.valueOf(etb.K6));
+        hashSet.add(Integer.valueOf(etb.k6));
+        hashSet.add(Integer.valueOf(etb.d7));
+        hashSet.add(Integer.valueOf(etb.M6));
+        hashSet.add(Integer.valueOf(etb.Ld));
     }
 
     public final void b(MotionEvent motionEvent) {
@@ -310,7 +310,7 @@ public class ArticleViewer$WindowView extends FrameLayout implements vsb {
             motionEvent.offsetLocation(-oVar.h0.getX(), -oVar.h0.getY());
             return oVar.S0.h(motionEvent);
         }
-        prb m = oVar.Q0.m(getContext());
+        rrb m = oVar.Q0.m(getContext());
         MotionEvent obtain = MotionEvent.obtain(motionEvent);
         obtain.offsetLocation(-oVar.h0.getX(), -oVar.h0.getY());
         if (!oVar.Q0.w() || !oVar.Q0.m(getContext()).onTouchEvent(obtain)) {
@@ -539,14 +539,14 @@ public class ArticleViewer$WindowView extends FrameLayout implements vsb {
         oVar.m0.setAlpha(i);
         oVar.y0.setAlpha(i);
         this.x = f;
-        h56 h56Var = oVar.W0;
-        if (h56Var != null) {
+        g56 g56Var = oVar.W0;
+        if (g56Var != null) {
             if (oVar.W && f == 1.0f && this.w == 0.0f) {
                 z = true;
             } else {
                 z = false;
             }
-            h56Var.b(z);
+            g56Var.b(z);
         }
         invalidate();
     }
@@ -555,14 +555,14 @@ public class ArticleViewer$WindowView extends FrameLayout implements vsb {
         boolean z;
         this.w = f;
         o oVar = this.I;
-        h56 h56Var = oVar.W0;
-        if (h56Var != null) {
+        g56 g56Var = oVar.W0;
+        if (g56Var != null) {
             if (oVar.W && this.x == 1.0f && f == 0.0f) {
                 z = true;
             } else {
                 z = false;
             }
-            h56Var.b(z);
+            g56Var.b(z);
         }
         invalidate();
     }
@@ -586,7 +586,7 @@ public class ArticleViewer$WindowView extends FrameLayout implements vsb {
         o oVar = this.I;
         rw rwVar = oVar.L;
         try {
-            int w02 = ctb.w0(null, ctb.Gl, false);
+            int w02 = etb.w0(null, etb.Gl, false);
             m[] mVarArr2 = oVar.v0;
             if (mVarArr2 != null) {
                 int i4 = 0;
@@ -619,7 +619,7 @@ public class ArticleViewer$WindowView extends FrameLayout implements vsb {
             }
             vt vtVar = oVar.i0;
             if (vtVar != null) {
-                if (mVarArr2 != null && (mVar2 = mVarArr2[0]) != null && vja.s0) {
+                if (mVarArr2 != null && (mVar2 = mVarArr2[0]) != null && wja.s0) {
                     i = mVar2.getBackgroundColor();
                 } else {
                     i = w02;
@@ -627,7 +627,7 @@ public class ArticleViewer$WindowView extends FrameLayout implements vsb {
                 vtVar.setMenuColors(i);
                 vt vtVar2 = oVar.i0;
                 m[] mVarArr3 = oVar.v0;
-                if (mVarArr3 != null && (mVar = mVarArr3[0]) != null && vja.s0) {
+                if (mVarArr3 != null && (mVar = mVarArr3[0]) != null && wja.s0) {
                     i2 = mVar.getActionBarColor();
                 } else {
                     i2 = w02;
@@ -640,9 +640,9 @@ public class ArticleViewer$WindowView extends FrameLayout implements vsb {
             }
             if (oVar.A0 && (paint = oVar.z0) != null) {
                 if (rwVar == null) {
-                    w0 = ctb.w0(null, ctb.a7, true);
+                    w0 = etb.w0(null, etb.a7, true);
                 } else {
-                    w0 = ctb.w0(null, ctb.a7, false);
+                    w0 = etb.w0(null, etb.a7, false);
                 }
                 paint.setColor(w0);
             }
@@ -677,7 +677,7 @@ public class ArticleViewer$WindowView extends FrameLayout implements vsb {
                 articleViewer$WindowView.invalidate();
             }
         } catch (Exception e) {
-            ae4.g(e, true);
+            zd4.g(e, true);
         }
     }
 }

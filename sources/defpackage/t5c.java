@@ -1,66 +1,40 @@
 package defpackage;
 
-import android.content.Context;
-import android.os.Build;
-import android.util.Log;
-import com.google.android.gms.tasks.TaskCompletionSource;
-import java.util.ArrayDeque;
+import android.content.SharedPreferences;
+import android.text.TextUtils;
+import java.lang.ref.WeakReference;
 import java.util.concurrent.ScheduledThreadPoolExecutor;
-import java.util.concurrent.TimeUnit;
+import java.util.regex.Pattern;
 public final class t5c {
-    public final Context a;
-    public final fj7 b;
-    public final gs9 c;
-    public final ScheduledThreadPoolExecutor e;
-    public final r5c g;
-    public final os d = new uqa(0);
-    public boolean f = false;
+    public static WeakReference d;
+    public final SharedPreferences a;
+    public is9 b;
+    public final ScheduledThreadPoolExecutor c;
 
-    public t5c(fj7 fj7Var, r5c r5cVar, gs9 gs9Var, Context context, ScheduledThreadPoolExecutor scheduledThreadPoolExecutor) {
-        this.b = fj7Var;
-        this.g = r5cVar;
-        this.c = gs9Var;
-        this.a = context;
-        this.e = scheduledThreadPoolExecutor;
+    public t5c(SharedPreferences sharedPreferences, ScheduledThreadPoolExecutor scheduledThreadPoolExecutor) {
+        this.c = scheduledThreadPoolExecutor;
+        this.a = sharedPreferences;
     }
 
-    public static boolean a() {
-        if (!Log.isLoggable("FirebaseMessaging", 3)) {
-            if (Build.VERSION.SDK_INT != 23 || !Log.isLoggable("FirebaseMessaging", 3)) {
-                return false;
-            }
-            return true;
-        }
-        return true;
-    }
-
-    public final void b(d3c d3cVar) {
-        synchronized (this.d) {
-            String str = d3cVar.c;
-            if (!this.d.containsKey(str)) {
-                return;
-            }
-            ArrayDeque arrayDeque = (ArrayDeque) this.d.get(str);
-            TaskCompletionSource taskCompletionSource = (TaskCompletionSource) arrayDeque.poll();
-            if (taskCompletionSource != null) {
-                taskCompletionSource.setResult(null);
-            }
-            if (arrayDeque.isEmpty()) {
-                this.d.remove(str);
+    public final synchronized f3c a() {
+        f3c f3cVar;
+        String t = this.b.t();
+        Pattern pattern = f3c.d;
+        f3cVar = null;
+        if (!TextUtils.isEmpty(t)) {
+            String[] split = t.split("!", -1);
+            if (split.length == 2) {
+                f3cVar = new f3c(split[0], split[1]);
             }
         }
+        return f3cVar;
     }
 
-    public final synchronized void c(boolean z) {
-        this.f = z;
+    public final synchronized void b() {
+        this.b = is9.i(this.a, this.c);
     }
 
-    public final boolean d() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.t5c.d():boolean");
-    }
-
-    public final void e(long j) {
-        this.e.schedule(new v5c(this, this.a, this.b, Math.min(Math.max(30L, j << 1), 28800L)), j, TimeUnit.SECONDS);
-        c(true);
+    public final synchronized void c(f3c f3cVar) {
+        this.b.z(f3cVar.c);
     }
 }

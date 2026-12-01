@@ -1,13 +1,13 @@
 package defpackage;
 
 import android.content.Context;
-public final class yl7 extends w7a {
+public final class yl7 extends x7a {
     public final byte L;
     public boolean M;
     public final zy0 N;
 
-    public yl7(zy0 zy0Var, Context context, ysb ysbVar, byte b) {
-        super(context, ysbVar);
+    public yl7(zy0 zy0Var, Context context, atb atbVar, byte b) {
+        super(context, atbVar);
         this.L = b;
         this.N = zy0Var;
     }
@@ -27,11 +27,11 @@ public final class yl7 extends w7a {
                 if (z2 != z3) {
                     this.M = z3;
                     if (z3) {
-                        tb9 tb9Var = bm7Var.j1;
-                        d86 d86Var = new d86(bm7Var.getContext(), 2, 0.6f);
-                        d86Var.a = 1;
-                        d86Var.p = gl.M(36.0f);
-                        tb9Var.getLayoutManager().v0(d86Var);
+                        ub9 ub9Var = bm7Var.j1;
+                        c86 c86Var = new c86(bm7Var.getContext(), 2, 0.6f);
+                        c86Var.a = 1;
+                        c86Var.p = gl.M(36.0f);
+                        ub9Var.getLayoutManager().v0(c86Var);
                         return;
                     }
                     return;
@@ -39,19 +39,19 @@ public final class yl7 extends w7a {
                 return;
             default:
                 super.onLayout(z, i, i2, i3, i4);
-                vgc vgcVar = (vgc) zy0Var;
-                vgcVar.g2 = gl.M(64.0f) + getMeasuredHeight();
-                vgcVar.f2.G();
+                ygc ygcVar = (ygc) zy0Var;
+                ygcVar.g2 = gl.M(64.0f) + getMeasuredHeight();
+                ygcVar.f2.G();
                 boolean z4 = this.M;
-                boolean z5 = vgcVar.d;
+                boolean z5 = ygcVar.d;
                 if (z4 != z5) {
                     this.M = z5;
                     if (z5) {
-                        tb9 tb9Var2 = vgcVar.j1;
-                        d86 d86Var2 = new d86(vgcVar.getContext(), 2, 0.6f);
-                        d86Var2.a = 1;
-                        d86Var2.p = gl.M(36.0f);
-                        tb9Var2.getLayoutManager().v0(d86Var2);
+                        ub9 ub9Var2 = ygcVar.j1;
+                        c86 c86Var2 = new c86(ygcVar.getContext(), 2, 0.6f);
+                        c86Var2.a = 1;
+                        c86Var2.p = gl.M(36.0f);
+                        ub9Var2.getLayoutManager().v0(c86Var2);
                         return;
                     }
                     return;

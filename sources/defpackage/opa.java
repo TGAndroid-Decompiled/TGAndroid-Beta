@@ -1,10 +1,12 @@
 package defpackage;
-public interface opa {
-    boolean a();
+public final class opa {
+    public final String a;
+    public final String b;
+    public final ipa c;
 
-    void dismiss();
-
-    dt3 e();
-
-    void h();
+    public opa(ipa ipaVar, String str, String str2) {
+        this.c = ipaVar;
+        this.a = str;
+        this.b = str2;
+    }
 }

@@ -1,26 +1,25 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-public final class jp7 implements ValueAnimator.AnimatorUpdateListener {
+import android.view.View;
+public final class jp7 implements View.OnClickListener {
     public final byte a;
-    public final gq7 b;
+    public final hq7 b;
 
-    public jp7(gq7 gq7Var, byte b) {
+    public jp7(hq7 hq7Var, byte b) {
         this.a = b;
-        this.b = gq7Var;
+        this.b = hq7Var;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+    public final void onClick(View view) {
         byte b = this.a;
-        gq7 gq7Var = this.b;
+        hq7 hq7Var = this.b;
         switch (b) {
             case 0:
-                gq7Var.E = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                gq7Var.g1();
+                hq7Var.e1();
                 return;
             default:
-                gq7Var.I0();
+                hq7Var.finishPreviewFragment();
                 return;
         }
     }

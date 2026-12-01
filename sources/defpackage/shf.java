@@ -1,3 +1,3 @@
 package defpackage;
-public final class shf extends n9d implements ilf {
+public final class shf extends o9d {
 }

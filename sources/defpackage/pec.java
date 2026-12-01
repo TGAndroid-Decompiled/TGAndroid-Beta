@@ -1,20 +1,23 @@
 package defpackage;
 
-import android.view.View;
-import java.io.Serializable;
-public final class pec implements qhc, rhc {
-    public final qec a;
+import android.graphics.Canvas;
+import android.graphics.drawable.ColorDrawable;
+public final class pec extends ColorDrawable {
+    public final int a;
+    public final atb b;
 
-    @Override
-    public final Boolean e(fdc fdcVar, View view, Integer num, Float f, Float f2) {
-        return Boolean.valueOf(this.a.b0(fdcVar, view));
+    public pec(int i, atb atbVar) {
+        super(etb.v0(i, atbVar));
+        this.a = i;
+        this.b = atbVar;
     }
 
     @Override
-    public final void k(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
-        Integer num = (Integer) number;
-        Float f = (Float) serializable;
-        Float f2 = (Float) serializable2;
-        this.a.a0((fdc) obj, (View) obj2);
+    public final void draw(Canvas canvas) {
+        int v0 = etb.v0(this.a, this.b);
+        if (getColor() != v0) {
+            setColor(v0);
+        }
+        super.draw(canvas);
     }
 }

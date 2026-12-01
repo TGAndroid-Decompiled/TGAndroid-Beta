@@ -1,7 +1,7 @@
 package defpackage;
 
 import java.util.LinkedList;
-public final class j21 implements yt3 {
+public final class j21 implements xt3 {
     public final byte a;
     public final Object b;
     public final Object c;
@@ -13,7 +13,7 @@ public final class j21 implements yt3 {
     }
 
     @Override
-    public final void a(tua tuaVar, boolean z, float f, float f2) {
+    public final void a(uua uuaVar, boolean z, float f, float f2) {
         byte b = this.a;
         Object obj = this.c;
         Object obj2 = this.b;
@@ -29,7 +29,7 @@ public final class j21 implements yt3 {
             case 1:
                 j22 j22Var = (j22) obj2;
                 gr0 gr0Var = (gr0) obj;
-                if (j22Var.z2 == tuaVar) {
+                if (j22Var.z2 == uuaVar) {
                     j22Var.H1.E(1.0f);
                     j22Var.I1.E(1.0f);
                     j22Var.H1.t();
@@ -42,7 +42,7 @@ public final class j21 implements yt3 {
             case 2:
                 d32 d32Var = (d32) obj2;
                 Runnable runnable = (Runnable) obj;
-                if (tuaVar == d32Var.H) {
+                if (uuaVar == d32Var.H) {
                     d32Var.H = null;
                     if (runnable != null) {
                         runnable.run();
@@ -64,8 +64,8 @@ public final class j21 implements yt3 {
                 }
                 return;
             case 3:
-                ((oy4) obj2).b(0.0f);
-                ((ql4) obj).run();
+                ((ny4) obj2).b(0.0f);
+                ((lj4) obj).run();
                 return;
             case 4:
                 o38 o38Var = (o38) obj2;
@@ -86,20 +86,20 @@ public final class j21 implements yt3 {
                 }
                 return;
             case 5:
-                xca xcaVar = (xca) obj2;
-                tua tuaVar2 = (tua) obj;
+                yca ycaVar = (yca) obj2;
+                uua uuaVar2 = (uua) obj;
                 if (!z) {
-                    xcaVar.z.remove(tuaVar2);
-                    tuaVar.d();
+                    ycaVar.z.remove(uuaVar2);
+                    uuaVar.d();
                     return;
                 }
                 return;
             default:
                 xx1 xx1Var = (xx1) obj2;
-                tua tuaVar3 = (tua) obj;
+                uua uuaVar3 = (uua) obj;
                 if (!z) {
-                    xx1Var.z.remove(tuaVar3);
-                    tuaVar.d();
+                    xx1Var.z.remove(uuaVar3);
+                    uuaVar.d();
                     return;
                 }
                 xx1Var.getClass();

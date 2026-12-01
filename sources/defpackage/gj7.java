@@ -14,7 +14,7 @@ public final class gj7 {
         if (ej7VarArr.length == 0) {
             return this;
         }
-        String str = jhc.a;
+        String str = mhc.a;
         ej7[] ej7VarArr2 = this.a;
         Object[] copyOf = Arrays.copyOf(ej7VarArr2, ej7VarArr2.length + ej7VarArr.length);
         System.arraycopy(ej7VarArr, 0, copyOf, ej7VarArr2.length, ej7VarArr.length);
@@ -42,7 +42,7 @@ public final class gj7 {
     }
 
     public final int hashCode() {
-        return sye.b(this.b) + (Arrays.hashCode(this.a) * 31);
+        return tye.b(this.b) + (Arrays.hashCode(this.a) * 31);
     }
 
     public final String toString() {
@@ -53,7 +53,7 @@ public final class gj7 {
         if (j == -9223372036854775807L) {
             n = "";
         } else {
-            n = sw6.n(j, ", presentationTimeUs=");
+            n = rw6.n(j, ", presentationTimeUs=");
         }
         sb.append(n);
         return sb.toString();

@@ -35,7 +35,7 @@ public final class gs0 implements Runnable {
                 }
                 return;
             case 2:
-                ((gv3) obj).requestFocus();
+                ((fv3) obj).requestFocus();
                 return;
             case 3:
                 y01.u(((uv0) obj).b.e.getContext(), "https://play.google.com/store/apps/details?id=com.google.android.webview");
@@ -56,7 +56,7 @@ public final class gs0 implements Runnable {
                     yx0Var.F();
                     return;
                 } catch (Exception e) {
-                    ae4.g(e, true);
+                    zd4.g(e, true);
                     return;
                 }
             case 7:
@@ -64,7 +64,7 @@ public final class gs0 implements Runnable {
                     ((rx0) obj).b.F();
                     return;
                 } catch (Exception e2) {
-                    ae4.g(e2, true);
+                    zd4.g(e2, true);
                     return;
                 }
             case 8:
@@ -100,7 +100,7 @@ public final class gs0 implements Runnable {
                 p61 p61Var = (p61) obj;
                 p61Var.d.clear();
                 p61Var.getMessagesController().i4.h(p61Var.e, p61Var.d);
-                p61Var.Y();
+                p61Var.Z();
                 p61Var.finishFragment();
                 return;
             case 14:
@@ -108,11 +108,11 @@ public final class gs0 implements Runnable {
                 ArrayList d1 = gl.d1();
                 File file = (File) d1.get(0);
                 file.getAbsolutePath();
-                if (!TextUtils.isEmpty(vja.e0)) {
+                if (!TextUtils.isEmpty(wja.e0)) {
                     int size = d1.size();
                     for (int i = 0; i < size; i++) {
                         File file2 = (File) d1.get(i);
-                        if (file2.getAbsolutePath().startsWith(vja.e0) && file2.canWrite()) {
+                        if (file2.getAbsolutePath().startsWith(wja.e0) && file2.canWrite()) {
                             file = file2;
                         }
                     }
@@ -122,14 +122,14 @@ public final class gs0 implements Runnable {
                     gl.d3(new kq0(statFs.getBlockCountLong(), statFs.getBlockSizeLong(), statFs.getAvailableBlocksLong(), o92Var));
                     return;
                 } catch (Exception e3) {
-                    ae4.g(e3, true);
+                    zd4.g(e3, true);
                     return;
                 }
             case 15:
                 ((c71) obj).dismiss();
                 return;
             case 16:
-                ((w91) ((r8) obj).b).k0(true);
+                ((w91) ((r8) obj).b).l0(true);
                 return;
             case 17:
                 ((CameraController) obj).lambda$initCamera$1();
@@ -143,7 +143,7 @@ public final class gs0 implements Runnable {
                 }
                 CameraView cameraView2 = za1Var.d;
                 if (cameraView2 != null) {
-                    za1Var.g0(cameraView2.getTextureView().getBitmap());
+                    za1Var.h0(cameraView2.getTextureView().getBitmap());
                     return;
                 }
                 return;
@@ -190,7 +190,7 @@ public final class gs0 implements Runnable {
                     if (jf1Var.w.size() > 0) {
                         z = false;
                     }
-                    jf1Var.c0(z);
+                    jf1Var.d0(z);
                     jf1Var.n = false;
                     return;
                 }
@@ -202,7 +202,7 @@ public final class gs0 implements Runnable {
                     bg1Var.W = -1;
                 }
                 if (r11.a) {
-                    ae4.b("admin logs chatItemAnimator enable notifications");
+                    zd4.b("admin logs chatItemAnimator enable notifications");
                     return;
                 }
                 return;

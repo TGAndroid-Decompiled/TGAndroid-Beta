@@ -7,14 +7,14 @@ public class AudioBufferConverter {
     private static final int BYTES_PER_SHORT = 2;
     private static final String TAG = "AudioBufferConverter";
     private final s30 mRemixer = new tk2((byte) 17);
-    private final z30 mResampler = new qi5((byte) 17);
+    private final z30 mResampler = new pi5((byte) 17);
 
     private void checkChannels(int i, int i2) {
         if (i != 6 || (i2 != 1 && i2 != 2)) {
             if (i != 1 && i != 2) {
-                kic.f(of4.o(i, "Input channel count (", ") not supported."));
+                nic.f(nf4.o(i, "Input channel count (", ") not supported."));
             } else if (i2 != 1 && i2 != 2) {
-                kic.f(of4.o(i2, "Output channel count (", ") not supported."));
+                nic.f(nf4.o(i2, "Output channel count (", ") not supported."));
             }
         }
     }

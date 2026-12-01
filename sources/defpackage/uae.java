@@ -1,47 +1,28 @@
 package defpackage;
-public abstract class uae {
-    public static final fbe a;
 
-    static {
-        fbe fbeVar;
-        if (dae.f && dae.e) {
-            fbeVar = new fbe((byte) 1);
-        } else {
-            fbeVar = new fbe((byte) 0);
-        }
-        a = fbeVar;
+import java.lang.ref.WeakReference;
+public final class uae extends WeakReference {
+    public final int a;
+
+    public uae(Exception exc) {
+        super(exc, null);
+        this.a = System.identityHashCode(exc);
     }
 
-    public static int a(int i, int i2, byte[] bArr) {
-        int i3;
-        int i4 = bArr[i - 1];
-        int i5 = i2 - i;
-        if (i5 != 0) {
-            if (i5 != 1) {
-                if (i5 == 2) {
-                    int i6 = bArr[i];
-                    int i7 = bArr[i + 1];
-                    if (i4 > -12 || i6 > -65 || i7 > -65) {
-                        return -1;
-                    }
-                    i4 ^= i6 << 8;
-                    i3 = i7 << 16;
-                } else {
-                    b95.g();
-                    return 0;
-                }
-            } else {
-                int i8 = bArr[i];
-                if (i4 > -12 || i8 > -65) {
-                    return -1;
-                }
-                i3 = i8 << 8;
+    public final boolean equals(Object obj) {
+        if (obj != null && obj.getClass() == uae.class) {
+            if (this == obj) {
+                return true;
             }
-            return i4 ^ i3;
-        } else if (i4 > -12) {
-            return -1;
-        } else {
-            return i4;
+            uae uaeVar = (uae) obj;
+            if (this.a == uaeVar.a && get() == uaeVar.get()) {
+                return true;
+            }
         }
+        return false;
+    }
+
+    public final int hashCode() {
+        return this.a;
     }
 }

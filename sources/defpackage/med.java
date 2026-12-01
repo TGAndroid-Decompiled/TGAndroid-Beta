@@ -1,46 +1,54 @@
 package defpackage;
-public final class med extends ned {
-    public final transient int r;
-    public final transient int s;
-    public final ned w;
 
-    public med(ned nedVar, int i, int i2) {
-        super((byte) 1);
-        this.w = nedVar;
-        this.r = i;
-        this.s = i2;
+import android.os.IInterface;
+import android.os.Parcel;
+import com.google.android.gms.auth.api.signin.GoogleSignInAccount;
+import com.google.android.gms.common.api.Status;
+public final class med extends n9d implements IInterface {
+    public final byte b;
+    public final ped c;
+
+    public med(ped pedVar, byte b) {
+        super("com.google.android.gms.auth.api.signin.internal.ISignInCallbacks", (byte) 2);
+        this.b = b;
+        this.c = pedVar;
     }
 
     @Override
-    public final Object get(int i) {
-        m9f.a(i, this.s);
-        return this.w.get(i + this.r);
-    }
-
-    @Override
-    public final int m() {
-        return this.w.n() + this.r + this.s;
-    }
-
-    @Override
-    public final int n() {
-        return this.w.n() + this.r;
-    }
-
-    @Override
-    public final Object[] o() {
-        return this.w.o();
-    }
-
-    @Override
-    public final int size() {
-        return this.s;
-    }
-
-    @Override
-    public final ned subList(int i, int i2) {
-        m9f.b(i, i2, this.s);
-        int i3 = this.r;
-        return this.w.subList(i + i3, i2 + i3);
+    public final boolean c(int i, Parcel parcel, Parcel parcel2) {
+        ped pedVar = this.c;
+        byte b = this.b;
+        switch (i) {
+            case 101:
+                GoogleSignInAccount googleSignInAccount = (GoogleSignInAccount) ged.a(parcel, GoogleSignInAccount.CREATOR);
+                Status status = (Status) ged.a(parcel, Status.CREATOR);
+                ged.b(parcel);
+                u5d.b();
+                return false;
+            case 102:
+                Status status2 = (Status) ged.a(parcel, Status.CREATOR);
+                ged.b(parcel);
+                switch (b) {
+                    case 0:
+                        pedVar.a(status2);
+                        break;
+                    default:
+                        throw new UnsupportedOperationException();
+                }
+            case 103:
+                Status status3 = (Status) ged.a(parcel, Status.CREATOR);
+                ged.b(parcel);
+                switch (b) {
+                    case 1:
+                        pedVar.a(status3);
+                        break;
+                    default:
+                        throw new UnsupportedOperationException();
+                }
+            default:
+                return false;
+        }
+        parcel2.writeNoException();
+        return true;
     }
 }

@@ -1,190 +1,160 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import android.util.SparseArray;
-import com.google.android.gms.cast.MediaInfo;
+import android.content.Context;
+import android.database.Cursor;
+import android.net.Uri;
+import android.os.Build;
+import android.provider.MediaStore;
+import android.text.TextUtils;
 import java.util.ArrayList;
 import java.util.Arrays;
-import org.json.JSONException;
-import org.json.JSONObject;
-public final class n37 extends c4 {
-    public static final Parcelable.Creator<n37> CREATOR;
-    public String E;
-    public JSONObject F;
-    public int G;
-    public boolean I;
-    public aa J;
-    public fkc K;
-    public mw6 L;
-    public ix6 M;
-    public boolean N;
-    public MediaInfo a;
-    public long b;
-    public int c;
-    public double d;
-    public int e;
-    public int f;
-    public long h;
-    public long n;
-    public double r;
-    public boolean s;
-    public long[] w;
-    public int x;
-    public int y;
-    public final ArrayList H = new ArrayList();
-    public final SparseArray O = new SparseArray();
+import java.util.HashMap;
+import java.util.TreeSet;
+public final class n37 {
+    public final Context a;
+    public final String b;
 
-    static {
-        w1f.g("MediaStatus", "The log tag cannot be null or empty.");
-        CREATOR = new rqd((byte) 16);
-    }
-
-    public n37(MediaInfo mediaInfo, long j, int i, double d, int i2, int i3, long j2, long j3, double d2, boolean z, long[] jArr, int i4, int i5, String str, int i6, ArrayList arrayList, boolean z2, aa aaVar, fkc fkcVar, mw6 mw6Var, ix6 ix6Var) {
-        this.a = mediaInfo;
-        this.b = j;
-        this.c = i;
-        this.d = d;
-        this.e = i2;
-        this.f = i3;
-        this.h = j2;
-        this.n = j3;
-        this.r = d2;
-        this.s = z;
-        this.w = jArr;
-        this.x = i4;
-        this.y = i5;
-        this.E = str;
-        if (str != null) {
-            try {
-                this.F = new JSONObject(this.E);
-            } catch (JSONException unused) {
-                this.F = null;
-                this.E = null;
-            }
+    public n37(Context context) {
+        String str;
+        if (Build.VERSION.SDK_INT > 28) {
+            str = "date_modified";
         } else {
-            this.F = null;
+            str = "datetaken";
         }
-        this.G = i6;
-        if (arrayList != null && !arrayList.isEmpty()) {
-            c(arrayList);
-        }
-        this.I = z2;
-        this.J = aaVar;
-        this.K = fkcVar;
-        this.L = mw6Var;
-        this.M = ix6Var;
-        boolean z3 = false;
-        if (ix6Var != null && ix6Var.s) {
-            z3 = true;
-        }
-        this.N = z3;
+        this.b = str;
+        this.a = context;
     }
 
-    public final int b(org.json.JSONObject r34, int r35) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.n37.b(org.json.JSONObject, int):int");
-    }
-
-    public final void c(ArrayList arrayList) {
-        ArrayList arrayList2 = this.H;
-        arrayList2.clear();
-        SparseArray sparseArray = this.O;
-        sparseArray.clear();
-        for (int i = 0; i < arrayList.size(); i++) {
-            jx6 jx6Var = (jx6) arrayList.get(i);
-            arrayList2.add(jx6Var);
-            sparseArray.put(jx6Var.b, Integer.valueOf(i));
-        }
-    }
-
-    public final boolean equals(Object obj) {
-        boolean z;
-        boolean z2;
-        JSONObject jSONObject;
-        JSONObject jSONObject2;
-        if (this != obj) {
-            if (obj instanceof n37) {
-                n37 n37Var = (n37) obj;
-                if (this.F != null) {
-                    z = false;
-                } else {
-                    z = true;
+    public final long[] a(Uri uri, boolean z) {
+        long j;
+        Cursor query = this.a.getContentResolver().query(uri, new String[]{"_id"}, "_data IS NOT NULL AND _data != ''", null, null);
+        try {
+            if (query != null) {
+                int count = query.getCount();
+                long[] jArr = new long[count];
+                int i = 0;
+                while (query.moveToNext() && i < count) {
+                    int i2 = i + 1;
+                    int i3 = query.getInt(0);
+                    if (z) {
+                        j = 4294967296L;
+                    } else {
+                        j = 0;
+                    }
+                    jArr[i] = j | (i3 & 4294967295L);
+                    i = i2;
                 }
-                if (n37Var.F != null) {
-                    z2 = false;
-                } else {
-                    z2 = true;
+                if (i != count) {
+                    jArr = Arrays.copyOf(jArr, i);
                 }
-                if (z != z2 || this.b != n37Var.b || this.c != n37Var.c || this.d != n37Var.d || this.e != n37Var.e || this.f != n37Var.f || this.h != n37Var.h || this.r != n37Var.r || this.s != n37Var.s || this.x != n37Var.x || this.y != n37Var.y || this.G != n37Var.G || !Arrays.equals(this.w, n37Var.w) || !ee1.d(Long.valueOf(this.n), Long.valueOf(n37Var.n)) || !ee1.d(this.H, n37Var.H) || !ee1.d(this.a, n37Var.a) || (((jSONObject = this.F) != null && (jSONObject2 = n37Var.F) != null && !c06.a(jSONObject, jSONObject2)) || this.I != n37Var.I || !ee1.d(this.J, n37Var.J) || !ee1.d(this.K, n37Var.K) || !ee1.d(this.L, n37Var.L) || !r0f.a(this.M, n37Var.M) || this.N != n37Var.N)) {
+                query.close();
+                return jArr;
+            }
+            throw new IllegalStateException("MediaStore returned no cursor for " + uri);
+        } catch (Throwable th) {
+            if (query != null) {
+                try {
+                    query.close();
+                } catch (Throwable th2) {
+                    th.addSuppressed(th2);
                 }
             }
-            return false;
+            throw th;
         }
-        return true;
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, Long.valueOf(this.b), Integer.valueOf(this.c), Double.valueOf(this.d), Integer.valueOf(this.e), Integer.valueOf(this.f), Long.valueOf(this.h), Long.valueOf(this.n), Double.valueOf(this.r), Boolean.valueOf(this.s), Integer.valueOf(Arrays.hashCode(this.w)), Integer.valueOf(this.x), Integer.valueOf(this.y), String.valueOf(this.F), Integer.valueOf(this.G), this.H, Boolean.valueOf(this.I), this.J, this.K, this.L, this.M});
+    public final un3 b(String str, String[] strArr) {
+        ArrayList arrayList = new ArrayList();
+        ArrayList arrayList2 = new ArrayList();
+        HashMap hashMap = new HashMap();
+        c(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, false, str, strArr, arrayList, hashMap);
+        c(MediaStore.Video.Media.EXTERNAL_CONTENT_URI, true, str, strArr, arrayList2, hashMap);
+        return new un3((kv4[]) arrayList.toArray(new kv4[0]), (kv4[]) arrayList2.toArray(new kv4[0]), hashMap, (byte) 5);
     }
 
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        String jSONObject;
-        JSONObject jSONObject2 = this.F;
-        if (jSONObject2 == null) {
-            jSONObject = null;
-        } else {
-            jSONObject = jSONObject2.toString();
+    public final void c(Uri uri, boolean z, String str, String[] strArr, ArrayList arrayList, HashMap hashMap) {
+        int i;
+        int i2;
+        int i3;
+        int i4;
+        String str2 = this.b;
+        int i5 = 8;
+        int i6 = 7;
+        int i7 = 6;
+        int i8 = 4;
+        int i9 = 2;
+        int i10 = 5;
+        Cursor query = this.a.getContentResolver().query(uri, z ? new String[]{"_id", "bucket_id", "bucket_display_name", "_data", str2, "duration", "width", "height", "_size"} : new String[]{"_id", "bucket_id", "bucket_display_name", "_data", str2, "orientation", "width", "height", "_size"}, str, strArr, str2.concat(" DESC"));
+        try {
+            if (query != null) {
+                arrayList.ensureCapacity(arrayList.size() + query.getCount());
+                while (query.moveToNext()) {
+                    String string = query.getString(3);
+                    if (!TextUtils.isEmpty(string)) {
+                        int i11 = query.getInt(1);
+                        if (!hashMap.containsKey(Integer.valueOf(i11))) {
+                            i = i9;
+                            hashMap.put(Integer.valueOf(i11), query.getString(i));
+                        } else {
+                            i = i9;
+                        }
+                        int i12 = query.getInt(0);
+                        int i13 = i8;
+                        long j = query.getLong(i13);
+                        if (z) {
+                            i3 = 0;
+                            i2 = i10;
+                        } else {
+                            i2 = i10;
+                            i3 = query.getInt(i2);
+                        }
+                        if (z) {
+                            i4 = (int) (query.getLong(i2) / 1000);
+                        } else {
+                            i4 = 0;
+                        }
+                        int i14 = i7;
+                        int i15 = i6;
+                        int i16 = i5;
+                        arrayList.add(new kv4(i12, i11, i3, i4, query.getInt(i14), query.getInt(i15), j, query.getLong(i16), string, z));
+                        i8 = i13;
+                        i9 = i;
+                        i10 = i2;
+                        i7 = i14;
+                        i6 = i15;
+                        i5 = i16;
+                    }
+                }
+                query.close();
+                return;
+            }
+            throw new IllegalStateException("MediaStore returned no cursor for " + uri);
+        } catch (Throwable th) {
+            if (query != null) {
+                try {
+                    query.close();
+                } catch (Throwable th2) {
+                    th.addSuppressed(th2);
+                }
+            }
+            throw th;
         }
-        this.E = jSONObject;
-        int r = x3f.r(parcel, 20293);
-        x3f.k(parcel, 2, this.a, i);
-        long j = this.b;
-        x3f.q(parcel, 3, 8);
-        parcel.writeLong(j);
-        int i2 = this.c;
-        x3f.q(parcel, 4, 4);
-        parcel.writeInt(i2);
-        double d = this.d;
-        x3f.q(parcel, 5, 8);
-        parcel.writeDouble(d);
-        int i3 = this.e;
-        x3f.q(parcel, 6, 4);
-        parcel.writeInt(i3);
-        int i4 = this.f;
-        x3f.q(parcel, 7, 4);
-        parcel.writeInt(i4);
-        long j2 = this.h;
-        x3f.q(parcel, 8, 8);
-        parcel.writeLong(j2);
-        long j3 = this.n;
-        x3f.q(parcel, 9, 8);
-        parcel.writeLong(j3);
-        double d2 = this.r;
-        x3f.q(parcel, 10, 8);
-        parcel.writeDouble(d2);
-        boolean z = this.s;
-        x3f.q(parcel, 11, 4);
-        parcel.writeInt(z ? 1 : 0);
-        x3f.j(parcel, 12, this.w);
-        int i5 = this.x;
-        x3f.q(parcel, 13, 4);
-        parcel.writeInt(i5);
-        int i6 = this.y;
-        x3f.q(parcel, 14, 4);
-        parcel.writeInt(i6);
-        x3f.l(parcel, 15, this.E);
-        int i7 = this.G;
-        x3f.q(parcel, 16, 4);
-        parcel.writeInt(i7);
-        x3f.p(parcel, 17, this.H);
-        boolean z2 = this.I;
-        x3f.q(parcel, 18, 4);
-        parcel.writeInt(z2 ? 1 : 0);
-        x3f.k(parcel, 19, this.J, i);
-        x3f.k(parcel, 20, this.K, i);
-        x3f.k(parcel, 21, this.L, i);
-        x3f.k(parcel, 22, this.M, i);
-        x3f.s(parcel, r);
+    }
+
+    public final jc4 d() {
+        if (Build.VERSION.SDK_INT >= 30) {
+            Context context = this.a;
+            TreeSet treeSet = new TreeSet(MediaStore.getExternalVolumeNames(context));
+            if (treeSet.size() != 1) {
+                return null;
+            }
+            String str = (String) treeSet.iterator().next();
+            long generation = MediaStore.getGeneration(context, str);
+            ?? obj = new Object();
+            obj.a = str + ":" + MediaStore.getVersion(context, str);
+            obj.b = generation;
+            return obj;
+        }
+        return null;
     }
 }

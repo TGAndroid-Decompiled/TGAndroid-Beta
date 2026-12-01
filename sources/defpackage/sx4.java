@@ -1,25 +1,9 @@
 package defpackage;
+public final class sx4 extends mx4 {
+    public static final int b = 0;
+    public static final int c = 0;
 
-import com.google.android.gms.tasks.TaskCompletionSource;
-public final class sx4 implements k5b {
-    public final TaskCompletionSource a;
-
-    public sx4(TaskCompletionSource taskCompletionSource) {
-        this.a = taskCompletionSource;
-    }
-
-    @Override
-    public final boolean a(Exception exc) {
-        return false;
-    }
-
-    @Override
-    public final boolean b(sa0 sa0Var) {
-        int i = sa0Var.b;
-        if (i == 3 || i == 4 || i == 5) {
-            this.a.trySetResult(sa0Var.a);
-            return true;
-        }
-        return false;
+    public sx4(defpackage.i1 r2, java.lang.String r3) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.sx4.<init>(i1, java.lang.String):void");
     }
 }

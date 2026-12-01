@@ -1,204 +1,124 @@
 package defpackage;
 
-import android.util.Pair;
-import java.util.List;
-public final class xi5 implements l94 {
-    public final byte a;
-    public final kra b;
-    public n94 c;
-    public l94 d;
-    public Pair e;
-    public final l94 f;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import android.text.Layout;
+import android.text.StaticLayout;
+import java.util.ArrayList;
+import java.util.HashMap;
+import org.telegram.messenger.Utilities;
+public final class xi5 {
+    public boolean a;
+    public float b;
+    public float c;
+    public int d;
+    public StaticLayout e;
+    public Bitmap f;
+    public int g;
+    public int h;
+    public int i;
+    public long j;
+    public float k;
+    public float l;
+    public final yi5 m;
 
-    public xi5(int i, byte b) {
-        rz5 rz5Var;
-        wi5 wi5Var;
-        this.a = b;
-        switch (b) {
-            case 1:
-                this.b = new kra(65496, 2, "image/jpeg");
-                if ((i & 1) == 0) {
-                    rz5Var = new rz5();
+    public xi5(yi5 yi5Var) {
+        this.m = yi5Var;
+    }
+
+    public final void a(int i, boolean z) {
+        float f;
+        ArrayList arrayList;
+        yi5 yi5Var = this.m;
+        ArrayList arrayList2 = yi5Var.g;
+        HashMap hashMap = yi5Var.c;
+        RectF rectF = yi5Var.d;
+        i9d i9dVar = Utilities.c;
+        this.j = Math.abs(i9dVar.nextLong() % 2250) + 2250;
+        this.k = (Math.abs(i9dVar.nextFloat()) * 0.45f) + 0.6f;
+        String str = jkd.a[Math.abs(((int) i9dVar.nextLong()) % 49)];
+        if (str.length() > 7) {
+            this.k *= 0.6f;
+        } else if (str.length() > 5) {
+            this.k *= 0.75f;
+        }
+        StaticLayout staticLayout = new StaticLayout(str, yi5Var.a, gl.q.x, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
+        this.e = staticLayout;
+        if (staticLayout.getLineCount() <= 0) {
+            this.i = 0;
+            this.h = 0;
+            this.g = 0;
+        } else {
+            this.g = (int) this.e.getLineLeft(0);
+            this.h = (int) this.e.getLineWidth(0);
+            this.i = this.e.getHeight();
+        }
+        Bitmap bitmap = (Bitmap) hashMap.get(str);
+        this.f = bitmap;
+        if (bitmap == null) {
+            this.f = Bitmap.createBitmap(Math.max(1, this.h - Math.max(0, this.g)), Math.max(1, this.i), Bitmap.Config.ARGB_8888);
+            Canvas canvas = new Canvas(this.f);
+            canvas.translate(-this.g, 0.0f);
+            this.e.draw(canvas);
+            hashMap.put(str, this.f);
+        }
+        float f2 = this.h / 4.0f;
+        float f3 = rectF.left + f2;
+        float f4 = rectF.right - f2;
+        if (i % 2 == 0) {
+            f4 = rectF.centerX() - (this.h / 2.0f);
+        } else {
+            f3 = rectF.centerX() + (this.h / 2.0f);
+        }
+        float f5 = f4 - f3;
+        float abs = Math.abs(((int) i9dVar.nextLong()) % f5) + f3;
+        float abs2 = Math.abs(((int) i9dVar.nextLong()) % rectF.height()) + rectF.top;
+        int i2 = 0;
+        float f6 = 0.0f;
+        while (i2 < 10) {
+            i9d i9dVar2 = Utilities.c;
+            float abs3 = Math.abs(((int) i9dVar2.nextLong()) % f5) + f3;
+            float abs4 = Math.abs(((int) i9dVar2.nextLong()) % rectF.height()) + rectF.top;
+            float f7 = 2.1474836E9f;
+            int i3 = 0;
+            while (i3 < arrayList2.size()) {
+                xi5 xi5Var = (xi5) arrayList2.get(i3);
+                if (!xi5Var.a) {
+                    arrayList = arrayList2;
                 } else {
-                    rz5Var = null;
-                }
-                this.f = rz5Var;
-                return;
-            default:
-                this.b = new kra(-1, -1, "image/heif");
-                if ((i & 1) != 0) {
-                    wi5Var = null;
-                } else {
-                    wi5Var = new wi5();
-                }
-                this.f = wi5Var;
-                return;
-        }
-    }
-
-    @Override
-    public final l94 a() {
-        byte b = this.a;
-        return this;
-    }
-
-    @Override
-    public final int b(m94 m94Var, h21 h21Var) {
-        byte b = this.a;
-        l94 l94Var = this.b;
-        boolean z = true;
-        l94 l94Var2 = this.f;
-        switch (b) {
-            case 0:
-                l94 l94Var3 = this.d;
-                if (l94Var3 == null) {
-                    l94 l94Var4 = (wi5) l94Var2;
-                    if (l94Var3 != null) {
-                        z = false;
+                    arrayList = arrayList2;
+                    float min = Math.min(Math.abs(((((this.k / yi5Var.b) * xi5Var.h) * 1.1f) + xi5Var.b) - abs3), Math.abs(xi5Var.b - abs3));
+                    float f8 = xi5Var.c - abs4;
+                    float f9 = (f8 * f8) + (min * min);
+                    if (f9 < f7) {
+                        f7 = f9;
                     }
-                    x1f.p(z);
-                    l94Var4.getClass();
-                    if (l94Var4.c(m94Var)) {
-                        l94Var = l94Var4;
-                    }
-                    this.d = l94Var;
-                    ((ic3) m94Var).f = 0;
-                    Pair pair = this.e;
-                    if (pair != null) {
-                        l94Var.d(((Long) pair.first).longValue(), ((Long) this.e.second).longValue());
-                        this.e = null;
-                    }
-                    l94 l94Var5 = this.d;
-                    n94 n94Var = this.c;
-                    n94Var.getClass();
-                    l94Var5.f(n94Var);
                 }
-                return this.d.b(m94Var, h21Var);
-            default:
-                l94 l94Var6 = this.d;
-                if (l94Var6 == null) {
-                    l94 l94Var7 = (rz5) l94Var2;
-                    if (l94Var6 != null) {
-                        z = false;
-                    }
-                    x1f.p(z);
-                    l94Var7.getClass();
-                    if (l94Var7.c(m94Var)) {
-                        l94Var = l94Var7;
-                    }
-                    this.d = l94Var;
-                    ((ic3) m94Var).f = 0;
-                    Pair pair2 = this.e;
-                    if (pair2 != null) {
-                        l94Var.d(((Long) pair2.first).longValue(), ((Long) this.e.second).longValue());
-                        this.e = null;
-                    }
-                    l94 l94Var8 = this.d;
-                    n94 n94Var2 = this.c;
-                    n94Var2.getClass();
-                    l94Var8.f(n94Var2);
-                }
-                return this.d.b(m94Var, h21Var);
+                i3++;
+                arrayList2 = arrayList;
+            }
+            ArrayList arrayList3 = arrayList2;
+            if (f7 > f6) {
+                abs2 = abs4;
+                f6 = f7;
+                abs = abs3;
+            }
+            i2++;
+            arrayList2 = arrayList3;
         }
-    }
-
-    @Override
-    public final boolean c(m94 m94Var) {
-        byte b = this.a;
-        l94 l94Var = this.f;
-        switch (b) {
-            case 0:
-                if (((wi5) l94Var) != null && bue.a((ic3) m94Var, true)) {
-                    return true;
-                }
-                ic3 ic3Var = (ic3) m94Var;
-                ic3Var.f = 0;
-                return bue.a(ic3Var, false);
-            default:
-                rz5 rz5Var = (rz5) l94Var;
-                if (rz5Var != null && rz5Var.c(m94Var)) {
-                    return true;
-                }
-                ((ic3) m94Var).f = 0;
-                return this.b.c(m94Var);
+        this.b = abs;
+        this.c = abs2;
+        rectF.centerX();
+        rectF.centerY();
+        i9d i9dVar3 = Utilities.c;
+        this.d = (int) (((i9dVar3.nextInt(50) + 50) / 100.0f) * 255.0f);
+        if (z) {
+            f = Math.abs((i9dVar3.nextFloat() % 1.0f) * 0.9f);
+        } else {
+            f = 0.0f;
         }
-    }
-
-    @Override
-    public final void d(long j, long j2) {
-        switch (this.a) {
-            case 0:
-                l94 l94Var = this.d;
-                if (l94Var != null) {
-                    l94Var.d(j, j2);
-                    return;
-                } else {
-                    this.e = Pair.create(Long.valueOf(j), Long.valueOf(j2));
-                    return;
-                }
-            default:
-                l94 l94Var2 = this.d;
-                if (l94Var2 != null) {
-                    l94Var2.d(j, j2);
-                    return;
-                } else {
-                    this.e = Pair.create(Long.valueOf(j), Long.valueOf(j2));
-                    return;
-                }
-        }
-    }
-
-    @Override
-    public final List e() {
-        byte b = this.a;
-        nr5 nr5Var = pr5.b;
-        return ce9.e;
-    }
-
-    @Override
-    public final void f(n94 n94Var) {
-        byte b = this.a;
-        kra kraVar = this.b;
-        l94 l94Var = this.f;
-        switch (b) {
-            case 0:
-                this.c = n94Var;
-                if (((wi5) l94Var) == null) {
-                    this.d = kraVar;
-                    kraVar.f(n94Var);
-                    return;
-                }
-                return;
-            default:
-                this.c = n94Var;
-                if (((rz5) l94Var) == null) {
-                    this.d = kraVar;
-                    kraVar.f(n94Var);
-                    return;
-                }
-                return;
-        }
-    }
-
-    @Override
-    public final void release() {
-        byte b = this.a;
-        l94 l94Var = this.f;
-        switch (b) {
-            case 0:
-                wi5 wi5Var = (wi5) l94Var;
-                if (wi5Var != null) {
-                    wi5Var.release();
-                    return;
-                }
-                return;
-            default:
-                rz5 rz5Var = (rz5) l94Var;
-                if (rz5Var != null) {
-                    rz5Var.release();
-                    return;
-                }
-                return;
-        }
+        this.l = f;
+        this.a = true;
     }
 }

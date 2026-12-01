@@ -18,9 +18,9 @@ public final class vj7 {
             } else {
                 z = false;
             }
-            w1f.j("MlKitContext has not been initialized", z);
+            x1f.j("MlKitContext has not been initialized", z);
             vj7Var = c;
-            w1f.h(vj7Var);
+            x1f.h(vj7Var);
         }
         return vj7Var;
     }
@@ -34,14 +34,14 @@ public final class vj7 {
             } else {
                 z = false;
             }
-            w1f.j("MlKitContext is already initialized", z);
+            x1f.j("MlKitContext is already initialized", z);
             ?? obj = new Object();
             c = obj;
             Context applicationContext = context.getApplicationContext();
             if (applicationContext != null) {
                 context = applicationContext;
             }
-            ArrayList G = new u07(context, new tr9(MlKitComponentDiscoveryService.class, (byte) 23), false, (byte) 16).G();
+            ArrayList G = new t07(context, new vr9(MlKitComponentDiscoveryService.class, (byte) 23), false, (byte) 16).G();
             ArrayList arrayList = new ArrayList();
             ArrayList arrayList2 = new ArrayList();
             x22 x22Var = xr2.q;
@@ -63,8 +63,8 @@ public final class vj7 {
         } else {
             z = false;
         }
-        w1f.j("MlKitContext has been deleted", z);
-        w1f.h(this.a);
+        x1f.j("MlKitContext has been deleted", z);
+        x1f.h(this.a);
         return this.a.a(cls);
     }
 

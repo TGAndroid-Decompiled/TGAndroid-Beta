@@ -20,7 +20,7 @@ public final class d92 implements j70 {
             TLRPC.ChatFull chatFull = ov1Var.s8;
             TLRPC.UserFull userFull = ov1Var.t8;
             if (userFull != null || chatFull != null) {
-                ov1Var.h6();
+                ov1Var.i6();
                 UndoView undoView = ov1Var.N3;
                 if (undoView != null) {
                     long a = ov1Var.a();

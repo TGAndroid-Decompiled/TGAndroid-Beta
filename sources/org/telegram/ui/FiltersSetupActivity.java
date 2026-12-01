@@ -11,10 +11,10 @@ import java.util.HashSet;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.ActionBarLayout;
 import org.telegram.ui.Components.UndoView;
-public class FiltersSetupActivity extends org.telegram.ui.ActionBar.e implements jr7 {
+public class FiltersSetupActivity extends org.telegram.ui.ActionBar.e implements kr7 {
     public eu a;
-    public jj4 b;
-    public ox5 c;
+    public ij4 b;
+    public nx5 c;
     public UndoView d;
     public boolean e;
     public boolean f;
@@ -38,51 +38,38 @@ public class FiltersSetupActivity extends org.telegram.ui.ActionBar.e implements
     @Override
     public final void addThemeColorKeys(HashSet hashSet) {
         super.addThemeColorKeys(hashSet);
-        hashSet.add(Integer.valueOf(ctb.k7));
-        hashSet.add(Integer.valueOf(ctb.N6));
-        hashSet.add(Integer.valueOf(ctb.o6));
-        hashSet.add(Integer.valueOf(ctb.Li));
-        hashSet.add(Integer.valueOf(ctb.z6));
-        hashSet.add(Integer.valueOf(ctb.G6));
-        hashSet.add(Integer.valueOf(ctb.L6));
-        hashSet.add(Integer.valueOf(ctb.d7));
-        hashSet.add(Integer.valueOf(ctb.i6));
-        hashSet.add(Integer.valueOf(ctb.t8));
-        hashSet.add(Integer.valueOf(ctb.A8));
-        hashSet.add(Integer.valueOf(ctb.v8));
-        hashSet.add(Integer.valueOf(ctb.s8));
+        hashSet.add(Integer.valueOf(etb.k7));
+        hashSet.add(Integer.valueOf(etb.N6));
+        hashSet.add(Integer.valueOf(etb.o6));
+        hashSet.add(Integer.valueOf(etb.Li));
+        hashSet.add(Integer.valueOf(etb.z6));
+        hashSet.add(Integer.valueOf(etb.G6));
+        hashSet.add(Integer.valueOf(etb.L6));
+        hashSet.add(Integer.valueOf(etb.d7));
+        hashSet.add(Integer.valueOf(etb.i6));
+        hashSet.add(Integer.valueOf(etb.t8));
+        hashSet.add(Integer.valueOf(etb.A8));
+        hashSet.add(Integer.valueOf(etb.v8));
+        hashSet.add(Integer.valueOf(etb.s8));
     }
 
-    public final void b0(xn5 xn5Var) {
+    public final void c0(wn5 wn5Var) {
         int size = getMessagesController().T0().size();
         if ((size - 1 >= getMessagesController().l4.i1.f() && !getUserConfig().p()) || size >= getMessagesController().l4.j1.f()) {
-            showDialog(new p76(3, this.currentAccount, null, getParentActivity(), this));
-        } else if (xn5Var != null) {
-            ((ActionBarLayout) xn5Var).S(new mh4(null, null));
+            showDialog(new o76(3, this.currentAccount, null, getParentActivity(), this));
+        } else if (wn5Var != null) {
+            ((ActionBarLayout) wn5Var).S(new lh4(null, null));
         }
-    }
-
-    public final UndoView c0() {
-        if (getParentActivity() == null) {
-            return null;
-        }
-        if (this.d == null) {
-            UndoView undoView = new UndoView(getParentActivity());
-            this.d = undoView;
-            ((FrameLayout) this.fragmentView).addView(undoView, uxe.d(-1, -2.0f, 83, 8.0f, 0.0f, 8.0f, 8.0f));
-            this.d.setTranslationY(-getBottomInset());
-        }
-        return this.d;
     }
 
     @Override
     public final View createView(Context context) {
         setHasOwnBackground(true);
         this.simpleActionBar.setBackButtonImage(2131231246);
-        this.simpleActionBar.setTitle(ve6.M0(2131750648, null));
+        this.simpleActionBar.setTitle(ue6.M0(2131750648, null));
         this.simpleActionBar.setActionBarMenuOnItemClick(new ro2(this, (byte) 17));
-        xn5 xn5Var = this.parentLayout;
-        if (xn5Var != null && ((ActionBarLayout) xn5Var).U0) {
+        wn5 wn5Var = this.parentLayout;
+        if (wn5Var != null && ((ActionBarLayout) wn5Var).U0) {
             this.simpleActionBar.setBackButtonImage(2131231247);
         }
         FrameLayout frameLayout = new FrameLayout(context);
@@ -99,35 +86,57 @@ public class FiltersSetupActivity extends org.telegram.ui.ActionBar.e implements
         this.a.setItemAnimator(fd3Var);
         this.a.setSectionsDrawBackground(true);
         ((fd3) this.a.getItemAnimator()).C = false;
-        this.a.setLayoutManager(new b86(1, false));
+        this.a.setLayoutManager(new a86(1, false));
         this.a.setVerticalScrollBarEnabled(false);
-        ox5 ox5Var = new ox5(new fi4(this));
-        this.c = ox5Var;
-        ox5Var.h(this.a);
-        frameLayout.addView(this.a, uxe.c(-1.0f, -1));
+        nx5 nx5Var = new nx5(new ei4(this));
+        this.c = nx5Var;
+        nx5Var.h(this.a);
+        frameLayout.addView(this.a, vxe.c(-1.0f, -1));
         eu euVar2 = this.a;
-        jj4 jj4Var = new jj4(this, context);
-        this.b = jj4Var;
-        euVar2.setAdapter(jj4Var);
-        this.a.setOnItemClickListener(new d54(this, context, (byte) 2));
+        ij4 ij4Var = new ij4(this, context);
+        this.b = ij4Var;
+        euVar2.setAdapter(ij4Var);
+        this.a.setOnItemClickListener(new c54(this, context, (byte) 2));
         if (this.f) {
-            f0(false);
+            g0(false);
             this.f = false;
             this.a.z0(this.b.b() - 1);
-            gl.e3(new dj4(this, (byte) 1), 200L);
+            gl.e3(new cj4(this, (byte) 1), 200L);
         }
         return this.fragmentView;
     }
 
-    public final void d0(Context context, View view, int i) {
-        hj4 hj4Var;
+    public final UndoView d0() {
+        if (getParentActivity() == null) {
+            return null;
+        }
+        if (this.d == null) {
+            UndoView undoView = new UndoView(getParentActivity());
+            this.d = undoView;
+            ((FrameLayout) this.fragmentView).addView(undoView, vxe.d(-1, -2.0f, 83, 8.0f, 0.0f, 8.0f, 8.0f));
+            this.d.setTranslationY(-getBottomInset());
+        }
+        return this.d;
+    }
+
+    @Override
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        if (i == or7.N2) {
+            g0(true);
+        } else if (i == or7.R2) {
+            g0(true);
+        }
+    }
+
+    public final void e0(Context context, View view, int i) {
+        gj4 gj4Var;
         if (i >= 0) {
             ArrayList arrayList = this.n;
-            if (i < arrayList.size() && (hj4Var = (hj4) arrayList.get(i)) != null) {
-                int i2 = hj4Var.a;
+            if (i < arrayList.size() && (gj4Var = (gj4) arrayList.get(i)) != null) {
+                int i2 = gj4Var.a;
                 if (i2 == 6) {
                     if (!getUserConfig().p()) {
-                        showDialog(new np8((org.telegram.ui.ActionBar.e) this, 35, true));
+                        showDialog(new op8((org.telegram.ui.ActionBar.e) this, 35, true));
                         return;
                     }
                     TLRPC.TL_messages_toggleDialogFilterTags tL_messages_toggleDialogFilterTags = new TLRPC.TL_messages_toggleDialogFilterTags();
@@ -137,56 +146,47 @@ public class FiltersSetupActivity extends org.telegram.ui.ActionBar.e implements
                     SharedPreferences.Editor edit = messagesController.Y3.edit();
                     messagesController.m4 = z;
                     edit.putBoolean("folderTags", z).apply();
-                    getConnectionsManager().sendRequest(tL_messages_toggleDialogFilterTags, new wx3(this, tL_messages_toggleDialogFilterTags, (byte) 4));
-                    ((zpb) view).setChecked(getMessagesController().m4);
-                    jj4 jj4Var = this.b;
+                    getConnectionsManager().sendRequest(tL_messages_toggleDialogFilterTags, new vx3(this, tL_messages_toggleDialogFilterTags, (byte) 4));
+                    ((bqb) view).setChecked(getMessagesController().m4);
+                    ij4 ij4Var = this.b;
                     int i3 = this.s;
-                    jj4Var.l(i3, this.w - i3);
+                    ij4Var.l(i3, this.w - i3);
                 } else if (i2 == 2) {
-                    lf7 lf7Var = hj4Var.d;
+                    lf7 lf7Var = gj4Var.d;
                     if (lf7Var != null && !lf7Var.d()) {
                         if (lf7Var.p) {
-                            showDialog(new p76(3, this.currentAccount, null, context, this));
+                            showDialog(new o76(3, this.currentAccount, null, context, this));
                         } else {
-                            presentFragment(new mh4(lf7Var, null));
+                            presentFragment(new lh4(lf7Var, null));
                         }
                     }
                 } else if (i2 == 4) {
-                    b0(getParentLayout());
+                    c0(getParentLayout());
                 }
             }
         }
     }
 
-    @Override
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == nr7.N2) {
-            f0(true);
-        } else if (i == nr7.R2) {
-            f0(true);
-        }
-    }
-
-    public final void e0(dj4 dj4Var) {
+    public final void f0(cj4 cj4Var) {
         if (!this.e) {
-            if (dj4Var != null) {
-                dj4Var.run();
+            if (cj4Var != null) {
+                cj4Var.run();
                 return;
             }
             return;
         }
         this.e = false;
-        getNotificationCenter().k(nr7.N2, new Object[0]);
+        getNotificationCenter().k(or7.N2, new Object[0]);
         getMessagesStorage().z1();
         TLRPC.TL_messages_updateDialogFiltersOrder tL_messages_updateDialogFiltersOrder = new TLRPC.TL_messages_updateDialogFiltersOrder();
         ArrayList T0 = getMessagesController().T0();
         int size = T0.size();
-        for (int i = 0; i < size; i = of4.g(((lf7) T0.get(i)).a, i, 1, tL_messages_updateDialogFiltersOrder.order)) {
+        for (int i = 0; i < size; i = nf4.g(((lf7) T0.get(i)).a, i, 1, tL_messages_updateDialogFiltersOrder.order)) {
         }
-        getConnectionsManager().sendRequest(tL_messages_updateDialogFiltersOrder, new xe(dj4Var, (byte) 28));
+        getConnectionsManager().sendRequest(tL_messages_updateDialogFiltersOrder, new xe(cj4Var, (byte) 28));
     }
 
-    public final void f0(boolean z) {
+    public final void g0(boolean z) {
         CharSequence M0;
         this.showTagsRow = -1;
         eu euVar = this.a;
@@ -209,7 +209,7 @@ public class FiltersSetupActivity extends org.telegram.ui.ActionBar.e implements
         arrayList3.add(new ja(1, false));
         if (!arrayList4.isEmpty() && T0.size() < 10) {
             int size = arrayList3.size();
-            String M02 = ve6.M0(2131750673, null);
+            String M02 = ue6.M0(2131750673, null);
             ?? jaVar = new ja(0, false);
             jaVar.c = M02;
             arrayList3.add(jaVar);
@@ -228,7 +228,7 @@ public class FiltersSetupActivity extends org.telegram.ui.ActionBar.e implements
         }
         if (!T0.isEmpty()) {
             this.s = arrayList3.size();
-            String M03 = ve6.M0(2131750648, null);
+            String M03 = ue6.M0(2131750648, null);
             ?? jaVar4 = new ja(0, false);
             jaVar4.c = M03;
             arrayList3.add(jaVar4);
@@ -258,7 +258,7 @@ public class FiltersSetupActivity extends org.telegram.ui.ActionBar.e implements
             this.s = -1;
         }
         if (T0.size() < getMessagesController().l4.j1.f()) {
-            String M04 = ve6.M0(2131751673, null);
+            String M04 = ue6.M0(2131751673, null);
             ?? jaVar6 = new ja(4, false);
             jaVar6.c = M04;
             arrayList3.add(jaVar6);
@@ -268,38 +268,38 @@ public class FiltersSetupActivity extends org.telegram.ui.ActionBar.e implements
         arrayList3.add(jaVar7);
         this.x = arrayList3.size();
         this.showTagsRow = arrayList3.size();
-        String M05 = ve6.M0(2131750577, null);
+        String M05 = ue6.M0(2131750577, null);
         ?? jaVar8 = new ja(6, false);
         jaVar8.c = M05;
         arrayList3.add(jaVar8);
         if (!getUserConfig().p()) {
-            M0 = gl.O2(ve6.M0(2131750575, null), ctb.L6, 2, new dj4(this, (byte) 0), null);
+            M0 = gl.O2(ue6.M0(2131750575, null), etb.L6, 2, new cj4(this, (byte) 0), null);
         } else {
-            M0 = ve6.M0(2131750576, null);
+            M0 = ue6.M0(2131750576, null);
         }
         ?? jaVar9 = new ja(3, false);
         jaVar9.c = M0;
         arrayList3.add(jaVar9);
-        jj4 jj4Var = this.b;
-        if (jj4Var != null) {
+        ij4 ij4Var = this.b;
+        if (ij4Var != null) {
             if (z) {
-                jj4Var.E(arrayList2, arrayList3);
+                ij4Var.E(arrayList2, arrayList3);
             } else {
-                jj4Var.f();
+                ij4Var.f();
             }
         }
     }
 
     @Override
-    public final tb9 getListViewForSimpleGlass() {
+    public final ub9 getListViewForSimpleGlass() {
         return this.a;
     }
 
     @Override
     public final ArrayList getThemeDescriptions() {
         ArrayList arrayList = new ArrayList();
-        arrayList.add(new cub(this.a, 16, new Class[]{mi5.class, lj4.class, kj4.class}, (Paint) null, (Drawable[]) null, (bub) null, ctb.d6));
-        arrayList.add(new cub(this.a, 196608, new Class[]{fj4.class}, new String[]{"optionsImageView"}, (Drawable[]) null, (bub) null, ctb.Mi));
+        arrayList.add(new eub(this.a, 16, new Class[]{li5.class, kj4.class, jj4.class}, (Paint) null, (Drawable[]) null, (dub) null, etb.d6));
+        arrayList.add(new eub(this.a, 196608, new Class[]{ej4.class}, new String[]{"optionsImageView"}, (Drawable[]) null, (dub) null, etb.Mi));
         return arrayList;
     }
 
@@ -310,10 +310,10 @@ public class FiltersSetupActivity extends org.telegram.ui.ActionBar.e implements
 
     @Override
     public final boolean onFragmentCreate() {
-        f0(false);
+        g0(false);
         getMessagesController().k3(true, null);
-        getNotificationCenter().b(this, nr7.N2);
-        getNotificationCenter().b(this, nr7.R2);
+        getNotificationCenter().b(this, or7.N2);
+        getNotificationCenter().b(this, or7.R2);
         if (getMessagesController().M0.isEmpty()) {
             getMessagesController().l3();
         }
@@ -322,9 +322,9 @@ public class FiltersSetupActivity extends org.telegram.ui.ActionBar.e implements
 
     @Override
     public final void onFragmentDestroy() {
-        getNotificationCenter().n(this, nr7.N2);
-        getNotificationCenter().n(this, nr7.R2);
-        e0(null);
+        getNotificationCenter().n(this, or7.N2);
+        getNotificationCenter().n(this, or7.R2);
+        f0(null);
         super.onFragmentDestroy();
     }
 
@@ -339,9 +339,9 @@ public class FiltersSetupActivity extends org.telegram.ui.ActionBar.e implements
     @Override
     public final void onResume() {
         super.onResume();
-        jj4 jj4Var = this.b;
-        if (jj4Var != null) {
-            jj4Var.f();
+        ij4 ij4Var = this.b;
+        if (ij4Var != null) {
+            ij4Var.f();
         }
     }
 

@@ -9,7 +9,7 @@ import android.view.MotionEvent;
 import android.view.View;
 import java.util.HashSet;
 import org.telegram.ui.Components.FragmentContextView;
-public class bl3 extends om implements vsb {
+public class bl3 extends om implements xsb {
     public FragmentContextView E;
     public boolean F;
     public boolean G;
@@ -73,11 +73,11 @@ public class bl3 extends om implements vsb {
                 View view4 = ((nm) i5.a).a;
                 float min = Math.min(1.0f, i5.c.a) * i5.c();
                 if (min > 0.0f && view3 != view4) {
-                    int alpha = ctb.j0.getAlpha();
-                    ctb.j0.setAlpha((int) (alpha * min));
+                    int alpha = etb.j0.getAlpha();
+                    etb.j0.setAlpha((int) (alpha * min));
                     float f = 1.0f - min;
-                    canvas2.drawLine(getPaddingLeft() + (gl.M(16.0f) * f), paddingTop2, getWidth() - ((gl.M(16.0f) * f) + getPaddingRight()), paddingTop2, ctb.j0);
-                    ctb.j0.setAlpha(alpha);
+                    canvas2.drawLine(getPaddingLeft() + (gl.M(16.0f) * f), paddingTop2, getWidth() - ((gl.M(16.0f) * f) + getPaddingRight()), paddingTop2, etb.j0);
+                    etb.j0.setAlpha(alpha);
                 }
                 i4++;
                 canvas2 = canvas;

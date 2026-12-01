@@ -1,38 +1,48 @@
 package defpackage;
 
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
-public final class qh5 implements tma {
-    @Override
-    public final boolean X() {
-        return false;
+import android.content.Context;
+import android.util.SparseArray;
+public final class qh5 extends foa {
+    public final th5 x2;
+
+    public qh5(th5 th5Var, Context context, xna xnaVar, th5 th5Var2, ph5 ph5Var, atb atbVar) {
+        super(context, 0L, xnaVar, 0, null, null, null, 8, 0, th5Var2, ph5Var, 0, atbVar, null);
+        this.x2 = th5Var;
     }
 
     @Override
-    public final tb9 e() {
-        return null;
+    public final int getInitialTab() {
+        return 8;
     }
 
     @Override
-    public final TLRPC.Chat f() {
-        return null;
+    public final String getStoriesHashtag() {
+        return this.x2.b;
     }
 
     @Override
-    public final boolean g(TLRPC.ChatParticipant chatParticipant, boolean z, boolean z2, View view) {
-        return false;
+    public final String getStoriesHashtagUsername() {
+        return this.x2.c;
     }
 
     @Override
-    public final boolean t() {
+    public final boolean q0() {
         return true;
     }
 
     @Override
-    public final void I() {
+    public final void J0(SparseArray sparseArray) {
     }
 
     @Override
-    public final void V() {
+    public final void R0(boolean z) {
+    }
+
+    @Override
+    public final void T0(float f) {
+    }
+
+    @Override
+    public final void l1(boolean z) {
     }
 }

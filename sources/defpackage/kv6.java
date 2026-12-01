@@ -1,5 +1,6 @@
 package defpackage;
-public final class kv6 {
-    public String a;
-    public String b;
+
+import java.util.ArrayList;
+public interface kv6 {
+    void b(String str, ArrayList arrayList);
 }

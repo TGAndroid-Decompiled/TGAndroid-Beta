@@ -1,13 +1,8 @@
 package defpackage;
-
-import android.media.MediaRouter;
-public final class wj8 {
-    public final MediaRouter.RouteInfo a;
-    public final String b;
-    public iy6 c;
-
-    public wj8(MediaRouter.RouteInfo routeInfo, String str) {
-        this.a = routeInfo;
-        this.b = str;
+public final class wj8 extends ak8 {
+    @Override
+    public void u(yj8 yj8Var, gy6 gy6Var) {
+        super.u(yj8Var, gy6Var);
+        gy6Var.a.putInt("deviceType", yj8Var.a.getDeviceType());
     }
 }

@@ -1,4 +1,8 @@
 package defpackage;
-public interface mw7 {
-    fx2 a(fx2 fx2Var);
+
+import java.lang.annotation.Retention;
+import java.lang.annotation.RetentionPolicy;
+@Retention(RetentionPolicy.RUNTIME)
+public @interface mw7 {
+    a66 value();
 }

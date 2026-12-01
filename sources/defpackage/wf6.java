@@ -1,14 +1,6 @@
 package defpackage;
 
-import org.telegram.messenger.ImageReceiver;
 import org.telegram.tgnet.TLRPC;
-public final class wf6 {
-    public long a;
-    public TLRPC.Message b;
-    public TLRPC.User c;
-    public TLRPC.Chat d;
-    public m35 e;
-    public m35 f;
-    public boolean g;
-    public ImageReceiver h;
+public interface wf6 {
+    void b(TLRPC.MessageMedia messageMedia, int i, boolean z, int i2, long j);
 }

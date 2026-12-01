@@ -1,110 +1,30 @@
 package defpackage;
-
-import java.util.AbstractList;
-import java.util.Collection;
-import java.util.List;
-import java.util.RandomAccess;
-public abstract class woe extends AbstractList implements tze {
-    public boolean a = true;
-
-    @Override
-    public boolean add(Object obj) {
-        h();
-        return super.add(obj);
-    }
-
-    @Override
-    public boolean addAll(Collection collection) {
-        h();
-        return super.addAll(collection);
-    }
+public final class woe implements hv7 {
+    public static final woe a = new Object();
+    public static final pc4 b = new pc4("durationMs", m00.n(psb.q(rsd.class, new lqd(1))));
+    public static final pc4 c = new pc4("errorCode", m00.n(psb.q(rsd.class, new lqd(2))));
+    public static final pc4 d = new pc4("isColdCall", m00.n(psb.q(rsd.class, new lqd(3))));
+    public static final pc4 e = new pc4("autoManageModelOnBackground", m00.n(psb.q(rsd.class, new lqd(4))));
+    public static final pc4 f = new pc4("autoManageModelOnLowMemory", m00.n(psb.q(rsd.class, new lqd(5))));
+    public static final pc4 g = new pc4("isNnApiEnabled", m00.n(psb.q(rsd.class, new lqd(6))));
+    public static final pc4 h = new pc4("eventsCount", m00.n(psb.q(rsd.class, new lqd(7))));
+    public static final pc4 i = new pc4("otherErrors", m00.n(psb.q(rsd.class, new lqd(8))));
+    public static final pc4 j = new pc4("remoteConfigValueForAcceleration", m00.n(psb.q(rsd.class, new lqd(9))));
+    public static final pc4 k = new pc4("isAccelerated", m00.n(psb.q(rsd.class, new lqd(10))));
 
     @Override
-    public void clear() {
-        h();
-        super.clear();
-    }
-
-    @Override
-    public boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof List)) {
-            return false;
-        }
-        if (!(obj instanceof RandomAccess)) {
-            return super.equals(obj);
-        }
-        List list = (List) obj;
-        int size = size();
-        if (size != list.size()) {
-            return false;
-        }
-        for (int i = 0; i < size; i++) {
-            if (!get(i).equals(list.get(i))) {
-                return false;
-            }
-        }
-        return true;
-    }
-
-    public final void h() {
-        if (this.a) {
-            return;
-        }
-        s5d.b();
-    }
-
-    @Override
-    public int hashCode() {
-        int size = size();
-        int i = 1;
-        for (int i2 = 0; i2 < size; i2++) {
-            i = (i * 31) + get(i2).hashCode();
-        }
-        return i;
-    }
-
-    @Override
-    public abstract Object remove(int i);
-
-    @Override
-    public final boolean remove(Object obj) {
-        h();
-        int indexOf = indexOf(obj);
-        if (indexOf == -1) {
-            return false;
-        }
-        remove(indexOf);
-        return true;
-    }
-
-    @Override
-    public final boolean removeAll(Collection collection) {
-        h();
-        return super.removeAll(collection);
-    }
-
-    @Override
-    public final boolean retainAll(Collection collection) {
-        h();
-        return super.retainAll(collection);
-    }
-
-    @Override
-    public final boolean zza() {
-        return this.a;
-    }
-
-    @Override
-    public final void zzb() {
-        this.a = false;
-    }
-
-    @Override
-    public boolean addAll(int i, Collection collection) {
-        h();
-        return super.addAll(i, collection);
+    public final void a(Object obj, Object obj2) {
+        jef jefVar = (jef) obj;
+        iv7 iv7Var = (iv7) obj2;
+        iv7Var.a(b, jefVar.a);
+        iv7Var.a(c, jefVar.b);
+        iv7Var.a(d, jefVar.c);
+        iv7Var.a(e, null);
+        iv7Var.a(f, null);
+        iv7Var.a(g, null);
+        iv7Var.a(h, null);
+        iv7Var.a(i, null);
+        iv7Var.a(j, null);
+        iv7Var.a(k, null);
     }
 }

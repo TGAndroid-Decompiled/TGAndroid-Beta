@@ -1,12 +1,23 @@
 package defpackage;
+public final class zec extends ty2 {
+    public static final zec c = new ty2();
 
-import android.text.PrecomputedText;
-public final class zec extends dk7 {
     @Override
-    public final boolean c(CharSequence charSequence) {
-        if (!(charSequence instanceof PrecomputedText)) {
-            return false;
+    public final void c(qy2 qy2Var, Runnable runnable) {
+        wd3.d.c.b(runnable, true);
+    }
+
+    @Override
+    public final ty2 e(int i) {
+        iye.a(i);
+        if (i >= dpb.d) {
+            return this;
         }
-        return true;
+        return super.e(i);
+    }
+
+    @Override
+    public final String toString() {
+        return "Dispatchers.IO";
     }
 }

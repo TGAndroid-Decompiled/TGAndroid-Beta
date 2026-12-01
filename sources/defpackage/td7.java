@@ -1,5 +1,5 @@
 package defpackage;
-public final class td7 implements lhc {
+public final class td7 implements ohc {
     public final byte a;
     public final Object b;
     public final Object c;

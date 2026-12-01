@@ -1,10 +1,12 @@
 package defpackage;
 
-import java.util.ArrayList;
-public interface yld {
-    ArrayList a(jt5 jt5Var);
+import java.util.concurrent.Callable;
+public final class yld implements Callable {
+    public static final yld a = new Object();
 
-    void zzb();
-
-    void zzc();
+    @Override
+    public final Object call() {
+        d23 d23Var = ak7.e;
+        return null;
+    }
 }

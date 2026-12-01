@@ -1,6 +1,15 @@
 package defpackage;
-public interface tmc {
-    qmc c(Class cls, i33 i33Var);
+public final class tmc {
+    public static final dd d = new dd(20, (byte) 12);
+    public int a;
+    public e59 b;
+    public e59 c;
 
-    qmc j(mj2 mj2Var, i33 i33Var);
+    public static tmc a() {
+        tmc tmcVar = (tmc) d.W();
+        if (tmcVar == null) {
+            return new Object();
+        }
+        return tmcVar;
+    }
 }

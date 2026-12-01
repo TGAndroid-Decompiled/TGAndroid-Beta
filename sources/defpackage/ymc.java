@@ -1,8 +1,14 @@
 package defpackage;
 
-import java.util.ArrayList;
+import java.util.LinkedHashMap;
 public final class ymc {
-    public wmc b;
-    public final ArrayList a = new ArrayList();
-    public final xmc c = new Object();
+    public final LinkedHashMap a = new LinkedHashMap();
+
+    public final void a() {
+        LinkedHashMap linkedHashMap = this.a;
+        for (umc umcVar : linkedHashMap.values()) {
+            umcVar.a();
+        }
+        linkedHashMap.clear();
+    }
 }

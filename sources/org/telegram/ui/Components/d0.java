@@ -8,12 +8,12 @@ import android.view.View;
 import android.view.ViewGroup;
 import java.util.ArrayList;
 import org.telegram.ui.Components.ThemeEditorView;
-public final class d0 extends sb9 {
+public final class d0 extends tb9 {
     public final Context c;
     public int d;
     public ArrayList e = new ArrayList();
     public ArrayList f = new ArrayList();
-    public q79 h;
+    public z39 h;
     public String n;
     public final ThemeEditorView.EditorAlert r;
 
@@ -60,7 +60,7 @@ public final class d0 extends sb9 {
     }
 
     @Override
-    public final boolean D(yc9 yc9Var) {
+    public final boolean D(zc9 zc9Var) {
         return true;
     }
 
@@ -81,39 +81,39 @@ public final class d0 extends sb9 {
     }
 
     @Override
-    public final void t(yc9 yc9Var, int i) {
+    public final void t(zc9 zc9Var, int i) {
         int c;
-        if (yc9Var.f == 0) {
+        if (zc9Var.f == 0) {
             boolean z = true;
             int i2 = i - 1;
-            cub cubVar = (cub) ((ArrayList) this.e.get(i2)).get(0);
-            if (cubVar.e == ctb.Ee) {
+            eub eubVar = (eub) ((ArrayList) this.e.get(i2)).get(0);
+            if (eubVar.e == etb.Ee) {
                 c = 0;
             } else {
-                c = cubVar.c();
+                c = eubVar.c();
             }
-            cqb cqbVar = (cqb) yc9Var.a;
-            cqbVar.a.setText((CharSequence) this.f.get(i2));
-            cqbVar.b = c;
+            eqb eqbVar = (eqb) zc9Var.a;
+            eqbVar.a.setText((CharSequence) this.f.get(i2));
+            eqbVar.b = c;
             if (c != 0) {
                 z = false;
             }
-            cqbVar.setWillNotDraw(z);
-            cqbVar.invalidate();
+            eqbVar.setWillNotDraw(z);
+            eqbVar.invalidate();
         }
     }
 
     @Override
-    public final yc9 x(ViewGroup viewGroup, int i) {
-        View cqbVar;
+    public final zc9 x(ViewGroup viewGroup, int i) {
+        View eqbVar;
         Context context = this.c;
         if (i != 0) {
-            cqbVar = new View(context);
-            cqbVar.setLayoutParams(new kc9(-1, gl.M(56.0f)));
+            eqbVar = new View(context);
+            eqbVar.setLayoutParams(new lc9(-1, gl.M(56.0f)));
         } else {
-            cqbVar = new cqb(context);
-            cqbVar.setLayoutParams(new kc9(-1, -2));
+            eqbVar = new eqb(context);
+            eqbVar.setLayoutParams(new lc9(-1, -2));
         }
-        return new yc9(cqbVar);
+        return new zc9(eqbVar);
     }
 }

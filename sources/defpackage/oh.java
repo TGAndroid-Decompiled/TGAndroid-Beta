@@ -4,6 +4,6 @@ import android.widget.TextView;
 public final class oh extends TextView {
     @Override
     public final void setText(CharSequence charSequence, TextView.BufferType bufferType) {
-        super.setText(zw3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
+        super.setText(yw3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
     }
 }

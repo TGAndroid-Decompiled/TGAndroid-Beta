@@ -21,25 +21,25 @@ public final class jz1 implements Runnable {
     public Object c;
     public Object d;
 
-    public jz1(nbf nbfVar, pob pobVar, String str) {
+    public jz1(obf obfVar, qob qobVar, String str) {
         this.a = (byte) 9;
-        this.b = nbfVar;
-        this.c = pobVar;
+        this.b = obfVar;
+        this.c = qobVar;
         this.d = str;
     }
 
     private final void a() {
-        oe9 oe9Var;
-        dpd dpdVar = (dpd) this.b;
-        HashMap hashMap = dpdVar.c.D;
+        pe9 pe9Var;
+        epd epdVar = (epd) this.b;
+        HashMap hashMap = epdVar.c.D;
         String str = (String) this.c;
         synchronized (hashMap) {
-            oe9Var = (oe9) dpdVar.c.D.get(str);
+            pe9Var = (pe9) epdVar.c.D.get(str);
         }
-        if (oe9Var != null) {
-            oe9Var.o((String) this.d);
+        if (pe9Var != null) {
+            pe9Var.o((String) this.d);
         } else {
-            kpd.H.b("Discarded message for unknown namespace '%s'", str);
+            lpd.H.b("Discarded message for unknown namespace '%s'", str);
         }
     }
 
@@ -71,14 +71,14 @@ public final class jz1 implements Runnable {
                 bundle.putInt("google.product_id", num.intValue());
             }
             bundle.putBoolean("supports_message_handled", true);
-            pqf t = pqf.t((Context) this.b);
+            qqf t = qqf.t((Context) this.b);
             synchronized (t) {
                 i = t.a;
                 t.a = i + 1;
             }
-            u = t.u(new llf(i, 2, bundle, (byte) 0));
+            u = t.u(new mlf(i, 2, bundle, (byte) 0));
         }
-        u.addOnCompleteListener(up3.e, new nsd((CountDownLatch) this.d, (byte) 2));
+        u.addOnCompleteListener(tp3.e, new osd((CountDownLatch) this.d, (byte) 2));
     }
 
     private final void c() {
@@ -88,7 +88,7 @@ public final class jz1 implements Runnable {
     @Override
     public final void run() {
         n80 n80Var;
-        oe9 oe9Var;
+        pe9 pe9Var;
         Bundle bundle = null;
         Object obj = null;
         switch (this.a) {
@@ -112,46 +112,46 @@ public final class jz1 implements Runnable {
                 }
             case 2:
                 try {
-                    obj = ((xp4) this.b).call();
+                    obj = ((wp4) this.b).call();
                 } catch (Exception unused2) {
                 }
-                ((Handler) this.d).post(new wu4((yp4) this.c, obj, (byte) 10));
+                ((Handler) this.d).post(new vu4((xp4) this.c, obj, (byte) 10));
                 return;
             case 3:
-                kpa kpaVar = (kpa) this.d;
-                kpaVar.d.c.remove((String) this.b);
+                lpa lpaVar = (lpa) this.d;
+                lpaVar.d.c.remove((String) this.b);
                 ni9 ni9Var = (ni9) this.c;
                 if (!(ni9Var.a instanceof u3)) {
                     try {
                         ni9Var.get();
                         return;
                     } catch (Exception e) {
-                        kpaVar.c.l(e);
+                        lpaVar.c.l(e);
                         return;
                     }
                 }
                 return;
             case 4:
-                f66 f66Var = (f66) this.b;
-                dj8 dj8Var = (dj8) this.d;
-                if (dj8Var.a > 0) {
-                    Bundle bundle2 = (Bundle) dj8Var.c;
+                e66 e66Var = (e66) this.b;
+                fj8 fj8Var = (fj8) this.d;
+                if (fj8Var.a > 0) {
+                    Bundle bundle2 = (Bundle) fj8Var.c;
                     if (bundle2 != null) {
                         bundle = bundle2.getBundle((String) this.c);
                     }
-                    f66Var.onCreate(bundle);
+                    e66Var.onCreate(bundle);
                 }
-                if (dj8Var.a >= 2) {
-                    f66Var.onStart();
+                if (fj8Var.a >= 2) {
+                    e66Var.onStart();
                 }
-                if (dj8Var.a >= 3) {
-                    f66Var.onResume();
+                if (fj8Var.a >= 3) {
+                    e66Var.onResume();
                 }
-                if (dj8Var.a >= 4) {
-                    f66Var.onStop();
+                if (fj8Var.a >= 4) {
+                    e66Var.onStop();
                 }
-                if (dj8Var.a >= 5) {
-                    f66Var.onDestroy();
+                if (fj8Var.a >= 5) {
+                    e66Var.onDestroy();
                     return;
                 }
                 return;
@@ -159,10 +159,10 @@ public final class jz1 implements Runnable {
                 a();
                 return;
             case 6:
-                vsd.I((vsd) this.b, (qu8) this.c, (ng0) this.d);
+                wsd.I((wsd) this.b, (ru8) this.c, (ng0) this.d);
                 return;
             case 7:
-                vsd.H((vsd) this.b, (pu2) this.c, (qu2) this.d);
+                wsd.H((wsd) this.b, (pu2) this.c, (qu2) this.d);
                 return;
             case 8:
                 b();
@@ -171,14 +171,14 @@ public final class jz1 implements Runnable {
                 c();
                 return;
             default:
-                synchronized (((frf) this.b).I) {
-                    oe9Var = (oe9) ((frf) this.b).I.get((String) this.c);
+                synchronized (((grf) this.b).I) {
+                    pe9Var = (pe9) ((grf) this.b).I.get((String) this.c);
                 }
-                if (oe9Var != null) {
-                    oe9Var.o((String) this.d);
+                if (pe9Var != null) {
+                    pe9Var.o((String) this.d);
                     return;
                 } else {
-                    frf.X.b("Discarded message for unknown namespace '%s'", (String) this.c);
+                    grf.X.b("Discarded message for unknown namespace '%s'", (String) this.c);
                     return;
                 }
         }

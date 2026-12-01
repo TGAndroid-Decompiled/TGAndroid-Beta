@@ -1,31 +1,45 @@
 package defpackage;
-public enum m0c extends v1c {
+public enum m0c extends x1c {
     public m0c() {
-        super("Rcdata", 2);
+        super("AttributeValue_doubleQuoted", 37);
     }
 
     @Override
-    public final void c(fzb fzbVar, wk1 wk1Var) {
-        char i = wk1Var.i();
-        if (i != 0) {
-            if (i != '&') {
-                if (i != '<') {
-                    if (i != 65535) {
-                        fzbVar.h(wk1Var.g('&', '<', 0));
-                        return;
-                    } else {
-                        fzbVar.g(new xyb());
+    public final void c(hzb hzbVar, wk1 wk1Var) {
+        String g = wk1Var.g(x1c.G0);
+        int length = g.length();
+        czb czbVar = hzbVar.i;
+        if (length > 0) {
+            czbVar.w(g);
+        } else {
+            czbVar.j = true;
+        }
+        char d = wk1Var.d();
+        if (d != 0) {
+            if (d != '\"') {
+                if (d != '&') {
+                    if (d != 65535) {
+                        hzbVar.i.v(d);
                         return;
                     }
+                    hzbVar.l(this);
+                    hzbVar.c = x1c.a;
+                    return;
                 }
-                fzbVar.a(v1c.s);
-                return;
+                int[] c = hzbVar.c('\"', true);
+                czb czbVar2 = hzbVar.i;
+                if (c != null) {
+                    czbVar2.x(c);
+                    return;
+                } else {
+                    czbVar2.v('&');
+                    return;
+                }
             }
-            fzbVar.a(v1c.d);
+            hzbVar.c = x1c.e0;
             return;
         }
-        fzbVar.m(this);
-        wk1Var.a();
-        fzbVar.f((char) 65533);
+        hzbVar.m(this);
+        hzbVar.i.v((char) 65533);
     }
 }

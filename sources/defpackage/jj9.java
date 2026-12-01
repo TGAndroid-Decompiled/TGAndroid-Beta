@@ -1,5 +1,5 @@
 package defpackage;
-public final class jj9 extends ly5 {
+public final class jj9 extends ky5 {
     public final jb1 e;
 
     public jj9(jb1 jb1Var) {
@@ -13,6 +13,6 @@ public final class jj9 extends ly5 {
 
     @Override
     public final void l(Throwable th) {
-        this.e.resumeWith(jec.a);
+        this.e.resumeWith(lec.a);
     }
 }

@@ -1,59 +1,33 @@
 package defpackage;
-
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.widget.FrameLayout;
-public final class on4 extends FrameLayout {
+public final class on4 implements Runnable {
     public final byte a;
-    public final xn4 b;
+    public final wn4 b;
 
-    public on4(xn4 xn4Var, Activity activity, byte b) {
-        super(activity);
+    public on4(wn4 wn4Var, byte b) {
         this.a = b;
-        this.b = xn4Var;
+        this.b = wn4Var;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        switch (this.a) {
+    public final void run() {
+        byte b = this.a;
+        wn4 wn4Var = this.b;
+        switch (b) {
             case 0:
-                super.dispatchDraw(canvas);
-                xn4 xn4Var = this.b;
-                w3a w3aVar = xn4Var.J;
-                if (w3aVar != null && w3aVar.a()) {
-                    xn4Var.J.setBounds(getLeft(), getTop(), getRight(), getBottom());
-                    xn4Var.J.draw(canvas);
+                wn4Var.t();
+                if (wn4Var.b.g()) {
+                    gl.e3(this, 500L);
                     return;
                 }
                 return;
             default:
-                super.dispatchDraw(canvas);
-                return;
-        }
-    }
-
-    @Override
-    public final boolean dispatchTouchEvent(android.view.MotionEvent r11) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.on4.dispatchTouchEvent(android.view.MotionEvent):boolean");
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        switch (this.a) {
-            case 0:
-                xn4 xn4Var = this.b;
-                vjc vjcVar = xn4Var.I;
-                if (vjcVar.j) {
-                    vjcVar.setBounds(getLeft(), getTop(), getRight(), getBottom());
-                    vjcVar.draw(canvas);
+                if (wn4Var.b.D()) {
+                    gl.e3(this, 1500L);
+                    return;
                 }
-                canvas.save();
-                canvas.translate(getLeft(), getTop());
-                xn4Var.b.w0(canvas, getRight() - getLeft(), getBottom() - getTop());
-                canvas.restore();
-                return;
-            default:
-                super.onDraw(canvas);
+                wn4Var.x = false;
+                wn4Var.q(false);
+                wn4Var.z = false;
                 return;
         }
     }

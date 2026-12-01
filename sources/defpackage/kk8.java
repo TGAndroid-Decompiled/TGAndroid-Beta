@@ -1,3 +1,6 @@
 package defpackage;
-public abstract class kk8 {
+public final class kk8 {
+    static {
+        k5f.a(new v40((byte) 6));
+    }
 }

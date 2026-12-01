@@ -1,50 +1,27 @@
 package defpackage;
 
 import android.content.Context;
-import android.view.ViewGroup;
-import org.telegram.ui.PremiumPreviewFragment;
-public final class hq8 extends sb9 {
-    public final Context c;
-    public final iq8 d;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import android.widget.TextView;
+public final class hq8 extends wq8 {
+    public final iq8 O;
 
     public hq8(iq8 iq8Var, Context context) {
-        this.d = iq8Var;
-        this.c = context;
+        super(context);
+        this.O = iq8Var;
     }
 
     @Override
-    public final boolean D(yc9 yc9Var) {
-        return !((kq8) this.d.n.d.get(yc9Var.b())).a.current;
-    }
-
-    @Override
-    public final int b() {
-        return this.d.n.d.size();
-    }
-
-    @Override
-    public final void t(yc9 yc9Var, int i) {
-        boolean z;
-        vq8 vq8Var = (vq8) yc9Var.a;
-        PremiumPreviewFragment premiumPreviewFragment = this.d.n;
-        kq8 kq8Var = (kq8) premiumPreviewFragment.d.get(i);
-        boolean z2 = true;
-        if (i != b() - 1) {
-            z = true;
-        } else {
-            z = false;
+    public final void dispatchDraw(Canvas canvas) {
+        jq8 jq8Var = this.O.d;
+        TextView textView = this.r;
+        if (textView.getVisibility() == 0) {
+            RectF rectF = gl.P;
+            rectF.set(textView.getLeft(), textView.getTop(), textView.getRight(), textView.getBottom());
+            jq8Var.n.o0.d(0, 0.0f, 0, getMeasuredWidth(), -this.n.h, jq8Var.n.P);
+            canvas.drawRoundRect(rectF, gl.M(6.0f), gl.M(6.0f), jq8Var.n.o0.f);
         }
-        vq8Var.a(kq8Var, z);
-        if (premiumPreviewFragment.e != i) {
-            z2 = false;
-        }
-        vq8Var.c(z2, false);
-    }
-
-    @Override
-    public final yc9 x(ViewGroup viewGroup, int i) {
-        gq8 gq8Var = new gq8(this, this.c);
-        gq8Var.setCirclePaintProvider(new vc8(this, gq8Var, (byte) 8));
-        return new yc9(gq8Var);
+        super.dispatchDraw(canvas);
     }
 }

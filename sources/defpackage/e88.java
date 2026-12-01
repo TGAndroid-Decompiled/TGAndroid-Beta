@@ -1,50 +1,35 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.view.MotionEvent;
-public final class e88 extends vvb {
-    public final byte I = 1;
+import androidx.recyclerview.widget.RecyclerView;
+public final class e88 extends pc9 {
+    public final boolean a;
+    public final k88 b;
 
-    public e88(Context context, xn5 xn5Var, int i) {
-        super(context, xn5Var, i);
-    }
-
-    public final void b(Canvas canvas) {
-        super.draw(canvas);
+    public e88(k88 k88Var, int i) {
+        this.b = k88Var;
+        this.a = i;
     }
 
     @Override
-    public final void draw(Canvas canvas) {
-        switch (this.I) {
-            case 0:
-                if (canvas.isHardwareAccelerated()) {
-                    super.draw(canvas);
-                    return;
-                } else {
-                    bnc.a(canvas, this, new vl7(this, (byte) 11));
-                    return;
-                }
-            default:
-                super.draw(canvas);
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        a2b a2bVar;
+        k88 k88Var = this.b;
+        k88Var.h();
+        if (k88Var.L != null) {
+            if (k88Var.K != null && k88Var.b()) {
+                k88Var.K.o(false);
                 return;
+            }
+            return;
         }
-    }
-
-    @Override
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        switch (this.I) {
-            case 1:
-                if (getParent() != null && getParent().getParent() != null) {
-                    getParent().getParent().requestDisallowInterceptTouchEvent(canScrollHorizontally(-1));
-                }
-                return super.onInterceptTouchEvent(motionEvent);
-            default:
-                return super.onInterceptTouchEvent(motionEvent);
+        r88 r88Var = k88Var.q0;
+        if (this.a) {
+            a2bVar = r88Var.c;
+        } else {
+            a2bVar = r88Var.b;
         }
-    }
-
-    public e88(Context context, xn5 xn5Var, int i, long j, ysb ysbVar) {
-        super(context, xn5Var, i, j, ysbVar);
+        if (a2bVar != null && k88Var.b()) {
+            a2bVar.a();
+        }
     }
 }

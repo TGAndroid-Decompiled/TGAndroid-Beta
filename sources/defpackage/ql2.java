@@ -71,7 +71,7 @@ public final class ql2 implements ActionMode.Callback {
             case 0:
                 return true;
             default:
-                if (((wk9) this.b).length() != 0) {
+                if (((xk9) this.b).length() != 0) {
                     return false;
                 }
                 for (int size = menu.size() - 1; size >= 0; size--) {

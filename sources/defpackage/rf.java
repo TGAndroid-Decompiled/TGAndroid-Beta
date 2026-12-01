@@ -17,10 +17,10 @@ public final class rf implements ed, ru2 {
     public final Object e;
     public final Object f;
 
-    public rf(jp jpVar, pd6 pd6Var, nw6 nw6Var, IOException iOException, boolean z) {
+    public rf(jp jpVar, od6 od6Var, mw6 mw6Var, IOException iOException, boolean z) {
         this.c = jpVar;
-        this.d = pd6Var;
-        this.e = nw6Var;
+        this.d = od6Var;
+        this.e = mw6Var;
         this.f = iOException;
         this.b = z;
     }
@@ -28,7 +28,7 @@ public final class rf implements ed, ru2 {
     @Override
     public final void accept(Object obj) {
         jp jpVar = (jp) this.c;
-        ((d37) obj).w(jpVar.b, (z27) jpVar.c, (pd6) this.d, (nw6) this.e, (IOException) this.f, this.b);
+        ((c37) obj).w(jpVar.b, (y27) jpVar.c, (od6) this.d, (mw6) this.e, (IOException) this.f, this.b);
     }
 
     @Override
@@ -42,21 +42,21 @@ public final class rf implements ed, ru2 {
         Object obj4 = this.c;
         switch (b) {
             case 0:
-                ou7 ou7Var = (ou7) obj4;
-                ou7 ou7Var2 = (ou7) obj3;
-                ou7 ou7Var3 = (ou7) obj2;
+                pu7 pu7Var = (pu7) obj4;
+                pu7 pu7Var2 = (pu7) obj3;
+                pu7 pu7Var3 = (pu7) obj2;
                 af afVar = (af) obj;
                 if (z) {
-                    ij.d(ou7Var, ou7Var2, ou7Var3);
+                    ij.d(pu7Var, pu7Var2, pu7Var3);
                 }
-                int value = ou7Var3.getValue();
-                int value2 = ou7Var2.getValue();
-                int value3 = ou7Var.getValue();
-                j58 j58Var = (j58) afVar.c;
+                int value = pu7Var3.getValue();
+                int value2 = pu7Var2.getValue();
+                int value3 = pu7Var.getValue();
+                l58 l58Var = (l58) afVar.c;
                 int i3 = afVar.b;
                 EditTextBoldCursor editTextBoldCursor = (EditTextBoldCursor) afVar.d;
                 if (i3 == 8) {
-                    int[] iArr = j58Var.y;
+                    int[] iArr = l58Var.y;
                     iArr[0] = value;
                     iArr[1] = value2 + 1;
                     iArr[2] = value3;
@@ -75,7 +75,7 @@ public final class rf implements ed, ru2 {
                     }
                     Activity parentActivity = ov1Var.getParentActivity();
                     i2 = ((e) ov1Var).currentAccount;
-                    ThemeActivity.G0(i2, ov1Var.getResourceProvider(), new y0(yu1Var, y0Var, (byte) 27), parentActivity);
+                    ThemeActivity.H0(i2, ov1Var.getResourceProvider(), new y0(yu1Var, y0Var, (byte) 27), parentActivity);
                     return;
                 }
                 y0Var.a(Boolean.FALSE);
@@ -83,7 +83,7 @@ public final class rf implements ed, ru2 {
             default:
                 ov1 ov1Var2 = (ov1) obj;
                 TwoStepVerificationActivity twoStepVerificationActivity = new TwoStepVerificationActivity();
-                bx1 bx1Var = new bx1(ov1Var2, (a87) obj3, (nca) obj4, (TL_keyboard.KeyboardButtonProto) obj2, twoStepVerificationActivity, this.b);
+                bx1 bx1Var = new bx1(ov1Var2, (z77) obj3, (oca) obj4, (TL_keyboard.KeyboardButtonProto) obj2, twoStepVerificationActivity, this.b);
                 twoStepVerificationActivity.a0 = (byte) 0;
                 twoStepVerificationActivity.c0 = bx1Var;
                 ov1Var2.presentFragment(twoStepVerificationActivity);
@@ -99,19 +99,19 @@ public final class rf implements ed, ru2 {
         this.f = contentsettings;
     }
 
-    public rf(nca ncaVar, boolean z, a87 a87Var, TL_keyboard.KeyboardButtonProto keyboardButtonProto, ov1 ov1Var) {
-        this.c = ncaVar;
+    public rf(oca ocaVar, boolean z, z77 z77Var, TL_keyboard.KeyboardButtonProto keyboardButtonProto, ov1 ov1Var) {
+        this.c = ocaVar;
         this.b = z;
-        this.d = a87Var;
+        this.d = z77Var;
         this.e = keyboardButtonProto;
         this.f = ov1Var;
     }
 
-    public rf(boolean z, ou7 ou7Var, ou7 ou7Var2, ou7 ou7Var3, af afVar) {
+    public rf(boolean z, pu7 pu7Var, pu7 pu7Var2, pu7 pu7Var3, af afVar) {
         this.b = z;
-        this.c = ou7Var;
-        this.d = ou7Var2;
-        this.e = ou7Var3;
+        this.c = pu7Var;
+        this.d = pu7Var2;
+        this.e = pu7Var3;
         this.f = afVar;
     }
 }

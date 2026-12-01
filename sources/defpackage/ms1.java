@@ -4,54 +4,54 @@ import android.content.Context;
 import android.text.TextUtils;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
-public final class ms1 extends j1a {
+public final class ms1 extends k1a {
     public final ov1 J;
 
-    public ms1(ov1 ov1Var, Context context, ov1 ov1Var2, int i, long j, ysb ysbVar) {
-        super(context, ov1Var2, i, j, ysbVar);
+    public ms1(ov1 ov1Var, Context context, ov1 ov1Var2, int i, long j, atb atbVar) {
+        super(context, ov1Var2, i, j, atbVar);
         this.J = ov1Var;
     }
 
     @Override
     public final void b(boolean z) {
         ov1 ov1Var = this.J;
-        ov1Var.E5();
-        ov1Var.C5();
+        ov1Var.F5();
+        ov1Var.D5();
         us1 us1Var = ov1Var.Qb;
         if (us1Var != null) {
             us1Var.setTranslationY(ov1Var.V9 + getCurrentHeight());
         }
         if (z) {
             ov1Var.ca = true;
-            ov1Var.Pc();
+            ov1Var.Qc();
         }
     }
 
     @Override
-    public final boolean f(m99 m99Var) {
+    public final boolean f(o99 o99Var) {
         boolean z;
         int i;
         boolean z2;
         ov1 ov1Var = this.J;
-        ov1Var.F3 = m99Var;
-        if (m99Var != null) {
+        ov1Var.F3 = o99Var;
+        if (o99Var != null) {
             z = true;
         } else {
             z = false;
         }
         ov1Var.G3 = z;
-        if (m99Var == null) {
-            ov6 mediaDataController = ov1Var.getMediaDataController();
+        if (o99Var == null) {
+            nv6 mediaDataController = ov1Var.getMediaDataController();
             mediaDataController.Z0.clear();
             mediaDataController.a1.clear();
             mediaDataController.b1.clear();
-            ov1Var.Ib(false);
-            ov1Var.ld(0, 0, -1);
+            ov1Var.Jb(false);
+            ov1Var.md(0, 0, -1);
         }
-        ov1Var.od();
-        ov1Var.bd();
+        ov1Var.pd();
+        ov1Var.cd();
         ov1Var.I3 = ov1Var.k0.getSearchField().getText().toString();
-        ov6 mediaDataController2 = ov1Var.getMediaDataController();
+        nv6 mediaDataController2 = ov1Var.getMediaDataController();
         String str = ov1Var.I3;
         long j = ov1Var.l6;
         long j2 = ov1Var.d7;

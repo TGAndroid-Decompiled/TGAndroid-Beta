@@ -1,8 +1,8 @@
 package defpackage;
 public final class cn9 {
-    public final hn9 a;
+    public final in9 a;
 
-    public cn9(hn9 hn9Var) {
-        this.a = hn9Var;
+    public cn9(in9 in9Var) {
+        this.a = in9Var;
     }
 }

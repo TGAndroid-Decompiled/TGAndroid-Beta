@@ -168,7 +168,7 @@ public class DefaultTeXFontParser {
                             charFontArr[num.intValue()] = new CharFont((char) intAndCheck, Font_ID.indexOf(attrValueAndCheckIfNotNull2), Font_ID.indexOf(str));
                         }
                     } else {
-                        jb3.c("DefaultTeXFont.xml", "MapRange", "code", sw6.o("contains an unknown \"range name\" '", attrValueAndCheckIfNotNull3, "'!"));
+                        jb3.c("DefaultTeXFont.xml", "MapRange", "code", rw6.o("contains an unknown \"range name\" '", attrValueAndCheckIfNotNull3, "'!"));
                         return null;
                     }
                 }
@@ -234,11 +234,11 @@ public class DefaultTeXFontParser {
                             throw new XMLResourceParseException(m00.j("DefaultTeXFont.xml: the default text style mapping '", attrValueAndCheckIfNotNull2, "' for the range '", attrValueAndCheckIfNotNull, "' contains no mapping for that range!"));
                         }
                     } else {
-                        jb3.c("DefaultTeXFont.xml", "MapStyle", "textStyle", sw6.o("contains an unknown text style '", attrValueAndCheckIfNotNull2, "'!"));
+                        jb3.c("DefaultTeXFont.xml", "MapStyle", "textStyle", rw6.o("contains an unknown text style '", attrValueAndCheckIfNotNull2, "'!"));
                         return null;
                     }
                 } else {
-                    jb3.c("DefaultTeXFont.xml", "MapStyle", "code", sw6.o("contains an unknown \"range name\" '", attrValueAndCheckIfNotNull, "'!"));
+                    jb3.c("DefaultTeXFont.xml", "MapStyle", "code", rw6.o("contains an unknown \"range name\" '", attrValueAndCheckIfNotNull, "'!"));
                     return null;
                 }
             }
@@ -324,9 +324,9 @@ public class DefaultTeXFontParser {
                 this.parsedTextStyles = parseStyleMappings();
                 return (FontInfo[]) arrayList.toArray(fontInfoArr);
             }
-            throw new FontAlreadyLoadedException(sw6.o("Font ", attrValueAndCheckIfNotNull2, " is already loaded !"));
+            throw new FontAlreadyLoadedException(rw6.o("Font ", attrValueAndCheckIfNotNull2, " is already loaded !"));
         } catch (Exception e) {
-            StringBuilder p = yo8.p("Cannot find the file ", str, "!");
+            StringBuilder p = zo8.p("Cannot find the file ", str, "!");
             p.append(e.toString());
             throw new XMLResourceParseException(p.toString());
         }
@@ -395,7 +395,7 @@ public class DefaultTeXFontParser {
                         }
                     }
                 } catch (Exception unused2) {
-                    throw new XMLResourceParseException(sw6.o("Cannot find the file ", attrValueAndCheckIfNotNull, "!"));
+                    throw new XMLResourceParseException(rw6.o("Cannot find the file ", attrValueAndCheckIfNotNull, "!"));
                 }
             }
             return hashMap;

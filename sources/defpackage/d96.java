@@ -1,17 +1,24 @@
 package defpackage;
 public final class d96 implements Runnable {
     public final byte a;
-    public final Object b;
-    public final Object c;
+    public final i96 b;
 
-    public d96(Object obj, Object obj2, byte b) {
+    public d96(i96 i96Var, byte b) {
         this.a = b;
-        this.b = obj;
-        this.c = obj2;
+        this.b = i96Var;
     }
 
     @Override
     public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.d96.run():void");
+        byte b = this.a;
+        i96 i96Var = this.b;
+        switch (b) {
+            case 0:
+                i96Var.b();
+                return;
+            default:
+                i96Var.c();
+                return;
+        }
     }
 }

@@ -4,7 +4,7 @@ import android.content.Intent;
 import android.view.KeyEvent;
 import org.telegram.messenger.MediaController;
 import org.telegram.messenger.MusicPlayerService;
-public final class zm7 extends h07 {
+public final class zm7 extends g07 {
     public final byte g;
     public final Object h;
 
@@ -20,19 +20,19 @@ public final class zm7 extends h07 {
         Object obj = this.h;
         switch (b) {
             case 0:
-                a87 a87Var = MediaController.z().v0;
-                if (a87Var != null) {
-                    MediaController.z().k0(a87Var, ((float) (j / 1000)) / ((float) a87Var.L0()));
+                z77 z77Var = MediaController.z().v0;
+                if (z77Var != null) {
+                    MediaController.z().k0(z77Var, ((float) (j / 1000)) / ((float) z77Var.L0()));
                     boolean z = MusicPlayerService.s;
                     ((MusicPlayerService) obj).f(j);
                     return;
                 }
                 return;
             default:
-                rqf.v.b("onSeekTo %d", Long.valueOf(j));
-                oe9 oe9Var = ((rqf) obj).n;
-                if (oe9Var != null) {
-                    oe9Var.q(new wz6(j));
+                sqf.v.b("onSeekTo %d", Long.valueOf(j));
+                pe9 pe9Var = ((sqf) obj).n;
+                if (pe9Var != null) {
+                    pe9Var.q(new vz6(j));
                     return;
                 }
                 return;
@@ -52,11 +52,11 @@ public final class zm7 extends h07 {
                         i2 = 1;
                     }
                 }
-                vja.D(i2);
+                wja.D(i2);
                 MusicPlayerService.g();
-                a87 a87Var = MediaController.z().v0;
-                if (a87Var != null) {
-                    musicPlayerService.a(a87Var, false);
+                z77 z77Var = MediaController.z().v0;
+                if (z77Var != null) {
+                    musicPlayerService.a(z77Var, false);
                     return;
                 }
                 return;
@@ -72,19 +72,19 @@ public final class zm7 extends h07 {
             case 0:
                 MusicPlayerService musicPlayerService = (MusicPlayerService) this.h;
                 if (i != 1 && i != 2) {
-                    if (vja.J0) {
+                    if (wja.J0) {
                         MediaController.z().n0(0);
                     }
-                } else if (!vja.J0) {
+                } else if (!wja.J0) {
                     MediaController.z().n0(2);
                 }
-                v07 v07Var = MusicPlayerService.w;
-                if (v07Var != null) {
-                    v07Var.w0(vja.J0 ? 1 : 0);
+                u07 u07Var = MusicPlayerService.w;
+                if (u07Var != null) {
+                    u07Var.w0(wja.J0 ? 1 : 0);
                 }
-                a87 a87Var = MediaController.z().v0;
-                if (a87Var != null) {
-                    musicPlayerService.a(a87Var, false);
+                z77 z77Var = MediaController.z().v0;
+                if (z77Var != null) {
+                    musicPlayerService.a(z77Var, false);
                     return;
                 }
                 return;
@@ -98,22 +98,22 @@ public final class zm7 extends h07 {
     public final void S() {
         switch (this.g) {
             case 0:
-                a87 a87Var = MediaController.z().v0;
-                if (a87Var != null && a87Var.I3()) {
+                z77 z77Var = MediaController.z().v0;
+                if (z77Var != null && z77Var.I3()) {
                     MediaController.z().X(false);
                     return;
                 }
                 return;
             default:
-                rqf.v.b("onSkipToNext", new Object[0]);
-                oe9 oe9Var = ((rqf) this.h).n;
-                if (oe9Var != null) {
-                    w1f.e("Must be called from the main thread.");
-                    if (!oe9Var.w()) {
-                        oe9.t();
+                sqf.v.b("onSkipToNext", new Object[0]);
+                pe9 pe9Var = ((sqf) this.h).n;
+                if (pe9Var != null) {
+                    x1f.e("Must be called from the main thread.");
+                    if (!pe9Var.w()) {
+                        pe9.t();
                         return;
                     } else {
-                        oe9.x(new igd(oe9Var, (byte) 2));
+                        pe9.x(new jgd(pe9Var, (byte) 2));
                         return;
                     }
                 }
@@ -125,22 +125,22 @@ public final class zm7 extends h07 {
     public final void V() {
         switch (this.g) {
             case 0:
-                a87 a87Var = MediaController.z().v0;
-                if (a87Var != null && a87Var.I3()) {
+                z77 z77Var = MediaController.z().v0;
+                if (z77Var != null && z77Var.I3()) {
                     MediaController.z().Y();
                     return;
                 }
                 return;
             default:
-                rqf.v.b("onSkipToPrevious", new Object[0]);
-                oe9 oe9Var = ((rqf) this.h).n;
-                if (oe9Var != null) {
-                    w1f.e("Must be called from the main thread.");
-                    if (!oe9Var.w()) {
-                        oe9.t();
+                sqf.v.b("onSkipToPrevious", new Object[0]);
+                pe9 pe9Var = ((sqf) this.h).n;
+                if (pe9Var != null) {
+                    x1f.e("Must be called from the main thread.");
+                    if (!pe9Var.w()) {
+                        pe9.t();
                         return;
                     } else {
-                        oe9.x(new igd(oe9Var, (byte) 1));
+                        pe9.x(new jgd(pe9Var, (byte) 1));
                         return;
                     }
                 }
@@ -156,47 +156,47 @@ public final class zm7 extends h07 {
             case 0:
                 MusicPlayerService musicPlayerService = (MusicPlayerService) obj;
                 if ("org.telegram.android.musicplayer.repeat".equals(str)) {
-                    vja.D((vja.O0 + 1) % 3);
+                    wja.D((wja.O0 + 1) % 3);
                     MusicPlayerService.g();
                     s20 s20Var = s20.O2;
                     if (s20Var != null) {
                         s20Var.S0();
                     }
                 } else if ("org.telegram.android.musicplayer.shuffle".equals(str)) {
-                    if (vja.J0) {
+                    if (wja.J0) {
                         MediaController.z().n0(0);
                     } else {
                         MediaController.z().n0(2);
                     }
-                    v07 v07Var = MusicPlayerService.w;
-                    if (v07Var != null) {
-                        v07Var.w0(vja.J0 ? 1 : 0);
+                    u07 u07Var = MusicPlayerService.w;
+                    if (u07Var != null) {
+                        u07Var.w0(wja.J0 ? 1 : 0);
                     }
                     s20 s20Var2 = s20.O2;
                     if (s20Var2 != null) {
                         s20Var2.S0();
                     }
                 }
-                a87 a87Var = MediaController.z().v0;
-                if (a87Var != null) {
+                z77 z77Var = MediaController.z().v0;
+                if (z77Var != null) {
                     boolean z = MusicPlayerService.s;
-                    musicPlayerService.a(a87Var, false);
+                    musicPlayerService.a(z77Var, false);
                     return;
                 }
                 return;
             default:
-                rqf rqfVar = (rqf) obj;
-                rqf.v.b("onCustomAction with action = %s", str);
+                sqf sqfVar = (sqf) obj;
+                sqf.v.b("onCustomAction with action = %s", str);
                 switch (str.hashCode()) {
                     case -1699820260:
                         if (str.equals("com.google.android.gms.cast.framework.action.REWIND")) {
-                            long j = -rqfVar.e.c;
-                            oe9 oe9Var = rqfVar.n;
-                            if (oe9Var != null) {
-                                long min = Math.min(oe9Var.g(), Math.max(0L, oe9Var.a() + j));
-                                oe9 oe9Var2 = rqfVar.n;
-                                if (oe9Var2 != null) {
-                                    oe9Var2.q(new wz6(min));
+                            long j = -sqfVar.e.c;
+                            pe9 pe9Var = sqfVar.n;
+                            if (pe9Var != null) {
+                                long min = Math.min(pe9Var.g(), Math.max(0L, pe9Var.a() + j));
+                                pe9 pe9Var2 = sqfVar.n;
+                                if (pe9Var2 != null) {
+                                    pe9Var2.q(new vz6(min));
                                     return;
                                 }
                                 return;
@@ -206,9 +206,9 @@ public final class zm7 extends h07 {
                         break;
                     case -668151673:
                         if (str.equals("com.google.android.gms.cast.framework.action.STOP_CASTING")) {
-                            yea yeaVar = rqfVar.d;
-                            if (yeaVar != null) {
-                                yeaVar.b(true);
+                            zea zeaVar = sqfVar.d;
+                            if (zeaVar != null) {
+                                zeaVar.b(true);
                                 return;
                             }
                             return;
@@ -216,9 +216,9 @@ public final class zm7 extends h07 {
                         break;
                     case -124479363:
                         if (str.equals("com.google.android.gms.cast.framework.action.DISCONNECT")) {
-                            yea yeaVar2 = rqfVar.d;
-                            if (yeaVar2 != null) {
-                                yeaVar2.b(false);
+                            zea zeaVar2 = sqfVar.d;
+                            if (zeaVar2 != null) {
+                                zeaVar2.b(false);
                                 return;
                             }
                             return;
@@ -226,13 +226,13 @@ public final class zm7 extends h07 {
                         break;
                     case 1362116196:
                         if (str.equals("com.google.android.gms.cast.framework.action.FORWARD")) {
-                            long j2 = rqfVar.e.c;
-                            oe9 oe9Var3 = rqfVar.n;
-                            if (oe9Var3 != null) {
-                                long min2 = Math.min(oe9Var3.g(), Math.max(0L, oe9Var3.a() + j2));
-                                oe9 oe9Var4 = rqfVar.n;
-                                if (oe9Var4 != null) {
-                                    oe9Var4.q(new wz6(min2));
+                            long j2 = sqfVar.e.c;
+                            pe9 pe9Var3 = sqfVar.n;
+                            if (pe9Var3 != null) {
+                                long min2 = Math.min(pe9Var3.g(), Math.max(0L, pe9Var3.a() + j2));
+                                pe9 pe9Var4 = sqfVar.n;
+                                if (pe9Var4 != null) {
+                                    pe9Var4.q(new vz6(min2));
                                     return;
                                 }
                                 return;
@@ -242,22 +242,22 @@ public final class zm7 extends h07 {
                         break;
                 }
                 Intent intent = new Intent(str);
-                intent.setComponent(rqfVar.g);
-                rqfVar.a.sendBroadcast(intent);
+                intent.setComponent(sqfVar.g);
+                sqfVar.a.sendBroadcast(intent);
                 return;
         }
     }
 
     @Override
     public final boolean i(Intent intent) {
-        oe9 oe9Var;
+        pe9 pe9Var;
         switch (this.g) {
             case 1:
-                rqf.v.b("onMediaButtonEvent", new Object[0]);
+                sqf.v.b("onMediaButtonEvent", new Object[0]);
                 KeyEvent keyEvent = (KeyEvent) intent.getParcelableExtra("android.intent.extra.KEY_EVENT");
                 if (keyEvent != null) {
-                    if ((keyEvent.getKeyCode() == 127 || keyEvent.getKeyCode() == 126) && (oe9Var = ((rqf) this.h).n) != null) {
-                        oe9Var.r();
+                    if ((keyEvent.getKeyCode() == 127 || keyEvent.getKeyCode() == 126) && (pe9Var = ((sqf) this.h).n) != null) {
+                        pe9Var.r();
                         return true;
                     }
                     return true;
@@ -275,10 +275,10 @@ public final class zm7 extends h07 {
                 MediaController.z().U(MediaController.z().v0, true);
                 return;
             default:
-                rqf.v.b("onPause", new Object[0]);
-                oe9 oe9Var = ((rqf) this.h).n;
-                if (oe9Var != null) {
-                    oe9Var.r();
+                sqf.v.b("onPause", new Object[0]);
+                pe9 pe9Var = ((sqf) this.h).n;
+                if (pe9Var != null) {
+                    pe9Var.r();
                     return;
                 }
                 return;
@@ -292,10 +292,10 @@ public final class zm7 extends h07 {
                 MediaController.z().V(MediaController.z().v0);
                 return;
             default:
-                rqf.v.b("onPlay", new Object[0]);
-                oe9 oe9Var = ((rqf) this.h).n;
-                if (oe9Var != null) {
-                    oe9Var.r();
+                sqf.v.b("onPlay", new Object[0]);
+                pe9 pe9Var = ((sqf) this.h).n;
+                if (pe9Var != null) {
+                    pe9Var.r();
                     return;
                 }
                 return;

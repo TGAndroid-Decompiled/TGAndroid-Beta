@@ -11,12 +11,12 @@ public abstract class ty2 extends d2 implements oy2 {
     }
 
     public boolean d(qy2 qy2Var) {
-        return !(this instanceof tdc);
+        return !(this instanceof vdc);
     }
 
     public ty2 e(int i) {
-        hye.a(i);
-        return new q76(this, i);
+        iye.a(i);
+        return new p76(this, i);
     }
 
     @Override
@@ -52,7 +52,7 @@ public abstract class ty2 extends d2 implements oy2 {
         } else if (tk2.b != py2Var) {
             return this;
         }
-        return d44.a;
+        return c44.a;
     }
 
     public String toString() {

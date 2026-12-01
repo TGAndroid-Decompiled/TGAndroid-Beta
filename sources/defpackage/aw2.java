@@ -22,10 +22,10 @@ public final class aw2 implements Comparator {
         switch (b) {
             case 0:
                 pw2 pw2Var = (pw2) obj3;
-                return collator.compare(ogc.k(pw2Var.getMessagesController().X1(Long.valueOf(((TLRPC.TL_contact) obj).user_id)), true), ogc.k(pw2Var.getMessagesController().X1(Long.valueOf(((TLRPC.TL_contact) obj2).user_id)), true));
+                return collator.compare(rgc.k(pw2Var.getMessagesController().X1(Long.valueOf(((TLRPC.TL_contact) obj).user_id)), true), rgc.k(pw2Var.getMessagesController().X1(Long.valueOf(((TLRPC.TL_contact) obj2).user_id)), true));
             default:
-                gl6 gl6Var = (gl6) obj3;
-                return collator.compare(ogc.k((TLRPC.User) gl6Var.f(((TLRPC.TL_contact) obj).user_id), true), ogc.k((TLRPC.User) gl6Var.f(((TLRPC.TL_contact) obj2).user_id), true));
+                fl6 fl6Var = (fl6) obj3;
+                return collator.compare(rgc.k((TLRPC.User) fl6Var.f(((TLRPC.TL_contact) obj).user_id), true), rgc.k((TLRPC.User) fl6Var.f(((TLRPC.TL_contact) obj2).user_id), true));
         }
     }
 }

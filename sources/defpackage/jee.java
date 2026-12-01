@@ -1,12 +1,23 @@
 package defpackage;
-public final class jee {
-    public final Object a;
-    public final Object b;
-    public final Object c;
+public enum jee {
+    VOID(Void.class),
+    INT(Integer.class),
+    LONG(Long.class),
+    FLOAT(Float.class),
+    DOUBLE(Double.class),
+    BOOLEAN(Boolean.class),
+    STRING(String.class),
+    BYTE_STRING(j5e.class),
+    ENUM(Integer.class),
+    MESSAGE(Object.class);
+    
+    public final Class a;
 
-    public jee(Object obj, Object obj2, Object obj3) {
-        this.a = obj;
-        this.b = obj2;
-        this.c = obj3;
+    static {
+        j5e j5eVar = j5e.c;
+    }
+
+    jee(Class cls) {
+        this.a = cls;
     }
 }

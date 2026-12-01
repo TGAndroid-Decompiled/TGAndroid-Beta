@@ -1,18 +1,17 @@
 package defpackage;
-public enum mue {
-    BROADCAST_ACTION_UNSPECIFIED(0),
-    PURCHASES_UPDATED_ACTION(1),
-    LOCAL_PURCHASES_UPDATED_ACTION(2),
-    ALTERNATIVE_BILLING_ACTION(3);
-    
-    public final byte a;
+public final class mue implements hv7 {
+    public static final mue a = new Object();
 
-    mue(int i) {
-        this.a = i;
+    static {
+        psb.z(psb.q(rsd.class, new lqd(1)));
     }
 
     @Override
-    public final String toString() {
-        return Integer.toString(this.a);
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            iv7 iv7Var = (iv7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

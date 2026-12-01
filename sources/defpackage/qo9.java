@@ -1,42 +1,25 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-import org.telegram.tgnet.tl.TL_iv;
-public final class qo9 extends edc {
-    public static final int b = 0;
+import android.graphics.drawable.Drawable;
+import org.telegram.messenger.ImageReceiver;
+public final class qo9 implements nq5 {
+    public final ro9 a;
 
-    static {
-        edc.h(new edc());
+    public qo9(ro9 ro9Var) {
+        this.a = ro9Var;
     }
 
     @Override
-    public final void b(View view, fdc fdcVar, boolean z, oec oecVar, tec tecVar) {
-        ro9 ro9Var = (ro9) view;
-        ro9Var.set((TL_iv.RichMessage) fdcVar.H);
-        ro9Var.setTranslationLoading(fdcVar.e);
+    public final void L(ImageReceiver imageReceiver) {
+        ro9 ro9Var = this.a;
+        ro9Var.n(ro9Var.T, true);
     }
 
     @Override
-    public final boolean c(fdc fdcVar, fdc fdcVar2) {
-        if (fdcVar.d == fdcVar2.d && fdcVar.H == fdcVar2.H && fdcVar.e == fdcVar2.e) {
-            return true;
-        }
-        return false;
+    public final void B0(int i, Drawable drawable) {
     }
 
     @Override
-    public final View d(Context context, tb9 tb9Var, int i, ysb ysbVar) {
-        ro9 ro9Var = new ro9(i, ysbVar, context);
-        ro9Var.setPadding(gl.M(20.0f), 0, gl.M(20.0f), gl.M(16.0f));
-        return ro9Var;
-    }
-
-    @Override
-    public final boolean e(fdc fdcVar, fdc fdcVar2) {
-        if (fdcVar.d == fdcVar2.d) {
-            return true;
-        }
-        return false;
+    public final void b0(ImageReceiver imageReceiver, boolean z, boolean z2, boolean z3) {
     }
 }

@@ -4,7 +4,7 @@ import java.util.ArrayList;
 public interface sk3 {
     boolean F();
 
-    boolean q(yk3 yk3Var, ArrayList arrayList, CharSequence charSequence, boolean z, boolean z2, int i, int i2, w4c w4cVar);
+    boolean q(yk3 yk3Var, ArrayList arrayList, CharSequence charSequence, boolean z, boolean z2, int i, int i2, y4c y4cVar);
 
     boolean s(yk3 yk3Var);
 }

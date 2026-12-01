@@ -4,28 +4,28 @@ import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_phone;
 import org.telegram.ui.Wallet.c;
-public final class tf2 implements lhc {
+public final class tf2 implements ohc {
     public final byte a;
     public final Object b;
     public final Object c;
 
-    public tf2(c cVar, String str, shc shcVar) {
+    public tf2(c cVar, String str, vhc vhcVar) {
         this.a = (byte) 16;
         this.b = str;
-        this.c = shcVar;
+        this.c = vhcVar;
     }
 
     private final void b(Object obj, Object obj2) {
         boolean z;
-        k98 k98Var = (k98) this.b;
+        l98 l98Var = (l98) this.b;
         TL_phone.getGroupCallStars getgroupcallstars = (TL_phone.getGroupCallStars) this.c;
         TL_phone.groupCallStars groupcallstars = (TL_phone.groupCallStars) obj;
         TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
-        fc6 fc6Var = k98Var.W;
-        int i = k98Var.O;
+        ec6 ec6Var = l98Var.W;
+        int i = l98Var.O;
         boolean z2 = false;
-        k98Var.V = false;
-        TLRPC.InputGroupCall inputGroupCall = k98Var.P;
+        l98Var.V = false;
+        TLRPC.InputGroupCall inputGroupCall = l98Var.P;
         if (inputGroupCall != null && inputGroupCall.id == getgroupcallstars.call.id) {
             if (groupcallstars != null) {
                 fg7.s1(i).j4(groupcallstars.users, false);
@@ -44,27 +44,27 @@ public final class tf2 implements lhc {
                 }
                 z = false;
                 long j = groupcallstars.total_stars;
-                if (j != k98Var.R || k98Var.T != z) {
+                if (j != l98Var.R || l98Var.T != z) {
                     z2 = true;
                 }
-                k98Var.R = j;
-                k98Var.U = groupcallstars.top_donors;
-                k98Var.T = z;
+                l98Var.R = j;
+                l98Var.U = groupcallstars.top_donors;
+                l98Var.T = z;
                 if (z2) {
-                    k98Var.i();
+                    l98Var.i();
                 }
-                k98Var.s();
+                l98Var.s();
             }
-            if (k98Var.isAttachedToWindow()) {
-                gl.r(fc6Var);
-                gl.e3(fc6Var, 5000L);
+            if (l98Var.isAttachedToWindow()) {
+                gl.r(ec6Var);
+                gl.e3(ec6Var, 5000L);
             }
         }
     }
 
     private final void c(Object obj, Object obj2) {
         fg7 fg7Var = (fg7) this.b;
-        lhc lhcVar = (lhc) this.c;
+        ohc ohcVar = (ohc) this.c;
         TLRPC.messages_Chats messages_chats = (TLRPC.messages_Chats) obj;
         TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
         if (messages_chats != null) {
@@ -81,10 +81,10 @@ public final class tf2 implements lhc {
                     arrayList.add(chat2);
                 }
             }
-            lhcVar.a(arrayList, null);
+            ohcVar.a(arrayList, null);
             return;
         }
-        lhcVar.a(null, tL_error);
+        ohcVar.a(null, tL_error);
     }
 
     @Override

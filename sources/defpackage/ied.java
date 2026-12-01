@@ -1,63 +1,24 @@
 package defpackage;
 
 import android.content.Context;
-import android.content.Intent;
+import android.os.Bundle;
 import android.os.IBinder;
 import android.os.IInterface;
 import android.os.Looper;
-import com.google.android.gms.auth.api.signin.GoogleSignInOptions;
-import com.google.android.gms.common.api.Scope;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.Set;
-public final class ied extends t25 {
-    public final GoogleSignInOptions F;
+public final class ied extends s25 {
+    public final hed F;
 
-    public ied(Context context, Looper looper, ef4 ef4Var, GoogleSignInOptions googleSignInOptions, a35 a35Var, b35 b35Var) {
-        super(91, ef4Var, a35Var, b35Var, context, looper);
-        t35 t35Var;
-        Set<Scope> set = (Set) ef4Var.c;
-        if (googleSignInOptions != null) {
-            ?? obj = new Object();
-            obj.a = new HashSet();
-            obj.h = new HashMap();
-            obj.a = new HashSet(googleSignInOptions.b);
-            obj.b = googleSignInOptions.e;
-            obj.c = googleSignInOptions.f;
-            obj.d = googleSignInOptions.d;
-            obj.e = googleSignInOptions.h;
-            obj.f = googleSignInOptions.c;
-            obj.g = googleSignInOptions.n;
-            obj.h = GoogleSignInOptions.c(googleSignInOptions.r);
-            obj.i = googleSignInOptions.s;
-            t35Var = obj;
-        } else {
-            ?? obj2 = new Object();
-            obj2.a = new HashSet();
-            obj2.h = new HashMap();
-            t35Var = obj2;
-        }
-        t35Var.i = bed.a();
-        if (!set.isEmpty()) {
-            for (Scope scope : set) {
-                HashSet hashSet = t35Var.a;
-                hashSet.add(scope);
-                hashSet.addAll(Arrays.asList(new Scope[0]));
-            }
-        }
-        HashSet hashSet2 = t35Var.a;
-        if (hashSet2.contains(GoogleSignInOptions.F)) {
-            Scope scope2 = GoogleSignInOptions.E;
-            if (hashSet2.contains(scope2)) {
-                hashSet2.remove(scope2);
-            }
-        }
-        if (t35Var.d && (t35Var.f == null || !hashSet2.isEmpty())) {
-            hashSet2.add(GoogleSignInOptions.y);
-        }
-        this.F = new GoogleSignInOptions(3, new ArrayList(hashSet2), t35Var.f, t35Var.d, t35Var.b, t35Var.c, t35Var.e, t35Var.g, t35Var.h, t35Var.i);
+    public ied(Context context, Looper looper, df4 df4Var, hed hedVar, z25 z25Var, a35 a35Var) {
+        super(68, df4Var, z25Var, a35Var, context, looper);
+        hedVar = hedVar == null ? hed.c : hedVar;
+        qob qobVar = new qob((byte) 9, false);
+        qobVar.b = Boolean.FALSE;
+        hed hedVar2 = hed.c;
+        hedVar.getClass();
+        qobVar.b = Boolean.valueOf(hedVar.a);
+        qobVar.c = hedVar.b;
+        qobVar.c = ced.a();
+        this.F = new hed(qobVar);
     }
 
     @Override
@@ -65,30 +26,36 @@ public final class ied extends t25 {
         if (iBinder == null) {
             return null;
         }
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.auth.api.signin.internal.ISignInService");
-        if (queryLocalInterface instanceof sed) {
-            return (sed) queryLocalInterface;
+        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.auth.api.credentials.internal.ICredentialsService");
+        if (queryLocalInterface instanceof ked) {
+            return (ked) queryLocalInterface;
         }
-        return new n9d(iBinder, "com.google.android.gms.auth.api.signin.internal.ISignInService", (byte) 2);
+        return new o9d(iBinder, "com.google.android.gms.auth.api.credentials.internal.ICredentialsService", (byte) 2);
+    }
+
+    @Override
+    public final Bundle h() {
+        hed hedVar = this.F;
+        hedVar.getClass();
+        Bundle bundle = new Bundle();
+        bundle.putString("consumer_package", null);
+        bundle.putBoolean("force_save_dialog", hedVar.a);
+        bundle.putString("log_session_id", hedVar.b);
+        return bundle;
     }
 
     @Override
     public final int i() {
-        return 12451000;
+        return 12800000;
     }
 
     @Override
     public final String l() {
-        return "com.google.android.gms.auth.api.signin.internal.ISignInService";
-    }
-
-    @Override
-    public final Intent m() {
-        return qed.a(this.h, this.F);
+        return "com.google.android.gms.auth.api.credentials.internal.ICredentialsService";
     }
 
     @Override
     public final String n() {
-        return "com.google.android.gms.auth.api.signin.service.START";
+        return "com.google.android.gms.auth.api.credentials.service.START";
     }
 }

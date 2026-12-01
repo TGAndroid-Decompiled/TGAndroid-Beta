@@ -17,8 +17,8 @@ import android.widget.FrameLayout;
 import android.widget.TextView;
 import java.util.HashSet;
 import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
-public final class gy extends FrameLayout implements vsb {
-    public final c59 a;
+public final class gy extends FrameLayout implements xsb {
+    public final e59 a;
     public final Paint b;
     public AnimatorSet c;
     public boolean d;
@@ -35,7 +35,7 @@ public final class gy extends FrameLayout implements vsb {
         this.w = jyVar;
         this.b = new Paint();
         this.e = -1;
-        this.a = new c59((byte) 3);
+        this.a = new e59((byte) 3);
         setWillNotDraw(false);
     }
 
@@ -52,7 +52,7 @@ public final class gy extends FrameLayout implements vsb {
         this.c.setDuration((int) (Math.min(1.0f, Math.max(0.0f, translationY) / a1) * 250.0f));
         this.c.setInterpolator(q53.f);
         this.c.addListener(new h0(this, (byte) 15));
-        nr7.e().k(nr7.j1, 512);
+        or7.e().k(or7.j1, 512);
         this.c.start();
     }
 
@@ -137,7 +137,7 @@ public final class gy extends FrameLayout implements vsb {
         try {
             return super.drawChild(canvas, view, j);
         } catch (Exception e) {
-            ae4.g(e, true);
+            zd4.g(e, true);
             return true;
         }
     }
@@ -224,7 +224,7 @@ public final class gy extends FrameLayout implements vsb {
             int i11 = i3 - i;
             int measuredWidth2 = ((((i11 - i10) - iyVar.d) - jyVar.d.getMeasuredWidth()) / 2) + i10;
             if (jyVar.g(rect) && rect.width() < i11) {
-                measuredWidth2 = aze.b(rect.centerX() - (jyVar.d.getMeasuredWidth() / 2), 0, Math.max(0, i11 - jyVar.d.getMeasuredWidth()));
+                measuredWidth2 = bze.b(rect.centerX() - (jyVar.d.getMeasuredWidth() / 2), 0, Math.max(0, i11 - jyVar.d.getMeasuredWidth()));
             }
             s12 s12Var2 = jyVar.d;
             s12Var2.layout(measuredWidth2, measuredHeight, s12Var2.getMeasuredWidth() + measuredWidth2, jyVar.d.getMeasuredHeight() + measuredHeight);
@@ -235,7 +235,7 @@ public final class gy extends FrameLayout implements vsb {
             View childAt = getChildAt(i12);
             if (childAt.getVisibility() != 8 && childAt != jyVar.d) {
                 ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = ((j22) jyVar).p1;
-                j9d j9dVar = chatAttachAlertPhotoLayout.x0;
+                k9d k9dVar = chatAttachAlertPhotoLayout.x0;
                 yc ycVar = chatAttachAlertPhotoLayout.v0;
                 f62 f62Var = chatAttachAlertPhotoLayout.K;
                 TextView textView = chatAttachAlertPhotoLayout.B0;
@@ -256,26 +256,26 @@ public final class gy extends FrameLayout implements vsb {
                 if (childAt == ycVar) {
                     if (z4) {
                         if (f62Var.getVisibility() == 0) {
-                            ycVar.layout(0, sw6.y(222.0f, i4, i15), i13, sw6.y(96.0f, i4, i15));
+                            ycVar.layout(0, rw6.y(222.0f, i4, i15), i13, rw6.y(96.0f, i4, i15));
                         } else {
-                            ycVar.layout(0, sw6.y(126.0f, i4, i15), i13, i4 - i15);
+                            ycVar.layout(0, rw6.y(126.0f, i4, i15), i13, i4 - i15);
                         }
                     } else if (f62Var.getVisibility() == 0) {
-                        ycVar.layout(sw6.y(222.0f, i5, i15), 0, i5 - gl.M(96.0f), i14 - i15);
+                        ycVar.layout(rw6.y(222.0f, i5, i15), 0, i5 - gl.M(96.0f), i14 - i15);
                     } else {
-                        ycVar.layout(sw6.y(126.0f, i5, i15), 0, i5, i14 - i15);
+                        ycVar.layout(rw6.y(126.0f, i5, i15), 0, i5, i14 - i15);
                     }
-                } else if (childAt == j9dVar) {
+                } else if (childAt == k9dVar) {
                     if (z4) {
                         if (f62Var.getVisibility() == 0) {
-                            j9dVar.layout(0, sw6.y(310.0f, i4, i15), i13, sw6.y(260.0f, i4, i15));
+                            k9dVar.layout(0, rw6.y(310.0f, i4, i15), i13, rw6.y(260.0f, i4, i15));
                         } else {
-                            j9dVar.layout(0, sw6.y(176.0f, i4, i15), i13, sw6.y(126.0f, i4, i15));
+                            k9dVar.layout(0, rw6.y(176.0f, i4, i15), i13, rw6.y(126.0f, i4, i15));
                         }
                     } else if (f62Var.getVisibility() == 0) {
-                        j9dVar.layout(sw6.y(310.0f, i5, i15), 0, i5 - gl.M(260.0f), i14 - i15);
+                        k9dVar.layout(rw6.y(310.0f, i5, i15), 0, i5 - gl.M(260.0f), i14 - i15);
                     } else {
-                        j9dVar.layout(sw6.y(176.0f, i5, i15), 0, i5 - gl.M(126.0f), i14 - i15);
+                        k9dVar.layout(rw6.y(176.0f, i5, i15), 0, i5 - gl.M(126.0f), i14 - i15);
                     }
                 } else if (childAt == textView) {
                     if (z4) {
@@ -297,7 +297,7 @@ public final class gy extends FrameLayout implements vsb {
                     textView.layout(M, measuredWidth, textView.getMeasuredWidth() + M, textView.getMeasuredHeight() + measuredWidth);
                 } else if (childAt == f62Var) {
                     if (z4) {
-                        int y = sw6.y(88.0f, i14, i15);
+                        int y = rw6.y(88.0f, i14, i15);
                         z3 = false;
                         childAt.layout(0, y, childAt.getMeasuredWidth(), childAt.getMeasuredHeight() + y);
                     } else {
@@ -442,12 +442,12 @@ public final class gy extends FrameLayout implements vsb {
                             ycVar.measure(View.MeasureSpec.makeMeasureSpec(gl.M(126.0f), 1073741824), View.MeasureSpec.makeMeasureSpec(size2, 1073741824));
                         }
                     } else {
-                        j9d j9dVar = chatAttachAlertPhotoLayout.x0;
-                        if (childAt == j9dVar) {
+                        k9d k9dVar = chatAttachAlertPhotoLayout.x0;
+                        if (childAt == k9dVar) {
                             if (z3) {
-                                j9dVar.measure(View.MeasureSpec.makeMeasureSpec(size, 1073741824), View.MeasureSpec.makeMeasureSpec(gl.M(50.0f), 1073741824));
+                                k9dVar.measure(View.MeasureSpec.makeMeasureSpec(size, 1073741824), View.MeasureSpec.makeMeasureSpec(gl.M(50.0f), 1073741824));
                             } else {
-                                j9dVar.measure(View.MeasureSpec.makeMeasureSpec(gl.M(50.0f), 1073741824), View.MeasureSpec.makeMeasureSpec(size2, 1073741824));
+                                k9dVar.measure(View.MeasureSpec.makeMeasureSpec(gl.M(50.0f), 1073741824), View.MeasureSpec.makeMeasureSpec(size2, 1073741824));
                             }
                         } else {
                             if (childAt == f62Var) {
@@ -688,14 +688,14 @@ public final class gy extends FrameLayout implements vsb {
         try {
             j22Var.O();
             j22Var.o1();
-            int v0 = ctb.v0(ctb.j5, j22Var.a);
+            int v0 = etb.v0(etb.j5, j22Var.a);
             r7 r7Var = j22Var.w2;
             if (r7Var != null && v0 != j22Var.V3) {
                 j22Var.V3 = v0;
                 r7Var.setIconColor(v0);
             }
         } catch (Exception e) {
-            ae4.g(e, true);
+            zd4.g(e, true);
         }
     }
 

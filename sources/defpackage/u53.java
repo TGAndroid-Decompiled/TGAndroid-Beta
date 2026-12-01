@@ -4,7 +4,7 @@ public interface u53 {
 
     boolean b(v53 v53Var, long j);
 
-    pr5 c(long j);
+    or5 c(long j);
 
     void clear();
 

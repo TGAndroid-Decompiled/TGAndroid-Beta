@@ -17,19 +17,19 @@ public final class im1 implements Runnable {
         ov1 ov1Var = this.b;
         switch (b) {
             case 0:
-                ov1Var.Z8(i);
+                ov1Var.a9(i);
                 return;
             case 1:
-                ov1Var.a9(i);
+                ov1Var.b9(i);
                 return;
             case 2:
                 ov1Var.getConnectionsManager().cancelRequest(i, true);
                 return;
             case 3:
-                this.b.J(this.c, 0, 0, 0, false, true);
+                this.b.K(this.c, 0, 0, 0, false, true);
                 return;
             case 4:
-                ov1Var.B8(i);
+                ov1Var.C8(i);
                 return;
             case 5:
                 ov1Var.getConnectionsManager().cancelRequest(i, true);
@@ -38,10 +38,10 @@ public final class im1 implements Runnable {
                 ov1Var.getConnectionsManager().cancelRequest(i, true);
                 return;
             case 7:
-                ov1Var.A8(i);
+                ov1Var.B8(i);
                 return;
             case 8:
-                ov1Var.F9(i);
+                ov1Var.G9(i);
                 return;
             default:
                 ov1Var.getConnectionsManager().cancelRequest(i, true);

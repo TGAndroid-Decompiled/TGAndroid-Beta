@@ -7,9 +7,9 @@ public final class wh2 extends ReplacementSpan {
     public final byte a;
     public final Object b;
 
-    public wh2(r69 r69Var) {
+    public wh2(t69 t69Var) {
         this.a = (byte) 0;
-        this.b = r69Var;
+        this.b = t69Var;
     }
 
     @Override
@@ -18,11 +18,11 @@ public final class wh2 extends ReplacementSpan {
             case 0:
                 Paint.FontMetricsInt fontMetricsInt = paint.getFontMetricsInt();
                 int i6 = ((fontMetricsInt.ascent + fontMetricsInt.descent) / 2) + i4;
-                r69 r69Var = (r69) this.b;
+                t69 t69Var = (t69) this.b;
                 int i7 = (int) f;
-                r69Var.setBounds(i7, i6 - gl.M(12.0f), gl.M(24.0f) + i7, gl.M(12.0f) + i6);
-                r69Var.setAlpha(paint.getAlpha());
-                r69Var.draw(canvas);
+                t69Var.setBounds(i7, i6 - gl.M(12.0f), gl.M(24.0f) + i7, gl.M(12.0f) + i6);
+                t69Var.setAlpha(paint.getAlpha());
+                t69Var.draw(canvas);
                 return;
             case 1:
             case 2:
@@ -45,19 +45,19 @@ public final class wh2 extends ReplacementSpan {
                     int y = m00.y(12.0f, i4, i3);
                     fontMetricsInt.top = y;
                     fontMetricsInt.ascent = y;
-                    int e = sw6.e(12.0f, i4, fontMetricsInt2.descent);
+                    int e = rw6.e(12.0f, i4, fontMetricsInt2.descent);
                     fontMetricsInt.bottom = e;
                     fontMetricsInt.descent = e;
                 }
                 return gl.M(32.0f);
             case 1:
-                return ((v67) obj).y;
+                return ((u67) obj).y;
             case 2:
                 return (int) ((bm7) obj).e2;
             case 3:
-                return ((ww3) obj).getSize(paint, charSequence, i, i2, fontMetricsInt);
+                return ((vw3) obj).getSize(paint, charSequence, i, i2, fontMetricsInt);
             default:
-                return (int) ((vgc) obj).j2;
+                return (int) ((ygc) obj).j2;
         }
     }
 

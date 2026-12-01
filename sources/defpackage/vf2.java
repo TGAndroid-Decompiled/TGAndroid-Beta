@@ -1,5 +1,5 @@
 package defpackage;
-public final class vf2 implements lhc {
+public final class vf2 implements ohc {
     public final byte a;
     public final boolean b;
     public final Object c;

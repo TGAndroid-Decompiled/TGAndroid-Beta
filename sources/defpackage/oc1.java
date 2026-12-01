@@ -30,8 +30,8 @@ public final class oc1 extends View {
     public nc1 R;
     public String S;
     public String T;
-    public shc U;
-    public shc V;
+    public vhc U;
+    public vhc V;
     public final nc1[] a;
     public final Paint b;
     public final TextPaint c;
@@ -77,17 +77,17 @@ public final class oc1 extends View {
         for (nc1 nc1Var : this.a) {
             nc1Var.i = null;
             lm lmVar = nc1Var.e;
-            spb spbVar = nc1Var.h;
-            if (spbVar == null) {
+            upb upbVar = nc1Var.h;
+            if (upbVar == null) {
                 j = 0.0f;
             } else {
-                j = spbVar.j() + gl.M(31.0f) + gl.M(31.0f);
+                j = upbVar.j() + gl.M(31.0f) + gl.M(31.0f);
             }
             lmVar.e(true, j);
         }
-        shc shcVar = this.V;
-        if (shcVar != null) {
-            shcVar.a(Float.valueOf(1.0f));
+        vhc vhcVar = this.V;
+        if (vhcVar != null) {
+            vhcVar.a(Float.valueOf(1.0f));
         }
         invalidate();
     }
@@ -189,9 +189,9 @@ public final class oc1 extends View {
                 z2 = false;
             } else {
                 float interpolation = q53.h.getInterpolation(elapsedRealtime);
-                shc shcVar = this.V;
-                if (shcVar != null) {
-                    shcVar.a(Float.valueOf(interpolation));
+                vhc vhcVar = this.V;
+                if (vhcVar != null) {
+                    vhcVar.a(Float.valueOf(interpolation));
                 }
                 invalidate();
                 z2 = z;
@@ -217,11 +217,11 @@ public final class oc1 extends View {
                 z3 = false;
             }
             float d = lmVar.d(z3);
-            spb spbVar = nc1Var2.h;
-            if (spbVar == null) {
+            upb upbVar = nc1Var2.h;
+            if (upbVar == null) {
                 j = 0.0f;
             } else {
-                j = spbVar.j() + gl.M(31.0f) + gl.M(31.0f);
+                j = upbVar.j() + gl.M(31.0f) + gl.M(31.0f);
             }
             if (z2) {
                 if (nc1Var2.k) {
@@ -268,7 +268,7 @@ public final class oc1 extends View {
                 float S1 = gl.S1(0.8f, 1.0f, d) * nc1Var2.c.a(0.04f);
                 canvas2.save();
                 canvas2.scale(S1, S1, i2, a);
-                int p1 = ctb.p1(d, -1946157056);
+                int p1 = etb.p1(d, -1946157056);
                 Paint paint = this.b;
                 paint.setColor(p1);
                 canvas2.drawRoundRect(rectF, M2, M2, paint);
@@ -291,12 +291,12 @@ public final class oc1 extends View {
                 }
                 canvas2.save();
                 canvas2.clipRect(rectF.left + gl.M(24.0f), rectF.top, rectF.right - gl.M(24.0f), rectF.bottom);
-                spb spbVar2 = nc1Var2.i;
-                if (spbVar2 != null) {
+                upb upbVar2 = nc1Var2.i;
+                if (upbVar2 != null) {
                     if (f10 > 0.0f) {
                         nc1Var = nc1Var2;
                         f5 = 0.0f;
-                        spbVar2.c(i2 - (spbVar2.j() / 2.0f), a, d * 0.85f * f10, -1, canvas);
+                        upbVar2.c(i2 - (upbVar2.j() / 2.0f), a, d * 0.85f * f10, -1, canvas);
                     } else {
                         nc1Var = nc1Var2;
                         f5 = 0.0f;
@@ -305,9 +305,9 @@ public final class oc1 extends View {
                     nc1Var = nc1Var2;
                     f5 = 0.0f;
                 }
-                spb spbVar3 = nc1Var.h;
-                if (spbVar3 != null && f4 > f5) {
-                    spbVar3.c(i2 - (spbVar3.j() / 2.0f), a, d * 0.85f * f4, -1, canvas);
+                upb upbVar3 = nc1Var.h;
+                if (upbVar3 != null && f4 > f5) {
+                    upbVar3.c(i2 - (upbVar3.j() / 2.0f), a, d * 0.85f * f4, -1, canvas);
                 }
                 canvas.restore();
                 canvas.restore();
@@ -353,7 +353,7 @@ public final class oc1 extends View {
 
     @Override
     public final boolean onTouchEvent(MotionEvent motionEvent) {
-        shc shcVar;
+        vhc vhcVar;
         nc1[] nc1VarArr;
         if (motionEvent.getAction() == 0) {
             this.d = null;
@@ -375,8 +375,8 @@ public final class oc1 extends View {
                 nc1 nc1Var2 = this.d;
                 this.d = null;
                 nc1Var2.c.c(false);
-                if (motionEvent.getAction() == 1 && (shcVar = this.U) != null) {
-                    shcVar.a(Integer.valueOf(nc1Var2.a));
+                if (motionEvent.getAction() == 1 && (vhcVar = this.U) != null) {
+                    vhcVar.a(Integer.valueOf(nc1Var2.a));
                 }
             }
             return true;
@@ -384,11 +384,11 @@ public final class oc1 extends View {
         return false;
     }
 
-    public void setOnClick(shc shcVar) {
-        this.U = shcVar;
+    public void setOnClick(vhc vhcVar) {
+        this.U = vhcVar;
     }
 
-    public void setOnSwitchProgress(shc shcVar) {
-        this.V = shcVar;
+    public void setOnSwitchProgress(vhc vhcVar) {
+        this.V = vhcVar;
     }
 }

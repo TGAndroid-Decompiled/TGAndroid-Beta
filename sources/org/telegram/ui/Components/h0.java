@@ -16,14 +16,14 @@ public final class h0 extends FrameLayout {
         super(context);
         this.c = editorAlert;
         View view = new View(context);
-        view.setBackgroundDrawable(ctb.b0(gl.M(18.0f), -854795));
-        addView(view, uxe.d(-1, 36.0f, 51, 14.0f, 11.0f, 14.0f, 0.0f));
+        view.setBackgroundDrawable(etb.b0(gl.M(18.0f), -854795));
+        addView(view, vxe.d(-1, 36.0f, 51, 14.0f, 11.0f, 14.0f, 0.0f));
         ImageView imageView = new ImageView(context);
         ImageView.ScaleType scaleType = ImageView.ScaleType.CENTER;
         imageView.setScaleType(scaleType);
-        imageView.setImageResource(2131232756);
+        imageView.setImageResource(2131232757);
         imageView.setColorFilter(new PorterDuffColorFilter(-6182737, PorterDuff.Mode.MULTIPLY));
-        addView(imageView, uxe.d(36, 36.0f, 51, 16.0f, 11.0f, 0.0f, 0.0f));
+        addView(imageView, vxe.d(36, 36.0f, 51, 16.0f, 11.0f, 0.0f, 0.0f));
         ImageView imageView2 = new ImageView(context);
         this.a = imageView2;
         imageView2.setScaleType(scaleType);
@@ -33,8 +33,8 @@ public final class h0 extends FrameLayout {
         imageView2.setScaleX(0.1f);
         imageView2.setScaleY(0.1f);
         imageView2.setAlpha(0.0f);
-        addView(imageView2, uxe.d(36, 36.0f, 53, 14.0f, 11.0f, 14.0f, 0.0f));
-        imageView2.setOnClickListener(new mxa(this, (byte) 17));
+        addView(imageView2, vxe.d(36, 36.0f, 53, 14.0f, 11.0f, 14.0f, 0.0f));
+        imageView2.setOnClickListener(new nxa(this, (byte) 17));
         f0 f0Var = new f0(this, context);
         this.b = f0Var;
         f0Var.setTextSize(1, 16.0f);
@@ -46,11 +46,11 @@ public final class h0 extends FrameLayout {
         f0Var.setLines(1);
         f0Var.setSingleLine(true);
         f0Var.setImeOptions(268435459);
-        f0Var.setHint(ve6.M0(2131745556, null));
+        f0Var.setHint(ue6.M0(2131745554, null));
         f0Var.setCursorColor(-11491093);
         f0Var.setCursorSize(gl.M(20.0f));
         f0Var.setCursorWidth(1.5f);
-        addView(f0Var, uxe.d(-1, 40.0f, 51, 54.0f, 9.0f, 46.0f, 0.0f));
+        addView(f0Var, vxe.d(-1, 40.0f, 51, 54.0f, 9.0f, 46.0f, 0.0f));
         f0Var.addTextChangedListener(new g0(this));
         f0Var.setOnEditorActionListener(new defpackage.j(this, (byte) 26));
     }

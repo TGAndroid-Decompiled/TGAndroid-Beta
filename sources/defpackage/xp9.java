@@ -1,62 +1,47 @@
 package defpackage;
 
+import android.animation.ValueAnimator;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.Region;
 import android.view.View;
-import java.util.ArrayList;
-public final class xp9 implements Runnable {
-    public final byte a = 0;
-    public final yp9 b;
-    public final zp9 c;
-    public final View d;
+import org.telegram.messenger.Utilities;
+public final class xp9 {
+    public float a;
+    public boolean b;
+    public float c;
+    public float d;
+    public float e;
+    public ValueAnimator f;
+    private final Path g = new Path();
 
-    public xp9(yp9 yp9Var, zp9 zp9Var, View view) {
-        this.b = yp9Var;
-        this.c = zp9Var;
-        this.d = view;
-    }
-
-    @Override
-    public final void run() {
-        byte b = this.a;
-        View view = this.d;
-        zp9 zp9Var = this.c;
-        yp9 yp9Var = this.b;
-        switch (b) {
-            case 0:
-                yp9Var.getClass();
-                if (view != null) {
-                    view.post(new xp9(yp9Var, zp9Var, view));
-                    return;
-                }
-                return;
-            default:
-                if (zp9Var != null) {
-                    yp9Var.getClass();
-                    a87 a87Var = zp9Var.b;
-                    if (a87Var != null) {
-                        a87Var.N0 = true;
-                    }
-                    ArrayList arrayList = zp9Var.n;
-                    int size = arrayList.size();
-                    int i = 0;
-                    while (i < size) {
-                        Object obj = arrayList.get(i);
-                        i++;
-                        orb orbVar = (orb) obj;
-                        if (orbVar instanceof yp9) {
-                            ((yp9) orbVar).x.clear();
-                        }
-                    }
-                } else {
-                    yp9Var.x.clear();
-                }
-                view.invalidate();
-                return;
+    public final void a(Canvas canvas) {
+        if (this.a > 0.0f) {
+            this.g.rewind();
+            this.g.addCircle(this.c, this.d, this.e * this.a, Path.Direction.CW);
+            canvas.clipPath(this.g, Region.Op.DIFFERENCE);
         }
     }
 
-    public xp9(yp9 yp9Var, View view, zp9 zp9Var) {
-        this.b = yp9Var;
-        this.d = view;
-        this.c = zp9Var;
+    public final boolean b() {
+        if (this.b && this.a >= 1.0f) {
+            return true;
+        }
+        return false;
+    }
+
+    public final void c(View view, float f, float f2, float f3, float f4) {
+        if (!this.b && this.f == null) {
+            this.c = f;
+            this.d = f2;
+            this.e = (float) Math.sqrt((f4 * f4) + (f3 * f3));
+            ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+            this.f = ofFloat;
+            ofFloat.setDuration(Utilities.i(this.e * 0.3f, 550.0f, 250.0f));
+            this.f.setInterpolator(q53.j);
+            this.f.addUpdateListener(new kk(this, view, (byte) 27));
+            this.f.addListener(new ki8((Object) this, (Object) view, (byte) 10));
+            this.f.start();
+        }
     }
 }

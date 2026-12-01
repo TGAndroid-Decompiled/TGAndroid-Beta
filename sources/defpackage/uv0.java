@@ -18,7 +18,7 @@ public final class uv0 extends WebViewClient {
 
     @Override
     public final boolean onRenderProcessGone(WebView webView, RenderProcessGoneDetail renderProcessGoneDetail) {
-        ysb ysbVar;
+        atb atbVar;
         Integer valueOf;
         Boolean valueOf2;
         int i = Build.VERSION.SDK_INT;
@@ -49,20 +49,20 @@ public final class uv0 extends WebViewClient {
             Context context = yv0Var.getContext();
             cw0 cw0Var = yv0Var.R;
             if (cw0Var == null) {
-                ysbVar = null;
+                atbVar = null;
             } else {
-                ysbVar = cw0Var.e;
+                atbVar = cw0Var.e;
             }
-            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, ysbVar, context);
+            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, atbVar, context);
             hd hdVar = alertDialog$Builder.a;
-            hdVar.S = ve6.M0(2131752061, null);
-            hdVar.U = gl.O2(ve6.M0(2131752062, null), -1, 0, new gs0(this, (byte) 3), null);
-            alertDialog$Builder.j(ve6.M0(2131747550, null), null);
+            hdVar.S = ue6.M0(2131752061, null);
+            hdVar.U = gl.O2(ue6.M0(2131752062, null), -1, 0, new gs0(this, (byte) 3), null);
+            alertDialog$Builder.j(ue6.M0(2131747548, null), null);
             hdVar.setOnDismissListener(new o1(this, (byte) 8));
             alertDialog$Builder.o();
             return true;
         } catch (Exception e) {
-            ae4.g(e, true);
+            zd4.g(e, true);
             return false;
         }
     }

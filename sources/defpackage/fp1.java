@@ -24,10 +24,10 @@ public final class fp1 implements Runnable {
         ov1 ov1Var = this.b;
         switch (b) {
             case 0:
-                ov1Var.j9(tL_attachMenuBot, tL_error, user);
+                ov1Var.k9(tL_attachMenuBot, tL_error, user);
                 return;
             default:
-                ov1Var.h9(tL_attachMenuBot, tL_error, user);
+                ov1Var.i9(tL_attachMenuBot, tL_error, user);
                 return;
         }
     }

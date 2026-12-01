@@ -8,7 +8,7 @@ import android.graphics.drawable.Drawable;
 import android.view.View;
 import org.telegram.messenger.Utilities;
 public final class hl0 {
-    public bq3 a;
+    public aq3 a;
     public final boolean b;
     public final View c;
     public final m81 d;
@@ -28,19 +28,19 @@ public final class hl0 {
     public boolean t;
     public float u;
     public final Paint x;
-    public final ysb y;
+    public final atb y;
     public boolean l = true;
     public boolean p = true;
     public gl0 v = new gl0(this);
     public final Paint w = new Paint(2);
 
-    public hl0(View view, m81 m81Var, ysb ysbVar) {
+    public hl0(View view, m81 m81Var, atb atbVar) {
         Paint paint = new Paint();
         this.x = paint;
         this.b = true;
         this.c = view;
         this.d = m81Var;
-        this.y = ysbVar;
+        this.y = atbVar;
         paint.setColor(-16777216);
     }
 
@@ -68,17 +68,17 @@ public final class hl0 {
             }
             Bitmap bitmap = bitmapArr[i];
             if (bitmap == null || bitmap.getHeight() != M || bitmapArr[i].getWidth() != m81Var.getMeasuredWidth()) {
-                bq3 bq3Var = this.a;
-                if (bq3Var != null) {
-                    bq3Var.cleanupQueue();
+                aq3 aq3Var = this.a;
+                if (aq3Var != null) {
+                    aq3Var.cleanupQueue();
                 }
                 Bitmap[] bitmapArr2 = this.e;
                 int i2 = (int) (measuredWidth / 15.0f);
                 Bitmap.Config config = Bitmap.Config.ARGB_8888;
                 bitmapArr2[i] = Bitmap.createBitmap(i2, (int) (M / 15.0f), config);
-                ysb ysbVar = this.y;
+                atb atbVar = this.y;
                 if (i == 1) {
-                    this.e[i].eraseColor(ctb.v0(ctb.d6, ysbVar));
+                    this.e[i].eraseColor(etb.v0(etb.d6, atbVar));
                 }
                 this.j[i] = new Canvas(this.e[i]);
                 if (i == 0) {
@@ -92,10 +92,10 @@ public final class hl0 {
                 View view = this.c;
                 Drawable background = view.getBackground();
                 if (background == null) {
-                    if (ysbVar instanceof mv1) {
-                        background = ((mv1) ysbVar).l();
+                    if (atbVar instanceof mv1) {
+                        background = ((mv1) atbVar).l();
                     } else {
-                        background = ctb.s0();
+                        background = etb.s0();
                     }
                 }
                 view.setTag(67108867, Integer.valueOf(i));
@@ -116,7 +116,7 @@ public final class hl0 {
                 Paint paint = this.w;
                 paint.setAlpha(255);
                 if (i == 1) {
-                    this.g[i].eraseColor(ctb.v0(ctb.d6, ysbVar));
+                    this.g[i].eraseColor(etb.v0(etb.d6, atbVar));
                 }
                 this.h[i].drawBitmap(this.e[i], 0.0f, 0.0f, paint);
             }

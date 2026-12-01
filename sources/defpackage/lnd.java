@@ -1,8 +1,15 @@
 package defpackage;
 public abstract class lnd {
-    public static final int[] a = {1769172845, 1769172786, 1769172787, 1769172788, 1769172789, 1769172790, 1769172793, 1635148593, 1752589105, 1751479857, 1635135537, 1836069937, 1836069938, 862401121, 862401122, 862417462, 862417718, 862414134, 862414646, 1295275552, 1295270176, 1714714144, 1801741417, 1295275600, 1903435808, 1297305174, 1684175153, 1769172332, 1885955686};
-
-    public static defpackage.tsa a(defpackage.m94 r23, boolean r24) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.lnd.a(m94, boolean):tsa");
-    }
+    public static final tm0 a = new tm0("experimental_settings_allowed", true);
+    public static final tm0 b = new tm0("audio_recorder_v2_enabled", true);
+    public static final r54 c = new r54("audio_recorder_noise_suppression", o30.a);
+    public static final r54 d = new r54("round_video_output_resolution", bu9.P480);
+    public static final r54 e = new r54("round_video_camera_resolution", xt9.a);
+    public static final r54 f = new r54("round_video_frame_rate", yt9.FPS_30);
+    public static final ku5 g = new Object();
+    public static final tm0 h = new tm0("round_video_composition", true);
+    public static final r54 i = new r54("round_video_last_camera", wt9.a);
+    public static final r54 j = new r54("header_done_button_style", nqa.a);
+    public static final r54 k = new r54("header_done_button_shape", mqa.b);
+    public static final tm0 l = new tm0("mtproto_rust_engine", false);
 }

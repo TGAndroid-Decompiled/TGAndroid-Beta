@@ -1,7 +1,7 @@
 package defpackage;
 
 import android.view.View;
-public final class jk implements yt3 {
+public final class jk implements xt3 {
     public final byte a = 0;
     public final float b;
     public final Object c;
@@ -14,7 +14,7 @@ public final class jk implements yt3 {
     }
 
     @Override
-    public final void a(tua tuaVar, boolean z, float f, float f2) {
+    public final void a(uua uuaVar, boolean z, float f, float f2) {
         byte b = this.a;
         Object obj = this.d;
         float f3 = this.b;
@@ -31,16 +31,16 @@ public final class jk implements yt3 {
                 view.setTag(2131296666, null);
                 return;
             default:
-                hw4 hw4Var = (hw4) obj2;
-                ew4 ew4Var = (ew4) obj;
-                gw4 gw4Var = hw4Var.h1;
+                gw4 gw4Var = (gw4) obj2;
+                dw4 dw4Var = (dw4) obj;
+                fw4 fw4Var = gw4Var.h1;
                 if (!z) {
-                    gw4Var.setTranslationY(f3);
-                    gw4Var.L = false;
-                    hw4Var.j1 = null;
-                    hw4Var.k1 = null;
-                    if (ew4Var != null) {
-                        ew4Var.run();
+                    fw4Var.setTranslationY(f3);
+                    fw4Var.L = false;
+                    gw4Var.j1 = null;
+                    gw4Var.k1 = null;
+                    if (dw4Var != null) {
+                        dw4Var.run();
                         return;
                     }
                     return;
@@ -49,9 +49,9 @@ public final class jk implements yt3 {
         }
     }
 
-    public jk(hw4 hw4Var, float f, ew4 ew4Var) {
-        this.c = hw4Var;
+    public jk(gw4 gw4Var, float f, dw4 dw4Var) {
+        this.c = gw4Var;
         this.b = f;
-        this.d = ew4Var;
+        this.d = dw4Var;
     }
 }

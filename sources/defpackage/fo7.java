@@ -15,8 +15,8 @@ public final class fo7 extends yx0 {
     public FrameLayout k1;
     public Integer l1;
 
-    public fo7(Context context, ysb ysbVar, View... viewArr) {
-        super(1, ysbVar, context, true);
+    public fo7(Context context, atb atbVar, View... viewArr) {
+        super(1, atbVar, context, true);
         List asList = Arrays.asList(viewArr);
         ArrayList arrayList = new ArrayList();
         this.i1 = arrayList;
@@ -29,7 +29,7 @@ public final class fo7 extends yx0 {
         this.h1 = vr1Var;
         int i = this.s0;
         vr1Var.setPadding(i, 0, i, gl.n);
-        do7Var.addView(vr1Var, uxe.e(-1, -1, 119));
+        do7Var.addView(vr1Var, vxe.e(-1, -1, 119));
     }
 
     @Override
@@ -47,11 +47,11 @@ public final class fo7 extends yx0 {
             this.k1 = frameLayout2;
             frameLayout2.setClipChildren(false);
             this.k1.setClipToPadding(false);
-            this.b.addView(this.k1, uxe.e(-1, -2, 80));
+            this.b.addView(this.k1, vxe.e(-1, -2, 80));
         } else {
             frameLayout.removeAllViews();
         }
-        this.k1.addView(linearLayout, uxe.e(-1, -2, 80));
+        this.k1.addView(linearLayout, vxe.e(-1, -2, 80));
         vr1 vr1Var = this.h1;
         int i = this.s0;
         vr1Var.setPadding(i, 0, i, 0);

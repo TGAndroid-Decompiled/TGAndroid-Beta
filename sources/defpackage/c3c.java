@@ -1,46 +1,51 @@
 package defpackage;
 
-import android.graphics.Canvas;
+import android.app.Activity;
+import android.text.TextUtils;
 import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import java.util.HashSet;
-public final class c3c extends FrameLayout implements vsb {
-    public boolean a;
-    public ne0 b;
-    public TextView c;
-    public TextView d;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.ui.ActionBar.e;
+public final class c3c extends i6a {
+    public boolean f2;
+    public final d3c g2;
 
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(ctb.c9));
+    public c3c(d3c d3cVar, d3c d3cVar2, Activity activity) {
+        super(d3cVar2, activity, false, null, 3, null);
+        this.g2 = d3cVar;
+        this.f2 = true;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-        if (this.a) {
-            canvas.drawLine(gl.M(72.0f), getMeasuredHeight() - 1, getMeasuredWidth(), getMeasuredHeight() - 1, ctb.j0);
-        }
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(gl.M(56.0f), 1073741824));
-    }
-
-    @Override
-    public final void updateColors() {
-        ne0 ne0Var = this.b;
-        if (ne0Var != null) {
-            try {
-                if (ne0Var.getImageReceiver() != null && (ne0Var.getImageReceiver().t() instanceof qq4)) {
-                    ((qq4) ne0Var.getImageReceiver().t()).a(ctb.w0(null, ctb.c9, false));
-                    ne0Var.invalidate();
-                }
-            } catch (Exception e) {
-                ae4.g(e, true);
+    public final void o(View view, Long l, TLRPC.Document document, TL_stars.TL_starGiftUnique tL_starGiftUnique, Integer num) {
+        int i;
+        int i2;
+        long j;
+        d3c d3cVar = this.g2;
+        i = ((e) d3cVar).currentAccount;
+        boolean z = false;
+        if (!TextUtils.isEmpty(dgc.h(i).f0)) {
+            nv6 mediaDataController = d3cVar.getMediaDataController();
+            i2 = ((e) d3cVar).currentAccount;
+            TLRPC.TL_messages_stickerSet o0 = mediaDataController.o0(dgc.h(i2).f0);
+            if (o0 == null) {
+                j = 0;
+            } else {
+                j = o0.set.id;
             }
+            if (j == nv6.r0(document)) {
+                z = true;
+            }
+        }
+        d3cVar.g0(l, z);
+    }
+
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        if (this.f2) {
+            this.f2 = false;
+            this.g2.f.r(null);
         }
     }
 }

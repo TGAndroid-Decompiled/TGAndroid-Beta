@@ -3,7 +3,7 @@ package defpackage;
 import android.text.TextUtils;
 import java.util.ArrayList;
 import org.telegram.tgnet.tl.TL_stars;
-public final class bh9 implements lhc {
+public final class bh9 implements ohc {
     public final byte a;
     public final ii9 b;
     public final String[] c;
@@ -34,7 +34,7 @@ public final class bh9 implements lhc {
         switch (b) {
             case 0:
                 ArrayList arrayList2 = (ArrayList) obj;
-                oec oecVar = (oec) obj2;
+                qec qecVar = (qec) obj2;
                 ii9Var.getClass();
                 String lowerCase2 = strArr[0].toLowerCase();
                 String J3 = gl.J3(lowerCase2);
@@ -48,7 +48,7 @@ public final class bh9 implements lhc {
                     TL_stars.starGiftAttributeBackdrop stargiftattributebackdrop = (TL_stars.starGiftAttributeBackdrop) obj3;
                     boolean contains = zh9Var.l.contains(Integer.valueOf(stargiftattributebackdrop.backdrop_id));
                     boolean z3 = !contains;
-                    if (TextUtils.isEmpty(lowerCase2) || stargiftattributebackdrop.name.toLowerCase().startsWith(lowerCase2) || stargiftattributebackdrop.name.toLowerCase().startsWith(J3) || mm9.s(" ", lowerCase2, stargiftattributebackdrop.name.toLowerCase()) || stargiftattributebackdrop.name.toLowerCase().contains(" ".concat(J3))) {
+                    if (TextUtils.isEmpty(lowerCase2) || stargiftattributebackdrop.name.toLowerCase().startsWith(lowerCase2) || stargiftattributebackdrop.name.toLowerCase().startsWith(J3) || nm9.s(" ", lowerCase2, stargiftattributebackdrop.name.toLowerCase()) || stargiftattributebackdrop.name.toLowerCase().contains(" ".concat(J3))) {
                         Integer num = (Integer) zh9Var.o.get(Integer.valueOf(stargiftattributebackdrop.backdrop_id));
                         if (num == null) {
                             intValue = 0;
@@ -56,7 +56,7 @@ public final class bh9 implements lhc {
                             intValue = num.intValue();
                         }
                         int i3 = jh9.b;
-                        fdc L = fdc.L(jh9.class);
+                        hdc L = hdc.L(jh9.class);
                         L.H = stargiftattributebackdrop;
                         L.m = lowerCase2;
                         L.A = intValue;
@@ -72,13 +72,13 @@ public final class bh9 implements lhc {
                     }
                 }
                 if (arrayList2.isEmpty()) {
-                    arrayList2.add(ph9.i(ve6.M0(2131749955, null)));
+                    arrayList2.add(ph9.i(ue6.M0(2131749955, null)));
                     return;
                 }
                 return;
             case 1:
                 ArrayList arrayList3 = (ArrayList) obj;
-                oec oecVar2 = (oec) obj2;
+                qec qecVar2 = (qec) obj2;
                 ii9Var.getClass();
                 String lowerCase3 = strArr[0].toLowerCase();
                 String J32 = gl.J3(lowerCase3);
@@ -92,7 +92,7 @@ public final class bh9 implements lhc {
                     TL_stars.starGiftAttributeModel stargiftattributemodel = (TL_stars.starGiftAttributeModel) obj4;
                     boolean contains2 = zh9Var2.k.contains(Long.valueOf(stargiftattributemodel.document.id));
                     boolean z4 = !contains2;
-                    if (TextUtils.isEmpty(lowerCase3) || stargiftattributemodel.name.toLowerCase().startsWith(lowerCase3) || stargiftattributemodel.name.toLowerCase().startsWith(J32) || mm9.s(" ", lowerCase3, stargiftattributemodel.name.toLowerCase()) || stargiftattributemodel.name.toLowerCase().contains(" ".concat(J32))) {
+                    if (TextUtils.isEmpty(lowerCase3) || stargiftattributemodel.name.toLowerCase().startsWith(lowerCase3) || stargiftattributemodel.name.toLowerCase().startsWith(J32) || nm9.s(" ", lowerCase3, stargiftattributemodel.name.toLowerCase()) || stargiftattributemodel.name.toLowerCase().contains(" ".concat(J32))) {
                         Integer num2 = (Integer) zh9Var2.n.get(Long.valueOf(stargiftattributemodel.document.id));
                         if (num2 == null) {
                             intValue2 = 0;
@@ -100,7 +100,7 @@ public final class bh9 implements lhc {
                             intValue2 = num2.intValue();
                         }
                         int i5 = th9.b;
-                        fdc L2 = fdc.L(th9.class);
+                        hdc L2 = hdc.L(th9.class);
                         L2.H = stargiftattributemodel;
                         L2.m = lowerCase3;
                         L2.A = intValue2;
@@ -116,14 +116,14 @@ public final class bh9 implements lhc {
                     }
                 }
                 if (arrayList3.isEmpty()) {
-                    arrayList3.add(ph9.i(ve6.M0(2131749949, null)));
+                    arrayList3.add(ph9.i(ue6.M0(2131749949, null)));
                     return;
                 }
                 return;
             case 2:
                 String str4 = " ";
                 ArrayList arrayList4 = (ArrayList) obj;
-                oec oecVar3 = (oec) obj2;
+                qec qecVar3 = (qec) obj2;
                 ii9Var.getClass();
                 String lowerCase4 = strArr[0].toLowerCase();
                 String J33 = gl.J3(lowerCase4);
@@ -141,14 +141,14 @@ public final class bh9 implements lhc {
                     }
                     if (!TextUtils.isEmpty(lowerCase4) && !lowerCase.startsWith(lowerCase4) && !lowerCase.startsWith(J33)) {
                         str = str4;
-                        if (!mm9.s(str, lowerCase4, lowerCase) && !lowerCase.contains(str.concat(J33))) {
+                        if (!nm9.s(str, lowerCase4, lowerCase) && !lowerCase.contains(str.concat(J33))) {
                             str4 = str;
                         }
                     } else {
                         str = str4;
                     }
                     int i7 = nh9.b;
-                    fdc L3 = fdc.L(nh9.class);
+                    hdc L3 = hdc.L(nh9.class);
                     L3.H = starGift;
                     L3.m = lowerCase4;
                     L3.M(ii9Var.e.b.contains(Long.valueOf(starGift.id)));
@@ -156,13 +156,13 @@ public final class bh9 implements lhc {
                     str4 = str;
                 }
                 if (arrayList4.isEmpty()) {
-                    arrayList4.add(ph9.i(ve6.M0(2131749953, null)));
+                    arrayList4.add(ph9.i(ue6.M0(2131749953, null)));
                     return;
                 }
                 return;
             default:
                 ArrayList arrayList5 = (ArrayList) obj;
-                oec oecVar4 = (oec) obj2;
+                qec qecVar4 = (qec) obj2;
                 ii9Var.getClass();
                 String lowerCase5 = strArr[0].toLowerCase();
                 String J34 = gl.J3(lowerCase5);
@@ -176,7 +176,7 @@ public final class bh9 implements lhc {
                     TL_stars.starGiftAttributePattern stargiftattributepattern = (TL_stars.starGiftAttributePattern) obj6;
                     boolean contains3 = zh9Var3.m.contains(Long.valueOf(stargiftattributepattern.document.id));
                     boolean z5 = !contains3;
-                    if (!TextUtils.isEmpty(lowerCase5) && !stargiftattributepattern.name.toLowerCase().startsWith(lowerCase5) && !stargiftattributepattern.name.toLowerCase().startsWith(J34) && !mm9.s(str3, lowerCase5, stargiftattributepattern.name.toLowerCase())) {
+                    if (!TextUtils.isEmpty(lowerCase5) && !stargiftattributepattern.name.toLowerCase().startsWith(lowerCase5) && !stargiftattributepattern.name.toLowerCase().startsWith(J34) && !nm9.s(str3, lowerCase5, stargiftattributepattern.name.toLowerCase())) {
                         z = z2;
                         if (!stargiftattributepattern.name.toLowerCase().contains(str3.concat(J34))) {
                             str2 = str3;
@@ -194,7 +194,7 @@ public final class bh9 implements lhc {
                         i = num3.intValue();
                     }
                     int i9 = wh9.b;
-                    fdc L4 = fdc.L(wh9.class);
+                    hdc L4 = hdc.L(wh9.class);
                     L4.H = stargiftattributepattern;
                     L4.m = lowerCase5;
                     L4.A = i;
@@ -211,7 +211,7 @@ public final class bh9 implements lhc {
                     str3 = str2;
                 }
                 if (arrayList5.isEmpty()) {
-                    arrayList5.add(ph9.i(ve6.M0(2131749947, null)));
+                    arrayList5.add(ph9.i(ue6.M0(2131749947, null)));
                     return;
                 }
                 return;

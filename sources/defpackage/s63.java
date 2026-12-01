@@ -11,16 +11,16 @@ import android.view.GestureDetector;
 import android.view.Menu;
 import android.view.MotionEvent;
 import java.util.HashSet;
-public abstract class s63 extends gv3 implements vsb {
-    public final ysb f2;
-    public final tq3 g2;
+public abstract class s63 extends fv3 implements xsb {
+    public final atb f2;
+    public final sq3 g2;
     public Runnable h2;
     public int i2;
 
-    public s63(int i, ysb ysbVar, Context context) {
-        super(context, ysbVar);
-        this.f2 = ysbVar;
-        this.g2 = new tq3(getContext(), new GestureDetector.SimpleOnGestureListener());
+    public s63(int i, atb atbVar, Context context) {
+        super(context, atbVar);
+        this.f2 = atbVar;
+        this.g2 = new sq3(getContext(), new GestureDetector.SimpleOnGestureListener());
         setBackground(null);
         setIncludeFontPadding(true);
         setShowSoftInputOnFocus(false);
@@ -31,14 +31,14 @@ public abstract class s63 extends gv3 implements vsb {
         setTextSize(1, 22.0f);
         setGravity(80);
         setPadding(gl.M(18.0f), gl.M(4.0f), gl.M(18.0f), gl.M(12.0f));
-        aub.X(this, ctb.Le, ysbVar);
-        aub.G(this, ctb.Yc, ysbVar);
-        aub.C(this, ctb.lg, ysbVar);
-        int i2 = ctb.Me;
-        aub.l(this, 34, i2, ysbVar);
-        aub.D(this, i2, ysbVar);
-        aub.l(this, 30, ctb.Ne, ysbVar);
-        aub.l(this, 36, ctb.mg, ysbVar);
+        cub.X(this, etb.Le, atbVar);
+        cub.G(this, etb.Yc, atbVar);
+        cub.C(this, etb.lg, atbVar);
+        int i2 = etb.Me;
+        cub.l(this, 34, i2, atbVar);
+        cub.D(this, i2, atbVar);
+        cub.l(this, 30, etb.Ne, atbVar);
+        cub.l(this, 36, etb.mg, atbVar);
         if (Build.VERSION.SDK_INT >= 28) {
             setFallbackLineSpacing(false);
         }
@@ -112,7 +112,7 @@ public abstract class s63 extends gv3 implements vsb {
     @Override
     public final void o(ActionMode actionMode, Menu menu) {
         menu.clear();
-        menu.add(2131296496, 2131296496, 0, ve6.M0(2131751555, null));
+        menu.add(2131296496, 2131296496, 0, ue6.M0(2131751555, null));
     }
 
     @Override
@@ -136,14 +136,14 @@ public abstract class s63 extends gv3 implements vsb {
 
     @Override
     public final void updateColors() {
-        ysb ysbVar = this.f2;
+        atb atbVar = this.f2;
         try {
-            setHintColor(ctb.v0(ctb.Me, ysbVar));
-            setCursorColor(ctb.v0(ctb.Ne, ysbVar));
-            setHandlesColor(ctb.v0(ctb.mg, ysbVar));
+            setHintColor(etb.v0(etb.Me, atbVar));
+            setCursorColor(etb.v0(etb.Ne, atbVar));
+            setHandlesColor(etb.v0(etb.mg, atbVar));
             invalidate();
         } catch (Exception e) {
-            ae4.g(e, true);
+            zd4.g(e, true);
         }
     }
 

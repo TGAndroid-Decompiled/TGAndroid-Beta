@@ -17,7 +17,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stories;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.ActionBar.e;
-public class ki1 extends e implements jr7 {
+public class ki1 extends e implements kr7 {
     public TLRPC.EmojiStatus E;
     public TLRPC.WallPaper F;
     public TLRPC.WallPaper G;
@@ -25,9 +25,9 @@ public class ki1 extends e implements jr7 {
     public Drawable I;
     public SpannableStringBuilder J;
     public boolean K;
-    public r69 L;
+    public t69 L;
     public r7 M;
-    public tb9 N;
+    public ub9 N;
     public xh1 O;
     public FrameLayout P;
     public o51 Q;
@@ -66,14 +66,14 @@ public class ki1 extends e implements jr7 {
     public ValueAnimator p0;
     public boolean q0;
     public int r;
-    public ysb r0;
+    public atb r0;
     public int s;
     public final SparseIntArray s0;
-    public final z67 t0;
-    public final z67 u0;
-    public final z67 v0;
+    public final y67 t0;
+    public final y67 u0;
+    public final y67 v0;
     public long w;
-    public final z67 w0;
+    public final y67 w0;
     public long x;
     public final Drawable x0;
     public TLRPC.EmojiStatus y;
@@ -82,7 +82,7 @@ public class ki1 extends e implements jr7 {
 
     public ki1(long j) {
         super(null);
-        boolean o = ctb.I.o();
+        boolean o = etb.I.o();
         this.K = o;
         this.S = 0;
         this.q0 = o;
@@ -90,7 +90,7 @@ public class ki1 extends e implements jr7 {
         Paint paint = new Paint(1);
         this.z0 = paint;
         paint.setStrokeWidth(1.0f);
-        paint.setColor(ctb.v0(ctb.d7, this.resourceProvider));
+        paint.setColor(etb.v0(etb.d7, this.resourceProvider));
         this.x0 = a.b.getDrawable(2131232099).mutate();
         this.y0 = a.b.getDrawable(2131232185).mutate();
         this.a = j;
@@ -100,17 +100,17 @@ public class ki1 extends e implements jr7 {
         }
         fg7.s1(this.currentAccount).G0().a(j, new y0(this, M0, (byte) 14));
         this.resourceProvider = new ji1(this);
-        this.t0 = new z67(0, false, false, this.resourceProvider);
-        this.u0 = new z67(0, false, true, this.resourceProvider);
-        this.v0 = new z67(0, true, false, this.resourceProvider);
-        this.w0 = new z67(0, true, true, this.resourceProvider);
+        this.t0 = new y67(0, false, false, this.resourceProvider);
+        this.u0 = new y67(0, false, true, this.resourceProvider);
+        this.v0 = new y67(0, true, false, this.resourceProvider);
+        this.w0 = new y67(0, true, true, this.resourceProvider);
     }
 
-    public static void e1(View view) {
+    public static void f1(View view) {
         if (view instanceof yh1) {
             ((yh1) view).updateColors();
-        } else if (view instanceof vpb) {
-            ((vpb) view).updateColors();
+        } else if (view instanceof xpb) {
+            ((xpb) view).updateColors();
         } else if (view instanceof bi1) {
             ((bi1) view).updateColors();
         } else if (view instanceof ii1) {
@@ -118,13 +118,17 @@ public class ki1 extends e implements jr7 {
         }
     }
 
-    public void A0() {
-        tb9 tb9Var = new tb9(getParentActivity(), this.resourceProvider);
-        this.N = tb9Var;
-        tb9Var.setSections(false);
+    public final void A0() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ki1.A0():void");
     }
 
-    public final View B0(int i) {
+    public void B0() {
+        ub9 ub9Var = new ub9(getParentActivity(), this.resourceProvider);
+        this.N = ub9Var;
+        ub9Var.setSections(false);
+    }
+
+    public final View C0(int i) {
         for (int i2 = 0; i2 < this.N.getChildCount(); i2++) {
             View childAt = this.N.getChildAt(i2);
             this.N.getClass();
@@ -135,19 +139,19 @@ public class ki1 extends e implements jr7 {
         return null;
     }
 
-    public int C0() {
-        return getMessagesController().l4.p2.f();
-    }
-
     public int D0() {
-        return 0;
+        return getMessagesController().l4.p2.f();
     }
 
     public int E0() {
         return 0;
     }
 
-    public final TLRPC.Document F0(TLRPC.StickerSet stickerSet) {
+    public int F0() {
+        return 0;
+    }
+
+    public final TLRPC.Document G0(TLRPC.StickerSet stickerSet) {
         if (stickerSet != null && stickerSet.thumb_document_id == 0) {
             TLRPC.TL_messages_stickerSet a0 = getMediaDataController().a0(stickerSet);
             if (!a0.documents.isEmpty()) {
@@ -157,7 +161,7 @@ public class ki1 extends e implements jr7 {
         return null;
     }
 
-    public final long G0(TLRPC.StickerSet stickerSet) {
+    public final long H0(TLRPC.StickerSet stickerSet) {
         if (stickerSet == null) {
             return 0L;
         }
@@ -171,36 +175,32 @@ public class ki1 extends e implements jr7 {
         return j;
     }
 
-    public int H0() {
+    public int I0() {
         return 2131752376;
     }
 
-    public int I0() {
+    public int J0() {
         return getMessagesController().l4.g2.f();
     }
 
-    public int J0() {
+    public int K0() {
         return 2131752377;
     }
 
-    public int K0() {
-        return 0;
-    }
-
     public int L0() {
-        return 3;
+        return 0;
     }
 
     public int M0() {
-        return getMessagesController().l4.f2.f();
+        return 3;
     }
 
     public int N0() {
-        return 2131752282;
+        return getMessagesController().l4.f2.f();
     }
 
     public int O0() {
-        return 0;
+        return 2131752282;
     }
 
     public int P0() {
@@ -208,53 +208,57 @@ public class ki1 extends e implements jr7 {
     }
 
     public int Q0() {
-        return 2131752220;
+        return 0;
     }
 
     public int R0() {
-        return getMessagesController().l4.o2.f();
+        return 2131752220;
     }
 
     public int S0() {
+        return getMessagesController().l4.o2.f();
+    }
+
+    public int T0() {
         return 2131752221;
     }
 
-    public final boolean T0() {
+    public final boolean U0() {
         if (this.e == this.f && this.h == this.n && this.r == this.s && this.w == this.x && bh3.a(this.y, this.E) && dg2.t(this.F, this.G)) {
             return false;
         }
         return true;
     }
 
-    public boolean U0() {
+    public boolean V0() {
         return false;
     }
 
-    public final void V0(org.telegram.tgnet.TLRPC.ChatFull r23, android.view.View r24, int r25) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ki1.V0(org.telegram.tgnet.TLRPC$ChatFull, android.view.View, int):void");
+    public final void W0(org.telegram.tgnet.TLRPC.ChatFull r23, android.view.View r24, int r25) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ki1.W0(org.telegram.tgnet.TLRPC$ChatFull, android.view.View, int):void");
     }
 
-    public final void W0(defpackage.kh1 r12) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ki1.W0(kh1):void");
+    public final void X0(defpackage.kh1 r12) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ki1.X0(kh1):void");
     }
 
-    public final void X0() {
-        ysb ysbVar = this.resourceProvider;
-        if (ysbVar instanceof ji1) {
-            ki1 ki1Var = ((ji1) ysbVar).a;
+    public final void Y0() {
+        atb atbVar = this.resourceProvider;
+        if (atbVar instanceof ji1) {
+            ki1 ki1Var = ((ji1) atbVar).a;
             ki1Var.K = !ki1Var.K;
-            ki1Var.j1();
-            ki1Var.f1(false);
+            ki1Var.k1();
+            ki1Var.g1(false);
         } else {
             this.K = !this.K;
-            j1();
+            k1();
         }
-        a1(this.K, true);
-        f1(false);
-        ctb.Em++;
+        b1(this.K, true);
+        g1(false);
+        etb.Em++;
     }
 
-    public final int Y0() {
+    public final int Z0() {
         vf7 d;
         vf7 vf7Var = null;
         int i = 0;
@@ -282,31 +286,31 @@ public class ki1 extends e implements jr7 {
             }
         }
         if (this.w != this.x) {
-            i = Math.max(i, M0());
+            i = Math.max(i, N0());
         }
         if (!bh3.a(this.y, this.E)) {
-            i = Math.max(i, I0());
+            i = Math.max(i, J0());
         }
         if (!dg2.t(this.F, this.G)) {
-            return Math.max(i, R0());
+            return Math.max(i, S0());
         }
         return i;
     }
 
-    public final void a1(boolean z, boolean z2) {
+    public final void b1(boolean z, boolean z2) {
         int i;
         if (this.q0 != z) {
             this.q0 = z;
             int i2 = 0;
             if (z2) {
-                r69 r69Var = this.L;
+                t69 t69Var = this.L;
                 if (z) {
-                    i2 = r69Var.e[0];
+                    i2 = t69Var.e[0];
                 }
-                r69Var.K(i2);
-                r69 r69Var2 = this.L;
-                if (r69Var2 != null) {
-                    r69Var2.start();
+                t69Var.K(i2);
+                t69 t69Var2 = this.L;
+                if (t69Var2 != null) {
+                    t69Var2.start();
                     return;
                 }
                 return;
@@ -325,16 +329,16 @@ public class ki1 extends e implements jr7 {
         }
     }
 
-    public final void b1() {
+    public final void c1() {
         if (getVisibleDialog() != null) {
             return;
         }
         AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, getResourceProvider(), getParentActivity());
-        String M0 = ve6.M0(2131752392, null);
+        String M0 = ue6.M0(2131752392, null);
         hd hdVar = alertDialog$Builder.a;
         hdVar.S = M0;
-        hdVar.U = ve6.M0(2131752391, null);
-        alertDialog$Builder.g(ve6.M0(2131751326, null), new ed(this) {
+        hdVar.U = ue6.M0(2131752391, null);
+        alertDialog$Builder.g(ue6.M0(2131751326, null), new ed(this) {
             public final ki1 b;
 
             {
@@ -350,12 +354,12 @@ public class ki1 extends e implements jr7 {
                         ki1Var.finishFragment();
                         return;
                     default:
-                        ki1Var.z0();
+                        ki1Var.A0();
                         return;
                 }
             }
         });
-        alertDialog$Builder.j(ve6.M0(2131754201, null), new ed(this) {
+        alertDialog$Builder.j(ue6.M0(2131754201, null), new ed(this) {
             public final ki1 b;
 
             {
@@ -371,30 +375,13 @@ public class ki1 extends e implements jr7 {
                         ki1Var.finishFragment();
                         return;
                     default:
-                        ki1Var.z0();
+                        ki1Var.A0();
                         return;
                 }
             }
         });
         showDialog(hdVar);
-        aub.X((TextView) hdVar.c(-2), ctb.q7, getResourceProvider());
-    }
-
-    public final void c1(TL_stories.TL_premium_boostsStatus tL_premium_boostsStatus) {
-        if (tL_premium_boostsStatus != null) {
-            TLRPC.Chat M0 = getMessagesController().M0(Long.valueOf(-this.a));
-            this.c = tL_premium_boostsStatus;
-            int i = tL_premium_boostsStatus.level;
-            this.b = i;
-            if (M0 != null) {
-                M0.level = i;
-            }
-            xh1 xh1Var = this.O;
-            if (xh1Var != null) {
-                xh1Var.f();
-            }
-            d1(true);
-        }
+        cub.X((TextView) hdVar.c(-2), etb.q7, getResourceProvider());
     }
 
     @Override
@@ -432,64 +419,64 @@ public class ki1 extends e implements jr7 {
             }
         }
         r8 r8Var = new r8(this, (byte) 21);
-        kqa kqaVar = this.simpleActionBar;
-        if (kqaVar != null) {
-            kqaVar.setBackButtonImage(2131231246);
-            this.simpleActionBar.setTitle(ve6.M0(2131752393, null));
+        lqa lqaVar = this.simpleActionBar;
+        if (lqaVar != null) {
+            lqaVar.setBackButtonImage(2131231246);
+            this.simpleActionBar.setTitle(ue6.M0(2131752393, null));
             this.simpleActionBar.setActionBarMenuOnItemClick(r8Var);
         } else {
             this.actionBar.setBackButtonImage(2131231246);
-            this.actionBar.setTitle(ve6.M0(2131752393, null));
+            this.actionBar.setTitle(ue6.M0(2131752393, null));
             this.actionBar.setActionBarMenuOnItemClick(r8Var);
         }
-        r69 r69Var = new r69(2131624237, gl.M(28.0f), gl.M(28.0f), true, null);
-        this.L = r69Var;
-        r69Var.h = true;
+        t69 t69Var = new t69(2131624237, gl.M(28.0f), gl.M(28.0f), true, null);
+        this.L = t69Var;
+        t69Var.h = true;
         if (!this.K) {
-            r69Var.K(0);
+            t69Var.K(0);
             this.L.H(0);
         } else {
-            r69Var.H(35);
+            t69Var.H(35);
             this.L.K(36);
         }
         this.L.a0 = true;
-        int v0 = ctb.v0(ctb.J9, this.resourceProvider);
+        int v0 = etb.v0(etb.J9, this.resourceProvider);
         this.L.L(v0, "Sunny");
         this.L.L(v0, "Path 6");
         this.L.L(v0, "Path");
         this.L.L(v0, "Path 5");
-        kqa kqaVar2 = this.simpleActionBar;
-        if (kqaVar2 != null) {
-            qqa F2 = kqaVar2.F();
-            r69 r69Var2 = this.L;
+        lqa lqaVar2 = this.simpleActionBar;
+        if (lqaVar2 != null) {
+            rqa F2 = lqaVar2.F();
+            t69 t69Var2 = this.L;
             F2.getClass();
-            d = F2.b(1, 0, null, r69Var2, gl.M(48.0f), null);
+            d = F2.b(1, 0, null, t69Var2, gl.M(48.0f), null);
         } else {
             d = this.actionBar.x().d(1, this.L);
         }
         this.M = d;
         FrameLayout frameLayout = new FrameLayout(context);
-        i1();
-        A0();
+        j1();
+        B0();
         if (!this.d) {
             setHasOwnBackground(true);
             this.N.setSectionsDrawBackground(true);
         } else {
-            this.N.setBackgroundColor(getThemedColor(ctb.a7));
+            this.N.setBackgroundColor(getThemedColor(etb.a7));
         }
-        tb9 tb9Var = this.N;
+        ub9 ub9Var = this.N;
         xh1 xh1Var = new xh1(this);
         this.O = xh1Var;
-        tb9Var.setAdapter(xh1Var);
-        new s85(3);
-        this.N.setLayoutManager(new b86());
-        tb9 tb9Var2 = this.N;
+        ub9Var.setAdapter(xh1Var);
+        new r85(3);
+        this.N.setLayoutManager(new a86());
+        ub9 ub9Var2 = this.N;
         if (this.d) {
             f = 68.0f;
         } else {
             f = 0.0f;
         }
-        frameLayout.addView(tb9Var2, uxe.d(-1, -1.0f, 119, 0.0f, 0.0f, 0.0f, f));
+        frameLayout.addView(ub9Var2, vxe.d(-1, -1.0f, 119, 0.0f, 0.0f, 0.0f, f));
         this.N.setOnItemClickListener(new l0(this, N0, (byte) 5));
         fd3 fd3Var = new fd3();
         fd3Var.n(350L);
@@ -500,27 +487,65 @@ public class ki1 extends e implements jr7 {
         o51 o51Var = new o51(this.resourceProvider, context, true);
         o51Var.setRoundRadius(24);
         this.Q = o51Var;
-        o51Var.i(ve6.M0(2131754203, null), false, true);
+        o51Var.i(ue6.M0(2131754203, null), false, true);
         this.Q.setOnClickListener(new f91(this, (byte) 7));
-        d1(false);
+        e1(false);
         FrameLayout frameLayout2 = new FrameLayout(context);
         this.P = frameLayout2;
         if (this.d) {
-            aub.h(ctb.a7, getResourceProvider(), frameLayout2);
+            cub.h(etb.a7, getResourceProvider(), frameLayout2);
         } else {
             frameLayout2.setBackground(getBaseSimpleGlass().d(this.P));
         }
-        this.P.addView(this.Q, uxe.d(-1, 48.0f, 80, 10.0f, 10.0f, 10.0f, 10.0f));
-        frameLayout.addView(this.P, uxe.e(-1, 68, 80));
+        this.P.addView(this.Q, vxe.d(-1, 48.0f, 80, 10.0f, 10.0f, 10.0f, 10.0f));
+        frameLayout.addView(this.P, vxe.e(-1, 68, 80));
         setBulletinDelegate(new fy(this, (byte) 5));
         this.fragmentView = frameLayout;
         return frameLayout;
     }
 
-    public void d1(boolean z) {
+    public final void d1(TL_stories.TL_premium_boostsStatus tL_premium_boostsStatus) {
+        if (tL_premium_boostsStatus != null) {
+            TLRPC.Chat M0 = getMessagesController().M0(Long.valueOf(-this.a));
+            this.c = tL_premium_boostsStatus;
+            int i = tL_premium_boostsStatus.level;
+            this.b = i;
+            if (M0 != null) {
+                M0.level = i;
+            }
+            xh1 xh1Var = this.O;
+            if (xh1Var != null) {
+                xh1Var.f();
+            }
+            e1(true);
+        }
+    }
+
+    public void didReceivedNotification(int i, int i2, Object... objArr) {
+        int i3 = or7.q3;
+        long j = this.a;
+        if (i == i3) {
+            if (j == ((Long) objArr[2]).longValue()) {
+                d1((TL_stories.TL_premium_boostsStatus) objArr[0]);
+            }
+        } else if (i == or7.W2) {
+            if (!((Boolean) objArr[1]).booleanValue()) {
+                getMessagesController().G0().a(j, new oh1(this, (byte) 2));
+            }
+        } else if (i == or7.y1 && j == ((Long) objArr[0]).longValue()) {
+            wn5 wn5Var = this.parentLayout;
+            if (wn5Var != null && wn5Var.getLastFragment() == this) {
+                finishFragment();
+            } else {
+                removeSelfFromStack();
+            }
+        }
+    }
+
+    public void e1(boolean z) {
         if (this.Q != null && this.c != null) {
-            int Y0 = Y0();
-            if (this.b >= Y0) {
+            int Z0 = Z0();
+            if (this.b >= Z0) {
                 this.Q.g(null, z);
                 return;
             }
@@ -531,73 +556,60 @@ public class ki1 extends e implements jr7 {
                 this.J.setSpan(zn2Var, 0, 1, 33);
             }
             SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-            spannableStringBuilder.append((CharSequence) this.J).append((CharSequence) ve6.G(Y0, "BoostLevelRequired", new Object[0]));
+            spannableStringBuilder.append((CharSequence) this.J).append((CharSequence) ue6.G(Z0, "BoostLevelRequired", new Object[0]));
             this.Q.g(spannableStringBuilder, z);
         }
     }
 
-    public void didReceivedNotification(int i, int i2, Object... objArr) {
-        int i3 = nr7.q3;
-        long j = this.a;
-        if (i == i3) {
-            if (j == ((Long) objArr[2]).longValue()) {
-                c1((TL_stories.TL_premium_boostsStatus) objArr[0]);
-            }
-        } else if (i == nr7.W2) {
-            if (!((Boolean) objArr[1]).booleanValue()) {
-                getMessagesController().G0().a(j, new oh1(this, (byte) 2));
-            }
-        } else if (i == nr7.y1 && j == ((Long) objArr[0]).longValue()) {
-            xn5 xn5Var = this.parentLayout;
-            if (xn5Var != null && xn5Var.getLastFragment() == this) {
-                finishFragment();
-            } else {
-                removeSelfFromStack();
-            }
-        }
-    }
-
-    public void f1(boolean z) {
+    public void g1(boolean z) {
         int themedColor;
-        kqa kqaVar = this.simpleActionBar;
-        if (kqaVar != null) {
-            kqaVar.updateColors();
+        lqa lqaVar = this.simpleActionBar;
+        if (lqaVar != null) {
+            lqaVar.updateColors();
         } else {
             org.telegram.ui.ActionBar.a aVar = this.actionBar;
             int i = -1;
             if (this.d && this.s != -1) {
                 themedColor = -1;
             } else {
-                themedColor = getThemedColor(ctb.A8);
+                themedColor = getThemedColor(etb.A8);
             }
             aVar.setTitleColor(themedColor);
             org.telegram.ui.ActionBar.a aVar2 = this.actionBar;
             if (!this.d || this.s == -1) {
-                i = getThemedColor(ctb.v8);
+                i = getThemedColor(etb.v8);
             }
             aVar2.L(i, false);
-            this.actionBar.K(getThemedColor(ctb.t8), false);
+            this.actionBar.K(getThemedColor(etb.t8), false);
         }
         if (!z) {
             this.O.f();
             gl.e0(this.N, new mm0(this));
             if (this.d) {
-                this.P.setBackgroundColor(getThemedColor(ctb.a7));
+                this.P.setBackgroundColor(getThemedColor(etb.a7));
             }
             this.Q.updateColors();
             setNavigationBarColor(getNavigationBarColor());
         }
     }
 
-    public final void g1(boolean z) {
-        a87 messageObject;
-        View B0 = B0(this.T);
-        View B02 = B0(this.U ? 1 : 0);
-        View B03 = B0(this.V);
-        View B04 = B0(this.X);
-        if (B0 instanceof vvb) {
-            vvb vvbVar = (vvb) B0;
-            yc2[] cells = vvbVar.getCells();
+    @Override
+    public final ub9 getListViewForSimpleGlass() {
+        if (!this.d) {
+            return this.N;
+        }
+        return null;
+    }
+
+    public final void h1(boolean z) {
+        z77 messageObject;
+        View C0 = C0(this.T);
+        View C02 = C0(this.U ? 1 : 0);
+        View C03 = C0(this.V);
+        View C04 = C0(this.X);
+        if (C0 instanceof xvb) {
+            xvb xvbVar = (xvb) C0;
+            yc2[] cells = xvbVar.getCells();
             for (int i = 0; i < cells.length; i++) {
                 yc2 yc2Var = cells[i];
                 if (yc2Var != null && (messageObject = yc2Var.getMessageObject()) != null) {
@@ -607,22 +619,22 @@ public class ki1 extends e implements jr7 {
                     cells[i].invalidate();
                 }
             }
-            Drawable e = dr8.e(this.I, this.currentAccount, this.G, this.K);
+            Drawable e = er8.e(this.I, this.currentAccount, this.G, this.K);
             this.I = e;
-            vvbVar.setOverrideBackground(e);
+            xvbVar.setOverrideBackground(e);
         }
-        if (B02 instanceof m88) {
-            ((m88) B02).a(this.f, z);
-        } else if (B02 instanceof bi1) {
-            ((bi1) B02).a(this.f, z);
+        if (C02 instanceof n88) {
+            ((n88) C02).a(this.f, z);
+        } else if (C02 instanceof bi1) {
+            ((bi1) C02).a(this.f, z);
         }
-        if (B03 instanceof yh1) {
-            yh1 yh1Var = (yh1) B03;
+        if (C03 instanceof yh1) {
+            yh1 yh1Var = (yh1) C03;
             yh1Var.a(this.currentAccount, this.f, true);
             yh1Var.c(this.n, false, z);
         }
-        if (B04 instanceof ii1) {
-            ii1 ii1Var = (ii1) B04;
+        if (C04 instanceof ii1) {
+            ii1 ii1Var = (ii1) C04;
             String h = dg2.h(this.G);
             if (h == null && this.G == null && this.H != null) {
                 h = "❌";
@@ -632,89 +644,94 @@ public class ki1 extends e implements jr7 {
         }
     }
 
-    @Override
-    public final tb9 getListViewForSimpleGlass() {
-        if (!this.d) {
-            return this.N;
-        }
-        return null;
-    }
-
-    public final void h1() {
+    public final void i1() {
         TLRPC.StickerSet stickerSet;
         TLRPC.StickerSet stickerSet2;
-        View B0 = B0(this.a0);
-        View B02 = B0(this.c0);
-        View B03 = B0(this.d0);
-        View B04 = B0(this.g0);
-        View B05 = B0(this.i0);
-        View B06 = B0(this.k0);
-        if (B0 instanceof di1) {
+        View C0 = C0(this.a0);
+        View C02 = C0(this.c0);
+        View C03 = C0(this.d0);
+        View C04 = C0(this.g0);
+        View C05 = C0(this.i0);
+        View C06 = C0(this.k0);
+        if (C0 instanceof di1) {
             TLRPC.EmojiStatus emojiStatus = this.E;
             if (emojiStatus instanceof TLRPC.TL_emojiStatusCollectible) {
-                di1 di1Var = (di1) B0;
+                di1 di1Var = (di1) C0;
                 ci1 ci1Var = di1Var.b;
                 vf7 a = vf7.a(emojiStatus);
                 ci1Var.c(a, true);
                 di1Var.a.c(a, true);
                 ci1Var.d(((TLRPC.TL_emojiStatusCollectible) this.E).pattern_document_id, true, true);
             } else {
-                di1 di1Var2 = (di1) B0;
+                di1 di1Var2 = (di1) C0;
                 ci1 ci1Var2 = di1Var2.b;
                 int i = this.s;
                 ci1Var2.b(i, true);
                 di1Var2.a.b(di1Var2.h.currentAccount, i, true);
                 ci1Var2.d(this.x, false, true);
             }
-            di1 di1Var3 = (di1) B0;
+            di1 di1Var3 = (di1) C0;
             ci1 ci1Var3 = di1Var3.b;
             ci1Var3.e(bh3.f(this.E), false, true);
             ci1Var3.a(this.f);
             di1Var3.updateColors();
         }
-        if (B02 instanceof m88) {
-            ((m88) B02).a(this.s, true);
-        } else if (B02 instanceof bi1) {
-            ((bi1) B02).a(this.f, true);
+        if (C02 instanceof n88) {
+            ((n88) C02).a(this.s, true);
+        } else if (C02 instanceof bi1) {
+            ((bi1) C02).a(this.f, true);
         }
-        if (B03 instanceof yh1) {
-            yh1 yh1Var = (yh1) B03;
+        if (C03 instanceof yh1) {
+            yh1 yh1Var = (yh1) C03;
             yh1Var.a(this.currentAccount, this.s, false);
             yh1Var.c(this.x, false, true);
         }
-        if (B04 instanceof yh1) {
+        if (C04 instanceof yh1) {
             TLRPC.EmojiStatus emojiStatus2 = this.E;
             if (emojiStatus2 instanceof TLRPC.TL_emojiStatusCollectible) {
-                ((yh1) B04).b(vf7.a(emojiStatus2));
+                ((yh1) C04).b(vf7.a(emojiStatus2));
             } else {
-                ((yh1) B04).a(this.currentAccount, this.s, false);
+                ((yh1) C04).a(this.currentAccount, this.s, false);
             }
-            ((yh1) B04).c(bh3.f(this.E), bh3.A(this.E), true);
+            ((yh1) C04).c(bh3.f(this.E), bh3.A(this.E), true);
         }
-        boolean z = B05 instanceof yh1;
+        boolean z = C05 instanceof yh1;
         long j = this.a;
         if (z) {
-            yh1 yh1Var2 = (yh1) B05;
+            yh1 yh1Var2 = (yh1) C05;
             yh1Var2.a(this.currentAccount, this.s, false);
             TLRPC.ChatFull N0 = getMessagesController().N0(-j);
             if (N0 != null && (stickerSet2 = N0.emojiset) != null) {
-                yh1Var2.c(G0(stickerSet2), false, false);
+                yh1Var2.c(H0(stickerSet2), false, false);
             } else {
                 yh1Var2.c(0L, false, false);
             }
         }
-        if (B06 instanceof yh1) {
+        if (C06 instanceof yh1) {
             TLRPC.ChatFull N02 = getMessagesController().N0(-j);
             if (N02 != null && (stickerSet = N02.stickerset) != null) {
-                ((yh1) B06).d(F0(stickerSet));
+                ((yh1) C06).d(G0(stickerSet));
             } else {
-                ((yh1) B06).c(0L, false, false);
+                ((yh1) C06).c(0L, false, false);
             }
         }
-        i1();
+        j1();
     }
 
-    public void i1() {
+    @Override
+    public final boolean isSupportEdgeToEdge() {
+        return !this.d;
+    }
+
+    @Override
+    public final boolean isSwipeBackEnabled(MotionEvent motionEvent) {
+        if (U0() && this.b >= Z0()) {
+            return false;
+        }
+        return true;
+    }
+
+    public void j1() {
         xh1 xh1Var;
         xh1 xh1Var2;
         boolean z = false;
@@ -754,28 +771,15 @@ public class ki1 extends e implements jr7 {
         this.h0 = i2 + 2;
     }
 
-    @Override
-    public final boolean isSupportEdgeToEdge() {
-        return !this.d;
-    }
-
-    @Override
-    public final boolean isSwipeBackEnabled(MotionEvent motionEvent) {
-        if (T0() && this.b >= Y0()) {
-            return false;
-        }
-        return true;
-    }
-
-    public final void j1() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ki1.j1():void");
+    public final void k1() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ki1.k1():void");
     }
 
     @Override
     public final boolean onBackPressed(boolean z) {
-        if (this.b >= Y0() && T0()) {
+        if (this.b >= Z0() && U0()) {
             if (z) {
-                b1();
+                c1();
                 return false;
             }
             return false;
@@ -786,18 +790,18 @@ public class ki1 extends e implements jr7 {
     @Override
     public boolean onFragmentCreate() {
         getMediaDataController().a1();
-        getNotificationCenter().b(this, nr7.W2);
-        getNotificationCenter().b(this, nr7.q3);
-        getNotificationCenter().b(this, nr7.y1);
+        getNotificationCenter().b(this, or7.W2);
+        getNotificationCenter().b(this, or7.q3);
+        getNotificationCenter().b(this, or7.y1);
         return super.onFragmentCreate();
     }
 
     @Override
     public void onFragmentDestroy() {
         super.onFragmentDestroy();
-        getNotificationCenter().n(this, nr7.W2);
-        getNotificationCenter().n(this, nr7.q3);
-        getNotificationCenter().n(this, nr7.y1);
+        getNotificationCenter().n(this, or7.W2);
+        getNotificationCenter().n(this, or7.q3);
+        getNotificationCenter().n(this, or7.y1);
     }
 
     @Override
@@ -820,22 +824,22 @@ public class ki1 extends e implements jr7 {
     public final void onThemeColorsChanged() {
         super.onThemeColorsChanged();
         try {
-            y0();
+            z0();
         } catch (Exception e) {
-            ae4.g(e, true);
+            zd4.g(e, true);
         }
     }
 
     @Override
     public final void onViewCreated(View view) {
         super.onViewCreated(view);
-        lt5 lt5Var = this.mSystemInsets;
-        onInsets(lt5Var.a, lt5Var.b, lt5Var.c, lt5Var.d);
+        kt5 kt5Var = this.mSystemInsets;
+        onInsets(kt5Var.a, kt5Var.b, kt5Var.c, kt5Var.d);
     }
 
     @Override
-    public final void setResourceProvider(ysb ysbVar) {
-        this.r0 = ysbVar;
+    public final void setResourceProvider(atb atbVar) {
+        this.r0 = atbVar;
     }
 
     @Override
@@ -843,7 +847,7 @@ public class ki1 extends e implements jr7 {
         return !this.d;
     }
 
-    public final void x0() {
+    public final void y0() {
         int themedColor;
         org.telegram.ui.ActionBar.a aVar = this.actionBar;
         if (aVar == null) {
@@ -853,36 +857,32 @@ public class ki1 extends e implements jr7 {
         if (this.d && this.s != -1) {
             themedColor = -1;
         } else {
-            themedColor = getThemedColor(ctb.A8);
+            themedColor = getThemedColor(etb.A8);
         }
         aVar.setTitleColor(themedColor);
         org.telegram.ui.ActionBar.a aVar2 = this.actionBar;
         if (!this.d || this.s == -1) {
-            i = getThemedColor(ctb.v8);
+            i = getThemedColor(etb.v8);
         }
         aVar2.L(i, false);
     }
 
-    public void y0() {
-        x0();
+    public void z0() {
+        y0();
         org.telegram.ui.ActionBar.a aVar = this.actionBar;
         if (aVar != null) {
-            aVar.setBackgroundColor(getThemedColor(ctb.s8));
+            aVar.setBackgroundColor(getThemedColor(etb.s8));
         }
-        tb9 tb9Var = this.N;
-        if (tb9Var != null && this.d) {
-            tb9Var.setBackgroundColor(getThemedColor(ctb.a7));
+        ub9 ub9Var = this.N;
+        if (ub9Var != null && this.d) {
+            ub9Var.setBackgroundColor(getThemedColor(etb.a7));
         }
         FrameLayout frameLayout = this.P;
         if (frameLayout != null) {
-            frameLayout.setBackgroundColor(getThemedColor(ctb.a7));
+            frameLayout.setBackgroundColor(getThemedColor(etb.a7));
         }
     }
 
-    public final void z0() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ki1.z0():void");
-    }
-
-    public void Z0(int i) {
+    public void a1(int i) {
     }
 }

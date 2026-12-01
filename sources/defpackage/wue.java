@@ -1,12 +1,5 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public abstract class wue {
-    public static Object a(Parcel parcel, Parcelable.Creator creator) {
-        if (parcel.readInt() != 0) {
-            return creator.createFromParcel(parcel);
-        }
-        return null;
-    }
+import java.util.RandomAccess;
+public abstract class wue extends xoe implements h6f, RandomAccess {
 }

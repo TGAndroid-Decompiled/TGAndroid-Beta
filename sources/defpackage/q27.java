@@ -1,4 +1,6 @@
 package defpackage;
+
+import java.util.List;
 public interface q27 {
-    void f(cl8 cl8Var, b07 b07Var);
+    void c(el8 el8Var, a07 a07Var, List list);
 }

@@ -1,47 +1,253 @@
 package defpackage;
 
-import java.io.Serializable;
-public final class z18 implements Serializable {
-    public final Object a;
-    public final Object b;
+import android.content.Context;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.drawable.BitmapDrawable;
+import android.graphics.drawable.Drawable;
+import android.view.MotionEvent;
+import android.view.View;
+import android.widget.FrameLayout;
+import java.util.HashMap;
+import java.util.Map;
+import org.telegram.ui.PhotoViewer;
+public final class z18 extends FrameLayout {
+    public Bitmap a;
+    public HashMap b;
+    public boolean c;
+    public BitmapDrawable d;
+    public boolean e;
+    public boolean f;
+    public y18 h;
+    public boolean n;
+    public final f87 r;
 
-    public z18(Object obj, Object obj2) {
-        this.a = obj;
-        this.b = obj2;
+    public z18(Context context) {
+        super(context);
+        this.e = true;
+        this.r = new f87(this, (byte) 6);
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    public final void a() {
+        this.a = null;
+        this.d = null;
+        setBackground(null);
+        HashMap hashMap = this.b;
+        if (hashMap != null) {
+            hashMap.clear();
         }
-        if (!(obj instanceof z18)) {
-            return false;
+        removeAllViews();
+    }
+
+    public final void b(java.util.ArrayList r26, boolean r27, boolean r28, boolean r29) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.z18.b(java.util.ArrayList, boolean, boolean, boolean):void");
+    }
+
+    public final void c() {
+        this.f = false;
+        int childCount = getChildCount();
+        for (int i = 0; i < childCount; i++) {
+            getChildAt(i).setVisibility(0);
         }
-        z18 z18Var = (z18) obj;
-        if (vu5.a(this.a, z18Var.a) && vu5.a(this.b, z18Var.b)) {
-            return true;
+        setBackground(this.d);
+    }
+
+    public final void d() {
+        y18 y18Var;
+        long j;
+        boolean z;
+        if (this.b != null && (y18Var = this.h) != null) {
+            PhotoViewer photoViewer = ((qe8) y18Var).a;
+            Drawable[] drawableArr = PhotoViewer.e9;
+            rkc rkcVar = photoViewer.G2;
+            if (rkcVar != null) {
+                j = rkcVar.S();
+            } else {
+                j = 0;
+            }
+            for (Map.Entry entry : this.b.entrySet()) {
+                tjc tjcVar = (tjc) entry.getValue();
+                if (tjcVar.a == 11) {
+                    boolean z2 = true;
+                    int i = 0;
+                    if (!this.f && j >= tjcVar.V && j < tjcVar.W) {
+                        z = true;
+                    } else {
+                        z = false;
+                    }
+                    View view = (View) entry.getKey();
+                    if (view.getVisibility() != 0) {
+                        z2 = false;
+                    }
+                    if (z2 != z) {
+                        if (!z) {
+                            i = 4;
+                        }
+                        view.setVisibility(i);
+                    }
+                    if (z && (view instanceof uv3)) {
+                        ((uv3) view).A(j);
+                    }
+                }
+            }
         }
+    }
+
+    @Override
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
         return false;
     }
 
-    public final int hashCode() {
-        int hashCode;
-        int i = 0;
-        Object obj = this.a;
-        if (obj == null) {
-            hashCode = 0;
-        } else {
-            hashCode = obj.hashCode();
+    @Override
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        if (!this.e) {
+            return false;
         }
-        int i2 = hashCode * 31;
-        Object obj2 = this.b;
-        if (obj2 != null) {
-            i = obj2.hashCode();
-        }
-        return i2 + i;
+        return super.drawChild(canvas, view, j);
     }
 
-    public final String toString() {
-        return "(" + this.a + ", " + this.b + ')';
+    public Bitmap getBitmap() {
+        return this.a;
+    }
+
+    public Bitmap getThumb() {
+        float measuredWidth = getMeasuredWidth();
+        float measuredHeight = getMeasuredHeight();
+        float max = Math.max(measuredWidth / gl.M(120.0f), measuredHeight / gl.M(120.0f));
+        Bitmap createBitmap = Bitmap.createBitmap((int) (measuredWidth / max), (int) (measuredHeight / max), Bitmap.Config.ARGB_8888);
+        Canvas canvas = new Canvas(createBitmap);
+        float f = 1.0f / max;
+        canvas.scale(f, f);
+        draw(canvas);
+        return createBitmap;
+    }
+
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        f87 f87Var = this.r;
+        removeCallbacks(f87Var);
+        if (this.n) {
+            postOnAnimation(f87Var);
+        }
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        removeCallbacks(this.r);
+        super.onDetachedFromWindow();
+    }
+
+    @Override
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        return false;
+    }
+
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        int i5;
+        int i6;
+        int i7;
+        int measuredHeight;
+        if (this.b != null) {
+            int measuredWidth = getMeasuredWidth();
+            int measuredHeight2 = getMeasuredHeight();
+            int childCount = getChildCount();
+            for (int i8 = 0; i8 < childCount; i8++) {
+                View childAt = getChildAt(i8);
+                tjc tjcVar = (tjc) this.b.get(childAt);
+                if (tjcVar != null) {
+                    int measuredWidth2 = childAt.getMeasuredWidth();
+                    int measuredHeight3 = childAt.getMeasuredHeight();
+                    if (childAt instanceof uv3) {
+                        if (tjcVar.A) {
+                            i5 = ((int) (((tjcVar.f / 2.0f) + tjcVar.c) * measuredWidth)) - (childAt.getMeasuredWidth() / 2);
+                            i7 = (int) (((tjcVar.g / 2.0f) + tjcVar.d) * measuredHeight2);
+                            measuredHeight = childAt.getMeasuredHeight() / 2;
+                        } else {
+                            i5 = ((int) (measuredWidth * tjcVar.y)) - (childAt.getMeasuredWidth() / 2);
+                            i7 = (int) (measuredHeight2 * tjcVar.z);
+                            measuredHeight = childAt.getMeasuredHeight() / 2;
+                        }
+                        i6 = i7 - measuredHeight;
+                    } else {
+                        i5 = (int) (measuredWidth * tjcVar.c);
+                        i6 = (int) (measuredHeight2 * tjcVar.d);
+                    }
+                    childAt.layout(i5, i6, measuredWidth2 + i5, measuredHeight3 + i6);
+                }
+            }
+        }
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        float f;
+        this.c = true;
+        setMeasuredDimension(View.MeasureSpec.getSize(i), View.MeasureSpec.getSize(i2));
+        if (this.b != null) {
+            int measuredWidth = getMeasuredWidth();
+            int measuredHeight = getMeasuredHeight();
+            int childCount = getChildCount();
+            for (int i3 = 0; i3 < childCount; i3++) {
+                View childAt = getChildAt(i3);
+                tjc tjcVar = (tjc) this.b.get(childAt);
+                if (tjcVar != null) {
+                    if (childAt instanceof uv3) {
+                        childAt.measure(View.MeasureSpec.makeMeasureSpec(tjcVar.q, 1073741824), 0);
+                        if (tjcVar.A) {
+                            f = (tjcVar.f * getMeasuredWidth()) / tjcVar.q;
+                        } else {
+                            f = tjcVar.v * ((tjcVar.w * measuredWidth) / tjcVar.q);
+                        }
+                        childAt.setScaleX(f);
+                        childAt.setScaleY(f);
+                    } else {
+                        childAt.measure(View.MeasureSpec.makeMeasureSpec((int) (measuredWidth * tjcVar.f), 1073741824), View.MeasureSpec.makeMeasureSpec((int) (measuredHeight * tjcVar.g), 1073741824));
+                    }
+                }
+            }
+        }
+        this.c = false;
+    }
+
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        return false;
+    }
+
+    @Override
+    public final void requestLayout() {
+        if (this.c) {
+            return;
+        }
+        super.requestLayout();
+    }
+
+    @Override
+    public void setAlpha(float f) {
+        super.setAlpha(f);
+        BitmapDrawable bitmapDrawable = this.d;
+        if (bitmapDrawable != null) {
+            bitmapDrawable.setAlpha((int) (255.0f * f));
+        }
+        int childCount = getChildCount();
+        for (int i = 0; i < childCount; i++) {
+            View childAt = getChildAt(i);
+            if (childAt != null && childAt.getParent() == this) {
+                childAt.setAlpha(f);
+            }
+        }
+    }
+
+    public void setBitmap(Bitmap bitmap) {
+        this.a = bitmap;
+        BitmapDrawable bitmapDrawable = new BitmapDrawable(bitmap);
+        this.d = bitmapDrawable;
+        setBackground(bitmapDrawable);
+    }
+
+    public void setVideoPosition(y18 y18Var) {
+        this.h = y18Var;
     }
 }

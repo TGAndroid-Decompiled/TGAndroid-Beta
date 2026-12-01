@@ -1,17 +1,22 @@
 package defpackage;
-public final class ktd implements gv7 {
-    public static final ktd a = new Object();
 
-    static {
-        nsb.z(nsb.p(tid.class, nsb.t(nsb.p(tid.class, nsb.t(nsb.p(tid.class, nsb.t(nsb.p(tid.class, nsb.t(nsb.p(tid.class, new mhd(1)), 2)), 3)), 4)), 5)));
+import java.util.AbstractMap;
+public final class ktd extends hsd {
+    public final qtd r;
+
+    public ktd(qtd qtdVar) {
+        super((byte) 4);
+        this.r = qtdVar;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            hv7 hv7Var = (hv7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final Object get(int i) {
+        ytd ytdVar = this.r.s;
+        return new AbstractMap.SimpleImmutableEntry(ytdVar.c.x.get(i), ytdVar.d.get(i));
+    }
+
+    @Override
+    public final int size() {
+        return this.r.s.d.size();
     }
 }

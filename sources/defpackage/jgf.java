@@ -1,16 +1,5 @@
 package defpackage;
 
-import android.util.Log;
-public abstract class jgf {
-    public static void a(String str) {
-        boolean isLoggable;
-        if (Log.isLoggable("FirebaseAppIndex", 3)) {
-            isLoggable = true;
-        } else {
-            isLoggable = Log.isLoggable("FirebaseAppIndex", 3);
-        }
-        if (isLoggable) {
-            Log.d("FirebaseAppIndex", str);
-        }
-    }
+import android.os.IInterface;
+public interface jgf extends IInterface {
 }

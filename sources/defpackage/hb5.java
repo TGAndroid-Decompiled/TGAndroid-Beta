@@ -1,7 +1,8 @@
 package defpackage;
 
-import android.view.ViewTreeObserver;
-public final class hb5 implements ViewTreeObserver.OnPreDrawListener {
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class hb5 extends AnimatorListenerAdapter {
     public final byte a;
     public final jc5 b;
 
@@ -11,22 +12,18 @@ public final class hb5 implements ViewTreeObserver.OnPreDrawListener {
     }
 
     @Override
-    public final boolean onPreDraw() {
+    public final void onAnimationEnd(Animator animator) {
         byte b = this.a;
         jc5 jc5Var = this.b;
         switch (b) {
             case 0:
-                jc5Var.F1.getViewTreeObserver().removeOnPreDrawListener(this);
-                jc5Var.P3.h(null);
-                gl.W3(jc5Var.a4);
-                jc5Var.b.requestLayout();
-                return false;
+                jc5Var.K1.setVisibility(4);
+                jc5Var.L1.setVisibility(4);
+                jc5Var.J1.setVisibility(4);
+                return;
             default:
-                jc5Var.F1.getViewTreeObserver().removeOnPreDrawListener(this);
-                jc5Var.P3.h(null);
-                gl.W3(jc5Var.a4);
-                jc5Var.b.requestLayout();
-                return false;
+                jc5Var.W1 = null;
+                return;
         }
     }
 }

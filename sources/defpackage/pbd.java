@@ -1,128 +1,79 @@
 package defpackage;
 
-import android.content.Context;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.Map;
-import java.util.Set;
-import java.util.concurrent.locks.ReentrantLock;
-public final class pbd implements Runnable {
-    public final sbd a;
-    public final byte b;
-    public final sbd c;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.util.Log;
+public final class pbd extends acd {
+    public final byte b = 0;
+    public final Object c;
     public final Object d;
 
-    public pbd(sbd sbdVar, Object obj, byte b) {
-        this.b = b;
-        this.c = sbdVar;
-        this.a = sbdVar;
-        this.d = obj;
-    }
-
-    public final void a() {
-        xpa xpaVar;
-        Set set;
-        byte b = this.b;
-        int i = 0;
-        Object obj = this.d;
-        sbd sbdVar = this.c;
-        switch (b) {
-            case 0:
-                z25 z25Var = sbdVar.d;
-                tbd tbdVar = sbdVar.a.e;
-                Context context = sbdVar.c;
-                pob pobVar = new pob(z25Var);
-                ArrayList arrayList = new ArrayList();
-                ArrayList arrayList2 = new ArrayList();
-                HashMap hashMap = (HashMap) obj;
-                for (t25 t25Var : hashMap.keySet()) {
-                    if (t25Var.v() && !((nbd) hashMap.get(t25Var)).c) {
-                        arrayList.add(t25Var);
-                    } else {
-                        arrayList2.add(t25Var);
-                    }
-                }
-                int i2 = -1;
-                if (arrayList.isEmpty()) {
-                    int size = arrayList2.size();
-                    while (i < size) {
-                        i2 = pobVar.k(context, (t25) arrayList2.get(i));
-                        i++;
-                        if (i2 == 0) {
-                        }
-                    }
-                } else {
-                    int size2 = arrayList.size();
-                    while (i < size2) {
-                        i2 = pobVar.k(context, (t25) arrayList.get(i));
-                        i++;
-                        if (i2 != 0) {
-                        }
-                    }
-                }
-                if (i2 != 0) {
-                    tbdVar.sendMessage(tbdVar.obtainMessage(1, new obd(this, sbdVar, new zt2(i2, null, null))));
-                    return;
-                }
-                if (sbdVar.y && (xpaVar = sbdVar.w) != null) {
-                    xpaVar.a(new rg0(xpaVar));
-                }
-                for (t25 t25Var2 : hashMap.keySet()) {
-                    qg0 qg0Var = (qg0) hashMap.get(t25Var2);
-                    if (t25Var2.v() && pobVar.k(context, t25Var2) != 0) {
-                        tbdVar.sendMessage(tbdVar.obtainMessage(1, new lbd(this, sbdVar, qg0Var)));
-                    } else {
-                        t25Var2.a(qg0Var);
-                    }
-                }
-                return;
-            default:
-                acd acdVar = sbdVar.a;
-                vbd vbdVar = acdVar.o;
-                ef4 ef4Var = sbdVar.I;
-                if (ef4Var == null) {
-                    set = Collections.EMPTY_SET;
-                } else {
-                    HashSet hashSet = new HashSet((Set) ef4Var.b);
-                    Map map = (Map) ef4Var.d;
-                    for (yn ynVar : map.keySet()) {
-                        if (!acdVar.i.containsKey(ynVar.b)) {
-                            map.get(ynVar).getClass();
-                            kic.d();
-                            return;
-                        }
-                    }
-                    set = hashSet;
-                }
-                vbdVar.G = set;
-                ArrayList arrayList3 = (ArrayList) obj;
-                int size3 = arrayList3.size();
-                while (i < size3) {
-                    ((t25) arrayList3.get(i)).j(sbdVar.F, acdVar.o.G);
-                    i++;
-                }
-                return;
-        }
+    public pbd(qbd qbdVar, zbd zbdVar, zt2 zt2Var) {
+        super(zbdVar);
+        this.c = zt2Var;
+        this.d = qbdVar;
     }
 
     @Override
-    public final void run() {
-        sbd sbdVar = this.a;
-        ReentrantLock reentrantLock = sbdVar.b;
-        reentrantLock.lock();
-        try {
-            try {
-                if (!Thread.interrupted()) {
-                    a();
+    public final void a() {
+        wl5 o9dVar;
+        byte b = this.b;
+        Object obj = this.d;
+        Object obj2 = this.c;
+        switch (b) {
+            case 0:
+                ((qbd) obj).c.g((zt2) obj2);
+                return;
+            default:
+                tbd tbdVar = (tbd) obj2;
+                mdd mddVar = (mdd) obj;
+                if (tbdVar.i(0)) {
+                    zt2 zt2Var = mddVar.b;
+                    if (zt2Var.c()) {
+                        vdd vddVar = mddVar.c;
+                        x1f.h(vddVar);
+                        zt2 zt2Var2 = vddVar.c;
+                        if (!zt2Var2.c()) {
+                            String valueOf = String.valueOf(zt2Var2);
+                            Log.wtf("GACConnecting", "Sign-in succeeded with resolve account failure: ".concat(valueOf), new Exception());
+                            tbdVar.g(zt2Var2);
+                            return;
+                        }
+                        tbdVar.E = true;
+                        IBinder iBinder = vddVar.b;
+                        if (iBinder == null) {
+                            o9dVar = 0;
+                        } else {
+                            int i = f5.b;
+                            IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.common.internal.IAccountAccessor");
+                            if (queryLocalInterface instanceof wl5) {
+                                o9dVar = (wl5) queryLocalInterface;
+                            } else {
+                                o9dVar = new o9d(iBinder, "com.google.android.gms.common.internal.IAccountAccessor", (byte) 4);
+                            }
+                        }
+                        x1f.h(o9dVar);
+                        tbdVar.F = o9dVar;
+                        tbdVar.G = vddVar.d;
+                        tbdVar.H = vddVar.e;
+                        tbdVar.b();
+                        return;
+                    } else if (tbdVar.x && !zt2Var.b()) {
+                        tbdVar.f();
+                        tbdVar.b();
+                        return;
+                    } else {
+                        tbdVar.g(zt2Var);
+                        return;
+                    }
                 }
-            } catch (RuntimeException e) {
-                tbd tbdVar = sbdVar.a.e;
-                tbdVar.sendMessage(tbdVar.obtainMessage(2, e));
-            }
-        } finally {
-            reentrantLock.unlock();
+                return;
         }
+    }
+
+    public pbd(rbd rbdVar, tbd tbdVar, tbd tbdVar2, mdd mddVar) {
+        super(tbdVar);
+        this.c = tbdVar2;
+        this.d = mddVar;
     }
 }

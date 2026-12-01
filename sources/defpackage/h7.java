@@ -46,17 +46,17 @@ public final class h7 extends Visibility {
                 return animatorSet4;
             case 4:
                 ObjectAnimator ofPropertyValuesHolder = ObjectAnimator.ofPropertyValuesHolder(view, PropertyValuesHolder.ofFloat(View.TRANSLATION_Y, gl.M(100.0f), 0.0f), PropertyValuesHolder.ofFloat(View.SCALE_Y, 0.0f, 1.0f), PropertyValuesHolder.ofFloat(View.SCALE_X, 0.0f, 1.0f));
-                if (view instanceof qrc) {
+                if (view instanceof src) {
                     view.setTranslationY(gl.M(100.0f));
                     view.setScaleX(0.0f);
                     view.setScaleY(0.0f);
-                    ofPropertyValuesHolder.setStartDelay(((qrc) view).G);
+                    ofPropertyValuesHolder.setStartDelay(((src) view).G);
                 }
-                if (view instanceof ksc) {
+                if (view instanceof msc) {
                     view.setTranslationY(gl.M(100.0f));
                     view.setScaleX(0.0f);
                     view.setScaleY(0.0f);
-                    ofPropertyValuesHolder.setStartDelay(((ksc) view).f);
+                    ofPropertyValuesHolder.setStartDelay(((msc) view).f);
                 }
                 return ofPropertyValuesHolder;
             default:
@@ -103,8 +103,8 @@ public final class h7 extends Visibility {
                 return ObjectAnimator.ofPropertyValuesHolder(view, PropertyValuesHolder.ofFloat(View.TRANSLATION_Y, view.getTranslationY(), gl.M(100.0f)), PropertyValuesHolder.ofFloat(View.SCALE_Y, view.getScaleY(), 0.0f), PropertyValuesHolder.ofFloat(View.SCALE_X, view.getScaleX(), 0.0f));
             default:
                 AnimatorSet animatorSet5 = new AnimatorSet();
-                if (view instanceof eqc) {
-                    ((eqc) view).d = true;
+                if (view instanceof hqc) {
+                    ((hqc) view).d = true;
                 }
                 animatorSet5.playTogether(ObjectAnimator.ofFloat(view, View.ALPHA, 0.7f, 0.0f), ObjectAnimator.ofFloat(view, View.SCALE_X, 1.0f, 0.6f), ObjectAnimator.ofFloat(view, View.SCALE_Y, 1.0f, 0.6f));
                 animatorSet5.setInterpolator(q53.f);

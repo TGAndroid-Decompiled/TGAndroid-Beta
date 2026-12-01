@@ -1,55 +1,35 @@
 package defpackage;
 
-import java.util.concurrent.locks.LockSupport;
+import android.graphics.Path;
+import android.graphics.RectF;
 public abstract class e0e {
-    public static Object a(hu4 hu4Var) {
-        long j;
-        br2 br2Var;
-        Thread currentThread = Thread.currentThread();
-        tk2 tk2Var = tk2.b;
-        g64 a = fwb.a();
-        qy2 a2 = pje.a(d44.a, a, true);
-        wd3 wd3Var = iq3.a;
-        if (a2 != wd3Var && a2.get(tk2Var) == null) {
-            a2 = a2.plus(wd3Var);
+    public static RectF a;
+
+    public static void a(Path path, RectF rectF, float f) {
+        if (path == null) {
+            return;
         }
-        al0 al0Var = new al0(a2, currentThread, a);
-        al0Var.R(bz2.a, al0Var, hu4Var);
-        g64 g64Var = al0Var.f;
-        if (g64Var != null) {
-            int i = g64.f;
-            g64Var.g(false);
+        if (a == null) {
+            a = new RectF();
         }
-        while (!Thread.interrupted()) {
-            try {
-                if (g64Var != null) {
-                    j = g64Var.h();
-                } else {
-                    j = Long.MAX_VALUE;
-                }
-                if (al0Var.v() instanceof hs5) {
-                    LockSupport.parkNanos(al0Var, j);
-                } else {
-                    Object a3 = vkd.a(al0Var.v());
-                    if (a3 instanceof br2) {
-                        br2Var = (br2) a3;
-                    } else {
-                        br2Var = null;
-                    }
-                    if (br2Var == null) {
-                        return a3;
-                    }
-                    throw br2Var.a;
-                }
-            } finally {
-                if (g64Var != null) {
-                    int i2 = g64.f;
-                    g64Var.f(false);
-                }
-            }
-        }
-        InterruptedException interruptedException = new InterruptedException();
-        al0Var.i(interruptedException);
-        throw interruptedException;
+        float f2 = 2.0f * f;
+        path.rewind();
+        a.set(0.0f, -rectF.height(), f2, (-rectF.height()) + f2);
+        path.arcTo(a, 180.0f, 90.0f);
+        a.set(rectF.width() - f2, -rectF.height(), rectF.width(), (-rectF.height()) + f2);
+        path.arcTo(a, 270.0f, 90.0f);
+        a.set(rectF.width() - f2, -f2, rectF.width(), 0.0f);
+        path.arcTo(a, 0.0f, 90.0f);
+        path.quadTo(f, 0.0f, f, 0.0f);
+        path.cubicTo(gl.M(7.62f), gl.M(-0.5f), gl.M(5.807f), gl.M(-1.502f), gl.M(6.02f), gl.M(-1.386f));
+        path.cubicTo(gl.M(4.814f), gl.M(-0.81f), gl.M(2.706f), gl.M(-0.133f), gl.M(3.6f), gl.M(-0.44f));
+        path.cubicTo(gl.M(1.004f), gl.M(-0.206f), gl.M(-0.047f), gl.M(-0.32f), gl.M(0.247f), gl.M(-0.29f));
+        path.cubicTo(gl.M(-0.334f), gl.M(-1.571f), 0.0f, gl.M(-1.155f), gl.M(-0.06f), gl.M(-1.154f));
+        path.cubicTo(gl.M(1.083f), gl.M(-2.123f), gl.M(1.667f), gl.M(-3.667f), gl.M(1.453f), gl.M(-3.12f));
+        path.cubicTo(gl.M(2.1f), gl.M(-4.793f), gl.M(1.24f), gl.M(-6.267f), gl.M(1.67f), gl.M(-5.53f));
+        float f3 = -f;
+        path.quadTo(0.0f, gl.M(2.187f) + f3, 0.0f, f3);
+        path.close();
+        path.offset(rectF.left, rectF.bottom);
     }
 }

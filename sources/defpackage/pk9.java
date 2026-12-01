@@ -1,78 +1,110 @@
 package defpackage;
 
 import android.content.Context;
-import android.text.TextUtils;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
 import android.view.View;
-import org.telegram.tgnet.TLRPC;
-public final class pk9 extends edc {
-    public static final int b = 0;
+import androidx.recyclerview.widget.RecyclerView;
+import java.util.ArrayList;
+import java.util.HashSet;
+public final class pk9 extends uj9 implements xsb, frb {
+    public final atb n;
+    public final Paint r;
+    public final Paint s;
+    public gm9 w;
+    public boolean x;
 
-    static {
-        edc.h(new edc());
+    public pk9(Context context, atb atbVar) {
+        super(context);
+        this.r = new Paint(1);
+        this.s = new Paint(1);
+        this.n = atbVar;
+        setWillNotDraw(false);
+        updateColors();
     }
 
     @Override
-    public final void b(View view, fdc fdcVar, boolean z, oec oecVar, tec tecVar) {
-        a87 a87Var;
-        u37 u37Var;
-        qk9 qk9Var = (qk9) view;
-        xk0 xk0Var = (xk0) fdcVar.H;
-        qk9Var.a = xk0Var;
-        qk9Var.T = (cn9) fdcVar.I;
-        qk9Var.N = ve6.a0;
-        qk9Var.c(xk0Var);
-        qk9Var.G.b();
-        TLRPC.Document i = qk9Var.i();
-        if (qk9Var.V != i) {
-            qk9Var.V = i;
-            if (i == null) {
-                a87Var = null;
-            } else {
-                TLRPC.TL_message tL_message = new TLRPC.TL_message();
-                tL_message.out = true;
-                tL_message.id = -Long.valueOf(i.id).hashCode();
-                tL_message.peer_id = new TLRPC.TL_peerUser();
-                TLRPC.TL_peerUser tL_peerUser = new TLRPC.TL_peerUser();
-                tL_message.from_id = tL_peerUser;
-                TLRPC.Peer peer = tL_message.peer_id;
-                int i2 = qk9Var.n;
-                long e = bgc.h(i2).e();
-                peer.user_id = e;
-                tL_peerUser.user_id = e;
-                tL_message.date = (int) (System.currentTimeMillis() / 1000);
-                tL_message.message = "";
-                TLRPC.TL_messageMediaDocument tL_messageMediaDocument = new TLRPC.TL_messageMediaDocument();
-                tL_message.media = tL_messageMediaDocument;
-                tL_messageMediaDocument.flags |= 3;
-                tL_messageMediaDocument.document = i;
-                tL_message.flags |= 768;
-                xk0 xk0Var2 = qk9Var.a;
-                if (xk0Var2 != null && (u37Var = xk0Var2.g) != null && !TextUtils.isEmpty(u37Var.e)) {
-                    tL_message.attachPath = qk9Var.a.g.e;
-                }
-                a87Var = new a87(i2, tL_message, false, true);
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(etb.ml));
+        hashSet.add(Integer.valueOf(etb.lg));
+    }
+
+    @Override
+    public final void e(int i) {
+        invalidate();
+    }
+
+    public final int g() {
+        int i;
+        int measuredWidth = getMeasuredWidth();
+        if (this.x) {
+            i = this.c;
+        } else {
+            i = 0;
+        }
+        return measuredWidth - i;
+    }
+
+    public xk0 getRow() {
+        return this.a;
+    }
+
+    @Override
+    public final void k(ArrayList arrayList) {
+        int i;
+        if (this.x) {
+            i = 0;
+        } else {
+            i = this.c;
+        }
+        int g = (g() - i) / 4;
+        arrayList.add(q3f.a((i + g) - gl.M(12.0f), 0, gl.M(12.0f) + (g() - g), gl.M(12.0f)));
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        int i;
+        Canvas canvas2;
+        grb textSelectionHelper;
+        if (this.x) {
+            i = 0;
+        } else {
+            i = this.c;
+        }
+        int g = (g() - i) / 4;
+        int i2 = i + g;
+        int g2 = g() - g;
+        gm9 gm9Var = this.w;
+        if (gm9Var != null && (textSelectionHelper = gm9Var.a.getTextSelectionHelper()) != null && textSelectionHelper.w() && (getParent() instanceof RecyclerView)) {
+            ((RecyclerView) getParent()).getClass();
+            int S = RecyclerView.S(this);
+            if (S >= 0 && S >= textSelectionHelper.p0 && S <= textSelectionHelper.s0) {
+                canvas2 = canvas;
+                canvas2.drawRoundRect(i2 - gl.M(12.0f), 0.0f, gl.M(12.0f) + g2, gl.M(12.0f), gl.M(6.0f), gl.M(6.0f), this.s);
+                float M = (gl.M(12.0f) - gl.M(1.0f)) / 2.0f;
+                RectF rectF = gl.P;
+                rectF.set(i2, M, g2, gl.M(1.0f) + M);
+                canvas2.drawRoundRect(rectF, gl.M(0.5f), gl.M(0.5f), this.r);
             }
-            qk9Var.U = a87Var;
         }
-        qk9Var.g(i);
-        qk9Var.m();
-        if (qk9Var.O) {
-            qk9Var.n(false);
-        }
-        qk9Var.requestLayout();
-        qk9Var.invalidate();
+        canvas2 = canvas;
+        float M2 = (gl.M(12.0f) - gl.M(1.0f)) / 2.0f;
+        RectF rectF2 = gl.P;
+        rectF2.set(i2, M2, g2, gl.M(1.0f) + M2);
+        canvas2.drawRoundRect(rectF2, gl.M(0.5f), gl.M(0.5f), this.r);
     }
 
     @Override
-    public final View d(Context context, tb9 tb9Var, int i, ysb ysbVar) {
-        qk9 qk9Var = new qk9(i, ysbVar, context);
-        qk9Var.setBackground(new nl9(ctb.v0(ctb.d6, ysbVar)));
-        qk9Var.a0 = true;
-        return qk9Var;
+    public final void onMeasure(int i, int i2) {
+        setMeasuredDimension(View.MeasureSpec.getSize(i), gl.M(12.0f));
     }
 
     @Override
-    public final boolean f() {
-        return false;
+    public final void updateColors() {
+        int i = etb.ml;
+        atb atbVar = this.n;
+        this.r.setColor(etb.v0(i, atbVar));
+        this.s.setColor(etb.v0(etb.lg, atbVar));
     }
 }

@@ -2,7 +2,7 @@ package defpackage;
 
 import android.content.Context;
 import android.graphics.Canvas;
-public final class jr0 extends una {
+public final class jr0 extends vna {
     public final rr0 v3;
 
     public jr0(rr0 rr0Var, Context context) {
@@ -63,7 +63,7 @@ public final class jr0 extends una {
     }
 
     @Override
-    public final bb9 getMovingAdapter() {
+    public final cb9 getMovingAdapter() {
         rr0 rr0Var = this.v3;
         if (rr0Var.H.E == 0 && !rr0Var.a0.H.F1) {
             return rr0Var.w;
@@ -72,7 +72,7 @@ public final class jr0 extends una {
     }
 
     @Override
-    public final bb9 getSupportingAdapter() {
+    public final cb9 getSupportingAdapter() {
         return this.v3.x;
     }
 

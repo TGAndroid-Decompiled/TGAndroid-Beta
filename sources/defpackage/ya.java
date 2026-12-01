@@ -6,10 +6,10 @@ public final class ya extends qh2 {
     public final byte d;
     public final ViewGroup e;
 
-    public ya(vv4 vv4Var, Context context, d73 d73Var) {
+    public ya(uv4 uv4Var, Context context, d73 d73Var) {
         super(24, d73Var, context);
         this.d = (byte) 2;
-        this.e = vv4Var;
+        this.e = uv4Var;
     }
 
     @Override
@@ -27,13 +27,13 @@ public final class ya extends qh2 {
                 return;
             default:
                 super.invalidate();
-                ((vv4) viewGroup).invalidate();
+                ((uv4) viewGroup).invalidate();
                 return;
         }
     }
 
-    public ya(ViewGroup viewGroup, Context context, ysb ysbVar, byte b) {
-        super(21, ysbVar, context);
+    public ya(ViewGroup viewGroup, Context context, atb atbVar, byte b) {
+        super(21, atbVar, context);
         this.d = b;
         this.e = viewGroup;
     }

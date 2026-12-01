@@ -16,13 +16,13 @@ public final class zh3 implements ValueAnimator.AnimatorUpdateListener {
         yk3 yk3Var = this.b;
         switch (b) {
             case 0:
-                yk3Var.S4(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                yk3Var.T4(((Float) valueAnimator.getAnimatedValue()).floatValue());
                 return;
             case 1:
-                yk3Var.Y4(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                yk3Var.Z4(((Float) valueAnimator.getAnimatedValue()).floatValue());
                 return;
             default:
-                yk3Var.W4(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                yk3Var.X4(((Float) valueAnimator.getAnimatedValue()).floatValue());
                 return;
         }
     }

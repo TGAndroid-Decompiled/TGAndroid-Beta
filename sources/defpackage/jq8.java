@@ -1,15 +1,90 @@
 package defpackage;
-public final class jq8 {
-    public final byte a;
-    public final int b;
-    public final String c;
-    public final String d;
-    public int e;
 
-    public jq8(int i, int i2, String str, String str2) {
-        this.a = i;
-        this.b = i2;
-        this.c = str;
-        this.d = str2;
+import android.content.Context;
+import android.graphics.Path;
+import android.view.MotionEvent;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import org.telegram.ui.PremiumPreviewFragment;
+public final class jq8 extends LinearLayout {
+    public final TextView a;
+    public final TextView b;
+    public final FrameLayout c;
+    public final oa4 d;
+    public final gq8 e;
+    public boolean f;
+    public boolean h;
+    public final PremiumPreviewFragment n;
+
+    public jq8(PremiumPreviewFragment premiumPreviewFragment, Context context) {
+        super(context);
+        int i;
+        int i2;
+        int i3;
+        this.n = premiumPreviewFragment;
+        setOrientation(1);
+        FrameLayout frameLayout = new FrameLayout(context);
+        this.c = frameLayout;
+        boolean z = premiumPreviewFragment.h0;
+        if (z) {
+            i = 175;
+        } else {
+            i = 190;
+        }
+        addView(frameLayout, vxe.r(i, i, 1));
+        boolean z2 = premiumPreviewFragment.i0;
+        if (z) {
+            i2 = 1;
+        } else {
+            i2 = 0;
+        }
+        oa4 oa4Var = new oa4(this, context, z2 ? 1 : 0, i2, context);
+        this.d = oa4Var;
+        frameLayout.addView(oa4Var, vxe.c(-1.0f, -1));
+        frameLayout.setClipChildren(false);
+        setClipChildren(false);
+        TextView textView = new TextView(context);
+        this.a = textView;
+        textView.setTextSize(1, 22.0f);
+        textView.setTypeface(gl.o());
+        textView.setGravity(1);
+        if (z) {
+            i3 = 8;
+        } else {
+            i3 = 20;
+        }
+        addView(textView, vxe.q(-2, -2, 0.0f, 1, 16, i3, 16, 0));
+        TextView textView2 = new TextView(context);
+        this.b = textView2;
+        textView2.setTextSize(1, 14.0f);
+        textView2.setLineSpacing(gl.M(2.0f), 1.0f);
+        textView2.setGravity(1);
+        addView(textView2, vxe.q(-1, -2, 0.0f, 1, 16, 7, 16, 0));
+        gq8 gq8Var = new gq8(this, context);
+        this.e = gq8Var;
+        gq8Var.setOverScrollMode(2);
+        gq8Var.setLayoutManager(new a86());
+        gq8Var.setAdapter(new iq8(this, context));
+        gq8Var.setOnItemClickListener(new aj4(this, (byte) 22));
+        gq8Var.setSelectorTransformer(new ov0(this, new Path(), new float[8], (byte) 2));
+        setClipChildren(false);
+        setClipToPadding(false);
+        addView(gq8Var, vxe.k(12.0f, 16.0f, 12.0f, 4.0f, -1, -2));
+        a();
+        b();
+    }
+
+    public final void a() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.jq8.a():void");
+    }
+
+    public final void b() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.jq8.b():void");
+    }
+
+    @Override
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        return true;
     }
 }

@@ -1,22 +1,17 @@
 package defpackage;
+public final class s5f implements hv7 {
+    public static final s5f a = new Object();
 
-import com.google.android.gms.tasks.Task;
-import java.util.concurrent.CancellationException;
-public abstract class s5f {
-    public static final Object a(Task task, mt5 mt5Var) {
-        if (task.isComplete()) {
-            Exception exception = task.getException();
-            if (exception == null) {
-                if (!task.isCanceled()) {
-                    return task.getResult();
-                }
-                throw new CancellationException("Task " + task + " was cancelled normally.");
-            }
-            throw exception;
+    static {
+        psb.z(psb.q(rsd.class, psb.u(psb.q(rsd.class, psb.u(psb.q(rsd.class, new lqd(1)), 2)), 3)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            iv7 iv7Var = (iv7) obj2;
+            throw null;
         }
-        jb1 jb1Var = new jb1(1, sve.a(mt5Var));
-        jb1Var.s();
-        task.addOnCompleteListener(up3.b, new ac9(jb1Var, (byte) 16));
-        return jb1Var.q();
+        throw new ClassCastException();
     }
 }

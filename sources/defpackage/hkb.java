@@ -1,20 +1,35 @@
 package defpackage;
 
-import android.view.View;
-import android.widget.ImageView;
-import android.widget.TextView;
+import android.text.StaticLayout;
+import java.util.ArrayList;
 public final class hkb {
-    public final TextView a;
-    public final TextView b;
-    public final ImageView c;
-    public final ImageView d;
-    public final ImageView e;
+    public final atb a;
+    public StaticLayout b;
+    public final ArrayList c = new ArrayList(2);
+    public int d;
+    public int e;
+    public int f;
+    public int g;
+    public int h;
 
-    public hkb(View view) {
-        this.a = (TextView) view.findViewById(16908308);
-        this.b = (TextView) view.findViewById(16908309);
-        this.c = (ImageView) view.findViewById(16908295);
-        this.d = (ImageView) view.findViewById(16908296);
-        this.e = (ImageView) view.findViewById(2131296422);
+    public hkb(atb atbVar) {
+        this.a = atbVar;
+    }
+
+    public static void b(StringBuilder sb, int i, boolean z) {
+        if (sb.length() > 0) {
+            if (z) {
+                sb.append(' ');
+                sb.append(ue6.M0(2131743988, null));
+                sb.append(' ');
+            } else {
+                sb.append(", ");
+            }
+        }
+        sb.append(ue6.M0(i, null));
+    }
+
+    public final void a(defpackage.z77 r21) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.hkb.a(z77):void");
     }
 }

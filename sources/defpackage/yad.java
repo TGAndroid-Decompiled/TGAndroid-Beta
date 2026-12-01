@@ -1,19 +1,22 @@
 package defpackage;
 
-import android.os.Bundle;
 import android.os.Parcel;
 import android.os.Parcelable;
-public abstract class yad extends cad {
-    @Override
-    public final boolean a(int i, Parcel parcel, Parcel parcel2, int i2) {
-        if (i == 2) {
-            Parcelable.Creator creator = Bundle.CREATOR;
-            had.b(parcel);
-            b((Bundle) had.a(parcel));
-            return true;
-        }
-        return false;
+import java.util.List;
+public final class yad extends c4 {
+    public static final Parcelable.Creator<yad> CREATOR = new p07((byte) 26);
+    public final List a;
+
+    public yad(List list) {
+        list.getClass();
+        this.a = list;
     }
 
-    public abstract void b(Bundle bundle);
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.getClass();
+        int r = y3f.r(parcel, 20293);
+        y3f.h(parcel, 1, this.a);
+        y3f.s(parcel, r);
+    }
 }

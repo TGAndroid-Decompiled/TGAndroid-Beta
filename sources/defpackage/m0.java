@@ -12,7 +12,7 @@ import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.tl.TL_aicompose;
 import org.telegram.tgnet.tl.TL_bots;
 import org.telegram.ui.m;
-public final class m0 implements ed, uv7, k8, ez2, ib9, lu7, mu7, ba6, k3a, c32, oq5, chc, gj {
+public final class m0 implements ed, vv7, k8, ez2, jb9, mu7, nu7, ba6, l3a, c32, nq5, fhc, gj {
     public final byte a;
     public final Object b;
 
@@ -82,13 +82,13 @@ public final class m0 implements ed, uv7, k8, ez2, ib9, lu7, mu7, ba6, k3a, c32,
     }
 
     @Override
-    public final void e(ou7 ou7Var, int i) {
+    public final void e(pu7 pu7Var, int i) {
         ri riVar = (ri) this.b;
         try {
             if (i == 0) {
-                riVar.setText(ve6.M0(2131751391, null));
+                riVar.setText(ue6.M0(2131751391, null));
             } else {
-                riVar.setText(ve6.M0(2131745260, null));
+                riVar.setText(ue6.M0(2131745258, null));
             }
         } catch (Exception unused) {
         }
@@ -102,11 +102,11 @@ public final class m0 implements ed, uv7, k8, ez2, ib9, lu7, mu7, ba6, k3a, c32,
     @Override
     public final void g(float f) {
         au auVar = (au) this.b;
-        a87 a87Var = auVar.N;
-        if (a87Var == null) {
+        z77 z77Var = auVar.N;
+        if (z77Var == null) {
             return;
         }
-        a87Var.b0 = f;
+        z77Var.b0 = f;
         MediaController.z().k0(auVar.N, f);
     }
 
@@ -116,7 +116,7 @@ public final class m0 implements ed, uv7, k8, ez2, ib9, lu7, mu7, ba6, k3a, c32,
     }
 
     @Override
-    public final void m(long j) {
+    public final void k(long j) {
         byte b = this.a;
         Object obj = this.b;
         switch (b) {
@@ -130,7 +130,7 @@ public final class m0 implements ed, uv7, k8, ez2, ib9, lu7, mu7, ba6, k3a, c32,
     }
 
     @Override
-    public final void n(KeyEvent keyEvent) {
+    public final void m(KeyEvent keyEvent) {
         m8 m8Var;
         r7 r7Var = (r7) this.b;
         if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0 && (m8Var = r7Var.d) != null && m8Var.isShowing()) {
@@ -149,8 +149,8 @@ public final class m0 implements ed, uv7, k8, ez2, ib9, lu7, mu7, ba6, k3a, c32,
     }
 
     @Override
-    public final defpackage.e8d q0(android.view.View r22, defpackage.e8d r23) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.m0.q0(android.view.View, e8d):e8d");
+    public final defpackage.f8d q0(android.view.View r22, defpackage.f8d r23) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.m0.q0(android.view.View, f8d):f8d");
     }
 
     @Override
@@ -235,14 +235,18 @@ public final class m0 implements ed, uv7, k8, ez2, ib9, lu7, mu7, ba6, k3a, c32,
         j70Var.E(i4, i3);
     }
 
-    private final void k(ImageReceiver imageReceiver) {
-    }
-
-    private final void o(ImageReceiver imageReceiver) {
+    @Override
+    public final void d() {
     }
 
     @Override
-    public final void d() {
+    public final void t() {
+    }
+
+    private final void n(ImageReceiver imageReceiver) {
+    }
+
+    private final void o(ImageReceiver imageReceiver) {
     }
 
     @Override
@@ -251,10 +255,6 @@ public final class m0 implements ed, uv7, k8, ez2, ib9, lu7, mu7, ba6, k3a, c32,
 
     @Override
     public final void l(boolean z) {
-    }
-
-    @Override
-    public final void t() {
     }
 
     private final void f(int i, Drawable drawable) {

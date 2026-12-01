@@ -1,25 +1,48 @@
 package defpackage;
+public final class spf extends ohf {
+    public static final spf r = new spf(0, new Object[0]);
+    public final transient Object[] h;
+    public final transient int n;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class spf extends n9d {
-    public final aqf Z(iv7 iv7Var, mpf mpfVar) {
-        aqf createFromParcel;
-        Parcel obtain = Parcel.obtain();
-        obtain.writeInterfaceToken(this.c);
-        int i = frd.a;
-        obtain.writeStrongBinder(iv7Var);
-        obtain.writeInt(1);
-        mpfVar.writeToParcel(obtain, 0);
-        Parcel T = T(obtain, 3);
-        Parcelable.Creator<aqf> creator = aqf.CREATOR;
-        if (T.readInt() == 0) {
-            createFromParcel = null;
-        } else {
-            createFromParcel = creator.createFromParcel(T);
-        }
-        aqf aqfVar = createFromParcel;
-        T.recycle();
-        return aqfVar;
+    public spf(int i, Object[] objArr) {
+        super((byte) 2);
+        this.h = objArr;
+        this.n = i;
+    }
+
+    @Override
+    public final Object get(int i) {
+        ecf.a(i, this.n);
+        Object obj = this.h[i];
+        obj.getClass();
+        return obj;
+    }
+
+    @Override
+    public final int h(Object[] objArr) {
+        Object[] objArr2 = this.h;
+        int i = this.n;
+        System.arraycopy(objArr2, 0, objArr, 0, i);
+        return i;
+    }
+
+    @Override
+    public final int i() {
+        return this.n;
+    }
+
+    @Override
+    public final int j() {
+        return 0;
+    }
+
+    @Override
+    public final Object[] k() {
+        return this.h;
+    }
+
+    @Override
+    public final int size() {
+        return this.n;
     }
 }

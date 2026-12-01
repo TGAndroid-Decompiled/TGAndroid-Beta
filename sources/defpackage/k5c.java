@@ -1,48 +1,39 @@
 package defpackage;
 
-import android.widget.EditText;
-import androidx.recyclerview.widget.RecyclerView;
-public final class k5c extends oc9 {
-    public final int a;
-    public final long b;
-    public final q5c c;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class k5c extends AnimatorListenerAdapter {
+    public final byte a;
+    public final s5c b;
 
-    public k5c(q5c q5cVar, int i, long j) {
-        this.c = q5cVar;
-        this.a = i;
-        this.b = j;
+    public k5c(s5c s5cVar, byte b) {
+        this.a = b;
+        this.b = s5cVar;
     }
 
     @Override
-    public final void a(RecyclerView recyclerView, int i) {
-        EditText editText = this.c.w;
-        if (i == 1 && editText.hasFocus()) {
-            gl.u1(editText);
-            editText.clearFocus();
-        }
-    }
-
-    @Override
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        q5c q5cVar = this.c;
-        q5cVar.o();
-        b86 b86Var = (b86) recyclerView.getLayoutManager();
-        if (b86Var != null && b86Var.M0() >= q5cVar.s.c.size() - 3) {
-            if (q5cVar.i()) {
-                q5cVar.j();
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        s5c s5cVar = this.b;
+        switch (b) {
+            case 0:
+                if (s5cVar.b0 == animator) {
+                    s5cVar.b0 = null;
+                    return;
+                }
                 return;
-            }
-            boolean z = q5cVar.d;
-            int i3 = this.a;
-            if (z) {
-                fg7.s1(i3).F1().g(false);
+            case 1:
+                if (s5cVar.k0 == animator) {
+                    s5cVar.k0 = null;
+                }
+                s5cVar.b(1.0f);
                 return;
-            }
-            v3c v3cVar = fg7.s1(i3).h4;
-            long j = -this.b;
-            if (!v3cVar.e(j)) {
-                v3cVar.o(j);
-            }
+            default:
+                if (s5cVar.K == animator) {
+                    s5cVar.K = null;
+                    return;
+                }
+                return;
         }
     }
 }

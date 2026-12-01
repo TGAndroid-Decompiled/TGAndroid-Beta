@@ -22,7 +22,7 @@ public final class pi2 extends ao7 {
     public static final HashMap m;
     public final ExtendedDefaultDataSourceFactory e;
     public final x22 f;
-    public final wff g;
+    public final xff g;
     public final HashMap h;
     public Pair i;
     public boolean j;
@@ -45,7 +45,7 @@ public final class pi2 extends ao7 {
         this.j = false;
         this.k = new AtomicInteger();
         this.f = new x22((byte) 13);
-        this.g = new wff((byte) 19);
+        this.g = new xff((byte) 19);
         this.e = new ExtendedDefaultDataSourceFactory(a.b, "Mozilla/5.0 (X11; Linux x86_64; rv:10.0) Gecko/20150101 Firefox/47.0 (Chrome)");
     }
 
@@ -65,21 +65,21 @@ public final class pi2 extends ao7 {
                     }
                 }
             } catch (SocketException e) {
-                ae4.g(e, true);
+                zd4.g(e, true);
             }
         }
         return (String.valueOf(ipAddress & 255) + '.' + ((ipAddress >> 8) & 255) + '.' + ((ipAddress >> 16) & 255) + '.' + ((ipAddress >> 24) & 255)).concat(":61578");
     }
 
     public static String i(String str, String str2) {
-        return sw6.o("http://", str, str2);
+        return rw6.o("http://", str, str2);
     }
 
     @Override
     public final yn7 d(wn7 wn7Var) {
         String str;
         int incrementAndGet = this.k.incrementAndGet();
-        StringBuilder l2 = mm9.l(incrementAndGet, "Request ", " ");
+        StringBuilder l2 = nm9.l(incrementAndGet, "Request ", " ");
         switch (wn7Var.g) {
             case 1:
                 str = "GET";
@@ -189,7 +189,7 @@ public final class pi2 extends ao7 {
                 e();
                 this.j = true;
             } catch (IOException e2) {
-                qmb.h(e2);
+                rmb.h(e2);
             }
         }
     }

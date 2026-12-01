@@ -1,12 +1,11 @@
 package defpackage;
 
-import android.content.Context;
-import android.net.ConnectivityManager;
-import android.net.NetworkInfo;
-import android.os.Build;
 import android.util.Pair;
+import java.util.HashMap;
+import java.util.Locale;
 import java.util.Map;
 import org.telegram.SQLite.SQLiteDatabase;
+import org.telegram.SQLite.SQLiteException;
 import org.telegram.SQLite.SQLitePreparedStatement;
 public final class dc7 implements Runnable {
     public final byte a;
@@ -21,13 +20,13 @@ public final class dc7 implements Runnable {
 
     private final void a() {
         vi7 vi7Var = (vi7) this.b;
-        nt7 nt7Var = (nt7) this.c;
-        long j = nt7Var.a;
+        ot7 ot7Var = (ot7) this.c;
+        long j = ot7Var.a;
         try {
             SQLiteDatabase sQLiteDatabase = vi7Var.b;
             sQLiteDatabase.executeFast("DELETE FROM story_pushes WHERE uid = " + j).stepThis().dispose();
             SQLitePreparedStatement executeFast = vi7Var.b.executeFast("REPLACE INTO story_pushes VALUES(?, ?, ?, ?, ?, ?)");
-            for (Map.Entry entry : nt7Var.c.entrySet()) {
+            for (Map.Entry entry : ot7Var.c.entrySet()) {
                 int intValue = ((Integer) entry.getKey()).intValue();
                 long longValue = ((Long) ((Pair) entry.getValue()).first).longValue();
                 long longValue2 = ((Long) ((Pair) entry.getValue()).second).longValue();
@@ -35,13 +34,13 @@ public final class dc7 implements Runnable {
                 executeFast.bindLong(1, j);
                 executeFast.bindInteger(2, intValue);
                 executeFast.bindLong(3, longValue);
-                String str = nt7Var.b;
+                String str = ot7Var.b;
                 if (str == null) {
                     str = "";
-                    nt7Var.b = "";
+                    ot7Var.b = "";
                 }
                 executeFast.bindString(4, str);
-                executeFast.bindInteger(5, nt7Var.d ? 1 : 0);
+                executeFast.bindInteger(5, ot7Var.d ? 1 : 0);
                 executeFast.bindLong(6, longValue2);
                 executeFast.step();
             }
@@ -52,74 +51,20 @@ public final class dc7 implements Runnable {
     }
 
     private final void b() {
-        Context context = (Context) this.c;
-        cx2 cx2Var = (cx2) ((zj) this.b).b;
-        ConnectivityManager connectivityManager = (ConnectivityManager) context.getSystemService("connectivity");
-        int i = 0;
-        if (connectivityManager != null) {
+        vi7 vi7Var = (vi7) this.b;
+        HashMap hashMap = (HashMap) this.c;
+        for (ui7 ui7Var : hashMap.keySet()) {
+            Integer num = (Integer) hashMap.get(ui7Var);
+            num.getClass();
             try {
-                NetworkInfo activeNetworkInfo = connectivityManager.getActiveNetworkInfo();
-                if (activeNetworkInfo != null && activeNetworkInfo.isConnected()) {
-                    int type = activeNetworkInfo.getType();
-                    if (type != 0) {
-                        if (type != 1) {
-                            if (type != 4 && type != 5) {
-                                if (type != 6) {
-                                    i = type != 9 ? 8 : 7;
-                                }
-                                i = 5;
-                            }
-                        }
-                        i = 2;
-                    }
-                    switch (activeNetworkInfo.getSubtype()) {
-                        case 1:
-                        case 2:
-                            i = 3;
-                            break;
-                        case 3:
-                        case 4:
-                        case 5:
-                        case 6:
-                        case 7:
-                        case 8:
-                        case 9:
-                        case 10:
-                        case 11:
-                        case 12:
-                        case 14:
-                        case 15:
-                        case 17:
-                            i = 4;
-                            break;
-                        case 13:
-                            i = 5;
-                            break;
-                        case 16:
-                        case 19:
-                        default:
-                            i = 6;
-                            break;
-                        case 18:
-                            i = 2;
-                            break;
-                        case 20:
-                            if (Build.VERSION.SDK_INT >= 29) {
-                                i = 9;
-                                break;
-                            }
-                            break;
-                    }
-                } else {
-                    i = 1;
-                }
-            } catch (SecurityException unused) {
+                SQLiteDatabase sQLiteDatabase = vi7Var.b;
+                Locale locale = Locale.US;
+                long j = ui7Var.a;
+                long j2 = ui7Var.b;
+                sQLiteDatabase.executeFast("UPDATE topics SET read_outbox = max((SELECT read_outbox FROM topics WHERE did = " + j + " AND topic_id = " + j2 + "), " + num + ") WHERE did = " + j + " AND topic_id = " + j2).stepThis().dispose();
+            } catch (SQLiteException e) {
+                vi7Var.p(e, true);
             }
-        }
-        if (Build.VERSION.SDK_INT >= 31 && i == 5) {
-            hy.i(context, cx2Var);
-        } else {
-            cx2Var.i(i);
         }
     }
 

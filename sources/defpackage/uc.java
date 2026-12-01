@@ -17,11 +17,11 @@ public final class uc implements Runnable {
         View view = this.b;
         switch (b) {
             case 0:
-                if (view instanceof asb) {
-                    asb asbVar = (asb) view;
-                    if (!asbVar.a) {
-                        asbVar.a = true;
-                        asbVar.invalidate();
+                if (view instanceof csb) {
+                    csb csbVar = (csb) view;
+                    if (!csbVar.a) {
+                        csbVar.a = true;
+                        csbVar.invalidate();
                         return;
                     }
                     return;
@@ -47,16 +47,16 @@ public final class uc implements Runnable {
                 ((InputMethodManager) view.getContext().getSystemService("input_method")).showSoftInput(view, 0);
                 return;
             case 8:
-                vja.H(0);
-                ((trb) view).c.c(ve6.M0(2131744046, null), true, true);
+                wja.H(0);
+                ((vrb) view).c.c(ue6.M0(2131744044, null), true, true);
                 return;
             case 9:
-                vja.H(1);
-                ((trb) view).c.c(ve6.M0(2131744045, null), true, true);
+                wja.H(1);
+                ((vrb) view).c.c(ue6.M0(2131744043, null), true, true);
                 return;
             default:
-                vja.H(2);
-                ((trb) view).c.c(ve6.M0(2131744044, null), true, true);
+                wja.H(2);
+                ((vrb) view).c.c(ue6.M0(2131744042, null), true, true);
                 return;
         }
     }

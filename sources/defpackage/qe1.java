@@ -1,5 +1,5 @@
 package defpackage;
-public final class qe1 extends rjb {
+public final class qe1 extends sjb {
     public fe1 c;
 
     @Override

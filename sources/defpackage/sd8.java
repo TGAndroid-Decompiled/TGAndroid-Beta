@@ -1,6 +1,14 @@
 package defpackage;
+
+import android.text.Editable;
 public interface sd8 {
     void b();
 
-    void u(String str);
+    boolean d();
+
+    void h(Editable editable);
+
+    void o();
+
+    void s(int i, boolean z, boolean z2);
 }

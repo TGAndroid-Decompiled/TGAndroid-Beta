@@ -1,9 +1,8 @@
 package defpackage;
 
-import java.util.concurrent.CountDownLatch;
-import org.telegram.tgnet.TLRPC;
-public final class kca {
-    public volatile TLRPC.TL_photo a;
-    public volatile String b;
-    public CountDownLatch c;
+import android.location.Location;
+public interface kca {
+    void R();
+
+    void V(Location location);
 }

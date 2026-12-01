@@ -29,23 +29,23 @@ public abstract class pq0 extends View {
     public final q96 s;
     public nq0 w;
     public final int x;
-    public final ysb y;
+    public final atb y;
 
-    public pq0(int i, ysb ysbVar, Context context) {
+    public pq0(int i, atb atbVar, Context context) {
         super(context);
         this.s = new q96(this);
         this.I = gl.M(4.0f);
         this.x = i;
-        this.y = ysbVar;
+        this.y = atbVar;
         ImageReceiver imageReceiver = new ImageReceiver(this);
         this.F = imageReceiver;
         imageReceiver.K0 = true;
         imageReceiver.B0 = true;
         imageReceiver.t1 = (short) 300;
-        int v0 = ctb.v0(ctb.i6, ysbVar);
-        int i2 = vja.U0;
+        int v0 = etb.v0(etb.i6, atbVar);
+        int i2 = wja.U0;
         this.L = i2;
-        rf0 Y = ctb.Y(v0, i2, i2);
+        rf0 Y = etb.Y(v0, i2, i2);
         this.K = Y;
         Y.setCallback(this);
     }
@@ -94,7 +94,7 @@ public abstract class pq0 extends View {
         canvas.translate(getSideMenuWidth() / 2.0f, 0.0f);
         int width = (getWidth() - this.e) / 2;
         int M = gl.M(2.0f) + this.E;
-        Drawable k = ctb.q3.k();
+        Drawable k = etb.q3.k();
         if (k != null) {
             k.setBounds(width, M, this.e + width, this.f + M);
             k.draw(canvas);
@@ -107,26 +107,26 @@ public abstract class pq0 extends View {
             i = view.getMeasuredWidth();
             i2 = view.getMeasuredHeight();
         }
-        ysb ysbVar = this.y;
-        if (ysbVar != null) {
-            drawable = ysbVar.getDrawable("drawableMsgInMedia");
+        atb atbVar = this.y;
+        if (atbVar != null) {
+            drawable = atbVar.getDrawable("drawableMsgInMedia");
         } else {
             drawable = null;
         }
         if (drawable == null) {
-            drawable = ctb.P0("drawableMsgInMedia");
+            drawable = etb.P0("drawableMsgInMedia");
         }
-        z67 z67Var = (z67) drawable;
-        z67Var.o((int) getY(), i, i2);
-        z67Var.setBounds(width, 0, this.e + width, this.f);
-        z67Var.draw(canvas);
+        y67 y67Var = (y67) drawable;
+        y67Var.o((int) getY(), i, i2);
+        y67Var.setBounds(width, 0, this.e + width, this.f);
+        y67Var.draw(canvas);
         rf0 rf0Var = this.K;
         if (rf0Var != null) {
             int i3 = this.L;
-            int i4 = vja.U0;
+            int i4 = wja.U0;
             if (i3 != i4) {
                 this.L = i4;
-                ctb.E1(rf0Var, i4, i4);
+                etb.E1(rf0Var, i4, i4);
             }
             rf0Var.setBounds(gl.M(2.0f) + width, gl.M(2.0f), (this.e + width) - gl.M(2.0f), this.f - gl.M(2.0f));
             rf0Var.draw(canvas);
@@ -136,8 +136,8 @@ public abstract class pq0 extends View {
         ImageReceiver imageReceiver = this.F;
         imageReceiver.i0(width + i5, i5, this.e - (i5 << 1), f2);
         imageReceiver.h(canvas, null);
-        ctb.o2.setColor(ctb.v0(ctb.Vc, ysbVar));
-        ctb.o2.linkColor = ctb.v0(ctb.Xc, ysbVar);
+        etb.o2.setColor(etb.v0(etb.Vc, atbVar));
+        etb.o2.linkColor = etb.v0(etb.Xc, atbVar);
         canvas.save();
         if (this.G) {
             f = 14.0f;

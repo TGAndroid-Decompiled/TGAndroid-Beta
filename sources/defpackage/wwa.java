@@ -1,26 +1,34 @@
 package defpackage;
-public final class wwa implements ed {
-    public final byte a;
-    public final wza b;
 
-    public wwa(wza wzaVar, byte b) {
+import org.telegram.tgnet.tl.TL_stars;
+public final class wwa implements Runnable {
+    public final byte a;
+    public final b2b b;
+    public final TL_stars.TL_starGiftUnique c;
+
+    public wwa(b2b b2bVar, TL_stars.TL_starGiftUnique tL_starGiftUnique, byte b) {
         this.a = b;
-        this.b = wzaVar;
+        this.b = b2bVar;
+        this.c = tL_starGiftUnique;
     }
 
     @Override
-    public final void r(hd hdVar, int i) {
+    public final void run() {
         byte b = this.a;
-        wza wzaVar = this.b;
+        TL_stars.TL_starGiftUnique tL_starGiftUnique = this.c;
+        b2b b2bVar = this.b;
         switch (b) {
             case 0:
-                wzaVar.S1();
-                return;
-            case 1:
-                cwc.N0(wzaVar.a, wzaVar.H0, wzaVar.getContext());
+                if (b2bVar instanceof zh9) {
+                    ((zh9) b2bVar).q(tL_starGiftUnique);
+                    return;
+                }
                 return;
             default:
-                wzaVar.S1();
+                if (b2bVar instanceof zh9) {
+                    ((zh9) b2bVar).q(tL_starGiftUnique);
+                    return;
+                }
                 return;
         }
     }

@@ -3,11 +3,11 @@ package defpackage;
 import android.content.Context;
 import android.os.Bundle;
 public final class mma extends wv1 {
-    public final eoa f;
+    public final foa f;
 
-    public mma(eoa eoaVar, Context context, xn5 xn5Var, Bundle bundle) {
-        super(context, xn5Var, bundle);
-        this.f = eoaVar;
+    public mma(foa foaVar, Context context, wn5 wn5Var, Bundle bundle) {
+        super(context, wn5Var, bundle);
+        this.f = foaVar;
     }
 
     @Override

@@ -1,32 +1,17 @@
 package defpackage;
-public final class e3f implements m4f {
-    public m4f[] a;
+public final class e3f implements hv7 {
+    public static final e3f a = new Object();
 
-    @Override
-    public final boolean zza(Class cls) {
-        for (m4f m4fVar : this.a) {
-            if (m4fVar.zza(cls)) {
-                return true;
-            }
-        }
-        return false;
+    static {
+        psb.z(psb.q(rsd.class, psb.u(psb.q(rsd.class, psb.u(psb.q(rsd.class, psb.u(psb.q(rsd.class, new lqd(1)), 2)), 3)), 4)));
     }
 
     @Override
-    public final a7f zzb(Class cls) {
-        m4f[] m4fVarArr;
-        String str;
-        for (m4f m4fVar : this.a) {
-            if (m4fVar.zza(cls)) {
-                return m4fVar.zzb(cls);
-            }
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            iv7 iv7Var = (iv7) obj2;
+            throw null;
         }
-        String name = cls.getName();
-        if (name.length() != 0) {
-            str = "No factory is available for message type: ".concat(name);
-        } else {
-            str = new String("No factory is available for message type: ");
-        }
-        throw new UnsupportedOperationException(str);
+        throw new ClassCastException();
     }
 }

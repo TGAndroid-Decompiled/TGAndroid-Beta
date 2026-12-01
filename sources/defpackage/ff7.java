@@ -16,9 +16,9 @@ public final class ff7 extends n71 {
     }
 
     @Override
-    public final void e(int i, Object obj, lhc lhcVar) {
+    public final void e(int i, Object obj, ohc ohcVar) {
         Integer num = (Integer) obj;
-        this.e.getMessagesStorage().a.c(new bf7(i, (f) lhcVar, (byte) 1));
+        this.e.getMessagesStorage().a.c(new bf7(i, (f) ohcVar, (byte) 1));
     }
 
     @Override

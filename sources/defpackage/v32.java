@@ -10,7 +10,7 @@ import org.telegram.tgnet.TLRPC;
 public final class v32 extends FrameLayout {
     public final ne0 a;
     public final pf0 b;
-    public final dra c;
+    public final era c;
     public final qh2 d;
     public final bc0 e;
     public TLRPC.User f;
@@ -21,7 +21,7 @@ public final class v32 extends FrameLayout {
     public String w;
     public boolean x;
 
-    public v32(Context context, ysb ysbVar) {
+    public v32(Context context, atb atbVar) {
         super(context);
         int i;
         float f;
@@ -36,11 +36,11 @@ public final class v32 extends FrameLayout {
         float f6;
         float f7;
         float f8;
-        this.e = new bc0(ysbVar);
+        this.e = new bc0(atbVar);
         ne0 ne0Var = new ne0(context);
         this.a = ne0Var;
         ne0Var.setRoundRadius(gl.M(23.0f));
-        boolean z = ve6.a0;
+        boolean z = ue6.a0;
         if (z) {
             i = 5;
         } else {
@@ -57,20 +57,20 @@ public final class v32 extends FrameLayout {
         } else {
             f2 = 0.0f;
         }
-        addView(ne0Var, uxe.d(46, 46.0f, i6, f, 9.0f, f2, 0.0f));
+        addView(ne0Var, vxe.d(46, 46.0f, i6, f, 9.0f, f2, 0.0f));
         pf0 pf0Var = new pf0(context, (byte) 1);
         this.b = pf0Var;
-        nr7.i(pf0Var);
-        aub.W(pf0Var, ctb.j5, ysbVar);
+        or7.i(pf0Var);
+        cub.W(pf0Var, etb.j5, atbVar);
         pf0Var.setTypeface(gl.o());
         pf0Var.setTextSize(16);
-        if (ve6.a0) {
+        if (ue6.a0) {
             i2 = 5;
         } else {
             i2 = 3;
         }
         pf0Var.setGravity(i2 | 48);
-        boolean z2 = ve6.a0;
+        boolean z2 = ue6.a0;
         if (z2) {
             i3 = 5;
         } else {
@@ -87,18 +87,18 @@ public final class v32 extends FrameLayout {
         } else {
             f4 = 28.0f;
         }
-        addView(pf0Var, uxe.d(-1, 20.0f, i7, f3, 12.0f, f4, 0.0f));
-        dra draVar = new dra(context);
-        this.c = draVar;
-        draVar.setTextSize(13);
-        aub.W(draVar, ctb.q5, ysbVar);
-        if (ve6.a0) {
+        addView(pf0Var, vxe.d(-1, 20.0f, i7, f3, 12.0f, f4, 0.0f));
+        era eraVar = new era(context);
+        this.c = eraVar;
+        eraVar.setTextSize(13);
+        cub.W(eraVar, etb.q5, atbVar);
+        if (ue6.a0) {
             i4 = 5;
         } else {
             i4 = 3;
         }
-        draVar.setGravity(i4 | 48);
-        boolean z3 = ve6.a0;
+        eraVar.setGravity(i4 | 48);
+        boolean z3 = ue6.a0;
         if (z3) {
             i5 = 5;
         } else {
@@ -115,13 +115,13 @@ public final class v32 extends FrameLayout {
         } else {
             f6 = 28.0f;
         }
-        addView(draVar, uxe.d(-1, 20.0f, i8, f5, 36.0f, f6, 0.0f));
-        qh2 qh2Var = new qh2(21, ysbVar, context);
+        addView(eraVar, vxe.d(-1, 20.0f, i8, f5, 36.0f, f6, 0.0f));
+        qh2 qh2Var = new qh2(21, atbVar, context);
         this.d = qh2Var;
-        qh2Var.b(-1, ctb.d6, ctb.k7);
+        qh2Var.b(-1, etb.d6, etb.k7);
         qh2Var.setDrawUnchecked(false);
         qh2Var.setDrawBackgroundAsArc(3);
-        boolean z4 = ve6.a0;
+        boolean z4 = ue6.a0;
         int i9 = (z4 ? 5 : 3) | 48;
         if (z4) {
             f7 = 0.0f;
@@ -133,7 +133,7 @@ public final class v32 extends FrameLayout {
         } else {
             f8 = 0.0f;
         }
-        addView(qh2Var, uxe.d(24, 24.0f, i9, f7, 37.0f, f8, 0.0f));
+        addView(qh2Var, vxe.d(24, 24.0f, i9, f7, 37.0f, f8, 0.0f));
     }
 
     public final void a(TLRPC.User user, CharSequence charSequence, u32 u32Var, boolean z) {
@@ -172,7 +172,7 @@ public final class v32 extends FrameLayout {
             } else {
                 TLRPC.User user3 = this.f;
                 if (user3 != null) {
-                    str = ogc.r(user3);
+                    str = rgc.r(user3);
                 }
                 pf0Var.l(str, false);
             }
@@ -197,7 +197,7 @@ public final class v32 extends FrameLayout {
         float M;
         int i;
         if (this.x) {
-            if (ve6.a0) {
+            if (ue6.a0) {
                 M = 0.0f;
             } else {
                 M = gl.M(70.0f);
@@ -205,12 +205,12 @@ public final class v32 extends FrameLayout {
             float f = M;
             float measuredHeight = getMeasuredHeight() - 1;
             int measuredWidth = getMeasuredWidth();
-            if (ve6.a0) {
+            if (ue6.a0) {
                 i = gl.M(70.0f);
             } else {
                 i = 0;
             }
-            canvas.drawLine(f, measuredHeight, measuredWidth - i, getMeasuredHeight() - 1, ctb.j0);
+            canvas.drawLine(f, measuredHeight, measuredWidth - i, getMeasuredHeight() - 1, etb.j0);
         }
     }
 
@@ -233,7 +233,7 @@ public final class v32 extends FrameLayout {
         TLRPC.User user = this.f;
         if (user != null) {
             if (TextUtils.isEmpty(user.phone)) {
-                this.c.l(ve6.M0(2131747551, null), false);
+                this.c.l(ue6.M0(2131747549, null), false);
             } else if (this.s != this.f && (str = this.w) != null) {
                 this.c.l(str, false);
             } else {

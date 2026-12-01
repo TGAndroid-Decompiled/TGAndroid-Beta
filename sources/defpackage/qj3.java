@@ -7,7 +7,7 @@ import android.widget.ImageView;
 import java.util.ArrayList;
 import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
-public final class qj3 extends kr9 {
+public final class qj3 extends lr9 {
     public boolean T;
     public xk3 U;
     public final rk3 V;
@@ -33,7 +33,7 @@ public final class qj3 extends kr9 {
         xk3Var2.d.H = false;
         xk3Var2.H.H = false;
         yk3 yk3Var = this.a0;
-        yk3Var.T4(false, true);
+        yk3Var.U4(false, true);
         this.U.a.setClipChildren(true);
         this.U.a.invalidate();
         this.U.d.f();
@@ -55,16 +55,16 @@ public final class qj3 extends kr9 {
         if (fk3Var != null) {
             fk3Var.S();
         }
-        yk3Var.r5(false, true);
-        yk3Var.Y2();
-        yk3Var.p5();
+        yk3Var.s5(false, true);
+        yk3Var.Z2();
+        yk3Var.q5();
     }
 
     @Override
     public final void e(boolean z) {
         int i;
         float f;
-        k15 k15Var;
+        j15 j15Var;
         int i2;
         yk3 yk3Var = this.a0;
         yk3Var.E = true;
@@ -73,9 +73,9 @@ public final class qj3 extends kr9 {
         xk3 xk3Var = yk3Var.f0[0];
         this.U = xk3Var;
         if (xk3Var.G == null) {
-            xk3Var.G = new tb9(this.W, null);
-            k15Var = ((e) yk3Var).glassEngine;
-            k15Var.b(this.U.G);
+            xk3Var.G = new ub9(this.W, null);
+            j15Var = ((e) yk3Var).glassEngine;
+            j15Var.b(this.U.G);
             this.U.G.setLayoutManager(new pj3(this, this.U));
             xk3 xk3Var2 = this.U;
             int i3 = this.U.s;
@@ -93,18 +93,18 @@ public final class qj3 extends kr9 {
         }
         if (!z) {
             yk3Var.R = false;
-            if (yk3Var.x3() && this.U.s == 0) {
+            if (yk3Var.y3() && this.U.s == 0) {
                 i = 1;
             } else {
                 i = 0;
             }
-            yc9 M = this.U.a.M(i, false);
+            zc9 M = this.U.a.M(i, false);
             if (M != null && M.a.getTop() >= this.U.a.getPaddingTop()) {
                 f = 0.0f;
             } else {
-                f = -yk3Var.p3();
+                f = -yk3Var.q3();
             }
-            yk3Var.V4(f);
+            yk3Var.W4(f);
         }
         this.U.a.G0();
         xk3 xk3Var5 = this.U;
@@ -117,8 +117,8 @@ public final class qj3 extends kr9 {
         xk3Var7.d.H = true;
         xk3Var7.H.H = true;
         xk3Var7.c.H = false;
-        yk3Var.T4(true, true);
-        yk3Var.A3(this.T);
+        yk3Var.U4(true, true);
+        yk3Var.B3(this.T);
         this.U.d.f();
         this.U.H.f();
         float f2 = yk3Var.O;
@@ -129,8 +129,8 @@ public final class qj3 extends kr9 {
         xk3Var8.a.H1(xk3Var8.G, f2, false);
         this.U.a.setClipChildren(false);
         this.U.a.G0();
-        yk3Var.Y2();
-        yk3Var.p5();
+        yk3Var.Z2();
+        yk3Var.q5();
     }
 
     @Override
@@ -194,17 +194,17 @@ public final class qj3 extends kr9 {
         }
         if (yk3Var.Y2 != 0 || yk3Var.a3 != 0) {
             Paint paint = yk3Var.h1;
-            int i = ctb.d6;
+            int i = etb.d6;
             paint.setColor(yn2.f(f, yk3Var.getThemedColor(i), yk3Var.getThemedColor(i)));
         }
         xk3 xk3Var = this.U;
         if (xk3Var != null) {
             xk3Var.a.setOpenRightFragmentProgress(f);
         }
-        yk3Var.X2();
-        yk3Var.c3();
-        yk3Var.P2();
-        yk3Var.Z2();
+        yk3Var.Y2();
+        yk3Var.d3();
+        yk3Var.Q2();
+        yk3Var.a3();
         xk3 xk3Var2 = yk3Var.f0[0];
         if (xk3Var2 != null && (uk3Var = xk3Var2.a) != null) {
             uk3Var.requestLayout();

@@ -6,12 +6,12 @@ import android.app.FragmentManager;
 import android.os.Build;
 import defpackage.lg9;
 public abstract class jg9 {
-    public static void a(Activity activity, b66 b66Var) {
-        b66Var.getClass();
-        if (activity instanceof l66) {
-            n66 m = ((l66) activity).m();
-            if (yo8.A(m)) {
-                m.e(b66Var);
+    public static void a(Activity activity, a66 a66Var) {
+        a66Var.getClass();
+        if (activity instanceof k66) {
+            m66 m = ((k66) activity).m();
+            if (zo8.A(m)) {
+                m.e(a66Var);
             }
         }
     }

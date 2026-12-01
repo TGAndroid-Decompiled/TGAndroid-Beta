@@ -3,7 +3,7 @@ package defpackage;
 import android.util.SparseIntArray;
 import java.util.ArrayList;
 import org.telegram.tgnet.TLObject;
-public final class yg2 extends soe {
+public final class yg2 extends toe {
     public int a;
     public int d;
     public int e;

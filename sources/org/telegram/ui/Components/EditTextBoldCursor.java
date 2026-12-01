@@ -34,7 +34,7 @@ import android.widget.TextView;
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
 import java.util.ArrayList;
-public class EditTextBoldCursor extends kv3 {
+public class EditTextBoldCursor extends jv3 {
     public static Field F1;
     public static Field G1;
     public static Field H1;
@@ -72,19 +72,19 @@ public class EditTextBoldCursor extends kv3 {
     public boolean V0;
     public AnimatorSet W0;
     public float X0;
-    public lo4 Y0;
-    public bn4 Z0;
+    public ko4 Y0;
+    public an4 Z0;
     public rs1 a1;
     public Object b0;
     public View b1;
     public final GradientDrawable c0;
     public View c1;
-    public jjb d0;
+    public kjb d0;
     public int d1;
     public float e0;
     public boolean e1;
     public final jm f0;
-    public final zu3 f1;
+    public final yu3 f1;
     public final Paint g0;
     public final ArrayList g1;
     public final Paint h0;
@@ -113,9 +113,9 @@ public class EditTextBoldCursor extends kv3 {
     public Rect s1;
     public defpackage.c t0;
     public wl0 t1;
-    public yu3 u0;
+    public xu3 u0;
     public Drawable u1;
-    public yu3 v0;
+    public xu3 v0;
     public Drawable v1;
     public CharSequence w0;
     public Drawable w1;
@@ -159,9 +159,9 @@ public class EditTextBoldCursor extends kv3 {
             setImportantForAutofill(2);
         }
         if (i >= 29) {
-            zu3 zu3Var = new zu3(this);
-            this.f1 = zu3Var;
-            zu3Var.setShape(new RectShape());
+            yu3 yu3Var = new yu3(this);
+            this.f1 = yu3Var;
+            yu3Var.setShape(new RectShape());
             this.c0 = new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, new int[]{-11230757, -11230757});
             setTextCursorDrawable(this.f1);
         }
@@ -198,7 +198,7 @@ public class EditTextBoldCursor extends kv3 {
                 declaredMethod2.setAccessible(true);
             }
         } catch (Throwable th) {
-            ae4.g(th, true);
+            zd4.g(th, true);
         }
         if (this.f1 == null) {
             try {
@@ -317,7 +317,7 @@ public class EditTextBoldCursor extends kv3 {
         return this.z1;
     }
 
-    public ysb getResourcesProvider() {
+    public atb getResourcesProvider() {
         return null;
     }
 
@@ -326,9 +326,9 @@ public class EditTextBoldCursor extends kv3 {
         if (this.f1 != null) {
             return super.getTextCursorDrawable();
         }
-        zu3 zu3Var = new zu3(this, new RectShape());
-        zu3Var.getPaint().setColor(0);
-        return zu3Var;
+        yu3 yu3Var = new yu3(this, new RectShape());
+        yu3Var.getPaint().setColor(0);
+        return yu3Var;
     }
 
     @Override
@@ -400,16 +400,16 @@ public class EditTextBoldCursor extends kv3 {
     }
 
     public final void m() {
-        lo4 lo4Var = this.Y0;
-        if (lo4Var != null) {
-            lo4Var.a.removeOnLayoutChangeListener(lo4Var.l);
-            jo4 jo4Var = lo4Var.b;
-            if (!jo4Var.F) {
-                jo4Var.G = false;
-                jo4Var.F = true;
-                jo4Var.x.cancel();
-                jo4Var.w.start();
-                jo4Var.D.setEmpty();
+        ko4 ko4Var = this.Y0;
+        if (ko4Var != null) {
+            ko4Var.a.removeOnLayoutChangeListener(ko4Var.l);
+            io4 io4Var = ko4Var.b;
+            if (!io4Var.F) {
+                io4Var.G = false;
+                io4Var.F = true;
+                io4Var.x.cancel();
+                io4Var.w.start();
+                io4Var.D.setEmpty();
             }
             this.Y0 = null;
         }
@@ -428,7 +428,7 @@ public class EditTextBoldCursor extends kv3 {
         try {
             super.onAttachedToWindow();
         } catch (Exception e) {
-            ae4.g(e, true);
+            zd4.g(e, true);
         }
         this.c1 = getRootView();
         if (Build.VERSION.SDK_INT < 29) {
@@ -455,7 +455,7 @@ public class EditTextBoldCursor extends kv3 {
         try {
             super.onFocusChanged(z, i, rect);
         } catch (Exception e) {
-            ae4.g(e, true);
+            zd4.g(e, true);
         }
         l(true);
     }
@@ -477,13 +477,13 @@ public class EditTextBoldCursor extends kv3 {
     public void onMeasure(int i, int i2) {
         super.onMeasure(i, i2);
         int measuredHeight = getMeasuredHeight() + (getMeasuredWidth() << 16);
-        yu3 yu3Var = this.u0;
-        if (yu3Var != null) {
-            yu3Var.setBounds(getPaddingLeft(), getPaddingTop(), getMeasuredWidth() - getPaddingRight(), getMeasuredHeight() - getPaddingBottom());
+        xu3 xu3Var = this.u0;
+        if (xu3Var != null) {
+            xu3Var.setBounds(getPaddingLeft(), getPaddingTop(), getMeasuredWidth() - getPaddingRight(), getMeasuredHeight() - getPaddingBottom());
         }
-        yu3 yu3Var2 = this.v0;
-        if (yu3Var2 != null) {
-            yu3Var2.setBounds(getPaddingLeft(), getPaddingTop(), getMeasuredWidth() - getPaddingRight(), getMeasuredHeight() - getPaddingBottom());
+        xu3 xu3Var2 = this.v0;
+        if (xu3Var2 != null) {
+            xu3Var2.setBounds(getPaddingLeft(), getPaddingTop(), getMeasuredWidth() - getPaddingRight(), getMeasuredHeight() - getPaddingBottom());
         }
         StaticLayout staticLayout = this.p0;
         if (staticLayout != null && this.u0 == null) {
@@ -539,12 +539,12 @@ public class EditTextBoldCursor extends kv3 {
             li2.c();
             d.h(runnable);
             ki2 e = d.e(2);
-            kd9 kd9Var = e.d;
-            if (kd9Var == null) {
-                kd9Var = new kd9(0, false);
-                e.d = kd9Var;
+            ld9 ld9Var = e.d;
+            if (ld9Var == null) {
+                ld9Var = new ld9(0, false);
+                e.d = ld9Var;
             }
-            kd9Var.add(runnable);
+            ld9Var.add(runnable);
             return true;
         }
         return super.postDelayed(runnable, j);
@@ -598,9 +598,9 @@ public class EditTextBoldCursor extends kv3 {
         boolean z3;
         float f;
         CharSequence charSequence4 = charSequence;
-        yu3 yu3Var = this.u0;
-        if (yu3Var != null) {
-            yu3Var.t(charSequence4, !ve6.a0, true);
+        xu3 xu3Var = this.u0;
+        if (xu3Var != null) {
+            xu3Var.t(charSequence4, !ue6.a0, true);
             return;
         }
         if (charSequence4 == null) {
@@ -612,17 +612,17 @@ public class EditTextBoldCursor extends kv3 {
         } else {
             z2 = z;
         }
-        jjb jjbVar = this.d0;
+        kjb kjbVar = this.d0;
         if (z2) {
-            if (jjbVar == null) {
-                jjbVar = new jjb(this);
-                this.d0 = jjbVar;
+            if (kjbVar == null) {
+                kjbVar = new kjb(this);
+                this.d0 = kjbVar;
             }
-            jjb jjbVar2 = jjbVar;
+            kjb kjbVar2 = kjbVar;
             StaticLayout staticLayout = this.p0;
             CharSequence charSequence6 = this.w0;
             if (staticLayout != null && !charSequence6.equals(charSequence5)) {
-                ValueAnimator valueAnimator = jjbVar2.j;
+                ValueAnimator valueAnimator = kjbVar2.j;
                 if (valueAnimator != null) {
                     valueAnimator.cancel();
                 }
@@ -648,44 +648,44 @@ public class EditTextBoldCursor extends kv3 {
                     spannableStringBuilder.setSpan(new jz2((byte) 1), indexOf, charSequence3.length() + indexOf, 0);
                     int M = gl.M(400.0f);
                     Layout.Alignment alignment = Layout.Alignment.ALIGN_NORMAL;
-                    jjbVar2.b = new StaticLayout(spannableStringBuilder, textPaint, M, alignment, 1.0f, 0.0f, false);
+                    kjbVar2.b = new StaticLayout(spannableStringBuilder, textPaint, M, alignment, 1.0f, 0.0f, false);
                     StaticLayout staticLayout2 = new StaticLayout(spannableStringBuilder2, textPaint, gl.M(400.0f), alignment, 1.0f, 0.0f, false);
-                    jjbVar2.d = staticLayout2;
-                    jjbVar2.e = true;
-                    jjbVar2.f = z3;
+                    kjbVar2.d = staticLayout2;
+                    kjbVar2.e = true;
+                    kjbVar2.f = z3;
                     if (indexOf == 0) {
                         f = 0.0f;
                     } else {
                         f = -staticLayout2.getPrimaryHorizontal(indexOf);
                     }
-                    jjbVar2.h = f;
-                    jjbVar2.c = null;
-                    jjbVar2.g = false;
+                    kjbVar2.h = f;
+                    kjbVar2.c = null;
+                    kjbVar2.g = false;
                 } else {
                     int M2 = gl.M(400.0f);
                     Layout.Alignment alignment2 = Layout.Alignment.ALIGN_NORMAL;
-                    jjbVar2.b = new StaticLayout(charSequence5, textPaint, M2, alignment2, 1.0f, 0.0f, false);
-                    jjbVar2.c = new StaticLayout(charSequence6, textPaint, gl.M(400.0f), alignment2, 1.0f, 0.0f, false);
-                    jjbVar2.d = null;
-                    jjbVar2.e = true;
-                    jjbVar2.g = true;
-                    jjbVar2.h = 0.0f;
+                    kjbVar2.b = new StaticLayout(charSequence5, textPaint, M2, alignment2, 1.0f, 0.0f, false);
+                    kjbVar2.c = new StaticLayout(charSequence6, textPaint, gl.M(400.0f), alignment2, 1.0f, 0.0f, false);
+                    kjbVar2.d = null;
+                    kjbVar2.e = true;
+                    kjbVar2.g = true;
+                    kjbVar2.h = 0.0f;
                 }
-                jjbVar2.i = 0.0f;
+                kjbVar2.i = 0.0f;
                 ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-                jjbVar2.j = ofFloat;
-                ofFloat.addUpdateListener(new mia(jjbVar2, (byte) 24));
-                jjbVar2.j.addListener(new qeb(jjbVar2, (byte) 1));
-                jjbVar2.j.setDuration(150L);
-                jjbVar2.j.setInterpolator(q53.f);
-                jjbVar2.j.start();
+                kjbVar2.j = ofFloat;
+                ofFloat.addUpdateListener(new nia(kjbVar2, (byte) 24));
+                kjbVar2.j.addListener(new reb(kjbVar2, (byte) 1));
+                kjbVar2.j.setDuration(150L);
+                kjbVar2.j.setInterpolator(q53.f);
+                kjbVar2.j.start();
             }
-        } else if (jjbVar != null) {
-            ValueAnimator valueAnimator2 = jjbVar.j;
+        } else if (kjbVar != null) {
+            ValueAnimator valueAnimator2 = kjbVar.j;
             if (valueAnimator2 != null) {
                 valueAnimator2.cancel();
             }
-            jjbVar.e = false;
+            kjbVar.e = false;
         }
         this.w0 = charSequence5;
         if (getMeasuredWidth() != 0) {
@@ -719,9 +719,9 @@ public class EditTextBoldCursor extends kv3 {
 
     public void setCursorColor(int i) {
         this.i1 = i;
-        zu3 zu3Var = this.f1;
-        if (zu3Var != null) {
-            zu3Var.getPaint().setColor(i);
+        yu3 yu3Var = this.f1;
+        if (yu3Var != null) {
+            yu3Var.getPaint().setColor(i);
         }
         GradientDrawable gradientDrawable = this.c0;
         if (gradientDrawable != null) {
@@ -770,7 +770,7 @@ public class EditTextBoldCursor extends kv3 {
     }
 
     public void setHandlesColor(int i) {
-        if (Build.VERSION.SDK_INT >= 29 && !c9f.b() && this.y1 != i) {
+        if (Build.VERSION.SDK_INT >= 29 && !d9f.b() && this.y1 != i) {
             this.y1 = i;
             this.x1 = new PorterDuffColorFilter(i, PorterDuff.Mode.SRC_IN);
             z(this.u1, false);
@@ -791,13 +791,13 @@ public class EditTextBoldCursor extends kv3 {
 
     public void setHintColor(int i) {
         this.y0 = i;
-        yu3 yu3Var = this.u0;
-        if (yu3Var != null) {
-            yu3Var.u(i);
+        xu3 xu3Var = this.u0;
+        if (xu3Var != null) {
+            xu3Var.u(i);
         }
-        yu3 yu3Var2 = this.v0;
-        if (yu3Var2 != null) {
-            yu3Var2.u(this.y0);
+        xu3 xu3Var2 = this.v0;
+        if (xu3Var2 != null) {
+            xu3Var2.u(this.y0);
         }
         invalidate();
     }
@@ -839,7 +839,7 @@ public class EditTextBoldCursor extends kv3 {
         try {
             super.setSelection(i, i2);
         } catch (Exception e) {
-            ae4.g(e, true);
+            zd4.g(e, true);
         }
     }
 
@@ -877,13 +877,13 @@ public class EditTextBoldCursor extends kv3 {
 
     @Override
     public void setTextSize(int i, float f) {
-        yu3 yu3Var = this.u0;
-        if (yu3Var != null) {
-            yu3Var.w(gl.M(f));
+        xu3 xu3Var = this.u0;
+        if (xu3Var != null) {
+            xu3Var.w(gl.M(f));
         }
-        yu3 yu3Var2 = this.v0;
-        if (yu3Var2 != null) {
-            yu3Var2.w(gl.M(f));
+        xu3 xu3Var2 = this.v0;
+        if (xu3Var2 != null) {
+            xu3Var2.w(gl.M(f));
         }
         super.setTextSize(i, f);
     }
@@ -916,9 +916,9 @@ public class EditTextBoldCursor extends kv3 {
         if (this.b1 == null && this.c1 == null) {
             return super.startActionMode(callback);
         }
-        bn4 bn4Var = this.Z0;
-        if (bn4Var != null) {
-            bn4Var.finish();
+        an4 an4Var = this.Z0;
+        if (an4Var != null) {
+            an4Var.finish();
         }
         m();
         Context context = getContext();
@@ -926,16 +926,16 @@ public class EditTextBoldCursor extends kv3 {
         if (view == null) {
             view = this.c1;
         }
-        lo4 lo4Var = new lo4(context, view, getActionModeStyle(), getResourcesProvider(), this.t1);
-        this.Y0 = lo4Var;
-        lo4Var.j = this.z1;
-        lo4Var.k = new ig0(this, (byte) 2);
-        bn4 bn4Var2 = new bn4(getContext(), new av3(this, callback), this, this.Y0);
-        this.Z0 = bn4Var2;
+        ko4 ko4Var = new ko4(context, view, getActionModeStyle(), getResourcesProvider(), this.t1);
+        this.Y0 = ko4Var;
+        ko4Var.j = this.z1;
+        ko4Var.k = new ig0(this, (byte) 2);
+        an4 an4Var2 = new an4(getContext(), new zu3(this, callback), this, this.Y0);
+        this.Z0 = an4Var2;
         this.a1 = new rs1(this, (byte) 3);
-        callback.onCreateActionMode(bn4Var2, bn4Var2.c);
-        bn4 bn4Var3 = this.Z0;
-        o(bn4Var3, bn4Var3.c);
+        callback.onCreateActionMode(an4Var2, an4Var2.c);
+        an4 an4Var3 = this.Z0;
+        o(an4Var3, an4Var3.c);
         this.Z0.invalidate();
         getViewTreeObserver().addOnPreDrawListener(this.a1);
         invalidate();
@@ -962,7 +962,7 @@ public class EditTextBoldCursor extends kv3 {
 
     public final void u(int i, int i2, int i3) {
         this.I0 = true;
-        Drawable drawable = getContext().getResources().getDrawable(2131232702);
+        Drawable drawable = getContext().getResources().getDrawable(2131232703);
         Rect rect = this.j1;
         drawable.getPadding(rect);
         setPadding(rect.left, rect.top, rect.right, rect.bottom);
@@ -1009,8 +1009,8 @@ public class EditTextBoldCursor extends kv3 {
         if (!hasSelection() || getSelectionStart() < 0 || getSelectionEnd() < 0 || getSelectionStart() == getSelectionEnd() || (text = getText()) == null) {
             return false;
         }
-        g69[] g69VarArr = (g69[]) text.getSpans(getSelectionStart(), getSelectionEnd(), g69.class);
-        if (g69VarArr != null && g69VarArr.length != 0) {
+        i69[] i69VarArr = (i69[]) text.getSpans(getSelectionStart(), getSelectionEnd(), i69.class);
+        if (i69VarArr != null && i69VarArr.length != 0) {
             return false;
         }
         return true;
@@ -1029,10 +1029,10 @@ public class EditTextBoldCursor extends kv3 {
             float exp = 1.0f - ((float) Math.exp(((float) (-Math.min(64L, uptimeMillis - this.r1))) / 60.0f));
             float f = this.p1;
             float f2 = rect.left;
-            float A = of4.A(f2, f, exp, f);
+            float A = nf4.A(f2, f, exp, f);
             this.p1 = A;
             float f3 = this.q1;
-            this.q1 = of4.A(rect.top, f3, exp, f3);
+            this.q1 = nf4.A(rect.top, f3, exp, f3);
             if (Math.abs(f2 - A) < 0.5f && Math.abs(rect.top - this.q1) < 0.5f) {
                 this.p1 = rect.left;
                 this.q1 = rect.top;
@@ -1106,7 +1106,7 @@ public class EditTextBoldCursor extends kv3 {
         try {
             super.setSelection(i);
         } catch (Exception e) {
-            ae4.g(e, true);
+            zd4.g(e, true);
         }
     }
 

@@ -1,8 +1,9 @@
 package defpackage;
 
+import android.content.Context;
 import android.media.MediaRouter2;
 public abstract class cmb {
-    public static boolean a(MediaRouter2 mediaRouter2) {
-        return mediaRouter2.showSystemOutputSwitcher();
+    public static MediaRouter2 a(Context context) {
+        return MediaRouter2.getInstance(context);
     }
 }

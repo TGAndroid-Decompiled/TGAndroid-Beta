@@ -97,8 +97,8 @@ public abstract class ra3 {
 
     public static final String d(dy2 dy2Var) {
         Object bj9Var;
-        if (dy2Var instanceof fq3) {
-            return ((fq3) dy2Var).toString();
+        if (dy2Var instanceof eq3) {
+            return ((eq3) dy2Var).toString();
         }
         try {
             bj9Var = dy2Var + '@' + a(dy2Var);

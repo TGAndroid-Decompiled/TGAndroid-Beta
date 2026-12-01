@@ -1,19 +1,81 @@
 package defpackage;
+
+import java.math.RoundingMode;
 public abstract class epe {
-    public static long a(double d) {
-        x1f.e("not a normal value", b(d));
-        int exponent = Math.getExponent(d);
-        long doubleToRawLongBits = Double.doubleToRawLongBits(d) & 4503599627370495L;
-        if (exponent == -1023) {
-            return doubleToRawLongBits << 1;
+    public static boolean a(double d) {
+        if (fpe.b(d)) {
+            if (d == 0.0d || 52 - Long.numberOfTrailingZeros(fpe.a(d)) <= Math.getExponent(d)) {
+                return true;
+            }
+            return false;
         }
-        return doubleToRawLongBits | 4503599627370496L;
+        return false;
     }
 
     public static boolean b(double d) {
-        if (Math.getExponent(d) <= 1023) {
-            return true;
+        if (d > 0.0d && fpe.b(d)) {
+            long a = fpe.a(d);
+            if ((a & (a - 1)) == 0) {
+                return true;
+            }
         }
         return false;
+    }
+
+    public static int c(double d) {
+        boolean z;
+        boolean b;
+        RoundingMode roundingMode = RoundingMode.CEILING;
+        boolean z2 = false;
+        if (d > 0.0d && fpe.b(d)) {
+            z = true;
+        } else {
+            z = false;
+        }
+        y1f.e("x must be positive and finite", z);
+        int exponent = Math.getExponent(d);
+        if (Math.getExponent(d) >= -1022) {
+            switch (br3.a[roundingMode.ordinal()]) {
+                case 1:
+                    yye.b(b(d));
+                    break;
+                case 2:
+                    break;
+                case 3:
+                    z2 = !b(d);
+                    break;
+                case 4:
+                    if (exponent < 0) {
+                        z2 = true;
+                    }
+                    b = b(d);
+                    z2 &= !b;
+                    break;
+                case 5:
+                    if (exponent >= 0) {
+                        z2 = true;
+                    }
+                    b = b(d);
+                    z2 &= !b;
+                    break;
+                case 6:
+                case 7:
+                case 8:
+                    double longBitsToDouble = Double.longBitsToDouble((Double.doubleToRawLongBits(d) & 4503599627370495L) | 4607182418800017408L);
+                    if (longBitsToDouble * longBitsToDouble > 2.0d) {
+                        z2 = true;
+                        break;
+                    }
+                    break;
+                default:
+                    a95.g();
+                    return 0;
+            }
+            if (z2) {
+                return exponent + 1;
+            }
+            return exponent;
+        }
+        return c(d * 4.503599627370496E15d) - 52;
     }
 }

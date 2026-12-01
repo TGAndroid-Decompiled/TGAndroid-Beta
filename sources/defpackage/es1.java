@@ -4,8 +4,8 @@ import android.content.Context;
 public final class es1 extends uv1 {
     public final ov1 N;
 
-    public es1(ov1 ov1Var, Context context, ysb ysbVar, yq1 yq1Var, wl0 wl0Var) {
-        super(context, ysbVar, yq1Var, wl0Var);
+    public es1(ov1 ov1Var, Context context, atb atbVar, yq1 yq1Var, wl0 wl0Var) {
+        super(context, atbVar, yq1Var, wl0Var);
         this.N = ov1Var;
     }
 
@@ -13,7 +13,7 @@ public final class es1 extends uv1 {
     public final void setVisibility(int i) {
         boolean z;
         super.setVisibility(i);
-        pqf pqfVar = this.N.Bd;
+        qqf qqfVar = this.N.Bd;
         boolean z2 = false;
         if (i == 0) {
             z = true;
@@ -23,6 +23,6 @@ public final class es1 extends uv1 {
         if (getMeasuredWidth() > 0) {
             z2 = true;
         }
-        pqfVar.s(3, z, z2);
+        qqfVar.s(3, z, z2);
     }
 }

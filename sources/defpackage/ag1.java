@@ -9,13 +9,13 @@ import org.telegram.messenger.MediaController;
 import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
 public final class ag1 extends ig1 {
-    public final r0d n0;
+    public final s0d n0;
     public final kg1 o0;
 
     public ag1(kg1 kg1Var, Context context) {
         super(kg1Var, context);
         this.o0 = kg1Var;
-        this.n0 = new r0d();
+        this.n0 = new s0d();
     }
 
     @Override
@@ -23,9 +23,9 @@ public final class ag1 extends ig1 {
         if (drawable instanceof tk7) {
             ((tk7) drawable).o();
         }
-        r0d r0dVar = this.n0;
-        c25 c = r0dVar.c(drawable);
-        r0dVar.a(c);
+        s0d s0dVar = this.n0;
+        b25 c = s0dVar.c(drawable);
+        s0dVar.a(c);
         Typeface typeface = gl.a;
         kg1 kg1Var = this.o0;
         kg1Var.a.a = c;
@@ -52,12 +52,12 @@ public final class ag1 extends ig1 {
     @Override
     public final void onAttachedToWindow() {
         super.onAttachedToWindow();
-        a87 a87Var = MediaController.z().v0;
-        if (a87Var != null && a87Var.g4() && a87Var.T != 0) {
-            long B0 = a87.B0(a87Var.k);
+        z77 z77Var = MediaController.z().v0;
+        if (z77Var != null && z77Var.g4() && z77Var.T != 0) {
+            long B0 = z77.B0(z77Var.k);
             kg1 kg1Var = this.o0;
             if (B0 == (-kg1Var.f.id)) {
-                MediaController.z().s0(kg1Var.M0(false), kg1Var.f0, kg1Var.e0, true);
+                MediaController.z().s0(kg1Var.N0(false), kg1Var.f0, kg1Var.e0, true);
             }
         }
     }
@@ -76,9 +76,9 @@ public final class ag1 extends ig1 {
         int size = View.MeasureSpec.getSize(i);
         int size2 = View.MeasureSpec.getSize(i2);
         kg1 kg1Var = this.o0;
-        c25 c25Var = kg1Var.a.a;
-        if (c25Var instanceof d25) {
-            ((d25) c25Var).b(size, size2);
+        b25 b25Var = kg1Var.a.a;
+        if (b25Var instanceof c25) {
+            ((c25) b25Var).b(size, size2);
         }
         setMeasuredDimension(size, size2);
         int paddingTop = size2 - getPaddingTop();

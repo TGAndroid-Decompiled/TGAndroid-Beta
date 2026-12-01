@@ -27,9 +27,9 @@ public final class gx implements Runnable {
                 }
                 return;
             default:
-                ou7 ou7Var = (ou7) obj;
-                ou7Var.a(this.b);
-                ou7Var.postDelayed(this, ou7Var.N);
+                pu7 pu7Var = (pu7) obj;
+                pu7Var.a(this.b);
+                pu7Var.postDelayed(this, pu7Var.N);
                 return;
         }
     }

@@ -1,44 +1,56 @@
 package defpackage;
 
-import java.util.Iterator;
-import java.util.Map;
-public final class nfd extends qrf {
-    public final transient qhd h;
-    public final transient Object[] n;
-    public final transient boolean r;
+import java.util.ArrayList;
+import org.json.JSONArray;
+import org.json.JSONException;
+import org.json.JSONObject;
+public abstract class nfd {
+    public static final oh6 a = new oh6("MetadataUtils", null);
+    public static final String[] b;
+    public static final String c;
 
-    public nfd(qhd qhdVar, Object[] objArr) {
-        super((byte) 3);
-        this.h = qhdVar;
-        this.n = objArr;
-        this.r = true;
+    static {
+        String[] strArr = {"Z", "+hh", "+hhmm", "+hh:mm"};
+        b = strArr;
+        c = "yyyyMMdd'T'HHmmss".concat(String.valueOf(strArr[0]));
     }
 
-    @Override
-    public final boolean contains(Object obj) {
-        if (obj instanceof Map.Entry) {
-            Map.Entry entry = (Map.Entry) obj;
-            Object key = entry.getKey();
-            Object value = entry.getValue();
-            if (value != null && value.equals(this.h.get(key))) {
-                return true;
+    public static java.util.Calendar a(java.lang.String r8) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.nfd.a(java.lang.String):java.util.Calendar");
+    }
+
+    public static JSONArray b(ArrayList arrayList) {
+        arrayList.getClass();
+        JSONArray jSONArray = new JSONArray();
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            d3d d3dVar = (d3d) obj;
+            d3dVar.getClass();
+            JSONObject jSONObject = new JSONObject();
+            try {
+                jSONObject.put("url", d3dVar.b.toString());
+                jSONObject.put("width", d3dVar.c);
+                jSONObject.put("height", d3dVar.d);
+            } catch (JSONException unused) {
             }
+            jSONArray.put(jSONObject);
         }
-        return false;
+        return jSONArray;
     }
 
-    @Override
-    public final int h(Object[] objArr) {
-        return l().h(objArr);
-    }
-
-    @Override
-    public final Iterator iterator() {
-        return l().listIterator(0);
-    }
-
-    @Override
-    public final int size() {
-        return this.r ? 1 : 0;
+    public static void c(ArrayList arrayList, JSONArray jSONArray) {
+        try {
+            arrayList.clear();
+            for (int i = 0; i < jSONArray.length(); i++) {
+                try {
+                    arrayList.add(new d3d(jSONArray.getJSONObject(i)));
+                } catch (IllegalArgumentException unused) {
+                }
+            }
+        } catch (JSONException unused2) {
+        }
     }
 }

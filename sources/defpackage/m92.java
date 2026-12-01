@@ -25,10 +25,10 @@ public final class m92 implements Runnable {
             case 3:
                 if (u92Var.Q && !u92Var.P) {
                     u92Var.P = true;
-                    nr7.e().k(99, 512);
+                    or7.e().k(99, 512);
                     u92Var.c.setVisibility(0);
                     u92Var.c.setLayerType(2, null);
-                    u92Var.i0(u92Var.R.e);
+                    u92Var.j0(u92Var.R.e);
                     u92Var.R.a(true, true);
                     return;
                 }
@@ -37,10 +37,10 @@ public final class m92 implements Runnable {
                 y01.u(u92Var.getParentActivity(), "https://t.me/stickers");
                 return;
             case 5:
-                y01.u(u92Var.getParentActivity(), ve6.M0(2131752373, null));
+                y01.u(u92Var.getParentActivity(), ue6.M0(2131752373, null));
                 return;
             default:
-                u92Var.d0(false);
+                u92Var.e0(false);
                 return;
         }
     }

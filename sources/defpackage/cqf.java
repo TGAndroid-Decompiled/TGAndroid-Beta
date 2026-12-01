@@ -1,36 +1,56 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class cqf extends c4 {
-    public static final Parcelable.Creator<cqf> CREATOR = new eqf((byte) 0);
-    public final boolean a;
-    public final boolean b;
-    public final boolean c;
-    public final boolean d;
-    public final boolean e;
-
-    public cqf(boolean z, boolean z2, boolean z3, boolean z4, boolean z5) {
-        this.a = z;
-        this.b = z2;
-        this.c = z3;
-        this.d = z4;
-        this.e = z5;
-    }
+import j$.util.DesugarCollections;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+public final class cqf extends gqf {
+    public static final Class c = DesugarCollections.unmodifiableList(Collections.EMPTY_LIST).getClass();
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = x3f.r(parcel, 20293);
-        x3f.q(parcel, 1, 4);
-        parcel.writeInt(this.a ? 1 : 0);
-        x3f.q(parcel, 2, 4);
-        parcel.writeInt(this.b ? 1 : 0);
-        x3f.q(parcel, 3, 4);
-        parcel.writeInt(this.c ? 1 : 0);
-        x3f.q(parcel, 4, 4);
-        parcel.writeInt(this.d ? 1 : 0);
-        x3f.q(parcel, 5, 4);
-        parcel.writeInt(this.e ? 1 : 0);
-        x3f.s(parcel, r);
+    public final void b(long j, Object obj, Object obj2) {
+        ypf ypfVar;
+        List list = (List) orf.g(obj2, j);
+        int size = list.size();
+        List list2 = (List) orf.g(obj, j);
+        if (list2.isEmpty()) {
+            if (list2 instanceof aqf) {
+                list2 = new ypf(size);
+            } else if ((list2 instanceof xqf) && (list2 instanceof lpf)) {
+                list2 = ((lpf) list2).zzg(size);
+            } else {
+                list2 = new ArrayList(size);
+            }
+            orf.i(obj, j, list2);
+        } else {
+            if (c.isAssignableFrom(list2.getClass())) {
+                ArrayList arrayList = new ArrayList(list2.size() + size);
+                arrayList.addAll(list2);
+                orf.i(obj, j, arrayList);
+                ypfVar = arrayList;
+            } else if (list2 instanceof mrf) {
+                mrf mrfVar = (mrf) list2;
+                ypf ypfVar2 = new ypf(mrfVar.size() + size);
+                ypfVar2.addAll(ypfVar2.b.size(), mrfVar);
+                orf.i(obj, j, ypfVar2);
+                ypfVar = ypfVar2;
+            } else if ((list2 instanceof xqf) && (list2 instanceof lpf)) {
+                lpf lpfVar = (lpf) list2;
+                if (!((tnf) lpfVar).a) {
+                    list2 = lpfVar.zzg(list2.size() + size);
+                    orf.i(obj, j, list2);
+                }
+            }
+            list2 = ypfVar;
+        }
+        int size2 = list2.size();
+        int size3 = list.size();
+        if (size2 > 0 && size3 > 0) {
+            list2.addAll(list);
+        }
+        if (size2 > 0) {
+            list = list2;
+        }
+        orf.i(obj, j, list);
     }
 }

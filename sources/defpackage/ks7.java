@@ -1,18 +1,29 @@
 package defpackage;
 
-import android.app.Notification;
-import android.app.RemoteInput;
 import android.os.Bundle;
 public abstract class ks7 {
-    public static Notification.Action.Builder a(Notification.Action.Builder builder, Bundle bundle) {
-        return builder.addExtras(bundle);
+    public bs7 a;
+    public CharSequence b;
+    public CharSequence c;
+    public boolean d = false;
+
+    public void a(Bundle bundle) {
+        if (this.d) {
+            bundle.putCharSequence("android.summaryText", this.c);
+        }
+        CharSequence charSequence = this.b;
+        if (charSequence != null) {
+            bundle.putCharSequence("android.title.big", charSequence);
+        }
+        String c = c();
+        if (c != null) {
+            bundle.putString("androidx.core.app.extra.COMPAT_TEMPLATE", c);
+        }
     }
 
-    public static Notification.Action.Builder b(Notification.Action.Builder builder, RemoteInput remoteInput) {
-        return builder.addRemoteInput(remoteInput);
-    }
+    public abstract void b(c41 c41Var);
 
-    public static Notification.Action c(Notification.Action.Builder builder) {
-        return builder.build();
+    public String c() {
+        return null;
     }
 }

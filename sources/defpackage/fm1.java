@@ -16,10 +16,10 @@ public final class fm1 implements DialogInterface.OnShowListener {
         ov1 ov1Var = this.b;
         switch (b) {
             case 0:
-                ov1Var.nc(false);
+                ov1Var.oc(false);
                 return;
             default:
-                ov1Var.nc(false);
+                ov1Var.oc(false);
                 return;
         }
     }

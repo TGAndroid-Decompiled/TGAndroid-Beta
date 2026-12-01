@@ -54,9 +54,9 @@ public class VoIPGroupNotification {
         public void destroy() {
             if (!this.destroyed) {
                 this.destroyed = true;
-                spc spcVar = spc.m1;
-                if (spcVar != null) {
-                    spcVar.onStateChanged(getCallState());
+                vpc vpcVar = vpc.m1;
+                if (vpcVar != null) {
+                    vpcVar.onStateChanged(getCallState());
                 }
             }
         }
@@ -130,7 +130,7 @@ public class VoIPGroupNotification {
             ((NotificationManager) context.getSystemService("notification")).cancel(203);
             TLRPC.TL_inputGroupCallInviteMessage tL_inputGroupCallInviteMessage = new TLRPC.TL_inputGroupCallInviteMessage();
             tL_inputGroupCallInviteMessage.msg_id = i2;
-            dqc.g(LaunchActivity.H1, i, tL_inputGroupCallInviteMessage, isCallingVideo, groupCall, null);
+            gqc.g(LaunchActivity.H1, i, tL_inputGroupCallInviteMessage, isCallingVideo, groupCall, null);
         }
     }
 
@@ -150,9 +150,9 @@ public class VoIPGroupNotification {
         TL_phone.declineConferenceCallInvite declineconferencecallinvite = new TL_phone.declineConferenceCallInvite();
         declineconferencecallinvite.msg_id = i2;
         ConnectionsManager.getInstance(i).sendRequest(declineconferencecallinvite, new qw0(i, (byte) 5));
-        spc spcVar = spc.m1;
-        if (spcVar != null) {
-            spcVar.d();
+        vpc vpcVar = vpc.m1;
+        if (vpcVar != null) {
+            vpcVar.d();
         }
     }
 
@@ -167,9 +167,9 @@ public class VoIPGroupNotification {
             currentCallId = 0L;
             ((NotificationManager) context.getSystemService("notification")).cancel(203);
             VoIPPreNotificationService.stopRinging();
-            spc spcVar = spc.m1;
-            if (spcVar != null) {
-                spcVar.d();
+            vpc vpcVar = vpc.m1;
+            if (vpcVar != null) {
+                vpcVar.d();
             }
         }
     }
@@ -185,9 +185,9 @@ public class VoIPGroupNotification {
             currentCallId = 0L;
             ((NotificationManager) context.getSystemService("notification")).cancel(203);
             VoIPPreNotificationService.stopRinging();
-            spc spcVar = spc.m1;
-            if (spcVar != null) {
-                spcVar.d();
+            vpc vpcVar = vpc.m1;
+            if (vpcVar != null) {
+                vpcVar.d();
             }
         }
     }
@@ -234,7 +234,7 @@ public class VoIPGroupNotification {
                 X = LaunchActivity.H1;
             }
             if (X != null) {
-                spc.n(X, i);
+                vpc.n(X, i);
             }
         }
     }

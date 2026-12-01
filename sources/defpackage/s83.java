@@ -13,7 +13,7 @@ public final class s83 {
     public byte h;
 
     public final t83 a() {
-        x1f.l(this.a, "The uri must be set.");
+        y1f.l(this.a, "The uri must be set.");
         return new t83(this.a, this.b, this.c, this.d, this.e, this.f, this.g, this.h);
     }
 }

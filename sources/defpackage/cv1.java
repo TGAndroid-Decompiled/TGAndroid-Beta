@@ -6,7 +6,7 @@ import android.text.TextUtils;
 import android.view.View;
 import android.widget.TextView;
 import java.util.HashSet;
-public final class cv1 extends TextView implements vsb {
+public final class cv1 extends TextView implements xsb {
     public final rf0 a;
     public int b;
     public boolean c;
@@ -19,10 +19,10 @@ public final class cv1 extends TextView implements vsb {
         setLines(1);
         setMaxLines(1);
         setEllipsize(TextUtils.TruncateAt.END);
-        aub.X(this, ctb.Ji, ov1Var.getResourceProvider());
-        int themedColor = ov1Var.getThemedColor(ctb.Fi);
+        cub.X(this, etb.Ji, ov1Var.getResourceProvider());
+        int themedColor = ov1Var.getThemedColor(etb.Fi);
         this.b = themedColor;
-        rf0 e = usb.e(themedColor, 16.0f);
+        rf0 e = wsb.e(themedColor, 16.0f);
         this.a = e;
         setBackground(e);
         setTextSize(1, 14.0f);
@@ -39,20 +39,20 @@ public final class cv1 extends TextView implements vsb {
     @Override
     public final void updateColors() {
         try {
-            int themedColor = this.d.getThemedColor(ctb.Fi);
-            if (themedColor != this.b || this.c != ctb.I.o()) {
+            int themedColor = this.d.getThemedColor(etb.Fi);
+            if (themedColor != this.b || this.c != etb.I.o()) {
                 Drawable background = getBackground();
                 rf0 rf0Var = this.a;
                 if (background == rf0Var) {
-                    this.c = ctb.I.o();
-                    ctb.F1(rf0Var, themedColor, false);
-                    ctb.F1(rf0Var, usb.b(themedColor), true);
+                    this.c = etb.I.o();
+                    etb.F1(rf0Var, themedColor, false);
+                    etb.F1(rf0Var, wsb.b(themedColor), true);
                     this.b = themedColor;
                     invalidate();
                 }
             }
         } catch (Exception e) {
-            ae4.g(e, true);
+            zd4.g(e, true);
         }
     }
 

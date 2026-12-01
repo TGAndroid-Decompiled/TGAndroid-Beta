@@ -14,7 +14,7 @@ public final class gr0 implements Runnable {
 
     @Override
     public final void run() {
-        uv3 uv3Var;
+        tv3 tv3Var;
         long j;
         x12 x12Var;
         c72 c72Var;
@@ -28,11 +28,11 @@ public final class gr0 implements Runnable {
                 return;
             case 1:
                 if (j22Var.h1) {
-                    uv3Var = j22Var.Y1;
+                    tv3Var = j22Var.Y1;
                 } else {
-                    uv3Var = j22Var.N1;
+                    tv3Var = j22Var.N1;
                 }
-                if (uv3Var.getEditText().getLineCount() <= 2 || TextUtils.isEmpty(uv3Var.getText().toString().trim())) {
+                if (tv3Var.getEditText().getLineCount() <= 2 || TextUtils.isEmpty(tv3Var.getText().toString().trim())) {
                     z = false;
                 }
                 j22Var.Z0(z);

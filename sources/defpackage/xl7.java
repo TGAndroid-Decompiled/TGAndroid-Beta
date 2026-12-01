@@ -1,11 +1,11 @@
 package defpackage;
 
 import android.content.Context;
-public final class xl7 extends r7a {
+public final class xl7 extends s7a {
     public final byte n;
 
-    public xl7(Context context, ysb ysbVar, byte b) {
-        super(context, ysbVar);
+    public xl7(Context context, atb atbVar, byte b) {
+        super(context, atbVar);
         this.n = b;
     }
 

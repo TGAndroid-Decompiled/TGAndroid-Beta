@@ -22,23 +22,23 @@ public final class q61 implements Runnable {
                 l71 l71Var = this.b;
                 l71Var.resumeDelayedFragmentAnimation();
                 l71Var.L = false;
-                l71Var.z0(true);
-                l71Var.x0();
+                l71Var.A0(true);
+                l71Var.y0();
                 return;
             case 1:
                 l71 l71Var2 = this.b;
                 l71Var2.getFileLoader().d.c();
                 p71 p71Var = new p71(false);
                 LongSparseArray longSparseArray = new LongSparseArray();
-                l71Var2.j0(vd4.k(4), 6, longSparseArray, p71Var);
-                l71Var2.j0(vd4.k(0), 0, longSparseArray, p71Var);
-                l71Var2.j0(vd4.k(100), 0, longSparseArray, p71Var);
-                l71Var2.j0(vd4.k(2), 1, longSparseArray, p71Var);
-                l71Var2.j0(vd4.k(101), 1, longSparseArray, p71Var);
-                l71Var2.j0(vd4.k(1), 4, longSparseArray, p71Var);
-                l71Var2.j0(vd4.k(6), 6, longSparseArray, p71Var);
-                l71Var2.j0(vd4.k(3), 2, longSparseArray, p71Var);
-                l71Var2.j0(vd4.k(5), 2, longSparseArray, p71Var);
+                l71Var2.k0(ud4.k(4), 6, longSparseArray, p71Var);
+                l71Var2.k0(ud4.k(0), 0, longSparseArray, p71Var);
+                l71Var2.k0(ud4.k(100), 0, longSparseArray, p71Var);
+                l71Var2.k0(ud4.k(2), 1, longSparseArray, p71Var);
+                l71Var2.k0(ud4.k(101), 1, longSparseArray, p71Var);
+                l71Var2.k0(ud4.k(1), 4, longSparseArray, p71Var);
+                l71Var2.k0(ud4.k(6), 6, longSparseArray, p71Var);
+                l71Var2.k0(ud4.k(3), 2, longSparseArray, p71Var);
+                l71Var2.k0(ud4.k(5), 2, longSparseArray, p71Var);
                 ArrayList arrayList = new ArrayList();
                 ArrayList arrayList2 = new ArrayList();
                 ArrayList arrayList3 = new ArrayList();
@@ -63,36 +63,36 @@ public final class q61 implements Runnable {
                 return;
             default:
                 l71 l71Var3 = this.b;
-                l71Var3.f = l71.m0(vd4.k(4), 5);
+                l71Var3.f = l71.n0(ud4.k(4), 5);
                 if (!l71.i0) {
-                    l71Var3.n = l71.m0(vd4.k(4), 4);
+                    l71Var3.n = l71.n0(ud4.k(4), 4);
                     if (!l71.i0) {
-                        long m0 = l71.m0(vd4.k(0), 0);
-                        l71Var3.y = m0;
-                        l71Var3.y = l71.m0(vd4.k(100), 0) + m0;
+                        long n0 = l71.n0(ud4.k(0), 0);
+                        l71Var3.y = n0;
+                        l71Var3.y = l71.n0(ud4.k(100), 0) + n0;
                         if (!l71.i0) {
-                            long m02 = l71.m0(vd4.k(2), 0);
-                            l71Var3.E = m02;
-                            l71Var3.E = l71.m0(vd4.k(101), 0) + m02;
+                            long n02 = l71.n0(ud4.k(2), 0);
+                            l71Var3.E = n02;
+                            l71Var3.E = l71.n0(ud4.k(101), 0) + n02;
                             if (!l71.i0) {
-                                l71Var3.F = l71.m0(gl.P0(), 1);
+                                l71Var3.F = l71.n0(gl.P0(), 1);
                                 boolean z = r11.a;
                                 if (!l71.i0) {
-                                    long m03 = l71.m0(vd4.k(3), 1);
-                                    l71Var3.r = m03;
-                                    l71Var3.r = l71.m0(vd4.k(5), 1) + m03;
+                                    long n03 = l71.n0(ud4.k(3), 1);
+                                    l71Var3.r = n03;
+                                    l71Var3.r = l71.n0(ud4.k(5), 1) + n03;
                                     if (!l71.i0) {
-                                        long m04 = l71.m0(vd4.k(3), 2);
-                                        l71Var3.x = m04;
-                                        l71Var3.x = l71.m0(vd4.k(5), 2) + m04;
+                                        long n04 = l71.n0(ud4.k(3), 2);
+                                        l71Var3.x = n04;
+                                        l71Var3.x = l71.n0(ud4.k(5), 2) + n04;
                                         if (!l71.i0) {
-                                            l71Var3.G = l71.m0(new File(vd4.k(4), "acache"), 0);
+                                            l71Var3.G = l71.n0(new File(ud4.k(4), "acache"), 0);
                                             if (!l71.i0) {
-                                                l71Var3.h = l71.m0(vd4.k(4), 3);
+                                                l71Var3.h = l71.n0(ud4.k(4), 3);
                                                 if (!l71.i0) {
                                                     l71Var3.G += l71Var3.h;
-                                                    l71Var3.s = l71.m0(vd4.k(1), 0);
-                                                    l71Var3.w = l71.m0(vd4.k(6), 0);
+                                                    l71Var3.s = l71.n0(ud4.k(1), 0);
+                                                    l71Var3.w = l71.n0(ud4.k(6), 0);
                                                     if (!l71.i0) {
                                                         long j2 = l71Var3.f + l71Var3.n + l71Var3.E + l71Var3.F + l71Var3.s + l71Var3.y + l71Var3.r + l71Var3.x + l71Var3.w + l71Var3.G;
                                                         l71.k0 = Long.valueOf(j2);
@@ -101,11 +101,11 @@ public final class q61 implements Runnable {
                                                         ArrayList d1 = gl.d1();
                                                         File file = (File) d1.get(0);
                                                         file.getAbsolutePath();
-                                                        if (!TextUtils.isEmpty(vja.e0)) {
+                                                        if (!TextUtils.isEmpty(wja.e0)) {
                                                             int size = d1.size();
                                                             for (int i2 = 0; i2 < size; i2++) {
                                                                 File file2 = (File) d1.get(i2);
-                                                                if (file2.getAbsolutePath().startsWith(vja.e0)) {
+                                                                if (file2.getAbsolutePath().startsWith(wja.e0)) {
                                                                     file = file2;
                                                                 }
                                                             }
@@ -117,12 +117,12 @@ public final class q61 implements Runnable {
                                                             l71Var3.I = statFs.getBlockCountLong() * blockSizeLong;
                                                             l71Var3.J = availableBlocksLong * blockSizeLong;
                                                         } catch (Exception e) {
-                                                            ae4.g(e, true);
+                                                            zd4.g(e, true);
                                                         }
                                                         gl.d3(new q61(l71Var3, (byte) 0));
-                                                        ge4 ge4Var = l71Var3.getFileLoader().d;
-                                                        ge4Var.d();
-                                                        ge4Var.a.c(new q61(l71Var3, (byte) 1));
+                                                        fe4 fe4Var = l71Var3.getFileLoader().d;
+                                                        fe4Var.d();
+                                                        fe4Var.a.c(new q61(l71Var3, (byte) 1));
                                                         return;
                                                     }
                                                     return;

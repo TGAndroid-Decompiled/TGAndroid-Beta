@@ -6,7 +6,7 @@ import android.view.View;
 import androidx.recyclerview.widget.RecyclerView;
 import java.util.Arrays;
 import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
-public final class s62 extends hc9 {
+public final class s62 extends ic9 {
     public int d;
     public int n;
     public final ChatAttachAlertPhotoLayout r;
@@ -49,15 +49,15 @@ public final class s62 extends hc9 {
             int childCount = recyclerView.getChildCount();
             for (int i2 = 0; i2 < childCount; i2++) {
                 View childAt = recyclerView.getChildAt(i2);
-                if (childAt instanceof mc8) {
-                    mc8 mc8Var = (mc8) childAt;
+                if (childAt instanceof nc8) {
+                    nc8 nc8Var = (nc8) childAt;
                     float x = childAt.getX();
                     float y = childAt.getY();
                     float width2 = x + childAt.getWidth();
                     float width3 = childAt.getWidth() + y;
-                    ic8 ic8Var = mc8Var.a;
-                    g56 g56Var = mc8Var.b;
-                    if (mc8Var.E && mc8Var.getVisibility() == 0 && mc8Var.getAlpha() == 1.0f && mc8Var.getScaleX() == 1.0f && mc8Var.getScaleY() == 1.0f && g56Var.getVisibility() == 0 && g56Var.getAlpha() == 1.0f && g56Var.getScaleX() == 1.0f && g56Var.getScaleY() == 1.0f && g56Var.getTranslationX() == 0.0f && g56Var.getTranslationY() == 0.0f && ic8Var.getVisibility() == 0 && ic8Var.getAlpha() == 1.0f && ic8Var.getLeft() == 0 && ic8Var.getTop() == 0 && ic8Var.getWidth() >= mc8Var.getWidth() && ic8Var.getHeight() >= mc8Var.getWidth()) {
+                    jc8 jc8Var = nc8Var.a;
+                    f56 f56Var = nc8Var.b;
+                    if (nc8Var.E && nc8Var.getVisibility() == 0 && nc8Var.getAlpha() == 1.0f && nc8Var.getScaleX() == 1.0f && nc8Var.getScaleY() == 1.0f && f56Var.getVisibility() == 0 && f56Var.getAlpha() == 1.0f && f56Var.getScaleX() == 1.0f && f56Var.getScaleY() == 1.0f && f56Var.getTranslationX() == 0.0f && f56Var.getTranslationY() == 0.0f && jc8Var.getVisibility() == 0 && jc8Var.getAlpha() == 1.0f && jc8Var.getLeft() == 0 && jc8Var.getTop() == 0 && jc8Var.getWidth() >= nc8Var.getWidth() && jc8Var.getHeight() >= nc8Var.getWidth()) {
                         z = true;
                     } else {
                         z = false;
@@ -65,14 +65,14 @@ public final class s62 extends hc9 {
                     if (z) {
                         gridSquareColor = 0;
                     } else {
-                        gridSquareColor = mc8Var.getGridSquareColor();
+                        gridSquareColor = nc8Var.getGridSquareColor();
                     }
                     if (gridSquareColor != 0) {
                         z2 = true;
                     } else {
                         z2 = false;
                     }
-                    mc8Var.setSquareFilledByGrid(z2);
+                    nc8Var.setSquareFilledByGrid(z2);
                     if (z || gridSquareColor != 0) {
                         if (childAt.getClipToOutline()) {
                             y += gl.M(16.0f);
@@ -247,8 +247,8 @@ public final class s62 extends hc9 {
             int childCount2 = recyclerView.getChildCount();
             for (int i31 = 0; i31 < childCount2; i31++) {
                 View childAt2 = recyclerView.getChildAt(i31);
-                if (childAt2 instanceof mc8) {
-                    ((mc8) childAt2).setSquareFilledByGrid(false);
+                if (childAt2 instanceof nc8) {
+                    ((nc8) childAt2).setSquareFilledByGrid(false);
                 }
             }
         }

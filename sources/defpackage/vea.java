@@ -1,27 +1,18 @@
 package defpackage;
-public final class vea {
-    public static final double f = Math.random();
-    public static final int g = 0;
-    public final ik4 a;
-    public final rk4 b;
-    public final yfa c;
-    public final f64 d;
-    public final qy2 e;
+public final class vea extends ey2 {
+    public Object a;
+    public final wea b;
+    public int c;
 
-    public vea(ik4 ik4Var, rk4 rk4Var, yfa yfaVar, f64 f64Var, qy2 qy2Var) {
-        ik4Var.getClass();
-        rk4Var.getClass();
-        yfaVar.getClass();
-        f64Var.getClass();
-        qy2Var.getClass();
-        this.a = ik4Var;
-        this.b = rk4Var;
-        this.c = yfaVar;
-        this.d = f64Var;
-        this.e = qy2Var;
+    public vea(wea weaVar, ey2 ey2Var) {
+        super(ey2Var);
+        this.b = weaVar;
     }
 
-    public final java.lang.Object a(defpackage.ey2 r7) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.vea.a(ey2):java.lang.Object");
+    @Override
+    public final Object invokeSuspend(Object obj) {
+        this.a = obj;
+        this.c |= Integer.MIN_VALUE;
+        return this.b.a(this);
     }
 }

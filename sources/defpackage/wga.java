@@ -1,7 +1,6 @@
 package defpackage;
 
-import android.content.SharedPreferences;
-import org.telegram.messenger.a;
-public abstract class wga {
-    public static final SharedPreferences a = a.b.getSharedPreferences("mainconfig", 0);
+import org.json.JSONObject;
+public interface wga {
+    fga q0(r9f r9fVar, JSONObject jSONObject);
 }

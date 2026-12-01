@@ -1,27 +1,49 @@
 package defpackage;
+public final class rc8 extends qn {
+    public final byte b;
+    public final uc8 c;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class rc8 extends AnimatorListenerAdapter {
-    public final byte a;
-    public final tc8 b;
-
-    public rc8(tc8 tc8Var, byte b) {
-        this.a = b;
-        this.b = tc8Var;
+    public rc8(uc8 uc8Var, byte b) {
+        super("thumbAnimationProgress", (byte) 0);
+        this.b = b;
+        switch (b) {
+            case 1:
+                this.c = uc8Var;
+                super("thumbImageVisibleProgress", (byte) 0);
+                return;
+            default:
+                this.c = uc8Var;
+                return;
+        }
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        tc8 tc8Var = this.b;
+    public final void c(Object obj, float f) {
+        byte b = this.b;
+        uc8 uc8Var = this.c;
         switch (b) {
             case 0:
-                tc8Var.s = null;
+                uc8Var.r = f;
+                ((uc8) obj).invalidate();
                 return;
             default:
-                tc8Var.w = null;
+                uc8Var.n = f;
+                ((uc8) obj).invalidate();
                 return;
+        }
+    }
+
+    @Override
+    public final Object get(Object obj) {
+        byte b = this.b;
+        uc8 uc8Var = this.c;
+        switch (b) {
+            case 0:
+                uc8 uc8Var2 = (uc8) obj;
+                return Float.valueOf(uc8Var.r);
+            default:
+                uc8 uc8Var3 = (uc8) obj;
+                return Float.valueOf(uc8Var.n);
         }
     }
 }

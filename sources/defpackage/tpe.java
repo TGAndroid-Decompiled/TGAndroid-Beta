@@ -1,17 +1,20 @@
 package defpackage;
-public final class tpe implements gv7 {
-    public static final tpe a = new Object();
 
-    static {
-        nsb.z(nsb.r(uud.class, nsb.v(nsb.r(uud.class, nsb.v(nsb.r(uud.class, new mtd(1)), 2)), 3)));
+import android.os.Build;
+import android.widget.EdgeEffect;
+public abstract class tpe {
+    public static float a(EdgeEffect edgeEffect) {
+        if (Build.VERSION.SDK_INT >= 31) {
+            return nu3.b(edgeEffect);
+        }
+        return 0.0f;
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            hv7 hv7Var = (hv7) obj2;
-            throw null;
+    public static float b(EdgeEffect edgeEffect, float f, float f2) {
+        if (Build.VERSION.SDK_INT >= 31) {
+            return nu3.c(edgeEffect, f, f2);
         }
-        throw new ClassCastException();
+        mu3.a(edgeEffect, f, f2);
+        return f;
     }
 }

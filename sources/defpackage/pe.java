@@ -17,14 +17,14 @@ public final class pe implements Runnable {
     public final Object h;
     public final Object n;
 
-    public pe(int i, long j, ysb ysbVar, shc shcVar, Activity activity, ArrayList arrayList, HashMap hashMap) {
+    public pe(int i, long j, atb atbVar, vhc vhcVar, Activity activity, ArrayList arrayList, HashMap hashMap) {
         this.a = (byte) 0;
         this.c = i;
         this.b = j;
         this.d = activity;
         this.e = arrayList;
-        this.f = ysbVar;
-        this.h = shcVar;
+        this.f = atbVar;
+        this.h = vhcVar;
         this.n = hashMap;
     }
 
@@ -43,82 +43,82 @@ public final class pe implements Runnable {
             case 0:
                 Activity activity = (Activity) obj5;
                 ArrayList arrayList = (ArrayList) obj3;
-                ysb ysbVar = (ysb) obj2;
-                shc shcVar = (shc) obj;
+                atb atbVar = (atb) obj2;
+                vhc vhcVar = (vhc) obj;
                 HashMap hashMap = (HashMap) obj4;
-                long j2 = i2b.v(i, false).m().amount;
+                long j2 = j2b.v(i, false).m().amount;
                 long j3 = this.b;
                 if (j2 < j3) {
                     if (activity != null) {
                         long longValue = ((Long) arrayList.get(0)).longValue();
-                        new b4b(activity, ysbVar, j3, 13, bh3.r(i, longValue), new yf(shcVar, hashMap, (byte) 0), longValue).show();
+                        new c4b(activity, atbVar, j3, 13, bh3.r(i, longValue), new yf(vhcVar, hashMap, (byte) 0), longValue).show();
                         return;
                     }
                     return;
                 }
-                shcVar.a(hashMap);
+                vhcVar.a(hashMap);
                 return;
             case 1:
-                final y75 y75Var = (y75) obj5;
-                final u75 u75Var = (u75) obj3;
+                final x75 x75Var = (x75) obj5;
+                final t75 t75Var = (t75) obj3;
                 final tf2 tf2Var = (tf2) obj2;
                 String str = (String) obj;
-                s55 s55Var = (s55) obj4;
-                y75Var.h = false;
-                if (u75Var == null) {
+                r55 r55Var = (r55) obj4;
+                x75Var.h = false;
+                if (t75Var == null) {
                     tf2Var.a(null, str);
                     return;
                 }
-                String str2 = u75Var.e;
-                if (y75Var.A(u75Var) && !y75Var.i(u75Var)) {
-                    y75Var.g = u75Var;
-                    if ("sendTransaction".equals(str2) && u75Var.f != null && fg7.s1(y75Var.a).Y3.contains(y75.k(j, i).concat(".transfer"))) {
-                        u75Var.m = true;
-                        y75Var.B(u75Var, s55Var, new shc() {
+                String str2 = t75Var.e;
+                if (x75Var.A(t75Var) && !x75Var.i(t75Var)) {
+                    x75Var.g = t75Var;
+                    if ("sendTransaction".equals(str2) && t75Var.f != null && fg7.s1(x75Var.a).Y3.contains(x75.k(j, i).concat(".transfer"))) {
+                        t75Var.m = true;
+                        x75Var.B(t75Var, r55Var, new vhc() {
                             @Override
                             public final void a(Object obj6) {
                                 byte b2 = r4;
                                 tf2 tf2Var2 = tf2Var;
-                                u75 u75Var2 = u75Var;
-                                y75 y75Var2 = y75Var;
+                                t75 t75Var2 = t75Var;
+                                x75 x75Var2 = x75Var;
                                 String str3 = (String) obj6;
                                 switch (b2) {
                                     case 0:
-                                        y75Var2.getClass();
-                                        u75Var2.m = false;
-                                        y75Var2.u(u75Var2);
+                                        x75Var2.getClass();
+                                        t75Var2.m = false;
+                                        x75Var2.u(t75Var2);
                                         tf2Var2.a(null, str3);
                                         return;
                                     default:
-                                        y75Var2.u(u75Var2);
+                                        x75Var2.u(t75Var2);
                                         tf2Var2.a(null, str3);
                                         return;
                                 }
                             }
                         });
                         return;
-                    } else if (u75Var.l < 0 && !"disconnect".equals(str2)) {
-                        tf2Var.a(u75Var, null);
+                    } else if (t75Var.l < 0 && !"disconnect".equals(str2)) {
+                        tf2Var.a(t75Var, null);
                         return;
                     } else {
-                        s55Var.close();
-                        y75Var.e(u75Var, false, new shc() {
+                        r55Var.close();
+                        x75Var.e(t75Var, false, new vhc() {
                             @Override
                             public final void a(Object obj6) {
                                 byte b2 = r4;
                                 tf2 tf2Var2 = tf2Var;
-                                u75 u75Var2 = u75Var;
-                                y75 y75Var2 = y75Var;
+                                t75 t75Var2 = t75Var;
+                                x75 x75Var2 = x75Var;
                                 String str3 = (String) obj6;
                                 switch (b2) {
                                     case 0:
-                                        y75Var2.getClass();
-                                        u75Var2.m = false;
-                                        y75Var2.u(u75Var2);
+                                        x75Var2.getClass();
+                                        t75Var2.m = false;
+                                        x75Var2.u(t75Var2);
                                         tf2Var2.a(null, str3);
                                         return;
                                     default:
-                                        y75Var2.u(u75Var2);
+                                        x75Var2.u(t75Var2);
                                         tf2Var2.a(null, str3);
                                         return;
                                 }
@@ -130,7 +130,7 @@ public final class pe implements Runnable {
                 tf2Var.a(null, "Request expired or wallet changed");
                 return;
             case 2:
-                nr7.f(i).k(139, (String) obj5, (TLRPC.InputFile) obj3, (TLRPC.InputEncryptedFile) obj2, (byte[]) obj, (byte[]) obj4, Long.valueOf(j));
+                or7.f(i).k(139, (String) obj5, (TLRPC.InputFile) obj3, (TLRPC.InputEncryptedFile) obj2, (byte[]) obj, (byte[]) obj4, Long.valueOf(j));
                 return;
             case 3:
                 fg7 fg7Var = (fg7) obj5;
@@ -153,7 +153,7 @@ public final class pe implements Runnable {
             default:
                 fg7 fg7Var2 = (fg7) obj5;
                 TLObject tLObject = (TLObject) obj2;
-                gl6 gl6Var = (gl6) obj;
+                fl6 fl6Var = (fl6) obj;
                 ArrayList arrayList2 = (ArrayList) ((HashMap) obj4).remove((String) obj3);
                 if (arrayList2 != null) {
                     TLRPC.TL_messages_messages tL_messages_messages = new TLRPC.TL_messages_messages();
@@ -168,20 +168,20 @@ public final class pe implements Runnable {
                     }
                     if (tL_messageMediaWebPage == null) {
                         for (int i2 = 0; i2 < arrayList2.size(); i2++) {
-                            ((a87) arrayList2.get(i2)).k.media.webpage = new TLRPC.TL_webPageEmpty();
-                            tL_messages_messages.messages.add(((a87) arrayList2.get(i2)).k);
+                            ((z77) arrayList2.get(i2)).k.media.webpage = new TLRPC.TL_webPageEmpty();
+                            tL_messages_messages.messages.add(((z77) arrayList2.get(i2)).k);
                         }
                     } else {
                         TLRPC.WebPage webPage = tL_messageMediaWebPage.webpage;
                         if (!(webPage instanceof TLRPC.TL_webPage) && !(webPage instanceof TLRPC.TL_webPageEmpty)) {
-                            gl6Var.k(webPage.id, arrayList2);
+                            fl6Var.k(webPage.id, arrayList2);
                         } else {
                             for (int i3 = 0; i3 < arrayList2.size(); i3++) {
-                                ((a87) arrayList2.get(i3)).k.media.webpage = tL_messageMediaWebPage.webpage;
+                                ((z77) arrayList2.get(i3)).k.media.webpage = tL_messageMediaWebPage.webpage;
                                 if (i3 == 0) {
-                                    iq5.R(((a87) arrayList2.get(i3)).k);
+                                    hq5.R(((z77) arrayList2.get(i3)).k);
                                 }
-                                tL_messages_messages.messages.add(((a87) arrayList2.get(i3)).k);
+                                tL_messages_messages.messages.add(((z77) arrayList2.get(i3)).k);
                             }
                         }
                     }
@@ -210,13 +210,13 @@ public final class pe implements Runnable {
         this.b = j;
     }
 
-    public pe(fg7 fg7Var, HashMap hashMap, String str, TLObject tLObject, gl6 gl6Var, long j, int i) {
+    public pe(fg7 fg7Var, HashMap hashMap, String str, TLObject tLObject, fl6 fl6Var, long j, int i) {
         this.a = (byte) 4;
         this.d = fg7Var;
         this.n = hashMap;
         this.e = str;
         this.f = tLObject;
-        this.h = gl6Var;
+        this.h = fl6Var;
         this.b = j;
         this.c = i;
     }

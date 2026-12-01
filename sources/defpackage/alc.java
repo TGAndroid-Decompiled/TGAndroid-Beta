@@ -1,41 +1,41 @@
 package defpackage;
+public final class alc implements Runnable {
+    public final byte a = 0;
+    public final xhb b;
+    public final long c;
+    public final int d;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.RectF;
-public final class alc extends hx {
-    private final Path h;
-    public final clc n;
-
-    public alc(clc clcVar, Context context) {
-        super(context);
-        this.n = clcVar;
-        this.h = new Path();
+    public alc(xhb xhbVar, int i, long j) {
+        this.b = xhbVar;
+        this.d = i;
+        this.c = j;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        canvas.save();
-        canvas.clipPath(this.h);
-        super.dispatchDraw(canvas);
-        canvas.restore();
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        RectF rectF;
-        super.onMeasure(i, i2);
-        this.h.reset();
-        clc clcVar = this.n;
-        if (clcVar.d) {
-            rectF = gl.P;
-            rectF.set(0.0f, -clcVar.N, getMeasuredWidth(), getMeasuredHeight());
-        } else {
-            rectF = gl.P;
-            rectF.set(0.0f, 0.0f, getMeasuredWidth(), (int) (getMeasuredHeight() + clcVar.N));
+    public final void run() {
+        byte b = this.a;
+        int i = this.d;
+        long j = this.c;
+        xhb xhbVar = this.b;
+        switch (b) {
+            case 0:
+                String str = mhc.a;
+                kb3 kb3Var = ((t74) ((clc) xhbVar.c)).a.s;
+                tj R = kb3Var.R((y27) kb3Var.d.e);
+                kb3Var.V(R, 1018, new gb3(R, i, j));
+                return;
+            default:
+                String str2 = mhc.a;
+                kb3 kb3Var2 = ((t74) ((clc) xhbVar.c)).a.s;
+                tj R2 = kb3Var2.R((y27) kb3Var2.d.e);
+                kb3Var2.V(R2, 1021, new gb3(R2, j, i));
+                return;
         }
-        float M = clcVar.N - gl.M(3.0f);
-        this.h.addRoundRect(rectF, M, M, Path.Direction.CW);
+    }
+
+    public alc(xhb xhbVar, long j, int i) {
+        this.b = xhbVar;
+        this.c = j;
+        this.d = i;
     }
 }

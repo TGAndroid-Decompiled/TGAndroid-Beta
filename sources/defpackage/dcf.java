@@ -7,41 +7,48 @@ public abstract class dcf {
         }
         if (i >= 0) {
             if (i2 < 0) {
-                ue6.j(mm9.j(i2, "negative size: "));
+                te6.i(nm9.j(i2, "negative size: "));
                 return;
             }
-            a = lcf.a("%s (%s) must be less than size (%s)", "index", Integer.valueOf(i), Integer.valueOf(i2));
+            a = gcf.a("%s (%s) must be less than size (%s)", "index", Integer.valueOf(i), Integer.valueOf(i2));
         } else {
-            a = lcf.a("%s (%s) must not be negative", "index", Integer.valueOf(i));
+            a = gcf.a("%s (%s) must not be negative", "index", Integer.valueOf(i));
         }
         throw new IndexOutOfBoundsException(a);
     }
 
-    public static void b(int i, int i2, int i3) {
-        String c;
+    public static void b(int i, int i2) {
+        if (i >= 0 && i <= i2) {
+            return;
+        }
+        dt3.g(d(i, i2, "index"));
+    }
+
+    public static void c(int i, int i2, int i3) {
+        String d;
         if (i >= 0 && i2 >= i && i2 <= i3) {
             return;
         }
         if (i >= 0 && i <= i3) {
             if (i2 >= 0 && i2 <= i3) {
-                c = lcf.a("end index (%s) must not be less than start index (%s)", Integer.valueOf(i2), Integer.valueOf(i));
+                d = gcf.a("end index (%s) must not be less than start index (%s)", Integer.valueOf(i2), Integer.valueOf(i));
             } else {
-                c = c(i2, i3, "end index");
+                d = d(i2, i3, "end index");
             }
         } else {
-            c = c(i, i3, "start index");
+            d = d(i, i3, "start index");
         }
-        throw new IndexOutOfBoundsException(c);
+        throw new IndexOutOfBoundsException(d);
     }
 
-    public static String c(int i, int i2, String str) {
+    public static String d(int i, int i2, String str) {
         if (i < 0) {
-            return lcf.a("%s (%s) must not be negative", str, Integer.valueOf(i));
+            return gcf.a("%s (%s) must not be negative", str, Integer.valueOf(i));
         }
         if (i2 >= 0) {
-            return lcf.a("%s (%s) must not be greater than size (%s)", str, Integer.valueOf(i), Integer.valueOf(i2));
+            return gcf.a("%s (%s) must not be greater than size (%s)", str, Integer.valueOf(i), Integer.valueOf(i2));
         }
-        ue6.j(mm9.j(i2, "negative size: "));
+        te6.i(nm9.j(i2, "negative size: "));
         return null;
     }
 }

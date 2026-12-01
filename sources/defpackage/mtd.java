@@ -1,48 +1,17 @@
 package defpackage;
-public final class mtd implements uud {
-    public final byte a;
+public final class mtd implements hv7 {
+    public static final mtd a = new Object();
 
-    public mtd(int i) {
-        this.a = i;
+    static {
+        psb.z(psb.o(shd.class, psb.s(psb.o(shd.class, psb.s(psb.o(shd.class, new pgd(1)), 2)), 3)));
     }
 
     @Override
-    public final Class annotationType() {
-        return uud.class;
-    }
-
-    @Override
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj instanceof uud) {
-                uud uudVar = (uud) obj;
-                if (this.a == uudVar.zza() && oud.a.equals(uudVar.zzb())) {
-                    return true;
-                }
-                return false;
-            }
-            return false;
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            iv7 iv7Var = (iv7) obj2;
+            throw null;
         }
-        return true;
-    }
-
-    @Override
-    public final int hashCode() {
-        return (this.a ^ 14552422) + (oud.a.hashCode() ^ 2041407134);
-    }
-
-    @Override
-    public final String toString() {
-        return "@com.google.firebase.encoders.proto.Protobuf(tag=" + ((int) this.a) + "intEncoding=" + oud.a + ')';
-    }
-
-    @Override
-    public final int zza() {
-        return this.a;
-    }
-
-    @Override
-    public final oud zzb() {
-        return oud.a;
+        throw new ClassCastException();
     }
 }

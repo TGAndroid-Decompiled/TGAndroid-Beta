@@ -1,18 +1,16 @@
 package defpackage;
 
-import java.util.ArrayList;
-public interface vnc {
-    boolean B(int i);
+import android.content.Context;
+public final class vnc extends b86 {
+    public final rg2 r;
 
-    void O(ArrayList arrayList);
+    public vnc(rg2 rg2Var, Context context) {
+        super(context);
+        this.r = rg2Var;
+    }
 
-    void a(float f);
-
-    boolean b();
-
-    void c(int i, boolean z);
-
-    void d();
-
-    void d0();
+    @Override
+    public final void g(android.view.View r6, defpackage.uc9 r7) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.vnc.g(android.view.View, uc9):void");
+    }
 }

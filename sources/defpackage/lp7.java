@@ -1,30 +1,40 @@
 package defpackage;
-
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class lp7 implements RequestDelegate {
+public final class lp7 implements Runnable {
     public final byte a;
-    public final gq7 b;
+    public final hq7 b;
+    public final int c;
 
-    public lp7(gq7 gq7Var, byte b) {
+    public lp7(hq7 hq7Var, int i, byte b) {
         this.a = b;
-        this.b = gq7Var;
+        this.b = hq7Var;
+        this.c = i;
     }
 
     @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+    public final void run() {
+        dq7 dq7Var;
         byte b = this.a;
-        gq7 gq7Var = this.b;
+        int i = this.c;
+        hq7 hq7Var = this.b;
         switch (b) {
             case 0:
-                gl.d3(new cp7(gq7Var, tLObject, (byte) 2));
-                return;
-            default:
-                if (tLObject instanceof TLRPC.Updates) {
-                    gq7Var.getMessagesController().Y3((TLRPC.Updates) tLObject, false);
+                if (!hq7Var.h && (dq7Var = hq7Var.b[i].g) != null) {
+                    dq7Var.post(new lp7(hq7Var, i, (byte) 2));
                     return;
                 }
+                return;
+            case 1:
+                hq7Var.Z0(i);
+                hq7Var.X0(i);
+                return;
+            case 2:
+                hq7Var.X0(i);
+                return;
+            default:
+                hq7Var.Z0(i);
+                hq7Var.X0(i);
+                hq7Var.v1();
+                hq7Var.s1(i, false);
                 return;
         }
     }

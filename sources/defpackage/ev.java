@@ -10,14 +10,14 @@ import java.util.HashSet;
 import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.ui.o;
 public final class ev extends View {
-    public final yl5 a;
+    public final xl5 a;
     public final cx b;
     public final fv c;
 
-    public ev(fv fvVar, Activity activity, yl5 yl5Var, cx cxVar) {
+    public ev(fv fvVar, Activity activity, xl5 xl5Var, cx cxVar) {
         super(activity);
         this.c = fvVar;
-        this.a = yl5Var;
+        this.a = xl5Var;
         this.b = cxVar;
     }
 
@@ -45,12 +45,12 @@ public final class ev extends View {
         if (pageblockpreformatted != null) {
             CharSequence charSequence = fvVar.h;
             cx cxVar = this.b;
-            yl5 yl5Var = this.a;
+            xl5 xl5Var = this.a;
             if (charSequence == null) {
                 TL_iv.RichText richText = pageblockpreformatted.text;
                 int M = gl.M(5000.0f);
                 HashSet hashSet = o.d1;
-                CharSequence z = o.z(yl5Var, cxVar.F, this, richText, richText, pageblockpreformatted, M);
+                CharSequence z = o.z(xl5Var, cxVar.F, this, richText, richText, pageblockpreformatted, M);
                 fvVar.h = z;
                 TL_iv.pageBlockPreformatted pageblockpreformatted2 = fvVar.f;
                 boolean z2 = pageblockpreformatted2.diff;
@@ -61,7 +61,7 @@ public final class ev extends View {
                     fvVar.h = pl2.b(fvVar.h, fvVar.f.language);
                 }
             }
-            aw m = o.m(yl5Var, this, fvVar.h, null, gl.M(5000.0f), 0, fvVar.f, cxVar);
+            aw m = o.m(xl5Var, this, fvVar.h, null, gl.M(5000.0f), 0, fvVar.f, cxVar);
             fvVar.c = m;
             if (m != null) {
                 i3 = m.d.getHeight();

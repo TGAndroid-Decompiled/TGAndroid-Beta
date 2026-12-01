@@ -1,11 +1,12 @@
 package defpackage;
+public final class kee {
+    public final Object a;
+    public final Object b;
+    public final Object c;
 
-import java.io.Serializable;
-public final class kee extends pee implements Serializable {
-    public final byte[] b;
-
-    public kee(byte[] bArr) {
-        bArr.getClass();
-        this.b = bArr;
+    public kee(Object obj, Object obj2, Object obj3) {
+        this.a = obj;
+        this.b = obj2;
+        this.c = obj3;
     }
 }

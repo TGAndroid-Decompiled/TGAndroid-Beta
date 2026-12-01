@@ -19,12 +19,12 @@ public final class ih9 extends ov1 {
         super.onBecomeFullyVisible();
         if (!this.Nd) {
             this.Nd = true;
-            h31 O = p31.b0(this).O(this.Od.getDocument(), ve6.M0(2131752858, null), ve6.a0(null, null, 2131752859, bh3.r(this.currentAccount, this.Pd)));
+            h31 O = p31.b0(this).O(this.Od.getDocument(), ue6.M0(2131752858, null), ue6.a0(null, null, 2131752859, bh3.r(this.currentAccount, this.Pd)));
             O.s = false;
             O.j();
-            sl4 sl4Var = this.L9;
-            if (sl4Var != null) {
-                sl4Var.c(true);
+            rl4 rl4Var = this.L9;
+            if (rl4Var != null) {
+                rl4Var.c(true);
             }
         }
     }

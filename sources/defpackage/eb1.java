@@ -19,10 +19,10 @@ public final class eb1 implements fb1 {
                 ((ScheduledFuture) obj).cancel(false);
                 return;
             case 1:
-                ((tt4) obj).invoke(th);
+                ((st4) obj).invoke(th);
                 return;
             default:
-                ((lq3) obj).dispose();
+                ((kq3) obj).dispose();
                 return;
         }
     }
@@ -34,9 +34,9 @@ public final class eb1 implements fb1 {
             case 0:
                 return "CancelFutureOnCancel[" + ((ScheduledFuture) obj) + ']';
             case 1:
-                return "CancelHandler.UserSupplied[" + ((tt4) obj).getClass().getSimpleName() + '@' + ra3.a(this) + ']';
+                return "CancelHandler.UserSupplied[" + ((st4) obj).getClass().getSimpleName() + '@' + ra3.a(this) + ']';
             default:
-                return "DisposeOnCancel[" + ((lq3) obj) + ']';
+                return "DisposeOnCancel[" + ((kq3) obj) + ']';
         }
     }
 }

@@ -13,11 +13,11 @@ public final class hd0 implements fb1 {
 
     public final void b() {
         for (gd0 gd0Var : this.a) {
-            lq3 lq3Var = gd0Var.f;
-            if (lq3Var != null) {
-                lq3Var.dispose();
+            kq3 kq3Var = gd0Var.f;
+            if (kq3Var != null) {
+                kq3Var.dispose();
             } else {
-                vu5.e("handle");
+                uu5.e("handle");
                 throw null;
             }
         }

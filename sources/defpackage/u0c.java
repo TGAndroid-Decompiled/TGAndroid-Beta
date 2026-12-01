@@ -1,29 +1,38 @@
 package defpackage;
-public enum u0c extends v1c {
+public enum u0c extends x1c {
     public u0c() {
-        super("Comment", 46);
+        super("CommentStart", 44);
     }
 
     @Override
-    public final void c(fzb fzbVar, wk1 wk1Var) {
-        vyb vybVar = fzbVar.n;
-        char i = wk1Var.i();
-        if (i != 0) {
-            if (i != '-') {
-                if (i != 65535) {
-                    vybVar.e.append(wk1Var.g('-', 0));
+    public final void c(hzb hzbVar, wk1 wk1Var) {
+        xyb xybVar = hzbVar.n;
+        char d = wk1Var.d();
+        w0c w0cVar = x1c.k0;
+        if (d != 0) {
+            if (d != '-') {
+                szb szbVar = x1c.a;
+                if (d != '>') {
+                    if (d != 65535) {
+                        xybVar.e.append(d);
+                        hzbVar.c = w0cVar;
+                        return;
+                    }
+                    hzbVar.l(this);
+                    hzbVar.i();
+                    hzbVar.c = szbVar;
                     return;
                 }
-                fzbVar.l(this);
-                fzbVar.i();
-                fzbVar.c = v1c.a;
+                hzbVar.m(this);
+                hzbVar.i();
+                hzbVar.c = szbVar;
                 return;
             }
-            fzbVar.a(v1c.l0);
+            hzbVar.c = x1c.j0;
             return;
         }
-        fzbVar.m(this);
-        wk1Var.a();
-        vybVar.e.append((char) 65533);
+        hzbVar.m(this);
+        xybVar.e.append((char) 65533);
+        hzbVar.c = w0cVar;
     }
 }

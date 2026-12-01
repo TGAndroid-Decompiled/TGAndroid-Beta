@@ -1,30 +1,24 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-public final class mlb extends ou7 {
-    public final nlb z0;
+import org.telegram.messenger.a;
+public final class mlb implements lu7, nu7 {
+    public final olb a;
 
-    public mlb(nlb nlbVar, Context context) {
-        super(13, null, context);
-        this.z0 = nlbVar;
+    @Override
+    public final String c(int i) {
+        return this.a.n[i];
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        int w0 = ctb.w0(null, ctb.j5, false);
-        nlb nlbVar = this.z0;
-        Paint paint = nlbVar.e;
-        if (w0 != nlbVar.a) {
-            nlbVar.a = w0;
-            setTextColor(w0);
+    public final void e(pu7 pu7Var, int i) {
+        olb olbVar = this.a;
+        olbVar.b();
+        wja.n1 = i;
+        a.b.getSharedPreferences("mainconfig", 0).edit().putInt("ChatSwipeAction", wja.n1).apply();
+        olbVar.invalidate();
+        try {
+            pu7Var.performHapticFeedback(3, 2);
+        } catch (Exception unused) {
         }
-        super.onDraw(canvas);
-        float M = gl.M(31.0f);
-        paint.setColor(ctb.w0(null, ctb.h7, false));
-        canvas.drawLine(gl.M(2.0f), M, getMeasuredWidth() - gl.M(2.0f), M, paint);
-        float measuredHeight = getMeasuredHeight() - gl.M(31.0f);
-        canvas.drawLine(gl.M(2.0f), measuredHeight, getMeasuredWidth() - gl.M(2.0f), measuredHeight, paint);
     }
 }

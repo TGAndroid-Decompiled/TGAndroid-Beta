@@ -1,36 +1,24 @@
 package defpackage;
 
 import android.view.View;
-import android.widget.TextView;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.SessionsActivity;
+import org.telegram.ui.Components.Switch;
 public final class bea implements View.OnClickListener {
-    public final rfa a;
+    public final qz1 a;
     public final TLRPC.TL_authorization b;
-    public final SessionsActivity c;
-    public final cea d;
+    public final dea c;
 
-    public bea(cea ceaVar, rfa rfaVar, TLRPC.TL_authorization tL_authorization, SessionsActivity sessionsActivity) {
-        this.d = ceaVar;
-        this.a = rfaVar;
+    public bea(dea deaVar, qz1 qz1Var, TLRPC.TL_authorization tL_authorization) {
+        this.c = deaVar;
+        this.a = qz1Var;
         this.b = tL_authorization;
-        this.c = sessionsActivity;
     }
 
     @Override
     public final void onClick(View view) {
-        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(this.d.i1.getParentActivity());
-        String M0 = ve6.M0(2131743849, null);
-        hd hdVar = alertDialog$Builder.a;
-        hdVar.U = M0;
-        hdVar.S = ve6.M0(2131754058, null);
-        alertDialog$Builder.j(ve6.M0(2131743854, null), new x88(this, this.a, this.b, (byte) 12));
-        alertDialog$Builder.g(ve6.M0(2131752562, null), null);
-        this.c.showDialog(hdVar);
-        TextView textView = (TextView) hdVar.c(-1);
-        if (textView != null) {
-            aub.X(textView, ctb.q7, null);
-        }
+        Switch r3 = (Switch) this.a.f;
+        r3.c(!r3.h, true);
+        this.b.call_requests_disabled = !r3.h;
+        this.c.z0();
     }
 }

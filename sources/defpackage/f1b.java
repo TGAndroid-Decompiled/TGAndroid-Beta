@@ -1,40 +1,37 @@
 package defpackage;
 
-import android.content.DialogInterface;
-public final class f1b implements DialogInterface.OnDismissListener {
+import org.telegram.tgnet.TLRPC;
+public final class f1b implements Runnable {
     public final byte a;
-    public final lhc b;
-    public final boolean[] c;
+    public final j2b b;
+    public final TLRPC.TL_payments_paymentResult c;
 
-    public f1b(byte b, lhc lhcVar, boolean[] zArr) {
+    public f1b(j2b j2bVar, TLRPC.TL_payments_paymentResult tL_payments_paymentResult, byte b) {
         this.a = b;
-        this.b = lhcVar;
-        this.c = zArr;
+        this.b = j2bVar;
+        this.c = tL_payments_paymentResult;
     }
 
     @Override
-    public final void onDismiss(DialogInterface dialogInterface) {
+    public final void run() {
         byte b = this.a;
-        boolean[] zArr = this.c;
-        lhc lhcVar = this.b;
+        TLRPC.TL_payments_paymentResult tL_payments_paymentResult = this.c;
+        j2b j2bVar = this.b;
         switch (b) {
             case 0:
-                if (!zArr[0]) {
-                    lhcVar.a(0L, Boolean.FALSE);
-                    return;
-                }
+                fg7.s1(j2bVar.a).Y3(tL_payments_paymentResult.updates, false);
                 return;
             case 1:
-                if (!zArr[0]) {
-                    lhcVar.a(Boolean.FALSE, null);
-                    return;
-                }
+                fg7.s1(j2bVar.a).Y3(tL_payments_paymentResult.updates, false);
+                return;
+            case 2:
+                fg7.s1(j2bVar.a).Y3(tL_payments_paymentResult.updates, false);
+                return;
+            case 3:
+                fg7.s1(j2bVar.a).Y3(tL_payments_paymentResult.updates, false);
                 return;
             default:
-                if (!zArr[0]) {
-                    lhcVar.a(Boolean.FALSE, null);
-                    return;
-                }
+                fg7.s1(j2bVar.a).Y3(tL_payments_paymentResult.updates, false);
                 return;
         }
     }

@@ -1,50 +1,41 @@
 package defpackage;
-public final class tfb implements Runnable {
-    public final byte a = 1;
-    public final ufb b;
-    public final Runnable c;
-    public final boolean d;
 
-    public tfb(ufb ufbVar, Runnable runnable, boolean z) {
-        this.b = ufbVar;
-        this.c = runnable;
-        this.d = z;
+import org.telegram.messenger.camera.CameraController;
+public final class tfb implements Runnable {
+    public final byte a;
+    public final vfb b;
+
+    public tfb(vfb vfbVar, byte b) {
+        this.a = b;
+        this.b = vfbVar;
     }
 
     @Override
     public final void run() {
-        int i;
         byte b = this.a;
-        boolean z = this.d;
-        Runnable runnable = this.c;
-        ufb ufbVar = this.b;
+        vfb vfbVar = this.b;
         switch (b) {
             case 0:
-                ufbVar.g(runnable, z);
+                vgb vgbVar = vfbVar.a;
+                uc1 uc1Var = vgbVar.D0;
+                if (uc1Var != null) {
+                    uc1Var.g(false);
+                }
+                if (vgbVar.R1 && vgbVar.S1 && vgbVar.C0 != null) {
+                    vgbVar.j0(false);
+                    CameraController.getInstance().stopVideoRecording(vgbVar.C0.getCameraSessionRecording(), false, false);
+                    return;
+                }
+                return;
+            case 1:
+                vfbVar.a.J(1, true);
+                return;
+            case 2:
+                vfbVar.a.J(1, true);
                 return;
             default:
-                runnable.run();
-                ugb ugbVar = ufbVar.a;
-                hj5 hj5Var = ugbVar.U0;
-                if (z) {
-                    i = 2131744306;
-                } else {
-                    i = 2131744307;
-                }
-                hj5Var.a.t(ve6.M0(i, null), false, true);
-                hj5Var.invalidate();
-                ugbVar.f(true, true);
-                ugbVar.d0(true);
-                ugbVar.J0.a(false, true);
-                ugbVar.K0.b(true, true);
-                ugbVar.i0(true, true);
+                vfbVar.a.J(1, true);
                 return;
         }
-    }
-
-    public tfb(ufb ufbVar, boolean z, Runnable runnable) {
-        this.b = ufbVar;
-        this.d = z;
-        this.c = runnable;
     }
 }

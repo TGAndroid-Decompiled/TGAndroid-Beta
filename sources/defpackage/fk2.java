@@ -73,7 +73,7 @@ public final class fk2 {
                     view.postDelayed(kb2Var, ek2Var.getLongPressDuration());
                     return true;
                 }
-                b95.g();
+                a95.g();
                 return false;
             }
             return true;
@@ -91,7 +91,7 @@ public final class fk2 {
                 view.removeCallbacks(kb2Var);
                 this.e = null;
             } else {
-                b95.g();
+                a95.g();
                 return;
             }
         }

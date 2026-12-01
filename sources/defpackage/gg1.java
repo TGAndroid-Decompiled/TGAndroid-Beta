@@ -40,11 +40,11 @@ public final class gg1 implements ViewTreeObserver.OnPreDrawListener {
                 if (measuredHeight2 > measuredHeight) {
                     measuredHeight2 = i2 + measuredHeight;
                 }
-                View view2 = ((yc9) obj).a;
+                View view2 = ((zc9) obj).a;
                 if (view2 instanceof yc2) {
-                    ((yc2) view).D3(i2, measuredHeight2 - i2, (kg1Var.Y.getHeightWithKeyboard() - gl.M(48.0f)) - kg1Var.w.getTop(), 0.0f, (view.getY() + kg1.v0(kg1Var).getMeasuredHeight()) - kg1Var.Y.getBackgroundTranslationY(), kg1Var.Y.getMeasuredWidth(), kg1Var.Y.getBackgroundSizeY(), 0, 0, 0);
-                } else if ((view2 instanceof rl1) && kg1.w0(kg1Var) != null && kg1Var.Y != null) {
-                    ((rl1) view).j0((view.getY() + kg1.x0(kg1Var).getMeasuredHeight()) - kg1Var.Y.getBackgroundTranslationY(), kg1Var.Y.getBackgroundSizeY());
+                    ((yc2) view).D3(i2, measuredHeight2 - i2, (kg1Var.Y.getHeightWithKeyboard() - gl.M(48.0f)) - kg1Var.w.getTop(), 0.0f, (view.getY() + kg1.w0(kg1Var).getMeasuredHeight()) - kg1Var.Y.getBackgroundTranslationY(), kg1Var.Y.getMeasuredWidth(), kg1Var.Y.getBackgroundSizeY(), 0, 0, 0);
+                } else if ((view2 instanceof rl1) && kg1.x0(kg1Var) != null && kg1Var.Y != null) {
+                    ((rl1) view).j0((view.getY() + kg1.y0(kg1Var).getMeasuredHeight()) - kg1Var.Y.getBackgroundTranslationY(), kg1Var.Y.getBackgroundSizeY());
                 }
                 return true;
             default:
@@ -61,7 +61,7 @@ public final class gg1 implements ViewTreeObserver.OnPreDrawListener {
                     }
                     int currentItemTop = x12Var.getCurrentItemTop();
                     if (currentItemTop != Integer.MAX_VALUE) {
-                        if (mm9.f(13.0f, j22Var.q0(), currentItemTop) <= x12Var.getButtonsHideOffset()) {
+                        if (nm9.f(13.0f, j22Var.q0(), currentItemTop) <= x12Var.getButtonsHideOffset()) {
                             z = true;
                         }
                     } else {
@@ -73,10 +73,10 @@ public final class gg1 implements ViewTreeObserver.OnPreDrawListener {
                     } else {
                         f = 0.0f;
                     }
-                    tua tuaVar = new tua(new wm4(0.0f));
-                    tuaVar.b(new zt3() {
+                    uua uuaVar = new uua(new vm4(0.0f));
+                    uuaVar.b(new yt3() {
                         @Override
-                        public final void a(tua tuaVar2, float f3, float f4) {
+                        public final void a(uua uuaVar2, float f3, float f4) {
                             float f5 = f3 / 500.0f;
                             j22 j22Var2 = j22.this;
                             p12 p12Var = j22Var2.j1;
@@ -89,13 +89,13 @@ public final class gg1 implements ViewTreeObserver.OnPreDrawListener {
                             j22Var2.q1(j22Var2.I1, 0);
                         }
                     });
-                    tuaVar.a(new j21(j22Var, gr0Var, (byte) 1));
-                    uua uuaVar = new uua(500.0f);
-                    tuaVar.m = uuaVar;
-                    uuaVar.a(1.0f);
-                    tuaVar.m.b(1000.0f);
-                    tuaVar.h();
-                    j22Var.z2 = tuaVar;
+                    uuaVar.a(new j21(j22Var, gr0Var, (byte) 1));
+                    vua vuaVar = new vua(500.0f);
+                    uuaVar.m = vuaVar;
+                    vuaVar.a(1.0f);
+                    uuaVar.m.b(1000.0f);
+                    uuaVar.h();
+                    j22Var.z2 = uuaVar;
                 }
                 return true;
         }

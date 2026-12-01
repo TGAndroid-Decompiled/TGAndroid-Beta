@@ -1,175 +1,114 @@
 package defpackage;
 
+import android.animation.ValueAnimator;
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.Drawable;
-import android.text.TextPaint;
 import android.view.MotionEvent;
 import android.view.View;
-import java.util.HashSet;
-public final class b97 extends View implements vsb {
-    public final gn a;
-    public final ysb b;
-    public final x87 c;
-    public boolean d;
-    public boolean e;
-    public final String f;
-    public final String h;
-    public final int n;
+import android.widget.FrameLayout;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+public abstract class b97 extends FrameLayout {
+    public final f87 E;
+    public final ArrayList F;
+    public final x87 G;
+    public final wl0 H;
+    public TLRPC.Peer a;
+    public final boolean b;
+    public final ov1 c;
+    public final d87 d;
+    public final z87 e;
+    public final g87 f;
+    public ValueAnimator h;
+    public final TLRPC.User n;
+    public final TLRPC.Chat r;
+    public boolean s;
+    public boolean w;
+    public final int x;
+    public boolean y;
 
-    public b97(Context context, int i, String str, int i2, String str2, ysb ysbVar) {
+    public b97(Context context, ov1 ov1Var, wl0 wl0Var, d87 d87Var, TLRPC.User user, TLRPC.Chat chat, int i, x87 x87Var, int i2, final boolean z) {
         super(context);
-        this.d = true;
-        this.f = str;
-        this.h = str2;
-        this.b = ysbVar;
-        int i3 = ctb.i6;
-        rf0 f0 = ctb.f0(ctb.v0(i3, ysbVar), 2, -1);
-        wtb M = aub.M(i3);
-        setBackground(f0);
-        aub.j(this, f0, null, M, ysbVar);
-        gn gnVar = new gn(true, true, true);
-        this.a = gnVar;
-        gnVar.n(0.35f, 300L, q53.h);
-        gnVar.w(gl.M(16.0f));
-        gnVar.u(ctb.v0(ctb.E8, ysbVar));
-        gnVar.setCallback(this);
-        gnVar.q(!ve6.a0);
-        if (ve6.a0) {
-            gnVar.b = 5;
-        }
-        TextPaint textPaint = gnVar.a;
-        int max = (int) (Math.max(textPaint.measureText(str), textPaint.measureText(str2)) + gl.M(77.0f));
-        this.n = max;
-        gnVar.N = max;
-        x87 x87Var = new x87((byte) 0);
-        r69 r69Var = new r69(i, gl.M(24.0f), gl.M(24.0f));
-        x87Var.c = r69Var;
-        r69Var.M(this);
-        r69Var.E(true);
-        r69Var.h = true;
-        r69Var.F(0);
-        r69 r69Var2 = new r69(i2, gl.M(24.0f), gl.M(24.0f));
-        x87Var.d = r69Var2;
-        r69Var2.M(this);
-        r69Var2.E(true);
-        r69Var2.h = true;
-        r69Var2.F(0);
-        x87Var.e = r69Var;
-        this.c = x87Var;
-        aub.x(this, x87Var, ctb.F8, ysbVar, PorterDuff.Mode.SRC_IN);
-    }
-
-    public final void a(boolean z, boolean z2) {
-        String str;
-        boolean z3;
-        r69 r69Var;
-        if (!this.d && z == this.e) {
-            return;
-        }
-        this.e = z;
-        if (z) {
-            str = this.f;
-        } else {
-            str = this.h;
-        }
-        if (z2 && !ve6.a0) {
-            z3 = true;
-        } else {
-            z3 = false;
-        }
-        gn gnVar = this.a;
-        gnVar.t(str, z3, true);
-        x87 x87Var = this.c;
-        r69 r69Var2 = (r69) x87Var.d;
-        r69 r69Var3 = (r69) x87Var.c;
-        x87Var.b = z;
-        if (z2) {
-            if (z) {
-                r69Var = r69Var3;
+        this.E = new f87(this, (byte) 0);
+        this.F = new ArrayList(10);
+        this.b = z;
+        this.c = ov1Var;
+        this.x = i;
+        this.H = wl0Var;
+        this.n = user;
+        this.r = chat;
+        this.d = d87Var;
+        this.G = x87Var;
+        this.f = new g87(this, context, x87Var);
+        z87 z87Var = new z87(context, x87Var);
+        this.e = z87Var;
+        ul0 c = wl0Var.c(z87Var, null, false);
+        c.q(izd.k(x87Var));
+        c.S.e = true;
+        c.r(gl.M(8.0f));
+        c.s(gl.M(16.0f));
+        z87Var.setBackground(c);
+        int i3 = 0;
+        for (int i4 = 0; i4 < 3; i4++) {
+            if (i4 == 0 && d87Var.a != null) {
+                this.e.a(0, ue6.M0(2131748293, null));
+            } else if (i4 == 1 && d87Var.b != null && !z) {
+                this.e.a(1, ue6.M0(2131748297, null));
             } else {
-                r69Var = r69Var2;
+                if (i4 == 2 && d87Var.c != null && !z) {
+                    this.e.a(2, ue6.M0(2131748296, null));
+                }
             }
-            x87Var.e = r69Var;
-            r69Var3.H(0);
-            r69Var2.H(0);
-            ((r69) x87Var.e).start();
-        } else {
-            if (z) {
-                r69Var2 = r69Var3;
+            if (i4 == i2) {
+                i3 = this.e.a.size() - 1;
             }
-            x87Var.e = r69Var2;
-            r69Var2.H(r69Var2.e[0] - 1);
         }
-        this.d = false;
-        setContentDescription(gnVar.i);
-    }
-
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(ctb.E8));
-    }
-
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        boolean z = ve6.a0;
-        gn gnVar = this.a;
-        x87 x87Var = this.c;
-        if (z) {
-            x87Var.setBounds(getMeasuredWidth() - gl.M(41.0f), yo8.D(24.0f, getMeasuredHeight(), 2), getMeasuredWidth() - gl.M(17.0f), (gl.M(24.0f) + getMeasuredHeight()) / 2);
-            gnVar.setBounds(0, 0, getMeasuredWidth() - gl.M(59.0f), getMeasuredHeight());
-        } else {
-            x87Var.setBounds(gl.M(17.0f), yo8.D(24.0f, getMeasuredHeight(), 2), gl.M(41.0f), (gl.M(24.0f) + getMeasuredHeight()) / 2);
-            gnVar.setBounds(gl.M(59.0f), 0, getMeasuredWidth(), getMeasuredHeight());
-        }
-        gnVar.draw(canvas);
-        x87Var.draw(canvas);
-    }
-
-    public boolean getState() {
-        return this.e;
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        int min;
-        int mode = View.MeasureSpec.getMode(i);
-        int i3 = this.n;
-        if (mode == 1073741824) {
-            min = Math.max(View.MeasureSpec.getSize(i), i3);
-        } else {
-            min = Math.min(View.MeasureSpec.getSize(i), i3);
-        }
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(min, mode), View.MeasureSpec.makeMeasureSpec(gl.M(48.0f), 1073741824));
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        if (getVisibility() == 0 && getAlpha() >= 0.5f) {
-            return super.onTouchEvent(motionEvent);
-        }
-        return false;
-    }
-
-    @Override
-    public final void updateColors() {
-        try {
-            gn gnVar = this.a;
-            if (gnVar != null) {
-                gnVar.u(ctb.v0(ctb.E8, this.b));
-                invalidate();
+        this.f.setAdapter(new h87(this, context));
+        this.f.setPosition(i3);
+        this.e.setSelectedTab(i3);
+        addView(this.e, vxe.e(-1, 66, 87));
+        addView(this.f, vxe.d(-1, -1.0f, 119, 0.0f, 0.0f, 0.0f, 66.0f));
+        this.e.setOnTabClick(new dl3(this, (byte) 27));
+        setOnTouchListener(new View.OnTouchListener() {
+            @Override
+            public final boolean onTouch(View view, MotionEvent motionEvent) {
+                if (motionEvent.getAction() == 1 && !z) {
+                    b97.this.a(true);
+                }
+                return true;
             }
-        } catch (Exception e) {
-            ae4.g(e, true);
-        }
+        });
+        this.s = true;
+        setAlpha(0.0f);
+        setScaleX(0.95f);
+        setScaleY(0.95f);
+        animate().alpha(1.0f).scaleX(1.0f).setDuration(250L).setInterpolator(cc2.V).scaleY(1.0f);
     }
 
-    @Override
-    public final boolean verifyDrawable(Drawable drawable) {
-        if (drawable != this.a && !super.verifyDrawable(drawable)) {
-            return false;
+    public final void a(boolean r7) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.b97.a(boolean):void");
+    }
+
+    public abstract void b();
+
+    public abstract void c(boolean z);
+
+    public void setSendAsPeer(TLRPC.Peer peer) {
+        this.a = peer;
+        int i = 0;
+        while (true) {
+            View[] viewArr = this.f.e;
+            if (i < viewArr.length) {
+                View view = viewArr[i];
+                if (view != null) {
+                    v87 v87Var = (v87) view;
+                    if (v87Var.a == 1) {
+                        v87Var.i();
+                    }
+                }
+                i++;
+            } else {
+                return;
+            }
         }
-        return true;
     }
 }

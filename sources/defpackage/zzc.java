@@ -1,32 +1,26 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class zzc extends AnimatorListenerAdapter {
-    public final j22 a;
-    public final ixc b;
-    public final a0d c;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.widget.FrameLayout;
+public final class zzc extends FrameLayout {
+    public final b0d a;
 
-    public zzc(a0d a0dVar, j22 j22Var, ixc ixcVar) {
-        this.c = a0dVar;
-        this.a = j22Var;
-        this.b = ixcVar;
+    public zzc(b0d b0dVar, Context context) {
+        super(context);
+        this.a = b0dVar;
     }
 
     @Override
-    public final void onAnimationCancel(Animator animator) {
-        this.c.b();
-    }
-
-    @Override
-    public final void onAnimationEnd(Animator animator) {
-        this.c.b();
-    }
-
-    @Override
-    public final void onAnimationStart(Animator animator) {
-        if (this.a != null) {
-            gl.u1(this.b);
+    public final void dispatchDraw(Canvas canvas) {
+        canvas.save();
+        canvas.translate(-getLeft(), -getTop());
+        rzc rzcVar = this.a.j;
+        rzcVar.c(canvas);
+        canvas.restore();
+        super.dispatchDraw(canvas);
+        if (rzcVar.d()) {
+            postInvalidateOnAnimation();
         }
     }
 }

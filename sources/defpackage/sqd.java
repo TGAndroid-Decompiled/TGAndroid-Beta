@@ -1,45 +1,87 @@
 package defpackage;
 
-import android.os.BadParcelableException;
-import android.os.IInterface;
-import android.os.Parcel;
 import android.os.Parcelable;
-public abstract class sqd {
-    public static final int a = 0;
+import com.google.android.gms.cast.MediaTrack;
+import com.google.android.gms.common.api.Scope;
+import com.google.android.gms.vision.face.internal.client.FaceParcel;
+import com.google.android.gms.wallet.wobs.CommonWalletObject;
+import com.google.android.gms.wearable.ConnectionConfiguration;
+import com.google.android.gms.wearable.internal.DataItemAssetParcelable;
+public final class sqd implements Parcelable.Creator {
+    public final byte a;
 
-    static {
-        sqd.class.getClassLoader();
+    public sqd(byte b) {
+        this.a = b;
     }
 
-    public static Parcelable a(Parcel parcel, Parcelable.Creator creator) {
-        if (parcel.readInt() == 0) {
-            return null;
-        }
-        return (Parcelable) creator.createFromParcel(parcel);
+    @Override
+    public final java.lang.Object createFromParcel(android.os.Parcel r43) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.sqd.createFromParcel(android.os.Parcel):java.lang.Object");
     }
 
-    public static void b(Parcel parcel) {
-        int dataAvail = parcel.dataAvail();
-        if (dataAvail <= 0) {
-            return;
-        }
-        throw new BadParcelableException(mm9.j(dataAvail, "Parcel data not fully consumed, unread size: "));
-    }
-
-    public static void c(Parcel parcel, Parcelable parcelable) {
-        if (parcelable == null) {
-            parcel.writeInt(0);
-            return;
-        }
-        parcel.writeInt(1);
-        parcelable.writeToParcel(parcel, 0);
-    }
-
-    public static void d(Parcel parcel, IInterface iInterface) {
-        if (iInterface == null) {
-            parcel.writeStrongBinder(null);
-        } else {
-            parcel.writeStrongBinder(iInterface.asBinder());
+    @Override
+    public final Object[] newArray(int i) {
+        switch (this.a) {
+            case 0:
+                return new mqd[i];
+            case 1:
+                return new lw6[i];
+            case 2:
+                return new bj2[i];
+            case 3:
+                return new nh5[i];
+            case 4:
+                return new gfd[i];
+            case 5:
+                return new CommonWalletObject[i];
+            case 6:
+                return new fr2[i];
+            case 7:
+                return new i50[i];
+            case 8:
+                return new aa[i];
+            case 9:
+                return new nw6[i];
+            case 10:
+                return new msd[i];
+            case 11:
+                return new pw6[i];
+            case 12:
+                return new gx6[i];
+            case 13:
+                return new ctd[i];
+            case 14:
+                return new hx6[i];
+            case 15:
+                return new ix6[i];
+            case 16:
+                return new m37[i];
+            case 17:
+                return new MediaTrack[i];
+            case 18:
+                return new drd[i];
+            case 19:
+                return new t64[i];
+            case 20:
+                return new ye0[i];
+            case 21:
+                return new FaceParcel[i];
+            case 22:
+                return new a26[i];
+            case 23:
+                return new ConnectionConfiguration[i];
+            case 24:
+                return new prd[i];
+            case 25:
+                return new Scope[i];
+            case 26:
+                return new h50[i];
+            case 27:
+                return new vr[i];
+            case 28:
+                return new tyd[i];
+            default:
+                return new DataItemAssetParcelable[i];
         }
     }
 }

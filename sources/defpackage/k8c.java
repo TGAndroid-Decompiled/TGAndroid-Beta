@@ -1,18 +1,33 @@
 package defpackage;
+public final class k8c implements Runnable {
+    public final byte a;
+    public final ohc b;
+    public final String c;
 
-import android.app.Activity;
-import org.telegram.tgnet.TLRPC;
-public final class k8c extends u8c {
-    public final Runnable P1;
-
-    public k8c(Activity activity, String str, String str2, CharSequence charSequence, TLRPC.InputPeer inputPeer, int i, boolean z, Runnable runnable) {
-        super(activity, str, str2, charSequence, inputPeer, i, z, null);
-        this.P1 = runnable;
+    public k8c(ohc ohcVar, String str, byte b) {
+        this.a = b;
+        this.b = ohcVar;
+        this.c = str;
     }
 
     @Override
-    public final void dismiss() {
-        super.dismiss();
-        this.P1.run();
+    public final void run() {
+        byte b = this.a;
+        String str = this.c;
+        ohc ohcVar = this.b;
+        switch (b) {
+            case 0:
+                ohcVar.a(str, Boolean.FALSE);
+                return;
+            case 1:
+                ohcVar.a(null, str);
+                return;
+            case 2:
+                ohcVar.a(null, str);
+                return;
+            default:
+                ohcVar.a(null, str);
+                return;
+        }
     }
 }

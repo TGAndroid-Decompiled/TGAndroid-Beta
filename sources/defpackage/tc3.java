@@ -1,7 +1,7 @@
 package defpackage;
 
 import java.util.Map;
-public final class tc3 implements fo8 {
+public final class tc3 implements go8 {
     public final byte a;
 
     @Override
@@ -18,8 +18,8 @@ public final class tc3 implements fo8 {
                 }
                 return true;
             default:
-                ru5 ru5Var = (ru5) obj;
-                if (!ru5Var.b.equals("com.apple.iTunes") || !ru5Var.c.equals("iTunSMPB")) {
+                qu5 qu5Var = (qu5) obj;
+                if (!qu5Var.b.equals("com.apple.iTunes") || !qu5Var.c.equals("iTunSMPB")) {
                     return false;
                 }
                 return true;

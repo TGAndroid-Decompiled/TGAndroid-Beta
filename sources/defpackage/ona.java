@@ -1,34 +1,20 @@
 package defpackage;
+public final class ona implements Runnable {
+    public final byte a;
+    public final Object b;
 
-import android.content.Context;
-import androidx.recyclerview.widget.RecyclerView;
-import java.util.ArrayList;
-public final class ona extends tg3 {
-    public final pna b5;
-
-    public ona(pna pnaVar, Context context) {
-        super(context, true);
-        this.b5 = pnaVar;
+    public ona(ay3 ay3Var, int i) {
+        this.a = (byte) 23;
+        this.b = ay3Var;
     }
 
     @Override
-    public final boolean X() {
-        return false;
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ona.run():void");
     }
 
-    @Override
-    public final boolean getIsPinned() {
-        pna pnaVar = this.b5;
-        ArrayList arrayList = pnaVar.f;
-        jla jlaVar = pnaVar.s;
-        if (jlaVar != null && jlaVar.getAdapter() == pnaVar) {
-            pnaVar.s.getClass();
-            int S = RecyclerView.S(this);
-            if (S >= 0 && S < arrayList.size()) {
-                return ((fy9) arrayList.get(S)).b;
-            }
-            return false;
-        }
-        return false;
+    public ona(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 }

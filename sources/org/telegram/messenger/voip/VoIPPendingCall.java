@@ -10,8 +10,8 @@ public final class VoIPPendingCall {
     private k5 accountInstance;
     private final Activity activity;
     private Handler handler;
-    private nr7 notificationCenter;
-    private final jr7 observer;
+    private or7 notificationCenter;
+    private final kr7 observer;
     private final Runnable releaseRunnable;
     private boolean released;
     private final long userId;
@@ -20,19 +20,19 @@ public final class VoIPPendingCall {
     private VoIPPendingCall(Activity activity, long j, boolean z, long j2, k5 k5Var) {
         rw2 rw2Var = new rw2(this, (byte) 5);
         this.observer = rw2Var;
-        kpc kpcVar = new kpc(this, (byte) 3);
-        this.releaseRunnable = kpcVar;
+        lpc lpcVar = new lpc(this, (byte) 5);
+        this.releaseRunnable = lpcVar;
         this.activity = activity;
         this.userId = j;
         this.video = z;
         this.accountInstance = k5Var;
         if (!onConnectionStateUpdated(false)) {
-            nr7 f = nr7.f(bgc.t0);
+            or7 f = or7.f(dgc.t0);
             this.notificationCenter = f;
-            f.a(rw2Var, nr7.T1);
+            f.a(rw2Var, or7.T1);
             Handler handler = new Handler(Looper.myLooper());
             this.handler = handler;
-            handler.postDelayed(kpcVar, j2);
+            handler.postDelayed(lpcVar, j2);
         }
     }
 
@@ -51,7 +51,7 @@ public final class VoIPPendingCall {
     }
 
     public void lambda$new$0(int i, int i2, Object[] objArr) {
-        if (i == nr7.T1) {
+        if (i == or7.T1) {
             onConnectionStateUpdated(false);
         }
     }
@@ -75,9 +75,9 @@ public final class VoIPPendingCall {
             } else {
                 z2 = false;
             }
-            dqc.m(X1, z3, z2, this.activity, Y1, this.accountInstance);
+            gqc.m(X1, z3, z2, this.activity, Y1, this.accountInstance);
         } else if (isAirplaneMode()) {
-            dqc.m(null, this.video, false, this.activity, null, this.accountInstance);
+            gqc.m(null, this.video, false, this.activity, null, this.accountInstance);
         }
         release();
         return true;
@@ -89,9 +89,9 @@ public final class VoIPPendingCall {
 
     public void release() {
         if (!this.released) {
-            nr7 nr7Var = this.notificationCenter;
-            if (nr7Var != null) {
-                nr7Var.n(this.observer, nr7.T1);
+            or7 or7Var = this.notificationCenter;
+            if (or7Var != null) {
+                or7Var.n(this.observer, or7.T1);
             }
             Handler handler = this.handler;
             if (handler != null) {

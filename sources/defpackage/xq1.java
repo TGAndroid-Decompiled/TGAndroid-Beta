@@ -6,7 +6,7 @@ import android.view.View;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
-public final class xq1 implements ib9 {
+public final class xq1 implements jb9 {
     public final ov1 a;
 
     public xq1(ov1 ov1Var) {
@@ -15,11 +15,11 @@ public final class xq1 implements ib9 {
 
     @Override
     public final void H(View view, float f, float f2) {
-        a87 messageObject;
+        z77 messageObject;
         TLRPC.ChatFull chatFull;
         TLRPC.ChatFull chatFull2;
         ov1 ov1Var = this.a;
-        if (ov1Var.getParentActivity() != null && !ov1Var.y() && !ov1Var.V7() && !ov1Var.isInPreviewMode() && !ov1Var.Z7()) {
+        if (ov1Var.getParentActivity() != null && !ov1Var.y() && !ov1Var.W7() && !ov1Var.isInPreviewMode() && !ov1Var.a8()) {
             if (view instanceof yc2) {
                 messageObject = ((yc2) view).getPrimaryMessageObject();
             } else if (view instanceof rl1) {
@@ -30,12 +30,12 @@ public final class xq1 implements ib9 {
             } else {
                 return;
             }
-            a87 a87Var = messageObject;
-            if (!(a87Var.k instanceof TLRPC.TL_message_secret) && a87Var.z() && !a87Var.g3() && a87Var.D != 27) {
+            z77 z77Var = messageObject;
+            if (!(z77Var.k instanceof TLRPC.TL_message_secret) && z77Var.z() && !z77Var.g3() && z77Var.D != 27) {
                 TLRPC.Chat chat = ov1Var.e;
                 if (chat == null || ae2.V(chat) || ae2.w(26, ov1Var.e)) {
                     boolean z = false;
-                    i99.b(false);
+                    k99.b(false);
                     String S = ov1Var.getMediaDataController().S();
                     if (S.startsWith("animated_")) {
                         if (ov1Var.l6 >= 0) {
@@ -45,13 +45,13 @@ public final class xq1 implements ib9 {
                             z = ae2.w0(chatFull2, S);
                         }
                         if (z) {
-                            ov1Var.vb(view, a87Var, null, null, f, f2, m99.b(S), true, false, false, false);
+                            ov1Var.wb(view, z77Var, null, null, f, f2, o99.b(S), true, false, false, false);
                             return;
                         }
                         return;
                     }
                     TLRPC.TL_availableReaction tL_availableReaction = (TLRPC.TL_availableReaction) ov1Var.getMediaDataController().r.get(S);
-                    if (tL_availableReaction != null && !a87Var.q4()) {
+                    if (tL_availableReaction != null && !z77Var.q4()) {
                         if (ov1Var.l6 >= 0) {
                             z = true;
                         }
@@ -59,7 +59,7 @@ public final class xq1 implements ib9 {
                             z = ae2.w0(chatFull, tL_availableReaction.reaction);
                         }
                         if (z) {
-                            ov1Var.vb(view, a87Var, null, null, f, f2, m99.c(tL_availableReaction), true, false, false, false);
+                            ov1Var.wb(view, z77Var, null, null, f, f2, o99.c(tL_availableReaction), true, false, false, false);
                         }
                     }
                 }
@@ -71,11 +71,11 @@ public final class xq1 implements ib9 {
     public final boolean f0(View view) {
         boolean z;
         boolean z2;
-        a87 messageObject;
+        z77 messageObject;
         a aVar;
         TLRPC.ChatFull chatFull;
         ov1 ov1Var = this.a;
-        if (!ov1Var.Z7() && (!((z = view instanceof yc2)) || !((yc2) view).S2())) {
+        if (!ov1Var.a8() && (!((z = view instanceof yc2)) || !((yc2) view).S2())) {
             String S = ov1Var.getMediaDataController().S();
             TLRPC.TL_availableReaction tL_availableReaction = (TLRPC.TL_availableReaction) ov1Var.getMediaDataController().r.get(S);
             if (tL_availableReaction != null || (S != null && S.startsWith("animated_"))) {
@@ -98,7 +98,7 @@ public final class xq1 implements ib9 {
                     }
                     if (messageObject != null && !messageObject.l0 && !messageObject.n4() && messageObject.z() && !messageObject.Y2()) {
                         aVar = ((e) ov1Var).actionBar;
-                        if (!aVar.C() && !ov1Var.y() && !ov1Var.V7() && !messageObject.q4()) {
+                        if (!aVar.C() && !ov1Var.y() && !ov1Var.W7() && !messageObject.q4()) {
                             return true;
                         }
                     }
@@ -113,10 +113,10 @@ public final class xq1 implements ib9 {
         boolean z;
         a aVar;
         yc2 yc2Var;
-        a87 messageObject;
-        a87 messageObject2;
+        z77 messageObject;
+        z77 messageObject2;
         int i2;
-        ysb ysbVar;
+        atb atbVar;
         ov1 ov1Var = this.a;
         z = ((e) ov1Var).inPreviewMode;
         if (!z) {
@@ -126,13 +126,13 @@ public final class xq1 implements ib9 {
                 TLRPC.MessageAction messageAction = messageObject2.k.action;
                 if (messageAction instanceof TLRPC.TL_messageActionWalletTonConnectRequest) {
                     TLRPC.TL_messageActionWalletTonConnectRequest tL_messageActionWalletTonConnectRequest = (TLRPC.TL_messageActionWalletTonConnectRequest) messageAction;
-                    if (tL_messageActionWalletTonConnectRequest.expires > ov1Var.getConnectionsManager().getCurrentTime() && !messageObject2.N3() && a87.B0(messageObject2.k) == 777000) {
+                    if (tL_messageActionWalletTonConnectRequest.expires > ov1Var.getConnectionsManager().getCurrentTime() && !messageObject2.N3() && z77.B0(messageObject2.k) == 777000) {
                         Activity parentActivity = ov1Var.getParentActivity();
                         i2 = ((e) ov1Var).currentAccount;
                         long j = tL_messageActionWalletTonConnectRequest.session_id;
                         int e1 = messageObject2.e1();
-                        ysbVar = ((e) ov1Var).resourceProvider;
-                        y75.q(parentActivity, i2, j, e1, ysbVar, null);
+                        atbVar = ((e) ov1Var).resourceProvider;
+                        x75.q(parentActivity, i2, j, e1, atbVar, null);
                         return;
                     }
                     return;
@@ -155,7 +155,7 @@ public final class xq1 implements ib9 {
                     }
                     return;
                 } else if (rl1Var.getMessageObject() != null && (rl1Var.getMessageObject().k.action instanceof TLRPC.TL_messageActionBoostApply)) {
-                    ov1Var.getNotificationCenter().k(nr7.o3, Long.valueOf(ov1Var.l6));
+                    ov1Var.getNotificationCenter().k(or7.o3, Long.valueOf(ov1Var.l6));
                     return;
                 }
             }
@@ -167,7 +167,7 @@ public final class xq1 implements ib9 {
                 }
             }
             aVar = ((e) ov1Var).actionBar;
-            if (!aVar.C() && !ov1Var.a8()) {
+            if (!aVar.C() && !ov1Var.b8()) {
                 if ((view instanceof yc2) && (messageObject = (yc2Var = (yc2) view).getMessageObject()) != null && messageObject.D == 27) {
                     messageObject.X5();
                     messageObject.M1 = true;
@@ -179,7 +179,7 @@ public final class xq1 implements ib9 {
                     }
                     return;
                 }
-                ov1Var.X5(view, true, false, f, f2, true, false, false);
+                ov1Var.Y5(view, true, false, f, f2, true, false, false);
                 return;
             }
             if (view instanceof yc2) {
@@ -190,7 +190,7 @@ public final class xq1 implements ib9 {
                 }
                 z3 = !yc2Var2.E2(f);
             }
-            ov1Var.Qa(view, f, f2, z3);
+            ov1Var.Ra(view, f, f2, z3);
         }
     }
 }

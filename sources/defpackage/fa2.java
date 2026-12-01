@@ -4,11 +4,11 @@ import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.RectF;
 import org.telegram.ui.ProfileActivity;
-public final class fa2 extends vpb {
+public final class fa2 extends xpb {
     public final byte a0 = 0;
 
-    public fa2(ow8 ow8Var, Context context, ysb ysbVar) {
-        super(18, ysbVar, context, false, false);
+    public fa2(pw8 pw8Var, Context context, atb atbVar) {
+        super(18, atbVar, context, false, false);
     }
 
     @Override
@@ -28,7 +28,7 @@ public final class fa2 extends vpb {
         int i;
         switch (this.a0) {
             case 0:
-                if (ve6.a0) {
+                if (ue6.a0) {
                     M = 0.0f;
                 } else {
                     M = gl.M(20.0f);
@@ -36,12 +36,12 @@ public final class fa2 extends vpb {
                 float f = M;
                 float measuredHeight = getMeasuredHeight() - 1;
                 int measuredWidth = getMeasuredWidth();
-                if (ve6.a0) {
+                if (ue6.a0) {
                     i = gl.M(20.0f);
                 } else {
                     i = 0;
                 }
-                canvas.drawLine(f, measuredHeight, measuredWidth - i, getMeasuredHeight() - 1, ctb.j0);
+                canvas.drawLine(f, measuredHeight, measuredWidth - i, getMeasuredHeight() - 1, etb.j0);
                 return;
             default:
                 super.onDraw(canvas);

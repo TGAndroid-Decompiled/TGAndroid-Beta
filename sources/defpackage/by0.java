@@ -8,8 +8,8 @@ public abstract class by0 extends zy0 {
     public FrameLayout P1;
     public o51 Q1;
 
-    public by0(Context context, ysb ysbVar) {
-        super(context, null, false, false, ysbVar);
+    public by0(Context context, atb atbVar) {
+        super(context, null, false, false, atbVar);
         LinearLayout linearLayout = new LinearLayout(context);
         this.O1 = linearLayout;
         linearLayout.setOrientation(1);

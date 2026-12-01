@@ -27,7 +27,7 @@ public final class rk extends CharacterStyle {
                 textPaint.setAlpha((int) ((this.b / 255.0f) * textPaint.getAlpha()));
                 return;
             default:
-                textPaint.setColor(ctb.p1(textPaint.getAlpha() / 255.0f, this.b));
+                textPaint.setColor(etb.p1(textPaint.getAlpha() / 255.0f, this.b));
                 return;
         }
     }

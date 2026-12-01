@@ -14,10 +14,10 @@ public final class vo2 implements Runnable {
         ap2 ap2Var = this.b;
         switch (b) {
             case 0:
-                ap2Var.a0();
+                ap2Var.b0();
                 return;
             default:
-                nr7 notificationCenter = ap2Var.getNotificationCenter();
+                or7 notificationCenter = ap2Var.getNotificationCenter();
                 int i = fg7.s5;
                 notificationCenter.k(2, 8192);
                 return;

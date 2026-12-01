@@ -8,7 +8,7 @@ public interface qd2 {
 
     void o();
 
-    void p();
+    void r();
 
-    void r(int i);
+    void s(int i);
 }

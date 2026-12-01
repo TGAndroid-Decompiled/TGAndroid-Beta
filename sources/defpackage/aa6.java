@@ -37,7 +37,7 @@ public final class aa6 {
 
     public aa6(RenderNode renderNode) {
         this.a = renderNode;
-        RuntimeShader b = mo3.b(gl.w2(null, 2131624083));
+        RuntimeShader b = lo3.b(gl.w2(null, 2131624083));
         this.b = b;
         this.d = b;
         RenderEffect createRuntimeShaderEffect = RenderEffect.createRuntimeShaderEffect(b, "img");
@@ -89,8 +89,8 @@ public final class aa6 {
             if (this.t > 0.0f) {
                 RuntimeShader runtimeShader = this.c;
                 if (runtimeShader == null) {
-                    mo3.c();
-                    runtimeShader = mo3.b(gl.w2(null, 2131624082));
+                    lo3.c();
+                    runtimeShader = lo3.b(gl.w2(null, 2131624082));
                     this.c = runtimeShader;
                 }
                 this.d = runtimeShader;

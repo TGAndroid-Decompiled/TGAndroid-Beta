@@ -1,22 +1,28 @@
 package defpackage;
 
-import org.telegram.tgnet.tl.TL_iv;
-public final class cr9 {
-    public final TL_iv.PageBlock a;
-    public final int b;
-    public final int c;
-    public final boolean d;
-    public final boolean e;
+import android.content.Context;
+import android.view.View;
+public final class cr9 extends gdc {
+    public static final int b = 0;
 
-    public cr9(TL_iv.PageBlock pageBlock, int i, int i2, boolean z, boolean z2) {
-        this.a = pageBlock;
-        this.b = i;
-        this.c = i2;
-        this.d = z;
-        this.e = z2;
+    static {
+        gdc.h(new gdc());
     }
 
-    public cr9(TL_iv.PageBlock pageBlock, int i, int i2) {
-        this(pageBlock, i, i2, false, false);
+    @Override
+    public final void b(View view, hdc hdcVar, boolean z, qec qecVar, vec vecVar) {
+        ((er9) view).d((xk0) hdcVar.H, (br9) hdcVar.I, hdcVar.s);
+    }
+
+    @Override
+    public final View d(Context context, ub9 ub9Var, int i, atb atbVar) {
+        er9 er9Var = new er9(context, atbVar);
+        er9Var.setBackground(new ol9(etb.v0(etb.d6, atbVar)));
+        return er9Var;
+    }
+
+    @Override
+    public final boolean f() {
+        return false;
     }
 }

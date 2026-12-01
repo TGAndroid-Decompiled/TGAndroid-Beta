@@ -3,5 +3,6 @@ public final class rp3 {
     public int a;
     public int b;
     public int c;
-    public int d;
+    public boolean d;
+    public boolean e;
 }

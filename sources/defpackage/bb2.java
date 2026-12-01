@@ -12,7 +12,7 @@ import android.view.View;
 import android.view.WindowInsets;
 import android.widget.FrameLayout;
 import java.util.HashSet;
-public final class bb2 extends FrameLayout implements vsb {
+public final class bb2 extends FrameLayout implements xsb {
     public float E;
     public boolean F;
     public float G;
@@ -27,12 +27,12 @@ public final class bb2 extends FrameLayout implements vsb {
     public int P;
     public float Q;
     public boolean R;
-    public l8d a;
+    public m8d a;
     public final sb b;
     public final FrameLayout c;
     public final yc d;
     public boolean e;
-    public ao3 f;
+    public zn3 f;
     public t01 h;
     public t01 n;
     public ul0 r;
@@ -51,10 +51,10 @@ public final class bb2 extends FrameLayout implements vsb {
         this.Q = 1.0f;
         FrameLayout frameLayout = new FrameLayout(context);
         this.c = frameLayout;
-        addView(frameLayout, uxe.e(-1, -2, 80));
+        addView(frameLayout, vxe.e(-1, -2, 80));
         yc ycVar = new yc((byte) 13, context, this);
         this.d = ycVar;
-        addView(ycVar, uxe.e(-1, -2, 80));
+        addView(ycVar, vxe.e(-1, -2, 80));
         this.b = new sb((byte) 8, context, this);
     }
 
@@ -88,21 +88,21 @@ public final class bb2 extends FrameLayout implements vsb {
 
     public final void c() {
         int i;
-        e8d e8dVar = ((o8d) this.a).r;
-        if (e8dVar != null) {
-            i = e8dVar.a.f(2).d;
+        f8d f8dVar = ((p8d) this.a).r;
+        if (f8dVar != null) {
+            i = f8dVar.a.f(2).d;
         } else {
             i = 0;
         }
-        float c = ((o8d) this.a).c();
+        float c = ((p8d) this.a).c();
         yc ycVar = this.d;
         int childCount = ycVar.getChildCount();
         for (int i2 = 0; i2 < childCount; i2++) {
             View childAt = ycVar.getChildAt(i2);
-            if (childAt instanceof fs5) {
-                fs5 fs5Var = (fs5) childAt;
-                fs5Var.a(i);
-                fs5Var.b(c);
+            if (childAt instanceof es5) {
+                es5 es5Var = (es5) childAt;
+                es5Var.a(i);
+                es5Var.b(c);
             }
         }
     }
@@ -112,11 +112,11 @@ public final class bb2 extends FrameLayout implements vsb {
         int i;
         WindowInsets rootWindowInsets;
         int i2;
-        this.y = ((o8d) this.a).d();
-        this.E = ((o8d) this.a).c();
+        this.y = ((p8d) this.a).d();
+        this.E = ((p8d) this.a).c();
         int i3 = 0;
         boolean z2 = true;
-        if (((o8d) this.a).s != 1) {
+        if (((p8d) this.a).s != 1) {
             z = true;
         } else {
             z = false;
@@ -137,7 +137,7 @@ public final class bb2 extends FrameLayout implements vsb {
         }
         FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) ycVar.getLayoutParams();
         int i4 = layoutParams.height;
-        int i5 = ((o8d) this.a).x;
+        int i5 = ((p8d) this.a).x;
         if (i4 != i5) {
             layoutParams.height = i5;
             requestLayout();
@@ -312,8 +312,8 @@ public final class bb2 extends FrameLayout implements vsb {
         ul0Var2.o();
     }
 
-    public void setWindowInsetsProvider(l8d l8dVar) {
-        this.a = l8dVar;
+    public void setWindowInsetsProvider(m8d m8dVar) {
+        this.a = m8dVar;
     }
 
     @Override

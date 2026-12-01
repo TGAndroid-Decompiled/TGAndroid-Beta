@@ -14,11 +14,7 @@ public abstract class d8d {
                                 if (i3 != 16) {
                                     if (i3 != 32) {
                                         if (i3 != 64) {
-                                            if (i3 != 128) {
-                                                if (i3 == 512) {
-                                                    statusBars = WindowInsets.Type.systemOverlays();
-                                                }
-                                            } else {
+                                            if (i3 == 128) {
                                                 statusBars = WindowInsets.Type.displayCutout();
                                             }
                                         } else {

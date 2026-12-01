@@ -15,7 +15,7 @@ public final class vp1 implements j70 {
         ov1 ov1Var = this.a;
         ov1Var.getMessagesController().V4(i, ov1Var.l6);
         if (ov1Var.t8 != null || ov1Var.s8 != null) {
-            ov1Var.h6();
+            ov1Var.i6();
             UndoView undoView = ov1Var.N3;
             if (undoView == null) {
                 return;

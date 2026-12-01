@@ -1,41 +1,209 @@
 package defpackage;
 
-import java.util.ArrayList;
-public final class j0b implements Runnable {
-    public final byte a;
-    public final k0b b;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import java.util.HashSet;
+import org.telegram.tgnet.tl.TL_stars;
+public final class j0b extends View implements xsb {
+    public final pe0 a;
+    public final h0b b;
+    public final lm c;
+    public boolean d;
+    public i0b e;
+    public boolean f;
+    public boolean h;
 
-    public j0b(k0b k0bVar, byte b) {
-        this.a = b;
-        this.b = k0bVar;
+    public j0b(Context context) {
+        super(context);
+        ?? obj = new Object();
+        obj.c = -16777216;
+        obj.d = -1;
+        this.b = obj;
+        lm lmVar = new lm(new g0b(this, (byte) 0), 380L, q53.h);
+        this.c = lmVar;
+        pe0 pe0Var = new pe0(context);
+        this.a = pe0Var;
+        pe0Var.setCallback(this);
+        this.d = false;
+        lmVar.e(false, 0.0f);
+        a();
+    }
+
+    public final void a() {
+        boolean z;
+        if (this.h && this.f) {
+            z = true;
+        } else {
+            z = false;
+        }
+        this.d = z;
+        this.c.d(z);
+        setEnabled(this.d);
+        setClickable(this.d);
+        invalidate();
+    }
+
+    public float getVisibilityFactor() {
+        return this.c.c;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        int i = 0;
-        k0b k0bVar = this.b;
-        switch (b) {
-            case 0:
-                k0bVar.r = false;
-                k0bVar.invalidate();
-                k0bVar.a();
-                k0bVar.c();
-                return;
-            case 1:
-                k0bVar.invalidate();
-                return;
-            default:
-                k0bVar.setMessageCell(null);
-                ArrayList arrayList = k0bVar.K;
-                int size = arrayList.size();
-                while (i < size) {
-                    Object obj = arrayList.get(i);
-                    i++;
-                    ((r69) obj).x(true);
-                }
-                arrayList.clear();
-                return;
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.a.getClass();
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.a.getClass();
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        float d = this.c.d(this.d);
+        int D = zo8.D(24.0f, getMeasuredWidth(), 2);
+        canvas.save();
+        canvas.translate(D, (getMeasuredHeight() - gl.M(24.0f)) / 2);
+        canvas.scale(d, d, 0.0f, gl.M(12.0f));
+        int M = gl.M(24.0f);
+        int M2 = gl.M(24.0f);
+        pe0 pe0Var = this.a;
+        pe0Var.setBounds(0, 0, M, M2);
+        h0b h0bVar = this.b;
+        int i = h0bVar.c;
+        if (pe0Var.f != i) {
+            pe0Var.f = i;
+            if (pe0Var.c != null) {
+                pe0Var.d.setColorFilter(i, PorterDuff.Mode.MULTIPLY);
+                pe0Var.invalidateSelf();
+            }
         }
+        int i2 = h0bVar.d;
+        if (pe0Var.e != i2) {
+            pe0Var.e = i2;
+            Drawable drawable = pe0Var.c;
+            if (drawable != null) {
+                drawable.setColorFilter(i2, PorterDuff.Mode.MULTIPLY);
+                pe0Var.invalidateSelf();
+            }
+        }
+        int i3 = h0bVar.c | (-16777216);
+        if (pe0Var.h != i3) {
+            pe0Var.h = i3;
+            pe0Var.b.v(i3, false);
+            pe0Var.invalidateSelf();
+        }
+        pe0Var.draw(canvas);
+        canvas.restore();
+    }
+
+    public void set(TL_stars.Tl_starsRating tl_starsRating) {
+        boolean z;
+        String str;
+        int i;
+        int b;
+        if (tl_starsRating != null) {
+            z = true;
+        } else {
+            z = false;
+        }
+        this.f = z;
+        a();
+        if (tl_starsRating == null) {
+            return;
+        }
+        int i2 = tl_starsRating.level;
+        pe0 pe0Var = this.a;
+        if (pe0Var.r != i2 || pe0Var.c == null || pe0Var.d == null) {
+            gn gnVar = pe0Var.b;
+            if (i2 >= 0) {
+                str = Integer.toString(i2);
+            } else {
+                str = "!";
+            }
+            gnVar.t(str, true, true);
+            pe0Var.r = i2;
+            if (i2 < 0) {
+                b = 18;
+            } else {
+                if (i2 <= 10) {
+                    i = i2 - 1;
+                } else {
+                    i = (i2 / 10) + 8;
+                }
+                b = bze.b(i, 0, 17);
+            }
+            Context context = pe0Var.a;
+            if (pe0Var.n != b || pe0Var.c == null || pe0Var.d == null) {
+                int i3 = b << 1;
+                Drawable mutate = context.getResources().getDrawable(pe0.s[i3]).mutate();
+                pe0Var.c = mutate;
+                int i4 = pe0Var.e;
+                PorterDuff.Mode mode = PorterDuff.Mode.MULTIPLY;
+                mutate.setColorFilter(i4, mode);
+                Drawable mutate2 = context.getResources().getDrawable(pe0.s[i3 + 1]).mutate();
+                pe0Var.d = mutate2;
+                mutate2.setColorFilter(pe0Var.f, mode);
+                pe0Var.n = b;
+                Drawable drawable = pe0Var.c;
+                if (drawable != null) {
+                    drawable.setBounds(pe0Var.getBounds());
+                }
+                Drawable drawable2 = pe0Var.d;
+                if (drawable2 != null) {
+                    drawable2.setBounds(pe0Var.getBounds());
+                }
+            }
+            pe0Var.invalidateSelf();
+        }
+        setContentDescription(ue6.M0(2131754792, null) + " " + tl_starsRating.level);
+        invalidate();
+    }
+
+    public void setDelegate(i0b i0bVar) {
+        this.e = i0bVar;
+    }
+
+    public void setParentExpanded(float f) {
+        h0b h0bVar = this.b;
+        h0bVar.e = f;
+        h0bVar.a(h0bVar.a);
+        invalidate();
+    }
+
+    public void setResourcesProvider(atb atbVar) {
+        this.b.b = atbVar;
+    }
+
+    public void setVisibility(boolean z) {
+        this.h = z;
+        a();
+    }
+
+    @Override
+    public final void updateColors() {
+        try {
+            h0b h0bVar = this.b;
+            h0bVar.a(h0bVar.a);
+            invalidate();
+        } catch (Exception e) {
+            zd4.g(e, true);
+        }
+    }
+
+    @Override
+    public final boolean verifyDrawable(Drawable drawable) {
+        if (!super.verifyDrawable(drawable) && drawable != this.a) {
+            return false;
+        }
+        return true;
+    }
+
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

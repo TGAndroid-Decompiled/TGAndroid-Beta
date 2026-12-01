@@ -1,42 +1,57 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-public final class p8b extends edc {
-    public static final int b = 0;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class p8b extends AnimatorListenerAdapter {
+    public final byte a;
+    public final boolean b;
+    public final r8b c;
 
-    static {
-        edc.h(new edc());
+    public p8b(r8b r8bVar, boolean z, byte b) {
+        this.a = b;
+        this.c = r8bVar;
+        this.b = z;
     }
 
     @Override
-    public final void a(tb9 tb9Var, View view, fdc fdcVar) {
-        boolean z;
-        q8b q8bVar = (q8b) view;
-        boolean z2 = false;
-        if (fdcVar != null && fdcVar.e) {
-            z = true;
-        } else {
-            z = false;
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        r8b r8bVar = this.c;
+        boolean z = this.b;
+        switch (b) {
+            case 0:
+                if (!z) {
+                    r8bVar.h.setVisibility(4);
+                    return;
+                }
+                return;
+            default:
+                if (!z) {
+                    r8bVar.y.setVisibility(4);
+                    return;
+                }
+                return;
         }
-        q8bVar.b(z, true);
-        if ((tb9Var instanceof tec) && ((tec) tb9Var).k3) {
-            z2 = true;
-        }
-        q8bVar.c(z2);
     }
 
     @Override
-    public final void b(android.view.View r4, defpackage.fdc r5, boolean r6, defpackage.oec r7, defpackage.tec r8) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.p8b.b(android.view.View, fdc, boolean, oec, tec):void");
-    }
-
-    @Override
-    public final View d(Context context, tb9 tb9Var, int i, ysb ysbVar) {
-        q8b q8bVar = new q8b(context, 1);
-        if (tb9Var instanceof tec) {
-            q8bVar.setOnReorderButtonTouchListener(new f8((tec) tb9Var, q8bVar, (byte) 7));
+    public final void onAnimationStart(Animator animator) {
+        byte b = this.a;
+        r8b r8bVar = this.c;
+        boolean z = this.b;
+        switch (b) {
+            case 0:
+                if (z) {
+                    r8bVar.h.setVisibility(0);
+                    return;
+                }
+                return;
+            default:
+                if (z) {
+                    r8bVar.y.setVisibility(0);
+                    return;
+                }
+                return;
         }
-        return q8bVar;
     }
 }

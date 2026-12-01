@@ -4,11 +4,11 @@ import android.content.Context;
 import android.view.MotionEvent;
 import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
-public final class qr1 extends f3c {
+public final class qr1 extends h3c {
     public final ov1 e;
 
-    public qr1(ov1 ov1Var, Context context, int i, ysb ysbVar) {
-        super(i, ysbVar, context);
+    public qr1(ov1 ov1Var, Context context, int i, atb atbVar) {
+        super(i, atbVar, context);
         this.e = ov1Var;
     }
 
@@ -18,7 +18,7 @@ public final class qr1 extends f3c {
         if (getAlpha() != 0.0f) {
             ov1 ov1Var = this.e;
             aVar = ((e) ov1Var).actionBar;
-            if (!aVar.C() && !ov1Var.a8()) {
+            if (!aVar.C() && !ov1Var.b8()) {
                 return super.onTouchEvent(motionEvent);
             }
             return false;

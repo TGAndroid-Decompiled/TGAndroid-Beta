@@ -1,135 +1,108 @@
 package defpackage;
 
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import android.widget.TextView;
 import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class iw5 implements Runnable {
-    public final byte a;
-    public final jw5 b;
-    public final String c;
+public final class iw5 extends tb9 {
+    public ArrayList c = new ArrayList();
+    public ArrayList d = new ArrayList();
+    public final m0a e;
+    public int f;
+    public Runnable h;
+    public final mw5 n;
 
-    public iw5(jw5 jw5Var, String str, byte b) {
-        this.a = b;
-        this.b = jw5Var;
-        this.c = str;
+    public iw5(mw5 mw5Var) {
+        this.n = mw5Var;
+        m0a m0aVar = new m0a(false);
+        this.e = m0aVar;
+        m0aVar.a = new t25(this, (byte) 15);
     }
 
     @Override
-    public final void run() {
-        boolean z;
-        boolean z2;
-        int i;
-        String str;
-        String K;
-        char c;
-        ?? r2 = 0;
-        switch (this.a) {
-            case 0:
-                jw5 jw5Var = this.b;
-                String str2 = this.c;
-                jw5Var.getClass();
-                gl.d3(new iw5(jw5Var, str2, (byte) 1));
-                return;
-            case 1:
-                jw5 jw5Var2 = this.b;
-                String str3 = this.c;
-                l0a l0aVar = jw5Var2.e;
-                pv3 pv3Var = jw5Var2.n.c2;
-                if (pv3Var != null) {
-                    z = true;
-                } else {
-                    z = false;
-                }
-                if (pv3Var != null) {
-                    z2 = true;
-                } else {
-                    z2 = false;
-                }
-                l0aVar.g(str3, true, z, true, z2, 0L, false, 0, 0);
-                aq3 aq3Var = Utilities.g;
-                iw5 iw5Var = new iw5(jw5Var2, str3, (byte) 2);
-                jw5Var2.h = iw5Var;
-                aq3Var.c(iw5Var);
-                return;
-            default:
-                jw5 jw5Var3 = this.b;
-                String str4 = this.c;
-                ArrayList arrayList = jw5Var3.n.U1;
-                String lowerCase = str4.trim().toLowerCase();
-                if (lowerCase.length() == 0) {
-                    gl.d3(new vv5(jw5Var3, new ArrayList(), new ArrayList(), (byte) 2));
-                    return;
-                }
-                String S0 = ve6.D0().S0(lowerCase, true, false);
-                S0 = (lowerCase.equals(S0) || S0.length() == 0) ? null : null;
-                if (S0 != null) {
-                    i = 1;
-                } else {
-                    i = 0;
-                }
-                int i2 = i + 1;
-                String[] strArr = new String[i2];
-                strArr[0] = lowerCase;
-                if (S0 != null) {
-                    strArr[1] = S0;
-                }
-                ArrayList arrayList2 = new ArrayList();
-                ArrayList arrayList3 = new ArrayList();
-                int i3 = 0;
-                while (i3 < arrayList.size()) {
-                    TLObject tLObject = (TLObject) arrayList.get(i3);
-                    boolean z3 = tLObject instanceof TLRPC.User;
-                    if (z3) {
-                        TLRPC.User user = (TLRPC.User) tLObject;
-                        str = pw2.m(r2, user.first_name, user.last_name).toLowerCase();
-                        K = ogc.p(user);
-                    } else {
-                        TLRPC.Chat chat = (TLRPC.Chat) tLObject;
-                        str = chat.title;
-                        K = ae2.K(chat, r2);
-                    }
-                    String S02 = ve6.D0().S0(str, true, r2);
-                    if (str.equals(S02)) {
-                        S02 = null;
-                    }
-                    char c2 = r2;
-                    int i4 = r2;
-                    while (true) {
-                        if (i4 < i2) {
-                            String str5 = strArr[i4];
-                            if (!str.startsWith(str5) && !mm9.s(" ", str5, str) && (S02 == null || (!S02.startsWith(str5) && !mm9.s(" ", str5, S02)))) {
-                                if (K != null && K.startsWith(str5)) {
-                                    c = 2;
-                                } else {
-                                    c = c2;
-                                }
-                            } else {
-                                c = 1;
-                            }
-                            if (c != 0) {
-                                if (c == 1) {
-                                    if (z3) {
-                                        TLRPC.User user2 = (TLRPC.User) tLObject;
-                                        arrayList3.add(gl.s0(user2.first_name, user2.last_name, str5));
-                                    } else {
-                                        arrayList3.add(gl.s0(((TLRPC.Chat) tLObject).title, null, str5));
-                                    }
-                                } else {
-                                    arrayList3.add(gl.s0(m00.i("@", K), null, "@" + str5));
-                                }
-                                arrayList2.add(tLObject);
-                            } else {
-                                c2 = c;
-                                i4++;
-                            }
-                        }
-                    }
-                    i3++;
-                    r2 = 0;
-                }
-                gl.d3(new vv5(jw5Var3, arrayList2, arrayList3, (byte) 2));
-                return;
+    public final boolean D(zc9 zc9Var) {
+        if (zc9Var.f == 1) {
+            return true;
         }
+        return false;
+    }
+
+    @Override
+    public final int b() {
+        int size = this.c.size();
+        m0a m0aVar = this.e;
+        int size2 = m0aVar.d.size();
+        int size3 = m0aVar.e.size();
+        int i = size + size2;
+        if (size3 != 0) {
+            i += size3 + 1;
+        }
+        int i2 = i + 2;
+        this.f = i2;
+        return i2;
+    }
+
+    @Override
+    public final int d(int i) {
+        if (i == 0) {
+            return 2;
+        }
+        if (i == this.f - 1) {
+            return 4;
+        }
+        if (i - 1 != this.e.d.size() + this.c.size()) {
+            return 1;
+        }
+        return 0;
+    }
+
+    @Override
+    public final void t(defpackage.zc9 r12, int r13) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.iw5.t(zc9, int):void");
+    }
+
+    @Override
+    public final zc9 x(ViewGroup viewGroup, int i) {
+        View view;
+        int i2;
+        Context context = viewGroup.getContext();
+        if (i != 1) {
+            if (i != 2) {
+                if (i != 4) {
+                    ?? frameLayout = new FrameLayout(context);
+                    cub.h(etb.e7, null, frameLayout);
+                    Drawable drawable = frameLayout.getResources().getDrawable(2131232743);
+                    frameLayout.a = drawable;
+                    cub.x(frameLayout, drawable, etb.Qi, null, PorterDuff.Mode.MULTIPLY);
+                    TextView textView = new TextView(frameLayout.getContext());
+                    frameLayout.b = textView;
+                    et2.s(textView, 1, 14.0f);
+                    cub.X(textView, etb.Ri, null);
+                    int i3 = 3;
+                    if (ue6.a0) {
+                        i2 = 5;
+                    } else {
+                        i2 = 3;
+                    }
+                    textView.setGravity(i2 | 16);
+                    if (ue6.a0) {
+                        i3 = 5;
+                    }
+                    frameLayout.addView(textView, vxe.d(-1, -1.0f, i3 | 48, 16.0f, 0.0f, 16.0f, 0.0f));
+                    view = frameLayout;
+                } else {
+                    view = new View(context);
+                }
+            } else {
+                view = new sb((byte) 18, context, this);
+            }
+        } else {
+            view = new ag5(context, 1, 0, false);
+        }
+        return new zc9(view);
     }
 }

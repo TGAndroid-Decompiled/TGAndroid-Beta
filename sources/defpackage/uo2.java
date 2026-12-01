@@ -17,10 +17,10 @@ public final class uo2 implements Runnable {
         ap2 ap2Var = this.b;
         switch (b) {
             case 0:
-                ap2Var.Z(j);
+                ap2Var.a0(j);
                 return;
             default:
-                ap2Var.presentFragment(ov1.fa(j));
+                ap2Var.presentFragment(ov1.ga(j));
                 return;
         }
     }

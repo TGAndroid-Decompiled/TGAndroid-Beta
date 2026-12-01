@@ -22,12 +22,12 @@ public final class rw0 implements Runnable {
     @Override
     public final void run() {
         File P0;
-        j6d j6dVar;
+        k6d k6dVar;
         byte b = this.a;
         int i = this.b;
         switch (b) {
             case 0:
-                ov6.d0(i).H0(false, true, null);
+                nv6.d0(i).H0(false, true, null);
                 return;
             case 1:
                 ConnectionsManager.lambda$onUpdate$13(i);
@@ -43,7 +43,7 @@ public final class rw0 implements Runnable {
                     vi7.a0(i).b.executeFast("DELETE FROM search_recent WHERE 1").stepThis().dispose();
                     return;
                 } catch (Exception e) {
-                    ae4.g(e, true);
+                    zd4.g(e, true);
                     return;
                 }
             case 5:
@@ -57,7 +57,7 @@ public final class rw0 implements Runnable {
                 return;
             case 6:
                 int i2 = NotificationRepeat.a;
-                ot7.l0.c(new bt7(ot7.n(i), (byte) 1));
+                pt7.l0.c(new ct7(pt7.n(i), (byte) 1));
                 return;
             case 7:
                 OpusDred.lambda$prefetch$5(i);
@@ -82,34 +82,34 @@ public final class rw0 implements Runnable {
                 try {
                     P0 = gl.P0();
                 } catch (Throwable th) {
-                    ae4.g(th, true);
+                    zd4.g(th, true);
                 }
                 if (P0 != null) {
                     Utilities.clearDir(P0.getAbsolutePath(), 0, j, false);
                     SharedPreferences.Editor edit = fg7.e1().edit();
-                    edit.putInt("lastLogsCheckTime", vja.H);
+                    edit.putInt("lastLogsCheckTime", wja.H);
                     edit.apply();
                     return;
                 }
                 return;
             case 14:
-                ov6.d0(i).D(5);
+                nv6.d0(i).D(5);
                 return;
             case 15:
                 String n = pp1.n(i, "/");
-                d6d.y(n, d6d.b.keySet());
-                d6d.y(n, d6d.c.keySet());
-                d6d.y(n, d6d.d.keySet());
+                e6d.y(n, e6d.b.keySet());
+                e6d.y(n, e6d.c.keySet());
+                e6d.y(n, e6d.d.keySet());
                 return;
             default:
-                d6d.y(i + "/", d6d.b.keySet());
-                for (z5d z5dVar : d6d.a.values()) {
-                    if (z5dVar.b == i && z5dVar.x.isEmpty() && (j6dVar = z5dVar.v) != null) {
-                        j6dVar.n();
-                        j6dVar.f = null;
-                        j6dVar.h = 0;
-                        j6dVar.j = 0;
-                        j6dVar.k = false;
+                e6d.y(i + "/", e6d.b.keySet());
+                for (b6d b6dVar : e6d.a.values()) {
+                    if (b6dVar.b == i && b6dVar.x.isEmpty() && (k6dVar = b6dVar.v) != null) {
+                        k6dVar.n();
+                        k6dVar.f = null;
+                        k6dVar.h = 0;
+                        k6dVar.j = 0;
+                        k6dVar.k = false;
                     }
                 }
                 return;

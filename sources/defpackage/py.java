@@ -7,7 +7,7 @@ public enum py implements Parcelable {
     INDIRECT("indirect"),
     DIRECT("direct");
     
-    public static final Parcelable.Creator<py> CREATOR = new ujd((byte) 10);
+    public static final Parcelable.Creator<py> CREATOR = new vjd((byte) 10);
     public final String a;
 
     py(String str) {
@@ -21,7 +21,7 @@ public enum py implements Parcelable {
                 return pyVar;
             }
         }
-        throw new Exception(sw6.o("Attestation conveyance preference ", str, " not supported"));
+        throw new Exception(rw6.o("Attestation conveyance preference ", str, " not supported"));
     }
 
     @Override

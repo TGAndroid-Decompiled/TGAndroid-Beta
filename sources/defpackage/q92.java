@@ -16,7 +16,7 @@ public final class q92 extends gb {
         boolean z;
         boolean z2;
         u92 u92Var = (u92) this.x.c;
-        xn5 parentLayout = u92Var.getParentLayout();
+        wn5 parentLayout = u92Var.getParentLayout();
         z = ((e) u92Var).inPreviewMode;
         if (!z && !gl.P1()) {
             z2 = ((e) u92Var).inBubbleMode;
@@ -47,6 +47,6 @@ public final class q92 extends gb {
         } else {
             f = 0.0f;
         }
-        animate.alpha(f).withEndAction(new agc((byte) 10, this, z)).start();
+        animate.alpha(f).withEndAction(new cgc((byte) 10, this, z)).start();
     }
 }

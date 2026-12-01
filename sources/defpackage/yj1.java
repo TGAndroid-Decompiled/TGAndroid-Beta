@@ -5,10 +5,10 @@ public final class yj1 extends h51 {
     public final byte k;
     public final Object l;
 
-    public yj1(yw8 yw8Var) {
+    public yj1(zw8 zw8Var) {
         super((View) null);
         this.k = (byte) 2;
-        this.l = yw8Var;
+        this.l = zw8Var;
     }
 
     @Override
@@ -23,7 +23,7 @@ public final class yj1 extends h51 {
                 ((yc2) obj).r2();
                 return;
             default:
-                ((yw8) obj).invalidateSelf();
+                ((zw8) obj).invalidateSelf();
                 return;
         }
     }

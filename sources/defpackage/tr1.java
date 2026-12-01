@@ -30,7 +30,7 @@ public final class tr1 implements tx2 {
     }
 
     @Override
-    public final ix5 J(ViewGroup viewGroup) {
+    public final hx5 J(ViewGroup viewGroup) {
         return null;
     }
 
@@ -47,12 +47,12 @@ public final class tr1 implements tx2 {
                 TLRPC.TL_inputStickerSetID tL_inputStickerSetID = new TLRPC.TL_inputStickerSetID();
                 tL_inputStickerSetID.access_hash = inputStickerSet.access_hash;
                 tL_inputStickerSetID.id = inputStickerSet.id;
-                t9b t9bVar = new t9b(ov1Var.getParentActivity(), ov1Var, tL_inputStickerSetID, null, ov1Var.a0, ov1Var.Da);
-                boolean W7 = ov1Var.W7();
-                t9bVar.g0 = W7;
-                t9bVar.h = W7;
-                t9bVar.Y1 = z;
-                ov1Var.showDialog(t9bVar);
+                u9b u9bVar = new u9b(ov1Var.getParentActivity(), ov1Var, tL_inputStickerSetID, null, ov1Var.a0, ov1Var.Da);
+                boolean X7 = ov1Var.X7();
+                u9bVar.g0 = X7;
+                u9bVar.h = X7;
+                u9bVar.Y1 = z;
+                ov1Var.showDialog(u9bVar);
             }
         }
     }
@@ -79,7 +79,7 @@ public final class tr1 implements tx2 {
 
     @Override
     public final boolean b() {
-        return this.a.L4();
+        return this.a.M4();
     }
 
     @Override
@@ -141,13 +141,29 @@ public final class tr1 implements tx2 {
     }
 
     @Override
-    public final a87 x() {
+    public final z77 x() {
         return null;
     }
 
     @Override
     public final boolean y() {
         return false;
+    }
+
+    @Override
+    public final void N() {
+    }
+
+    @Override
+    public final void P() {
+    }
+
+    @Override
+    public final void p() {
+    }
+
+    @Override
+    public final void q() {
     }
 
     @Override
@@ -159,15 +175,7 @@ public final class tr1 implements tx2 {
     }
 
     @Override
-    public final void K(gca gcaVar) {
-    }
-
-    @Override
-    public final void N() {
-    }
-
-    @Override
-    public final void P() {
+    public final void K(hca hcaVar) {
     }
 
     @Override
@@ -184,14 +192,6 @@ public final class tr1 implements tx2 {
 
     @Override
     public final void o(TLRPC.Document document) {
-    }
-
-    @Override
-    public final void p() {
-    }
-
-    @Override
-    public final void q() {
     }
 
     @Override

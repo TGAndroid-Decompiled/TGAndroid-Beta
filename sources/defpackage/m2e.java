@@ -1,4 +1,17 @@
 package defpackage;
-public abstract class m2e {
-    public static final int a = 0;
+public final class m2e implements hv7 {
+    public static final m2e a = new Object();
+
+    static {
+        psb.z(psb.o(shd.class, psb.s(psb.o(shd.class, new pgd(1)), 2)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            iv7 iv7Var = (iv7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
+    }
 }

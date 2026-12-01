@@ -16,21 +16,21 @@ public final class yh3 implements DialogInterface.OnDismissListener {
         yk3 yk3Var = this.b;
         switch (b) {
             case 0:
-                yk3Var.W3();
+                yk3Var.X3();
                 return;
             case 1:
                 if (yk3Var.Y3 != null) {
                     yk3Var.getMessagesController().v4(0L, yk3Var.Y3);
                     yk3Var.Y3 = null;
-                    yk3Var.f5();
+                    yk3Var.g5();
                     return;
                 }
                 return;
             case 2:
-                yk3Var.z3(true);
+                yk3Var.A3(true);
                 return;
             default:
-                yk3Var.z3(true);
+                yk3Var.A3(true);
                 return;
         }
     }

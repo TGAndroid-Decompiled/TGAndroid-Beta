@@ -1,165 +1,321 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
+import android.graphics.Bitmap;
+import android.graphics.BitmapShader;
+import android.graphics.ColorFilter;
+import android.graphics.ColorMatrix;
+import android.graphics.ColorMatrixColorFilter;
+import android.graphics.Matrix;
 import android.graphics.Paint;
+import android.graphics.Shader;
+import android.graphics.drawable.BitmapDrawable;
 import android.graphics.drawable.Drawable;
-import android.os.SystemClock;
-import android.view.View;
-import android.widget.FrameLayout;
-public final class vub extends FrameLayout {
-    public final byte a;
-    public final jr7 b;
-    public final Object c;
+import android.text.TextPaint;
+import android.util.SparseIntArray;
+public final class vub implements atb {
+    public atb a;
+    public final SparseIntArray b = new SparseIntArray();
+    public final Paint c = new Paint(3);
+    public final Paint d = new Paint(3);
+    public final Paint e;
+    public final TextPaint f;
+    public final TextPaint g;
+    public final TextPaint h;
+    public Bitmap i;
+    public BitmapShader j;
+    public Matrix k;
+    public final uvb l;
+    public final uvb m;
 
-    public vub(svb svbVar, Context context, byte b) {
-        super(context);
-        this.a = b;
-        switch (b) {
-            case 1:
-                this.b = svbVar;
-                super(context);
-                this.c = new int[2];
-                return;
-            default:
-                this.b = svbVar;
-                this.c = new Paint();
-                return;
-        }
+    public vub(uvb uvbVar) {
+        this.m = uvbVar;
+        this.l = uvbVar;
+        Paint paint = new Paint(3);
+        this.e = paint;
+        TextPaint textPaint = new TextPaint();
+        this.f = textPaint;
+        TextPaint textPaint2 = new TextPaint();
+        this.g = textPaint2;
+        TextPaint textPaint3 = new TextPaint();
+        this.h = textPaint3;
+        textPaint.setTextSize(gl.M(Math.max(16, wja.S0) - 2));
+        textPaint2.setTextSize(gl.M(Math.max(16, wja.S0) - 2));
+        textPaint3.setTextSize(gl.M(15.0f));
+        textPaint3.setTypeface(gl.o());
+        paint.setColor(352321536);
     }
 
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        switch (this.a) {
-            case 3:
-                super.dispatchDraw(canvas);
-                return;
-            default:
-                super.dispatchDraw(canvas);
-                return;
+    public final void a(Drawable drawable, Drawable drawable2, Float f) {
+        Bitmap bitmap;
+        float f2;
+        float f3;
+        float f4;
+        float f5;
+        int i = etb.cd;
+        int i2 = i(i);
+        int i3 = i(etb.dd);
+        if (drawable == null) {
+            drawable = drawable2;
         }
-    }
-
-    @Override
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        switch (this.a) {
-            case 3:
-                cwc cwcVar = (cwc) this.b;
-                if (view == cwcVar.A0 && cwcVar.G) {
-                    int save = canvas.save();
-                    canvas.concat(cwcVar.J);
-                    boolean drawChild = super.drawChild(canvas, view, j);
-                    canvas.restoreToCount(save);
-                    return drawChild;
+        boolean z = drawable instanceof tk7;
+        TextPaint textPaint = this.g;
+        TextPaint textPaint2 = this.f;
+        if ((z || (drawable instanceof BitmapDrawable)) && wja.o() != 0 && mb6.e(32)) {
+            if (z) {
+                bitmap = ((tk7) drawable).k;
+            } else if (drawable instanceof BitmapDrawable) {
+                bitmap = ((BitmapDrawable) drawable).getBitmap();
+            } else {
+                bitmap = null;
+            }
+            if (this.i != bitmap) {
+                this.i = bitmap;
+                Bitmap bitmap2 = this.i;
+                Shader.TileMode tileMode = Shader.TileMode.CLAMP;
+                this.j = new BitmapShader(bitmap2, tileMode, tileMode);
+                if (this.k == null) {
+                    this.k = new Matrix();
                 }
-                return super.drawChild(canvas, view, j);
-            default:
-                return super.drawChild(canvas, view, j);
+            }
+            textPaint2.setColor(-1);
+            textPaint.setColor(-1);
+            textPaint2.linkColor = -1;
+            this.h.setColor(-1);
+        } else {
+            this.i = null;
+            this.j = null;
+            int i4 = etb.Zc;
+            textPaint2.setColor(i(i4));
+            textPaint.setColor(i(i4));
+            textPaint2.linkColor = i(etb.ad);
         }
-    }
-
-    @Override
-    public final void invalidate() {
-        switch (this.a) {
-            case 1:
-                super.invalidate();
-                k7 k7Var = ((svb) this.b).v0;
-                if (k7Var != null) {
-                    k7Var.invalidate();
-                    return;
+        Paint paint = this.c;
+        paint.setColor(i2);
+        Paint paint2 = this.d;
+        paint2.setColor(i3);
+        if (this.j != null && (this.b.indexOfKey(i) < 0 || z || (drawable instanceof BitmapDrawable))) {
+            ColorMatrix colorMatrix = new ColorMatrix();
+            if (z) {
+                float f6 = -0.06f;
+                if (((tk7) drawable).q >= 0.0f) {
+                    colorMatrix.setSaturation(1.6f);
+                    if (b()) {
+                        f5 = 0.97f;
+                    } else {
+                        f5 = 0.92f;
+                    }
+                    gl.m2(colorMatrix, f5);
+                    if (b()) {
+                        f6 = 0.12f;
+                    }
+                    gl.h(colorMatrix, f6);
+                } else {
+                    colorMatrix.setSaturation(1.1f);
+                    if (b()) {
+                        f4 = 0.4f;
+                    } else {
+                        f4 = 0.8f;
+                    }
+                    gl.m2(colorMatrix, f4);
+                    if (b()) {
+                        f6 = 0.08f;
+                    }
+                    gl.h(colorMatrix, f6);
                 }
-                return;
-            default:
-                super.invalidate();
-                return;
+            } else {
+                colorMatrix.setSaturation(1.6f);
+                if (b()) {
+                    f2 = 0.9f;
+                } else {
+                    f2 = 0.84f;
+                }
+                gl.m2(colorMatrix, f2);
+                if (b()) {
+                    f3 = -0.04f;
+                } else {
+                    f3 = 0.06f;
+                }
+                gl.h(colorMatrix, f3);
+            }
+            if (z) {
+                float f7 = ((tk7) drawable).q;
+                if (f != null) {
+                    f7 = f.floatValue();
+                }
+                if (f7 >= 0.0f) {
+                    colorMatrix.setSaturation(1.8f);
+                    gl.m2(colorMatrix, 0.97f);
+                    gl.h(colorMatrix, 0.03f);
+                } else {
+                    colorMatrix.setSaturation(0.5f);
+                    gl.m2(colorMatrix, 0.35f);
+                    gl.h(colorMatrix, 0.03f);
+                }
+            } else {
+                colorMatrix.setSaturation(1.6f);
+                gl.m2(colorMatrix, 0.97f);
+                gl.h(colorMatrix, 0.06f);
+            }
+            paint.setShader(this.j);
+            paint.setColorFilter(new ColorMatrixColorFilter(colorMatrix));
+            paint.setAlpha(255);
+            paint2.setShader(this.j);
+            ColorMatrix colorMatrix2 = new ColorMatrix(colorMatrix);
+            gl.m2(colorMatrix2, 0.85f);
+            paint2.setColorFilter(new ColorMatrixColorFilter(colorMatrix2));
+            paint2.setAlpha(255);
+            return;
+        }
+        paint.setColorFilter(null);
+        paint.setShader(null);
+        paint2.setColorFilter(null);
+        paint2.setShader(null);
+    }
+
+    @Override
+    public final boolean b() {
+        mvb mvbVar = this.m.r1;
+        if (mvbVar != null) {
+            return mvbVar.b();
+        }
+        mvb mvbVar2 = this.l.r1;
+        if (mvbVar2 != null) {
+            return mvbVar2.b();
+        }
+        atb atbVar = this.a;
+        if (atbVar != null) {
+            return atbVar.b();
+        }
+        return etb.I.o();
+    }
+
+    @Override
+    public final void c(float f, float f2, int i, int i2) {
+        BitmapShader bitmapShader;
+        Bitmap bitmap = this.i;
+        if (bitmap != null && (bitmapShader = this.j) != null) {
+            etb.r(bitmap, bitmapShader, this.k, i, i2, f, f2);
+        } else {
+            etb.q(f, f2, i, i2);
         }
     }
 
     @Override
-    public final void onAttachedToWindow() {
-        switch (this.a) {
-            case 3:
-                super.onAttachedToWindow();
-                getViewTreeObserver().addOnPreDrawListener((rs1) this.c);
-                return;
-            default:
-                super.onAttachedToWindow();
-                return;
-        }
+    public final ColorFilter d() {
+        return etb.v3;
     }
 
     @Override
-    public final void onDetachedFromWindow() {
-        switch (this.a) {
-            case 3:
-                getViewTreeObserver().removeOnPreDrawListener((rs1) this.c);
-                super.onDetachedFromWindow();
-                return;
-            default:
-                super.onDetachedFromWindow();
-                return;
+    public final Paint e(String str) {
+        str.getClass();
+        char c = 65535;
+        switch (str.hashCode()) {
+            case -1490966183:
+                if (str.equals("paintChatActionText2")) {
+                    c = 0;
+                    break;
+                }
+                break;
+            case 561929466:
+                if (str.equals("paintChatActionBackground")) {
+                    c = 1;
+                    break;
+                }
+                break;
+            case 1712385955:
+                if (str.equals("paintChatBotButton")) {
+                    c = 2;
+                    break;
+                }
+                break;
+            case 1790254137:
+                if (str.equals("paintChatActionBackgroundDarken")) {
+                    c = 3;
+                    break;
+                }
+                break;
+            case 1897339317:
+                if (str.equals("paintChatActionBackgroundSelected")) {
+                    c = 4;
+                    break;
+                }
+                break;
+            case 2030114297:
+                if (str.equals("paintChatActionText")) {
+                    c = 5;
+                    break;
+                }
+                break;
         }
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        byte b = this.a;
-        Object obj = this.c;
-        jr7 jr7Var = this.b;
-        switch (b) {
+        switch (c) {
             case 0:
-                int intrinsicHeight = ctb.i3.getIntrinsicHeight();
-                ctb.i3.setBounds(0, 0, getMeasuredWidth(), intrinsicHeight);
-                ctb.i3.draw(canvas);
-                Paint paint = (Paint) obj;
-                paint.setColor(((svb) jr7Var).getThemedColor(ctb.Je));
-                canvas.drawRect(0.0f, intrinsicHeight, getMeasuredWidth(), getMeasuredHeight(), paint);
-                return;
+                return this.g;
             case 1:
-                int[] iArr = (int[]) obj;
-                svb svbVar = (svb) jr7Var;
-                if (!gl.D) {
-                    getLocationInWindow(iArr);
-                    float translationY = svbVar.u0.getTranslationY();
-                    int i = iArr[1];
-                    if (translationY != i) {
-                        svbVar.u0.setTranslationY(-i);
-                        svbVar.v0.invalidate();
-                    }
-                    if (SystemClock.elapsedRealtime() < svbVar.R) {
-                        invalidate();
-                        return;
-                    }
-                    return;
-                }
-                return;
+                return this.c;
             case 2:
-                canvas.save();
-                iqc iqcVar = ((jqc) jr7Var).b;
-                canvas.scale(iqcVar.getScaleX(), iqcVar.getScaleY(), iqcVar.getPivotX() + iqcVar.getLeft(), iqcVar.getPivotY() + iqcVar.getTop());
-                Drawable drawable = (Drawable) obj;
-                drawable.setBounds(iqcVar.getLeft() - gl.M(2.0f), iqcVar.getTop() - gl.M(2.0f), gl.M(2.0f) + iqcVar.getRight(), gl.M(2.0f) + iqcVar.getBottom());
-                drawable.draw(canvas);
-                canvas.restore();
-                super.onDraw(canvas);
-                return;
+                return this.h;
+            case 3:
+                return this.e;
+            case 4:
+                return this.d;
+            case 5:
+                return this.f;
             default:
-                super.onDraw(canvas);
-                return;
+                atb atbVar = this.a;
+                if (atbVar != null) {
+                    return atbVar.e(str);
+                }
+                return etb.T0(str);
         }
     }
 
-    public vub(cwc cwcVar, Context context) {
-        super(context);
-        this.a = (byte) 3;
-        this.b = cwcVar;
-        this.c = new rs1(this, (byte) 8);
+    @Override
+    public final boolean f() {
+        return wja.D0;
     }
 
-    public vub(jqc jqcVar, Context context, Drawable drawable) {
-        super(context);
-        this.a = (byte) 2;
-        this.b = jqcVar;
-        this.c = drawable;
+    @Override
+    public final int g(int i) {
+        return i(i);
+    }
+
+    @Override
+    public final Drawable getDrawable(String str) {
+        atb atbVar = this.a;
+        if (atbVar != null) {
+            return atbVar.getDrawable(str);
+        }
+        return etb.P0(str);
+    }
+
+    @Override
+    public final boolean h() {
+        atb atbVar = this.a;
+        if (atbVar != null) {
+            return atbVar.h();
+        }
+        return etb.b1();
+    }
+
+    @Override
+    public final int i(int i) {
+        atb atbVar = this.a;
+        if (atbVar != null) {
+            return atbVar.i(i);
+        }
+        return etb.w0(null, i, false);
+    }
+
+    @Override
+    public final int k(int i) {
+        atb atbVar = this.a;
+        if (atbVar != null) {
+            return atbVar.k(i);
+        }
+        return i(i);
+    }
+
+    @Override
+    public final void j(int i, int i2) {
     }
 }

@@ -3,19 +3,19 @@ package defpackage;
 import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.Paint;
-public final class tla extends sm4 {
+public final class tla extends rm4 {
     public final gla V;
-    public final eoa W;
+    public final foa W;
 
-    public tla(eoa eoaVar, Context context, gla glaVar) {
+    public tla(foa foaVar, Context context, gla glaVar) {
         super(context, null);
-        this.W = eoaVar;
+        this.W = foaVar;
         this.V = glaVar;
     }
 
     @Override
     public final int getColumnsCount() {
-        return this.W.p1[eoa.j0(this.V.F) ? 1 : 0];
+        return this.W.p1[foa.j0(this.V.F) ? 1 : 0];
     }
 
     @Override
@@ -38,7 +38,7 @@ public final class tla extends sm4 {
                         setIsSingleCell(true);
                         return 1;
                     }
-                } else if (eoa.j0(i)) {
+                } else if (foa.j0(i)) {
                     return 27;
                 }
                 return 1;
@@ -49,9 +49,9 @@ public final class tla extends sm4 {
 
     @Override
     public final void onDraw(Canvas canvas) {
-        eoa eoaVar = this.W;
-        Paint paint = eoaVar.W0;
-        paint.setColor(eoaVar.c0(ctb.d6));
+        foa foaVar = this.W;
+        Paint paint = foaVar.W0;
+        paint.setColor(foaVar.c0(etb.d6));
         canvas.drawRect(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight(), paint);
         super.onDraw(canvas);
     }

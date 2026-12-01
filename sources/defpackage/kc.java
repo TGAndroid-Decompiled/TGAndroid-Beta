@@ -8,7 +8,7 @@ import android.text.TextUtils;
 import android.view.View;
 import java.util.HashSet;
 import org.telegram.messenger.ImageReceiver;
-public final class kc extends View implements vsb {
+public final class kc extends View implements xsb {
     public final ImageReceiver a;
     public final String b;
     public final String c;
@@ -20,10 +20,10 @@ public final class kc extends View implements vsb {
     public StaticLayout r;
     public float s;
     public float w;
-    public final ysb x;
+    public final atb x;
 
-    public kc(android.content.Context r9, defpackage.sr6 r10, java.lang.String r11, int r12, defpackage.ysb r13) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.kc.<init>(android.content.Context, sr6, java.lang.String, int, ysb):void");
+    public kc(android.content.Context r9, defpackage.rr6 r10, java.lang.String r11, int r12, defpackage.atb r13) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.kc.<init>(android.content.Context, rr6, java.lang.String, int, atb):void");
     }
 
     @Override
@@ -116,13 +116,13 @@ public final class kc extends View implements vsb {
     public final void updateColors() {
         TextPaint textPaint = this.n;
         try {
-            int v0 = ctb.v0(ctb.E8, this.x);
+            int v0 = etb.v0(etb.E8, this.x);
             this.d.setColor(v0);
             textPaint.setColor(v0);
             textPaint.setAlpha(102);
             invalidate();
         } catch (Exception e) {
-            ae4.g(e, true);
+            zd4.g(e, true);
         }
     }
 

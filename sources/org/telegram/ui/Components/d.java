@@ -44,10 +44,10 @@ public final class d {
         if (ix1Var != null) {
             ix1Var.invalidate();
         }
-        chatActivityEnterView.z2(chatActivityEnterView.l7);
-        io3 io3Var = chatActivityEnterView.j1;
+        chatActivityEnterView.A2(chatActivityEnterView.l7);
+        ho3 ho3Var = chatActivityEnterView.j1;
         boolean z2 = true;
-        if (io3Var != null && io3Var.q()) {
+        if (ho3Var != null && ho3Var.q()) {
             z = true;
         } else {
             z = false;
@@ -62,14 +62,14 @@ public final class d {
         if (iy1Var2 == null || iy1Var2.getLineCount() <= 2 || text == null || TextUtils.isEmpty(text.toString().trim())) {
             z2 = false;
         }
-        chatActivityEnterView.k2(z2);
+        chatActivityEnterView.l2(z2);
         chatActivityEnterView.w6 = z;
         ov1 ov1Var = chatActivityEnterView.E3;
         if (ov1Var != null) {
-            ov1Var.bd();
-            ckb ckbVar = ov1Var.s1;
-            if (ckbVar != null) {
-                ckbVar.e();
+            ov1Var.cd();
+            dkb dkbVar = ov1Var.s1;
+            if (dkbVar != null) {
+                dkbVar.e();
             }
         }
     }
@@ -78,7 +78,7 @@ public final class d {
         ChatActivityEnterView chatActivityEnterView = this.a;
         ix1 ix1Var = chatActivityEnterView.R0;
         SparseArray sparseArray = chatActivityEnterView.C1;
-        int i2 = ctb.Nl;
+        int i2 = etb.Nl;
         int i3 = ChatActivityEnterView.X7;
         int J0 = chatActivityEnterView.J0(i2);
         if (f <= 0.004f) {
@@ -126,12 +126,12 @@ public final class d {
             } else {
                 z = false;
             }
-            chatActivityEnterView.d2(z);
+            chatActivityEnterView.e2(z);
         }
-        chatActivityEnterView.x2();
-        qtb qtbVar = chatActivityEnterView.e2;
-        if (qtbVar != null) {
-            qtbVar.invalidate();
+        chatActivityEnterView.y2();
+        stb stbVar = chatActivityEnterView.e2;
+        if (stbVar != null) {
+            stbVar.invalidate();
         }
         kx1 kx1Var = chatActivityEnterView.g2;
         if (kx1Var != null) {

@@ -10,8 +10,8 @@ import org.telegram.messenger.Utilities;
 import org.telegram.messenger.support.LongSparseIntArray;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
-public final class wk3 extends lx5 {
-    public yc9 e;
+public final class wk3 extends kx5 {
+    public zc9 e;
     public boolean f;
     public boolean g;
     public final xk3 h;
@@ -45,8 +45,8 @@ public final class wk3 extends lx5 {
     }
 
     @Override
-    public final int f(androidx.recyclerview.widget.RecyclerView r13, defpackage.yc9 r14) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.wk3.f(androidx.recyclerview.widget.RecyclerView, yc9):int");
+    public final int f(androidx.recyclerview.widget.RecyclerView r13, defpackage.zc9 r14) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.wk3.f(androidx.recyclerview.widget.RecyclerView, zc9):int");
     }
 
     @Override
@@ -65,18 +65,18 @@ public final class wk3 extends lx5 {
     }
 
     @Override
-    public final boolean o(RecyclerView recyclerView, yc9 yc9Var, yc9 yc9Var2) {
+    public final boolean o(RecyclerView recyclerView, zc9 zc9Var, zc9 zc9Var2) {
         char c;
         yk3 yk3Var = this.i;
         ArrayList arrayList = yk3Var.c1;
-        View view = yc9Var2.a;
+        View view = zc9Var2.a;
         char c2 = 0;
         if (view instanceof tg3) {
             long dialogId = ((tg3) view).getDialogId();
             TLRPC.Dialog dialog = (TLRPC.Dialog) yk3Var.getMessagesController().R.f(dialogId);
-            if (dialog != null && yk3Var.G3(dialog) && !bh3.C(dialogId)) {
-                int b = yc9Var.b();
-                int b2 = yc9Var2.b();
+            if (dialog != null && yk3Var.H3(dialog) && !bh3.C(dialogId)) {
+                int b = zc9Var.b();
+                int b2 = zc9Var2.b();
                 xk3 xk3Var = this.h;
                 if (xk3Var.a.getItemAnimator() == null) {
                     xk3Var.a.setItemAnimator(xk3Var.y);
@@ -84,11 +84,11 @@ public final class wk3 extends lx5 {
                 dj3 dj3Var = xk3Var.d;
                 yk3 yk3Var2 = dj3Var.S;
                 int i = dj3Var.G;
-                ArrayList n3 = yk3Var2.n3(i, dj3Var.h, dj3Var.r, false);
+                ArrayList o3 = yk3Var2.o3(i, dj3Var.h, dj3Var.r, false);
                 int H = dj3Var.H(b);
                 int H2 = dj3Var.H(b2);
-                TLRPC.Dialog dialog2 = (TLRPC.Dialog) n3.get(H);
-                TLRPC.Dialog dialog3 = (TLRPC.Dialog) n3.get(H2);
+                TLRPC.Dialog dialog2 = (TLRPC.Dialog) o3.get(H);
+                TLRPC.Dialog dialog3 = (TLRPC.Dialog) o3.get(H2);
                 int i2 = dj3Var.h;
                 if (i2 != 7 && i2 != 8) {
                     int i3 = dialog2.pinnedNum;
@@ -106,7 +106,7 @@ public final class wk3 extends lx5 {
                     longSparseIntArray.put(dialog2.id, longSparseIntArray.get(dialog3.id));
                     longSparseIntArray.put(dialog3.id, i4);
                 }
-                Collections.swap(n3, H, H2);
+                Collections.swap(o3, H, H2);
                 dj3Var.S(null);
                 int i5 = yk3Var.f0[0].s;
                 if (i5 != 7 && i5 != 8) {
@@ -129,13 +129,13 @@ public final class wk3 extends lx5 {
     }
 
     @Override
-    public final void q(yc9 yc9Var, int i) {
-        if (yc9Var != null) {
+    public final void q(zc9 zc9Var, int i) {
+        if (zc9Var != null) {
             this.h.a.i1(false);
         }
-        this.e = yc9Var;
-        if (yc9Var != null) {
-            View view = yc9Var.a;
+        this.e = zc9Var;
+        if (zc9Var != null) {
+            View view = zc9Var.a;
             if (view instanceof tg3) {
                 ((tg3) view).x = false;
             }
@@ -143,11 +143,11 @@ public final class wk3 extends lx5 {
     }
 
     @Override
-    public final void r(yc9 yc9Var) {
+    public final void r(zc9 zc9Var) {
         int i;
         yk3 yk3Var = this.i;
-        if (yc9Var != null) {
-            tg3 tg3Var = (tg3) yc9Var.a;
+        if (zc9Var != null) {
+            tg3 tg3Var = (tg3) zc9Var.a;
             long dialogId = tg3Var.getDialogId();
             boolean C = bh3.C(dialogId);
             int i2 = 0;
@@ -164,30 +164,30 @@ public final class wk3 extends lx5 {
             }
             if (!yk3Var.getMessagesController().G2(dialogId, false) && yk3Var.Y2 == 0) {
                 i = ((e) yk3Var).currentAccount;
-                if (vja.m(i) == 1) {
+                if (wja.m(i) == 1) {
                     ArrayList arrayList = new ArrayList();
                     arrayList.add(Long.valueOf(dialogId));
                     if (dialog.unread_count > 0 || dialog.unread_mark) {
                         i2 = 1;
                     }
                     yk3Var.P2 = i2;
-                    yk3Var.J4(arrayList, 101, true, false, null);
+                    yk3Var.K4(arrayList, 101, true, false, null);
                     return;
                 }
             }
             if (ae2.Y(yk3Var.getMessagesController().M0(Long.valueOf(-dialogId)))) {
                 ArrayList arrayList2 = new ArrayList();
                 arrayList2.add(Long.valueOf(dialogId));
-                yk3Var.J4(arrayList2, 111, true, false, null);
+                yk3Var.K4(arrayList2, 111, true, false, null);
                 return;
             }
             yk3Var.Y0 = tg3Var;
-            oq1 oq1Var = new oq1(this, dialog, xk3Var.d.b(), yc9Var.b(), (byte) 4);
-            yk3Var.T4(true, true);
+            oq1 oq1Var = new oq1(this, dialog, xk3Var.d.b(), zc9Var.b(), (byte) 4);
+            yk3Var.U4(true, true);
             if (Utilities.b.nextInt(1000) == 1) {
-                zy7 zy7Var = yk3Var.X0;
-                zy7 zy7Var2 = zy7Var;
-                if (zy7Var == null) {
+                az7 az7Var = yk3Var.X0;
+                az7 az7Var2 = az7Var;
+                if (az7Var == null) {
                     uk3 uk3Var2 = xk3Var.a;
                     ?? obj = new Object();
                     obj.a = new Paint(1);
@@ -199,13 +199,13 @@ public final class wk3 extends lx5 {
                     paint.setStrokeWidth(gl.M(2.0f));
                     obj.c = uk3Var2;
                     yk3Var.X0 = obj;
-                    zy7Var2 = obj;
+                    az7Var2 = obj;
                 }
-                zy7Var2.d = oq1Var;
-                zy7Var2.h = 0.0f;
-                zy7Var2.g = 0.0f;
-                zy7Var2.e = System.currentTimeMillis();
-                zy7Var2.c.invalidate();
+                az7Var2.d = oq1Var;
+                az7Var2.h = 0.0f;
+                az7Var2.g = 0.0f;
+                az7Var2.e = System.currentTimeMillis();
+                az7Var2.c.invalidate();
                 return;
             }
             oq1Var.run();

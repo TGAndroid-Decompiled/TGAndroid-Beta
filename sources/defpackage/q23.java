@@ -11,7 +11,7 @@ import java.util.HashSet;
 import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.Executor;
-public final class q23 implements tt4 {
+public final class q23 implements st4 {
     public final byte a;
     public final Object b;
     public final Object c;
@@ -30,7 +30,7 @@ public final class q23 implements tt4 {
     public final Object invoke(Object obj) {
         Object obj2;
         byte b = this.a;
-        jec jecVar = jec.a;
+        lec lecVar = lec.a;
         Object obj3 = this.d;
         Object obj4 = this.c;
         Object obj5 = this.e;
@@ -51,7 +51,7 @@ public final class q23 implements tt4 {
                         if (!j43.a(cancellationSignal)) {
                             executor.execute(new o23(l33Var, (byte) 1));
                         }
-                        return jecVar;
+                        return lecVar;
                     }
                 } else {
                     Intent intent = new Intent(context, HiddenActivity.class);
@@ -66,20 +66,20 @@ public final class q23 implements tt4 {
                             if (executor2 != null) {
                                 executor2.execute(new p23(v23Var, (byte) 0));
                             } else {
-                                vu5.e("executor");
+                                uu5.e("executor");
                                 throw null;
                             }
                         }
                     }
                 }
                 if (g23Var != null) {
-                    h23 a = tke.a(g23Var.a, g23Var.b);
+                    h23 a = uke.a(g23Var.a, g23Var.b);
                     if (a instanceof y23) {
                         CredentialProviderPlayServicesImpl.Companion.getClass();
                         if (!j43.a(cancellationSignal)) {
                             executor.execute(new fw2(l33Var, (y23) a, (byte) 10));
                         }
-                        return jecVar;
+                        return lecVar;
                     }
                 }
                 if (pendingIntent == null) {
@@ -88,19 +88,19 @@ public final class q23 implements tt4 {
                         executor.execute(new o23(l33Var, (byte) 0));
                     }
                 }
-                return jecVar;
+                return lecVar;
             case 1:
                 CancellationSignal cancellationSignal2 = (CancellationSignal) obj6;
-                lx4 lx4Var = (lx4) obj5;
-                Context context2 = lx4Var.e;
+                kx4 kx4Var = (kx4) obj5;
+                Context context2 = kx4Var.e;
                 Executor executor3 = (Executor) obj4;
                 l33 l33Var2 = (l33) obj3;
-                ya8 ya8Var = (ya8) obj;
+                za8 za8Var = (za8) obj;
                 CredentialProviderPlayServicesImpl.Companion.getClass();
                 if (!j43.a(cancellationSignal2)) {
                     Intent intent2 = new Intent(context2, HiddenActivity.class);
-                    v33.a(lx4Var.i, intent2, "BEGIN_SIGN_IN");
-                    intent2.putExtra("EXTRA_FLOW_PENDING_INTENT", ya8Var.a);
+                    v33.a(kx4Var.i, intent2, "BEGIN_SIGN_IN");
+                    intent2.putExtra("EXTRA_FLOW_PENDING_INTENT", za8Var.a);
                     try {
                         context2.startActivity(intent2);
                     } catch (Exception unused2) {
@@ -110,29 +110,29 @@ public final class q23 implements tt4 {
                         }
                     }
                 }
-                return jecVar;
+                return lecVar;
             default:
                 String str = (String) obj5;
                 String str2 = (String) obj4;
-                po8 po8Var = (po8) obj3;
+                qo8 qo8Var = (qo8) obj3;
                 dn7 dn7Var = (dn7) obj;
-                ((ui5) obj6).getClass();
-                po8 po8Var2 = ui5.c;
-                po8 po8Var3 = ui5.d;
+                ((ti5) obj6).getClass();
+                qo8 qo8Var2 = ti5.c;
+                qo8 qo8Var3 = ti5.d;
                 String str3 = "";
-                if (((String) awe.a(dn7Var, po8Var3, "")).equals(str)) {
-                    po8 d = ui5.d(dn7Var, str);
+                if (((String) bwe.a(dn7Var, qo8Var3, "")).equals(str)) {
+                    qo8 d = ti5.d(dn7Var, str);
                     if (d != null && !d.a.equals(str2)) {
-                        ui5.f(dn7Var, str);
-                        HashSet hashSet = new HashSet((Collection) awe.a(dn7Var, po8Var, new HashSet()));
+                        ti5.f(dn7Var, str);
+                        HashSet hashSet = new HashSet((Collection) bwe.a(dn7Var, qo8Var, new HashSet()));
                         hashSet.add(str);
-                        dn7Var.d(po8Var, hashSet);
+                        dn7Var.d(qo8Var, hashSet);
                     }
                     return null;
                 }
-                long longValue = ((Long) awe.a(dn7Var, po8Var2, 0L)).longValue();
+                long longValue = ((Long) bwe.a(dn7Var, qo8Var2, 0L)).longValue();
                 if (longValue + 1 == 30) {
-                    long longValue2 = ((Long) awe.a(dn7Var, po8Var2, 0L)).longValue();
+                    long longValue2 = ((Long) bwe.a(dn7Var, qo8Var2, 0L)).longValue();
                     Set hashSet2 = new HashSet();
                     String str4 = null;
                     for (Map.Entry entry : dn7Var.a().entrySet()) {
@@ -140,7 +140,7 @@ public final class q23 implements tt4 {
                             Set<String> set = (Set) entry.getValue();
                             for (String str5 : set) {
                                 if (str4 == null || str4.compareTo(str5) > 0) {
-                                    str3 = ((po8) entry.getKey()).a;
+                                    str3 = ((qo8) entry.getKey()).a;
                                     str4 = str5;
                                     hashSet2 = set;
                                 }
@@ -151,17 +151,17 @@ public final class q23 implements tt4 {
                     HashSet hashSet3 = new HashSet(hashSet2);
                     hashSet3.remove(str4);
                     str3.getClass();
-                    dn7Var.d(new po8(str3), hashSet3);
+                    dn7Var.d(new qo8(str3), hashSet3);
                     longValue = longValue2 - 1;
-                    dn7Var.d(po8Var2, Long.valueOf(longValue));
+                    dn7Var.d(qo8Var2, Long.valueOf(longValue));
                 } else {
                     obj2 = null;
                 }
-                HashSet hashSet4 = new HashSet((Collection) awe.a(dn7Var, po8Var, new HashSet()));
+                HashSet hashSet4 = new HashSet((Collection) bwe.a(dn7Var, qo8Var, new HashSet()));
                 hashSet4.add(str);
-                dn7Var.d(po8Var, hashSet4);
-                dn7Var.d(po8Var2, Long.valueOf(longValue + 1));
-                dn7Var.d(po8Var3, str);
+                dn7Var.d(qo8Var, hashSet4);
+                dn7Var.d(qo8Var2, Long.valueOf(longValue + 1));
+                dn7Var.d(qo8Var3, str);
                 return obj2;
         }
     }

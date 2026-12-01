@@ -34,7 +34,7 @@ public final class ru extends WebViewClient {
         if (!TextUtils.isEmpty(str)) {
             Uri parse = Uri.parse(str);
             if ("tg".equals(parse.getScheme())) {
-                ((a5d) this.b).finishFragment(false);
+                ((c5d) this.b).finishFragment(false);
                 try {
                     Intent intent = new Intent("android.intent.action.VIEW", parse);
                     intent.setComponent(new ComponentName(a.b.getPackageName(), LaunchActivity.class.getName()));
@@ -42,7 +42,7 @@ public final class ru extends WebViewClient {
                     a.b.startActivity(intent);
                     return true;
                 } catch (Exception e) {
-                    ae4.g(e, true);
+                    zd4.g(e, true);
                     return true;
                 }
             }
@@ -72,11 +72,11 @@ public final class ru extends WebViewClient {
         switch (b) {
             case 1:
                 super.onPageFinished(webView, str);
-                sw3 sw3Var = (sw3) obj;
-                ImageView imageView = sw3Var.s1;
-                if (!sw3Var.t1) {
-                    sw3Var.n1.setVisibility(4);
-                    sw3Var.m1.setVisibility(4);
+                rw3 rw3Var = (rw3) obj;
+                ImageView imageView = rw3Var.s1;
+                if (!rw3Var.t1) {
+                    rw3Var.n1.setVisibility(4);
+                    rw3Var.m1.setVisibility(4);
                     imageView.setEnabled(true);
                     imageView.setAlpha(1.0f);
                     return;
@@ -84,11 +84,11 @@ public final class ru extends WebViewClient {
                 return;
             case 2:
                 super.onPageFinished(webView, str);
-                zg8 zg8Var = (zg8) obj;
-                a8 a8Var = zg8Var.r;
-                if (!zg8Var.y) {
-                    zg8Var.n.setVisibility(4);
-                    zg8Var.h.setVisibility(4);
+                ah8 ah8Var = (ah8) obj;
+                a8 a8Var = ah8Var.r;
+                if (!ah8Var.y) {
+                    ah8Var.n.setVisibility(4);
+                    ah8Var.h.setVisibility(4);
                     a8Var.setEnabled(true);
                     a8Var.setAlpha(1.0f);
                     return;
@@ -100,14 +100,14 @@ public final class ru extends WebViewClient {
                 return;
             case 4:
                 super.onPageFinished(webView, str);
-                a5d a5dVar = (a5d) obj;
-                ay2 ay2Var = a5dVar.c;
+                c5d c5dVar = (c5d) obj;
+                ay2 ay2Var = c5dVar.c;
                 if (ay2Var != null && ay2Var.getVisibility() == 0) {
                     AnimatorSet animatorSet = new AnimatorSet();
-                    a5dVar.b.getContentView().setVisibility(0);
-                    a5dVar.b.setEnabled(true);
-                    animatorSet.playTogether(ObjectAnimator.ofFloat(a5dVar.c, "scaleX", 1.0f, 0.1f), ObjectAnimator.ofFloat(a5dVar.c, "scaleY", 1.0f, 0.1f), ObjectAnimator.ofFloat(a5dVar.c, "alpha", 1.0f, 0.0f), ObjectAnimator.ofFloat(a5dVar.b.getContentView(), "scaleX", 0.0f, 1.0f), ObjectAnimator.ofFloat(a5dVar.b.getContentView(), "scaleY", 0.0f, 1.0f), ObjectAnimator.ofFloat(a5dVar.b.getContentView(), "alpha", 0.0f, 1.0f));
-                    animatorSet.addListener(new hxc(this, (byte) 4));
+                    c5dVar.b.getContentView().setVisibility(0);
+                    c5dVar.b.setEnabled(true);
+                    animatorSet.playTogether(ObjectAnimator.ofFloat(c5dVar.c, "scaleX", 1.0f, 0.1f), ObjectAnimator.ofFloat(c5dVar.c, "scaleY", 1.0f, 0.1f), ObjectAnimator.ofFloat(c5dVar.c, "alpha", 1.0f, 0.0f), ObjectAnimator.ofFloat(c5dVar.b.getContentView(), "scaleX", 0.0f, 1.0f), ObjectAnimator.ofFloat(c5dVar.b.getContentView(), "scaleY", 0.0f, 1.0f), ObjectAnimator.ofFloat(c5dVar.b.getContentView(), "alpha", 0.0f, 1.0f));
+                    animatorSet.addListener(new ixc(this, (byte) 4));
                     animatorSet.setDuration(150L);
                     animatorSet.start();
                     return;
@@ -121,9 +121,9 @@ public final class ru extends WebViewClient {
         switch (this.a) {
             case 3:
                 if (webResourceRequest.isForMainFrame()) {
-                    h4d h4dVar = (h4d) this.b;
-                    if (webView == h4dVar.o) {
-                        h4dVar.h();
+                    j4d j4dVar = (j4d) this.b;
+                    if (webView == j4dVar.o) {
+                        j4dVar.h();
                         return;
                     }
                     return;
@@ -140,9 +140,9 @@ public final class ru extends WebViewClient {
         switch (this.a) {
             case 3:
                 if (webResourceRequest.isForMainFrame()) {
-                    h4d h4dVar = (h4d) this.b;
-                    if (webView == h4dVar.o) {
-                        h4dVar.h();
+                    j4d j4dVar = (j4d) this.b;
+                    if (webView == j4dVar.o) {
+                        j4dVar.h();
                         return;
                     }
                     return;
@@ -159,9 +159,9 @@ public final class ru extends WebViewClient {
         switch (this.a) {
             case 3:
                 sslErrorHandler.cancel();
-                h4d h4dVar = (h4d) this.b;
-                if (webView == h4dVar.o) {
-                    h4dVar.h();
+                j4d j4dVar = (j4d) this.b;
+                if (webView == j4dVar.o) {
+                    j4dVar.h();
                     return;
                 }
                 return;
@@ -182,39 +182,39 @@ public final class ru extends WebViewClient {
                     if (launchActivity == null || !launchActivity.isFinishing()) {
                         AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, null, ((j) obj).getContext());
                         hd hdVar = alertDialog$Builder.a;
-                        hdVar.S = ve6.M0(2131752061, null);
-                        hdVar.U = gl.O2(ve6.M0(2131752062, null), -1, 0, new c1(this, (byte) 22), null);
-                        alertDialog$Builder.j(ve6.M0(2131747550, null), null);
+                        hdVar.S = ue6.M0(2131752061, null);
+                        hdVar.U = gl.O2(ue6.M0(2131752062, null), -1, 0, new c1(this, (byte) 22), null);
+                        alertDialog$Builder.j(ue6.M0(2131747548, null), null);
                         alertDialog$Builder.o();
                     }
                     return true;
                 } catch (Exception e) {
-                    ae4.g(e, true);
+                    zd4.g(e, true);
                     return false;
                 }
             case 1:
-                sw3 sw3Var = (sw3) obj;
+                rw3 rw3Var = (rw3) obj;
                 try {
-                    if (gl.L1(sw3Var.getContext())) {
-                        AlertDialog$Builder alertDialog$Builder2 = new AlertDialog$Builder(0, sw3Var.H0, sw3Var.getContext());
+                    if (gl.L1(rw3Var.getContext())) {
+                        AlertDialog$Builder alertDialog$Builder2 = new AlertDialog$Builder(0, rw3Var.H0, rw3Var.getContext());
                         hd hdVar2 = alertDialog$Builder2.a;
-                        hdVar2.S = ve6.M0(2131752061, null);
-                        hdVar2.U = gl.O2(ve6.M0(2131752062, null), -1, 0, new ie3(this, (byte) 26), null);
-                        alertDialog$Builder2.j(ve6.M0(2131747550, null), null);
+                        hdVar2.S = ue6.M0(2131752061, null);
+                        hdVar2.U = gl.O2(ue6.M0(2131752062, null), -1, 0, new ie3(this, (byte) 28), null);
+                        alertDialog$Builder2.j(ue6.M0(2131747548, null), null);
                         alertDialog$Builder2.o();
                     }
                     return true;
                 } catch (Exception e2) {
-                    ae4.g(e2, true);
+                    zd4.g(e2, true);
                     return false;
                 }
             case 2:
             default:
                 return super.onRenderProcessGone(webView, renderProcessGoneDetail);
             case 3:
-                h4d h4dVar = (h4d) obj;
-                if (webView == h4dVar.o) {
-                    h4dVar.h();
+                j4d j4dVar = (j4d) obj;
+                if (webView == j4dVar.o) {
+                    j4dVar.h();
                 }
                 return true;
         }
@@ -225,8 +225,8 @@ public final class ru extends WebViewClient {
         switch (this.a) {
             case 2:
                 String uri = webResourceRequest.getUrl().toString();
-                if (((zg8) this.b).y && uri.startsWith("https://www.youtube.com/youtubei/v1/player?key=")) {
-                    Utilities.j.c(new pa8(this, uri, webResourceRequest, (byte) 6));
+                if (((ah8) this.b).y && uri.startsWith("https://www.youtube.com/youtubei/v1/player?key=")) {
+                    Utilities.j.c(new la8(this, uri, webResourceRequest, (byte) 7));
                 }
                 return null;
             case 3:
@@ -234,10 +234,10 @@ public final class ru extends WebViewClient {
                 if (!"http".equalsIgnoreCase(url.getScheme()) && !"https".equalsIgnoreCase(url.getScheme())) {
                     return null;
                 }
-                h4d h4dVar = (h4d) this.b;
-                h4dVar.getClass();
+                j4d j4dVar = (j4d) this.b;
+                j4dVar.getClass();
                 String path = url.getPath();
-                if ("https".equalsIgnoreCase(url.getScheme()) && h4dVar.c.equalsIgnoreCase(url.getHost()) && url.getUserInfo() == null && ((url.getPort() == -1 || url.getPort() == 443) && path != null && path.startsWith(h4dVar.d))) {
+                if ("https".equalsIgnoreCase(url.getScheme()) && j4dVar.c.equalsIgnoreCase(url.getHost()) && url.getUserInfo() == null && ((url.getPort() == -1 || url.getPort() == 443) && path != null && path.startsWith(j4dVar.d))) {
                     return null;
                 }
                 return new WebResourceResponse("text/plain", "UTF-8", new ByteArrayInputStream(new byte[0]));
@@ -259,13 +259,13 @@ public final class ru extends WebViewClient {
                 y01.u(jVar.y.M, str);
                 return true;
             case 1:
-                if (((sw3) obj).t1) {
+                if (((rw3) obj).t1) {
                     y01.u(webView.getContext(), str);
                     return true;
                 }
                 return super.shouldOverrideUrlLoading(webView, str);
             case 2:
-                if (((zg8) obj).y) {
+                if (((ah8) obj).y) {
                     y01.u(webView.getContext(), str);
                     return true;
                 }
@@ -286,14 +286,14 @@ public final class ru extends WebViewClient {
         switch (this.a) {
             case 3:
                 if (webResourceRequest.isForMainFrame()) {
-                    h4d h4dVar = (h4d) this.b;
+                    j4d j4dVar = (j4d) this.b;
                     Uri url = webResourceRequest.getUrl();
                     if (url != null) {
-                        if (h4dVar.g.equals(url.toString())) {
+                        if (j4dVar.g.equals(url.toString())) {
                             return false;
                         }
                     } else {
-                        h4dVar.getClass();
+                        j4dVar.getClass();
                     }
                 }
                 return true;

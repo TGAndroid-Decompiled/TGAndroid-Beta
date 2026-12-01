@@ -25,13 +25,13 @@ public final class bs1 extends aw1 {
             as1Var.invalidate();
         }
         if (getVisibility() != 8) {
-            ov1Var.F7(true);
+            ov1Var.G7(true);
             FrameLayout frameLayout = ov1Var.R;
             if (frameLayout != null) {
                 frameLayout.setTranslationY(f);
             }
-            ov1Var.M7();
-            ov1Var.O7();
+            ov1Var.N7();
+            ov1Var.P7();
             View view = ov1Var.fragmentView;
             if (view != null) {
                 view.invalidate();

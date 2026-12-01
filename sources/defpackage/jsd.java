@@ -1,15 +1,17 @@
 package defpackage;
-public final class jsd {
-    public static final jsd a;
-    public static final jsd[] b;
+public final class jsd implements hv7 {
+    public static final jsd a = new Object();
 
     static {
-        ?? r0 = new Enum("DEFAULT", 0);
-        a = r0;
-        b = new jsd[]{r0, new Enum("SIGNED", 1), new Enum("FIXED", 2)};
+        psb.z(psb.o(shd.class, psb.s(psb.o(shd.class, psb.s(psb.o(shd.class, new pgd(1)), 2)), 3)));
     }
 
-    public static jsd[] values() {
-        return (jsd[]) b.clone();
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            iv7 iv7Var = (iv7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

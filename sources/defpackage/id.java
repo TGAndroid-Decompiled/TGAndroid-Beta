@@ -79,7 +79,7 @@ public class id extends cp implements DialogInterface {
                 frameLayout.setPadding(0, 0, 0, 0);
             }
             if (scVar.e != null) {
-                ((LinearLayout.LayoutParams) ((v76) viewGroup.getLayoutParams())).weight = 0.0f;
+                ((LinearLayout.LayoutParams) ((u76) viewGroup.getLayoutParams())).weight = 0.0f;
             }
         } else {
             viewGroup.setVisibility(8);
@@ -239,8 +239,8 @@ public class id extends cp implements DialogInterface {
                 }
                 View findViewById10 = window.findViewById(2131296632);
                 View findViewById11 = window.findViewById(2131296631);
-                WeakHashMap weakHashMap = lmc.a;
-                emc.b(view3, i | i4, 3);
+                WeakHashMap weakHashMap = pmc.a;
+                imc.b(view3, i | i4, 3);
                 if (findViewById10 != null) {
                     b2.removeView(findViewById10);
                 }

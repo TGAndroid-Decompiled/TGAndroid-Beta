@@ -1,95 +1,113 @@
 package defpackage;
 
-import android.graphics.Bitmap;
 import android.graphics.Canvas;
 import android.graphics.ColorFilter;
 import android.graphics.CornerPathEffect;
 import android.graphics.Paint;
+import android.graphics.Rect;
 import android.graphics.RectF;
 import android.graphics.drawable.Drawable;
 import android.text.StaticLayout;
+import android.view.View;
 public final class ez9 extends Drawable {
-    public int a = 255;
-    public final j96 b;
-    public final int[] c;
-    public final yc2 d;
-    public final int[] e;
-    public final Bitmap f;
-    public final RectF g;
-    public final Paint h;
-    public final Paint i;
-    public final StaticLayout j;
+    public final byte a;
+    public int b;
+    public final Paint c;
+    public final Object d;
+    public final Object e;
+    public final Object f;
 
-    public ez9(j96 j96Var, int[] iArr, yc2 yc2Var, int[] iArr2, Bitmap bitmap, RectF rectF, Paint paint, Paint paint2, StaticLayout staticLayout) {
-        this.b = j96Var;
-        this.c = iArr;
-        this.d = yc2Var;
-        this.e = iArr2;
-        this.f = bitmap;
-        this.g = rectF;
-        this.h = paint;
-        this.i = paint2;
-        this.j = staticLayout;
+    public ez9(View view, View view2, int i, Paint paint) {
+        this.a = (byte) 1;
+        this.e = view;
+        this.f = view2;
+        this.b = i;
+        this.c = paint;
+        this.d = new RectF();
     }
 
     @Override
     public final void draw(Canvas canvas) {
-        if (this.a <= 0) {
-            return;
+        byte b = this.a;
+        Paint paint = this.c;
+        Object obj = this.f;
+        Object obj2 = this.e;
+        Object obj3 = this.d;
+        switch (b) {
+            case 0:
+                j96 j96Var = (j96) obj3;
+                if (this.b > 0) {
+                    RectF rectF = gl.P;
+                    rectF.set(getBounds());
+                    float f = rectF.left;
+                    CornerPathEffect cornerPathEffect = j96.w;
+                    rectF.left = f - (gl.M(5.0f) / 2.0f);
+                    canvas.save();
+                    canvas.saveLayerAlpha(rectF, this.b, 31);
+                    int[] iArr = (int[]) obj2;
+                    canvas.translate(iArr[0], iArr[1]);
+                    canvas.drawPath(j96Var, paint);
+                    canvas.clipPath(j96Var);
+                    ((StaticLayout) obj).draw(canvas);
+                    canvas.restore();
+                    return;
+                }
+                return;
+            default:
+                Rect bounds = getBounds();
+                RectF rectF2 = (RectF) obj3;
+                rectF2.set(bounds.left, bounds.top, bounds.right, bounds.bottom);
+                etb.s((View) obj2, (View) obj, null);
+                float f2 = this.b;
+                if (paint == null) {
+                    paint = etb.T0("paintChatActionBackground");
+                }
+                canvas.drawRoundRect(rectF2, f2, f2, paint);
+                if (etb.b1()) {
+                    canvas.drawRoundRect(rectF2, f2, f2, etb.T0("paintChatActionBackgroundDarken"));
+                    return;
+                }
+                return;
         }
-        RectF rectF = gl.P;
-        rectF.set(getBounds());
-        float f = rectF.left;
-        CornerPathEffect cornerPathEffect = j96.w;
-        rectF.left = f - (gl.M(5.0f) / 2.0f);
-        canvas.save();
-        canvas.saveLayerAlpha(rectF, this.a, 31);
-        int[] iArr = this.c;
-        canvas.translate(iArr[0], iArr[1]);
-        j96 j96Var = this.b;
-        yc2 yc2Var = this.d;
-        if (yc2Var != null && yc2Var.L0()) {
-            z67 z67Var = yc2Var.L6;
-            if (z67Var != null && z67Var.c != null) {
-                canvas.save();
-                yc2Var.setBackgroundTopY(true);
-                canvas.translate(0.0f, -yc2Var.L6.r);
-                canvas.drawPaint(yc2Var.L6.c);
-                canvas.restore();
-            } else {
-                canvas.translate(-iArr[0], -iArr[1]);
-                int[] iArr2 = this.e;
-                canvas.translate(iArr2[0], yc2Var.getPaddingTop() + iArr2[1]);
-                yc2Var.M0(canvas, true, false);
-                canvas.translate(-iArr2[0], (-iArr2[1]) - yc2Var.getPaddingTop());
-                canvas.translate(iArr[0], iArr[1]);
-            }
-            Bitmap bitmap = this.f;
-            if (bitmap != null) {
-                canvas.save();
-                RectF rectF2 = this.g;
-                canvas.drawBitmap(bitmap, rectF2.left, rectF2.top, this.h);
-                canvas.restore();
-            }
-        } else {
-            canvas.drawPath(j96Var, this.i);
-        }
-        canvas.clipPath(j96Var);
-        this.j.draw(canvas);
-        canvas.restore();
     }
 
     @Override
     public final int getOpacity() {
+        byte b = this.a;
         return -2;
     }
 
     @Override
     public final void setAlpha(int i) {
-        this.a = i;
+        switch (this.a) {
+            case 0:
+                this.b = i;
+                return;
+            default:
+                return;
+        }
     }
 
     @Override
     public final void setColorFilter(ColorFilter colorFilter) {
+        byte b = this.a;
+    }
+
+    public ez9(j96 j96Var, int[] iArr, Paint paint, StaticLayout staticLayout) {
+        this.a = (byte) 0;
+        this.d = j96Var;
+        this.e = iArr;
+        this.c = paint;
+        this.f = staticLayout;
+        this.b = 255;
+    }
+
+    private final void a(int i) {
+    }
+
+    private final void b(ColorFilter colorFilter) {
+    }
+
+    private final void c(ColorFilter colorFilter) {
     }
 }

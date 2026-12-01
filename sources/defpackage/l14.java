@@ -1,53 +1,64 @@
 package defpackage;
 
+import android.animation.ObjectAnimator;
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.widget.FrameLayout;
-public final class l14 extends FrameLayout {
-    public final Paint a;
-    public final x34 b;
+import android.view.MotionEvent;
+import android.view.ViewGroup;
+public final class l14 extends lnc {
+    public final w34 x0;
 
-    public l14(x34 x34Var, Context context) {
+    public l14(w34 w34Var, Context context) {
         super(context);
-        this.b = x34Var;
-        this.a = new Paint();
+        this.x0 = w34Var;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        x34 x34Var = this.b;
-        k14 k14Var = x34Var.C0;
-        float M = gl.M(50.0f) * x34Var.u1.o();
-        if (M > getMeasuredHeight()) {
-            return;
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        if (this.x0.f) {
+            return false;
         }
-        canvas.save();
-        if (M != 0.0f) {
-            canvas.clipRect(0.0f, M, getMeasuredWidth(), getMeasuredHeight());
+        if (getParent() != null) {
+            getParent().requestDisallowInterceptTouchEvent(canScrollHorizontally(-1));
         }
-        int y = x34Var.y(ctb.zf);
-        Paint paint = this.a;
-        paint.setColor(y);
-        canvas.drawRect(0.0f, 0.0f, getMeasuredWidth(), k14Var.getExpandedOffset() + gl.M(36.0f), paint);
-        super.dispatchDraw(canvas);
-        if (k14Var.s != null) {
-            canvas.save();
-            float f = k14Var.d0 - k14Var.e0;
-            float f2 = k14Var.w;
-            if (f2 > 0.0f) {
-                f = ((k14Var.s.getX() - k14Var.getScrollX()) * k14Var.w) + ((1.0f - f2) * f);
+        try {
+            return super.onInterceptTouchEvent(motionEvent);
+        } catch (IllegalArgumentException unused) {
+            return false;
+        }
+    }
+
+    @Override
+    public final void x(int i, boolean z) {
+        boolean z2;
+        w34 w34Var = this.x0;
+        b24 b24Var = w34Var.J;
+        if (i == 1) {
+            z2 = true;
+        } else {
+            z2 = false;
+        }
+        w34Var.R(z2);
+        if (i == getCurrentItem()) {
+            if (i == 0) {
+                w34Var.R0[1] = 0;
+                ObjectAnimator ofFloat = ObjectAnimator.ofFloat(b24Var, ViewGroup.TRANSLATION_Y, 0.0f);
+                ofFloat.setDuration(150L);
+                ofFloat.setInterpolator(q53.h);
+                ofFloat.start();
+                w34Var.F(1, 0);
+                if (b24Var != null) {
+                    b24Var.j(0, true);
+                    return;
+                }
+                return;
+            } else if (i == 1) {
+                w34Var.i0.C0(0);
+                return;
+            } else {
+                w34Var.E0.C0(1);
+                return;
             }
-            canvas.translate(f, 0.0f);
-            k14Var.s.draw(canvas);
-            canvas.restore();
         }
-        canvas.restore();
-    }
-
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        this.b.Z();
+        super.x(i, z);
     }
 }

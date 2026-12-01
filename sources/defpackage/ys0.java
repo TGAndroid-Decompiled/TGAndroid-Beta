@@ -30,7 +30,7 @@ public final class ys0 implements Runnable {
                 int i = mt0Var.Q;
                 tb tbVar2 = mt0Var.b0;
                 if (currentTime < i) {
-                    tbVar2.i(ve6.M0(2131752941, null), true, true);
+                    tbVar2.i(ue6.M0(2131752941, null), true, true);
                     if (mt0Var.s0 == null) {
                         mt0Var.s0 = new SpannableStringBuilder("l");
                         zn2 zn2Var = new zn2(2131231983, 0);
@@ -38,13 +38,13 @@ public final class ys0 implements Runnable {
                         mt0Var.s0.setSpan(zn2Var, 0, 1, 33);
                     }
                     SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-                    spannableStringBuilder.append((CharSequence) mt0Var.s0).append((CharSequence) mt0.w0(mt0Var.Q - currentTime));
+                    spannableStringBuilder.append((CharSequence) mt0Var.s0).append((CharSequence) mt0.x0(mt0Var.Q - currentTime));
                     mt0Var.b0.g(spannableStringBuilder, true);
                     h31 h31Var = mt0Var.k0;
                     if (h31Var != null) {
                         l21 l21Var = h31Var.e;
                         if ((l21Var instanceof o21) && l21Var.isAttachedToWindow()) {
-                            mm9.q(null, null, 2131752925, new Object[]{mt0.w0(mt0Var.Q - currentTime)}, ((o21) mt0Var.k0.e).b);
+                            nm9.q(null, null, 2131752925, new Object[]{mt0.x0(mt0Var.Q - currentTime)}, ((o21) mt0Var.k0.e).b);
                         }
                     }
                     gl.r(ys0Var);
@@ -54,26 +54,26 @@ public final class ys0 implements Runnable {
                 tbVar2.g(null, true);
                 tb tbVar3 = mt0Var.b0;
                 if (mt0Var.Y) {
-                    H = ve6.M0(2131752942, null);
+                    H = ue6.M0(2131752942, null);
                 } else {
-                    H = ve6.H(' ', "BotStarsButtonWithdrawShort", (int) mt0Var.Z);
+                    H = ue6.H(' ', "BotStarsButtonWithdrawShort", (int) mt0Var.Z);
                 }
-                tbVar3.i(l4b.Y0(false, H, mt0Var.d0), true, true);
+                tbVar3.i(m4b.Z0(false, H, mt0Var.d0), true, true);
                 return;
             case 1:
-                mt0Var.t0();
+                mt0Var.u0();
                 return;
             case 2:
-                y01.u(mt0Var.getParentActivity(), ve6.M0(2131752929, null));
+                y01.u(mt0Var.getParentActivity(), ue6.M0(2131752929, null));
                 return;
             case 3:
-                mt0Var.r0();
+                mt0Var.s0();
                 return;
             case 4:
-                y01.u(mt0Var.getParentActivity(), ve6.M0(2131753005, null));
+                y01.u(mt0Var.getParentActivity(), ue6.M0(2131753005, null));
                 return;
             case 5:
-                y01.u(mt0Var.getParentActivity(), ve6.M0(2131753025, null));
+                y01.u(mt0Var.getParentActivity(), ue6.M0(2131753025, null));
                 return;
             default:
                 mt0Var.c0.setLoading(false);

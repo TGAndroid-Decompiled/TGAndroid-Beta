@@ -1,14 +1,14 @@
 package defpackage;
 public final class x83 {
     public final hn7 a;
-    public final fd9 b;
-    public final id9 c;
+    public final gd9 b;
+    public final jd9 c;
     public final u93 d;
 
-    public x83(hn7 hn7Var, fd9 fd9Var, id9 id9Var, u93 u93Var) {
+    public x83(hn7 hn7Var, gd9 gd9Var, jd9 jd9Var, u93 u93Var) {
         this.a = hn7Var;
-        this.b = fd9Var;
-        this.c = id9Var;
+        this.b = gd9Var;
+        this.c = jd9Var;
         this.d = u93Var;
     }
 

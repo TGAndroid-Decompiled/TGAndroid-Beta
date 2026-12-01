@@ -3,70 +3,106 @@ package defpackage;
 import android.graphics.Canvas;
 import android.graphics.Path;
 import android.graphics.RectF;
-import android.widget.TextView;
-public final class job extends TextView {
-    public final kob a;
+import android.view.View;
+import android.widget.FrameLayout;
+public final class job extends FrameLayout {
+    public final lob a;
     public boolean b;
     public boolean c;
+    public boolean d;
 
-    public job(kob kobVar, String str) {
-        super(kobVar.getContext());
-        this.a = kobVar;
-        ysb ysbVar = kobVar.a;
-        setPadding(gl.M(12.66f), gl.M(9.33f), gl.M(12.66f), gl.M(9.33f));
-        aub.X(this, ctb.G6, ysbVar);
-        setTypeface(gl.o());
-        setTextSize(1, 14.0f);
-        setText(str);
+    public job(lob lobVar, View view, boolean z) {
+        super(lobVar.getContext());
+        this.a = lobVar;
+        setWillNotDraw(false);
+        if (!z) {
+            setPadding(gl.M(12.66f), gl.M(9.33f), gl.M(12.66f), gl.M(9.33f));
+        }
+        addView(view, vxe.c(-1.0f, -1));
     }
 
     @Override
     public final void onDraw(Canvas canvas) {
         Canvas canvas2;
         float f;
-        boolean z = this.b;
-        kob kobVar = this.a;
-        if (!z && !this.c) {
-            float f2 = kobVar.h;
-            float f3 = kobVar.h;
-            canvas2 = canvas;
-            canvas2.drawRect(f2, f2, getWidth() + f3, getHeight() + f3, kobVar.d);
-            float f4 = kobVar.h;
-            canvas2.drawRect(f4, f4, getWidth() + f3, getHeight() + f3, kobVar.e);
+        float f2;
+        float f3;
+        Path path;
+        float f4;
+        Path path2;
+        Path path3;
+        Path path4;
+        boolean z = this.c;
+        lob lobVar = this.a;
+        if (!z && !this.d) {
+            if (this.b) {
+                float f5 = lobVar.h;
+                float f6 = lobVar.h;
+                canvas2 = canvas;
+                canvas2.drawRect(f5, f5, getWidth() + f6, getHeight() + f6, lobVar.d);
+            } else {
+                canvas2 = canvas;
+            }
+            float f7 = lobVar.h;
+            float f8 = lobVar.h;
+            canvas2.drawRect(f7, f7, getWidth() - f8, getHeight() + f8, lobVar.e);
         } else {
             canvas2 = canvas;
             float M = gl.M(10.0f);
-            float[] fArr = kobVar.c;
-            float f5 = kobVar.h;
-            if (this.b) {
+            float[] fArr = lobVar.c;
+            float f9 = lobVar.h;
+            boolean z2 = this.c;
+            if (z2) {
                 f = M;
             } else {
                 f = 0.0f;
             }
-            int i = 1;
             fArr[1] = f;
             fArr[0] = f;
-            fArr[3] = 0.0f;
-            fArr[2] = 0.0f;
-            fArr[5] = 0.0f;
-            fArr[4] = 0.0f;
-            if (!this.c) {
+            if (z2) {
+                f2 = M;
+            } else {
+                f2 = 0.0f;
+            }
+            fArr[3] = f2;
+            fArr[2] = f2;
+            boolean z3 = this.d;
+            if (z3) {
+                f3 = M;
+            } else {
+                f3 = 0.0f;
+            }
+            fArr[5] = f3;
+            fArr[4] = f3;
+            if (!z3) {
                 M = 0.0f;
             }
             fArr[7] = M;
             fArr[6] = M;
-            kob.a(kobVar).rewind();
+            path = lobVar.b;
+            path.rewind();
             RectF rectF = gl.P;
-            float width = getWidth() + f5;
+            float width = getWidth() - f9;
             float height = getHeight();
-            if (this.c) {
-                i = -1;
+            if (this.d) {
+                f4 = -1.0f;
+            } else {
+                f4 = 1.0f;
             }
-            rectF.set(f5, f5, width, (i * f5) + height);
-            kob.a(kobVar).addRoundRect(rectF, kobVar.c, Path.Direction.CW);
-            canvas2.drawPath(kob.a(kobVar), kobVar.d);
-            canvas2.drawPath(kob.a(kobVar), kobVar.e);
+            rectF.set(f9, f9, width, (f4 * f9) + height);
+            path2 = lobVar.b;
+            path2.addRoundRect(rectF, lobVar.c, Path.Direction.CW);
+            if (this.b) {
+                path4 = lobVar.b;
+                canvas2.drawPath(path4, lobVar.d);
+            }
+            path3 = lobVar.b;
+            canvas2.drawPath(path3, lobVar.e);
         }
         super.onDraw(canvas2);
+    }
+
+    public void setFilled(boolean z) {
+        this.b = z;
     }
 }

@@ -1,10 +1,32 @@
 package defpackage;
 
-import androidx.emoji2.text.EmojiCompatInitializer;
-public final class ry3 implements k66 {
-    public final d66 a;
+import java.util.concurrent.ThreadPoolExecutor;
+public final class ry3 extends xpe {
+    public final xpe a;
+    public final ThreadPoolExecutor b;
 
-    public ry3(EmojiCompatInitializer emojiCompatInitializer, d66 d66Var) {
-        this.a = d66Var;
+    public ry3(xpe xpeVar, ThreadPoolExecutor threadPoolExecutor) {
+        this.a = xpeVar;
+        this.b = threadPoolExecutor;
+    }
+
+    @Override
+    public final void a(Throwable th) {
+        ThreadPoolExecutor threadPoolExecutor = this.b;
+        try {
+            this.a.a(th);
+        } finally {
+            threadPoolExecutor.shutdown();
+        }
+    }
+
+    @Override
+    public final void b(sda sdaVar) {
+        ThreadPoolExecutor threadPoolExecutor = this.b;
+        try {
+            this.a.b(sdaVar);
+        } finally {
+            threadPoolExecutor.shutdown();
+        }
     }
 }

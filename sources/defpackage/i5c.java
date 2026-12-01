@@ -1,39 +1,38 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class i5c extends AnimatorListenerAdapter {
-    public final byte a;
-    public final q5c b;
+import j$.util.Objects;
+import java.util.ArrayList;
+public final class i5c implements qhc {
+    public final s5c a;
+    public final String b;
+    public final long c;
+    public final Boolean d;
 
-    public i5c(q5c q5cVar, byte b) {
-        this.a = b;
-        this.b = q5cVar;
+    public i5c(s5c s5cVar, String str, long j, Boolean bool) {
+        this.a = s5cVar;
+        this.b = str;
+        this.c = j;
+        this.d = bool;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        q5c q5cVar = this.b;
-        switch (b) {
-            case 0:
-                if (q5cVar.b0 == animator) {
-                    q5cVar.b0 = null;
-                    return;
+    public final void a(Object obj, Object obj2, Object obj3) {
+        ArrayList arrayList = (ArrayList) obj;
+        w3c w3cVar = (w3c) obj2;
+        Integer num = (Integer) obj3;
+        s5c s5cVar = this.a;
+        ArrayList arrayList2 = s5cVar.N;
+        boolean z = false;
+        s5cVar.O = 0;
+        if (this.b.equals(s5cVar.M)) {
+            if (this.c == s5cVar.V) {
+                if (Objects.equals(this.d, s5cVar.W)) {
+                    arrayList2.addAll(arrayList);
+                    s5cVar.Q = w3cVar;
+                    s5cVar.R = (w3cVar == null || arrayList2.size() >= num.intValue()) ? true : true;
+                    s5cVar.n();
                 }
-                return;
-            case 1:
-                if (q5cVar.k0 == animator) {
-                    q5cVar.k0 = null;
-                }
-                q5cVar.b(1.0f);
-                return;
-            default:
-                if (q5cVar.K == animator) {
-                    q5cVar.K = null;
-                    return;
-                }
-                return;
+            }
         }
     }
 }

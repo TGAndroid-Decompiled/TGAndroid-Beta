@@ -1,111 +1,137 @@
 package defpackage;
 
-import android.content.Context;
 import android.text.TextUtils;
 import android.view.View;
-import android.widget.ImageView;
 import android.widget.LinearLayout;
-public final class y8c extends edc {
-    static {
-        edc.h(new edc());
-    }
+import android.widget.ScrollView;
+import java.util.ArrayList;
+public final class y8c implements View.OnClickListener {
+    public final byte a;
+    public final g9c b;
 
-    public static fdc i(int i, String str, String str2, String str3, w8c w8cVar) {
-        return j(i, str, str2, str3, w8cVar, false, null, null);
-    }
-
-    public static fdc j(int i, String str, String str2, String str3, View.OnClickListener onClickListener, boolean z, View.OnClickListener onClickListener2, b0 b0Var) {
-        fdc L = fdc.L(y8c.class);
-        L.d = i;
-        L.m = str;
-        L.n = str2;
-        L.o = str3;
-        L.E = onClickListener;
-        L.e = z;
-        L.F = onClickListener2;
-        L.H = b0Var;
-        return L;
+    public y8c(g9c g9cVar, byte b) {
+        this.a = b;
+        this.b = g9cVar;
     }
 
     @Override
-    public final void b(View view, fdc fdcVar, boolean z, oec oecVar, tec tecVar) {
-        View.OnClickListener onClickListener;
-        int i;
-        boolean z2;
-        int i2;
-        z8c z8cVar = (z8c) view;
-        CharSequence charSequence = fdcVar.m;
-        CharSequence charSequence2 = fdcVar.n;
-        CharSequence charSequence3 = fdcVar.o;
-        View.OnClickListener onClickListener2 = fdcVar.E;
-        boolean z3 = fdcVar.e;
-        View.OnClickListener onClickListener3 = fdcVar.F;
-        Object obj = fdcVar.H;
-        if (obj instanceof View.OnClickListener) {
-            onClickListener = (View.OnClickListener) obj;
-        } else {
-            onClickListener = null;
+    public final void onClick(View view) {
+        boolean z;
+        byte b = this.a;
+        g9c g9cVar = this.b;
+        switch (b) {
+            case 0:
+                g9cVar.dismiss();
+                return;
+            case 1:
+                g9cVar.dismiss();
+                return;
+            case 2:
+                g9cVar.dismiss();
+                return;
+            case 3:
+                CharSequence charSequence = g9cVar.T1;
+                if (charSequence != null) {
+                    g9cVar.U1.a(charSequence);
+                }
+                g9cVar.dismiss();
+                return;
+            default:
+                final g9c g9cVar2 = this.b;
+                hx5 I = hx5.I(g9cVar2.c, g9cVar2.H0, view);
+                I.i0 = gl.M(450.0f);
+                int i = 0;
+                I.t = false;
+                I.j0 = true;
+                ScrollView scrollView = new ScrollView(g9cVar2.getContext());
+                LinearLayout linearLayout = new LinearLayout(g9cVar2.getContext());
+                linearLayout.setOrientation(1);
+                scrollView.addView(linearLayout);
+                I.q(scrollView);
+                for (int i2 = 0; i2 < g9cVar2.Y1.length; i2++) {
+                    if (g9cVar2.X1 == i2) {
+                        z = true;
+                    } else {
+                        z = false;
+                    }
+                    g9cVar2.T0(I, linearLayout, z, g9cVar2.Z1[i2], new xh7(g9cVar2, i2, (byte) 23));
+                }
+                View j8Var = new j8(g9cVar2.getContext(), g9cVar2.H0);
+                j8Var.setTag(2131296439, 1);
+                linearLayout.addView(j8Var, vxe.o(-1, 8));
+                ArrayList n = gac.n(null);
+                ArrayList m = gac.m();
+                if (!TextUtils.isEmpty(g9cVar2.W1)) {
+                    g9cVar2.T0(I, linearLayout, true, w8c.z0(w8c.E0(g9cVar2.W1, null, null)), null);
+                }
+                int size = n.size();
+                int i3 = 0;
+                while (i3 < size) {
+                    int i4 = i3 + 1;
+                    final z9c z9cVar = (z9c) n.get(i3);
+                    if (!TextUtils.equals(z9cVar.a, g9cVar2.W1)) {
+                        g9cVar2.T0(I, linearLayout, false, z9cVar.b, new Runnable() {
+                            @Override
+                            public final void run() {
+                                byte b2 = r3;
+                                z9c z9cVar2 = z9cVar;
+                                g9c g9cVar3 = g9cVar2;
+                                switch (b2) {
+                                    case 0:
+                                        g9cVar3.U0();
+                                        String str = z9cVar2.a;
+                                        g9cVar3.W1 = str;
+                                        w8c.J0(str);
+                                        g9cVar3.V0();
+                                        return;
+                                    default:
+                                        g9cVar3.U0();
+                                        String str2 = z9cVar2.a;
+                                        g9cVar3.W1 = str2;
+                                        w8c.J0(str2);
+                                        g9cVar3.V0();
+                                        return;
+                                }
+                            }
+                        });
+                    }
+                    i3 = i4;
+                }
+                View j8Var2 = new j8(g9cVar2.getContext(), g9cVar2.H0);
+                j8Var2.setTag(2131296439, 1);
+                linearLayout.addView(j8Var2, vxe.o(-1, 8));
+                int size2 = m.size();
+                while (i < size2) {
+                    Object obj = m.get(i);
+                    i++;
+                    final z9c z9cVar2 = (z9c) obj;
+                    g9cVar2.T0(I, linearLayout, TextUtils.equals(z9cVar2.a, g9cVar2.W1), z9cVar2.b, new Runnable() {
+                        @Override
+                        public final void run() {
+                            byte b2 = r3;
+                            z9c z9cVar22 = z9cVar2;
+                            g9c g9cVar3 = g9cVar2;
+                            switch (b2) {
+                                case 0:
+                                    g9cVar3.U0();
+                                    String str = z9cVar22.a;
+                                    g9cVar3.W1 = str;
+                                    w8c.J0(str);
+                                    g9cVar3.V0();
+                                    return;
+                                default:
+                                    g9cVar3.U0();
+                                    String str2 = z9cVar22.a;
+                                    g9cVar3.W1 = str2;
+                                    w8c.J0(str2);
+                                    g9cVar3.V0();
+                                    return;
+                            }
+                        }
+                    });
+                }
+                I.c0();
+                return;
         }
-        LinearLayout linearLayout = z8cVar.r;
-        LinearLayout linearLayout2 = z8cVar.h;
-        LinearLayout linearLayout3 = z8cVar.b;
-        z8cVar.c.setText(charSequence);
-        z8cVar.d.setText(charSequence2);
-        z8cVar.e.setText(charSequence3);
-        ImageView imageView = z8cVar.f;
-        int i3 = 8;
-        if (onClickListener2 != null) {
-            i = 0;
-        } else {
-            i = 8;
-        }
-        imageView.setVisibility(i);
-        linearLayout3.setOnClickListener(onClickListener2);
-        if (onClickListener2 != null) {
-            z2 = true;
-        } else {
-            z2 = false;
-        }
-        linearLayout3.setClickable(z2);
-        z8cVar.n.a(z3, false);
-        if (onClickListener3 != null) {
-            i2 = 0;
-        } else {
-            i2 = 8;
-        }
-        linearLayout2.setVisibility(i2);
-        linearLayout2.setOnClickListener(onClickListener3);
-        if (onClickListener != null) {
-            i3 = 0;
-        }
-        linearLayout.setVisibility(i3);
-        linearLayout.setOnClickListener(new gnb(z8cVar, onClickListener, (byte) 6));
-        z8cVar.updateColors();
-    }
-
-    @Override
-    public final boolean c(fdc fdcVar, fdc fdcVar2) {
-        if (TextUtils.equals(fdcVar.m, fdcVar2.m) && TextUtils.equals(fdcVar.n, fdcVar2.n) && TextUtils.equals(fdcVar.o, fdcVar2.o) && fdcVar.F == fdcVar2.F) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final View d(Context context, tb9 tb9Var, int i, ysb ysbVar) {
-        return new z8c(context, ysbVar);
-    }
-
-    @Override
-    public final boolean e(fdc fdcVar, fdc fdcVar2) {
-        if (fdcVar.d == fdcVar2.d) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final boolean f() {
-        return false;
     }
 }

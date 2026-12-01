@@ -179,7 +179,7 @@ public final class of7 {
             if (i < arrayList.size()) {
                 arrayList.add(0, (TLRPC.Photo) arrayList.remove(i));
                 g();
-                this.h.getNotificationCenter().k(nr7.f3, this);
+                this.h.getNotificationCenter().k(or7.f3, this);
             }
         }
     }
@@ -230,7 +230,7 @@ public final class of7 {
             }
         }
         g();
-        this.h.getNotificationCenter().k(nr7.f3, this);
+        this.h.getNotificationCenter().k(or7.f3, this);
         if (!z2 && i == 0 && i2 < arrayList.size() && arrayList.size() - i2 > 80) {
             a(arrayList.size() - 80, 80);
         }
@@ -254,7 +254,7 @@ public final class of7 {
         }
         if (z) {
             g();
-            this.h.getNotificationCenter().k(nr7.f3, this);
+            this.h.getNotificationCenter().k(or7.f3, this);
         }
     }
 

@@ -1,22 +1,32 @@
 package defpackage;
 
-import android.content.Context;
 import android.view.MotionEvent;
-public final class vp7 extends ub4 {
-    public final int F;
-    public final mn0 G;
-
-    public vp7(mn0 mn0Var, Context context, cq7 cq7Var, ysb ysbVar, zh7 zh7Var, int i) {
-        super(context, cq7Var, ysbVar, zh7Var);
-        this.G = mn0Var;
-        this.F = i;
+import android.view.View;
+public final class vp7 extends fi4 {
+    @Override
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        getParent().requestDisallowInterceptTouchEvent(true);
+        return super.onInterceptTouchEvent(motionEvent);
     }
 
     @Override
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        if (!((gq7) this.G.c).y0(this.F) && super.onInterceptTouchEvent(motionEvent)) {
-            return true;
+    public final void onMeasure(int i, int i2) {
+        bi4 bi4Var;
+        int paddingRight = getPaddingRight() + getPaddingLeft() + (gl.M(11.5f) << 1);
+        int i3 = 0;
+        int i4 = 0;
+        for (int i5 = 0; i5 < getTabsCount(); i5++) {
+            if (i5 >= 0 && i5 < getTabsCount()) {
+                bi4Var = (bi4) this.h.get(i5);
+            } else {
+                bi4Var = null;
+            }
+            i4 = nm9.v(24.0f, bi4Var.a(false), i4);
         }
-        return false;
+        if (getTabsCount() > 0) {
+            i3 = Math.round((i4 * 0.25f) / getTabsCount());
+        }
+        setExtraTabWidth(i3);
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec((getTabsCount() * i3) + i4 + paddingRight, 1073741824), i2);
     }
 }

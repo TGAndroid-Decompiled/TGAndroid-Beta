@@ -7,7 +7,7 @@ import j$.util.Objects;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.ScheduledExecutorService;
-public final class v40 implements okb {
+public final class v40 implements pkb {
     public final byte a;
 
     public v40(byte b) {
@@ -20,7 +20,7 @@ public final class v40 implements okb {
         Object mk7Var;
         switch (this.a) {
             case 0:
-                if (Build.VERSION.SDK_INT > 37 && Objects.equals(jhc.J("persist.audio.compressed_offload_implicit_aac"), "false")) {
+                if (Build.VERSION.SDK_INT > 37 && Objects.equals(mhc.J("persist.audio.compressed_offload_implicit_aac"), "false")) {
                     z = true;
                 } else {
                     z = false;
@@ -42,13 +42,13 @@ public final class v40 implements okb {
                 td3.i.nextBytes(bArr);
                 return Base64.encodeToString(bArr, 10);
             case 3:
-                return new kd3(new mf0(), 50000, 1000, 50000, 50000, 1000, 1000, 2000, 1000, true, he9.h);
+                return new kd3(new mf0(), 50000, 1000, 50000, 50000, 1000, 1000, 2000, 1000, true, ie9.h);
             case 4:
-                String J = jhc.J("ro.vendor.api_level");
+                String J = mhc.J("ro.vendor.api_level");
                 if (J == null) {
                     J = "";
                 }
-                return vve.f(J);
+                return wve.f(J);
             case 5:
                 Resources system = Resources.getSystem();
                 int i = system.getDisplayMetrics().widthPixels;
@@ -61,7 +61,7 @@ public final class v40 implements okb {
                 try {
                     return Class.forName("androidx.media3.effect.DefaultVideoFrameProcessor$Factory$Builder");
                 } catch (Exception e) {
-                    vka.k(e);
+                    wka.k(e);
                     return null;
                 }
             default:

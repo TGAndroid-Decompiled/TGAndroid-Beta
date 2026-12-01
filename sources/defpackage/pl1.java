@@ -27,12 +27,12 @@ public final class pl1 {
         StaticLayout staticLayout = new StaticLayout(charSequence, textPaint, i, Layout.Alignment.ALIGN_CENTER, 1.1f, 0.0f, false);
         this.d = staticLayout;
         rl1 rl1Var = this.i;
-        a87 a87Var = rl1Var.Q0;
+        z77 z77Var = rl1Var.Q0;
         ArrayList arrayList = this.f;
-        if (a87Var != null && a87Var.N0) {
+        if (z77Var != null && z77Var.N0) {
             arrayList.clear();
         } else {
-            lua.b(rl1Var, staticLayout, -1, i, null, arrayList);
+            mua.b(rl1Var, staticLayout, -1, i, null, arrayList);
         }
         this.h = gm.update(0, (View) rl1Var, false, this.h, this.d);
     }

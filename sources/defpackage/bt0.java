@@ -17,7 +17,7 @@ import org.telegram.ui.TwoStepVerificationActivity;
 import org.webrtc.AudioTrack;
 import org.webrtc.MediaStream;
 import org.webrtc.NativeLifecycleLock;
-public final class bt0 implements ecc, xe3, ed, NativeLifecycleLock.NativePointerCallable, ib9, tf7, uw9, ulb {
+public final class bt0 implements gcc, xe3, ed, NativeLifecycleLock.NativePointerCallable, jb9, tf7, vw9, vlb {
     public final byte a;
     public final long b;
     public final Object c;
@@ -32,7 +32,7 @@ public final class bt0 implements ecc, xe3, ed, NativeLifecycleLock.NativePointe
 
     @Override
     public final void a(boolean z, TLRPC.TL_chatAdminRights tL_chatAdminRights, String str) {
-        gl.d3(new gt0((uv8) this.c, this.b, tL_chatAdminRights, str, z, (yk3) this.d));
+        gl.d3(new gt0((vv8) this.c, this.b, tL_chatAdminRights, str, z, (yk3) this.d));
     }
 
     @Override
@@ -40,7 +40,7 @@ public final class bt0 implements ecc, xe3, ed, NativeLifecycleLock.NativePointe
         boolean z;
         String str = (String) this.c;
         SQLiteDatabase sQLiteDatabase = (SQLiteDatabase) obj;
-        byte b = ((jh6) this.d).a;
+        byte b = ((ih6) this.d).a;
         Cursor rawQuery = sQLiteDatabase.rawQuery("SELECT 1 FROM log_event_dropped WHERE log_source = ? AND reason = ?", new String[]{str, Integer.toString(b)});
         try {
             if (rawQuery.getCount() > 0) {
@@ -58,7 +58,7 @@ public final class bt0 implements ecc, xe3, ed, NativeLifecycleLock.NativePointe
                 sQLiteDatabase.insert("log_event_dropped", null, contentValues);
                 return null;
             }
-            sQLiteDatabase.execSQL(yo8.n(j, "UPDATE log_event_dropped SET events_dropped_count = events_dropped_count + ", " WHERE log_source = ? AND reason = ?"), new String[]{str, Integer.toString(b)});
+            sQLiteDatabase.execSQL(zo8.n(j, "UPDATE log_event_dropped SET events_dropped_count = events_dropped_count + ", " WHERE log_source = ? AND reason = ?"), new String[]{str, Integer.toString(b)});
             return null;
         } catch (Throwable th) {
             rawQuery.close();
@@ -74,18 +74,13 @@ public final class bt0 implements ecc, xe3, ed, NativeLifecycleLock.NativePointe
     }
 
     @Override
-    public final void f(n19 n19Var) {
-        ((d03) n19Var.get()).d((String) this.c, this.b, (ya0) this.d);
-    }
-
-    @Override
     public final boolean f0(View view) {
         return false;
     }
 
     @Override
     public final void g(TLRPC.TL_inputCheckPasswordSRP tL_inputCheckPasswordSRP) {
-        ((mt0) this.c).o0(true, this.b, tL_inputCheckPasswordSRP, (TwoStepVerificationActivity) this.d);
+        ((mt0) this.c).p0(true, this.b, tL_inputCheckPasswordSRP, (TwoStepVerificationActivity) this.d);
     }
 
     @Override
@@ -93,16 +88,21 @@ public final class bt0 implements ecc, xe3, ed, NativeLifecycleLock.NativePointe
         ProfileActivity profileActivity = (ProfileActivity) this.c;
         Context context = (Context) this.d;
         RectF rectF = ProfileActivity.Z6;
-        profileActivity.x2(context, this.b, view, i, f, f2);
+        profileActivity.y2(context, this.b, view, i, f, f2);
     }
 
     @Override
-    public final Object n() {
+    public final void i(o19 o19Var) {
+        ((d03) o19Var.get()).d((String) this.c, this.b, (ya0) this.d);
+    }
+
+    @Override
+    public final Object j() {
         la0 la0Var = (la0) this.c;
-        ww9 ww9Var = (ww9) la0Var.c;
+        xw9 xw9Var = (xw9) la0Var.c;
         long e = ((rk2) la0Var.g).e() + this.b;
-        ww9Var.getClass();
-        ww9Var.c(new u02(e, (db0) this.d));
+        xw9Var.getClass();
+        xw9Var.c(new u02(e, (db0) this.d));
         return null;
     }
 
@@ -132,7 +132,7 @@ public final class bt0 implements ecc, xe3, ed, NativeLifecycleLock.NativePointe
                 xn1 xn1Var = new xn1(eVar, this.b, twoStepVerificationActivity, (ct0) obj, (byte) 3);
                 twoStepVerificationActivity.a0 = (byte) 1;
                 twoStepVerificationActivity.c0 = xn1Var;
-                twoStepVerificationActivity.w0(new f45(eVar, twoStepVerificationActivity, (byte) 0));
+                twoStepVerificationActivity.x0(new e45(eVar, twoStepVerificationActivity, (byte) 0));
                 return;
             case 4:
                 jc5 jc5Var = (jc5) obj2;
@@ -140,28 +140,28 @@ public final class bt0 implements ecc, xe3, ed, NativeLifecycleLock.NativePointe
                 fg7.s1(jc5Var.j1.a).k(jc5Var.U0(), (TLRPC.User) obj, null, eVar2, false, new ht(jc5Var, j, (byte) 16), null);
                 return;
             case 9:
-                wza wzaVar = (wza) obj2;
+                xza xzaVar = (xza) obj2;
                 x01 g = hdVar.g(-1, true, true);
                 g.d();
                 TL_stars.deleteStarGift deletestargift = new TL_stars.deleteStarGift();
                 deletestargift.stargift = (TL_stars.InputSavedStarGift) obj;
-                ConnectionsManager.getInstance(wzaVar.a).sendRequest(deletestargift, new zb7(wzaVar, g, this.b, (byte) 16));
+                ConnectionsManager.getInstance(xzaVar.a).sendRequest(deletestargift, new zb7(xzaVar, g, this.b, (byte) 16));
                 return;
             default:
-                teb tebVar = (teb) obj2;
+                ueb uebVar = (ueb) obj2;
                 ArrayList arrayList = (ArrayList) obj;
-                tebVar.d.put(Long.valueOf(j), arrayList);
+                uebVar.d.put(Long.valueOf(j), arrayList);
                 int size = arrayList.size();
                 while (i2 < size) {
                     Object obj3 = arrayList.get(i2);
                     i2++;
-                    tebVar.b.k(((Long) obj3).longValue(), Boolean.TRUE);
+                    uebVar.b.k(((Long) obj3).longValue(), Boolean.TRUE);
                 }
-                tebVar.j(true);
-                tebVar.f(true);
-                tebVar.g(true);
+                uebVar.j(true);
+                uebVar.f(true);
+                uebVar.g(true);
                 hdVar.dismiss();
-                tebVar.y.M = true;
+                uebVar.y.M = true;
                 return;
         }
     }

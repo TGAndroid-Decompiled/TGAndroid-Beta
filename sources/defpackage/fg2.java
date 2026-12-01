@@ -14,7 +14,7 @@ public final class fg2 implements Runnable {
         eh2 eh2Var = this.b;
         switch (b) {
             case 0:
-                eh2Var.t0();
+                eh2Var.u0();
                 return;
             default:
                 eh2Var.getMessagesController().e3(0, eh2Var.N, true);

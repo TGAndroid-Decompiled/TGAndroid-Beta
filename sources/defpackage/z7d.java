@@ -1,36 +1,57 @@
 package defpackage;
 
-import android.view.View;
 import android.view.WindowInsets;
 public class z7d extends y7d {
-    public static final e8d r;
+    public kt5 o;
+    public kt5 p;
+    public kt5 q;
 
-    static {
-        WindowInsets windowInsets;
-        windowInsets = WindowInsets.CONSUMED;
-        r = e8d.h(null, windowInsets);
-    }
-
-    public z7d(e8d e8dVar, WindowInsets windowInsets) {
-        super(e8dVar, windowInsets);
-    }
-
-    @Override
-    public lt5 f(int i) {
-        return lt5.c(this.c.getInsets(c8d.a(i)));
+    public z7d(f8d f8dVar, WindowInsets windowInsets) {
+        super(f8dVar, windowInsets);
+        this.o = null;
+        this.p = null;
+        this.q = null;
     }
 
     @Override
-    public lt5 g(int i) {
-        return lt5.c(this.c.getInsetsIgnoringVisibility(c8d.a(i)));
+    public kt5 h() {
+        kt5 kt5Var = this.p;
+        if (kt5Var == null) {
+            kt5 c = kt5.c(this.c.getMandatorySystemGestureInsets());
+            this.p = c;
+            return c;
+        }
+        return kt5Var;
     }
 
     @Override
-    public boolean p(int i) {
-        return this.c.isVisible(c8d.a(i));
+    public kt5 j() {
+        kt5 kt5Var = this.o;
+        if (kt5Var == null) {
+            kt5 c = kt5.c(this.c.getSystemGestureInsets());
+            this.o = c;
+            return c;
+        }
+        return kt5Var;
     }
 
     @Override
-    public final void d(View view) {
+    public kt5 l() {
+        kt5 kt5Var = this.q;
+        if (kt5Var == null) {
+            kt5 c = kt5.c(this.c.getTappableElementInsets());
+            this.q = c;
+            return c;
+        }
+        return kt5Var;
+    }
+
+    @Override
+    public f8d m(int i, int i2, int i3, int i4) {
+        return f8d.h(null, this.c.inset(i, i2, i3, i4));
+    }
+
+    @Override
+    public void s(kt5 kt5Var) {
     }
 }

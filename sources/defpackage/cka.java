@@ -1,87 +1,103 @@
 package defpackage;
 
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
 import android.view.View;
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
-import org.telegram.ui.ActionBar.e;
-public final class cka implements View.OnClickListener {
-    public final byte a;
-    public final eoa b;
+import java.util.HashSet;
+import java.util.Random;
+public final class cka extends View implements xsb {
+    public Random a;
+    public Paint b;
+    public Paint c;
+    public Paint d;
+    public Paint e;
+    public float f;
+    public float h;
+    public float n;
 
-    public cka(eoa eoaVar, byte b) {
-        this.a = b;
-        this.b = eoaVar;
+    @Override
+    public final void onDraw(Canvas canvas) {
+        float f;
+        float f2;
+        Paint paint = this.c;
+        Paint paint2 = this.b;
+        super.onDraw(canvas);
+        canvas.saveLayerAlpha(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight(), 255, 31);
+        float f3 = 3.0f;
+        int measuredWidth = (getMeasuredWidth() / 2) - gl.M(3.0f);
+        int M = gl.M(1.0f) + ((gl.M(1.0f) + measuredWidth) * 7);
+        q53 q53Var = q53.g;
+        float f4 = this.f;
+        if (f4 > 0.4f) {
+            f = (f4 - 0.4f) / 0.6f;
+        } else {
+            f = 0.0f;
+        }
+        float interpolation = q53Var.getInterpolation(f);
+        float f5 = (this.n * interpolation) + ((1.0f - interpolation) * this.h);
+        canvas.save();
+        canvas.translate(0.0f, (-nm9.f(4.0f, getMeasuredHeight(), M)) * f5);
+        int i = 0;
+        for (int i2 = 7; i < i2; i2 = 7) {
+            int M2 = ((gl.M(1.0f) + measuredWidth) * i) + gl.M(f3);
+            RectF rectF = gl.P;
+            float f6 = M2;
+            float f7 = M2 + measuredWidth;
+            rectF.set(0.0f, f6, measuredWidth, f7);
+            canvas.drawRoundRect(rectF, gl.M(2.0f), gl.M(2.0f), paint2);
+            rectF.set(gl.M(1.0f) + measuredWidth, f6, nm9.v(1.0f, measuredWidth, measuredWidth), f7);
+            canvas.drawRoundRect(rectF, gl.M(2.0f), gl.M(2.0f), paint2);
+            i++;
+            f3 = f3;
+        }
+        float f8 = f3;
+        canvas.restore();
+        canvas.drawRect(0.0f, 0.0f, getMeasuredWidth(), gl.M(4.0f), this.d);
+        canvas.translate(0.0f, getMeasuredHeight() - gl.M(4.0f));
+        canvas.drawRect(0.0f, 0.0f, getMeasuredWidth(), gl.M(4.0f), this.e);
+        canvas.restore();
+        float measuredHeight = ((getMeasuredHeight() - gl.M(21.0f)) * f5) + gl.M(f8);
+        RectF rectF2 = gl.P;
+        rectF2.set(getMeasuredWidth() - gl.M(f8), measuredHeight, getMeasuredWidth(), gl.M(15.0f) + measuredHeight);
+        canvas.drawRoundRect(rectF2, gl.M(1.5f), gl.M(1.5f), paint);
+        float centerY = rectF2.centerY();
+        float M3 = gl.M(0.5f) + measuredWidth;
+        rectF2.set(M3 - gl.M(8.0f), centerY - gl.M(f8), M3 + gl.M(8.0f), centerY + gl.M(f8));
+        canvas.drawRoundRect(rectF2, gl.M(f8), gl.M(f8), paint);
+        float f9 = this.f + 0.016f;
+        this.f = f9;
+        if (f9 > 1.0f) {
+            this.h = this.n;
+            float abs = Math.abs(this.a.nextInt() % 1001) / 1000.0f;
+            this.n = abs;
+            if (abs > this.h) {
+                f2 = abs + 0.3f;
+                this.n = f2;
+            } else {
+                f2 = abs - 0.3f;
+                this.n = f2;
+            }
+            this.n = Math.max(0.0f, Math.min(1.0f, f2));
+            this.f = 0.0f;
+        }
+        invalidate();
     }
 
     @Override
-    public final void onClick(View view) {
-        byte b = this.a;
-        eoa eoaVar = this.b;
-        switch (b) {
-            case 0:
-                rqa rqaVar = eoaVar.J;
-                ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = rqaVar.b;
-                if (actionBarPopupWindow$ActionBarPopupWindowLayout != null) {
-                    actionBarPopupWindow$ActionBarPopupWindowLayout.d();
-                }
-                if (eoaVar.K(eoaVar.getClosestTab(), new wm8(eoaVar, (byte) 14))) {
-                    rqaVar.U(null, null);
-                    return;
-                }
-                return;
-            case 1:
-                eoaVar.E(true);
-                return;
-            case 2:
-                fla flaVar = eoaVar.c0;
-                bla blaVar = eoaVar.b0;
-                if (eoaVar.t0.getAlpha() >= 0.1f) {
-                    if (blaVar != null && blaVar.g()) {
-                        blaVar.i();
-                    }
-                    if (flaVar != null && flaVar.f) {
-                        doa t1 = eoaVar.t1(eoaVar.s1(eoaVar.getClosestTab()));
-                        zma P = eoaVar.P(t1.a);
-                        if (P != null) {
-                            flaVar.setReorderingAlbums(false);
-                            jla jlaVar = P.h;
-                            for (int i = 0; i < jlaVar.getChildCount(); i++) {
-                                View childAt = jlaVar.getChildAt(i);
-                                if (childAt instanceof ioa) {
-                                    ((ioa) childAt).l(false, true);
-                                }
-                            }
-                            coa coaVar = t1.c;
-                            if (coaVar != null && coaVar.y) {
-                                coaVar.y = false;
-                                return;
-                            }
-                            return;
-                        }
-                        return;
-                    }
-                    return;
-                }
-                return;
-            case 3:
-                e eVar = eoaVar.y1;
-                eVar.getMessagesController().Y3.edit().putBoolean("story_keep", true).apply();
-                ugb.D(eVar.getParentActivity(), eVar.getCurrentAccount()).R(null);
-                return;
-            default:
-                int closestTab = eoaVar.getClosestTab();
-                ix5 K = ix5.K(eoaVar.y1, view);
-                K.O = false;
-                if (eoaVar.K(closestTab, new ic9(K, (byte) 11))) {
-                    if (closestTab != 13 && closestTab != 11) {
-                        K.j0 = true;
-                    } else {
-                        K.d0(0.0f, -gl.M(52.0f));
-                    }
-                    K.s = (short) 0;
-                    K.c0();
-                    return;
-                }
-                return;
+    public final void updateColors() {
+        try {
+            Paint paint = this.b;
+            int i = etb.gg;
+            paint.setColor(yn2.o(etb.w0(null, i, false), 76));
+            this.c.setColor(etb.w0(null, i, false));
+            invalidate();
+        } catch (Exception e) {
+            zd4.g(e, true);
         }
+    }
+
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

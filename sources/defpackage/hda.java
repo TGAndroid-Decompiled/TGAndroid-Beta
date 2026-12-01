@@ -1,24 +1,14 @@
 package defpackage;
+public final class hda extends u2 {
+    public final int n;
+    public final efa r;
 
-import java.util.ArrayList;
-import java.util.Iterator;
-import java.util.List;
-public abstract class hda extends jda {
-    public static List a(cda cdaVar) {
-        cdaVar.getClass();
-        Iterator it = cdaVar.iterator();
-        if (!it.hasNext()) {
-            return g44.a;
-        }
-        Object next = it.next();
-        if (!it.hasNext()) {
-            return wm2.a(next);
-        }
-        ArrayList arrayList = new ArrayList();
-        arrayList.add(next);
-        while (it.hasNext()) {
-            arrayList.add(it.next());
-        }
-        return arrayList;
+    public hda(int i, efa efaVar) {
+        this.n = i;
+        this.r = efaVar;
+    }
+
+    public final void o() {
+        super.l(this.r);
     }
 }

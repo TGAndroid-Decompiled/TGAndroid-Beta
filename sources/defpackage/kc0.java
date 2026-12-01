@@ -4,7 +4,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 public abstract class kc0 {
     public final jc0 a = new jc0(this, (byte) 0);
-    public final nr7 b = nr7.f(bgc.t0);
+    public final or7 b = or7.f(dgc.t0);
     public final TLObject c;
     public final int d;
     public final int e;
@@ -18,7 +18,7 @@ public abstract class kc0 {
     }
 
     public void a() {
-        fg7.s1(bgc.t0).e3(this.d, ((TLRPC.Chat) this.c).id, false);
+        fg7.s1(dgc.t0).e3(this.d, ((TLRPC.Chat) this.c).id, false);
     }
 
     public void b(Object... objArr) {

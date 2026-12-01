@@ -1,33 +1,52 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public final class a57 extends xo {
-    public final g57 c;
+import org.telegram.ui.ActionBar.e;
+public final class a57 {
+    public final e a;
+    public final f57 b;
 
-    public a57(g57 g57Var) {
-        this.c = g57Var;
+    public a57(f57 f57Var, e eVar) {
+        this.b = f57Var;
+        this.a = eVar;
     }
 
-    @Override
-    public final int i(int i) {
-        g57 g57Var = this.c;
-        w47 w47Var = g57Var.f;
-        if (i != 0) {
-            int i2 = i - 1;
-            Object J = w47Var.J(i2);
-            if (J instanceof TLRPC.TL_inlineBotSwitchPM) {
-                return 100;
+    public final void a(boolean z) {
+        f57 f57Var = this.b;
+        v47 v47Var = f57Var.f;
+        boolean z2 = false;
+        if (f57Var.getNeededLayoutManager() != f57Var.getCurrentLayoutManager() && f57Var.a()) {
+            if (v47Var.N0 > 0) {
+                f57Var.P = true;
+                f57Var.o(false);
+                return;
             }
-            if (J instanceof TLRPC.Document) {
-                return 20;
-            }
-            if (w47Var.I() != null || w47Var.V != null) {
-                i = i2;
-            }
-            z47 z47Var = g57Var.d;
-            z47Var.z1();
-            return z47Var.R.get(i);
+            f57Var.b.setLayoutManager(f57Var.getNeededLayoutManager());
         }
-        return 100;
+        if (z && !f57Var.a()) {
+            z = false;
+        }
+        if (!z || v47Var.K() > 0) {
+            z2 = z;
+        }
+        f57Var.o(z2);
+    }
+
+    public final void b(boolean z) {
+        this.b.l(z);
+    }
+
+    public final void c() {
+        long j;
+        f57 f57Var = this.b;
+        f96 f96Var = f57Var.L;
+        if (f57Var.b.getLayoutManager() != f57Var.d && f57Var.K) {
+            gl.r(f96Var);
+            if (this.a.getFragmentBeginToShow()) {
+                j = 0;
+            } else {
+                j = 100;
+            }
+            gl.e3(f96Var, j);
+        }
     }
 }

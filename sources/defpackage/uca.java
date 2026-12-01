@@ -1,33 +1,38 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.MotionEvent;
 import android.view.View;
-import android.widget.FrameLayout;
-public final class uca extends FrameLayout {
-    public final xca a;
+import android.view.ViewPropertyAnimator;
+import androidx.recyclerview.widget.RecyclerView;
+public final class uca extends pc9 {
+    public final xx1 a;
 
-    public uca(xca xcaVar, Context context) {
-        super(context);
-        this.a = xcaVar;
+    public uca(xx1 xx1Var) {
+        this.a = xx1Var;
     }
 
     @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        xca xcaVar = this.a;
-        View contentView = xcaVar.getContentView();
-        contentView.getLocationInWindow(r3);
-        int[] iArr = {iArr[0] + xcaVar.E, iArr[1] + xcaVar.F};
-        int[] iArr2 = new int[2];
-        getLocationInWindow(iArr2);
-        if ((motionEvent.getAction() != 0 || motionEvent.getX() > iArr[0]) && motionEvent.getX() < contentView.getWidth() + iArr[0] && motionEvent.getY() > iArr[1] && motionEvent.getY() < contentView.getHeight() + iArr[1]) {
-            motionEvent.offsetLocation(iArr2[0] - iArr[0], (gl.m + iArr2[1]) - iArr[1]);
-            return contentView.dispatchTouchEvent(motionEvent);
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        boolean z;
+        float f;
+        xx1 xx1Var = this.a;
+        View view = xx1Var.u;
+        if (xx1Var.w.H0() != 0) {
+            z = true;
+        } else {
+            z = false;
         }
-        if (!xcaVar.A && !xcaVar.D) {
-            xcaVar.D = true;
-            xcaVar.l(new tua[0]);
+        Boolean bool = xx1Var.x;
+        if (bool != null && z == bool.booleanValue()) {
+            return;
         }
-        return true;
+        view.animate().cancel();
+        ViewPropertyAnimator animate = view.animate();
+        if (z) {
+            f = 1.0f;
+        } else {
+            f = 0.0f;
+        }
+        animate.alpha(f).setDuration(150L).start();
+        xx1Var.x = Boolean.valueOf(z);
     }
 }

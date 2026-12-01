@@ -1,4 +1,3 @@
 package defpackage;
-public interface wre {
-    byte[] b(int i, int i2, byte[] bArr);
+public final class wre extends oae {
 }

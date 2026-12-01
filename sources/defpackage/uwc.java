@@ -1,16 +1,26 @@
 package defpackage;
 
 import android.content.Context;
-public final class uwc extends bxc {
-    public final wwc E;
+import android.graphics.Canvas;
+import android.widget.FrameLayout;
+public final class uwc extends FrameLayout {
+    public final xwc a;
 
-    public uwc(wwc wwcVar, Context context, swc swcVar) {
-        super(context, swcVar, 2);
-        this.E = wwcVar;
+    public uwc(xwc xwcVar, Context context) {
+        super(context);
+        this.a = xwcVar;
     }
 
     @Override
-    public final void a() {
-        this.E.s = true;
+    public final void dispatchDraw(Canvas canvas) {
+        canvas.save();
+        canvas.translate(-getLeft(), -getTop());
+        rzc rzcVar = this.a.j;
+        rzcVar.c(canvas);
+        canvas.restore();
+        super.dispatchDraw(canvas);
+        if (rzcVar.d()) {
+            postInvalidateOnAnimation();
+        }
     }
 }

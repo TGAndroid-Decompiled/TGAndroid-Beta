@@ -1,12 +1,10 @@
 package defpackage;
-
-import java.util.concurrent.Executor;
-public final class nqf {
-    public final Executor a;
-    public final Runnable b;
-
-    public nqf(Runnable runnable, Executor executor) {
-        this.a = executor;
-        this.b = runnable;
+public final class nqf extends hff {
+    public final boolean i(Object obj) {
+        if (hff.f.d(this, null, hff.h)) {
+            hff.d(this);
+            return true;
+        }
+        return false;
     }
 }

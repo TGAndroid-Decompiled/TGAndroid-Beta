@@ -1,91 +1,50 @@
 package defpackage;
 
-import android.content.SharedPreferences;
-import android.util.Log;
-import java.io.File;
-import java.util.concurrent.CountDownLatch;
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.TimeUnit;
-import org.telegram.messenger.voip.OpusDred;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.Dictation.DictationAsr;
-import org.telegram.ui.Dictation.DictationLid;
+import java.util.List;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.LaunchActivity;
 public final class qo3 implements Runnable {
-    public final byte a;
-    public final File b;
+    public final byte a = 1;
+    public final int b;
+    public final long c;
+    public final boolean d;
+    public final Object e;
+    public final Object f;
 
-    public qo3(File file, byte b) {
-        this.a = b;
-        this.b = file;
+    public qo3(ro3 ro3Var, boolean z, float[] fArr, long j, int i) {
+        this.e = ro3Var;
+        this.d = z;
+        this.f = fArr;
+        this.c = j;
+        this.b = i;
     }
 
     @Override
     public final void run() {
-        int c;
-        byte b = this.a;
-        File file = this.b;
-        switch (b) {
-            case 0:
-                ExecutorService executorService = DictationLid.a;
-                SharedPreferences e1 = fg7.e1();
-                boolean z = true;
-                long[] jArr = {0};
-                try {
-                    CountDownLatch e = xo3.e();
-                    if (e != null) {
-                        try {
-                            e.await(20000L, TimeUnit.MILLISECONDS);
-                        } catch (InterruptedException unused) {
-                        }
-                    }
-                    TLRPC.TL_transcriptionModel f = xo3.f(xo3.a(), "tinylid");
-                    if (f == null && !file.exists()) {
-                        Log.d("Dictation", "tinylid: not on the server");
-                    }
-                    if (xo3.i(f, file)) {
-                        Log.d("Dictation", "tinylid: a newer model on the server, updating");
-                    }
-                    c = xo3.c(f, file, true, new ku2(jArr, (byte) 27));
-                    if (c >= 0) {
-                        e1.edit().putLong("tinylid_checked", System.currentTimeMillis()).apply();
-                    }
-                } catch (Throwable th) {
-                    th = th;
-                    z = false;
-                }
-                if (c > 0) {
-                    DictationLid.e = true;
-                    DictationLid.g = true;
-                    try {
-                        DictationLid.a.execute(new qo3(file, (byte) 2));
-                    } catch (Throwable th2) {
-                        th = th2;
-                        try {
-                            Log.d("Dictation", "tinylid: download failed: " + th);
-                            break;
-                        } finally {
-                            if (!z) {
-                                DictationLid.h = false;
-                            }
-                            DictationLid.f = false;
-                            DictationLid.g();
-                            DictationAsr.K("tinylid.bin");
-                        }
-                    }
-                    return;
-                }
-                return;
-            case 1:
-                DictationLid.f(file);
-                return;
-            case 2:
-                DictationLid.f(file);
-                DictationLid.h = false;
-                DictationLid.g();
-                return;
-            default:
-                OpusDred.lambda$loadDocument$10(file);
-                return;
-        }
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.qo3.run():void");
+    }
+
+    public qo3(vi7 vi7Var, long j, List list, boolean z, int i) {
+        this.e = vi7Var;
+        this.c = j;
+        this.f = list;
+        this.d = z;
+        this.b = i;
+    }
+
+    public qo3(vi7 vi7Var, boolean z, String str, long j, int i, String str2) {
+        this.e = vi7Var;
+        this.d = z;
+        this.f = str;
+        this.c = j;
+        this.b = i;
+    }
+
+    public qo3(LaunchActivity launchActivity, TLObject tLObject, int i, long j, boolean z) {
+        this.e = launchActivity;
+        this.f = tLObject;
+        this.b = i;
+        this.c = j;
+        this.d = z;
     }
 }

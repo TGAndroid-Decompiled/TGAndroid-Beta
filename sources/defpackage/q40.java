@@ -15,7 +15,7 @@ public final class q40 implements fb6, ru2, NativeLifecycleLock.NativePointerCal
 
     @Override
     public final void accept(Object obj) {
-        ((cl8) obj).d(this.b);
+        ((el8) obj).d(this.b);
     }
 
     @Override

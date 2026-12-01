@@ -2,7 +2,7 @@ package defpackage;
 
 import android.content.Context;
 import android.view.View;
-public final class s72 extends c86 {
+public final class s72 extends b86 {
     public final l32 r;
 
     public s72(l32 l32Var, Context context) {
@@ -22,7 +22,7 @@ public final class s72 extends c86 {
             k += gl.M(160.0f);
         }
         if (!b82Var.h1) {
-            k = mm9.f(7.0f, b82Var.d1 - b82Var.d.T.c, k);
+            k = nm9.f(7.0f, b82Var.d1 - b82Var.d.T.c, k);
         }
         if (b82Var.h1 && k == 0 && (i2 = b82Var.i1) >= 0) {
             b82Var.y0(i2);

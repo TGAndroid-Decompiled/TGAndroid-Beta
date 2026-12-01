@@ -1,54 +1,58 @@
 package defpackage;
 
-import android.content.Context;
-import android.text.TextPaint;
-import android.text.style.ClickableSpan;
-import android.view.View;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.tl.TL_stars;
-public final class bya extends ClickableSpan {
-    public final boolean[] a;
-    public final int b;
-    public final Context c;
-    public final ysb d;
-    public final long e;
-    public final String f;
-    public final String h;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class bya extends AnimatorListenerAdapter {
+    public final byte a;
+    public final b88 b;
+    public final xza c;
 
-    public bya(boolean[] zArr, int i, Context context, ysb ysbVar, long j, String str, String str2) {
-        this.a = zArr;
-        this.b = i;
-        this.c = context;
-        this.d = ysbVar;
-        this.e = j;
-        this.f = str;
-        this.h = str2;
+    public bya(xza xzaVar, int i, b88 b88Var) {
+        this.c = xzaVar;
+        this.a = i;
+        this.b = b88Var;
     }
 
     @Override
-    public final void onClick(View view) {
-        boolean[] zArr = this.a;
-        if (zArr[0]) {
-            return;
+    public final void onAnimationEnd(Animator animator) {
+        int i;
+        int i2;
+        int i3;
+        xza xzaVar = this.c;
+        xzaVar.J1();
+        hya hyaVar = xzaVar.X1;
+        int i4 = 8;
+        byte b = this.a;
+        if (b == 0) {
+            i = 0;
+        } else {
+            i = 8;
         }
-        zArr[0] = true;
-        int i = this.b;
-        f fVar = new f(zArr, i, this.c, this.d, (byte) 9);
-        long j = this.e;
-        int i2 = (j > 0L ? 1 : (j == 0L ? 0 : -1));
-        String str = this.f;
-        if (i2 != 0) {
-            fVar.a(Long.valueOf(j), str);
-            return;
+        hyaVar.setVisibility(i);
+        hya hyaVar2 = xzaVar.j2;
+        if (b == 1) {
+            i2 = 0;
+        } else {
+            i2 = 8;
         }
-        TL_stars.getUniqueStarGift getuniquestargift = new TL_stars.getUniqueStarGift();
-        getuniquestargift.slug = this.h.concat("-1");
-        ConnectionsManager.getInstance(i).sendRequest(getuniquestargift, new fxa(fVar, str, (byte) 1));
-    }
-
-    @Override
-    public final void updateDrawState(TextPaint textPaint) {
-        textPaint.setColor(textPaint.linkColor);
-        textPaint.setUnderlineText(false);
+        hyaVar2.setVisibility(i2);
+        hya hyaVar3 = xzaVar.s2;
+        if (b == 2) {
+            i3 = 0;
+        } else {
+            i3 = 8;
+        }
+        hyaVar3.setVisibility(i3);
+        hya hyaVar4 = xzaVar.u2;
+        if (b == 3) {
+            i4 = 0;
+        }
+        hyaVar4.setVisibility(i4);
+        xzaVar.w2();
+        xzaVar.T2 = null;
+        b88 b88Var = this.b;
+        if (b88Var != null) {
+            b88Var.run();
+        }
     }
 }

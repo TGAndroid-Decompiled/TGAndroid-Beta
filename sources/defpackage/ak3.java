@@ -33,7 +33,7 @@ public final class ak3 extends UndoView {
             return;
         }
         yk3 yk3Var = this.k0;
-        yk3Var.T4(true, true);
+        yk3Var.U4(true, true);
         if (yk3Var.T1 != null) {
             int i2 = 0;
             while (true) {
@@ -49,12 +49,12 @@ public final class ak3 extends UndoView {
             }
             if (i2 >= 0) {
                 yk3Var.f0[0].d.f();
-                gl.d3(new mi7(this, i2, (TLRPC.Dialog) yk3Var.T1.remove(i2), (byte) 18));
+                gl.d3(new li7(this, i2, (TLRPC.Dialog) yk3Var.T1.remove(i2), (byte) 18));
             } else {
-                yk3Var.T4(false, true);
+                yk3Var.U4(false, true);
             }
         }
-        yk3Var.H2();
+        yk3Var.I2();
     }
 
     @Override
@@ -66,7 +66,7 @@ public final class ak3 extends UndoView {
             UndoView undoView = undoViewArr[1];
             if (undoView == null || undoView.getVisibility() != 0) {
                 yk3Var.w1 = Math.max(0.0f, (gl.M(8.0f) + getMeasuredHeight()) - f);
-                yk3Var.t5();
+                yk3Var.u5();
             }
         }
     }

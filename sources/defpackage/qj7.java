@@ -5,7 +5,7 @@ public final class qj7 {
     public final qj7 c;
     public final int d;
 
-    public qj7(char c, gu3 gu3Var, int i, qj7 qj7Var) {
+    public qj7(char c, fu3 fu3Var, int i, qj7 qj7Var) {
         char c2;
         int length;
         int i2;
@@ -20,7 +20,7 @@ public final class qj7 {
         if (c2 == 1000) {
             length = 1;
         } else {
-            length = String.valueOf(c).getBytes(gu3Var.a[i].charset()).length;
+            length = String.valueOf(c).getBytes(fu3Var.a[i].charset()).length;
         }
         if (qj7Var == null) {
             i2 = 0;

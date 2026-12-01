@@ -51,7 +51,7 @@ public final class ll0 extends Drawable {
         this.d.translate(f2, f2);
         float f3 = 1.0f / f;
         this.d.scale(f3, f3);
-        this.b.n(this.d, 255);
+        this.b.m(this.d, 255);
         Utilities.stackBlurBitmap(this.c, (int) f2);
         this.d.restore();
     }
@@ -63,15 +63,15 @@ public final class ll0 extends Drawable {
         if (i == 255) {
             canvas.save();
             canvas.translate(this.g, this.h);
-            kl0Var.n(canvas, 255);
+            kl0Var.m(canvas, 255);
             canvas.restore();
         } else if (i != 0) {
             double d = i / 255.0d;
             double d2 = d / ((1.0d - d) * 6.0d);
             double d3 = 1.0d + d2;
             double sqrt = ((-d3) + Math.sqrt((d3 * d3) - (((-d2) * 4.0d) * (-d)))) / ((-2.0d) * d2);
-            int b = aze.b((int) (d2 * sqrt * 255.0d), 0, 255);
-            int b2 = aze.b((int) (sqrt * 255.0d), 0, 255);
+            int b = bze.b((int) (d2 * sqrt * 255.0d), 0, 255);
+            int b2 = bze.b((int) (sqrt * 255.0d), 0, 255);
             if (b2 > 0 && this.c != null) {
                 Paint paint = this.a;
                 paint.setAlpha(b2);
@@ -87,7 +87,7 @@ public final class ll0 extends Drawable {
             if (b > 0) {
                 canvas.save();
                 canvas.translate(this.g, this.h);
-                kl0Var.n(canvas, b);
+                kl0Var.m(canvas, b);
                 canvas.restore();
             }
         }

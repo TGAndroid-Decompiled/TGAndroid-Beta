@@ -1,194 +1,185 @@
 package defpackage;
 
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLRPC;
-public final class iub implements oq5, ib9, e1d, ed {
+import android.animation.ValueAnimator;
+import android.content.SharedPreferences;
+public final class iub implements Runnable {
     public final byte a;
-    public final svb b;
+    public final uvb b;
 
-    public iub(svb svbVar, byte b) {
+    public iub(uvb uvbVar, byte b) {
         this.a = b;
-        this.b = svbVar;
+        this.b = uvbVar;
     }
 
     @Override
-    public final void b0(ImageReceiver imageReceiver, boolean z, boolean z2, boolean z3) {
-        svb svbVar = this.b;
-        if (!(svbVar.D1 instanceof o1d)) {
-            Drawable t = imageReceiver.t();
-            if (z && t != null) {
-                tub tubVar = svbVar.a;
-                gl.q(t);
-                tubVar.a(svbVar.P0(t), t, Float.valueOf(svbVar.n1));
-                if (!z2 && svbVar.H1 && svbVar.y1 == null) {
-                    svbVar.z0.getImageReceiver().B0 = false;
-                    svbVar.m1();
-                    svbVar.z0.getImageReceiver().B0 = true;
-                }
-                svbVar.W0();
-            }
-        }
-    }
-
-    @Override
-    public final boolean f0(View view) {
-        return false;
-    }
-
-    @Override
-    public final void h(float f, float f2, int i, View view) {
-        if (view instanceof yc2) {
-            yc2 yc2Var = (yc2) view;
-            boolean E2 = yc2Var.E2(f);
-            svb svbVar = this.b;
-            if (E2) {
-                if (yc2Var.getMessageObject().O3()) {
-                    svbVar.c1(3, true);
-                    return;
-                } else {
-                    svbVar.c1(1, true);
-                    return;
-                }
-            }
-            svbVar.c1(2, true);
-        }
-    }
-
-    @Override
-    public final void i(int i, int i2) {
-        svb svbVar = this.b;
-        if (!svbVar.G1) {
-            return;
-        }
-        svbVar.z0.getBackground();
-        float f = 1.0f;
-        if (svbVar.D0 != null) {
-            f = (svbVar.z0.getScaleX() - 1.0f) / (svbVar.A1 - 1.0f);
-        }
-        svbVar.z0.setTranslationX(i * f);
-        svbVar.z0.setTranslationY(i2 * f);
-    }
-
-    @Override
-    public final void r(hd hdVar, int i) {
-        boolean z;
+    public final void run() {
+        int i;
         byte b = this.a;
-        svb svbVar = this.b;
+        float f = 0.0f;
+        uvb uvbVar = this.b;
         switch (b) {
-            case 3:
-                svbVar.u0.getActionBarMenuOnItemClick().b(4);
-                return;
-            case 4:
-                svbVar.O0(false);
-                return;
-            case 5:
-                atb atbVar = svbVar.w;
-                if (atbVar.j == 4294967296L) {
-                    atbVar.j = 0L;
-                    atbVar.k = 0L;
-                    atbVar.l = 0L;
-                    atbVar.m = 0L;
-                    svbVar.q1(false);
-                    ctb.r1(false, false);
-                }
-                svbVar.x = true;
-                ctb.t1(true);
-                svbVar.c1(2, false);
-                return;
-            case 6:
-                atb atbVar2 = svbVar.w;
-                if (ctb.a1() && ctb.I.j0.d != 0) {
-                    xsb xsbVar = atbVar2.y;
-                    atbVar2.j = xsbVar.d;
-                    atbVar2.k = xsbVar.e;
-                    atbVar2.l = xsbVar.f;
-                    atbVar2.m = xsbVar.g;
-                    atbVar2.n = xsbVar.h;
-                    String str = xsbVar.c;
-                    atbVar2.o = str;
-                    float f = xsbVar.k;
-                    atbVar2.p = f;
-                    svbVar.n1 = f;
-                    if (str != null && !"c".equals(str)) {
-                        int size = svbVar.W0.size();
-                        int i2 = 0;
-                        while (true) {
-                            if (i2 < size) {
-                                TLRPC.TL_wallPaper tL_wallPaper = (TLRPC.TL_wallPaper) svbVar.W0.get(i2);
-                                if (tL_wallPaper.pattern && atbVar2.o.equals(tL_wallPaper.slug)) {
-                                    svbVar.Y0 = tL_wallPaper;
-                                } else {
-                                    i2++;
-                                }
+            case 0:
+                uvbVar.b0 = false;
+                int i2 = uvbVar.Y;
+                int i3 = uvbVar.Z;
+                ctb ctbVar = uvbVar.w;
+                int i4 = uvbVar.n;
+                if (i4 == 1) {
+                    if (i3 == 0) {
+                        ctbVar.c = i2;
+                        etb.r1(false, false);
+                    } else if (i3 == 1) {
+                        ctbVar.d = i2;
+                        etb.r1(true, true);
+                        uvbVar.w0.l1();
+                        uvbVar.X.setHasChanges(uvbVar.V0(uvbVar.n));
+                        uvbVar.r1(true);
+                    }
+                } else if (i4 == 2) {
+                    if (i3 == 0) {
+                        ctbVar.j = i2;
+                    } else if (i3 == 1) {
+                        int C0 = etb.C0(etb.Fe);
+                        if (i2 == 0 && C0 != 0) {
+                            ctbVar.k = 4294967296L;
+                        } else {
+                            ctbVar.k = i2;
+                        }
+                    } else if (i3 == 2) {
+                        int C02 = etb.C0(etb.Ge);
+                        if (i2 == 0 && C02 != 0) {
+                            ctbVar.l = 4294967296L;
+                        } else {
+                            ctbVar.l = i2;
+                        }
+                    } else if (i3 == 3) {
+                        int C03 = etb.C0(etb.He);
+                        if (i2 == 0 && C03 != 0) {
+                            ctbVar.m = 4294967296L;
+                        } else {
+                            ctbVar.m = i2;
+                        }
+                    }
+                    etb.r1(true, false);
+                    uvbVar.X.setHasChanges(uvbVar.V0(uvbVar.n));
+                    uvbVar.r1(true);
+                } else if (i4 == 3) {
+                    if (i3 == 0) {
+                        ctbVar.e = i2;
+                    } else if (i3 == 1) {
+                        ctbVar.f = i2;
+                    } else if (i3 == 2) {
+                        int i5 = ctbVar.g;
+                        ctbVar.g = i2;
+                        if (i5 != 0) {
+                            if (i2 == 0) {
+                                uvbVar.x0.s(0);
                             }
+                        } else if (i2 != 0) {
+                            uvbVar.x0.i(0);
+                            uvbVar.j1();
                         }
                     } else {
-                        svbVar.Y0 = null;
+                        ctbVar.h = i2;
                     }
-                    svbVar.x = true;
-                    v0d v0dVar = svbVar.L0[1];
-                    if (svbVar.Y0 != null) {
-                        z = true;
+                    int i6 = uvbVar.Z;
+                    if (i6 >= 0) {
+                        uvbVar.M0[1].b(i6, i2);
+                    }
+                    etb.r1(true, true);
+                    uvbVar.w0.l1();
+                    uvbVar.X.setHasChanges(uvbVar.V0(uvbVar.n));
+                    uvbVar.r1(true);
+                }
+                int size = uvbVar.k0.size();
+                for (int i7 = 0; i7 < size; i7++) {
+                    eub eubVar = (eub) uvbVar.k0.get(i7);
+                    eubVar.e(uvbVar.getThemedColor(eubVar.e), false, false);
+                }
+                uvbVar.p0.l1();
+                uvbVar.w0.l1();
+                m81 m81Var = uvbVar.c0;
+                if (m81Var != null) {
+                    m81Var.invalidate();
+                }
+                uvbVar.Z = -1;
+                return;
+            case 1:
+                uvbVar.presentFragment(w6b.e0(uvbVar.getMessagesController().M0(Long.valueOf(-uvbVar.L1)), true));
+                return;
+            case 2:
+                uvbVar.r1.K(false);
+                boolean b2 = uvbVar.a.b();
+                t69 t69Var = uvbVar.P1;
+                if (b2) {
+                    i = t69Var.e[0];
+                } else {
+                    i = 0;
+                }
+                t69Var.K(i);
+                t69 t69Var2 = uvbVar.P1;
+                if (t69Var2 != null) {
+                    t69Var2.start();
+                }
+                uvbVar.g1(false);
+                uvbVar.X0();
+                uvbVar.n1();
+                if (uvbVar.k0 != null) {
+                    for (int i8 = 0; i8 < uvbVar.k0.size(); i8++) {
+                        ((eub) uvbVar.k0.get(i8)).e(uvbVar.getThemedColor(((eub) uvbVar.k0.get(i8)).e), false, false);
+                    }
+                }
+                if (uvbVar.O1) {
+                    mvb mvbVar = uvbVar.r1;
+                    if (mvbVar != null && mvbVar.b()) {
+                        uvbVar.T1.setVisibility(0);
+                        uvbVar.T1.a(uvbVar.p1);
                     } else {
-                        z = false;
+                        uvbVar.T1.a(0.0f);
                     }
-                    v0dVar.a(z, true);
-                    svbVar.q1(false);
-                    ctb.r1(false, false);
-                }
-                Drawable background = svbVar.z0.getBackground();
-                if (background instanceof tk7) {
-                    tk7 tk7Var = (tk7) background;
-                    tk7Var.r(100, null);
-                    boolean o = ctb.I.o();
-                    float f2 = svbVar.n1;
-                    if (o) {
-                        if (f2 < 0.0f) {
-                            svbVar.z0.getImageReceiver().W(tk7Var.k);
-                        }
-                        nz0 nz0Var = svbVar.V0;
-                        if (nz0Var != null) {
-                            nz0Var.setTwoSided(true);
-                        }
-                    } else if (f2 < 0.0f) {
-                        svbVar.n1 = -f2;
+                    ValueAnimator valueAnimator = uvbVar.R1;
+                    if (valueAnimator != null) {
+                        valueAnimator.removeAllListeners();
+                        uvbVar.R1.cancel();
                     }
+                    float f2 = uvbVar.q1;
+                    if (uvbVar.r1.b()) {
+                        f = 1.0f;
+                    }
+                    ValueAnimator ofFloat = ValueAnimator.ofFloat(f2, f);
+                    uvbVar.R1 = ofFloat;
+                    ofFloat.addUpdateListener(new nia(uvbVar, (byte) 26));
+                    uvbVar.R1.addListener(new zub(uvbVar, (byte) 5));
+                    uvbVar.R1.setDuration(250L);
+                    uvbVar.R1.setInterpolator(q53.f);
+                    uvbVar.R1.start();
+                    return;
                 }
-                nz0 nz0Var2 = svbVar.V0;
-                if (nz0Var2 != null) {
-                    nz0Var2.setProgress(svbVar.n1);
-                }
-                ctb.t1(true);
-                svbVar.c1(2, false);
                 return;
             default:
-                atb atbVar3 = svbVar.w;
-                if (atbVar3.j == 4294967296L) {
-                    atbVar3.j = 0L;
-                    atbVar3.k = 0L;
-                    atbVar3.l = 0L;
-                    atbVar3.m = 0L;
-                    svbVar.q1(false);
-                    ctb.r1(false, false);
+                if (uvbVar.getParentActivity() != null && uvbVar.getParentActivity() != null) {
+                    boolean z = wja.a;
+                    SharedPreferences.Editor edit = fg7.e1().edit();
+                    int i9 = wja.R + 1;
+                    wja.R = i9;
+                    edit.putInt("dayNightWallpaperSwitchHint", i9);
+                    edit.apply();
+                    lj5 lj5Var = new lj5(7, null, uvbVar.getParentActivity(), true);
+                    lj5Var.setAlpha(0.0f);
+                    lj5Var.setVisibility(4);
+                    lj5Var.setShowingDuration(4000L);
+                    uvbVar.m0.addView(lj5Var, vxe.d(-2, -2.0f, 51, 4.0f, 0.0f, 4.0f, 0.0f));
+                    if (uvbVar.r1.b()) {
+                        lj5Var.setText(ue6.M0(2131746597, null));
+                    } else {
+                        lj5Var.setText(ue6.M0(2131746596, null));
+                    }
+                    lj5Var.b();
+                    lj5Var.c(uvbVar.Q1);
+                    lj5Var.setExtraTranslationY(-gl.M(14.0f));
+                    return;
                 }
-                svbVar.x = true;
-                ctb.t1(true);
-                svbVar.c1(2, false);
                 return;
         }
-    }
-
-    @Override
-    public final void L(ImageReceiver imageReceiver) {
-    }
-
-    @Override
-    public final void B0(int i, Drawable drawable) {
-    }
-
-    @Override
-    public final void H(View view, float f, float f2) {
     }
 }

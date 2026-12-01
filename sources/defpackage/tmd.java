@@ -1,23 +1,18 @@
 package defpackage;
 
-import android.content.pm.PackageInfo;
-import java.io.DataOutputStream;
-import java.io.File;
-import java.io.FileOutputStream;
-import java.io.IOException;
-public abstract class tmd {
-    public static final jpf a = new jpf((byte) 23);
-
-    public static void a(PackageInfo packageInfo, File file) {
-        try {
-            DataOutputStream dataOutputStream = new DataOutputStream(new FileOutputStream(new File(file, "profileinstaller_profileWrittenFor_lastUpdateTime.dat")));
-            dataOutputStream.writeLong(packageInfo.lastUpdateTime);
-            dataOutputStream.close();
-        } catch (IOException unused) {
+import j$.util.Objects;
+public final class tmd implements wr2, hpf {
+    public static final CharSequence a(Object obj) {
+        Objects.requireNonNull(obj);
+        if (obj instanceof CharSequence) {
+            return (CharSequence) obj;
         }
+        return obj.toString();
     }
 
-    public static void b(android.content.Context r18, java.util.concurrent.Executor r19, defpackage.ez8 r20, boolean r21) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.tmd.b(android.content.Context, java.util.concurrent.Executor, ez8, boolean):void");
+    @Override
+    public final Object X(dn2 dn2Var) {
+        rj2 rj2Var = (rj2) dn2Var.a(rj2.class);
+        return new tk2((byte) 0);
     }
 }

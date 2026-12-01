@@ -1,14 +1,33 @@
 package defpackage;
-public abstract class kod {
-    public static final ha4 a;
-    public static final ha4 b;
-    public static final ha4[] c;
+public final class kod extends cod {
+    public final r29 a;
 
-    static {
-        ha4 ha4Var = new ha4("CLIENT_TELEMETRY", 1L);
-        a = ha4Var;
-        ha4 ha4Var2 = new ha4("CLIENT_NOTIFICATION_TELEMETRY", 1L);
-        b = ha4Var2;
-        c = new ha4[]{ha4Var, ha4Var2};
+    public kod(r29 r29Var) {
+        this.a = r29Var;
+    }
+
+    @Override
+    public final Object a() {
+        return this.a;
+    }
+
+    @Override
+    public final boolean b() {
+        return true;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj instanceof kod) {
+            return this.a.equals(((kod) obj).a);
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return this.a.hashCode() + 1502476572;
+    }
+
+    public final String toString() {
+        return rw6.o("Optional.of(", this.a.toString(), ")");
     }
 }

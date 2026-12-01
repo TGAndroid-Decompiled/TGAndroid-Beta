@@ -1,38 +1,44 @@
 package defpackage;
-
-import android.app.Activity;
-import org.telegram.ui.ProfileActivity;
 public final class nq7 implements Runnable {
     public final byte a;
-    public final pq7 b;
-    public final long c;
+    public final qq7 b;
+    public final gz9 c;
+    public final String d;
 
-    public nq7(pq7 pq7Var, long j, byte b) {
+    public nq7(qq7 qq7Var, gz9 gz9Var, String str, byte b) {
         this.a = b;
-        this.b = pq7Var;
-        this.c = j;
+        this.b = qq7Var;
+        this.c = gz9Var;
+        this.d = str;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        long j = this.c;
-        pq7 pq7Var = this.b;
+        String str = this.d;
+        gz9 gz9Var = this.c;
+        qq7 qq7Var = this.b;
         switch (b) {
             case 0:
-                pq7Var.a.presentFragment(ov1.fa(j));
+                gz9Var.dismiss();
+                gl.g(str);
+                p31.b0(qq7Var.a).i(ue6.M0(2131742842, null)).j();
                 return;
             case 1:
-                pq7Var.a.presentFragment(ProfileActivity.P2(j));
+                qq7Var.getClass();
+                gz9Var.dismiss();
+                gl.g("@".concat(str));
+                p31.b0(qq7Var.a).i(ue6.M0(2131743310, null)).j();
+                return;
+            case 2:
+                gz9Var.dismiss();
+                gl.g(str);
+                p31.b0(qq7Var.a).i(ue6.M0(2131752526, null)).j();
                 return;
             default:
-                gq7 gq7Var = pq7Var.a;
-                Activity parentActivity = gq7Var.getParentActivity();
-                int i = ctb.wj;
-                ysb ysbVar = pq7Var.b;
-                h31 v = p31.v(parentActivity, gq7Var, null, 1, this.c, 1, ctb.v0(i, ysbVar), ctb.v0(ctb.yj, ysbVar), 5000, true, null);
-                v.k = true;
-                v.k(true);
+                gz9Var.dismiss();
+                gl.g(str);
+                p31.b0(qq7Var.a).i(ue6.M0(2131746052, null)).j();
                 return;
         }
     }

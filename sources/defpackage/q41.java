@@ -2,17 +2,17 @@ package defpackage;
 
 import android.content.Context;
 import android.text.Editable;
-public final class q41 extends iv3 {
+public final class q41 extends hv3 {
     public final byte F;
     public final s41 G;
 
-    public q41(s41 s41Var, Context context, String str, int i, ysb ysbVar, byte b) {
-        super(context, str, false, false, i, ysbVar);
+    public q41(s41 s41Var, Context context, String str, int i, atb atbVar, byte b) {
+        super(context, str, false, false, i, atbVar);
         this.F = b;
         switch (b) {
             case 1:
                 this.G = s41Var;
-                super(context, str, true, false, i, ysbVar);
+                super(context, str, true, false, i, atbVar);
                 return;
             default:
                 this.G = s41Var;
@@ -49,11 +49,11 @@ public final class q41 extends iv3 {
         switch (b) {
             case 0:
                 s41Var.n.c(s41Var.s.getText().toString(), s41Var.w.getText().toString());
-                s41Var.f0(true);
+                s41Var.g0(true);
                 return;
             default:
                 s41Var.n.c(s41Var.s.getText().toString(), s41Var.w.getText().toString());
-                s41Var.f0(true);
+                s41Var.g0(true);
                 return;
         }
     }

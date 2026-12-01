@@ -12,7 +12,7 @@ public final class m1 extends TextView {
         if (this.a) {
             RectF rectF = gl.P;
             rectF.set(0.0f, 0.0f, getWidth(), getHeight());
-            canvas.drawRoundRect(rectF, gl.M(4.0f), gl.M(4.0f), ctb.U1);
+            canvas.drawRoundRect(rectF, gl.M(4.0f), gl.M(4.0f), etb.U1);
         }
         super.onDraw(canvas);
     }

@@ -1,54 +1,54 @@
 package defpackage;
 
 import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-public final class z3c extends b86 {
-    public boolean I;
-    public final w4c J;
+import android.widget.TextView;
+import org.telegram.tgnet.TLRPC;
+public final class z3c implements c02, rf7, vv7, lb9 {
+    public final y4c a;
 
-    public z3c(w4c w4cVar) {
-        this.J = w4cVar;
+    public z3c(y4c y4cVar) {
+        this.a = y4cVar;
     }
 
     @Override
-    public final void a0(qi2 qi2Var, vc9 vc9Var) {
-        boolean z = r11.a;
-        try {
-            super.a0(qi2Var, vc9Var);
-        } catch (IndexOutOfBoundsException e) {
-            ae4.g(e, true);
-            gl.d3(new ixb(this, (byte) 3));
+    public final boolean b(TLRPC.TL_error tL_error) {
+        return this.a.K0(tL_error);
+    }
+
+    @Override
+    public final void e(boolean z, boolean z2) {
+        y4c y4cVar = this.a;
+        y4cVar.V0.j(y4cVar.S0.b(), z, z2);
+    }
+
+    @Override
+    public final boolean mo23h(float f, float f2, int i, View view) {
+        return this.a.J0(view, f);
+    }
+
+    @Override
+    public final f8d q0(View view, f8d f8dVar) {
+        int i = f8dVar.a.f(519).d;
+        y4c y4cVar = this.a;
+        y4cVar.h1 = i;
+        u4c u4cVar = y4cVar.s0;
+        if (u4cVar != null) {
+            u4cVar.setPadding(0, 0, 0, i);
         }
-    }
-
-    @Override
-    public final void a1(View view, View view2, int i, int i2) {
-        this.I = true;
-        super.a1(view, view2, i, i2);
-        this.I = false;
-    }
-
-    @Override
-    public final void g1(int i, int i2) {
-        if (this.I) {
-            i2 -= this.J.O.getPaddingTop();
+        b3c b3cVar = y4cVar.n;
+        if (b3cVar != null) {
+            ((TextView) b3cVar.d).setTranslationY((-y4cVar.h1) - y4cVar.g1);
         }
-        super.g1(i, i2);
+        y4cVar.h.setTranslationY(((-y4cVar.Y0) - y4cVar.h1) - y4cVar.g1);
+        y4cVar.C0();
+        return f8d.b;
     }
 
     @Override
-    public final int n0(int r17, defpackage.qi2 r18, defpackage.vc9 r19) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.z3c.n0(int, qi2, vc9):int");
+    public final void g() {
     }
 
     @Override
-    public final void u0(RecyclerView recyclerView, vc9 vc9Var, int i) {
-        if (this.J.y > 0 && i == 1) {
-            super.u0(recyclerView, vc9Var, i);
-            return;
-        }
-        d86 d86Var = new d86(recyclerView.getContext(), 0);
-        d86Var.a = i;
-        v0(d86Var);
+    public final void l(float f) {
     }
 }

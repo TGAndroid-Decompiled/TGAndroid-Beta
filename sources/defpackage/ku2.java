@@ -45,13 +45,13 @@ import org.telegram.ui.Dictation.DictationAsr;
 import org.telegram.ui.Dictation.DictationLid;
 import org.telegram.ui.NotificationsCustomSettingsActivity;
 import org.telegram.ui.ProfileActivity;
-public final class ku2 implements qhc, yv3, xe3, wr2, Continuation, ib9, OnSuccessListener, k8, xra, fb6, ru2, pe3, wl4, jb9, ed, rf7, un8, wo3, uv7, pua {
+public final class ku2 implements thc, xv3, xe3, wr2, Continuation, jb9, OnSuccessListener, k8, yra, fb6, ru2, pe3, vl4, kb9, ed, rf7, vn8, vo3, vv7, qua {
     public final byte a;
     public final Object b;
 
-    public ku2(tj tjVar, pd6 pd6Var, nw6 nw6Var, IOException iOException, boolean z) {
+    public ku2(tj tjVar, od6 od6Var, mw6 mw6Var, IOException iOException, boolean z) {
         this.a = (byte) 18;
-        this.b = nw6Var;
+        this.b = mw6Var;
     }
 
     @Override
@@ -64,7 +64,7 @@ public final class ku2 implements qhc, yv3, xe3, wr2, Continuation, ib9, OnSucce
         String str;
         String str2;
         String str3;
-        v07 v07Var;
+        u07 u07Var;
         String str4;
         int i;
         int i2;
@@ -78,24 +78,24 @@ public final class ku2 implements qhc, yv3, xe3, wr2, Continuation, ib9, OnSucce
         byte b;
         Task onSuccessTask;
         NetworkInfo activeNetworkInfo;
-        ega b2;
+        fga b2;
         String replaceAll;
         CrashlyticsRegistrar crashlyticsRegistrar = (CrashlyticsRegistrar) this.b;
         int i5 = CrashlyticsRegistrar.d;
         long currentTimeMillis = System.currentTimeMillis();
         ik4 ik4Var = (ik4) dn2Var.a(ik4.class);
         rk4 rk4Var = (rk4) dn2Var.a(rk4.class);
-        hy7 k = dn2Var.k(d03.class);
-        hy7 k2 = dn2Var.k(qj.class);
-        hy7 k3 = dn2Var.k(dl4.class);
+        iy7 k = dn2Var.k(d03.class);
+        iy7 k2 = dn2Var.k(qj.class);
+        iy7 k3 = dn2Var.k(dl4.class);
         ExecutorService executorService = (ExecutorService) dn2Var.f(crashlyticsRegistrar.c);
         ik4Var.a();
         Context context = ik4Var.a;
         String packageName = context.getPackageName();
         Log.i("FirebaseCrashlytics", "Initializing Firebase Crashlytics 20.1.1 for " + packageName, null);
-        v07 v07Var2 = new v07((ExecutorService) dn2Var.f(crashlyticsRegistrar.a), (ExecutorService) dn2Var.f(crashlyticsRegistrar.b));
+        u07 u07Var2 = new u07((ExecutorService) dn2Var.f(crashlyticsRegistrar.a), (ExecutorService) dn2Var.f(crashlyticsRegistrar.b));
         ?? obj = new Object();
-        String str7 = ((n90) ft8.a.b(context)).a;
+        String str7 = ((n90) gt8.a.b(context)).a;
         obj.a = str7;
         File filesDir = context.getFilesDir();
         obj.b = filesDir;
@@ -115,39 +115,39 @@ public final class ku2 implements qhc, yv3, xe3, wr2, Continuation, ib9, OnSucce
             str2 = sb.toString();
         }
         File file = new File(filesDir, str2);
-        ef4.c(file);
+        df4.c(file);
         obj.c = file;
         File file2 = new File(file, "open-sessions");
-        ef4.c(file2);
+        df4.c(file2);
         obj.d = file2;
         File file3 = new File(file, "reports");
-        ef4.c(file3);
+        df4.c(file3);
         obj.e = file3;
         File file4 = new File(file, "priority-reports");
-        ef4.c(file4);
+        df4.c(file4);
         obj.f = file4;
         File file5 = new File(file, "native-reports");
-        ef4.c(file5);
+        df4.c(file5);
         obj.h = file5;
         v73 v73Var = new v73(ik4Var);
-        zo5 zo5Var = new zo5(context, packageName, rk4Var, v73Var);
+        yo5 yo5Var = new yo5(context, packageName, rk4Var, v73Var);
         d03 d03Var = new d03(k);
         sj sjVar = new sj(k2);
         xz2 xz2Var = new xz2(v73Var, obj);
         ml4 ml4Var = ml4.a;
-        ffa ffaVar = ffa.a;
+        gfa gfaVar = gfa.a;
         ml4 ml4Var2 = ml4.a;
-        kl4 a = ml4.a(ffaVar);
+        kl4 a = ml4.a(gfaVar);
         if (a.b != null) {
-            Log.d("FirebaseSessions", "Subscriber " + ffaVar + " already registered.");
+            Log.d("FirebaseSessions", "Subscriber " + gfaVar + " already registered.");
         } else {
             a.b = xz2Var;
-            Log.d("FirebaseSessions", "Subscriber " + ffaVar + " registered.");
+            Log.d("FirebaseSessions", "Subscriber " + gfaVar + " registered.");
             a.a.countDown();
         }
         String str8 = str;
-        nd1 nd1Var = new nd1(ik4Var, zo5Var, d03Var, v73Var, new rj(sjVar), new rj(sjVar), obj, xz2Var, new wm8(k3, (byte) 7), v07Var2);
-        v07 v07Var3 = (v07) nd1Var.n;
+        nd1 nd1Var = new nd1(ik4Var, yo5Var, d03Var, v73Var, new rj(sjVar), new rj(sjVar), obj, xz2Var, new xm8(k3, (byte) 7), u07Var2);
+        u07 u07Var3 = (u07) nd1Var.n;
         ik4Var.a();
         String str9 = ik4Var.c.b;
         int e = lo2.e(context, "com.google.firebase.crashlytics.mapping_file_id", "string");
@@ -176,12 +176,12 @@ public final class ku2 implements qhc, yv3, xe3, wr2, Continuation, ib9, OnSucce
                     arrayList.add(new p11(stringArray[i7], stringArray2[i7], stringArray3[i7]));
                     i6 = i7 + 1;
                     str9 = str9;
-                    v07Var3 = v07Var3;
+                    u07Var3 = u07Var3;
                 }
-                v07Var = v07Var3;
+                u07Var = u07Var3;
                 str4 = str9;
             } else {
-                v07Var = v07Var3;
+                u07Var = u07Var3;
                 str4 = str9;
                 String format = String.format("Lengths did not match: %d %d %d", Integer.valueOf(stringArray.length), Integer.valueOf(stringArray2.length), Integer.valueOf(stringArray3.length));
                 if (Log.isLoggable(str8, 3)) {
@@ -191,7 +191,7 @@ public final class ku2 implements qhc, yv3, xe3, wr2, Continuation, ib9, OnSucce
             i3 = 3;
             th = null;
         } else {
-            v07Var = v07Var3;
+            u07Var = u07Var3;
             str4 = str9;
             i = 0;
             i2 = 1;
@@ -216,7 +216,7 @@ public final class ku2 implements qhc, yv3, xe3, wr2, Continuation, ib9, OnSucce
             String str11 = p11Var.b;
             String str12 = p11Var.c;
             int i10 = size;
-            StringBuilder m = nsb.m("Build id for ", str10, " on ", str11, ": ");
+            StringBuilder m = psb.m("Build id for ", str10, " on ", str11, ": ");
             m.append(str12);
             String sb2 = m.toString();
             if (Log.isLoggable(str8, 3)) {
@@ -226,23 +226,23 @@ public final class ku2 implements qhc, yv3, xe3, wr2, Continuation, ib9, OnSucce
         }
         String str13 = str4;
         try {
-            cr a2 = cr.a(context, zo5Var, str13, str3, arrayList, new ni2(context));
+            cr a2 = cr.a(context, yo5Var, str13, str3, arrayList, new ni2(context));
             String str14 = "Installer package name is: " + a2.d;
             if (Log.isLoggable(str8, 2)) {
                 Log.v(str8, str14, null);
             }
-            lof lofVar = new lof((byte) 20);
+            mof mofVar = new mof((byte) 20);
             String str15 = a2.f;
             String str16 = a2.g;
-            String d = zo5Var.d();
-            q9f q9fVar = new q9f((byte) 27);
-            ic9 ic9Var = new ic9(q9fVar, (byte) 10);
-            yl6 yl6Var = new yl6((ef4) obj);
+            String d = yo5Var.d();
+            r9f r9fVar = new r9f((byte) 27);
+            jc9 jc9Var = new jc9(r9fVar, (byte) 10);
+            xl6 xl6Var = new xl6((df4) obj);
             Locale locale = Locale.US;
-            yd3 yd3Var = new yd3(sw6.o("https://firebase-settings.crashlytics.com/spi/v2/platforms/android/gmp/", str13, "/settings"), lofVar);
+            yd3 yd3Var = new yd3(rw6.o("https://firebase-settings.crashlytics.com/spi/v2/platforms/android/gmp/", str13, "/settings"), mofVar);
             String str17 = Build.MANUFACTURER;
-            String str18 = zo5.h;
-            String q = of4.q(str17.replaceAll(str18, ""), "/", Build.MODEL.replaceAll(str18, ""));
+            String str18 = yo5.h;
+            String q = nf4.q(str17.replaceAll(str18, ""), "/", Build.MODEL.replaceAll(str18, ""));
             String replaceAll2 = Build.VERSION.INCREMENTAL.replaceAll(str18, "");
             String replaceAll3 = Build.VERSION.RELEASE.replaceAll(str18, "");
             int e5 = lo2.e(context, "com.google.firebase.crashlytics.mapping_file_id", "string");
@@ -287,16 +287,16 @@ public final class ku2 implements qhc, yv3, xe3, wr2, Continuation, ib9, OnSucce
             } else {
                 i4 = i2;
             }
-            uc1 uc1Var = new uc1(context, new yga(str13, q, replaceAll2, replaceAll3, zo5Var, str6, str16, str15, et2.h(i4)), q9fVar, ic9Var, yl6Var, yd3Var, v73Var);
+            uc1 uc1Var = new uc1(context, new zga(str13, q, replaceAll2, replaceAll3, yo5Var, str6, str16, str15, et2.h(i4)), r9fVar, jc9Var, xl6Var, yd3Var, v73Var);
             AtomicReference atomicReference = (AtomicReference) uc1Var.h;
             AtomicReference atomicReference2 = (AtomicReference) uc1Var.g;
-            if (((Context) uc1Var.b).getSharedPreferences("com.google.firebase.crashlytics", 0).getString("existing_instance_identifier", "").equals(((yga) uc1Var.c).f) && (b2 = uc1Var.b(i2)) != null) {
+            if (((Context) uc1Var.b).getSharedPreferences("com.google.firebase.crashlytics", 0).getString("existing_instance_identifier", "").equals(((zga) uc1Var.c).f) && (b2 = uc1Var.b(i2)) != null) {
                 atomicReference2.set(b2);
                 ((TaskCompletionSource) atomicReference.get()).trySetResult(b2);
                 onSuccessTask = Tasks.forResult(null);
                 b = 0;
             } else {
-                ega b3 = uc1Var.b(3);
+                fga b3 = uc1Var.b(3);
                 if (b3 != null) {
                     atomicReference2.set(b3);
                     ((TaskCompletionSource) atomicReference.get()).trySetResult(b3);
@@ -307,10 +307,10 @@ public final class ku2 implements qhc, yv3, xe3, wr2, Continuation, ib9, OnSucce
                     task = v73Var2.d.getTask();
                 }
                 b = 0;
-                onSuccessTask = vu5.c(task2, task).onSuccessTask((l13) v07Var2.b, new ap4(uc1Var, v07Var2, false, (byte) 27));
+                onSuccessTask = uu5.c(task2, task).onSuccessTask((l13) u07Var2.b, new zo4(uc1Var, u07Var2, false, (byte) 27));
             }
             onSuccessTask.addOnFailureListener(executorService, new kk4(b));
-            ef4 ef4Var = (ef4) nd1Var.h;
+            df4 df4Var = (df4) nd1Var.h;
             Context context2 = (Context) nd1Var.a;
             boolean c = lo2.c(context2, "com.google.firebase.crashlytics.RequireBuildId", lo2.c(context2, "com.crashlytics.RequireBuildId", true));
             String str20 = a2.b;
@@ -338,29 +338,29 @@ public final class ku2 implements qhc, yv3, xe3, wr2, Continuation, ib9, OnSucce
                 Log.e(str8, ".     |  |");
                 Log.e(str8, ".     |  |");
                 Log.e(str8, ".");
-                qmb.g("The Crashlytics build ID is missing. This occurs when the Crashlytics Gradle plugin is missing from your app's build configuration. Please review the Firebase Crashlytics onboarding instructions at https://firebase.google.com/docs/crashlytics/get-started?platform=android#add-plugin");
+                rmb.g("The Crashlytics build ID is missing. This occurs when the Crashlytics Gradle plugin is missing from your app's build configuration. Please review the Firebase Crashlytics onboarding instructions at https://firebase.google.com/docs/crashlytics/get-started?platform=android#add-plugin");
                 return null;
             }
             String str21 = new d61().a;
             try {
-                nd1Var.e = new u07("crash_marker", ef4Var, false, (byte) 17);
-                nd1Var.d = new u07("initialization_marker", ef4Var, false, (byte) 17);
-                v07 v07Var4 = v07Var;
-                as2 as2Var = new as2(str21, ef4Var, v07Var4);
-                ni2 ni2Var = new ni2(ef4Var);
-                jl4 jl4Var = new jl4(new kva[]{new lof((byte) 24)});
-                ((hy7) ((wm8) nd1Var.m).b).a(new ze8((byte) 17));
-                nd1Var.f = new b03((Context) nd1Var.a, (zo5) nd1Var.g, (v73) nd1Var.b, (ef4) nd1Var.h, (u07) nd1Var.e, a2, as2Var, ni2Var, cfa.d((Context) nd1Var.a, (zo5) nd1Var.g, (ef4) nd1Var.h, a2, ni2Var, as2Var, jl4Var, uc1Var, (jl4) nd1Var.c, (xz2) nd1Var.k, (v07) nd1Var.n), (d03) nd1Var.l, (rj) nd1Var.j, (xz2) nd1Var.k, (v07) nd1Var.n);
-                u07 u07Var = (u07) nd1Var.d;
-                boolean exists = new File((File) ((ef4) u07Var.c).c, (String) u07Var.b).exists();
+                nd1Var.e = new t07("crash_marker", df4Var, false, (byte) 17);
+                nd1Var.d = new t07("initialization_marker", df4Var, false, (byte) 17);
+                u07 u07Var4 = u07Var;
+                as2 as2Var = new as2(str21, df4Var, u07Var4);
+                ni2 ni2Var = new ni2(df4Var);
+                jl4 jl4Var = new jl4(new lva[]{new mof((byte) 24)});
+                ((iy7) ((xm8) nd1Var.m).b).a(new af8((byte) 17));
+                nd1Var.f = new b03((Context) nd1Var.a, (yo5) nd1Var.g, (v73) nd1Var.b, (df4) nd1Var.h, (t07) nd1Var.e, a2, as2Var, ni2Var, dfa.d((Context) nd1Var.a, (yo5) nd1Var.g, (df4) nd1Var.h, a2, ni2Var, as2Var, jl4Var, uc1Var, (jl4) nd1Var.c, (xz2) nd1Var.k, (u07) nd1Var.n), (d03) nd1Var.l, (rj) nd1Var.j, (xz2) nd1Var.k, (u07) nd1Var.n);
+                t07 t07Var = (t07) nd1Var.d;
+                boolean exists = new File((File) ((df4) t07Var.c).c, (String) t07Var.b).exists();
                 try {
-                    Boolean.TRUE.equals((Boolean) ((l13) v07Var4.b).a.submit(new lk(nd1Var, (byte) 1)).get(3L, TimeUnit.SECONDS));
+                    Boolean.TRUE.equals((Boolean) ((l13) u07Var4.b).a.submit(new lk(nd1Var, (byte) 1)).get(3L, TimeUnit.SECONDS));
                 } catch (Exception unused) {
                 }
                 b03 b03Var = (b03) nd1Var.f;
                 Thread.UncaughtExceptionHandler defaultUncaughtExceptionHandler = Thread.getDefaultUncaughtExceptionHandler();
                 ((l13) b03Var.e.b).a(new fw2(b03Var, str21, (byte) 4));
-                k13 k13Var = new k13(new yl6(b03Var, (byte) 21), uc1Var, defaultUncaughtExceptionHandler, b03Var.j);
+                k13 k13Var = new k13(new xl6(b03Var, (byte) 21), uc1Var, defaultUncaughtExceptionHandler, b03Var.j);
                 b03Var.n = k13Var;
                 Thread.setDefaultUncaughtExceptionHandler(k13Var);
                 if (Build.VERSION.SDK_INT >= 37) {
@@ -375,7 +375,7 @@ public final class ku2 implements qhc, yv3, xe3, wr2, Continuation, ib9, OnSucce
                     if (Log.isLoggable(str8, 3)) {
                         Log.d(str8, "Successfully configured exception handler.", null);
                     }
-                    ((l13) v07Var4.b).a(new c03(nd1Var, uc1Var, (byte) 0));
+                    ((l13) u07Var4.b).a(new c03(nd1Var, uc1Var, (byte) 0));
                 }
             } catch (Exception e6) {
                 Log.e(str8, "Crashlytics was not started due to an exception during initialization", e6);
@@ -388,7 +388,7 @@ public final class ku2 implements qhc, yv3, xe3, wr2, Continuation, ib9, OnSucce
         }
         long currentTimeMillis2 = System.currentTimeMillis() - currentTimeMillis;
         if (currentTimeMillis2 > 16) {
-            String n = yo8.n(currentTimeMillis2, "Initializing Crashlytics blocked main for ", " ms");
+            String n = zo8.n(currentTimeMillis2, "Initializing Crashlytics blocked main for ", " ms");
             if (Log.isLoggable(str8, 3)) {
                 Log.d(str8, n, null);
             }
@@ -416,7 +416,7 @@ public final class ku2 implements qhc, yv3, xe3, wr2, Continuation, ib9, OnSucce
 
     @Override
     public final void accept(Object obj) {
-        ((us3) obj).a((tk2) this.b);
+        ((ts3) obj).a((tk2) this.b);
     }
 
     @Override
@@ -439,7 +439,7 @@ public final class ku2 implements qhc, yv3, xe3, wr2, Continuation, ib9, OnSucce
         boolean z6;
         boolean z7;
         boolean z8;
-        ix5 ix5Var;
+        hx5 hx5Var;
         boolean z9;
         byte b;
         Drawable drawable;
@@ -447,49 +447,49 @@ public final class ku2 implements qhc, yv3, xe3, wr2, Continuation, ib9, OnSucce
         if (nj3Var.O == 0.0f && nj3Var.o0 == 0.0f) {
             final long j = ((th3) view).F;
             yk3 yk3Var = nj3Var.P0;
-            ov6.d0(yk3.i2(yk3Var)).P0(true);
-            ix5 K = ix5.K(yk3Var, view);
+            nv6.d0(yk3.j2(yk3Var)).P0(true);
+            hx5 K = hx5.K(yk3Var, view);
             K.E.set(0, gl.M(8.0f), 0, 0);
-            K.Z(ctb.c0(gl.M(12.0f), gl.M(12.0f), yk3Var.getThemedColor(ctb.d6)));
+            K.Z(etb.c0(gl.M(12.0f), gl.M(12.0f), yk3Var.getThemedColor(etb.d6)));
             K.d0(0.0f, gl.M(8.0f));
             yk3Var.M0 = K;
-            if (ogc.C(j)) {
+            if (rgc.C(j)) {
                 jx0.APP_ERROR.a();
             } else {
                 try {
                     view.performHapticFeedback(0);
                 } catch (Exception unused) {
                 }
-                if (j == bgc.h(yk3.j2(yk3Var)).e()) {
+                if (j == dgc.h(yk3.k2(yk3Var)).e()) {
                     if (!yk3Var.R3) {
                         nj3 nj3Var2 = yk3Var.F0;
                         if (nj3Var2 != null) {
                             nj3Var2.n();
                         }
                     } else {
-                        ix5 ix5Var2 = yk3Var.M0;
-                        String M0 = ve6.M0(2131754377, null);
-                        int i3 = ctb.F8;
-                        int i4 = ctb.E8;
-                        ix5Var2.a(2131232391, null, M0, null, i3, i4, new lh3(nj3Var, (byte) 1));
-                        yk3Var.M0.a(2131232392, null, ve6.M0(2131754108, null), null, i3, i4, new lh3(nj3Var, (byte) 2));
-                        yk3Var.M0.a(2131232399, null, ve6.M0(2131745605, null), null, i3, i4, new lh3(nj3Var, (byte) 3));
+                        hx5 hx5Var2 = yk3Var.M0;
+                        String M0 = ue6.M0(2131754377, null);
+                        int i3 = etb.F8;
+                        int i4 = etb.E8;
+                        hx5Var2.a(2131232391, null, M0, null, i3, i4, new lh3(nj3Var, (byte) 1));
+                        yk3Var.M0.a(2131232392, null, ue6.M0(2131754108, null), null, i3, i4, new lh3(nj3Var, (byte) 2));
+                        yk3Var.M0.a(2131232399, null, ue6.M0(2131745603, null), null, i3, i4, new lh3(nj3Var, (byte) 3));
                         b = 3;
                     }
                 } else {
                     final TLRPC.User X1 = yk3Var.getMessagesController().X1(Long.valueOf(j));
                     TLRPC.Chat M02 = yk3Var.getMessagesController().M0(Long.valueOf(-j));
-                    String p = ot7.p(j, 0L, false);
-                    boolean c0 = NotificationsCustomSettingsActivity.c0(yk3.k2(yk3Var), j);
-                    boolean M3 = fg7.s1(yk3.l2(yk3Var)).M3();
-                    boolean p2 = bgc.h(yk3.m2(yk3Var)).p();
-                    boolean K2 = fg7.s1(yk3.n2(yk3Var)).O1().K(j);
-                    boolean G = fg7.s1(yk3.o2(yk3Var)).O1().G(j);
+                    String p = pt7.p(j, 0L, false);
+                    boolean d0 = NotificationsCustomSettingsActivity.d0(yk3.l2(yk3Var), j);
+                    boolean M3 = fg7.s1(yk3.m2(yk3Var)).M3();
+                    boolean p2 = dgc.h(yk3.n2(yk3Var)).p();
+                    boolean K2 = fg7.s1(yk3.o2(yk3Var)).O1().K(j);
+                    boolean G = fg7.s1(yk3.p2(yk3Var)).O1().G(j);
                     if (!M3 && j > 0 && !p2 && (drawable = nj3Var.getContext().getDrawable(2131232177)) != null) {
                         Drawable drawable2 = nj3Var.getContext().getDrawable(2131232389);
                         if (drawable2 != null) {
                             chat = M02;
-                            aub.x(nj3Var, drawable2, ctb.F8, yk3Var.getResourceProvider(), PorterDuff.Mode.MULTIPLY);
+                            cub.x(nj3Var, drawable2, etb.F8, yk3Var.getResourceProvider(), PorterDuff.Mode.MULTIPLY);
                         } else {
                             chat = M02;
                         }
@@ -502,8 +502,8 @@ public final class ku2 implements qhc, yv3, xe3, wr2, Continuation, ib9, OnSucce
                         co2Var = null;
                     }
                     int i5 = (j > 0L ? 1 : (j == 0L ? 0 : -1));
-                    if (i5 < 0 && yk3Var.u3().i(j)) {
-                        yk3Var.M0.a(2131232391, null, ve6.M0(2131754377, null), null, ctb.F8, ctb.E8, new Runnable() {
+                    if (i5 < 0 && yk3Var.v3().i(j)) {
+                        yk3Var.M0.a(2131232391, null, ue6.M0(2131754377, null), null, etb.F8, etb.E8, new Runnable() {
                             @Override
                             public final void run() {
                                 int i6;
@@ -512,47 +512,47 @@ public final class ku2 implements qhc, yv3, xe3, wr2, Continuation, ib9, OnSucce
                                 nj3 nj3Var3 = nj3Var;
                                 switch (b2) {
                                     case 0:
-                                        nj3Var3.P0.presentFragment(ov1.fa(j2));
+                                        nj3Var3.P0.presentFragment(ov1.ga(j2));
                                         return;
                                     case 1:
                                         yk3 yk3Var2 = nj3Var3.P0;
-                                        gl.e3(new ni3(yk3Var2, j, !yk3Var2.E3(), (byte) 0), 200L);
+                                        gl.e3(new ni3(yk3Var2, j, !yk3Var2.F3(), (byte) 0), 200L);
                                         return;
                                     case 2:
                                         yk3 yk3Var3 = nj3Var3.P0;
-                                        gl.e3(new ni3(yk3Var3, j, !yk3Var3.E3(), (byte) 0), 200L);
+                                        gl.e3(new ni3(yk3Var3, j, !yk3Var3.F3(), (byte) 0), 200L);
                                         return;
                                     case 3:
                                         yk3 yk3Var4 = nj3Var3.P0;
                                         i6 = ((e) yk3Var4).currentAccount;
-                                        ov6.d0(i6).R1(j2);
+                                        nv6.d0(i6).R1(j2);
                                         yk3Var4.getMessagesController().O1().l0(j2, true, false);
                                         return;
                                     case 4:
                                         nj3Var3.P0.F0.j(j2);
                                         return;
                                     case 5:
-                                        nj3Var3.P0.presentFragment(ov1.fa(j2));
+                                        nj3Var3.P0.presentFragment(ov1.ga(j2));
                                         return;
                                     default:
-                                        nj3Var3.P0.presentFragment(ProfileActivity.P2(j2));
+                                        nj3Var3.P0.presentFragment(ProfileActivity.Q2(j2));
                                         return;
                                 }
                             }
                         });
                     }
-                    if (X1 != null && !X1.contact && ov6.d0(yk3.p2(yk3Var)).I(j)) {
+                    if (X1 != null && !X1.contact && nv6.d0(yk3.q2(yk3Var)).I(j)) {
                         z = true;
                     } else {
                         z = false;
                     }
-                    ix5 ix5Var3 = yk3Var.M0;
+                    hx5 hx5Var3 = yk3Var.M0;
                     if (i5 > 0) {
                         z2 = true;
                     } else {
                         z2 = false;
                     }
-                    ix5Var3.l(2131232121, ve6.M0(2131745321, null), new Runnable() {
+                    hx5Var3.l(2131232121, ue6.M0(2131745319, null), new Runnable() {
                         @Override
                         public final void run() {
                             int i6;
@@ -561,30 +561,30 @@ public final class ku2 implements qhc, yv3, xe3, wr2, Continuation, ib9, OnSucce
                             nj3 nj3Var3 = nj3Var;
                             switch (b2) {
                                 case 0:
-                                    nj3Var3.P0.presentFragment(ov1.fa(j2));
+                                    nj3Var3.P0.presentFragment(ov1.ga(j2));
                                     return;
                                 case 1:
                                     yk3 yk3Var2 = nj3Var3.P0;
-                                    gl.e3(new ni3(yk3Var2, j, !yk3Var2.E3(), (byte) 0), 200L);
+                                    gl.e3(new ni3(yk3Var2, j, !yk3Var2.F3(), (byte) 0), 200L);
                                     return;
                                 case 2:
                                     yk3 yk3Var3 = nj3Var3.P0;
-                                    gl.e3(new ni3(yk3Var3, j, !yk3Var3.E3(), (byte) 0), 200L);
+                                    gl.e3(new ni3(yk3Var3, j, !yk3Var3.F3(), (byte) 0), 200L);
                                     return;
                                 case 3:
                                     yk3 yk3Var4 = nj3Var3.P0;
                                     i6 = ((e) yk3Var4).currentAccount;
-                                    ov6.d0(i6).R1(j2);
+                                    nv6.d0(i6).R1(j2);
                                     yk3Var4.getMessagesController().O1().l0(j2, true, false);
                                     return;
                                 case 4:
                                     nj3Var3.P0.F0.j(j2);
                                     return;
                                 case 5:
-                                    nj3Var3.P0.presentFragment(ov1.fa(j2));
+                                    nj3Var3.P0.presentFragment(ov1.ga(j2));
                                     return;
                                 default:
-                                    nj3Var3.P0.presentFragment(ProfileActivity.P2(j2));
+                                    nj3Var3.P0.presentFragment(ProfileActivity.Q2(j2));
                                     return;
                             }
                         }
@@ -594,7 +594,7 @@ public final class ku2 implements qhc, yv3, xe3, wr2, Continuation, ib9, OnSucce
                     } else {
                         z3 = false;
                     }
-                    ix5Var3.l(2131232274, ve6.M0(2131747505, null), new Runnable() {
+                    hx5Var3.l(2131232274, ue6.M0(2131747503, null), new Runnable() {
                         @Override
                         public final void run() {
                             int i6;
@@ -603,30 +603,30 @@ public final class ku2 implements qhc, yv3, xe3, wr2, Continuation, ib9, OnSucce
                             nj3 nj3Var3 = nj3Var;
                             switch (b2) {
                                 case 0:
-                                    nj3Var3.P0.presentFragment(ov1.fa(j2));
+                                    nj3Var3.P0.presentFragment(ov1.ga(j2));
                                     return;
                                 case 1:
                                     yk3 yk3Var2 = nj3Var3.P0;
-                                    gl.e3(new ni3(yk3Var2, j, !yk3Var2.E3(), (byte) 0), 200L);
+                                    gl.e3(new ni3(yk3Var2, j, !yk3Var2.F3(), (byte) 0), 200L);
                                     return;
                                 case 2:
                                     yk3 yk3Var3 = nj3Var3.P0;
-                                    gl.e3(new ni3(yk3Var3, j, !yk3Var3.E3(), (byte) 0), 200L);
+                                    gl.e3(new ni3(yk3Var3, j, !yk3Var3.F3(), (byte) 0), 200L);
                                     return;
                                 case 3:
                                     yk3 yk3Var4 = nj3Var3.P0;
                                     i6 = ((e) yk3Var4).currentAccount;
-                                    ov6.d0(i6).R1(j2);
+                                    nv6.d0(i6).R1(j2);
                                     yk3Var4.getMessagesController().O1().l0(j2, true, false);
                                     return;
                                 case 4:
                                     nj3Var3.P0.F0.j(j2);
                                     return;
                                 case 5:
-                                    nj3Var3.P0.presentFragment(ov1.fa(j2));
+                                    nj3Var3.P0.presentFragment(ov1.ga(j2));
                                     return;
                                 default:
-                                    nj3Var3.P0.presentFragment(ProfileActivity.P2(j2));
+                                    nj3Var3.P0.presentFragment(ProfileActivity.Q2(j2));
                                     return;
                             }
                         }
@@ -637,11 +637,11 @@ public final class ku2 implements qhc, yv3, xe3, wr2, Continuation, ib9, OnSucce
                         z4 = false;
                     }
                     if (ae2.V(chat)) {
-                        i2 = 2131747530;
+                        i2 = 2131747528;
                     } else {
-                        i2 = 2131747518;
+                        i2 = 2131747516;
                     }
-                    ix5Var3.l(2131232096, ve6.M0(i2, null), new Runnable() {
+                    hx5Var3.l(2131232096, ue6.M0(i2, null), new Runnable() {
                         @Override
                         public final void run() {
                             int i6;
@@ -650,41 +650,41 @@ public final class ku2 implements qhc, yv3, xe3, wr2, Continuation, ib9, OnSucce
                             nj3 nj3Var3 = nj3Var;
                             switch (b2) {
                                 case 0:
-                                    nj3Var3.P0.presentFragment(ov1.fa(j2));
+                                    nj3Var3.P0.presentFragment(ov1.ga(j2));
                                     return;
                                 case 1:
                                     yk3 yk3Var2 = nj3Var3.P0;
-                                    gl.e3(new ni3(yk3Var2, j, !yk3Var2.E3(), (byte) 0), 200L);
+                                    gl.e3(new ni3(yk3Var2, j, !yk3Var2.F3(), (byte) 0), 200L);
                                     return;
                                 case 2:
                                     yk3 yk3Var3 = nj3Var3.P0;
-                                    gl.e3(new ni3(yk3Var3, j, !yk3Var3.E3(), (byte) 0), 200L);
+                                    gl.e3(new ni3(yk3Var3, j, !yk3Var3.F3(), (byte) 0), 200L);
                                     return;
                                 case 3:
                                     yk3 yk3Var4 = nj3Var3.P0;
                                     i6 = ((e) yk3Var4).currentAccount;
-                                    ov6.d0(i6).R1(j2);
+                                    nv6.d0(i6).R1(j2);
                                     yk3Var4.getMessagesController().O1().l0(j2, true, false);
                                     return;
                                 case 4:
                                     nj3Var3.P0.F0.j(j2);
                                     return;
                                 case 5:
-                                    nj3Var3.P0.presentFragment(ov1.fa(j2));
+                                    nj3Var3.P0.presentFragment(ov1.ga(j2));
                                     return;
                                 default:
-                                    nj3Var3.P0.presentFragment(ProfileActivity.P2(j2));
+                                    nj3Var3.P0.presentFragment(ProfileActivity.Q2(j2));
                                     return;
                             }
                         }
                     }, z4);
-                    if (c0 && i5 > 0) {
+                    if (d0 && i5 > 0) {
                         z5 = true;
                     } else {
                         z5 = false;
                     }
                     final String str2 = str;
-                    ix5Var3.l(2131232264, ve6.M0(2131747582, null), new Runnable() {
+                    hx5Var3.l(2131232264, ue6.M0(2131747580, null), new Runnable() {
                         @Override
                         public final void run() {
                             int i6;
@@ -708,7 +708,7 @@ public final class ku2 implements qhc, yv3, xe3, wr2, Continuation, ib9, OnSucce
                                     if (indexOf > 0) {
                                         str3 = str3.substring(0, indexOf);
                                     }
-                                    p31.b0(yk3Var2).V(Arrays.asList(user), gl.T2(ve6.a0("NotificationsStoryMutedHint", null, 2131747581, str3)), null, null).j();
+                                    p31.b0(yk3Var2).V(Arrays.asList(user), gl.T2(ue6.a0("NotificationsStoryMutedHint", null, 2131747579, str3)), null, null).j();
                                     return;
                                 default:
                                     yk3 yk3Var3 = nj3Var3.P0;
@@ -723,18 +723,18 @@ public final class ku2 implements qhc, yv3, xe3, wr2, Continuation, ib9, OnSucce
                                     if (indexOf2 > 0) {
                                         str3 = str3.substring(0, indexOf2);
                                     }
-                                    p31.b0(yk3Var3).V(Arrays.asList(user), gl.T2(ve6.a0("NotificationsStoryUnmutedHint", null, 2131747578, str3)), null, null).j();
+                                    p31.b0(yk3Var3).V(Arrays.asList(user), gl.T2(ue6.a0("NotificationsStoryUnmutedHint", null, 2131747576, str3)), null, null).j();
                                     return;
                             }
                         }
                     }, z5);
-                    ix5Var3.H();
-                    if (!c0 && i5 > 0) {
+                    hx5Var3.H();
+                    if (!d0 && i5 > 0) {
                         z6 = true;
                     } else {
                         z6 = false;
                     }
-                    ix5Var3.l(2131232420, ve6.M0(2131747579, null), new Runnable() {
+                    hx5Var3.l(2131232420, ue6.M0(2131747577, null), new Runnable() {
                         @Override
                         public final void run() {
                             int i6;
@@ -758,7 +758,7 @@ public final class ku2 implements qhc, yv3, xe3, wr2, Continuation, ib9, OnSucce
                                     if (indexOf > 0) {
                                         str3 = str3.substring(0, indexOf);
                                     }
-                                    p31.b0(yk3Var2).V(Arrays.asList(user), gl.T2(ve6.a0("NotificationsStoryMutedHint", null, 2131747581, str3)), null, null).j();
+                                    p31.b0(yk3Var2).V(Arrays.asList(user), gl.T2(ue6.a0("NotificationsStoryMutedHint", null, 2131747579, str3)), null, null).j();
                                     return;
                                 default:
                                     yk3 yk3Var3 = nj3Var3.P0;
@@ -773,30 +773,30 @@ public final class ku2 implements qhc, yv3, xe3, wr2, Continuation, ib9, OnSucce
                                     if (indexOf2 > 0) {
                                         str3 = str3.substring(0, indexOf2);
                                     }
-                                    p31.b0(yk3Var3).V(Arrays.asList(user), gl.T2(ve6.a0("NotificationsStoryUnmutedHint", null, 2131747578, str3)), null, null).j();
+                                    p31.b0(yk3Var3).V(Arrays.asList(user), gl.T2(ue6.a0("NotificationsStoryUnmutedHint", null, 2131747576, str3)), null, null).j();
                                     return;
                             }
                         }
                     }, z6);
-                    ix5Var3.H();
+                    hx5Var3.H();
                     if (!M3 && i5 > 0 && p2 && K2 && !G) {
                         z7 = true;
                     } else {
                         z7 = false;
                     }
-                    ix5Var3.l(2131232401, ve6.M0(2131743206, null), new Runnable() {
+                    hx5Var3.l(2131232401, ue6.M0(2131743204, null), new Runnable() {
                         @Override
                         public final void run() {
-                            ysb ysbVar;
+                            atb atbVar;
                             int i6;
-                            ysb ysbVar2;
+                            atb atbVar2;
                             byte b2 = r3;
                             View view2 = view;
                             nj3 nj3Var3 = nj3Var;
                             switch (b2) {
                                 case 0:
                                     yk3 yk3Var2 = nj3Var3.P0;
-                                    TL_stories.TL_storiesStealthMode tL_storiesStealthMode = fg7.s1(bgc.t0).O1().B;
+                                    TL_stories.TL_storiesStealthMode tL_storiesStealthMode = fg7.s1(dgc.t0).O1().B;
                                     if (tL_storiesStealthMode != null) {
                                         i6 = ((e) yk3Var2).currentAccount;
                                         if (ConnectionsManager.getInstance(i6).getCurrentTime() < tL_storiesStealthMode.active_until_date) {
@@ -808,42 +808,42 @@ public final class ku2 implements qhc, yv3, xe3, wr2, Continuation, ib9, OnSucce
                                         }
                                     }
                                     Context context = nj3Var3.getContext();
-                                    ysbVar = ((e) yk3Var2).resourceProvider;
-                                    f7b f7bVar = new f7b(context, 0.0f, 1, ysbVar);
-                                    f7bVar.k1 = new mj3(nj3Var3, view2, (byte) 1);
-                                    yk3Var2.showDialog(f7bVar);
+                                    atbVar = ((e) yk3Var2).resourceProvider;
+                                    g7b g7bVar = new g7b(context, 0.0f, 1, atbVar);
+                                    g7bVar.k1 = new mj3(nj3Var3, view2, (byte) 1);
+                                    yk3Var2.showDialog(g7bVar);
                                     return;
                                 default:
                                     Context context2 = nj3Var3.getContext();
                                     yk3 yk3Var3 = nj3Var3.P0;
-                                    ysbVar2 = ((e) yk3Var3).resourceProvider;
-                                    f7b f7bVar2 = new f7b(context2, 0.0f, 1, ysbVar2);
-                                    f7bVar2.k1 = new mj3(nj3Var3, view2, (byte) 0);
-                                    yk3Var3.showDialog(f7bVar2);
+                                    atbVar2 = ((e) yk3Var3).resourceProvider;
+                                    g7b g7bVar2 = new g7b(context2, 0.0f, 1, atbVar2);
+                                    g7bVar2.k1 = new mj3(nj3Var3, view2, (byte) 0);
+                                    yk3Var3.showDialog(g7bVar2);
                                     return;
                             }
                         }
                     }, z7);
-                    ix5Var3.H();
+                    hx5Var3.H();
                     if (!M3 && i5 > 0 && !p2 && K2 && !G) {
                         z8 = true;
                     } else {
                         z8 = false;
                     }
-                    String M03 = ve6.M0(2131743206, null);
+                    String M03 = ue6.M0(2131743204, null);
                     Runnable runnable = new Runnable() {
                         @Override
                         public final void run() {
-                            ysb ysbVar;
+                            atb atbVar;
                             int i6;
-                            ysb ysbVar2;
+                            atb atbVar2;
                             byte b2 = r3;
                             View view2 = view;
                             nj3 nj3Var3 = nj3Var;
                             switch (b2) {
                                 case 0:
                                     yk3 yk3Var2 = nj3Var3.P0;
-                                    TL_stories.TL_storiesStealthMode tL_storiesStealthMode = fg7.s1(bgc.t0).O1().B;
+                                    TL_stories.TL_storiesStealthMode tL_storiesStealthMode = fg7.s1(dgc.t0).O1().B;
                                     if (tL_storiesStealthMode != null) {
                                         i6 = ((e) yk3Var2).currentAccount;
                                         if (ConnectionsManager.getInstance(i6).getCurrentTime() < tL_storiesStealthMode.active_until_date) {
@@ -855,36 +855,36 @@ public final class ku2 implements qhc, yv3, xe3, wr2, Continuation, ib9, OnSucce
                                         }
                                     }
                                     Context context = nj3Var3.getContext();
-                                    ysbVar = ((e) yk3Var2).resourceProvider;
-                                    f7b f7bVar = new f7b(context, 0.0f, 1, ysbVar);
-                                    f7bVar.k1 = new mj3(nj3Var3, view2, (byte) 1);
-                                    yk3Var2.showDialog(f7bVar);
+                                    atbVar = ((e) yk3Var2).resourceProvider;
+                                    g7b g7bVar = new g7b(context, 0.0f, 1, atbVar);
+                                    g7bVar.k1 = new mj3(nj3Var3, view2, (byte) 1);
+                                    yk3Var2.showDialog(g7bVar);
                                     return;
                                 default:
                                     Context context2 = nj3Var3.getContext();
                                     yk3 yk3Var3 = nj3Var3.P0;
-                                    ysbVar2 = ((e) yk3Var3).resourceProvider;
-                                    f7b f7bVar2 = new f7b(context2, 0.0f, 1, ysbVar2);
-                                    f7bVar2.k1 = new mj3(nj3Var3, view2, (byte) 0);
-                                    yk3Var3.showDialog(f7bVar2);
+                                    atbVar2 = ((e) yk3Var3).resourceProvider;
+                                    g7b g7bVar2 = new g7b(context2, 0.0f, 1, atbVar2);
+                                    g7bVar2.k1 = new mj3(nj3Var3, view2, (byte) 0);
+                                    yk3Var3.showDialog(g7bVar2);
                                     return;
                             }
                         }
                     };
                     if (!z8) {
-                        ix5Var = ix5Var3;
+                        hx5Var = hx5Var3;
                     } else {
-                        ix5Var3.a(2131232401, co2Var, M03, null, ctb.F8, ctb.E8, runnable);
-                        ix5Var = ix5Var3;
+                        hx5Var3.a(2131232401, co2Var, M03, null, etb.F8, etb.E8, runnable);
+                        hx5Var = hx5Var3;
                     }
-                    ix5Var.H();
-                    if (!z && !yk3Var.E3()) {
+                    hx5Var.H();
+                    if (!z && !yk3Var.F3()) {
                         z9 = true;
                     } else {
                         z9 = false;
                     }
                     boolean z10 = true;
-                    ix5Var.l(2131232059, ve6.M0(2131754138, null), new Runnable() {
+                    hx5Var.l(2131232059, ue6.M0(2131754138, null), new Runnable() {
                         @Override
                         public final void run() {
                             int i6;
@@ -893,36 +893,36 @@ public final class ku2 implements qhc, yv3, xe3, wr2, Continuation, ib9, OnSucce
                             nj3 nj3Var3 = nj3Var;
                             switch (b2) {
                                 case 0:
-                                    nj3Var3.P0.presentFragment(ov1.fa(j2));
+                                    nj3Var3.P0.presentFragment(ov1.ga(j2));
                                     return;
                                 case 1:
                                     yk3 yk3Var2 = nj3Var3.P0;
-                                    gl.e3(new ni3(yk3Var2, j, !yk3Var2.E3(), (byte) 0), 200L);
+                                    gl.e3(new ni3(yk3Var2, j, !yk3Var2.F3(), (byte) 0), 200L);
                                     return;
                                 case 2:
                                     yk3 yk3Var3 = nj3Var3.P0;
-                                    gl.e3(new ni3(yk3Var3, j, !yk3Var3.E3(), (byte) 0), 200L);
+                                    gl.e3(new ni3(yk3Var3, j, !yk3Var3.F3(), (byte) 0), 200L);
                                     return;
                                 case 3:
                                     yk3 yk3Var4 = nj3Var3.P0;
                                     i6 = ((e) yk3Var4).currentAccount;
-                                    ov6.d0(i6).R1(j2);
+                                    nv6.d0(i6).R1(j2);
                                     yk3Var4.getMessagesController().O1().l0(j2, true, false);
                                     return;
                                 case 4:
                                     nj3Var3.P0.F0.j(j2);
                                     return;
                                 case 5:
-                                    nj3Var3.P0.presentFragment(ov1.fa(j2));
+                                    nj3Var3.P0.presentFragment(ov1.ga(j2));
                                     return;
                                 default:
-                                    nj3Var3.P0.presentFragment(ProfileActivity.P2(j2));
+                                    nj3Var3.P0.presentFragment(ProfileActivity.Q2(j2));
                                     return;
                             }
                         }
                     }, z9);
-                    ix5Var.H();
-                    ix5Var.l(2131232417, ve6.M0(2131743561, null), new Runnable() {
+                    hx5Var.H();
+                    hx5Var.l(2131232417, ue6.M0(2131743559, null), new Runnable() {
                         @Override
                         public final void run() {
                             int i6;
@@ -931,37 +931,37 @@ public final class ku2 implements qhc, yv3, xe3, wr2, Continuation, ib9, OnSucce
                             nj3 nj3Var3 = nj3Var;
                             switch (b2) {
                                 case 0:
-                                    nj3Var3.P0.presentFragment(ov1.fa(j2));
+                                    nj3Var3.P0.presentFragment(ov1.ga(j2));
                                     return;
                                 case 1:
                                     yk3 yk3Var2 = nj3Var3.P0;
-                                    gl.e3(new ni3(yk3Var2, j, !yk3Var2.E3(), (byte) 0), 200L);
+                                    gl.e3(new ni3(yk3Var2, j, !yk3Var2.F3(), (byte) 0), 200L);
                                     return;
                                 case 2:
                                     yk3 yk3Var3 = nj3Var3.P0;
-                                    gl.e3(new ni3(yk3Var3, j, !yk3Var3.E3(), (byte) 0), 200L);
+                                    gl.e3(new ni3(yk3Var3, j, !yk3Var3.F3(), (byte) 0), 200L);
                                     return;
                                 case 3:
                                     yk3 yk3Var4 = nj3Var3.P0;
                                     i6 = ((e) yk3Var4).currentAccount;
-                                    ov6.d0(i6).R1(j2);
+                                    nv6.d0(i6).R1(j2);
                                     yk3Var4.getMessagesController().O1().l0(j2, true, false);
                                     return;
                                 case 4:
                                     nj3Var3.P0.F0.j(j2);
                                     return;
                                 case 5:
-                                    nj3Var3.P0.presentFragment(ov1.fa(j2));
+                                    nj3Var3.P0.presentFragment(ov1.ga(j2));
                                     return;
                                 default:
-                                    nj3Var3.P0.presentFragment(ProfileActivity.P2(j2));
+                                    nj3Var3.P0.presentFragment(ProfileActivity.Q2(j2));
                                     return;
                             }
                         }
-                    }, (z || !yk3Var.E3()) ? false : false);
-                    ix5Var.H();
+                    }, (z || !yk3Var.F3()) ? false : false);
+                    hx5Var.H();
                     b = 3;
-                    ix5Var.l(2131232116, ve6.M0(2131744397, null), new Runnable() {
+                    hx5Var.l(2131232116, ue6.M0(2131744395, null), new Runnable() {
                         @Override
                         public final void run() {
                             int i6;
@@ -970,39 +970,39 @@ public final class ku2 implements qhc, yv3, xe3, wr2, Continuation, ib9, OnSucce
                             nj3 nj3Var3 = nj3Var;
                             switch (b2) {
                                 case 0:
-                                    nj3Var3.P0.presentFragment(ov1.fa(j2));
+                                    nj3Var3.P0.presentFragment(ov1.ga(j2));
                                     return;
                                 case 1:
                                     yk3 yk3Var2 = nj3Var3.P0;
-                                    gl.e3(new ni3(yk3Var2, j, !yk3Var2.E3(), (byte) 0), 200L);
+                                    gl.e3(new ni3(yk3Var2, j, !yk3Var2.F3(), (byte) 0), 200L);
                                     return;
                                 case 2:
                                     yk3 yk3Var3 = nj3Var3.P0;
-                                    gl.e3(new ni3(yk3Var3, j, !yk3Var3.E3(), (byte) 0), 200L);
+                                    gl.e3(new ni3(yk3Var3, j, !yk3Var3.F3(), (byte) 0), 200L);
                                     return;
                                 case 3:
                                     yk3 yk3Var4 = nj3Var3.P0;
                                     i6 = ((e) yk3Var4).currentAccount;
-                                    ov6.d0(i6).R1(j2);
+                                    nv6.d0(i6).R1(j2);
                                     yk3Var4.getMessagesController().O1().l0(j2, true, false);
                                     return;
                                 case 4:
                                     nj3Var3.P0.F0.j(j2);
                                     return;
                                 case 5:
-                                    nj3Var3.P0.presentFragment(ov1.fa(j2));
+                                    nj3Var3.P0.presentFragment(ov1.ga(j2));
                                     return;
                                 default:
-                                    nj3Var3.P0.presentFragment(ProfileActivity.P2(j2));
+                                    nj3Var3.P0.presentFragment(ProfileActivity.Q2(j2));
                                     return;
                             }
                         }
                     }, z);
                 }
-                ix5 ix5Var4 = yk3Var.M0;
-                ix5Var4.i = b;
-                ix5Var4.d0(gl.M(-8.0f), gl.M(-10.0f));
-                ix5Var4.c0();
+                hx5 hx5Var4 = yk3Var.M0;
+                hx5Var4.i = b;
+                hx5Var4.d0(gl.M(-8.0f), gl.M(-10.0f));
+                hx5Var4.c0();
                 return false;
             }
         }
@@ -1010,17 +1010,46 @@ public final class ku2 implements qhc, yv3, xe3, wr2, Continuation, ib9, OnSucce
     }
 
     @Override
-    public final void e(lua luaVar, float f, float f2) {
-        ((kv3) this.b).i(luaVar, f, f2);
+    public final void d(mua muaVar, float f, float f2) {
+        ((jv3) this.b).i(muaVar, f, f2);
     }
 
     @Override
-    public final void f(n19 n19Var) {
-        d03 d03Var = (d03) this.b;
-        if (Log.isLoggable("FirebaseCrashlytics", 3)) {
-            Log.d("FirebaseCrashlytics", "Crashlytics native component now available.", null);
+    public final void e() {
+        ContactsWidgetConfigActivity contactsWidgetConfigActivity = (ContactsWidgetConfigActivity) this.b;
+        int i = ContactsWidgetConfigActivity.G;
+        Intent intent = new Intent();
+        intent.putExtra("appWidgetId", contactsWidgetConfigActivity.F);
+        contactsWidgetConfigActivity.setResult(-1, intent);
+        contactsWidgetConfigActivity.finish();
+    }
+
+    @Override
+    public final void f(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
+        fv2 fv2Var = (fv2) this.b;
+        View view = (View) obj2;
+        Integer num = (Integer) number;
+        Float f = (Float) serializable;
+        Float f2 = (Float) serializable2;
+        int i = ((hdc) obj).d;
+        if (i == 1) {
+            TLRPC.User X1 = fv2Var.getMessagesController().X1(Long.valueOf(fv2Var.I));
+            if (X1 != null && fv2Var.getParentActivity() != null) {
+                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, fv2Var.r, fv2Var.getParentActivity());
+                String M0 = ue6.M0(2131751509, null);
+                hd hdVar = alertDialog$Builder.a;
+                hdVar.S = M0;
+                hdVar.U = ue6.M0(2131754088, null);
+                alertDialog$Builder.j(ue6.M0(2131751555, null), new r82(fv2Var, X1, (byte) 10));
+                alertDialog$Builder.g(ue6.M0(2131752562, null), null);
+                alertDialog$Builder.c(-1);
+                alertDialog$Builder.o();
+            }
+        } else if (i == 2) {
+            boolean z = !fv2Var.Y;
+            fv2Var.Y = z;
+            ((bqb) view).setChecked(z);
         }
-        d03Var.b.set((d03) n19Var.get());
     }
 
     @Override
@@ -1031,17 +1060,17 @@ public final class ku2 implements qhc, yv3, xe3, wr2, Continuation, ib9, OnSucce
 
     @Override
     public final void g(float f) {
-        dkc dkcVar = ((yjc) this.b).b;
-        if (dkcVar.f == f) {
+        gkc gkcVar = ((bkc) this.b).b;
+        if (gkcVar.f == f) {
             return;
         }
-        dkcVar.f = f;
-        dkcVar.c(false);
+        gkcVar.f = f;
+        gkcVar.c(false);
     }
 
     @Override
     public final void h(float f, float f2, int i, View view) {
-        fdc G;
+        hdc G;
         Object obj;
         long j;
         byte b = this.a;
@@ -1063,27 +1092,26 @@ public final class ku2 implements qhc, yv3, xe3, wr2, Continuation, ib9, OnSucce
                     } else {
                         hashSet.add(Long.valueOf(j));
                     }
-                    if (view instanceof z7a) {
-                        ((z7a) view).c(hashSet.contains(Long.valueOf(j)), true);
+                    if (view instanceof a8a) {
+                        ((a8a) view).c(hashSet.contains(Long.valueOf(j)), true);
                         return;
                     }
                     return;
                 }
                 return;
             default:
-                ((DataAutoDownloadActivity) obj2).p0(f, i, view);
+                ((DataAutoDownloadActivity) obj2).q0(f, i, view);
                 return;
         }
     }
 
     @Override
-    public final ce9 i(int i, w6c w6cVar, int[] iArr) {
-        ne3 ne3Var = (ne3) this.b;
-        mr5 p = pr5.p();
-        for (int i2 = 0; i2 < w6cVar.a; i2++) {
-            p.c(new ke3(i, w6cVar, i2, ne3Var, iArr[i2]));
+    public final void i(o19 o19Var) {
+        d03 d03Var = (d03) this.b;
+        if (Log.isLoggable("FirebaseCrashlytics", 3)) {
+            Log.d("FirebaseCrashlytics", "Crashlytics native component now available.", null);
         }
-        return p.f();
+        d03Var.b.set((d03) o19Var.get());
     }
 
     @Override
@@ -1092,7 +1120,7 @@ public final class ku2 implements qhc, yv3, xe3, wr2, Continuation, ib9, OnSucce
         Object obj2 = this.b;
         switch (b) {
             case 15:
-                ((uj) obj).u((l74) obj2);
+                ((uj) obj).u((k74) obj2);
                 return;
             case 16:
                 ((uj) obj).onSeekStarted((tj) obj2);
@@ -1101,85 +1129,57 @@ public final class ku2 implements qhc, yv3, xe3, wr2, Continuation, ib9, OnSucce
                 ((uj) obj).j((va3) obj2);
                 return;
             default:
-                ((uj) obj).h((nw6) obj2);
+                ((uj) obj).h((mw6) obj2);
                 return;
         }
     }
 
     @Override
-    public final void j(int i) {
+    public final de9 k(int i, y6c y6cVar, int[] iArr) {
+        ne3 ne3Var = (ne3) this.b;
+        lr5 p = or5.p();
+        for (int i2 = 0; i2 < y6cVar.a; i2++) {
+            p.c(new ke3(i, y6cVar, i2, ne3Var, iArr[i2]));
+        }
+        return p.f();
+    }
+
+    @Override
+    public final void l(int i) {
         DataAutoDownloadActivity dataAutoDownloadActivity = (DataAutoDownloadActivity) ((c30) this.b).e;
-        sr3 sr3Var = (sr3) dataAutoDownloadActivity.c.get(i);
-        if (sr3Var == dataAutoDownloadActivity.E) {
+        rr3 rr3Var = (rr3) dataAutoDownloadActivity.c.get(i);
+        if (rr3Var == dataAutoDownloadActivity.E) {
             dataAutoDownloadActivity.e = 0;
-        } else if (sr3Var == dataAutoDownloadActivity.F) {
+        } else if (rr3Var == dataAutoDownloadActivity.F) {
             dataAutoDownloadActivity.e = 1;
-        } else if (sr3Var == dataAutoDownloadActivity.G) {
+        } else if (rr3Var == dataAutoDownloadActivity.G) {
             dataAutoDownloadActivity.e = 2;
         } else {
             dataAutoDownloadActivity.e = 3;
         }
         int i2 = dataAutoDownloadActivity.f;
         if (i2 == 0) {
-            tr3.q(DataAutoDownloadActivity.h0(dataAutoDownloadActivity)).Q = dataAutoDownloadActivity.e;
+            sr3.q(DataAutoDownloadActivity.i0(dataAutoDownloadActivity)).Q = dataAutoDownloadActivity.e;
         } else if (i2 == 1) {
-            tr3.q(DataAutoDownloadActivity.i0(dataAutoDownloadActivity)).R = dataAutoDownloadActivity.e;
+            sr3.q(DataAutoDownloadActivity.j0(dataAutoDownloadActivity)).R = dataAutoDownloadActivity.e;
         } else {
-            tr3.q(DataAutoDownloadActivity.j0(dataAutoDownloadActivity)).S = dataAutoDownloadActivity.e;
+            sr3.q(DataAutoDownloadActivity.k0(dataAutoDownloadActivity)).S = dataAutoDownloadActivity.e;
         }
-        SharedPreferences.Editor edit = fg7.s1(DataAutoDownloadActivity.k0(dataAutoDownloadActivity)).Y3.edit();
+        SharedPreferences.Editor edit = fg7.s1(DataAutoDownloadActivity.l0(dataAutoDownloadActivity)).Y3.edit();
         edit.putInt(dataAutoDownloadActivity.L, dataAutoDownloadActivity.e);
         edit.commit();
-        tr3.q(DataAutoDownloadActivity.l0(dataAutoDownloadActivity)).g();
+        sr3.q(DataAutoDownloadActivity.m0(dataAutoDownloadActivity)).g();
         for (int i3 = 0; i3 < 4; i3++) {
-            yc9 L = dataAutoDownloadActivity.b.L(DataAutoDownloadActivity.a0(dataAutoDownloadActivity) + i3);
+            zc9 L = dataAutoDownloadActivity.b.L(DataAutoDownloadActivity.b0(dataAutoDownloadActivity) + i3);
             if (L != null) {
-                dataAutoDownloadActivity.a.t(L, DataAutoDownloadActivity.a0(dataAutoDownloadActivity) + i3);
+                dataAutoDownloadActivity.a.t(L, DataAutoDownloadActivity.b0(dataAutoDownloadActivity) + i3);
             }
         }
         dataAutoDownloadActivity.J = true;
     }
 
     @Override
-    public final void k(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
-        fv2 fv2Var = (fv2) this.b;
-        View view = (View) obj2;
-        Integer num = (Integer) number;
-        Float f = (Float) serializable;
-        Float f2 = (Float) serializable2;
-        int i = ((fdc) obj).d;
-        if (i == 1) {
-            TLRPC.User X1 = fv2Var.getMessagesController().X1(Long.valueOf(fv2Var.I));
-            if (X1 != null && fv2Var.getParentActivity() != null) {
-                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, fv2Var.r, fv2Var.getParentActivity());
-                String M0 = ve6.M0(2131751509, null);
-                hd hdVar = alertDialog$Builder.a;
-                hdVar.S = M0;
-                hdVar.U = ve6.M0(2131754088, null);
-                alertDialog$Builder.j(ve6.M0(2131751555, null), new r82(fv2Var, X1, (byte) 10));
-                alertDialog$Builder.g(ve6.M0(2131752562, null), null);
-                alertDialog$Builder.c(-1);
-                alertDialog$Builder.o();
-            }
-        } else if (i == 2) {
-            boolean z = !fv2Var.Y;
-            fv2Var.Y = z;
-            ((zpb) view).setChecked(z);
-        }
-    }
-
-    @Override
-    public final void l() {
-        ContactsWidgetConfigActivity contactsWidgetConfigActivity = (ContactsWidgetConfigActivity) this.b;
-        int i = ContactsWidgetConfigActivity.G;
-        Intent intent = new Intent();
-        intent.putExtra("appWidgetId", contactsWidgetConfigActivity.F);
-        contactsWidgetConfigActivity.setResult(-1, intent);
-        contactsWidgetConfigActivity.finish();
-    }
-
-    @Override
-    public final void n(KeyEvent keyEvent) {
+    public final void m(KeyEvent keyEvent) {
         m8 m8Var = (m8) ((f9) this.b).b;
         if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0 && m8Var != null && m8Var.isShowing()) {
             m8Var.d(true);
@@ -1210,27 +1210,27 @@ public final class ku2 implements qhc, yv3, xe3, wr2, Continuation, ib9, OnSucce
     }
 
     @Override
-    public final e8d q0(View view, e8d e8dVar) {
-        ls3 ls3Var = (ls3) this.b;
-        ls3Var.e = e8dVar;
-        lt5 I0 = gl.I0(e8dVar, false);
-        lt5 I02 = gl.I0(e8dVar, true);
-        if (!ls3Var.f.equals(I0) || !ls3Var.h.equals(I02)) {
+    public final f8d q0(View view, f8d f8dVar) {
+        ks3 ks3Var = (ks3) this.b;
+        ks3Var.e = f8dVar;
+        kt5 I0 = gl.I0(f8dVar, false);
+        kt5 I02 = gl.I0(f8dVar, true);
+        if (!ks3Var.f.equals(I0) || !ks3Var.h.equals(I02)) {
             gl.m = I0.b;
             gl.n = I0.d;
-            ls3Var.f = I0;
-            ls3Var.h = I02;
-            ls3Var.requestLayout();
+            ks3Var.f = I0;
+            ks3Var.h = I02;
+            ks3Var.requestLayout();
         }
-        int childCount = ls3Var.getChildCount();
+        int childCount = ks3Var.getChildCount();
         for (int i = 0; i < childCount; i++) {
-            View childAt = ls3Var.getChildAt(i);
+            View childAt = ks3Var.getChildAt(i);
             if ((childAt instanceof ActionBarLayout) || childAt.getTag() == null) {
-                lmc.b(childAt, e8dVar);
+                pmc.b(childAt, f8dVar);
             }
         }
-        ls3Var.invalidate();
-        return e8d.b;
+        ks3Var.invalidate();
+        return f8d.b;
     }
 
     @Override
@@ -1254,10 +1254,10 @@ public final class ku2 implements qhc, yv3, xe3, wr2, Continuation, ib9, OnSucce
     }
 
     @Override
-    public final void m() {
+    public final void n() {
     }
 
-    private final void d(View view, float f, float f2) {
+    private final void j(View view, float f, float f2) {
     }
 
     private final void o(View view, float f, float f2) {

@@ -1,5 +1,5 @@
 package defpackage;
-public final class ua0 extends sr9 {
+public final class ua0 extends ur9 {
     public final String b;
     public final String c;
     public final String d;
@@ -17,20 +17,20 @@ public final class ua0 extends sr9 {
                     this.f = j;
                     return;
                 }
-                s5d.j("Null variantId");
+                u5d.j("Null variantId");
                 throw null;
             }
-            s5d.j("Null parameterKey");
+            u5d.j("Null parameterKey");
             throw null;
         }
-        s5d.j("Null rolloutId");
+        u5d.j("Null rolloutId");
         throw null;
     }
 
     public final boolean equals(Object obj) {
         if (obj != this) {
-            if (obj instanceof sr9) {
-                ua0 ua0Var = (ua0) ((sr9) obj);
+            if (obj instanceof ur9) {
+                ua0 ua0Var = (ua0) ((ur9) obj);
                 if (this.b.equals(ua0Var.b) && this.c.equals(ua0Var.c) && this.d.equals(ua0Var.d) && this.e.equals(ua0Var.e) && this.f == ua0Var.f) {
                     return true;
                 }
@@ -56,6 +56,6 @@ public final class ua0 extends sr9 {
         sb.append(", variantId=");
         sb.append(this.e);
         sb.append(", templateVersion=");
-        return sw6.q(sb, this.f, "}");
+        return rw6.q(sb, this.f, "}");
     }
 }

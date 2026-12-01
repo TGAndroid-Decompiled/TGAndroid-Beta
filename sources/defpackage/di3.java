@@ -8,7 +8,7 @@ import android.view.ViewGroup;
 import java.util.ArrayList;
 import org.telegram.messenger.a;
 import org.telegram.ui.Components.UndoView;
-public final class di3 implements ib9, jb9, qi4, ed, g15, uv7, h15, pja, wa9 {
+public final class di3 implements jb9, kb9, pi4, ed, f15, vv7, g15, qja, xa9 {
     public final byte a;
     public final yk3 b;
 
@@ -24,7 +24,7 @@ public final class di3 implements ib9, jb9, qi4, ed, g15, uv7, h15, pja, wa9 {
 
     @Override
     public final boolean c(int i, View view) {
-        this.b.M3(i);
+        this.b.N3(i);
         return false;
     }
 
@@ -43,7 +43,7 @@ public final class di3 implements ib9, jb9, qi4, ed, g15, uv7, h15, pja, wa9 {
         if (i == 0) {
             gj3Var.R0(true);
         } else {
-            gj3Var.n2(true, false);
+            gj3Var.o2(true, false);
         }
     }
 
@@ -55,7 +55,7 @@ public final class di3 implements ib9, jb9, qi4, ed, g15, uv7, h15, pja, wa9 {
 
     @Override
     public final int g() {
-        return this.b.getThemedColor(ctb.d6);
+        return this.b.getThemedColor(etb.d6);
     }
 
     @Override
@@ -64,29 +64,29 @@ public final class di3 implements ib9, jb9, qi4, ed, g15, uv7, h15, pja, wa9 {
     }
 
     public final void i(boolean z, ArrayList arrayList, ArrayList arrayList2, boolean z2) {
-        this.b.s5(z, arrayList, arrayList2, z2, true);
+        this.b.t5(z, arrayList, arrayList2, z2, true);
     }
 
     @Override
     public final void o(int i) {
-        this.b.C3(i);
+        this.b.D3(i);
     }
 
     @Override
-    public final e8d q0(View view, e8d e8dVar) {
+    public final f8d q0(View view, f8d f8dVar) {
         UndoView[] undoViewArr;
         yk3 yk3Var = this.b;
-        yk3Var.w.j(e8dVar);
-        lt5 I0 = gl.I0(e8dVar, false);
+        yk3Var.w.j(f8dVar);
+        kt5 I0 = gl.I0(f8dVar, false);
         yk3Var.l4 = I0.b;
         yk3Var.m4 = I0.d;
-        int i = e8dVar.a.f(8).d;
+        int i = f8dVar.a.f(8).d;
         if (yk3Var.n4 != i) {
             yk3Var.n4 = i;
             yk3Var.fragmentView.requestLayout();
         }
         yk3Var.G0.setPadding(0, yk3Var.l4, 0, 0);
-        yk3Var.t5();
+        yk3Var.u5();
         for (UndoView undoView : yk3Var.z0) {
             if (undoView != null) {
                 int i2 = yk3Var.m4 + yk3Var.o4;
@@ -99,9 +99,9 @@ public final class di3 implements ib9, jb9, qi4, ed, g15, uv7, h15, pja, wa9 {
         }
         qj3 qj3Var = yk3Var.H3;
         if (qj3Var != null) {
-            lmc.b(qj3Var, e8dVar);
+            pmc.b(qj3Var, f8dVar);
         }
-        return e8d.b;
+        return f8d.b;
     }
 
     @Override
@@ -110,13 +110,13 @@ public final class di3 implements ib9, jb9, qi4, ed, g15, uv7, h15, pja, wa9 {
         yk3 yk3Var = this.b;
         switch (b) {
             case 5:
-                yk3Var.f4();
+                yk3Var.g4();
                 return;
             case 6:
             case 7:
             default:
                 yk3Var.getMessagesController().g2();
-                yk3Var.z3(false);
+                yk3Var.A3(false);
                 return;
             case 8:
                 Intent intent = new Intent("miui.intent.action.APP_PERM_EDITOR");
@@ -134,7 +134,7 @@ public final class di3 implements ib9, jb9, qi4, ed, g15, uv7, h15, pja, wa9 {
                         return;
                     }
                 } catch (Exception e) {
-                    ae4.g(e, true);
+                    zd4.g(e, true);
                     return;
                 }
             case 9:
@@ -144,7 +144,7 @@ public final class di3 implements ib9, jb9, qi4, ed, g15, uv7, h15, pja, wa9 {
                     yk3Var.getParentActivity().startActivity(intent3);
                     return;
                 } catch (Exception e2) {
-                    ae4.g(e2, true);
+                    zd4.g(e2, true);
                     return;
                 }
         }

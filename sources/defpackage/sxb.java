@@ -1,27 +1,20 @@
 package defpackage;
-public class sxb {
-    public final String c;
-    public int d;
-    public final txb e;
-    public long b = -1;
-    public final long a = System.currentTimeMillis();
+public final class sxb extends dz9 implements Runnable {
+    public final long f;
 
-    public sxb(txb txbVar, String str) {
-        this.e = txbVar;
-        this.c = str;
-        txbVar.a++;
+    public sxb(long j, dy2 dy2Var) {
+        super(dy2Var, dy2Var.getContext());
+        this.f = j;
     }
 
-    public String toString() {
-        String q;
-        StringBuilder sb = new StringBuilder(this.c);
-        sb.append(": ");
-        if (this.b < 0) {
-            q = "not done";
-        } else {
-            q = sw6.q(new StringBuilder(), this.b - this.a, "ms");
-        }
-        sb.append(q);
-        return sb.toString();
+    @Override
+    public final String D() {
+        return super.D() + "(timeMillis=" + this.f + ')';
+    }
+
+    @Override
+    public final void run() {
+        aoe.b(this.d);
+        i(new rxb("Timed out waiting for " + this.f + " ms", this));
     }
 }

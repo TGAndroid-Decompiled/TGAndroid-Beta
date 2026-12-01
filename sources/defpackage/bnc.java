@@ -1,63 +1,38 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Outline;
-import android.graphics.Path;
-import android.graphics.Rect;
-import android.os.Build;
-import android.os.Looper;
-import android.view.ViewOutlineProvider;
-public abstract class bnc {
-    public static final xi a = new xi((byte) 20);
-    public static final xi b = new xi((byte) 21);
-    private static Path c;
-    public static Outline d;
-    public static Rect e;
-
-    public static void a(Canvas canvas, e88 e88Var, vl7 vl7Var) {
-        Path path;
-        Outline outline;
-        Rect rect;
-        ViewOutlineProvider outlineProvider = e88Var.getOutlineProvider();
-        if (!canvas.isHardwareAccelerated() && Build.VERSION.SDK_INT >= 24 && e88Var.getClipToOutline() && outlineProvider != null) {
-            if (Looper.myLooper() == Looper.getMainLooper()) {
-                if (c == null) {
-                    c = new Path();
-                    d = new Outline();
-                    e = new Rect();
-                }
-                path = c;
-                outline = d;
-                rect = e;
-                outline.setEmpty();
-                rect.setEmpty();
-            } else {
-                path = new Path();
-                outline = new Outline();
-                rect = new Rect();
+import android.view.View;
+import java.util.ArrayList;
+public final class bnc implements View.OnAttachStateChangeListener {
+    @Override
+    public final void onViewAttachedToWindow(View view) {
+        anc a;
+        cnc cncVar = (cnc) view.getTag(2131296699);
+        if (cncVar != null && (a = k8f.a(view, cncVar)) != null) {
+            ArrayList arrayList = cncVar.a;
+            int size = arrayList.size();
+            int i = 0;
+            while (i < size) {
+                Object obj = arrayList.get(i);
+                i++;
+                ((ld9) a.a.b).add((a15) obj);
             }
-            Path path2 = path;
-            outlineProvider.getOutline(e88Var, outline);
-            path2.rewind();
-            if (!outline.isEmpty() && outline.getRect(rect)) {
-                float radius = outline.getRadius();
-                int i = (radius > 0.0f ? 1 : (radius == 0.0f ? 0 : -1));
-                float f = rect.left;
-                float f2 = rect.top;
-                if (i > 0) {
-                    path2.addRoundRect(f, f2, rect.right, rect.bottom, radius, radius, Path.Direction.CW);
-                } else {
-                    path2.addRect(f, f2, rect.right, rect.bottom, Path.Direction.CW);
-                }
-                int save = canvas.save();
-                canvas.clipPath(path2);
-                vl7Var.a(canvas);
-                canvas.restoreToCount(save);
-                return;
-            }
-            vl7Var.a(canvas);
-            return;
         }
-        vl7Var.a(canvas);
+    }
+
+    @Override
+    public final void onViewDetachedFromWindow(View view) {
+        anc ancVar;
+        cnc cncVar = (cnc) view.getTag(2131296699);
+        if (cncVar != null && (ancVar = cncVar.b) != null) {
+            ArrayList arrayList = cncVar.a;
+            int size = arrayList.size();
+            int i = 0;
+            while (i < size) {
+                Object obj = arrayList.get(i);
+                i++;
+                ((ld9) ancVar.a.b).remove((a15) obj);
+            }
+            cncVar.b = null;
+        }
     }
 }

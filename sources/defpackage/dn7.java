@@ -8,17 +8,17 @@ import java.util.Set;
 import java.util.concurrent.atomic.AtomicBoolean;
 public final class dn7 {
     public final LinkedHashMap a;
-    public final yl6 b;
+    public final xl6 b;
 
     public dn7(LinkedHashMap linkedHashMap, boolean z) {
         this.a = linkedHashMap;
-        this.b = new yl6(z);
+        this.b = new xl6(z);
     }
 
     public final Map a() {
-        z18 z18Var;
+        a28 a28Var;
         Set<Map.Entry> entrySet = this.a.entrySet();
-        int b = bo6.b(xm2.c(entrySet, 10));
+        int b = ao6.b(xm2.c(entrySet, 10));
         if (b < 16) {
             b = 16;
         }
@@ -27,11 +27,11 @@ public final class dn7 {
             Object value = entry.getValue();
             if (value instanceof byte[]) {
                 byte[] bArr = (byte[]) value;
-                z18Var = new z18(entry.getKey(), Arrays.copyOf(bArr, bArr.length));
+                a28Var = new a28(entry.getKey(), Arrays.copyOf(bArr, bArr.length));
             } else {
-                z18Var = new z18(entry.getKey(), entry.getValue());
+                a28Var = new a28(entry.getKey(), entry.getValue());
             }
-            linkedHashMap.put(z18Var.a, z18Var.b);
+            linkedHashMap.put(a28Var.a, a28Var.b);
         }
         Map unmodifiableMap = DesugarCollections.unmodifiableMap(linkedHashMap);
         unmodifiableMap.getClass();
@@ -42,30 +42,30 @@ public final class dn7 {
         if (!((AtomicBoolean) this.b.b).get()) {
             return;
         }
-        qmb.g("Do mutate preferences once returned to DataStore.");
+        rmb.g("Do mutate preferences once returned to DataStore.");
     }
 
-    public final void c(po8 po8Var, Object obj) {
-        po8Var.getClass();
-        d(po8Var, obj);
+    public final void c(qo8 qo8Var, Object obj) {
+        qo8Var.getClass();
+        d(qo8Var, obj);
     }
 
-    public final void d(po8 po8Var, Object obj) {
-        po8Var.getClass();
+    public final void d(qo8 qo8Var, Object obj) {
+        qo8Var.getClass();
         b();
         LinkedHashMap linkedHashMap = this.a;
         if (obj == null) {
             b();
-            linkedHashMap.remove(po8Var);
+            linkedHashMap.remove(qo8Var);
         } else if (obj instanceof Set) {
             Set unmodifiableSet = DesugarCollections.unmodifiableSet(vm2.m((Set) obj));
             unmodifiableSet.getClass();
-            linkedHashMap.put(po8Var, unmodifiableSet);
+            linkedHashMap.put(qo8Var, unmodifiableSet);
         } else if (obj instanceof byte[]) {
             byte[] bArr = (byte[]) obj;
-            linkedHashMap.put(po8Var, Arrays.copyOf(bArr, bArr.length));
+            linkedHashMap.put(qo8Var, Arrays.copyOf(bArr, bArr.length));
         } else {
-            linkedHashMap.put(po8Var, obj);
+            linkedHashMap.put(qo8Var, obj);
         }
     }
 
@@ -89,7 +89,7 @@ public final class dn7 {
     }
 
     public final String toString() {
-        return vm2.f(this.a.entrySet(), ",\n", "{\n", "\n}", xe4.d, 24);
+        return vm2.f(this.a.entrySet(), ",\n", "{\n", "\n}", we4.d, 24);
     }
 
     public dn7(boolean z) {

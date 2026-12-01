@@ -1,25 +1,225 @@
 package defpackage;
-public final class xy9 {
-    public static final xy9 a;
-    public static final xy9 b;
-    public static final xy9 c;
-    public static final xy9[] d;
 
-    static {
-        ?? r0 = new Enum("NETWORK_UNMETERED", 0);
-        a = r0;
-        ?? r1 = new Enum("DEVICE_IDLE", 1);
-        b = r1;
-        ?? r3 = new Enum("DEVICE_CHARGING", 2);
-        c = r3;
-        d = new xy9[]{r0, r1, r3};
+import android.app.Activity;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.graphics.RenderNode;
+import android.os.Build;
+import android.text.SpannableStringBuilder;
+import android.view.MotionEvent;
+import android.view.View;
+import org.telegram.messenger.ImageReceiver;
+public final class xy9 extends View {
+    public boolean E;
+    public wy9 F;
+    public jgb G;
+    public Object H;
+    public ogc I;
+    public String J;
+    public final int[] K;
+    public final int[] L;
+    public boolean M;
+    public final int a;
+    public final efb b;
+    public gfb c;
+    public final lm d;
+    public final RectF e;
+    public final RectF f;
+    public final ImageReceiver h;
+    public boolean n;
+    public upb r;
+    public upb s;
+    private final Path w;
+    public final Paint x;
+    public final h51 y;
+
+    public xy9(Activity activity, int i, efb efbVar) {
+        super(activity);
+        this.d = new lm(this, 0L, 320L, q53.h);
+        this.e = new RectF();
+        this.f = new RectF();
+        this.h = new ImageReceiver(this);
+        this.w = new Path();
+        this.x = new Paint(1);
+        this.y = new h51(this);
+        this.K = new int[2];
+        this.L = new int[2];
+        this.a = i;
+        this.b = efbVar;
     }
 
-    public static xy9 valueOf(String str) {
-        return (xy9) Enum.valueOf(xy9.class, str);
+    public final void a() {
+        wy9 wy9Var = this.F;
+        if (wy9Var == null) {
+            return;
+        }
+        this.r = new upb(wy9Var.b(), 16.0f, gl.o());
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(this.F.a());
+        if (spannableStringBuilder.toString().contains(">")) {
+            spannableStringBuilder.clear();
+            spannableStringBuilder.append((CharSequence) gl.E2(this.F.a(), false));
+        } else {
+            spannableStringBuilder.append((CharSequence) " ");
+            spannableStringBuilder.append((CharSequence) ">");
+            zn2 zn2Var = new zn2(2131232717, 0);
+            zn2Var.I = 1.25f;
+            zn2Var.J = 1.25f;
+            spannableStringBuilder.setSpan(zn2Var, spannableStringBuilder.length() - 1, spannableStringBuilder.length(), 33);
+        }
+        this.s = new upb(spannableStringBuilder, 14.0f, null);
+        this.F.d(this.h);
+        this.n = true;
     }
 
-    public static xy9[] values() {
-        return (xy9[]) d.clone();
+    @Override
+    public final void dispatchDraw(Canvas canvas) {
+        float f;
+        float f2;
+        float f3;
+        float f4;
+        float f5;
+        Object obj;
+        int[] iArr;
+        int[] iArr2;
+        float d = this.d.d(this.E);
+        upb upbVar = this.r;
+        if (upbVar != null && this.s != null && d > 0.0f) {
+            upbVar.p = getWidth() * 0.7f;
+            this.s.p = getWidth() * 0.7f;
+            float M = gl.M(5.0f);
+            float M2 = gl.M(10.0f);
+            float M3 = gl.M(32.0f);
+            float M4 = gl.M(2.0f);
+            float M5 = gl.M(11.0f);
+            float min = Math.min(gl.M(200.0f), getWidth() * 0.8f);
+            if (this.n) {
+                f = M5 + M3 + M5;
+            } else {
+                f = 0.0f;
+            }
+            float max = Math.max(min, Math.max(this.r.c, this.s.c) + f + M + gl.M(15.0f) + M);
+            if (this.n) {
+                f2 = M3;
+            } else {
+                f2 = 0.0f;
+            }
+            float max2 = Math.max(f2, this.s.h() + this.r.h() + M4) + M2 + M2;
+            float S1 = gl.S1(0.6f, 1.0f, d) * this.y.a(0.05f);
+            float M6 = (1.0f - d) * gl.M(15.0f);
+            RectF rectF = this.e;
+            rectF.set((getWidth() - max) / 2.0f, (getHeight() - max2) / 2.0f, (getWidth() + max) / 2.0f, (getHeight() + max2) / 2.0f);
+            RectF rectF2 = this.f;
+            rectF2.set(rectF);
+            gl.f3(rectF2, S1, rectF2.centerX(), rectF2.centerY());
+            rectF2.offset(0.0f, M6);
+            int i = Build.VERSION.SDK_INT;
+            Paint paint = this.x;
+            if (i >= 29 && (obj = this.H) != null && this.G != null) {
+                RenderNode g = cn0.g(obj);
+                this.w.rewind();
+                f4 = 2.0f;
+                f3 = M;
+                this.w.addRoundRect(rectF2, gl.M(12.0f), gl.M(12.0f), Path.Direction.CW);
+                getLocationOnScreen(this.K);
+                this.G.getLocationOnScreen(this.L);
+                canvas.saveLayerAlpha(rectF2, (int) (255.0f * d), 31);
+                canvas.clipPath(this.w);
+                canvas.translate(iArr2[0] - iArr[0], iArr2[1] - iArr[1]);
+                float max3 = Math.max(this.G.getWidth() / g.getWidth(), this.G.getHeight() / g.getHeight());
+                canvas.scale(max3, max3);
+                canvas.drawRenderNode(g);
+                canvas.restore();
+                paint.setColor(etb.p1(d, 1879048192));
+                canvas.drawRoundRect(rectF2, gl.M(12.0f), gl.M(12.0f), paint);
+            } else {
+                f3 = M;
+                f4 = 2.0f;
+                paint.setColor(etb.p1(d, -587202560));
+                canvas.drawRoundRect(rectF2, gl.M(12.0f), gl.M(12.0f), paint);
+            }
+            canvas.save();
+            float f6 = 0.0f;
+            canvas.translate(0.0f, M6);
+            canvas.scale(S1, S1, rectF.centerX(), rectF.centerY());
+            if (this.n) {
+                float f7 = M3 / f4;
+                ImageReceiver imageReceiver = this.h;
+                imageReceiver.q0((int) f7);
+                imageReceiver.i0(rectF.left + f3 + M5, rectF.centerY() - f7, M3, M3);
+                imageReceiver.setAlpha(d);
+                imageReceiver.h(canvas, null);
+            }
+            float centerY = rectF.centerY() - ((this.s.h() + (this.r.h() + M4)) / f4);
+            upb upbVar2 = this.r;
+            float f8 = rectF.left;
+            if (this.n) {
+                f5 = M5 + M3 + M5;
+            } else {
+                f5 = 0.0f;
+            }
+            upbVar2.c(f8 + f5 + f3, (upbVar2.h() / f4) + centerY, d, -1, canvas);
+            upb upbVar3 = this.s;
+            float f9 = rectF.left;
+            if (this.n) {
+                f6 = M3 + M5 + M5;
+            }
+            upbVar3.c(f9 + f6 + f3, (this.s.h() / f4) + this.r.h() + centerY + M4, d, etb.v(-16777216, -1610612737), canvas);
+            canvas.restore();
+        }
+    }
+
+    @Override
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        gfb gfbVar;
+        boolean z = this.E;
+        h51 h51Var = this.y;
+        if (z && this.F != null) {
+            int action = motionEvent.getAction();
+            RectF rectF = this.e;
+            if (action == 0) {
+                if (rectF.contains(motionEvent.getX(), motionEvent.getY())) {
+                    this.M = true;
+                    h51Var.c(true);
+                }
+            } else if (motionEvent.getAction() == 2) {
+                if (h51Var.i && !rectF.contains(motionEvent.getX(), motionEvent.getY())) {
+                    h51Var.c(false);
+                }
+            } else if (motionEvent.getAction() == 1) {
+                if (h51Var.i && (gfbVar = this.c) != null && this.F != null) {
+                    gfbVar.a(new ty9(this, (byte) 1));
+                }
+                h51Var.c(false);
+                this.M = false;
+            } else if (motionEvent.getAction() == 3) {
+                h51Var.c(false);
+                this.M = false;
+            }
+            if (!this.M && !h51Var.i) {
+                return false;
+            }
+            return true;
+        }
+        this.M = false;
+        h51Var.c(false);
+        return false;
+    }
+
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.h.I();
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.h.K();
+    }
+
+    public void setLink(java.lang.String r10) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.xy9.setLink(java.lang.String):void");
     }
 }

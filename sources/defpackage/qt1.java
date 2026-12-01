@@ -3,46 +3,46 @@ package defpackage;
 import org.telegram.tgnet.TLRPC;
 public final class qt1 implements Runnable {
     public final byte a;
-    public final a87 b;
+    public final z77 b;
 
-    public qt1(nca ncaVar, a87 a87Var) {
+    public qt1(oca ocaVar, z77 z77Var) {
         this.a = (byte) 2;
-        this.b = a87Var;
+        this.b = z77Var;
     }
 
     @Override
     public final void run() {
         TLRPC.Message message;
         byte b = this.a;
-        a87 a87Var = this.b;
+        z77 z77Var = this.b;
         switch (b) {
             case 0:
-                a87Var.q = false;
+                z77Var.q = false;
                 return;
             case 1:
-                x7c.f(a87Var);
+                z7c.f(z77Var);
                 return;
             case 2:
-                if (a87Var != null && (message = a87Var.k) != null) {
+                if (z77Var != null && (message = z77Var.k) != null) {
                     message.reqId = 0;
                     return;
                 }
                 return;
             case 3:
-                y40 y40Var = (y40) ctb.e5.remove(a87Var);
+                y40 y40Var = (y40) etb.e5.remove(z77Var);
                 if (y40Var != null) {
                     y40Var.i = null;
                     return;
                 }
                 return;
             default:
-                nr7.f(a87Var.K1).k(116, a87Var);
+                or7.f(z77Var.K1).k(116, z77Var);
                 return;
         }
     }
 
-    public qt1(a87 a87Var, byte b) {
+    public qt1(z77 z77Var, byte b) {
         this.a = b;
-        this.b = a87Var;
+        this.b = z77Var;
     }
 }

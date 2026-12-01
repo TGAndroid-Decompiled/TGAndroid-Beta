@@ -1,46 +1,65 @@
 package defpackage;
 
-import java.io.EOFException;
-public final class wp3 implements a7c {
-    public final byte[] a = new byte[4096];
+import android.os.Handler;
+import android.os.Message;
+import java.util.Iterator;
+public final class wp3 implements Handler.Callback {
+    public final byte a;
+    public final Object b;
 
-    @Override
-    public final void b(m28 m28Var, int i, int i2) {
-        m28Var.O(i);
+    public wp3(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
     @Override
-    public final int c(f83 f83Var, int i, boolean z) {
-        byte[] bArr = this.a;
-        int read = f83Var.read(bArr, 0, Math.min(bArr.length, i));
-        if (read == -1) {
-            if (z) {
-                return -1;
-            }
-            throw new EOFException();
+    public final boolean handleMessage(Message message) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                ((aq3) obj).handleMessage(message);
+                return true;
+            case 1:
+                ib6 ib6Var = (ib6) obj;
+                gb6 gb6Var = ib6Var.c;
+                gb6Var.getClass();
+                Iterator it = ib6Var.d.iterator();
+                while (it.hasNext()) {
+                    hb6 hb6Var = (hb6) it.next();
+                    if (!hb6Var.d && hb6Var.c) {
+                        jm4 f = hb6Var.b.f();
+                        hb6Var.b = new z31();
+                        hb6Var.c = false;
+                        gb6Var.b(hb6Var.a, f);
+                    }
+                    amb ambVar = ib6Var.b;
+                    ambVar.getClass();
+                    if (ambVar.a.hasMessages(1)) {
+                        return true;
+                    }
+                }
+                return true;
+            default:
+                aa0 aa0Var = (aa0) obj;
+                int i = message.what;
+                if (i != 1) {
+                    if (i != 2) {
+                        if (i != 3) {
+                            if (i != 4) {
+                                return false;
+                            }
+                            ((bjb) aa0Var.j).a();
+                        } else {
+                            ((ajb) aa0Var.i).a();
+                        }
+                    } else {
+                        ((zib) aa0Var.h).a();
+                    }
+                } else {
+                    ((yib) aa0Var.g).a();
+                }
+                return true;
         }
-        return read;
-    }
-
-    @Override
-    public final void e(int i, m28 m28Var) {
-        nsb.b(this, m28Var, i);
-    }
-
-    @Override
-    public final int f(f83 f83Var, int i, boolean z) {
-        return c(f83Var, i, z);
-    }
-
-    @Override
-    public final void d(long j) {
-    }
-
-    @Override
-    public final void g(kq4 kq4Var) {
-    }
-
-    @Override
-    public final void a(long j, int i, int i2, int i3, z6c z6cVar) {
     }
 }

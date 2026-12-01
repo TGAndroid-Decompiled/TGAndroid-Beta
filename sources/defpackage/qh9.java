@@ -7,18 +7,18 @@ import android.widget.TextView;
 public final class qh9 extends LinearLayout {
     public final TextView a;
 
-    public qh9(Context context, ysb ysbVar) {
+    public qh9(Context context, atb atbVar) {
         super(context);
         setOrientation(1);
         ne0 ne0Var = new ne0(context);
-        ne0Var.setImageDrawable(new r69(2131624317, gl.M(130.0f), gl.M(130.0f)));
-        addView(ne0Var, uxe.t(64, 64, 17, 0, 32, 0, 0));
+        ne0Var.setImageDrawable(new t69(2131624317, gl.M(130.0f), gl.M(130.0f)));
+        addView(ne0Var, vxe.t(64, 64, 17, 0, 32, 0, 0));
         TextView textView = new TextView(context);
         this.a = textView;
-        aub.X(textView, ctb.A6, ysbVar);
+        cub.X(textView, etb.A6, atbVar);
         textView.setTextSize(1, 14.0f);
         textView.setGravity(17);
-        addView(textView, uxe.t(-1, -2, 7, 12, 12, 12, 24));
+        addView(textView, vxe.t(-1, -2, 7, 12, 12, 12, 24));
     }
 
     @Override

@@ -1,17 +1,40 @@
 package defpackage;
 
 import android.content.Context;
-public final class jdb extends l96 {
-    public final ldb u0;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.widget.FrameLayout;
+public final class jdb extends FrameLayout {
+    private final Path a;
+    public final RectF b;
+    public final mdb c;
 
-    public jdb(ldb ldbVar, Context context, float f) {
-        super(context, f);
-        this.u0 = ldbVar;
+    public jdb(mdb mdbVar, Context context) {
+        super(context);
+        this.c = mdbVar;
+        this.a = new Path();
+        this.b = new RectF();
     }
 
     @Override
-    public final void invalidate() {
-        this.u0.d.invalidate();
-        super.invalidate();
+    public final void draw(Canvas canvas) {
+        canvas.save();
+        canvas.clipPath(this.a);
+        super.draw(canvas);
+        canvas.restore();
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        this.a.rewind();
+        RectF rectF = this.b;
+        rectF.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
+        this.a.addRoundRect(rectF, gl.M(10.0f), gl.M(10.0f), Path.Direction.CW);
+        kdb kdbVar = this.c.f;
+        if (kdbVar != null) {
+            kdbVar.setMaxWidth(getMeasuredWidth() - gl.M(32.0f));
+        }
     }
 }

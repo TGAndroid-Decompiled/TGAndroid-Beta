@@ -1,25 +1,17 @@
 package defpackage;
-public final class g2f extends i1f {
-    @Override
-    public final void a(wxe wxeVar, wxe wxeVar2, long j) {
-        tze tzeVar = (tze) raf.l(wxeVar, j);
-        tze tzeVar2 = (tze) raf.l(wxeVar2, j);
-        int size = tzeVar.size();
-        int size2 = tzeVar2.size();
-        if (size > 0 && size2 > 0) {
-            if (!tzeVar.zza()) {
-                tzeVar = tzeVar.zza(size2 + size);
-            }
-            tzeVar.addAll(tzeVar2);
-        }
-        if (size > 0) {
-            tzeVar2 = tzeVar;
-        }
-        raf.d(j, wxeVar, tzeVar2);
+public final class g2f implements hv7 {
+    public static final g2f a = new Object();
+
+    static {
+        psb.z(psb.q(rsd.class, new lqd(1)));
     }
 
     @Override
-    public final void b(long j, Object obj) {
-        ((tze) raf.l(obj, j)).zzb();
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            iv7 iv7Var = (iv7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

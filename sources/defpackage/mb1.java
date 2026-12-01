@@ -50,7 +50,7 @@ public final class mb1 extends Drawable {
                 if (chatActivityEnterView.V0 != null) {
                     paint.setAlpha(Math.round(chatActivityEnterView.r4 * 102.0f));
                     float width = chatActivityEnterView.getWidth();
-                    float y = (chatActivityEnterView.V0.getY() - chatActivityEnterView.getHeight()) + ctb.i3.getIntrinsicHeight();
+                    float y = (chatActivityEnterView.V0.getY() - chatActivityEnterView.getHeight()) + etb.i3.getIntrinsicHeight();
                     iy1 iy1Var = chatActivityEnterView.F0;
                     if (iy1Var == null) {
                         offsetY = 0.0f;
@@ -84,8 +84,8 @@ public final class mb1 extends Drawable {
                 }
                 return;
             case 3:
-                spb spbVar = (spb) obj2;
-                spbVar.c(getBounds().centerX() - (spbVar.c / 2.0f), getBounds().centerY(), 1.0f, ctb.v0(ctb.G6, (ysb) obj), canvas);
+                upb upbVar = (upb) obj2;
+                upbVar.c(getBounds().centerX() - (upbVar.c / 2.0f), getBounds().centerY(), 1.0f, etb.v0(etb.G6, (atb) obj), canvas);
                 return;
             default:
                 ImageReceiver imageReceiver = (ImageReceiver) obj2;
@@ -149,7 +149,7 @@ public final class mb1 extends Drawable {
     public final void onBoundsChange(Rect rect) {
         switch (this.a) {
             case 4:
-                ((ImageReceiver) this.b).i0(gl.M(2.0f) + rect.left, gl.M(2.0f) + rect.top, yo8.B(2.0f, rect.left, rect.right - gl.M(2.0f)), yo8.B(2.0f, rect.top, rect.bottom - gl.M(2.0f)));
+                ((ImageReceiver) this.b).i0(gl.M(2.0f) + rect.left, gl.M(2.0f) + rect.top, zo8.B(2.0f, rect.left, rect.right - gl.M(2.0f)), zo8.B(2.0f, rect.top, rect.bottom - gl.M(2.0f)));
                 return;
             default:
                 super.onBoundsChange(rect);

@@ -1,41 +1,31 @@
 package defpackage;
+public final class ht9 implements Runnable {
+    public final byte a;
+    public final kt9 b;
 
-import org.telegram.messenger.camera.CameraController;
-import org.telegram.messenger.camera.CameraView;
-public final class ht9 implements CameraView.CameraViewDelegate, CameraController.VideoTakeCallback {
-    public final jt9 a;
-
-    public ht9(jt9 jt9Var) {
-        this.a = jt9Var;
+    public ht9(kt9 kt9Var, byte b) {
+        this.a = b;
+        this.b = kt9Var;
     }
 
     @Override
-    public final void onCameraInit() {
-        jt9 jt9Var = this.a;
-        it9 it9Var = jt9Var.a;
-        if (jt9Var.c > 0) {
-            return;
-        }
-        CameraController.getInstance().recordVideo(it9Var.getCameraSessionObject(), jt9Var.b, false, new ht9(jt9Var), new gt9(jt9Var, (byte) 1), it9Var, true);
-    }
-
-    @Override
-    public final void onFinishVideoRecording(String str, long j) {
-        long currentTimeMillis = System.currentTimeMillis();
-        jt9 jt9Var = this.a;
-        jt9Var.d = currentTimeMillis;
-        gl.r(jt9Var.h);
-        if (!jt9Var.y) {
-            if (j > 1000) {
-                jt9Var.a.destroy(true, null);
-                bp0 bp0Var = jt9Var.n;
-                if (bp0Var != null) {
-                    bp0Var.a(jt9Var.b, str, Long.valueOf(j));
-                    return;
-                }
+    public final void run() {
+        byte b = this.a;
+        kt9 kt9Var = this.b;
+        switch (b) {
+            case 0:
+                kt9Var.c();
                 return;
-            }
-            jt9Var.a(false);
+            default:
+                kt9Var.a.animate().scaleX(1.0f).scaleY(1.0f).setInterpolator(q53.h).setDuration(280L).start();
+                kt9Var.c = System.currentTimeMillis();
+                kt9Var.invalidate();
+                try {
+                    kt9Var.performHapticFeedback(3);
+                } catch (Exception unused) {
+                }
+                gl.e3(kt9Var.h, 59500L);
+                return;
         }
     }
 }

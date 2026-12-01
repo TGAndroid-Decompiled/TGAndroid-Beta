@@ -29,9 +29,9 @@ public final class gk7 extends FutureTask {
                 mxVar.b(null);
             }
         } catch (ExecutionException e2) {
-            kic.g("An error occurred while executing doInBackground()", e2.getCause());
+            nic.g("An error occurred while executing doInBackground()", e2.getCause());
         } catch (Throwable th) {
-            kic.g("An error occurred while executing doInBackground()", th);
+            nic.g("An error occurred while executing doInBackground()", th);
         }
     }
 }

@@ -2,7 +2,7 @@ package defpackage;
 
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stories;
-public final class oh1 implements shc {
+public final class oh1 implements vhc {
     public final byte a;
     public final ki1 b;
 
@@ -21,15 +21,15 @@ public final class oh1 implements shc {
                 ki1Var.F = wallPaper;
                 ki1Var.G = wallPaper;
                 ki1Var.H = wallPaper;
-                ki1Var.d1(false);
-                ki1Var.g1(false);
+                ki1Var.e1(false);
+                ki1Var.h1(false);
                 gl.e3(new ph1(ki1Var, (byte) 0), 350L);
                 return;
             case 1:
-                ki1Var.W0((kh1) obj);
+                ki1Var.X0((kh1) obj);
                 return;
             default:
-                ki1Var.c1((TL_stories.TL_premium_boostsStatus) obj);
+                ki1Var.d1((TL_stories.TL_premium_boostsStatus) obj);
                 return;
         }
     }

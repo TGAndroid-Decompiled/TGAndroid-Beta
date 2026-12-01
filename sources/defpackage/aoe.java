@@ -1,35 +1,31 @@
 package defpackage;
-
-import android.content.Context;
-import android.content.pm.PackageManager;
-import android.os.Build;
 public abstract class aoe {
-    public static Boolean a;
-    public static Boolean b;
-    public static Boolean c;
-    public static Boolean d;
+    public static final Object a(long j, dy2 dy2Var) {
+        if (j > 0) {
+            jb1 jb1Var = new jb1(1, tve.a(dy2Var));
+            jb1Var.s();
+            if (j < Long.MAX_VALUE) {
+                b(jb1Var.e).b(j, jb1Var);
+            }
+            Object q = jb1Var.q();
+            if (q == zy2.a) {
+                return q;
+            }
+        }
+        return lec.a;
+    }
 
-    public static boolean a(Context context) {
-        PackageManager packageManager = context.getPackageManager();
-        Boolean bool = a;
-        if (bool == null) {
-            bool = Boolean.valueOf(packageManager.hasSystemFeature("android.hardware.type.watch"));
-            a = bool;
+    public static final cf3 b(qy2 qy2Var) {
+        cf3 cf3Var;
+        oy2 oy2Var = qy2Var.get(tk2.b);
+        if (oy2Var instanceof cf3) {
+            cf3Var = (cf3) oy2Var;
+        } else {
+            cf3Var = null;
         }
-        if (!bool.booleanValue() || Build.VERSION.SDK_INT >= 24) {
-            Boolean bool2 = b;
-            if (bool2 == null) {
-                bool2 = Boolean.valueOf(context.getPackageManager().hasSystemFeature("cn.google"));
-                b = bool2;
-            }
-            if (bool2.booleanValue()) {
-                if (!p1f.a() || Build.VERSION.SDK_INT >= 30) {
-                    return true;
-                }
-                return false;
-            }
-            return false;
+        if (cf3Var == null) {
+            return hc3.a;
         }
-        return true;
+        return cf3Var;
     }
 }

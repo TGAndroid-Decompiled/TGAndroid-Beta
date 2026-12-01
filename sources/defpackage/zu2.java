@@ -33,10 +33,10 @@ public final class zu2 implements Runnable {
         Object obj5 = this.c;
         switch (b) {
             case 0:
-                ((fv2) obj5).f0((TLRPC.FileLocation) obj4, (TLRPC.InputFile) obj2, (TLObject) obj, (TLRPC.FileLocation) obj3, this.b);
+                ((fv2) obj5).g0((TLRPC.FileLocation) obj4, (TLRPC.InputFile) obj2, (TLObject) obj, (TLRPC.FileLocation) obj3, this.b);
                 return;
             default:
-                ov6 ov6Var = (ov6) obj5;
+                nv6 nv6Var = (nv6) obj5;
                 boolean[] zArr = (boolean[]) obj4;
                 ArrayList arrayList = (ArrayList) obj3;
                 Context context = (Context) obj2;
@@ -44,7 +44,7 @@ public final class zu2 implements Runnable {
                 if (!zArr[0]) {
                     zArr[0] = true;
                     for (int i = 0; i < arrayList.size(); i++) {
-                        ov6Var.k2(context, 0, eVar, null, true, (TLObject) arrayList.get(i), ((TLRPC.TL_messages_stickerSet) arrayList.get(i)).set, null, this.b, false);
+                        nv6Var.k2(context, 0, eVar, null, true, (TLObject) arrayList.get(i), ((TLRPC.TL_messages_stickerSet) arrayList.get(i)).set, null, this.b, false);
                     }
                     return;
                 }
@@ -52,8 +52,8 @@ public final class zu2 implements Runnable {
         }
     }
 
-    public zu2(ov6 ov6Var, boolean[] zArr, ArrayList arrayList, Context context, e eVar, int i) {
-        this.c = ov6Var;
+    public zu2(nv6 nv6Var, boolean[] zArr, ArrayList arrayList, Context context, e eVar, int i) {
+        this.c = nv6Var;
         this.d = zArr;
         this.e = arrayList;
         this.f = context;

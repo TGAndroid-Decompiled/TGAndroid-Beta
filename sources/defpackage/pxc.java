@@ -32,109 +32,112 @@ public final class pxc implements Runnable {
     public final Object c;
     public final Object d;
 
-    public pxc(x xVar, g6d g6dVar, String str) {
-        this.a = (byte) 8;
-        this.b = xVar;
-        this.d = g6dVar;
+    public pxc(ohc ohcVar, String str, String str2) {
+        this.a = (byte) 1;
+        this.b = ohcVar;
         this.c = str;
+        this.d = str2;
     }
 
     @Override
     public final void run() {
-        ysb ysbVar;
+        atb atbVar;
         Object obj;
         boolean z = true;
         int i = 0;
         switch (this.a) {
             case 0:
-                ((lhc) this.b).a((String) this.c, (String) this.d);
+                ((ohc) this.b).a((Long) this.d, (String) this.c);
                 return;
             case 1:
-                ((WalletEngine2) this.c).lambda$previewTonConnect$2((x75) this.d, (lhc) this.b);
+                ((ohc) this.b).a((String) this.c, (String) this.d);
                 return;
             case 2:
-                gyc gycVar = (gyc) this.b;
-                int[] iArr = (int[]) this.c;
-                Bitmap bitmap = (Bitmap) this.d;
-                gycVar.C = false;
-                hyc hycVar = gycVar.d0;
-                boolean z2 = hycVar.b1;
-                owc owcVar = hycVar.c;
+                ((WalletEngine2) this.d).lambda$previewTonConnect$2((w75) this.c, (ohc) this.b);
+                return;
+            case 3:
+                hyc hycVar = (hyc) this.b;
+                int[] iArr = (int[]) this.d;
+                Bitmap bitmap = (Bitmap) this.c;
+                hycVar.C = false;
+                iyc iycVar = hycVar.d0;
+                boolean z2 = iycVar.b1;
+                pwc pwcVar = iycVar.c;
                 if (!z2) {
-                    if (gycVar.u == null) {
-                        gycVar.u = Bitmap.createBitmap(288, 288, Bitmap.Config.ARGB_8888);
-                        if (owcVar.isShown() && owcVar.getAlpha() > 0.0f) {
-                            fyc fycVar = gycVar.r;
-                            fycVar.a(0.0f);
-                            fycVar.b = 1.0f;
+                    if (hycVar.u == null) {
+                        hycVar.u = Bitmap.createBitmap(288, 288, Bitmap.Config.ARGB_8888);
+                        if (pwcVar.isShown() && pwcVar.getAlpha() > 0.0f) {
+                            gyc gycVar = hycVar.r;
+                            gycVar.a(0.0f);
+                            gycVar.b = 1.0f;
                         }
                     }
-                    gycVar.u.setPixels(iArr, 0, 288, 0, 0, 288, 288);
-                    if (bitmap != null && gycVar.w == null) {
-                        gycVar.w = bitmap;
+                    hycVar.u.setPixels(iArr, 0, 288, 0, 0, 288, 288);
+                    if (bitmap != null && hycVar.w == null) {
+                        hycVar.w = bitmap;
                     }
-                    if (gycVar.D) {
-                        gycVar.c();
+                    if (hycVar.D) {
+                        hycVar.c();
                     }
-                    hycVar.h0();
+                    iycVar.h0();
                     return;
                 }
                 return;
-            case 3:
-                ryc rycVar = (ryc) this.b;
-                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, rycVar.getResourceProvider(), rycVar.getParentActivity());
-                alertDialog$Builder.a.S = ve6.M0(2131742774, null);
-                alertDialog$Builder.a.U = ve6.M0(2131742777, null);
-                alertDialog$Builder.g(ve6.M0(2131752562, null), null);
-                alertDialog$Builder.j(ve6.M0(2131742779, null), new x88(rycVar, (c) this.c, (p55) this.d, (byte) 23));
+            case 4:
+                syc sycVar = (syc) this.b;
+                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, sycVar.getResourceProvider(), sycVar.getParentActivity());
+                alertDialog$Builder.a.S = ue6.M0(2131742772, null);
+                alertDialog$Builder.a.U = ue6.M0(2131742775, null);
+                alertDialog$Builder.g(ue6.M0(2131752562, null), null);
+                alertDialog$Builder.j(ue6.M0(2131742777, null), new y88(sycVar, (c) this.d, (o55) this.c, (byte) 23));
                 alertDialog$Builder.c(-1);
                 alertDialog$Builder.o();
                 return;
-            case 4:
-                a1d a1dVar = (a1d) this.c;
-                gl.d3(new z0d((b1d) this.b, a1dVar, d1d.e(a1dVar.a, new zcb((File) this.d, (byte) 5))));
-                return;
             case 5:
+                b1d b1dVar = (b1d) this.d;
+                gl.d3(new a1d((c1d) this.b, b1dVar, e1d.e(b1dVar.a, new adb((File) this.c, (byte) 5))));
+                return;
+            case 6:
                 String str = (String) this.c;
-                String str2 = (String) this.d;
-                byte[] bArr = (byte[]) this.b;
+                String str2 = (String) this.b;
+                byte[] bArr = (byte[]) this.d;
                 int i2 = WearAuthListenerService.r;
                 str.getClass();
                 if (!str.equals("/tg-wear-auth/offer")) {
                     if (!str.equals("/tg-wear-auth/cancel")) {
-                        ae4.b("wear-auth: unexpected path ".concat(str));
+                        zd4.b("wear-auth: unexpected path ".concat(str));
                         return;
                     }
-                    ae4.b("wear-auth: cancel from " + str2);
-                    BigInteger bigInteger = b2d.a;
-                    ae4.b("wear-auth: cancel received; dropping session and dismissing sheet");
-                    b2d.d = null;
-                    yx0 yx0Var = b2d.c;
+                    zd4.b("wear-auth: cancel from " + str2);
+                    BigInteger bigInteger = c2d.a;
+                    zd4.b("wear-auth: cancel received; dropping session and dismissing sheet");
+                    c2d.d = null;
+                    yx0 yx0Var = c2d.c;
                     if (yx0Var != null) {
                         yx0Var.dismiss();
-                        b2d.c = null;
+                        c2d.c = null;
                         return;
                     }
                     return;
                 }
-                StringBuilder p = yo8.p("wear-auth: offer from ", str2, " (");
+                StringBuilder p = zo8.p("wear-auth: offer from ", str2, " (");
                 p.append(bArr.length);
                 p.append(" bytes)");
-                ae4.b(p.toString());
-                BigInteger bigInteger2 = b2d.a;
+                zd4.b(p.toString());
+                BigInteger bigInteger2 = c2d.a;
                 if (bArr.length != 272) {
-                    ae4.b("wear-auth: malformed offer (" + bArr.length + ")");
+                    zd4.b("wear-auth: malformed offer (" + bArr.length + ")");
                     return;
                 }
                 byte[] copyOfRange = Arrays.copyOfRange(bArr, 0, 16);
                 byte[] copyOfRange2 = Arrays.copyOfRange(bArr, 16, bArr.length);
-                dn2 dn2Var = b2d.d;
+                dn2 dn2Var = c2d.d;
                 if (dn2Var != null && Arrays.equals((byte[]) dn2Var.b, copyOfRange)) {
-                    ae4.b("wear-auth: duplicate offer (same sessionId) — ignoring");
+                    zd4.b("wear-auth: duplicate offer (same sessionId) — ignoring");
                     return;
                 }
-                ae4.b("wear-auth: new session " + b2d.c(copyOfRange) + " from " + str2);
-                b2d.d = new dn2(copyOfRange, copyOfRange2, str2);
+                zd4.b("wear-auth: new session " + c2d.c(copyOfRange) + " from " + str2);
+                c2d.d = new dn2(copyOfRange, copyOfRange2, str2);
                 Context context = LaunchActivity.H1;
                 if (context == null) {
                     context = a.b;
@@ -142,114 +145,114 @@ public final class pxc implements Runnable {
                 if (context != null) {
                     e S = LaunchActivity.S();
                     if (S != null) {
-                        ysbVar = S.getResourceProvider();
+                        atbVar = S.getResourceProvider();
                     } else {
-                        ysbVar = null;
+                        atbVar = null;
                     }
-                    yx0 yx0Var2 = b2d.c;
+                    yx0 yx0Var2 = c2d.c;
                     if (yx0Var2 != null) {
                         yx0Var2.dismiss();
-                        b2d.c = null;
+                        c2d.c = null;
                     }
-                    yx0 h = mm9.h(1, ysbVar, context, false);
+                    yx0 h = nm9.h(1, atbVar, context, false);
                     FrameLayout frameLayout = new FrameLayout(context);
                     h.N = frameLayout;
-                    int i3 = bgc.t0;
+                    int i3 = dgc.t0;
                     ArrayList arrayList = new ArrayList();
                     arrayList.clear();
                     for (int i4 = 0; i4 < 4; i4++) {
-                        if (bgc.h(i4).o()) {
+                        if (dgc.h(i4).o()) {
                             if (!ConnectionsManager.getInstance(i4).isTestBackend()) {
                                 i3 = i4;
                             }
                             arrayList.add(Integer.valueOf(i4));
                         }
                     }
-                    Collections.sort(arrayList, new esa((byte) 15));
+                    Collections.sort(arrayList, new fsa((byte) 15));
                     if (!arrayList.isEmpty()) {
                         FrameLayout frameLayout2 = new FrameLayout(context);
                         FrameLayout frameLayout3 = new FrameLayout(context);
                         int M = gl.M(14.0f);
-                        int i5 = ctb.i5;
-                        Drawable b0 = ctb.b0(M, ctb.v0(i5, ysbVar));
-                        wtb M2 = aub.M(i5);
+                        int i5 = etb.i5;
+                        Drawable b0 = etb.b0(M, etb.v0(i5, atbVar));
+                        ytb M2 = cub.M(i5);
                         frameLayout3.setBackground(b0);
-                        aub.j(frameLayout3, b0, M2, null, ysbVar);
+                        cub.j(frameLayout3, b0, M2, null, atbVar);
                         ne0 ne0Var = new ne0(context);
                         ne0Var.setRoundRadius(gl.M(14.0f));
                         ne0Var.getImageReceiver().B0 = true;
-                        bc0 bc0Var = new bc0((ysb) null);
-                        int[] iArr2 = {bgc.t0};
-                        TLRPC.User f = bgc.h(iArr2[0]).f();
+                        bc0 bc0Var = new bc0((atb) null);
+                        int[] iArr2 = {dgc.t0};
+                        TLRPC.User f = dgc.h(iArr2[0]).f();
                         bc0Var.q(f);
                         ne0Var.g(f, bc0Var);
-                        frameLayout3.addView(ne0Var, uxe.e(28, 28, 115));
+                        frameLayout3.addView(ne0Var, vxe.e(28, 28, 115));
                         ImageView imageView = new ImageView(context);
                         imageView.setScaleType(ImageView.ScaleType.CENTER);
-                        aub.s(imageView, ctb.r5, ysbVar, PorterDuff.Mode.SRC_IN);
+                        cub.s(imageView, etb.r5, atbVar, PorterDuff.Mode.SRC_IN);
                         imageView.setImageResource(2131230876);
-                        frameLayout3.addView(imageView, uxe.d(18, 18.0f, 21, 0.0f, 0.0f, 4.0f, 0.0f));
-                        frameLayout2.addView(frameLayout3, uxe.e(52, 28, 17));
+                        frameLayout3.addView(imageView, vxe.d(18, 18.0f, 21, 0.0f, 0.0f, 4.0f, 0.0f));
+                        frameLayout2.addView(frameLayout3, vxe.e(52, 28, 17));
                         frameLayout2.setPadding(gl.M(8.0f), gl.M(4.0f), gl.M(8.0f), 0);
-                        frameLayout.addView(frameLayout2, uxe.q(-2, -2, 0.0f, 51, 6, 4, 6, 0));
-                        f4f.a(frameLayout2);
+                        frameLayout.addView(frameLayout2, vxe.q(-2, -2, 0.0f, 51, 6, 4, 6, 0));
+                        g4f.a(frameLayout2);
                         if (arrayList.size() <= 1) {
                             frameLayout2.setVisibility(8);
                         }
-                        LinearLayout i6 = mm9.i(context, 1);
-                        frameLayout.addView(i6, uxe.e(-1, -1, 119));
+                        LinearLayout i6 = nm9.i(context, 1);
+                        frameLayout.addView(i6, vxe.e(-1, -1, 119));
                         ne0 ne0Var2 = new ne0(context);
-                        i6.addView(ne0Var2, uxe.s(130, 130, 49, 32.0f, 32.0f, 32.0f, 9.66f));
-                        ov6.d0(i3).f2(ne0Var2, "Utya3D", "😎", "130_130");
-                        int i7 = ctb.j5;
-                        TextView b = u5f.b(context, 20.0f, i7, true, ysbVar);
-                        mm9.p(b, 17, null, 2131742494);
-                        i6.addView(b, uxe.s(-1, -2, 49, 32.0f, 24.0f, 32.0f, 9.66f));
-                        TextView b2 = u5f.b(context, 14.0f, i7, false, null);
-                        mm9.p(b2, 17, null, 2131742495);
-                        i6.addView(b2, uxe.t(-1, -2, 49, 32, 0, 32, 24));
-                        o51 i8 = nsb.i(24, ysbVar, context, true);
-                        i8.setText(ve6.M0(2131747973, null));
-                        i6.addView(i8, uxe.t(-1, 48, 7, 12, 12, 12, 8));
-                        int i9 = ctb.a7;
+                        i6.addView(ne0Var2, vxe.s(130, 130, 49, 32.0f, 32.0f, 32.0f, 9.66f));
+                        nv6.d0(i3).f2(ne0Var2, "Utya3D", "😎", "130_130");
+                        int i7 = etb.j5;
+                        TextView b = v5f.b(context, 20.0f, i7, true, atbVar);
+                        nm9.p(b, 17, null, 2131742492);
+                        i6.addView(b, vxe.s(-1, -2, 49, 32.0f, 24.0f, 32.0f, 9.66f));
+                        TextView b2 = v5f.b(context, 14.0f, i7, false, null);
+                        nm9.p(b2, 17, null, 2131742493);
+                        i6.addView(b2, vxe.t(-1, -2, 49, 32, 0, 32, 24));
+                        o51 i8 = psb.i(24, atbVar, context, true);
+                        i8.setText(ue6.M0(2131747971, null));
+                        i6.addView(i8, vxe.t(-1, 48, 7, 12, 12, 12, 8));
+                        int i9 = etb.a7;
                         h.p0(i9);
                         h.I(i9);
                         frameLayout2.setOnClickListener(new wf(h, frameLayout3, arrayList, iArr2, bc0Var, ne0Var, (byte) 5));
-                        i8.setOnClickListener(new gnb(i8, iArr2, (byte) 25));
-                        b2d.c = h;
+                        i8.setOnClickListener(new hnb(i8, iArr2, (byte) 25));
+                        c2d.c = h;
                         h.show();
                         return;
                     }
                     return;
                 }
                 return;
-            case 6:
-                j3d j3dVar = (j3d) this.b;
-                i3d i3dVar = (i3d) this.c;
-                Bitmap bitmap2 = (Bitmap) this.d;
-                j3dVar.getClass();
-                if (j3d.f != null) {
-                    if ((i3dVar.d > 0 && i3dVar.e > 0) || bitmap2 == null) {
+            case 7:
+                k3d k3dVar = (k3d) this.b;
+                j3d j3dVar = (j3d) this.d;
+                Bitmap bitmap2 = (Bitmap) this.c;
+                k3dVar.getClass();
+                if (k3d.f != null) {
+                    if ((j3dVar.d > 0 && j3dVar.e > 0) || bitmap2 == null) {
                         z = false;
                     }
                     if (bitmap2 != null) {
-                        j3dVar.d.put(i3dVar.b, bitmap2);
+                        k3dVar.d.put(j3dVar.b, bitmap2);
                         if (z) {
-                            int i10 = i3dVar.d;
-                            int i11 = i3dVar.e;
+                            int i10 = j3dVar.d;
+                            int i11 = j3dVar.e;
                             if (i10 == 0) {
                                 if (i11 == 0) {
-                                    i3dVar.d = bitmap2.getWidth();
-                                    i3dVar.e = bitmap2.getHeight();
+                                    j3dVar.d = bitmap2.getWidth();
+                                    j3dVar.e = bitmap2.getHeight();
                                 } else {
-                                    i3dVar.d = (int) ((bitmap2.getWidth() / bitmap2.getHeight()) * i3dVar.e);
+                                    j3dVar.d = (int) ((bitmap2.getWidth() / bitmap2.getHeight()) * j3dVar.e);
                                 }
                             } else if (i11 == 0) {
-                                i3dVar.e = (int) ((bitmap2.getHeight() / bitmap2.getWidth()) * i3dVar.d);
+                                j3dVar.e = (int) ((bitmap2.getHeight() / bitmap2.getWidth()) * j3dVar.d);
                             }
                         }
                     }
-                    ArrayList arrayList2 = (ArrayList) j3d.f.remove(i3dVar.b);
+                    ArrayList arrayList2 = (ArrayList) k3d.f.remove(j3dVar.b);
                     if (arrayList2 != null) {
                         int size = arrayList2.size();
                         while (i < size) {
@@ -266,41 +269,48 @@ public final class pxc implements Runnable {
                     return;
                 }
                 return;
-            case 7:
-                h4d h4dVar = (h4d) this.b;
-                WebView webView = (WebView) this.c;
-                fy5 fy5Var = (fy5) this.d;
-                synchronized (h4dVar.a) {
-                    if (!h4dVar.u && h4dVar.o == webView && h4dVar.p == fy5Var && !h4dVar.r) {
-                        if (h4dVar.s) {
-                            ae4.d("WEB proxy: Base64 bridge installation timed out again; transport stopped");
-                            h4dVar.q();
+            case 8:
+                j4d j4dVar = (j4d) this.b;
+                WebView webView = (WebView) this.d;
+                ey5 ey5Var = (ey5) this.c;
+                synchronized (j4dVar.a) {
+                    if (!j4dVar.u && j4dVar.o == webView && j4dVar.p == ey5Var && !j4dVar.r) {
+                        if (j4dVar.s) {
+                            zd4.d("WEB proxy: Base64 bridge installation timed out again; transport stopped");
+                            j4dVar.q();
                             return;
                         }
-                        h4dVar.s = true;
-                        ae4.d("WEB proxy: Base64 bridge installation timed out; retrying once");
-                        h4dVar.h();
+                        j4dVar.s = true;
+                        zd4.d("WEB proxy: Base64 bridge installation timed out; retrying once");
+                        j4dVar.h();
                         return;
                     }
                     return;
                 }
             default:
-                ((x) this.b).p((g6d) this.d, (String) this.c);
+                ((x) this.b).p((h6d) this.d, (String) this.c);
                 return;
         }
-    }
-
-    public pxc(Object obj, Object obj2, Object obj3, boolean z, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.d = obj2;
-        this.b = obj3;
     }
 
     public pxc(Object obj, Object obj2, Object obj3, byte b) {
         this.a = b;
         this.b = obj;
-        this.c = obj2;
-        this.d = obj3;
+        this.d = obj2;
+        this.c = obj3;
+    }
+
+    public pxc(WalletEngine2 walletEngine2, w75 w75Var, ohc ohcVar) {
+        this.a = (byte) 2;
+        this.d = walletEngine2;
+        this.c = w75Var;
+        this.b = ohcVar;
+    }
+
+    public pxc(byte[] bArr, String str, String str2) {
+        this.a = (byte) 6;
+        this.c = str;
+        this.b = str2;
+        this.d = bArr;
     }
 }

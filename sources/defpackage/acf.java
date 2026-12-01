@@ -1,57 +1,23 @@
 package defpackage;
 public abstract class acf {
-    public static String a(ond ondVar) {
-        String str;
-        StringBuilder sb = new StringBuilder(ondVar.size());
-        for (int i = 0; i < ondVar.size(); i++) {
-            int j = ondVar.j(i);
-            if (j != 34) {
-                if (j != 39) {
-                    if (j != 92) {
-                        switch (j) {
-                            case 7:
-                                str = "\\a";
-                                break;
-                            case 8:
-                                str = "\\b";
-                                break;
-                            case 9:
-                                str = "\\t";
-                                break;
-                            case 10:
-                                str = "\\n";
-                                break;
-                            case 11:
-                                str = "\\v";
-                                break;
-                            case 12:
-                                str = "\\f";
-                                break;
-                            case 13:
-                                str = "\\r";
-                                break;
-                            default:
-                                if (j < 32 || j > 126) {
-                                    sb.append('\\');
-                                    sb.append((char) (((j >>> 6) & 3) + 48));
-                                    sb.append((char) (((j >>> 3) & 7) + 48));
-                                    j = (j & 7) + 48;
-                                }
-                                sb.append((char) j);
-                                continue;
-                                break;
-                        }
-                    } else {
-                        str = "\\\\";
+    public static String a(String str) {
+        int length = str.length();
+        int i = 0;
+        while (i < length) {
+            char charAt = str.charAt(i);
+            if (charAt >= 'a' && charAt <= 'z') {
+                char[] charArray = str.toCharArray();
+                while (i < length) {
+                    char c = charArray[i];
+                    if (c >= 'a' && c <= 'z') {
+                        charArray[i] = (char) (c ^ ' ');
                     }
-                } else {
-                    str = "\\'";
+                    i++;
                 }
-            } else {
-                str = "\\\"";
+                return String.valueOf(charArray);
             }
-            sb.append(str);
+            i++;
         }
-        return sb.toString();
+        return str;
     }
 }

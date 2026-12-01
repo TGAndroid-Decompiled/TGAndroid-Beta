@@ -22,11 +22,11 @@ public final class ge7 implements Runnable {
     public final Object e;
     public final Object f;
 
-    public ge7(nca ncaVar, TLRPC.TL_messages_editMessage tL_messages_editMessage, a87 a87Var, e eVar, boolean z) {
+    public ge7(oca ocaVar, TLRPC.TL_messages_editMessage tL_messages_editMessage, z77 z77Var, e eVar, boolean z) {
         this.a = (byte) 20;
-        this.c = ncaVar;
+        this.c = ocaVar;
         this.d = tL_messages_editMessage;
-        this.f = a87Var;
+        this.f = z77Var;
         this.e = eVar;
         this.b = z;
     }
@@ -61,12 +61,12 @@ public final class ge7 implements Runnable {
             }
             TLRPC.TL_photos_photo tL_photos_photo = (TLRPC.TL_photos_photo) tLObject;
             ArrayList<TLRPC.PhotoSize> arrayList = tL_photos_photo.photo.sizes;
-            TLRPC.PhotoSize x = vd4.x(arrayList, 150, false, null, false);
-            TLRPC.PhotoSize x2 = vd4.x(arrayList, 800, false, null, false);
+            TLRPC.PhotoSize x = ud4.x(arrayList, 150, false, null, false);
+            TLRPC.PhotoSize x2 = ud4.x(arrayList, 800, false, null, false);
             if (tL_photos_photo.photo.video_sizes.isEmpty()) {
                 y = null;
             } else {
-                y = vd4.y(1000, tL_photos_photo.photo.video_sizes);
+                y = ud4.y(1000, tL_photos_photo.photo.video_sizes);
             }
             TLRPC.TL_userProfilePhoto tL_userProfilePhoto = new TLRPC.TL_userProfilePhoto();
             X1.photo = tL_userProfilePhoto;
@@ -79,34 +79,34 @@ public final class ge7 implements Runnable {
             }
             if (x != null && yk3Var.i4 != null) {
                 i6 = ((e) yk3Var).currentAccount;
-                vd4.H(i6);
-                File L = vd4.L(x, null, true, true);
+                ud4.H(i6);
+                File L = ud4.L(x, null, true, true);
                 i7 = ((e) yk3Var).currentAccount;
-                vd4.H(i7);
-                vd4.L(yk3Var.i4, null, true, true).renameTo(L);
+                ud4.H(i7);
+                ud4.L(yk3Var.i4, null, true, true).renameTo(L);
                 StringBuilder sb = new StringBuilder();
                 sb.append(yk3Var.i4.volume_id);
                 sb.append("_");
-                String k = mm9.k(sb, yk3Var.i4.local_id, "@50_50");
+                String k = nm9.k(sb, yk3Var.i4.local_id, "@50_50");
                 StringBuilder sb2 = new StringBuilder();
                 sb2.append(x.location.volume_id);
                 sb2.append("_");
-                String k2 = mm9.k(sb2, x.location.local_id, "@50_50");
-                iq5 z = iq5.z();
+                String k2 = nm9.k(sb2, x.location.local_id, "@50_50");
+                hq5 z = hq5.z();
                 i8 = ((e) yk3Var).currentAccount;
-                z.O(k, k2, jq5.m(i8, 1, X1));
+                z.O(k, k2, iq5.m(i8, 1, X1));
             }
             if (y != null && str != null) {
                 i5 = ((e) yk3Var).currentAccount;
-                vd4.H(i5);
-                new File(str).renameTo(vd4.L(y, "mp4", true, true));
+                ud4.H(i5);
+                new File(str).renameTo(ud4.L(y, "mp4", true, true));
             } else if (x2 != null && yk3Var.j4 != null) {
                 i3 = ((e) yk3Var).currentAccount;
-                vd4.H(i3);
-                File L2 = vd4.L(x2, null, true, true);
+                ud4.H(i3);
+                File L2 = ud4.L(x2, null, true, true);
                 i4 = ((e) yk3Var).currentAccount;
-                vd4.H(i4);
-                vd4.L(yk3Var.j4, null, true, true).renameTo(L2);
+                ud4.H(i4);
+                ud4.L(yk3Var.j4, null, true, true).renameTo(L2);
             }
             yk3Var.getMessagesController().U0(X1.id);
             ArrayList arrayList2 = new ArrayList();
@@ -124,32 +124,32 @@ public final class ge7 implements Runnable {
         }
         yk3Var.i4 = fileLocation;
         yk3Var.j4 = fileLocation;
-        nr7 notificationCenter = yk3Var.getNotificationCenter();
+        or7 notificationCenter = yk3Var.getNotificationCenter();
         Object[] objArr = new Object[1];
         objArr[i9] = Integer.valueOf(fg7.s5);
         notificationCenter.k(2, objArr);
-        yk3Var.getNotificationCenter().k(nr7.j0, new Object[i9]);
+        yk3Var.getNotificationCenter().k(or7.j0, new Object[i9]);
         yk3Var.getUserConfig().u(true);
         i = ((e) yk3Var).currentAccount;
         fg7.s1(i).v4(0L, "USERPIC_SETUP");
-        yk3Var.p5();
+        yk3Var.q5();
         h31 h31Var = yk3Var.k4;
         if (h31Var != null) {
             y21 y21Var = (y21) h31Var.e;
             hn hnVar = y21Var.d;
             if (this.b) {
-                i2 = 2131742343;
+                i2 = 2131742341;
             } else {
-                i2 = 2131742345;
+                i2 = 2131742343;
             }
-            hnVar.c(ve6.M0(i2, null), true, true);
+            hnVar.c(ue6.M0(i2, null), true, true);
             y21Var.setProgress(1.0f);
             b21 button = y21Var.getButton();
             button.setScaleX(0.6f);
             button.setScaleY(0.6f);
             button.setAlpha(0.0f);
             button.setVisibility(0);
-            yo8.t(button.animate().scaleX(1.0f).scaleY(1.0f).alpha(1.0f), q53.h, 360L);
+            zo8.t(button.animate().scaleX(1.0f).scaleY(1.0f).alpha(1.0f), q53.h, 360L);
             h31 h31Var2 = yk3Var.k4;
             h31Var2.j = 5000;
             h31Var2.i(false);
@@ -158,20 +158,20 @@ public final class ge7 implements Runnable {
     }
 
     private final void b() {
-        f34 f34Var = (f34) this.c;
+        e34 e34Var = (e34) this.c;
         String str = (String) this.d;
         String str2 = (String) this.e;
         TLObject tLObject = (TLObject) this.f;
-        f34Var.a.remove(str2);
-        x34 x34Var = f34Var.b;
-        c34 c34Var = x34Var.k0;
-        HashMap hashMap = x34Var.m0;
-        boolean z = c34Var.w;
+        e34Var.a.remove(str2);
+        w34 w34Var = e34Var.b;
+        b34 b34Var = w34Var.k0;
+        HashMap hashMap = w34Var.m0;
+        boolean z = b34Var.w;
         boolean z2 = this.b;
-        if (z && c34Var.x.equals(str)) {
-            x34Var.k0.E(str, "", false, true, z2, str2, tLObject);
+        if (z && b34Var.x.equals(str)) {
+            w34Var.k0.E(str, "", false, true, z2, str2, tLObject);
         } else if (z2 && (!(tLObject instanceof TLRPC.messages_BotResults) || ((TLRPC.messages_BotResults) tLObject).results.isEmpty())) {
-            f34Var.a(str, false);
+            e34Var.a(str, false);
         } else if ((tLObject instanceof TLRPC.messages_BotResults) && !hashMap.containsKey(str2)) {
             hashMap.put(str2, (TLRPC.messages_BotResults) tLObject);
         }
@@ -182,15 +182,15 @@ public final class ge7 implements Runnable {
     }
 
     private final void d() {
-        ((p) this.c).x0(this.b, (String) this.d, (String) this.e, (TL_account.updatePasswordSettings) this.f);
+        ((p) this.c).y0(this.b, (String) this.d, (String) this.e, (TL_account.updatePasswordSettings) this.f);
     }
 
     private final void e() {
-        ((p) this.c).w0((TLRPC.TL_error) this.d, this.b, (TLObject) this.e, (String) this.f);
+        ((p) this.c).x0((TLRPC.TL_error) this.d, this.b, (TLObject) this.e, (String) this.f);
     }
 
     private final void f() {
-        un9.f((e) this.e, (Context) this.c, (ysb) this.d, (en9) this.f, this.b);
+        vn9.f((e) this.e, (Context) this.c, (atb) this.d, (fn9) this.f, this.b);
     }
 
     private final void g() {
@@ -198,64 +198,64 @@ public final class ge7 implements Runnable {
     }
 
     private final void h() {
-        nca ncaVar = (nca) this.c;
+        oca ocaVar = (oca) this.c;
         TLObject tLObject = (TLObject) this.e;
-        yba ybaVar = (yba) this.f;
-        ncaVar.h0(((TLRPC.Message) this.d).id, this.b);
+        aca acaVar = (aca) this.f;
+        ocaVar.h0(((TLRPC.Message) this.d).id, this.b);
         if (tLObject instanceof TLRPC.TL_messages_addPollAnswer) {
             TLRPC.PollAnswer pollAnswer = ((TLRPC.TL_messages_addPollAnswer) tLObject).answer;
             TLRPC.InputMedia inputMedia = pollAnswer.input_media;
             if (inputMedia instanceof TLRPC.TL_inputMediaPhoto) {
-                pollAnswer.input_media = ybaVar.t;
+                pollAnswer.input_media = acaVar.t;
             } else if (inputMedia instanceof TLRPC.TL_inputMediaDocument) {
-                pollAnswer.input_media = ybaVar.t;
+                pollAnswer.input_media = acaVar.t;
             }
         } else if (tLObject instanceof TLRPC.TL_messages_sendMedia) {
             TLRPC.TL_messages_sendMedia tL_messages_sendMedia = (TLRPC.TL_messages_sendMedia) tLObject;
             TLRPC.InputMedia inputMedia2 = tL_messages_sendMedia.media;
             if (inputMedia2 instanceof TLRPC.TL_inputMediaPhoto) {
-                tL_messages_sendMedia.media = ybaVar.t;
+                tL_messages_sendMedia.media = acaVar.t;
             } else if (inputMedia2 instanceof TLRPC.TL_inputMediaDocument) {
-                tL_messages_sendMedia.media = ybaVar.t;
+                tL_messages_sendMedia.media = acaVar.t;
             }
         } else if (tLObject instanceof TL_ephemeral.TL_sendMessage) {
-            TLObject tLObject2 = ybaVar.c;
+            TLObject tLObject2 = acaVar.c;
             if (tLObject2 instanceof TLRPC.TL_messages_sendMedia) {
                 TLRPC.TL_messages_sendMedia tL_messages_sendMedia2 = (TLRPC.TL_messages_sendMedia) tLObject2;
                 TLRPC.InputMedia inputMedia3 = tL_messages_sendMedia2.media;
                 if (inputMedia3 instanceof TLRPC.TL_inputMediaPhoto) {
-                    tL_messages_sendMedia2.media = ybaVar.t;
+                    tL_messages_sendMedia2.media = acaVar.t;
                 } else if (inputMedia3 instanceof TLRPC.TL_inputMediaDocument) {
-                    tL_messages_sendMedia2.media = ybaVar.t;
+                    tL_messages_sendMedia2.media = acaVar.t;
                 }
             }
             TL_ephemeral.TL_sendMessage tL_sendMessage = (TL_ephemeral.TL_sendMessage) tLObject;
             TLRPC.InputMedia inputMedia4 = tL_sendMessage.media;
             if (inputMedia4 instanceof TLRPC.TL_inputMediaPhoto) {
-                tL_sendMessage.media = ybaVar.t;
+                tL_sendMessage.media = acaVar.t;
             } else if (inputMedia4 instanceof TLRPC.TL_inputMediaDocument) {
-                tL_sendMessage.media = ybaVar.t;
+                tL_sendMessage.media = acaVar.t;
             }
         } else if (tLObject instanceof TLRPC.TL_messages_editMessage) {
             TLRPC.TL_messages_editMessage tL_messages_editMessage = (TLRPC.TL_messages_editMessage) tLObject;
             TLRPC.InputMedia inputMedia5 = tL_messages_editMessage.media;
             if (inputMedia5 instanceof TLRPC.TL_inputMediaPhoto) {
-                tL_messages_editMessage.media = ybaVar.t;
+                tL_messages_editMessage.media = acaVar.t;
             } else if (inputMedia5 instanceof TLRPC.TL_inputMediaDocument) {
-                tL_messages_editMessage.media = ybaVar.t;
+                tL_messages_editMessage.media = acaVar.t;
             }
         }
-        ybaVar.p = true;
-        ncaVar.L(ybaVar, -1);
+        acaVar.p = true;
+        ocaVar.L(acaVar, -1);
     }
 
     private final void i() {
         TLRPC.Message message;
-        nca ncaVar = (nca) this.c;
+        oca ocaVar = (oca) this.c;
         TLRPC.TL_messages_editMessage tL_messages_editMessage = (TLRPC.TL_messages_editMessage) this.d;
-        a87 a87Var = (a87) this.f;
-        int sendRequest = ncaVar.getConnectionsManager().sendRequest(tL_messages_editMessage, new jh2(ncaVar, this.b, a87Var, tL_messages_editMessage, (e) this.e, (byte) 4));
-        if (a87Var != null && (message = a87Var.k) != null) {
+        z77 z77Var = (z77) this.f;
+        int sendRequest = ocaVar.getConnectionsManager().sendRequest(tL_messages_editMessage, new jh2(ocaVar, this.b, z77Var, tL_messages_editMessage, (e) this.e, (byte) 4));
+        if (z77Var != null && (message = z77Var.k) != null) {
             message.reqId = sendRequest;
         }
     }
@@ -270,8 +270,8 @@ public final class ge7 implements Runnable {
         TLRPC.TL_messages_stickerSet tL_messages_stickerSet = (TLRPC.TL_messages_stickerSet) this.c;
         TLRPC.Document document2 = (TLRPC.Document) this.d;
         ov1 ov1Var = (ov1) this.f;
-        File w = cdb.w(eVar.getCurrentAccount(), "webp");
-        int o = vja.o();
+        File w = ddb.w(eVar.getCurrentAccount(), "webp");
+        int o = wja.o();
         if (o != 0) {
             if (o != 2) {
                 i = 2560;
@@ -291,43 +291,43 @@ public final class ge7 implements Runnable {
         try {
             createBitmap.compress(Bitmap.CompressFormat.WEBP, 100, new FileOutputStream(w));
         } catch (Throwable th) {
-            ae4.g(th, true);
+            zd4.g(th, true);
         }
         createBitmap.recycle();
         ArrayList arrayList = new ArrayList();
-        sr6 sr6Var = new sr6(0, w.getAbsolutePath(), 0, false, 0, 0);
-        arrayList.add(sr6Var);
-        qjc qjcVar = new qjc();
-        qjcVar.a = (byte) 0;
-        qjcVar.C = tL_messages_stickerSet;
-        vd4.H(bgc.t0);
-        qjcVar.j = vd4.L(document2, null, true, true).getAbsolutePath();
-        qjcVar.c = 0.0f;
-        qjcVar.d = 0.0f;
-        qjcVar.f = 1.0f;
-        qjcVar.g = 1.0f;
+        rr6 rr6Var = new rr6(0, w.getAbsolutePath(), 0, false, 0, 0);
+        arrayList.add(rr6Var);
+        tjc tjcVar = new tjc();
+        tjcVar.a = (byte) 0;
+        tjcVar.C = tL_messages_stickerSet;
+        ud4.H(dgc.t0);
+        tjcVar.j = ud4.L(document2, null, true, true).getAbsolutePath();
+        tjcVar.c = 0.0f;
+        tjcVar.d = 0.0f;
+        tjcVar.f = 1.0f;
+        tjcVar.g = 1.0f;
         int floor = (int) Math.floor(f2 * 0.5d);
-        qjcVar.q = floor;
-        qjcVar.r = floor;
-        qjcVar.v = 2.0f;
-        qjcVar.B = document2;
-        if (a87.K2(document2, true) || a87.N4(document2)) {
-            boolean K2 = a87.K2(document2, true);
-            byte b2 = qjcVar.b;
+        tjcVar.q = floor;
+        tjcVar.r = floor;
+        tjcVar.v = 2.0f;
+        tjcVar.B = document2;
+        if (z77.K2(document2, true) || z77.N4(document2)) {
+            boolean K2 = z77.K2(document2, true);
+            byte b2 = tjcVar.b;
             if (K2) {
                 b = 1;
             } else {
                 b = 4;
             }
-            qjcVar.b = (byte) (b2 | b);
+            tjcVar.b = (byte) (b2 | b);
         }
         ArrayList arrayList2 = new ArrayList();
-        sr6Var.p = arrayList2;
-        arrayList2.add(qjcVar);
-        sr6Var.t = 3000L;
-        if (a87.K2(document2, true)) {
-            vd4.H(bgc.t0);
-            File L = vd4.L(document2, null, true, true);
+        rr6Var.p = arrayList2;
+        arrayList2.add(tjcVar);
+        rr6Var.t = 3000L;
+        if (z77.K2(document2, true)) {
+            ud4.H(dgc.t0);
+            File L = ud4.L(document2, null, true, true);
             if (L != null) {
                 try {
                     RLottieNative a = RLottieNative.a(L.getAbsolutePath(), null, null, null, 0, null);
@@ -342,13 +342,13 @@ public final class ge7 implements Runnable {
                         d = 1000.0d;
                         d2 = 0.0d;
                     }
-                    sr6Var.t = (long) (d2 * d);
+                    rr6Var.t = (long) (d2 * d);
                 } catch (Exception e) {
-                    ae4.g(e, true);
+                    zd4.g(e, true);
                 }
             }
-        } else if (a87.N4(document2)) {
-            sr6Var.t = (long) (a87.H0(document2) * 1000.0d);
+        } else if (z77.N4(document2)) {
+            rr6Var.t = (long) (z77.H0(document2) * 1000.0d);
         }
         PhotoViewer.r0().T1(eVar.getParentActivity(), null, eVar.getResourceProvider());
         PhotoViewer.r0().o1(arrayList, 0, 11, false, new Object(), ov1Var);
@@ -369,10 +369,10 @@ public final class ge7 implements Runnable {
 
     private final void k() {
         int i;
-        ugb ugbVar = (ugb) this.c;
+        vgb vgbVar = (vgb) this.c;
         Bitmap bitmap = (Bitmap) this.d;
         File file = (File) this.e;
-        cdb cdbVar = (cdb) this.f;
+        ddb ddbVar = (ddb) this.f;
         try {
             Bitmap.CompressFormat compressFormat = Bitmap.CompressFormat.JPEG;
             if (this.b) {
@@ -382,13 +382,13 @@ public final class ge7 implements Runnable {
             }
             bitmap.compress(compressFormat, i, new FileOutputStream(file));
         } catch (Exception e) {
-            ae4.g(e, true);
+            zd4.g(e, true);
         }
-        gl.d3(new pxa(ugbVar, cdbVar, file, (byte) 20));
+        gl.d3(new qxa(vgbVar, ddbVar, file, (byte) 21));
     }
 
     private final void l() {
-        ((scc) this.c).z0((TLObject) this.d, this.b, (String) this.e, (TL_account.passwordInputSettings) this.f);
+        ((ucc) this.c).A0((TLObject) this.d, this.b, (String) this.e, (TL_account.passwordInputSettings) this.f);
     }
 
     @Override

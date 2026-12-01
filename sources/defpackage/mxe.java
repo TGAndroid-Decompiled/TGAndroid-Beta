@@ -1,29 +1,41 @@
 package defpackage;
 
-import com.google.android.gms.tasks.Task;
-import java.util.concurrent.Executor;
+import android.content.Context;
+import com.google.android.gms.tasks.TaskExecutors;
+import org.telegram.messenger.a;
 public abstract class mxe {
-    public static l26 a() {
-        String a;
-        k26 k26Var = (k26) vj7.c().a(k26.class);
-        nge ngeVar = k26Var.b;
-        ngeVar.getClass();
-        b8f b8fVar = k26Var.a;
-        l26 l26Var = new l26(ngeVar, b8fVar, (Executor) k26Var.c.a.get());
-        ?? obj = new Object();
-        obj.c = l26Var.f;
-        mxd mxdVar = new mxd((byte) 7);
-        mxdVar.c = l26.e();
-        obj.d = new qye(mxdVar);
-        px pxVar = new px((rda) obj, 1);
-        Task task = b8fVar.e;
-        if (task.isSuccessful()) {
-            a = (String) task.getResult();
-        } else {
-            a = y56.c.a(b8fVar.g);
+    public static void a(String str, g26 g26Var, f26 f26Var) {
+        b(str, g26Var, f26Var, false);
+    }
+
+    public static void b(String str, g26 g26Var, f26 f26Var, boolean z) {
+        if (z) {
+            try {
+                Context context = a.b;
+                synchronized (vj7.b) {
+                    try {
+                        vj7.d(context, TaskExecutors.MAIN_THREAD);
+                    } finally {
+                    }
+                }
+            } catch (IllegalStateException e) {
+                if (!z) {
+                    b(str, g26Var, f26Var, true);
+                    return;
+                }
+                f26Var.l(e);
+                zd4.g(e, false);
+                return;
+            } catch (Exception e2) {
+                f26Var.l(e2);
+                zd4.g(e2, true);
+                return;
+            } catch (Throwable th) {
+                f26Var.l(null);
+                zd4.g(th, false);
+                return;
+            }
         }
-        nsb.c(1, new rd1(b8fVar, pxVar, rre.ON_DEVICE_LANGUAGE_IDENTIFICATION_CREATE, a, (byte) 3));
-        ((nge) l26Var.d.get()).b.incrementAndGet();
-        return l26Var;
+        nxe.a().c(str).addOnSuccessListener(new t25(g26Var, (byte) 20)).addOnFailureListener(new t25(f26Var, (byte) 21));
     }
 }

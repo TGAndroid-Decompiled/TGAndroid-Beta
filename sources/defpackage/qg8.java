@@ -1,119 +1,95 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.animation.AnimatorSet;
-import android.animation.ObjectAnimator;
-import android.util.Property;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
+import android.view.SurfaceView;
+import android.view.TextureView;
 import android.view.View;
+import android.view.ViewGroup;
+import android.widget.ImageView;
 import org.telegram.ui.PhotoViewer;
-public final class qg8 extends AnimatorListenerAdapter {
-    public final byte a;
-    public final boolean b;
-    public final PhotoViewer c;
+public final class qg8 extends hx {
+    public final byte h;
+    public final Object n;
 
-    public qg8(PhotoViewer photoViewer, boolean z, byte b) {
-        this.a = b;
-        this.c = photoViewer;
-        this.b = z;
+    public qg8(byte b, Context context, Object obj) {
+        super(context);
+        this.h = b;
+        this.n = obj;
     }
 
     @Override
-    public final void onAnimationCancel(Animator animator) {
-        byte b = this.a;
-        PhotoViewer photoViewer = this.c;
-        switch (b) {
-            case 1:
-                if (animator.equals(photoViewer.x)) {
-                    photoViewer.x = null;
-                    return;
-                }
-                return;
-            case 2:
-                if (animator.equals(photoViewer.M)) {
-                    photoViewer.M = null;
-                    return;
-                }
-                return;
-            case 3:
-                photoViewer.a8 = null;
+    public final void draw(Canvas canvas) {
+        switch (this.h) {
+            case 0:
+                Drawable[] drawableArr = PhotoViewer.e9;
+                super.draw(canvas);
                 return;
             default:
-                super.onAnimationCancel(animator);
+                super.draw(canvas);
                 return;
         }
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        int i;
-        byte b = this.a;
-        boolean z = this.b;
-        PhotoViewer photoViewer = this.c;
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        switch (this.h) {
+            case 0:
+                PhotoViewer photoViewer = (PhotoViewer) this.n;
+                if (view == photoViewer.E3 && photoViewer.g4) {
+                    return true;
+                }
+                return super.drawChild(canvas, view, j);
+            default:
+                return super.drawChild(canvas, view, j);
+        }
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        byte b = this.h;
+        Object obj = this.n;
         switch (b) {
             case 0:
-                if (!z) {
-                    photoViewer.i3.setVisibility(8);
-                    return;
+                super.onMeasure(i, i2);
+                PhotoViewer photoViewer = (PhotoViewer) obj;
+                ImageView imageView = photoViewer.x3;
+                if (imageView != null) {
+                    ViewGroup.LayoutParams layoutParams = imageView.getLayoutParams();
+                    layoutParams.width = getMeasuredWidth();
+                    layoutParams.height = getMeasuredHeight();
                 }
-                return;
-            case 1:
-                if (animator.equals(photoViewer.x)) {
-                    if (!z) {
-                        photoViewer.Y0.setVisibility(4);
+                TextureView textureView = photoViewer.C2;
+                if (textureView instanceof rjc) {
+                    textureView.setPivotX(textureView.getMeasuredWidth() / 2);
+                    photoViewer.F2.setPivotX(photoViewer.C2.getMeasuredWidth() / 2);
+                } else {
+                    if (textureView != null) {
+                        textureView.setPivotX(0.0f);
                     }
-                    photoViewer.x = null;
-                    return;
-                }
-                return;
-            case 2:
-                if (animator.equals(photoViewer.M)) {
-                    if (!z) {
-                        photoViewer.G.setVisibility(4);
-                        if (photoViewer.j0.getTag() != null) {
-                            photoViewer.j0.setVisibility(4);
-                        }
-                        if (photoViewer.R1.getTag() != null) {
-                            photoViewer.R1.setVisibility(4);
-                        }
+                    SurfaceView surfaceView = photoViewer.D2;
+                    if (surfaceView != null) {
+                        surfaceView.setPivotX(0.0f);
                     }
-                    photoViewer.M = null;
-                    return;
+                    photoViewer.F2.setPivotX(0.0f);
                 }
+                photoViewer.s();
                 return;
             default:
-                if (animator.equals(photoViewer.a8)) {
-                    photoViewer.a8 = new AnimatorSet();
-                    if (z) {
-                        photoViewer.U7.setVisibility(0);
-                        photoViewer.V7.setVisibility(0);
-                        AnimatorSet animatorSet = photoViewer.a8;
-                        sh8 sh8Var = photoViewer.U7;
-                        Property property = View.TRANSLATION_Y;
-                        animatorSet.playTogether(ObjectAnimator.ofFloat(sh8Var, property, 0.0f), ObjectAnimator.ofFloat(photoViewer.V7, property, 0.0f));
-                    } else {
-                        if (photoViewer.R4) {
-                            photoViewer.k0.setVisibility(8);
-                            photoViewer.k0.setAlpha(0.0f);
-                            View view = photoViewer.k0;
-                            if (photoViewer.d2 == 11) {
-                                i = -16777216;
-                            } else {
-                                i = 2130706432;
-                            }
-                            view.setBackgroundColor(i);
-                        }
-                        photoViewer.U7.setVisibility(4);
-                        photoViewer.V7.setVisibility(4);
-                        AnimatorSet animatorSet2 = photoViewer.a8;
-                        uo0 uo0Var = photoViewer.Q0;
-                        Property property2 = View.TRANSLATION_Y;
-                        animatorSet2.playTogether(ObjectAnimator.ofFloat(uo0Var, property2, 0.0f), ObjectAnimator.ofFloat(photoViewer.Q0, View.ALPHA, 1.0f), ObjectAnimator.ofFloat(photoViewer.T0, property2, 0.0f));
+                super.onMeasure(i, i2);
+                a4d a4dVar = (a4d) obj;
+                if (a4dVar.f != null) {
+                    ViewGroup.LayoutParams layoutParams2 = a4dVar.d.getLayoutParams();
+                    layoutParams2.width = getMeasuredWidth();
+                    layoutParams2.height = getMeasuredHeight();
+                    ImageView imageView2 = a4dVar.e;
+                    if (imageView2 != null) {
+                        ViewGroup.LayoutParams layoutParams3 = imageView2.getLayoutParams();
+                        layoutParams3.width = getMeasuredWidth();
+                        layoutParams3.height = getMeasuredHeight();
+                        return;
                     }
-                    photoViewer.a8.addListener(new ta8(this, (byte) 12));
-                    photoViewer.a8.setDuration(200L);
-                    photoViewer.a8.setInterpolator(gl.F);
-                    photoViewer.a8.start();
                     return;
                 }
                 return;

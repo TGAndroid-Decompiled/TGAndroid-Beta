@@ -1,82 +1,44 @@
 package defpackage;
 
-import java.util.Collection;
 import java.util.Iterator;
-public final class ofd extends cga {
-    public final oq2 b;
-    public final uhd c;
+import java.util.Map;
+public final class ofd extends rrf {
+    public final transient rhd h;
+    public final transient Object[] n;
+    public final transient boolean r;
 
-    public ofd(uhd uhdVar, oq2 oq2Var) {
-        super((byte) 2);
-        this.c = uhdVar;
-        oq2Var.getClass();
-        this.b = oq2Var;
-    }
-
-    @Override
-    public final void clear() {
-        Iterator it = iterator();
-        while (true) {
-            d3 d3Var = (d3) it;
-            if (d3Var.hasNext()) {
-                d3Var.next();
-                d3Var.remove();
-            } else {
-                return;
-            }
-        }
+    public ofd(rhd rhdVar, Object[] objArr) {
+        super((byte) 3);
+        this.h = rhdVar;
+        this.n = objArr;
+        this.r = true;
     }
 
     @Override
     public final boolean contains(Object obj) {
-        return this.b.containsKey(obj);
-    }
-
-    @Override
-    public final boolean containsAll(Collection collection) {
-        return this.b.keySet().containsAll(collection);
-    }
-
-    @Override
-    public final boolean equals(Object obj) {
-        if (this != obj && !this.b.keySet().equals(obj)) {
-            return false;
-        }
-        return true;
-    }
-
-    @Override
-    public final int hashCode() {
-        return this.b.keySet().hashCode();
-    }
-
-    @Override
-    public final boolean isEmpty() {
-        return this.b.isEmpty();
-    }
-
-    @Override
-    public final Iterator iterator() {
-        return new d3(this, this.b.entrySet().iterator(), (byte) 7);
-    }
-
-    @Override
-    public final boolean remove(Object obj) {
-        Collection collection = (Collection) this.b.remove(obj);
-        if (collection != null) {
-            int size = collection.size();
-            collection.clear();
-            this.c.d -= size;
-            if (size > 0) {
+        if (obj instanceof Map.Entry) {
+            Map.Entry entry = (Map.Entry) obj;
+            Object key = entry.getKey();
+            Object value = entry.getValue();
+            if (value != null && value.equals(this.h.get(key))) {
                 return true;
             }
-            return false;
         }
         return false;
     }
 
     @Override
+    public final int h(Object[] objArr) {
+        return l().h(objArr);
+    }
+
+    @Override
+    public final Iterator iterator() {
+        return l().listIterator(0);
+    }
+
+    @Override
     public final int size() {
-        return this.b.size();
+        return this.r ? 1 : 0;
     }
 }

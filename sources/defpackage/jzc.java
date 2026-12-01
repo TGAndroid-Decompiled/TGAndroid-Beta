@@ -1,67 +1,96 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.text.style.ReplacementSpan;
-public final class jzc extends ReplacementSpan {
-    public final String a;
-    public final String b;
-    public final boolean c;
-    public float d;
-    public int e;
-    public int f;
-    public lzc h;
-    public lzc n;
-    public final mzc r;
+import android.view.KeyEvent;
+import android.widget.EditText;
+import android.widget.TextView;
+import org.telegram.ui.Wallet.WalletEngine2;
+public final class jzc implements TextView.OnEditorActionListener {
+    public final byte a;
+    public final Object b;
 
-    public jzc(mzc mzcVar, String str, boolean z, boolean z2) {
-        String str2;
-        this.r = mzcVar;
-        this.a = str;
-        if (z) {
-            str2 = mzcVar.Q;
-        } else {
-            str2 = "";
-        }
-        this.b = str2;
-        this.c = z2;
-    }
-
-    public final int a() {
-        int i = this.e;
-        return Math.round((mzc.T.getInterpolation(this.r.J) * (this.f - i)) + i);
+    public jzc(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
     @Override
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        Canvas canvas2;
-        Paint paint2;
-        int i6;
-        float textSize = paint.getTextSize();
-        if (this.c) {
-            paint.setTextSize((28.0f * textSize) / 44.0f);
+    public final boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
+        boolean z;
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                pzc pzcVar = (pzc) obj;
+                if (i == 6) {
+                    o51 o51Var = pzcVar.e0;
+                    if (o51Var.e0) {
+                        o51Var.performClick();
+                        return true;
+                    }
+                }
+                return false;
+            case 1:
+                e0d e0dVar = (e0d) obj;
+                if (i != 6) {
+                    return false;
+                }
+                e0dVar.n0();
+                return true;
+            default:
+                q0d q0dVar = (q0d) obj;
+                EditText editText = q0dVar.a;
+                if (keyEvent != null && (keyEvent.getKeyCode() == 66 || keyEvent.getKeyCode() == 160)) {
+                    z = true;
+                } else {
+                    z = false;
+                }
+                if (i != 5 && !z) {
+                    return false;
+                }
+                if (keyEvent != null && (keyEvent.getAction() != 1 || keyEvent.isCanceled())) {
+                    return true;
+                }
+                String lowerCase = editText.getText().toString().trim().toLowerCase();
+                if (!lowerCase.isEmpty() && q0dVar.b()) {
+                    q0dVar.setError(false);
+                    q0dVar.a();
+                    Runnable runnable = q0dVar.r;
+                    if (runnable == null) {
+                        return true;
+                    }
+                    editText.post(runnable);
+                    return true;
+                }
+                String str = null;
+                if (!lowerCase.isEmpty()) {
+                    String[] mnemonicWordlist = WalletEngine2.getMnemonicWordlist();
+                    int length = mnemonicWordlist.length;
+                    int i2 = 0;
+                    while (true) {
+                        if (i2 < length) {
+                            String str2 = mnemonicWordlist[i2];
+                            if (str2.startsWith(lowerCase)) {
+                                str = str2;
+                            } else {
+                                i2++;
+                            }
+                        }
+                    }
+                }
+                if (str != null) {
+                    editText.setText(str);
+                    editText.setSelection(str.length());
+                    q0dVar.setError(false);
+                    q0dVar.a();
+                    Runnable runnable2 = q0dVar.r;
+                    if (runnable2 == null) {
+                        return true;
+                    }
+                    editText.post(runnable2);
+                    return true;
+                }
+                q0dVar.setError(true);
+                return true;
         }
-        float f2 = f - this.d;
-        lzc lzcVar = this.n;
-        if (lzcVar != null) {
-            paint2 = paint;
-            i6 = i4;
-            canvas2 = canvas;
-            lzcVar.b(canvas2, paint2, this.b, f2, i6);
-        } else {
-            canvas2 = canvas;
-            paint2 = paint;
-            i6 = i4;
-        }
-        this.h.b(canvas2, paint2, this.a, f2, i6);
-        paint2.setTextSize(textSize);
-    }
-
-    @Override
-    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
-        if (fontMetricsInt != null) {
-            paint.getFontMetricsInt(fontMetricsInt);
-        }
-        return a();
     }
 }

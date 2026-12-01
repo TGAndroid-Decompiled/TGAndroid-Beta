@@ -1,12 +1,55 @@
 package defpackage;
 
-import android.view.View;
-public final class pv9 extends wl0 {
+import android.graphics.SurfaceTexture;
+import android.view.Surface;
+import android.view.TextureView;
+import org.telegram.messenger.voip.VoIPService;
+public final class pv9 implements TextureView.SurfaceTextureListener {
+    public final yv9 a;
+
+    public pv9(yv9 yv9Var) {
+        this.a = yv9Var;
+    }
+
     @Override
-    public final ul0 c(View view, ml0 ml0Var, boolean z) {
-        ul0 c = super.c(view, ml0Var, z);
-        c.P = new x15(gl.O(1.1f), (Math.round(68.85f) << 24) | 16777215, gl.O(1.05f), (Math.round(58.65f) << 24) | 16777215, gl.O(1.15f), -16777216, 0.02f, 0.03f, 0.33f, 3.8f);
-        c.invalidateSelf();
-        return c;
+    public final void onSurfaceTextureAvailable(SurfaceTexture surfaceTexture, int i, int i2) {
+        Surface surface = new Surface(surfaceTexture);
+        yv9 yv9Var = this.a;
+        yv9Var.r0 = surface;
+        yv9Var.v();
+    }
+
+    @Override
+    public final boolean onSurfaceTextureDestroyed(SurfaceTexture surfaceTexture) {
+        yv9 yv9Var = this.a;
+        Surface surface = yv9Var.r0;
+        yv9Var.r0 = null;
+        hd6 hd6Var = new hd6(surface, surfaceTexture, (byte) 3);
+        VoIPService sharedInstance = VoIPService.getSharedInstance();
+        if (yv9Var.s0 && sharedInstance != null) {
+            yv9Var.s0 = false;
+            sharedInstance.setRtmpStreamVideoOutput(null, hd6Var);
+        } else {
+            yv9Var.s0 = false;
+            hd6Var.run();
+        }
+        return false;
+    }
+
+    @Override
+    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
+        yv9 yv9Var = this.a;
+        if (!yv9Var.u0) {
+            yv9Var.u0 = true;
+            gl.r(yv9Var.M0);
+            yv9Var.w.setVisibility(8);
+            yv9Var.x.setVisibility(8);
+            yv9Var.p();
+            yv9Var.j();
+        }
+    }
+
+    @Override
+    public final void onSurfaceTextureSizeChanged(SurfaceTexture surfaceTexture, int i, int i2) {
     }
 }

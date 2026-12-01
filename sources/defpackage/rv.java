@@ -13,7 +13,7 @@ public final class rv implements Runnable {
     public static final rv b = new rv((byte) 14);
     public final byte a;
 
-    public rv(ic9 ic9Var, int i) {
+    public rv(jc9 jc9Var, int i) {
         this.a = (byte) 1;
     }
 
@@ -29,11 +29,11 @@ public final class rv implements Runnable {
             case 5:
                 return;
             case 6:
-                ArrayList arrayList = cq3.j;
+                ArrayList arrayList = bq3.j;
                 if (arrayList != null && !arrayList.isEmpty()) {
-                    ArrayList arrayList2 = cq3.j;
-                    cq3.j = null;
-                    if (cq3.k == null) {
+                    ArrayList arrayList2 = bq3.j;
+                    bq3.j = null;
+                    if (bq3.k == null) {
                         int max = Math.max(1, Runtime.getRuntime().availableProcessors());
                         ?? obj = new Object();
                         obj.a = new ArrayList(10);
@@ -42,27 +42,27 @@ public final class rv implements Runnable {
                         obj.i = new p1(obj, (byte) 26);
                         obj.d = max;
                         obj.f = Utilities.b.nextInt();
-                        cq3.k = obj;
+                        bq3.k = obj;
                     }
                     Utilities.e.c(new re(arrayList2, (byte) 4));
                     return;
                 }
-                cq3.j = null;
+                bq3.j = null;
                 return;
             case 7:
                 try {
-                    int i = q6c.a;
+                    int i = s6c.a;
                     Trace.beginSection("EmojiCompat.EmojiCompatInitializer.run");
-                    if (qy3.j == null) {
+                    if (py3.j == null) {
                         z = false;
                     }
                     if (z) {
-                        qy3.a().c();
+                        py3.a().c();
                     }
                     Trace.endSection();
                     return;
                 } catch (Throwable th) {
-                    int i2 = q6c.a;
+                    int i2 = s6c.a;
                     Trace.endSection();
                     throw th;
                 }
@@ -73,25 +73,25 @@ public final class rv implements Runnable {
                 return;
             case 10:
                 Utilities.b.nextInt();
-                e45[] e45VarArr = tbb.a;
-                nr7.f(bgc.t0).k(2, 0);
-                gl.e3(tbb.o, 1000L);
+                d45[] d45VarArr = vbb.a;
+                or7.f(dgc.t0).k(2, 0);
+                gl.e3(vbb.o, 1000L);
                 LaunchActivity.Q().getFragmentView();
                 return;
             case 11:
-                ctb.j = false;
-                ctb.l(false);
+                etb.j = false;
+                etb.l(false);
                 return;
             case 12:
-                ctb.k = false;
-                ctb.l(true);
+                etb.k = false;
+                etb.l(true);
                 return;
             case 13:
-                jqc jqcVar = jqc.U;
-                if (jqcVar != null) {
-                    iqc iqcVar = jqcVar.b;
-                    int i3 = iqc.h;
-                    gl.r(iqcVar.f.O);
+                mqc mqcVar = mqc.U;
+                if (mqcVar != null) {
+                    lqc lqcVar = mqcVar.b;
+                    int i3 = lqc.h;
+                    gl.r(lqcVar.f.O);
                     return;
                 }
                 return;

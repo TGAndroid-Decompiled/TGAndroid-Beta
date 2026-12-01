@@ -44,7 +44,7 @@ public final class td2 implements RequestDelegate {
                                         if (r11.a) {
                                             m00.q(yd2Var2.b.participants_count, new StringBuilder("new participants reload count "));
                                         }
-                                        nr7.f(yd2Var2.C.a).k(166, Long.valueOf(yd2Var2.c), Long.valueOf(yd2Var2.b.id), Boolean.FALSE);
+                                        or7.f(yd2Var2.C.a).k(166, Long.valueOf(yd2Var2.c), Long.valueOf(yd2Var2.b.id), Boolean.FALSE);
                                         return;
                                     }
                                     return;
@@ -109,7 +109,7 @@ public final class td2 implements RequestDelegate {
                                         if (r11.a) {
                                             m00.q(yd2Var2.b.participants_count, new StringBuilder("new participants reload count "));
                                         }
-                                        nr7.f(yd2Var2.C.a).k(166, Long.valueOf(yd2Var2.c), Long.valueOf(yd2Var2.b.id), Boolean.FALSE);
+                                        or7.f(yd2Var2.C.a).k(166, Long.valueOf(yd2Var2.c), Long.valueOf(yd2Var2.b.id), Boolean.FALSE);
                                         return;
                                     }
                                     return;

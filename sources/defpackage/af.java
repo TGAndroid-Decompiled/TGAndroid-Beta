@@ -21,7 +21,7 @@ import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.PasscodeActivity;
 import org.telegram.ui.SessionsActivity;
 import org.telegram.ui.StickersActivity;
-public final class af implements ed, ru2, qhc, fm7, ohc, lv6, ulb, NativeInstance.PayloadCallback {
+public final class af implements ed, ru2, thc, fm7, rhc, kv6, vlb, NativeInstance.PayloadCallback {
     public final byte a;
     public final int b;
     public final Object c;
@@ -35,47 +35,53 @@ public final class af implements ed, ru2, qhc, fm7, ohc, lv6, ulb, NativeInstanc
     }
 
     @Override
+    public final void a(Canvas canvas) {
+        aq9 aq9Var = (aq9) this.c;
+        AtomicReference atomicReference = aq9Var.E;
+        StaticLayout staticLayout = aq9Var.b;
+        ArrayList arrayList = aq9Var.x;
+        mua.h((View) this.d, false, this.b, 0, atomicReference, 0, staticLayout, arrayList, canvas, false);
+        wua.a(canvas, aq9Var.b);
+        gm.drawAnimatedEmojis(canvas, aq9Var.b, aq9Var.F, 0.0f, arrayList, 0.0f, 0.0f, 0.0f, 1.0f);
+    }
+
+    @Override
     public final void accept(java.lang.Object r5) {
         throw new UnsupportedOperationException("Method not decompiled: defpackage.af.accept(java.lang.Object):void");
     }
 
     @Override
-    public final void b(Canvas canvas) {
-        yp9 yp9Var = (yp9) this.c;
-        AtomicReference atomicReference = yp9Var.E;
-        StaticLayout staticLayout = yp9Var.b;
-        ArrayList arrayList = yp9Var.x;
-        lua.h((View) this.d, false, this.b, 0, atomicReference, 0, staticLayout, arrayList, canvas, false);
-        vua.a(canvas, yp9Var.b);
-        gm.drawAnimatedEmojis(canvas, yp9Var.b, yp9Var.F, 0.0f, arrayList, 0.0f, 0.0f, 0.0f, 1.0f);
-    }
-
-    @Override
-    public final void f(String str, ArrayList arrayList) {
-        z9b z9bVar = (z9b) this.c;
+    public final void b(String str, ArrayList arrayList) {
+        aab aabVar = (aab) this.c;
         HashMap hashMap = (HashMap) this.d;
-        aab aabVar = z9bVar.a;
-        int i = aabVar.Q;
-        HashMap hashMap2 = aabVar.J;
+        bab babVar = aabVar.a;
+        int i = babVar.Q;
+        HashMap hashMap2 = babVar.J;
         if (this.b == i) {
             int size = arrayList.size();
             boolean z = false;
             for (int i2 = 0; i2 < size; i2++) {
-                String str2 = ((kv6) arrayList.get(i2)).a;
+                String str2 = ((jv6) arrayList.get(i2)).a;
                 ArrayList arrayList2 = (ArrayList) hashMap.get(str2);
                 if (arrayList2 != null && !arrayList2.isEmpty()) {
-                    z9bVar.a();
+                    aabVar.a();
                     if (!hashMap2.containsKey(arrayList2)) {
                         hashMap2.put(arrayList2, str2);
-                        aabVar.K.add(arrayList2);
+                        babVar.K.add(arrayList2);
                         z = true;
                     }
                 }
             }
             if (z) {
-                aabVar.f();
+                babVar.f();
             }
         }
+    }
+
+    @Override
+    public final void f(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
+        Integer num = (Integer) number;
+        ((hq7) this.c).K0(this.b, (eq7) this.d, (hdc) obj, (View) obj2, (Float) serializable, (Float) serializable2);
     }
 
     @Override
@@ -84,15 +90,15 @@ public final class af implements ed, ru2, qhc, fm7, ohc, lv6, ulb, NativeInstanc
         TLRPC.TL_messages_stickerSet tL_messages_stickerSet = (TLRPC.TL_messages_stickerSet) this.d;
         int i = this.b;
         String str = "😀";
-        String V = a87.V(document, "😀", Integer.valueOf(i));
+        String V = z77.V(document, "😀", Integer.valueOf(i));
         if (!TextUtils.isEmpty(V)) {
             str = V;
         }
         hd hdVar = new hd(3, null, context);
         TLRPC.TL_stickers_addStickerToSet tL_stickers_addStickerToSet = new TLRPC.TL_stickers_addStickerToSet();
-        tL_stickers_addStickerToSet.stickerset = ov6.b0(tL_messages_stickerSet.set);
-        tL_stickers_addStickerToSet.sticker = ov6.c0(document, str);
-        ConnectionsManager.getInstance(bgc.t0).sendRequest(tL_stickers_addStickerToSet, new qu0(hdVar, i, document, obj, tL_stickers_addStickerToSet, (byte) 13));
+        tL_stickers_addStickerToSet.stickerset = nv6.b0(tL_messages_stickerSet.set);
+        tL_stickers_addStickerToSet.sticker = nv6.c0(document, str);
+        ConnectionsManager.getInstance(dgc.t0).sendRequest(tL_stickers_addStickerToSet, new qu0(hdVar, i, document, obj, tL_stickers_addStickerToSet, (byte) 13));
         try {
             hdVar.q(350L);
         } catch (Exception unused) {
@@ -100,14 +106,8 @@ public final class af implements ed, ru2, qhc, fm7, ohc, lv6, ulb, NativeInstanc
     }
 
     @Override
-    public final void k(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
-        Integer num = (Integer) number;
-        ((gq7) this.c).E0(this.b, (dq7) this.d, (fdc) obj, (View) obj2, (Float) serializable, (Float) serializable2);
-    }
-
-    @Override
-    public final Object n() {
-        ((vn3) ((la0) this.c).d).F((db0) this.d, this.b + 1, false);
+    public final Object j() {
+        ((un3) ((la0) this.c).d).F((db0) this.d, this.b + 1, false);
         return null;
     }
 
@@ -160,7 +160,7 @@ public final class af implements ed, ru2, qhc, fm7, ohc, lv6, ulb, NativeInstanc
                 l21Var.postDelayed(new v11(l21Var, (byte) 2), 550L);
                 return;
             case 3:
-                ((ov1) obj2).B9(i3, (a87) obj);
+                ((ov1) obj2).C9(i3, (z77) obj);
                 return;
             case 4:
             case 5:
@@ -169,11 +169,11 @@ public final class af implements ed, ru2, qhc, fm7, ohc, lv6, ulb, NativeInstanc
             case 13:
             case 14:
             default:
-                ((StickersActivity) obj2).j0(i3, (ArrayList) obj);
+                ((StickersActivity) obj2).k0(i3, (ArrayList) obj);
                 return;
             case 6:
                 EditTextBoldCursor editTextBoldCursor = (EditTextBoldCursor) obj;
-                jc5 jc5Var = ((gb5) obj2).n1.b;
+                jc5 jc5Var = ((fb5) obj2).n1.b;
                 jc5Var.P2.C(i3, editTextBoldCursor.getText().toString());
                 gl.u1(editTextBoldCursor);
                 UndoView X0 = jc5Var.X0();
@@ -194,34 +194,34 @@ public final class af implements ed, ru2, qhc, fm7, ohc, lv6, ulb, NativeInstanc
                 String str = LaunchActivity.C1;
                 ArrayList arrayList = launchActivity.e0;
                 if (!arrayList.isEmpty() && gl.I1((e) m00.g(1, arrayList))) {
-                    bg6 bg6Var = new bg6(0);
-                    bg6Var.M0 = new vg(hashMap, i3, (byte) 9);
-                    launchActivity.t0(bg6Var);
+                    ag6 ag6Var = new ag6(0);
+                    ag6Var.M0 = new vg(hashMap, i3, (byte) 9);
+                    launchActivity.t0(ag6Var);
                     return;
                 }
                 return;
             case 8:
-                ((bg6) obj2).H0(900, i3, (TLRPC.User) obj);
+                ((ag6) obj2).I0(900, i3, (TLRPC.User) obj);
                 return;
             case 11:
-                cwc.N0(i3, (ysb) obj, (Context) obj2);
+                dwc.O0(i3, (atb) obj, (Context) obj2);
                 return;
             case 12:
-                ((PasscodeActivity) obj2).q0((ou7) obj, i3);
+                ((PasscodeActivity) obj2).r0((pu7) obj, i3);
                 return;
             case 15:
-                d1a d1aVar = (d1a) obj2;
+                e1a e1aVar = (e1a) obj2;
                 TLRPC.Reaction reaction = (TLRPC.Reaction) obj;
-                String obj4 = d1aVar.getText().toString();
+                String obj4 = e1aVar.getText().toString();
                 if (obj4.length() > 12) {
-                    gl.A3(d1aVar);
+                    gl.A3(e1aVar);
                     return;
                 }
-                fg7.s1(i3).w4(m99.d(reaction), obj4);
+                fg7.s1(i3).w4(o99.d(reaction), obj4);
                 hdVar.dismiss();
                 return;
             case 16:
-                ((SessionsActivity) obj2).j0(i3, (boolean[]) obj);
+                ((SessionsActivity) obj2).k0(i3, (boolean[]) obj);
                 return;
         }
     }

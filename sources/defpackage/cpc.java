@@ -1,138 +1,414 @@
 package defpackage;
 
 import android.animation.ValueAnimator;
-import android.content.SharedPreferences;
-import android.view.animation.LinearInterpolator;
-public final class cpc implements Runnable {
-    public final byte a;
-    public final spc b;
+import android.app.Activity;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.view.MotionEvent;
+import android.view.View;
+import android.view.ViewConfiguration;
+import android.view.ViewParent;
+import android.view.ViewPropertyAnimator;
+import android.view.WindowInsets;
+import android.widget.FrameLayout;
+public final class cpc extends FrameLayout {
+    public float E;
+    public float F;
+    public float G;
+    public float H;
+    public float I;
+    public float J;
+    public float K;
+    public float L;
+    public boolean M;
+    public boolean N;
+    public boolean O;
+    public boolean P;
+    public boolean Q;
+    public float R;
+    public boolean S;
+    public boolean T;
+    public int U;
+    public float V;
+    public float W;
+    public float a;
+    public float a0;
+    public float b;
+    public float b0;
+    public float c;
+    public boolean c0;
+    public float d;
+    public boolean d0;
+    public boolean e;
+    public ValueAnimator e0;
+    public int f;
+    public final me0 f0;
+    public ValueAnimator g0;
+    public int h;
+    public final a2c h0;
+    public View.OnClickListener i0;
+    public bpc j0;
+    public long k0;
+    public WindowInsets n;
+    public final float r;
+    final Path s;
+    public final RectF w;
+    public final Paint x;
+    public final Drawable y;
 
-    public cpc(spc spcVar, byte b) {
-        this.a = b;
-        this.b = spcVar;
+    public cpc(Activity activity) {
+        super(activity);
+        this.s = new Path();
+        this.w = new RectF();
+        new Paint(1);
+        Paint paint = new Paint(1);
+        this.x = paint;
+        this.E = -1.0f;
+        this.F = -1.0f;
+        this.K = 0.0f;
+        this.L = 0.0f;
+        this.R = -1.0f;
+        this.S = true;
+        this.f0 = new me0(this, (byte) 17);
+        this.h0 = new a2c(this, (byte) 11);
+        this.r = ViewConfiguration.get(activity).getScaledTouchSlop();
+        setOutlineProvider(new ol0(this, (byte) 8));
+        setClipToOutline(true);
+        paint.setColor(yn2.o(-16777216, 102));
+        this.y = activity.getDrawable(2131230925);
+    }
+
+    public final void a() {
+        f();
+        float f = this.V;
+        if (f >= 0.0f && !this.P) {
+            e(f, this.W, getMeasuredWidth(), getMeasuredHeight(), true);
+            this.V = -1.0f;
+            this.W = -1.0f;
+        }
+    }
+
+    public final void b() {
+        WindowInsets windowInsets;
+        float systemWindowInsetTop;
+        WindowInsets windowInsets2;
+        float systemWindowInsetBottom;
+        if (getMeasuredWidth() > 0 && this.E < 0.0f) {
+            ViewParent parent = getParent();
+            if (parent == null) {
+                return;
+            }
+            if (this.n == null) {
+                systemWindowInsetTop = 0.0f;
+            } else {
+                systemWindowInsetTop = windowInsets.getSystemWindowInsetTop() + this.I;
+            }
+            if (this.n == null) {
+                systemWindowInsetBottom = 0.0f;
+            } else {
+                systemWindowInsetBottom = windowInsets2.getSystemWindowInsetBottom() + this.J;
+            }
+            View view = (View) parent;
+            this.V = (getTranslationX() - this.G) / (((view.getMeasuredWidth() - this.G) - this.H) - getMeasuredWidth());
+            this.W = (getTranslationY() - systemWindowInsetTop) / (((view.getMeasuredHeight() - systemWindowInsetBottom) - systemWindowInsetTop) - getMeasuredHeight());
+            this.V = Math.max(0.0f, Math.min(1.0f, this.V));
+            this.W = Math.max(0.0f, Math.min(1.0f, this.W));
+            return;
+        }
+        this.V = -1.0f;
+        this.W = -1.0f;
+    }
+
+    public final void c(boolean z, boolean z2) {
+        cpc cpcVar;
+        cpc cpcVar2;
+        if (getMeasuredWidth() <= 0 || getVisibility() != 0) {
+            z2 = false;
+        }
+        float f = 1.0f;
+        if (!z2) {
+            if (this.N != z) {
+                this.N = z;
+                this.O = z;
+                if (!z) {
+                    f = 0.0f;
+                }
+                this.K = f;
+                requestLayout();
+                invalidateOutline();
+            }
+        } else if (this.P) {
+            this.O = z;
+        } else {
+            boolean z3 = this.N;
+            if (z) {
+                if (!z3) {
+                    this.N = true;
+                    this.O = z;
+                    f();
+                    float f2 = this.E;
+                    if (f2 >= 0.0f) {
+                        cpcVar2 = this;
+                        cpcVar2.e(f2, this.F, (int) (getMeasuredWidth() * 0.23f), (int) (getMeasuredHeight() * 0.23f), false);
+                    } else {
+                        cpcVar2 = this;
+                    }
+                    cpcVar2.N = false;
+                    cpcVar2.P = true;
+                    float translationX = cpcVar2.getTranslationX();
+                    float translationY = cpcVar2.getTranslationY();
+                    cpcVar2.setTranslationX(0.0f);
+                    cpcVar2.setTranslationY(0.0f);
+                    cpcVar2.invalidate();
+                    ValueAnimator valueAnimator = cpcVar2.e0;
+                    if (valueAnimator != null) {
+                        valueAnimator.cancel();
+                    }
+                    ValueAnimator ofFloat = ValueAnimator.ofFloat(cpcVar2.K, 1.0f);
+                    cpcVar2.e0 = ofFloat;
+                    ofFloat.addUpdateListener(cpcVar2.f0);
+                    cpcVar2.e0.setDuration(300L);
+                    cpcVar2.e0.start();
+                    cpcVar2.animate().setListener(null).cancel();
+                    ViewPropertyAnimator duration = cpcVar2.animate().scaleX(0.23f).scaleY(0.23f).translationX(translationX - ((cpcVar2.getMeasuredWidth() - (cpcVar2.getMeasuredWidth() * 0.23f)) / 2.0f)).translationY(translationY - ((cpcVar2.getMeasuredHeight() - (cpcVar2.getMeasuredHeight() * 0.23f)) / 2.0f)).alpha(1.0f).setStartDelay(0L).setDuration(300L);
+                    q53 q53Var = q53.f;
+                    duration.setInterpolator(q53Var).setListener(new x94(cpcVar2, translationX, translationY, (byte) 1)).setInterpolator(q53Var).start();
+                    return;
+                }
+                cpcVar = this;
+            } else {
+                cpcVar = this;
+                if (z3) {
+                    cpcVar.O = z;
+                    float translationX2 = cpcVar.getTranslationX();
+                    float translationY2 = cpcVar.getTranslationY();
+                    cpcVar.f();
+                    cpcVar.N = false;
+                    cpcVar.P = true;
+                    cpcVar.requestLayout();
+                    cpcVar.animate().setListener(null).cancel();
+                    cpcVar.getViewTreeObserver().addOnPreDrawListener(new apc(cpcVar, translationX2, translationY2));
+                    return;
+                }
+                f = 0.0f;
+            }
+            cpcVar.K = f;
+            cpcVar.N = z;
+            cpcVar.O = z;
+            cpcVar.requestLayout();
+        }
+    }
+
+    public final void d(float f, float f2) {
+        ViewParent parent = getParent();
+        if (this.N && parent != null && ((View) parent).getMeasuredWidth() <= 0 && getMeasuredWidth() != 0 && getMeasuredHeight() != 0) {
+            e(f, f2, getMeasuredWidth(), getMeasuredHeight(), true);
+            return;
+        }
+        this.E = f;
+        this.F = f2;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        boolean z = true;
-        spc spcVar = this.b;
-        switch (b) {
-            case 0:
-                spcVar.u0.b();
-                return;
-            case 1:
-                spcVar.u0.b();
-                return;
-            case 2:
-                spcVar.u0.b();
-                return;
-            case 3:
-                zoc zocVar = spcVar.a0;
-                zocVar.d0 = false;
-                zocVar.invalidate();
-                return;
-            case 4:
-                spcVar.u0.b();
-                return;
-            case 5:
-                spcVar.q0 = spcVar.p0;
-                spcVar.y();
-                return;
-            case 6:
-                spcVar.s();
-                return;
-            case 7:
-                int[] iArr = new int[2];
-                spcVar.f0.getLocationOnScreen(iArr);
-                int i = iArr[0];
-                int i2 = iArr[1];
-                spcVar.e.getLocationOnScreen(iArr);
-                spcVar.e.setTranslationX(gl.M(42.0f) + (i - iArr[0]));
-                spcVar.e.setTranslationY(gl.M(44.0f) + (i2 - iArr[1]));
-                spcVar.h.getLocationOnScreen(iArr);
-                spcVar.h.setTranslationX(gl.M(42.0f) + (i - iArr[0]));
-                spcVar.h.setTranslationY(gl.M(44.0f) + (i2 - iArr[1]));
-                spcVar.f.getLocationOnScreen(iArr);
-                spcVar.f.setTranslationX(gl.M(42.0f) + (i - iArr[0]));
-                spcVar.f.setTranslationY(gl.M(44.0f) + (i2 - iArr[1]));
-                spcVar.n.getLocationOnScreen(iArr);
-                spcVar.n.setTranslationX((((spcVar.f0.getWidth() + i) - iArr[0]) - gl.M(49.0f)) - gl.M(60.0f));
-                spcVar.n.setTranslationY(gl.M(44.0f) + (i2 - iArr[1]));
-                spcVar.n.setAlpha(1.0f);
-                spcVar.e.setAlpha(1.0f);
-                spcVar.h.setAlpha(1.0f);
-                spcVar.f.setAlpha(1.0f);
-                spcVar.n.animate().setStartDelay(0L).translationY(0.0f).setInterpolator(new LinearInterpolator()).translationX(0.0f).setDuration(200L).start();
-                spcVar.e.animate().setStartDelay(0L).translationY(0.0f).setInterpolator(new LinearInterpolator()).translationX(0.0f).setDuration(200L).start();
-                spcVar.h.animate().setStartDelay(0L).translationY(0.0f).setInterpolator(new LinearInterpolator()).translationX(0.0f).setDuration(200L).start();
-                spcVar.f.animate().setStartDelay(0L).translationY(0.0f).setInterpolator(new LinearInterpolator()).translationX(0.0f).setDuration(200L).start();
-                return;
-            case 8:
-                spcVar.u0.b();
-                return;
-            case 9:
-                int i3 = vja.b1;
-                if (i3 < 2) {
-                    vja.b1 = i3 + 1;
-                    SharedPreferences.Editor edit = fg7.e1().edit();
-                    edit.putInt("callEncryptionHintDisplayedCount", vja.b1);
-                    edit.apply();
-                    spcVar.O0.setTranslationY(spcVar.O.getY() + gl.M(36.0f));
-                    spcVar.O0.w();
-                    return;
+    public final void dispatchDraw(Canvas canvas) {
+        cpc cpcVar;
+        if (this.a0 >= 0.0f) {
+            if (!this.d0) {
+                animate().setListener(null).cancel();
+            }
+            setTranslationX(this.a0);
+            setTranslationY(this.b0);
+            if (!this.d0) {
+                setScaleX(1.0f);
+                setScaleY(1.0f);
+                setAlpha(1.0f);
+            }
+            this.a0 = -1.0f;
+            this.b0 = -1.0f;
+        }
+        if (this.E >= 0.0f && this.N && getMeasuredWidth() > 0) {
+            cpcVar = this;
+            cpcVar.e(this.E, this.F, getMeasuredWidth(), getMeasuredHeight(), false);
+            cpcVar.E = -1.0f;
+            cpcVar.F = -1.0f;
+        } else {
+            cpcVar = this;
+        }
+        super.dispatchDraw(canvas);
+        if (!cpcVar.P) {
+            boolean z = cpcVar.N;
+            boolean z2 = cpcVar.O;
+            if (z != z2) {
+                cpcVar.c(z2, true);
+            }
+        }
+        int measuredWidth = cpcVar.getMeasuredWidth() >> 1;
+        int measuredHeight = cpcVar.getMeasuredHeight() - ((int) ((gl.M(18.0f) * 1.0f) / cpcVar.getScaleY()));
+        canvas.save();
+        float f = measuredWidth;
+        float f2 = measuredHeight;
+        canvas.scale((1.0f / cpcVar.getScaleX()) * cpcVar.K * cpcVar.L, (1.0f / cpcVar.getScaleY()) * cpcVar.K * cpcVar.L, f, f2);
+        canvas.drawCircle(f, f2, gl.M(14.0f), cpcVar.x);
+        Drawable drawable = cpcVar.y;
+        drawable.setBounds(pp1.A(2, measuredWidth, drawable), pp1.y(2, measuredHeight, drawable), pp1.w(2, measuredWidth, drawable), pp1.i(2, measuredHeight, drawable));
+        drawable.draw(canvas);
+        canvas.restore();
+        if (cpcVar.P) {
+            cpcVar.invalidate();
+        }
+    }
+
+    public final void e(float f, float f2, int i, int i2, boolean z) {
+        WindowInsets windowInsets;
+        float systemWindowInsetTop;
+        WindowInsets windowInsets2;
+        long j;
+        ViewParent parent = getParent();
+        if (parent != null && this.N && !this.P && this.S) {
+            float f3 = 0.0f;
+            if (this.n == null) {
+                systemWindowInsetTop = 0.0f;
+            } else {
+                systemWindowInsetTop = windowInsets.getSystemWindowInsetTop() + this.I;
+            }
+            if (this.n != null) {
+                f3 = windowInsets2.getSystemWindowInsetBottom() + this.J;
+            }
+            View view = (View) parent;
+            float A = nf4.A((view.getMeasuredWidth() - this.G) - this.H, i, f, this.G);
+            float A2 = nf4.A((view.getMeasuredHeight() - f3) - systemWindowInsetTop, i2, f2, systemWindowInsetTop);
+            if (z) {
+                animate().setListener(null).cancel();
+                ViewPropertyAnimator alpha = animate().scaleX(1.0f).scaleY(1.0f).translationX(A).translationY(A2).alpha(1.0f);
+                if (this.M) {
+                    j = 0;
+                } else {
+                    j = 150;
                 }
+                alpha.setStartDelay(j).setDuration(150L).setInterpolator(q53.f).start();
                 return;
-            case 10:
-                spcVar.u0.b();
-                return;
-            case 11:
-                spcVar.u0.setAlpha(1.0f);
-                spcVar.u0.invalidate();
-                ValueAnimator a = spcVar.a(true);
-                spcVar.I.setAlpha(0.0f);
-                spcVar.J.setAlpha(0.0f);
-                spcVar.O.setAlpha(0.0f);
-                spcVar.Y.setAlpha(0.0f);
-                spcVar.j0.setAlpha(0.0f);
-                spcVar.h0.setAlpha(0.0f);
-                spcVar.i0.setAlpha(0.0f);
-                spcVar.L.setAlpha(0.0f);
-                spcVar.M0.setAlpha(0.0f);
-                spcVar.Z.c0 = true;
-                gl.e3(new roc(spcVar, a, (byte) 4), 32L);
-                return;
-            case 12:
-                spcVar.R0 = false;
-                dsc dscVar = spcVar.N0;
-                if (dscVar == null || !dscVar.W) {
-                    z = false;
-                }
-                if (spcVar.z0 && spcVar.x0 && !spcVar.C0 && !z) {
-                    spcVar.K0 = System.currentTimeMillis();
-                    spcVar.r(false);
-                    spcVar.q0 = spcVar.p0;
-                    spcVar.y();
-                    return;
-                }
-                return;
-            case 13:
-                if (spcVar.p0 == 3) {
-                    spcVar.E.b(true, false);
-                    csc cscVar = spcVar.w;
-                    if (!cscVar.S) {
-                        cscVar.S = true;
-                        return;
-                    }
-                    return;
-                }
-                return;
-            default:
-                if (!spcVar.G0 && !spcVar.E0) {
-                    spcVar.g();
-                    return;
-                }
-                return;
+            }
+            if (!this.T) {
+                animate().setListener(null).cancel();
+                setScaleX(1.0f);
+                setScaleY(1.0f);
+                animate().alpha(1.0f).setDuration(150L).start();
+            }
+            setTranslationX(A);
+            setTranslationY(A2);
+        }
+    }
+
+    public final void f() {
+        int M;
+        float f = 16.0f;
+        this.G = gl.M(16.0f);
+        this.H = gl.M(16.0f);
+        if (this.M) {
+            M = gl.M(60.0f);
+        } else {
+            M = gl.M(16.0f);
+        }
+        this.I = M;
+        if (this.M) {
+            f = 100.0f;
+        }
+        this.J = gl.M(f) + this.U;
+    }
+
+    @Override
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        return true;
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        int size = View.MeasureSpec.getSize(i);
+        int size2 = View.MeasureSpec.getSize(i2);
+        this.Q = false;
+        if (this.N) {
+            size = (int) (size * 0.23f);
+            size2 = (int) (size2 * 0.23f);
+            this.Q = true;
+        } else if (!this.c0) {
+            setTranslationX(0.0f);
+            setTranslationY(0.0f);
+        }
+        bpc bpcVar = this.j0;
+        if (bpcVar != null) {
+            float f = this.K;
+            ((epc) bpcVar).b.e0.d(this.Q, f);
+        }
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(size, 1073741824), View.MeasureSpec.makeMeasureSpec(size2, 1073741824));
+        if (getMeasuredHeight() != this.f && getMeasuredWidth() != this.h) {
+            this.s.reset();
+            RectF rectF = this.w;
+            rectF.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
+            this.s.addRoundRect(rectF, gl.M(4.0f), gl.M(4.0f), Path.Direction.CW);
+            this.s.toggleInverseFillType();
+        }
+        this.f = getMeasuredHeight();
+        this.h = getMeasuredWidth();
+        f();
+    }
+
+    @Override
+    public final boolean onTouchEvent(android.view.MotionEvent r10) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.cpc.onTouchEvent(android.view.MotionEvent):boolean");
+    }
+
+    public void setCornerRadius(float f) {
+        this.R = f;
+        invalidateOutline();
+    }
+
+    public void setDelegate(bpc bpcVar) {
+        this.j0 = bpcVar;
+    }
+
+    public void setInsets(WindowInsets windowInsets) {
+        this.n = windowInsets;
+    }
+
+    public void setIsActive(boolean z) {
+        this.S = z;
+    }
+
+    public void setOnTapListener(View.OnClickListener onClickListener) {
+        this.i0 = onClickListener;
+    }
+
+    public void setRelativePosition(cpc cpcVar) {
+        WindowInsets windowInsets;
+        float systemWindowInsetTop;
+        WindowInsets windowInsets2;
+        float systemWindowInsetBottom;
+        ViewParent parent = getParent();
+        if (parent == null) {
+            return;
+        }
+        if (this.n == null) {
+            systemWindowInsetTop = 0.0f;
+        } else {
+            systemWindowInsetTop = windowInsets.getSystemWindowInsetTop() + this.I;
+        }
+        if (this.n == null) {
+            systemWindowInsetBottom = 0.0f;
+        } else {
+            systemWindowInsetBottom = windowInsets2.getSystemWindowInsetBottom() + this.J;
+        }
+        View view = (View) parent;
+        d(Math.min(1.0f, Math.max(0.0f, (cpcVar.getTranslationX() - this.G) / (((view.getMeasuredWidth() - this.G) - this.H) - cpcVar.getMeasuredWidth()))), Math.min(1.0f, Math.max(0.0f, (cpcVar.getTranslationY() - systemWindowInsetTop) / (((view.getMeasuredHeight() - systemWindowInsetBottom) - systemWindowInsetTop) - cpcVar.getMeasuredHeight()))));
+    }
+
+    public void setUiVisible(boolean z) {
+        if (getParent() == null) {
+            this.M = z;
+        } else {
+            this.M = z;
         }
     }
 }

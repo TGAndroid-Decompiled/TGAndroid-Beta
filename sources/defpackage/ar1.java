@@ -1,7 +1,7 @@
 package defpackage;
 
 import org.telegram.tgnet.TLRPC;
-public final class ar1 implements pi7 {
+public final class ar1 implements oi7 {
     public final byte a;
     public final boolean b;
     public final Object c;
@@ -41,7 +41,7 @@ public final class ar1 implements pi7 {
                     ij.r(ov1Var2, true, chat, user, false, false, false, z, new fe1(br1Var, z));
                     return;
                 }
-                ov1Var2.Ga(ov1Var2.s4, true);
+                ov1Var2.Ha(ov1Var2.s4, true);
                 return;
         }
     }

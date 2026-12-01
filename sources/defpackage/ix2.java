@@ -30,7 +30,7 @@ public final class ix2 implements View.OnClickListener {
                     if (launchActivity.N() != null && launchActivity.N().getLastFragment() != null) {
                         launchActivity.N().getLastFragment().dismissCurrentDialog();
                     }
-                    launchActivity.t0(new PremiumPreviewFragment(0, PremiumPreviewFragment.o0(5)));
+                    launchActivity.t0(new PremiumPreviewFragment(0, PremiumPreviewFragment.p0(5)));
                 }
                 vx2Var.K = false;
                 vx2Var.z.invalidate();

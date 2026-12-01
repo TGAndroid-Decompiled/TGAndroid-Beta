@@ -33,38 +33,38 @@ public final class ld2 implements Runnable {
                 a8 a8Var = (a8) this.e;
                 a8 a8Var2 = (a8) this.f;
                 if (fg7.s1(i2).p2(j, j2, null)) {
-                    a8Var.j(ve6.M0(2131743495, null), 2131232420, null);
-                    i = ctb.x6;
+                    a8Var.j(ue6.M0(2131743493, null), 2131232420, null);
+                    i = etb.x6;
                     a8Var2.setVisibility(8);
                 } else {
-                    a8Var.j(ve6.M0(2131748052, null), 2131232264, null);
-                    int i3 = ctb.q7;
+                    a8Var.j(ue6.M0(2131748052, null), 2131232264, null);
+                    int i3 = etb.q7;
                     a8Var2.setVisibility(0);
                     if (fg7.s1(i2).q2(j, j2)) {
-                        a8Var2.j(ve6.M0(2131744997, null), 2131232410, null);
+                        a8Var2.j(ue6.M0(2131744995, null), 2131232410, null);
                     } else {
-                        a8Var2.j(ve6.M0(2131744995, null), 2131232411, null);
+                        a8Var2.j(ue6.M0(2131744993, null), 2131232411, null);
                     }
                     i = i3;
                 }
                 rd2.c(a8Var, i);
                 return;
             case 1:
-                ov6 ov6Var = (ov6) this.e;
+                nv6 nv6Var = (nv6) this.e;
                 long j3 = this.b;
                 long j4 = this.c;
                 mc7 mc7Var = (mc7) this.f;
                 int i4 = this.d;
                 try {
-                    TL_bots.BotInfo K0 = ov6Var.K0(j3, j4);
+                    TL_bots.BotInfo K0 = nv6Var.K0(j3, j4);
                     if (K0 != null) {
-                        gl.d3(new kd2(ov6Var, j3, j4, K0, mc7Var, i4));
+                        gl.d3(new kd2(nv6Var, j3, j4, K0, mc7Var, i4));
                     } else if (mc7Var != null) {
-                        gl.d3(new ac6(mc7Var, (byte) 19));
+                        gl.d3(new f96(mc7Var, (byte) 21));
                     }
                     return;
                 } catch (Exception e) {
-                    ae4.g(e, true);
+                    zd4.g(e, true);
                     return;
                 }
             case 2:
@@ -74,22 +74,22 @@ public final class ld2 implements Runnable {
                 int i5 = this.d;
                 long j6 = this.c;
                 LongSparseIntArray longSparseIntArray = fg7Var.x0;
-                gl6 gl6Var = fg7Var.c1;
-                TLRPC.ChatFull chatFull = (TLRPC.ChatFull) gl6Var.f(j5);
+                fl6 fl6Var = fg7Var.c1;
+                TLRPC.ChatFull chatFull = (TLRPC.ChatFull) fl6Var.f(j5);
                 if (chatFull != null) {
                     tL_messages_chatFull.full_chat.inviterId = chatFull.inviterId;
                 }
-                gl6Var.k(j5, tL_messages_chatFull.full_chat);
+                fl6Var.k(j5, tL_messages_chatFull.full_chat);
                 long j7 = -j5;
                 fg7Var.j4.M(j7);
                 TLRPC.PeerNotifySettings peerNotifySettings = tL_messages_chatFull.full_chat.notify_settings;
-                du7 du7Var = fg7Var.getNotificationsController().h0;
-                du7Var.getClass();
+                eu7 eu7Var = fg7Var.getNotificationsController().h0;
+                eu7Var.getClass();
                 if (peerNotifySettings != null) {
-                    aq3 aq3Var = Utilities.e;
-                    x30 x30Var = new x30(du7Var, j7, 0L, peerNotifySettings, (byte) 12);
+                    zp3 zp3Var = Utilities.e;
+                    x30 x30Var = new x30(eu7Var, j7, 0L, peerNotifySettings, (byte) 12);
                     j7 = j7;
-                    aq3Var.c(x30Var);
+                    zp3Var.c(x30Var);
                 }
                 for (int i6 = 0; i6 < tL_messages_chatFull.full_chat.bot_info.size(); i6++) {
                     fg7Var.getMediaDataController().H1(j7, tL_messages_chatFull.full_chat.bot_info.get(i6));
@@ -139,7 +139,7 @@ public final class ld2 implements Runnable {
                     if (z != z2) {
                         dialog.view_forum_as_messages = z2;
                         vi7 messagesStorage = fg7Var.getMessagesStorage();
-                        messagesStorage.a.c(new sh7(messagesStorage, j6, tL_messages_chatFull.full_chat.view_forum_as_messages, (byte) 1));
+                        messagesStorage.a.c(new rh7(messagesStorage, j6, tL_messages_chatFull.full_chat.view_forum_as_messages, (byte) 1));
                         return;
                     }
                     return;

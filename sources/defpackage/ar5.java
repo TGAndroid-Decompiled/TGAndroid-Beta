@@ -1,119 +1,132 @@
 package defpackage;
 
+import android.animation.AnimatorSet;
+import android.animation.ObjectAnimator;
 import android.animation.ValueAnimator;
+import android.app.Activity;
 import android.graphics.Canvas;
-import android.graphics.Paint;
 import android.view.View;
-public final class ar5 {
-    public float a;
-    public float b;
-    public float c;
+import android.widget.FrameLayout;
+public final class ar5 extends FrameLayout {
+    public final zq5 a;
+    public final ne0 b;
+    public AnimatorSet c;
+    public boolean d;
     public boolean e;
-    public final jtc f;
-    public final jtc g;
-    public ValueAnimator j;
-    public int k;
-    public float d = 0.0f;
-    public boolean h = false;
-    public float i = 1.0f;
+    public final boolean f;
 
-    public ar5(int i, int i2, int i3, int i4) {
-        ?? rk0Var = new rk0(i4 - 1);
-        this.f = rk0Var;
-        ?? rk0Var2 = new rk0(i4);
-        this.g = rk0Var2;
-        rk0Var.a = i;
-        rk0Var.b = i2;
-        rk0Var2.a = i - i3;
-        rk0Var2.b = i2 - i3;
-        rk0Var.b();
-        rk0Var2.b();
-        rk0Var.d.setColor(-1);
-        rk0Var.d.setAlpha(20);
-        rk0Var2.d.setColor(-1);
-        rk0Var2.d.setAlpha(36);
+    public ar5(Activity activity) {
+        super(activity);
+        zq5 zq5Var = new zq5(gl.M(104.0f), gl.M(111.0f), gl.M(12.0f), 8);
+        this.a = zq5Var;
+        zq5Var.b(3.0d);
+        if (!zq5Var.e) {
+            invalidate();
+        }
+        zq5Var.e = true;
+        ne0 ne0Var = new ne0(activity);
+        this.b = ne0Var;
+        addView(ne0Var, vxe.e(135, 135, 17));
+        setWillNotDraw(false);
+        AnimatorSet animatorSet = new AnimatorSet();
+        this.c = animatorSet;
+        animatorSet.playTogether(ObjectAnimator.ofFloat(this, View.SCALE_X, 1.0f, 1.05f, 1.0f, 1.05f, 1.0f), ObjectAnimator.ofFloat(this, View.SCALE_Y, 1.0f, 1.05f, 1.0f, 1.05f, 1.0f));
+        this.c.setInterpolator(q53.g);
+        this.c.setDuration(3000L);
+        boolean e = mb6.e(512);
+        this.f = e;
+        if (e) {
+            this.c.start();
+        }
+        setClipChildren(false);
     }
 
-    public final void a(Canvas canvas, float f, float f2, View view) {
-        jtc jtcVar = this.f;
-        Paint paint = jtcVar.d;
-        float f3 = (this.a * 0.4f) + 0.8f;
-        if (this.e || this.d != 0.0f) {
-            canvas.save();
-            float interpolation = q53.f.getInterpolation(this.d) * f3;
-            canvas.scale(interpolation, interpolation, f, f2);
-            jtcVar.g(this.a, this.i);
-            jtcVar.a(f, f2, canvas, paint);
-            float f4 = this.a;
-            float f5 = this.i;
-            jtc jtcVar2 = this.g;
-            jtcVar2.g(f4, f5);
-            jtcVar2.a(f, f2, canvas, paint);
-            canvas.restore();
+    public final void a() {
+        if (this.d) {
+            return;
         }
-        if (!this.h || this.k != 0) {
-            int i = this.k;
-            if (i != 0) {
-                this.k = i - 1;
+        AnimatorSet animatorSet = this.c;
+        if (animatorSet != null) {
+            animatorSet.cancel();
+        }
+        this.d = true;
+        AnimatorSet animatorSet2 = new AnimatorSet();
+        this.c = animatorSet2;
+        animatorSet2.playTogether(ObjectAnimator.ofFloat(this, View.SCALE_X, getScaleX(), 1.05f, 1.0f), ObjectAnimator.ofFloat(this, View.SCALE_Y, getScaleY(), 1.05f, 1.0f));
+        this.c.setInterpolator(q53.g);
+        this.c.setDuration(400L);
+        this.c.start();
+    }
+
+    public final void b(boolean z, boolean z2) {
+        ValueAnimator ofFloat;
+        if (this.e != z) {
+            this.e = z;
+            zq5 zq5Var = this.a;
+            if (z) {
+                zq5Var.b(3.0d);
             }
-            if (this.d != 0.0f) {
-                view.invalidate();
+            if (zq5Var.h != z) {
+                zq5Var.h = z;
+                ValueAnimator valueAnimator = zq5Var.j;
+                if (valueAnimator != null) {
+                    valueAnimator.removeAllUpdateListeners();
+                    zq5Var.j.cancel();
+                }
+                if (z) {
+                    ofFloat = ValueAnimator.ofFloat(zq5Var.i, 0.0f);
+                    zq5Var.j = ofFloat;
+                    zq5Var.k = (int) (2000.0f / gl.t);
+                } else {
+                    zq5Var.k = 0;
+                    ofFloat = ValueAnimator.ofFloat(zq5Var.i, 1.0f);
+                    zq5Var.j = ofFloat;
+                }
+                ofFloat.addUpdateListener(new ch4(zq5Var, (byte) 15));
+                ValueAnimator valueAnimator2 = zq5Var.j;
+                if (z2) {
+                    valueAnimator2.setDuration(150L);
+                } else {
+                    valueAnimator2.setDuration(1000L);
+                }
+                zq5Var.j.start();
+                invalidate();
             }
         }
     }
 
-    public final void b(double d) {
-        float f = ((float) d) / 80.0f;
-        float f2 = 0.0f;
-        if (!this.e) {
-            f = 0.0f;
+    @Override
+    public final void onDraw(Canvas canvas) {
+        if (this.f) {
+            zq5 zq5Var = this.a;
+            zq5Var.c();
+            zq5Var.a(canvas, getWidth() / 2, getHeight() / 2, this);
         }
-        if (f > 1.0f) {
-            f2 = 1.0f;
-        } else if (f >= 0.0f) {
-            f2 = f;
-        }
-        this.b = f2;
-        this.c = (f2 - this.a) / 200.0f;
+        super.onDraw(canvas);
     }
 
-    public final void c() {
-        float f = this.b;
-        float f2 = this.a;
-        if (f != f2) {
-            float f3 = this.c;
-            float f4 = (16.0f * f3) + f2;
-            this.a = f4;
-            if (f3 > 0.0f) {
-                if (f4 > f) {
-                    this.a = f;
-                }
-            } else if (f4 < f) {
-                this.a = f;
-            }
+    public void setAmplitude(double d) {
+        if (this.e) {
+            return;
         }
-        boolean z = this.e;
-        if (z) {
-            float f5 = this.d;
-            if (f5 != 1.0f) {
-                float f6 = f5 + 0.045714285f;
-                this.d = f6;
-                if (f6 > 1.0f) {
-                    this.d = 1.0f;
-                    return;
-                }
-                return;
-            }
+        int i = (d > 1.5d ? 1 : (d == 1.5d ? 0 : -1));
+        zq5 zq5Var = this.a;
+        if (i > 0) {
+            zq5Var.b(d);
+        } else {
+            zq5Var.b(0.0d);
         }
-        if (!z) {
-            float f7 = this.d;
-            if (f7 != 0.0f) {
-                float f8 = f7 - 0.045714285f;
-                this.d = f8;
-                if (f8 < 0.0f) {
-                    this.d = 0.0f;
-                }
-            }
+    }
+
+    public void setRoundRadius(int i) {
+        this.b.setRoundRadius(i);
+    }
+
+    public void setShowWaves(boolean z) {
+        zq5 zq5Var = this.a;
+        if (zq5Var.e != z) {
+            invalidate();
         }
+        zq5Var.e = z;
     }
 }

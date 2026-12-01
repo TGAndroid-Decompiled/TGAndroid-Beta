@@ -1,10 +1,14 @@
 package defpackage;
-
-import android.view.View;
-import android.widget.FrameLayout;
-public final class e8c extends FrameLayout {
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), i2);
-    }
+public final class e8c {
+    public float a;
+    public float b;
+    public float c;
+    public float d;
+    public float e;
+    public float f;
+    public float[] g;
+    public float[] h;
+    public float[] i;
+    public float[] j;
+    public float[] k;
 }

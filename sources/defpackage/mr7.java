@@ -1,39 +1,72 @@
 package defpackage;
 
-import java.lang.ref.WeakReference;
-public final class mr7 implements jr7 {
-    public final nr7 a;
-    public final WeakReference b;
-    public final int c;
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.HashSet;
+public final class mr7 extends ArrayList {
+    public HashSet a;
 
-    public mr7(nr7 nr7Var, jr7 jr7Var) {
-        this.a = nr7Var;
-        this.b = new WeakReference(jr7Var);
-        this.c = System.identityHashCode(jr7Var);
+    @Override
+    public final boolean add(Object obj) {
+        if (this.a.add(obj)) {
+            return super.add(obj);
+        }
+        return false;
     }
 
     @Override
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        jr7 jr7Var = (jr7) this.b.get();
-        if (jr7Var != null) {
-            jr7Var.didReceivedNotification(i, i2, objArr);
-        } else {
-            this.a.n(this, i);
-        }
-    }
-
-    public final boolean equals(Object obj) {
-        jr7 jr7Var;
-        if (this != obj) {
-            if ((obj instanceof mr7) && (jr7Var = (jr7) this.b.get()) != null && jr7Var == ((mr7) obj).b.get()) {
-                return true;
+    public final boolean addAll(Collection collection) {
+        boolean z = false;
+        for (Object obj : collection) {
+            if (add(obj)) {
+                z = true;
             }
-            return false;
         }
-        return true;
+        return z;
     }
 
-    public final int hashCode() {
-        return this.c;
+    @Override
+    public final void clear() {
+        this.a.clear();
+        super.clear();
+    }
+
+    @Override
+    public final boolean contains(Object obj) {
+        return this.a.contains(obj);
+    }
+
+    @Override
+    public final boolean remove(Object obj) {
+        if (this.a.remove(obj)) {
+            return super.remove(obj);
+        }
+        return false;
+    }
+
+    @Override
+    public final boolean removeAll(Collection collection) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public final void add(int i, Object obj) {
+        if (this.a.add(obj)) {
+            super.add(i, obj);
+        }
+    }
+
+    @Override
+    public final Object remove(int i) {
+        Object remove = super.remove(i);
+        if (remove != null) {
+            this.a.remove(remove);
+        }
+        return remove;
+    }
+
+    @Override
+    public final boolean addAll(int i, Collection collection) {
+        throw new UnsupportedOperationException();
     }
 }

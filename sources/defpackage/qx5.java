@@ -1,16 +1,15 @@
 package defpackage;
+public final class qx5 extends v2 {
+    public static final qx5 e = new qx5(new Object[0]);
+    public final Object[] d;
 
-import java.util.Iterator;
-public final class qx5 extends a8c {
-    public final du4 b;
-
-    public qx5(Iterator it, du4 du4Var) {
-        super(it);
-        this.b = du4Var;
+    public qx5(Object[] objArr) {
+        super(objArr.length, 0);
+        this.d = objArr;
     }
 
     @Override
-    public final Object a(Object obj) {
-        return this.b.apply(obj);
+    public final Object a(int i) {
+        return this.d[i];
     }
 }

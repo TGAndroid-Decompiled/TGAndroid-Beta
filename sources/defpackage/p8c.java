@@ -5,72 +5,128 @@ import android.graphics.Canvas;
 import android.graphics.Paint;
 import android.graphics.Path;
 import android.graphics.RectF;
+import android.util.Log;
 import android.view.MotionEvent;
-public final class p8c extends hn {
-    public final Paint s;
-    public final q96 w;
-    public final r8c x;
+import android.view.View;
+import android.view.Window;
+import android.widget.FrameLayout;
+import java.util.HashSet;
+public final class p8c extends FrameLayout implements xsb {
+    private Path a;
+    public final Paint b;
+    public Boolean c;
+    public final w8c d;
 
-    public p8c(r8c r8cVar, Context context) {
-        super(context, false, false, false);
-        this.x = r8cVar;
-        this.s = new Paint(1);
-        this.w = new q96();
+    public p8c(w8c w8cVar, Context context) {
+        super(context);
+        this.d = w8cVar;
+        this.a = new Path();
+        Paint paint = new Paint(1);
+        this.b = paint;
+        paint.setColor(etb.v0(etb.h5, w8cVar.H0));
+        etb.m(paint);
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        RectF rectF;
-        if (ve6.a0) {
-            rectF = gl.P;
-            rectF.set(getWidth() - d(), (getHeight() - gl.M(18.0f)) / 2.0f, getWidth(), (gl.M(18.0f) + getHeight()) / 2.0f);
+    public final void dispatchDraw(Canvas canvas) {
+        boolean z;
+        int v;
+        w8c w8cVar = this.d;
+        boolean z2 = true;
+        float A0 = w8cVar.A0(true);
+        float V1 = gl.V1(bze.a(A0 / gl.O(24.0f), 0.0f, 1.0f), 0, gl.M(12.0f));
+        w8cVar.s1.setTranslationY(Math.max(gl.m, A0));
+        if (A0 <= gl.m / 2.0f) {
+            z = true;
         } else {
-            rectF = gl.P;
-            rectF.set(0.0f, (getHeight() - gl.M(18.0f)) / 2.0f, d(), (gl.M(18.0f) + getHeight()) / 2.0f);
+            z = false;
         }
-        u8c u8cVar = this.x.n;
-        int i = ctb.Gj;
-        String[] strArr = u8c.N1;
-        int p1 = ctb.p1(0.1175f, ctb.v0(i, u8cVar.H0));
-        Paint paint = this.s;
-        paint.setColor(p1);
-        canvas.drawRoundRect(rectF, gl.M(4.0f), gl.M(4.0f), paint);
-        if (this.w.g(canvas)) {
-            invalidate();
+        Boolean bool = this.c;
+        if (bool == null || bool.booleanValue() != z) {
+            this.c = Boolean.valueOf(z);
+            Window window = w8cVar.getWindow();
+            if (z) {
+                v = etb.v0(etb.h5, w8cVar.H0);
+            } else {
+                v = etb.v(etb.v0(etb.s8, w8cVar.H0), 855638016);
+            }
+            if (gl.B(v) <= 0.721f) {
+                z2 = false;
+            }
+            gl.o3(window, z2);
         }
-        super.onDraw(canvas);
+        FrameLayout frameLayout = w8cVar.E;
+        float translationY = getTranslationY() + ((-frameLayout.getTop()) - w8cVar.E.getHeight());
+        int i = gl.m;
+        frameLayout.setTranslationY(Math.max(w8cVar.E.getHeight() + gl.M(56.0f) + i, A0) + translationY);
+        this.a.rewind();
+        RectF rectF = gl.P;
+        rectF.set(0.0f, A0, getWidth(), getHeight() + V1);
+        this.a.addRoundRect(rectF, V1, V1, Path.Direction.CW);
+        canvas.drawPath(this.a, this.b);
+        super.dispatchDraw(canvas);
     }
 
     @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        RectF rectF;
-        u8c u8cVar = this.x.n;
-        int action = motionEvent.getAction();
-        q96 q96Var = this.w;
-        if (action == 0) {
-            String[] strArr = u8c.N1;
-            u96 u96Var = new u96(null, u8cVar.H0, motionEvent.getX(), motionEvent.getY(), 0);
-            u96Var.d(ctb.p1(0.1175f, ctb.v0(ctb.Gj, u8cVar.H0)));
-            j96 b = u96Var.b();
-            if (ve6.a0) {
-                rectF = gl.P;
-                rectF.set(getWidth() - d(), (getHeight() - gl.M(18.0f)) / 2.0f, getWidth(), (gl.M(18.0f) + getHeight()) / 2.0f);
-            } else {
-                rectF = gl.P;
-                rectF.set(0.0f, (getHeight() - gl.M(18.0f)) / 2.0f, d(), (gl.M(18.0f) + getHeight()) / 2.0f);
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        w8c w8cVar = this.d;
+        rrb rrbVar = w8cVar.F1;
+        grb grbVar = w8cVar.E1;
+        if (grbVar != null && rrbVar != null) {
+            if (motionEvent.getAction() == 0 || motionEvent.getAction() == 1) {
+                Log.d("TA2", "container dispatch act=" + motionEvent.getAction() + " inSel=" + grbVar.w());
             }
-            b.addRect(rectF, Path.Direction.CW);
-            q96Var.a(u96Var, null);
-            invalidate();
-            return true;
-        }
-        if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
+            if (grbVar.w() && rrbVar.onTouchEvent(motionEvent)) {
+                Log.d("TA2", "overlay consumed (handle)");
+                return true;
+            }
+            boolean b = rrbVar.b(motionEvent);
             if (motionEvent.getAction() == 1) {
-                performClick();
+                Log.d("TA2", "checkOnTap=" + b);
             }
-            q96Var.e(true);
-            invalidate();
+            if (b) {
+                motionEvent.setAction(3);
+            }
         }
-        return super.onTouchEvent(motionEvent);
+        return super.dispatchTouchEvent(motionEvent);
+    }
+
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        setTag(2131296353, new az((byte) 17));
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        setTag(2131296353, null);
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i2), 1073741824));
+    }
+
+    @Override
+    public final void setTranslationY(float f) {
+        super.setTranslationY(f);
+        w8c w8cVar = this.d;
+        FrameLayout frameLayout = w8cVar.E;
+        frameLayout.setTranslationY(Math.max(w8cVar.E.getHeight() + gl.M(56.0f) + gl.m, w8cVar.A0(true)) + ((-frameLayout.getTop()) - w8cVar.E.getHeight()) + f);
+    }
+
+    @Override
+    public final void updateColors() {
+        try {
+            this.b.setColor(etb.v0(etb.h5, this.d.H0));
+            invalidate();
+        } catch (Exception e) {
+            zd4.g(e, true);
+        }
+    }
+
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

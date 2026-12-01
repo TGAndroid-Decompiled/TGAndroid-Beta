@@ -2,11 +2,11 @@ package defpackage;
 
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
-public final class dq2 implements qi7, ni7 {
+public final class dq2 implements pi7, mi7 {
     public final int a;
     public final long b;
     public final boolean c;
-    public final jr7 d;
+    public final kr7 d;
     public final Object e;
 
     public dq2(hd hdVar, e eVar, int i, long j, boolean z) {
@@ -21,7 +21,7 @@ public final class dq2 implements qi7, ni7 {
     public final void i(boolean z) {
         long j = this.b;
         boolean z2 = this.c;
-        ((yk3) this.d).Y3(this.a, j, (TLRPC.Chat) this.e, z2, z);
+        ((yk3) this.d).Z3(this.a, j, (TLRPC.Chat) this.e, z2, z);
     }
 
     @Override

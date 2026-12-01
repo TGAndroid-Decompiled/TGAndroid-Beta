@@ -1,44 +1,55 @@
 package defpackage;
 
-import android.content.pm.PackageInfo;
-import android.net.Uri;
-import android.webkit.WebView;
-import java.util.Set;
-import java.util.WeakHashMap;
-public abstract class q4d {
-    public static final boolean a;
-    public static final WeakHashMap b;
+import java.util.ArrayList;
+public abstract class q4d extends Thread {
+    public final k4d a;
 
-    static {
-        Uri.parse("*");
-        Uri.parse("");
-        a = true;
-        b = new WeakHashMap();
+    public q4d(String str, k4d k4dVar, int i) {
+        super(str);
+        this.a = k4dVar;
     }
 
-    public static void a(WebView webView, String str, Set set, p4d p4dVar) {
-        if (t4d.c.b()) {
-            c(webView).a.addWebMessageListener(str, (String[]) set.toArray(new String[0]), new az0(new ic9(p4dVar, (byte) 22)));
-            return;
-        }
-        kic.f("This method is not supported by the current version of the framework and the current WebView APK");
-    }
+    public abstract void a();
 
-    public static PackageInfo b() {
-        return (PackageInfo) Class.forName("android.webkit.WebViewFactory").getMethod("getLoadedPackageInfo", null).invoke(null, null);
-    }
-
-    public static v4d c(WebView webView) {
-        if (t4d.e.b() && a) {
-            WeakHashMap weakHashMap = b;
-            v4d v4dVar = (v4d) weakHashMap.get(webView);
-            if (v4dVar == null) {
-                v4d v4dVar2 = new v4d(u4d.a.createWebView(webView));
-                weakHashMap.put(webView, v4dVar2);
-                return v4dVar2;
+    @Override
+    public final void run() {
+        wj4 wj4Var = this.a.d;
+        int i = 0;
+        if (wj4Var != null) {
+            ArrayList arrayList = (ArrayList) wj4Var.u();
+            int size = arrayList.size();
+            int i2 = 0;
+            while (i2 < size) {
+                Object obj = arrayList.get(i2);
+                i2++;
+                q65 q65Var = (q65) obj;
+                try {
+                    try {
+                        q65Var.getClass();
+                    } catch (Throwable unused) {
+                        q65Var.getClass();
+                    }
+                } catch (Throwable unused2) {
+                }
             }
-            return v4dVar;
         }
-        return new v4d(u4d.a.createWebView(webView));
+        a();
+        if (wj4Var != null) {
+            ArrayList arrayList2 = (ArrayList) wj4Var.u();
+            int size2 = arrayList2.size();
+            while (i < size2) {
+                Object obj2 = arrayList2.get(i);
+                i++;
+                q65 q65Var2 = (q65) obj2;
+                try {
+                    try {
+                        q65Var2.getClass();
+                    } catch (Throwable unused3) {
+                        q65Var2.getClass();
+                    }
+                } catch (Throwable unused4) {
+                }
+            }
+        }
     }
 }

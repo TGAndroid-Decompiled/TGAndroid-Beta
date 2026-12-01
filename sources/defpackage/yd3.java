@@ -25,35 +25,35 @@ public final class yd3 {
         }
     }
 
-    public static void b(vn3 vn3Var, yga ygaVar) {
-        String str = ygaVar.a;
+    public static void b(un3 un3Var, zga zgaVar) {
+        String str = zgaVar.a;
         if (str != null) {
-            vn3Var.B("X-CRASHLYTICS-GOOGLE-APP-ID", str);
+            un3Var.B("X-CRASHLYTICS-GOOGLE-APP-ID", str);
         }
-        vn3Var.B("X-CRASHLYTICS-API-CLIENT-TYPE", "android");
-        vn3Var.B("X-CRASHLYTICS-API-CLIENT-VERSION", "20.1.1");
-        vn3Var.B("Accept", "application/json");
-        vn3Var.B("X-CRASHLYTICS-DEVICE-MODEL", ygaVar.b);
-        String str2 = ygaVar.c;
+        un3Var.B("X-CRASHLYTICS-API-CLIENT-TYPE", "android");
+        un3Var.B("X-CRASHLYTICS-API-CLIENT-VERSION", "20.1.1");
+        un3Var.B("Accept", "application/json");
+        un3Var.B("X-CRASHLYTICS-DEVICE-MODEL", zgaVar.b);
+        String str2 = zgaVar.c;
         if (str2 != null) {
-            vn3Var.B("X-CRASHLYTICS-OS-BUILD-VERSION", str2);
+            un3Var.B("X-CRASHLYTICS-OS-BUILD-VERSION", str2);
         }
-        String str3 = ygaVar.d;
+        String str3 = zgaVar.d;
         if (str3 != null) {
-            vn3Var.B("X-CRASHLYTICS-OS-DISPLAY-VERSION", str3);
+            un3Var.B("X-CRASHLYTICS-OS-DISPLAY-VERSION", str3);
         }
-        String str4 = ygaVar.e.c().a;
+        String str4 = zgaVar.e.c().a;
         if (str4 != null) {
-            vn3Var.B("X-CRASHLYTICS-INSTALLATION-ID", str4);
+            un3Var.B("X-CRASHLYTICS-INSTALLATION-ID", str4);
         }
     }
 
-    public static HashMap c(yga ygaVar) {
+    public static HashMap c(zga zgaVar) {
         HashMap hashMap = new HashMap();
-        hashMap.put("build_version", ygaVar.h);
-        hashMap.put("display_version", ygaVar.g);
-        hashMap.put("source", Integer.toString(ygaVar.i));
-        String str = ygaVar.f;
+        hashMap.put("build_version", zgaVar.h);
+        hashMap.put("display_version", zgaVar.g);
+        hashMap.put("source", Integer.toString(zgaVar.i));
+        String str = zgaVar.f;
         if (!TextUtils.isEmpty(str)) {
             hashMap.put("instance", str);
         }
@@ -78,28 +78,28 @@ public final class yd3 {
                 }
             }
         } catch (IOException e) {
-            i27.c(e);
+            h27.c(e);
         }
     }
 
-    public final JSONObject d(ql5 ql5Var) {
-        int i = ql5Var.b;
-        mge mgeVar = mge.b;
-        mgeVar.k("Settings response code was: " + i);
+    public final JSONObject d(pl5 pl5Var) {
+        int i = pl5Var.b;
+        nge ngeVar = nge.b;
+        ngeVar.k("Settings response code was: " + i);
         String str = this.b;
         if (i != 200 && i != 201 && i != 202 && i != 203) {
             String str2 = "Settings request failed; (status: " + i + ") from " + str;
-            if (mgeVar.f(6)) {
+            if (ngeVar.f(6)) {
                 Log.e("FirebaseCrashlytics", str2, null);
             }
             return null;
         }
-        String str3 = ql5Var.c;
+        String str3 = pl5Var.c;
         try {
             return new JSONObject(str3);
         } catch (Exception e) {
-            mgeVar.l("Failed to parse settings JSON from ".concat(str), e);
-            mgeVar.l("Settings response " + str3, null);
+            ngeVar.l("Failed to parse settings JSON from ".concat(str), e);
+            ngeVar.l("Settings response " + str3, null);
             return null;
         }
     }
@@ -120,7 +120,7 @@ public final class yd3 {
         }
     }
 
-    public yd3(String str, lof lofVar) {
+    public yd3(String str, mof mofVar) {
         this.a = (byte) 0;
         this.b = str;
     }

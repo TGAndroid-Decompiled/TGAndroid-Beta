@@ -1,42 +1,104 @@
 package defpackage;
 
-import android.os.Handler;
-import j$.util.Objects;
-public final class yr9 implements Runnable {
-    public final byte a;
-    public final is9 b;
-    public final vt9 c;
-    public final long d;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+public final class yr9 extends d7b {
+    public float d;
+    public final Paint f;
+    public boolean a = false;
+    public long b = 0;
+    public boolean c = false;
+    public int e = 1;
 
-    public yr9(is9 is9Var, vt9 vt9Var, long j, byte b) {
-        this.a = b;
-        this.b = is9Var;
-        this.c = vt9Var;
-        this.d = j;
+    public yr9(boolean z) {
+        if (z) {
+            this.f = new Paint(1);
+        }
     }
 
     @Override
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                is9 is9Var = this.b;
-                is9Var.c.post(new yr9(is9Var, this.c, this.d, (byte) 1));
-                return;
-            default:
-                is9 is9Var2 = this.b;
-                vt9 vt9Var = this.c;
-                long j = this.d;
-                if (is9Var2.U && is9Var2.F == vt9Var) {
-                    ms9 ms9Var = is9Var2.j;
-                    ms9Var.b("camera switch first preview frame: path=DUAL_ACTIVE, totalElapsedMs=" + is9.x(j));
-                    cu9 cu9Var = (cu9) is9Var2.k.b;
-                    Handler handler = cu9Var.i;
-                    uh4 uh4Var = cu9Var.d;
-                    Objects.requireNonNull(uh4Var);
-                    handler.post(new ba9(uh4Var, (byte) 20));
-                    return;
-                }
-                return;
+    public final void b(int i) {
+        Paint paint = this.f;
+        if (paint != null) {
+            paint.setColor(i);
         }
+    }
+
+    @Override
+    public final void c(boolean z) {
+        this.a = z;
+    }
+
+    @Override
+    public final void d() {
+        this.b = System.currentTimeMillis();
+        this.c = true;
+        invalidateSelf();
+    }
+
+    @Override
+    public final void draw(Canvas canvas) {
+        float f;
+        Paint paint = this.f;
+        if (paint == null) {
+            paint = etb.c2;
+        }
+        paint.setAlpha(((int) (this.d * 200.0f)) + 55);
+        float M = gl.M(6.0f);
+        if (this.a) {
+            f = 8.0f;
+        } else {
+            f = 9.0f;
+        }
+        canvas.drawCircle(M, gl.M(f), gl.M(4.0f), paint);
+        if (this.c) {
+            long currentTimeMillis = System.currentTimeMillis();
+            long j = currentTimeMillis - this.b;
+            this.b = currentTimeMillis;
+            if (j > 50) {
+                j = 50;
+            }
+            float f2 = this.d;
+            int i = this.e;
+            float f3 = (((float) (i * j)) / 400.0f) + f2;
+            this.d = f3;
+            if (i > 0 && f3 >= 1.0f) {
+                this.e = -1;
+                this.d = 1.0f;
+            } else if (i < 0 && f3 <= 0.0f) {
+                this.e = 1;
+                this.d = 0.0f;
+            }
+            a();
+        }
+    }
+
+    @Override
+    public final void e() {
+        this.c = false;
+    }
+
+    @Override
+    public final int getIntrinsicHeight() {
+        return gl.M(10.0f);
+    }
+
+    @Override
+    public final int getIntrinsicWidth() {
+        return gl.M(12.0f);
+    }
+
+    @Override
+    public final int getOpacity() {
+        return 0;
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

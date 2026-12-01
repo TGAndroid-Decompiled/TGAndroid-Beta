@@ -31,10 +31,10 @@ public final class pb implements RequestDelegate {
                         bc bcVar2 = bcVar;
                         switch (b) {
                             case 0:
-                                bcVar2.E0(hdVar2, tLObject2, tL_error2);
+                                bcVar2.F0(hdVar2, tLObject2, tL_error2);
                                 return;
                             default:
-                                bcVar2.H0(hdVar2, tLObject2, tL_error2);
+                                bcVar2.I0(hdVar2, tLObject2, tL_error2);
                                 return;
                         }
                     }
@@ -53,10 +53,10 @@ public final class pb implements RequestDelegate {
                         bc bcVar22 = bcVar2;
                         switch (b) {
                             case 0:
-                                bcVar22.E0(hdVar22, tLObject2, tL_error2);
+                                bcVar22.F0(hdVar22, tLObject2, tL_error2);
                                 return;
                             default:
-                                bcVar22.H0(hdVar22, tLObject2, tL_error2);
+                                bcVar22.I0(hdVar22, tLObject2, tL_error2);
                                 return;
                         }
                     }

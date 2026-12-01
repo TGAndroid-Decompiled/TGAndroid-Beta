@@ -1,7 +1,7 @@
 package defpackage;
 
 import java.io.File;
-public final class r93 extends d26 implements tt4 {
+public final class r93 extends c26 implements st4 {
     public final byte b;
     public final Object c;
 
@@ -20,10 +20,10 @@ public final class r93 extends d26 implements tt4 {
                 if (th != null) {
                     u93Var.h.F(new tj4(th));
                 }
-                if (u93Var.j.b != qi5.d) {
-                    ((cf4) u93Var.j.getValue()).close();
+                if (u93Var.j.b != pi5.d) {
+                    ((bf4) u93Var.j.getValue()).close();
                 }
-                return jec.a;
+                return lec.a;
             default:
                 File file = (File) obj;
                 file.getClass();

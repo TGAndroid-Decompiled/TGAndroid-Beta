@@ -1,5 +1,5 @@
 package defpackage;
-public abstract class tk1 implements fo8 {
+public abstract class tk1 implements go8 {
     public static tk1 a(String str) {
         int length = str.length();
         if (length != 0) {

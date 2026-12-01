@@ -3,34 +3,34 @@ package defpackage;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.List;
-public final class ll7 implements l94 {
+public final class ll7 implements k94 {
     public boolean A;
     public boolean B;
     public int C;
     public int D;
     public long E;
-    public n94 F;
+    public m94 F;
     public kl7[] G;
     public long[][] H;
     public int I;
-    public final sjb a;
+    public final tjb a;
     public final int b;
     public final boolean c;
-    public final m28 d;
-    public final m28 e;
-    public final m28 f;
-    public final m28 g;
+    public final n28 d;
+    public final n28 e;
+    public final n28 f;
+    public final n28 g;
     public final ArrayDeque h;
-    public final a4a i;
+    public final b4a i;
     public final ArrayList j;
     public final ArrayList k;
     public final ArrayList l;
-    public ce9 m;
+    public de9 m;
     public byte n;
     public int o;
     public long p;
     public int q;
-    public m28 r;
+    public n28 r;
     public int s;
     public int t;
     public int u;
@@ -40,10 +40,10 @@ public final class ll7 implements l94 {
     public boolean y;
     public long z;
 
-    public ll7(sjb sjbVar, int i) {
+    public ll7(tjb tjbVar, int i) {
         boolean z;
         byte b;
-        this.a = sjbVar;
+        this.a = tjbVar;
         this.b = i;
         if ((i & 256) != 0) {
             z = true;
@@ -51,44 +51,44 @@ public final class ll7 implements l94 {
             z = false;
         }
         this.c = z;
-        nr5 nr5Var = pr5.b;
-        this.m = ce9.e;
+        mr5 mr5Var = or5.b;
+        this.m = de9.e;
         if ((i & 4) != 0) {
             b = 3;
         } else {
             b = 0;
         }
         this.n = b;
-        this.i = new a4a();
+        this.i = new b4a();
         this.j = new ArrayList();
-        this.g = new m28(16);
+        this.g = new n28(16);
         this.h = new ArrayDeque();
-        this.d = new m28(kld.a);
-        this.e = new m28(6);
-        this.f = new m28();
+        this.d = new n28(lld.a);
+        this.e = new n28(6);
+        this.f = new n28();
         this.s = -1;
-        this.F = n94.v;
+        this.F = m94.v;
         this.G = new kl7[0];
         this.k = new ArrayList();
         this.l = new ArrayList();
     }
 
     @Override
-    public final int b(defpackage.m94 r44, defpackage.h21 r45) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ll7.b(m94, h21):int");
+    public final int b(defpackage.l94 r44, defpackage.h21 r45) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ll7.b(l94, h21):int");
     }
 
     @Override
-    public final boolean c(m94 m94Var) {
-        ce9 ce9Var;
-        tsa a = lnd.a(m94Var, false);
+    public final boolean c(l94 l94Var) {
+        de9 de9Var;
+        usa a = mnd.a(l94Var, false);
         if (a != null) {
-            ce9Var = pr5.u(a);
+            de9Var = or5.u(a);
         } else {
-            nr5 nr5Var = pr5.b;
-            ce9Var = ce9.e;
+            mr5 mr5Var = or5.b;
+            de9Var = de9.e;
         }
-        this.m = ce9Var;
+        this.m = de9Var;
         if (a != null) {
             return false;
         }
@@ -116,23 +116,23 @@ public final class ll7 implements l94 {
                 this.q = 0;
                 return;
             }
-            a4a a4aVar = this.i;
-            a4aVar.a.clear();
-            a4aVar.b = (byte) 0;
+            b4a b4aVar = this.i;
+            b4aVar.a.clear();
+            b4aVar.b = (byte) 0;
             this.j.clear();
             return;
         }
         for (kl7 kl7Var : this.G) {
-            b7c b7cVar = kl7Var.b;
-            int a = b7cVar.a(j2);
+            d7c d7cVar = kl7Var.b;
+            int a = d7cVar.a(j2);
             if (a == -1) {
-                a = b7cVar.b(j2);
+                a = d7cVar.b(j2);
             }
             kl7Var.g = a;
-            ibc ibcVar = kl7Var.d;
-            if (ibcVar != null) {
-                ibcVar.b = false;
-                ibcVar.c = 0;
+            lbc lbcVar = kl7Var.d;
+            if (lbcVar != null) {
+                lbcVar.b = false;
+                lbcVar.c = 0;
             }
         }
     }
@@ -143,11 +143,11 @@ public final class ll7 implements l94 {
     }
 
     @Override
-    public final void f(n94 n94Var) {
+    public final void f(m94 m94Var) {
         if ((this.b & 16) == 0) {
-            n94Var = new wj4(n94Var, this.a);
+            m94Var = new wj4(m94Var, this.a);
         }
-        this.F = n94Var;
+        this.F = m94Var;
     }
 
     public final void g(long r48) {
@@ -155,7 +155,7 @@ public final class ll7 implements l94 {
     }
 
     @Override
-    public final l94 a() {
+    public final k94 a() {
         return this;
     }
 

@@ -12,7 +12,7 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.PhotoViewer;
 import org.telegram.ui.ProfileActivity;
-public final class mm0 implements shc {
+public final class mm0 implements vhc {
     public final byte a;
 
     public mm0(ki1 ki1Var) {
@@ -21,8 +21,8 @@ public final class mm0 implements shc {
 
     @Override
     public final void a(Object obj) {
-        a87 messageObject;
-        a87 messageObject2;
+        z77 messageObject;
+        z77 messageObject2;
         int i;
         switch (this.a) {
             case 0:
@@ -39,7 +39,7 @@ public final class mm0 implements shc {
                 Boolean bool = (Boolean) obj;
                 return;
             case 3:
-                ki1.e1((View) obj);
+                ki1.f1((View) obj);
                 return;
             case 4:
                 View view2 = (View) obj;
@@ -58,8 +58,8 @@ public final class mm0 implements shc {
                 return;
             case 6:
                 View view4 = (View) obj;
-                if (view4 instanceof m59) {
-                    ((m59) view4).c.invalidate();
+                if (view4 instanceof o59) {
+                    ((o59) view4).c.invalidate();
                     return;
                 }
                 return;
@@ -91,10 +91,10 @@ public final class mm0 implements shc {
                 ((View) obj).invalidate();
                 return;
             case 13:
-                ((k85) obj).a();
+                ((j85) obj).a();
                 return;
             case 14:
-                ((k85) obj).b();
+                ((j85) obj).b();
                 return;
             case 15:
                 ((Boolean) obj).getClass();
@@ -111,13 +111,13 @@ public final class mm0 implements shc {
                 return;
             case 18:
                 View view8 = (View) obj;
-                if (view8 instanceof k47) {
-                    k47 k47Var = (k47) view8;
-                    k47Var.b.invalidate();
-                    k47Var.c.invalidate();
+                if (view8 instanceof j47) {
+                    j47 j47Var = (j47) view8;
+                    j47Var.b.invalidate();
+                    j47Var.c.invalidate();
                     return;
-                } else if (view8 instanceof m59) {
-                    ((m59) view8).c.invalidate();
+                } else if (view8 instanceof o59) {
+                    ((o59) view8).c.invalidate();
                     return;
                 } else {
                     view8.invalidate();
@@ -128,12 +128,12 @@ public final class mm0 implements shc {
                 if (l != null && l.longValue() != Long.MAX_VALUE) {
                     e S = LaunchActivity.S();
                     if (S != null) {
-                        S.presentFragment(ProfileActivity.P2(l.longValue()));
+                        S.presentFragment(ProfileActivity.Q2(l.longValue()));
                         return;
                     }
                     return;
                 }
-                gl.d3(new xj6((byte) 7));
+                gl.d3(new wj6((byte) 7));
                 return;
             case 20:
                 SurfaceTexture surfaceTexture2 = (SurfaceTexture) obj;
@@ -153,15 +153,15 @@ public final class mm0 implements shc {
                 return;
             case 23:
                 View view9 = (View) obj;
-                if (view9 instanceof m59) {
-                    ((m59) view9).d.a(false, true);
+                if (view9 instanceof o59) {
+                    ((o59) view9).d.a(false, true);
                     return;
                 }
                 return;
             case 24:
                 HashSet hashSet = (HashSet) obj;
-                String str = ve6.D0().B.f;
-                hashSet.addAll(zi9.b0());
+                String str = ue6.D0().B.f;
+                hashSet.addAll(zi9.c0());
                 SharedPreferences.Editor edit = fg7.e1().edit();
                 if (hashSet.size() == 1 && TextUtils.equals((CharSequence) hashSet.iterator().next(), str)) {
                     edit.remove("translate_button_restricted_languages");
@@ -178,7 +178,7 @@ public final class mm0 implements shc {
                 }
                 return;
             case 25:
-                nr7 e = nr7.e();
+                or7 e = or7.e();
                 if (((Boolean) obj).booleanValue()) {
                     i = 99;
                 } else {
@@ -196,15 +196,15 @@ public final class mm0 implements shc {
                 return;
             case 28:
                 View view11 = (View) obj;
-                if (view11 instanceof x7b) {
-                    ((x7b) view11).a(true);
+                if (view11 instanceof y7b) {
+                    ((y7b) view11).a(true);
                     return;
                 }
                 return;
             default:
                 View view12 = (View) obj;
-                if (view12 instanceof x7b) {
-                    ((x7b) view12).c(true);
+                if (view12 instanceof y7b) {
+                    ((y7b) view12).c(true);
                     return;
                 }
                 return;

@@ -27,10 +27,10 @@ public final class vb7 implements Runnable {
         fg7 fg7Var = this.b;
         switch (b) {
             case 0:
-                nr7.f(fg7Var.currentAccount).k(196, new Object[0]);
+                or7.f(fg7Var.currentAccount).k(196, new Object[0]);
                 return;
             case 1:
-                ve6.D0().j(fg7Var.currentAccount);
+                ue6.D0().j(fg7Var.currentAccount);
                 return;
             case 2:
                 u61 u61Var = fg7Var.w4;
@@ -96,7 +96,7 @@ public final class vb7 implements Runnable {
                 connectionsManager.setPushConnectionEnabled(connectionsManager.isPushConnectionEnabled());
                 return;
             case 12:
-                bgc userConfig = fg7Var.getUserConfig();
+                dgc userConfig = fg7Var.getUserConfig();
                 if ((userConfig.l0 != null || userConfig.k0 != null) && Math.abs(SystemClock.elapsedRealtime() - userConfig.m0) >= 1800000) {
                     userConfig.t();
                     return;
@@ -104,8 +104,8 @@ public final class vb7 implements Runnable {
                 return;
             case 13:
                 if (fg7Var.l4.B0.f) {
-                    ConcurrentHashMap concurrentHashMap = d6d.a;
-                    gl.d3(new nxa((byte) 24));
+                    ConcurrentHashMap concurrentHashMap = e6d.a;
+                    gl.d3(new oxa((byte) 24));
                     return;
                 }
                 return;
@@ -155,33 +155,33 @@ public final class vb7 implements Runnable {
                     }
                     hashSet.clear();
                     if (!getrequirementstocontact.id.isEmpty()) {
-                        fg7Var.getConnectionsManager().sendRequest(getrequirementstocontact, new wx3(fg7Var, arrayList, (byte) 28));
+                        fg7Var.getConnectionsManager().sendRequest(getrequirementstocontact, new vx3(fg7Var, arrayList, (byte) 28));
                         return;
                     }
                     return;
                 }
                 return;
             case 25:
-                gl6 gl6Var = new gl6();
+                fl6 fl6Var = new fl6();
                 HashSet hashSet2 = fg7Var.f5;
                 Iterator it2 = hashSet2.iterator();
                 while (it2.hasNext()) {
                     Pair pair = (Pair) it2.next();
-                    Pair pair2 = (Pair) gl6Var.f(((b2b) pair.first).a);
+                    Pair pair2 = (Pair) fl6Var.f(((c2b) pair.first).a);
                     if (pair2 == null) {
-                        long j = ((b2b) pair.first).a;
+                        long j = ((c2b) pair.first).a;
                         pair2 = new Pair(new HashSet(), (AtomicBoolean) pair.second);
-                        gl6Var.k(j, pair2);
+                        fl6Var.k(j, pair2);
                     }
                     if (!((AtomicBoolean) pair.second).get()) {
                         ((AtomicBoolean) pair2.second).set(false);
                     }
-                    ((HashSet) pair2.first).add(Integer.valueOf(((b2b) pair.first).b));
+                    ((HashSet) pair2.first).add(Integer.valueOf(((c2b) pair.first).b));
                 }
                 hashSet2.clear();
-                for (int i = 0; i < gl6Var.m(); i++) {
-                    Pair pair3 = (Pair) gl6Var.n(i);
-                    long j2 = gl6Var.j(i);
+                for (int i = 0; i < fl6Var.m(); i++) {
+                    Pair pair3 = (Pair) fl6Var.n(i);
+                    long j2 = fl6Var.j(i);
                     boolean z = ((AtomicBoolean) pair3.second).get();
                     TLRPC.TL_reportMessagesDelivery tL_reportMessagesDelivery = new TLRPC.TL_reportMessagesDelivery();
                     tL_reportMessagesDelivery.peer = fg7Var.j1(j2);

@@ -1,284 +1,269 @@
 package defpackage;
 
-import android.graphics.BlendMode;
+import android.animation.ValueAnimator;
 import android.graphics.Paint;
-import android.os.Build;
-import java.util.Arrays;
-public final class l0b {
-    public static final int[] V = {-10504961, -13056257, -9445121, -5841665, -11544336, -7362817, -8468225, -3870977};
-    public static final int[] W = {-15233051, -14054705, -14776080, -14575888, -15233051, -14975018, -13984526, -11554059};
-    public static final int[] X = {-12739585, -13662465, -11554561, -13730817, -10831617, -12939275, -13994776, -10305281};
-    public static int[] Y;
-    public final float[] A;
-    public final boolean[] B;
-    public int C;
-    public int D;
-    public int E;
-    public final float[] F;
-    public final float[] G;
-    public final int[] H = new int[72];
-    public final int[] I = new int[72];
-    public final short[] J;
-    public int K;
-    public final Paint L;
-    public final Paint M;
-    public boolean N;
-    public long O;
-    public float P;
-    public int Q;
-    public float R;
-    public float S;
-    public float T;
-    public long U;
-    public boolean a;
-    public int[] b;
-    public final short c;
-    public final float[] d;
-    public final float[] e;
-    public final float[] f;
-    public final float[] g;
-    public final float[] h;
-    public final float[] i;
-    public final float[] j;
-    public final float[] k;
-    public final float[] l;
-    public final float[] m;
-    public final float[] n;
-    public final float[] o;
-    public final byte[] p;
-    public final byte[] q;
-    public final byte[] r;
-    public final boolean[] s;
-    public boolean t;
-    public int[] u;
-    public float v;
-    public final float[] w;
-    public final float[] x;
-    public final float[] y;
-    public final float[] z;
+import android.graphics.RectF;
+import android.view.MotionEvent;
+import android.view.View;
+import android.view.ViewConfiguration;
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.LaunchActivity;
+public final class l0b extends View {
+    public float E;
+    public ValueAnimator F;
+    public long G;
+    public float H;
+    public final k0b I;
+    public boolean J;
+    public final ArrayList K;
+    public final int[] L;
+    public final ov1 a;
+    public tf0 b;
+    public int c;
+    public final int[] d;
+    public final int[] e;
+    public final RectF f;
+    public final RectF h;
+    public final Paint n;
+    public boolean r;
+    public final lm s;
+    public final gn w;
+    public boolean x;
+    public final vba y;
 
-    public l0b(int i) {
-        Paint paint = new Paint(1);
-        this.L = paint;
-        Paint paint2 = new Paint(1);
-        this.M = paint2;
-        this.Q = 49734321;
-        this.R = gl.M(16.0f);
-        this.c = i;
-        this.d = new float[i];
-        this.e = new float[i];
-        this.f = new float[i];
-        this.g = new float[i];
-        this.h = new float[i];
-        this.i = new float[i];
-        this.j = new float[i];
-        this.k = new float[i];
-        this.l = new float[i];
-        this.m = new float[i];
-        this.n = new float[i];
-        this.o = new float[i];
-        this.p = new byte[i];
-        this.q = new byte[i];
-        this.r = new byte[i];
-        this.s = new boolean[i];
-        this.J = new short[i];
-        int i2 = i << 1;
-        this.F = new float[i2];
-        this.G = new float[i2];
-        this.w = new float[i2];
-        this.x = new float[i];
-        this.y = new float[i];
-        this.z = new float[i];
-        this.A = new float[i];
-        this.B = new boolean[i];
-        Paint.Cap cap = Paint.Cap.ROUND;
-        paint.setStrokeCap(cap);
-        paint2.setStrokeCap(cap);
+    public l0b(ov1 ov1Var) {
+        super(ov1Var.getParentActivity());
+        this.d = new int[2];
+        this.e = new int[2];
+        this.f = new RectF();
+        this.h = new RectF();
+        this.n = new Paint();
+        this.s = new lm(this, 0L, 420L, q53.h);
+        gn gnVar = new gn(false, false, false);
+        this.w = gnVar;
+        this.K = new ArrayList();
+        this.L = new int[]{2131624216, 2131624217, 2131624218, 2131624219, 2131624220};
+        this.a = ov1Var;
+        gnVar.setCallback(this);
+        gnVar.r(false, true);
+        gnVar.w(gl.M(40.0f));
+        gnVar.x(gl.o1("fonts/num.otf"));
+        gnVar.s(gl.M(12.0f), gl.M(3.5f), 0);
+        gnVar.N = gl.q.x;
+        gnVar.u(-1);
+        gnVar.b = 17;
+        this.I = new k0b(this, (byte) 0);
+        this.y = new vba(this, ov1Var, (byte) 28);
     }
 
-    public static int[] l(int i, boolean z) {
-        int f;
-        boolean z2;
-        int i2 = i | (-16777216);
-        int[] iArr = Y;
-        if (iArr != null && iArr[8] == i2) {
-            if (iArr[9] != 0) {
-                z2 = true;
-            } else {
-                z2 = false;
-            }
-            if (z2 == z) {
-                return Arrays.copyOf(iArr, 8);
-            }
+    private z77 getMessageObject() {
+        tf0 tf0Var = this.b;
+        if (tf0Var instanceof yc2) {
+            return ((yc2) tf0Var).getPrimaryMessageObject();
         }
-        float[] fArr = new float[8];
-        if (z) {
-            fArr[0] = 0.0f;
-            fArr[1] = 0.1f;
-            fArr[2] = 0.22f;
-            fArr[3] = -0.06f;
-            fArr[4] = 0.3f;
-            fArr[5] = 0.14f;
-            fArr[6] = -0.03f;
-            fArr[7] = 0.4f;
-        } else {
-            fArr[0] = 0.0f;
-            fArr[1] = -0.08f;
-            fArr[2] = 0.1f;
-            fArr[3] = -0.04f;
-            fArr[4] = 0.18f;
-            fArr[5] = -0.12f;
-            fArr[6] = 0.05f;
-            fArr[7] = 0.28f;
+        if (tf0Var instanceof rl1) {
+            return ((rl1) tf0Var).getMessageObject();
         }
-        int[] iArr2 = new int[10];
-        for (int i3 = 0; i3 < 8; i3++) {
-            float f2 = fArr[i3];
-            if (f2 >= 0.0f) {
-                f = yn2.f(f2, i2, -1);
-            } else {
-                f = yn2.f(-f2, i2, -16777216);
-            }
-            iArr2[i3] = f;
-        }
-        iArr2[8] = i2;
-        iArr2[9] = z ? 1 : 0;
-        Y = iArr2;
-        return Arrays.copyOf(iArr2, 8);
+        return null;
     }
 
     public final void a() {
-        for (int i = 0; i < this.c; i++) {
-            this.i[i] = 0.0f;
+        String str;
+        if (getMessageObject() != null) {
+            z77 messageObject = getMessageObject();
+            ov1 ov1Var = this.a;
+            j2b v = j2b.v(ov1Var.getCurrentAccount(), false);
+            long B = v.B(messageObject);
+            if (v.e && v.n(null, false, false).amount < B) {
+                h2b h2bVar = j2b.v(ov1Var.getCurrentAccount(), false).B;
+                if (h2bVar != null) {
+                    h2bVar.a();
+                }
+                long a = ov1Var.a();
+                if (a >= 0) {
+                    str = rgc.l(ov1Var.getMessagesController().X1(Long.valueOf(a)));
+                } else {
+                    TLRPC.Chat M0 = ov1Var.getMessagesController().M0(Long.valueOf(-a));
+                    if (M0 == null) {
+                        str = "";
+                    } else {
+                        str = M0.title;
+                    }
+                }
+                new c4b(ov1Var.getParentActivity(), ov1Var.getResourceProvider(), B, 5, str, new r59(this, v, messageObject, B, (byte) 6), 0L).show();
+            }
         }
-        this.E = 0;
-        this.O = 0L;
     }
 
-    public final boolean b(android.graphics.Canvas r53, float r54) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.l0b.b(android.graphics.Canvas, float):boolean");
+    public final void b(float f, k0b k0bVar) {
+        ValueAnimator valueAnimator = this.F;
+        if (valueAnimator != null) {
+            this.F = null;
+            valueAnimator.cancel();
+        }
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(this.E, f);
+        this.F = ofFloat;
+        ofFloat.addUpdateListener(new nia(this, (byte) 10));
+        this.F.addListener(new mm4(this, f, k0bVar, (byte) 4));
+        this.F.setInterpolator(q53.h);
+        this.F.setDuration(320L);
+        this.F.start();
     }
 
-    public final void c(float f, float f2, int i) {
-        int i2;
-        this.i[i] = Math.max(0.05f, f);
-        this.h[i] = -f2;
-        this.j[i] = d() * 6.2832f;
-        this.k[i] = d() * 8.0f;
-        int i3 = 0;
-        this.s[i] = false;
-        float d = d();
-        if (d < 0.5f) {
-            i2 = 0;
-        } else if (d < 0.86f) {
-            i2 = 1;
+    public final void c() {
+        this.J = true;
+        gl.r(this.I);
+        this.w.t("", true, true);
+        this.r = false;
+        invalidate();
+        b(0.0f, new k0b(this, (byte) 2));
+    }
+
+    public final void d(float f, float f2, boolean z) {
+        ArrayList arrayList;
+        if (this.b != null && !this.J) {
+            z77 messageObject = getMessageObject();
+            p99 reactionsLayoutInBubble = getReactionsLayoutInBubble();
+            if (messageObject != null && reactionsLayoutInBubble != null) {
+                ov1 ov1Var = this.a;
+                j2b v = j2b.v(ov1Var.getCurrentAccount(), false);
+                while (true) {
+                    arrayList = this.K;
+                    if (arrayList.size() <= 4) {
+                        break;
+                    }
+                    ((t69) arrayList.remove(0)).x(true);
+                }
+                i9d i9dVar = Utilities.c;
+                int[] iArr = this.L;
+                t69 t69Var = new t69(iArr[i9dVar.nextInt(iArr.length)], gl.M(70.0f), gl.M(70.0f));
+                t69Var.M(this);
+                t69Var.E(true);
+                t69Var.F(0);
+                t69Var.start();
+                arrayList.add(t69Var);
+                invalidate();
+                m99 l = reactionsLayoutInBubble.l("stars");
+                if (l != null) {
+                    l.p();
+                }
+                if (z) {
+                    try {
+                        performHapticFeedback(3, 1);
+                    } catch (Exception unused) {
+                    }
+                    j2b.v(ov1Var.getCurrentAccount(), false).c0(messageObject, this.a, 1L, true, false, null);
+                }
+                gn gnVar = this.w;
+                gnVar.a();
+                gnVar.t("+" + v.B(messageObject), true, true);
+                this.r = true;
+                k0b k0bVar = this.I;
+                gl.r(k0bVar);
+                gl.e3(k0bVar, 1500L);
+                long currentTimeMillis = System.currentTimeMillis();
+                long j = currentTimeMillis - this.G;
+                int i = (j > 100L ? 1 : (j == 100L ? 0 : -1));
+                float f3 = this.H;
+                if (i < 0) {
+                    this.H = f3 + 0.5f;
+                    return;
+                }
+                this.H = Utilities.i(1.0f - (((float) (j - 100)) / 200.0f), 1.0f, 0.0f) * f3;
+                int measuredWidth = getMeasuredWidth();
+                int[] iArr2 = this.e;
+                if (measuredWidth == 0 && ov1Var.getLayoutContainer() != null) {
+                    ov1Var.getLayoutContainer().getLocationInWindow(iArr2);
+                } else {
+                    getLocationInWindow(iArr2);
+                }
+                LaunchActivity.a0(iArr2[0] + f, iArr2[1] + f2, Utilities.i(this.H, 0.9f, 0.3f));
+                this.H = 0.0f;
+                this.G = currentTimeMillis;
+            }
+        }
+    }
+
+    @Override
+    public final void dispatchDraw(android.graphics.Canvas r24) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.l0b.dispatchDraw(android.graphics.Canvas):void");
+    }
+
+    public p99 getReactionsLayoutInBubble() {
+        tf0 tf0Var = this.b;
+        if (tf0Var instanceof yc2) {
+            return ((yc2) tf0Var).O;
+        }
+        if (tf0Var instanceof rl1) {
+            return ((rl1) tf0Var).F0;
+        }
+        return null;
+    }
+
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        p99 reactionsLayoutInBubble;
+        if (this.b == null || this.J || (reactionsLayoutInBubble = getReactionsLayoutInBubble()) == null) {
+            return false;
+        }
+        int action = motionEvent.getAction();
+        vba vbaVar = this.y;
+        if (action == 0) {
+            if (this.h.contains(motionEvent.getX(), motionEvent.getY())) {
+                this.x = true;
+                m99 l = reactionsLayoutInBubble.l("stars");
+                if (l != null) {
+                    l.X.c(true);
+                }
+                gl.r(vbaVar);
+                gl.e3(vbaVar, ViewConfiguration.getLongPressTimeout());
+            }
+        } else if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
+            m99 l2 = reactionsLayoutInBubble.l("stars");
+            if (motionEvent.getAction() == 1) {
+                d(motionEvent.getX(), motionEvent.getY(), true);
+            }
+            if (l2 != null) {
+                l2.X.c(false);
+            }
+            this.x = false;
+            gl.r(vbaVar);
+        }
+        return this.x;
+    }
+
+    public void setMessageCell(tf0 tf0Var) {
+        int e1;
+        tf0 tf0Var2 = this.b;
+        if (tf0Var2 == tf0Var) {
+            return;
+        }
+        if (tf0Var2 instanceof yc2) {
+            ((yc2) tf0Var2).setScrimReaction(null);
+            ((yc2) this.b).setInvalidateListener(null);
+            this.b.invalidate();
+        } else if (tf0Var2 instanceof rl1) {
+            ((rl1) tf0Var2).setScrimReaction(null);
+            ((rl1) this.b).setInvalidateListener(null);
+            this.b.invalidate();
+        }
+        this.b = tf0Var;
+        if (getMessageObject() == null) {
+            e1 = 0;
         } else {
-            i2 = 2;
+            e1 = getMessageObject().e1();
         }
-        this.p[i] = (byte) i2;
-        if (d() < 0.07f) {
-            i3 = 1;
+        this.c = e1;
+        tf0 tf0Var3 = this.b;
+        if (tf0Var3 instanceof yc2) {
+            tf0Var3.invalidate();
+            ((yc2) this.b).setInvalidateListener(new k0b(this, (byte) 1));
+        } else if (tf0Var3 instanceof rl1) {
+            tf0Var3.invalidate();
+            ((rl1) this.b).setInvalidateListener(new k0b(this, (byte) 1));
         }
-        this.q[i] = (byte) i3;
-    }
-
-    public final float d() {
-        int i = this.Q;
-        int i2 = i ^ (i << 13);
-        int i3 = i2 ^ (i2 >>> 17);
-        int i4 = i3 ^ (i3 << 5);
-        this.Q = i4;
-        return (i4 >>> 8) / 1.6777216E7f;
-    }
-
-    public final void e(boolean z) {
-        this.a = z;
-        this.N = z;
-        if (Build.VERSION.SDK_INT >= 29) {
-            this.M.setBlendMode(z ? BlendMode.PLUS : BlendMode.SRC_OVER);
-        }
-    }
-
-    public final void f(float f) {
-        int i = this.D;
-        short s = this.c;
-        int i2 = ((i + s) - 1) % s;
-        this.B[i2] = true;
-        float f2 = this.n[i2];
-        float[] fArr = this.i;
-        this.z[i2] = sw6.d(f, fArr[i2], 3.0f, f2);
-        this.A[i2] = sw6.d(0.0f, fArr[i2], 3.0f, this.o[i2]);
-    }
-
-    public final int g() {
-        int i = this.D;
-        this.D = (i + 1) % this.c;
-        if (this.i[i] <= 0.0f) {
-            this.E++;
-        }
-        return i;
-    }
-
-    public final void h(float f, float f2, float f3, float f4, float f5, float f6) {
-        int g = g();
-        this.d[g] = f;
-        this.e[g] = f2;
-        this.f[g] = f3;
-        this.g[g] = f4;
-        this.r[g] = 0;
-        c(f5, f6, g);
-    }
-
-    public final void i(float f, float f2, float f3, float f4, float f5) {
-        int g = g();
-        this.d[g] = f;
-        this.n[g] = f;
-        this.o[g] = f2;
-        this.e[g] = f2;
-        this.l[g] = f3;
-        this.m[g] = f4;
-        this.g[g] = 0.0f;
-        this.f[g] = 0.0f;
-        this.r[g] = 1;
-        c(f5, 0.0f, g);
-    }
-
-    public final void j(float f, float f2, float f3, float f4, float f5, float f6, float f7, float f8) {
-        int i;
-        int g = g();
-        this.d[g] = f;
-        this.n[g] = f;
-        this.e[g] = f2;
-        this.o[g] = f2;
-        this.l[g] = f5;
-        this.m[g] = f6;
-        this.f[g] = f3;
-        this.g[g] = f4;
-        this.r[g] = 2;
-        c(f7, f8, g);
-        this.y[g] = 0.0f;
-        this.x[g] = 0.0f;
-        this.B[g] = false;
-        if (this.t) {
-            if (d() < this.v) {
-                i = 1;
-            } else {
-                i = 0;
-            }
-            byte b = (byte) i;
-            this.q[g] = b;
-            if (b != 0) {
-                this.p[g] = 0;
-            }
-        }
-    }
-
-    public final void k(float f, float f2, float f3, float f4, float f5, float f6, float f7, float f8, int i) {
-        j(f, f2, f3, f4, f5, f6, f7, f8);
-        int i2 = this.D;
-        short s = this.c;
-        int i3 = ((i2 + s) - 1) % s;
-        this.k[i3] = Math.max(0, Math.min(7, i));
-        this.s[i3] = true;
+        invalidate();
     }
 }

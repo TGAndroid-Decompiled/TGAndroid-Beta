@@ -28,15 +28,15 @@ public final class k5 {
         return fg7.s1(this.a);
     }
 
-    public final nr7 c() {
-        return nr7.f(this.a);
+    public final or7 c() {
+        return or7.f(this.a);
     }
 
     public final SharedPreferences d() {
         return fg7.s1(this.a).X3;
     }
 
-    public final bgc e() {
-        return bgc.h(this.a);
+    public final dgc e() {
+        return dgc.h(this.a);
     }
 }

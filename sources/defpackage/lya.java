@@ -1,95 +1,175 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.RadialGradient;
-import android.graphics.Shader;
-import android.graphics.drawable.ShapeDrawable;
-import android.graphics.drawable.shapes.OvalShape;
-import android.widget.FrameLayout;
+import android.view.View;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import java.util.ArrayList;
 import org.telegram.tgnet.tl.TL_stars;
-public final class lya extends FrameLayout {
-    public final ne0 a;
-    public final qya b;
-    public final hn c;
-    public TL_stars.starGiftAttributeBackdrop d;
-    public TL_stars.starGiftAttributePattern e;
-    public float f;
+public final class lya implements View.OnClickListener {
+    public final byte a;
+    public final wya b;
 
-    public lya(Context context) {
-        super(context);
-        ne0 ne0Var = new ne0(context);
-        this.a = ne0Var;
-        ne0Var.setRoundRadius(gl.M(13.0f));
-        addView(ne0Var, uxe.d(26, 26.0f, 49, 0.0f, 11.33f, 0.0f, 0.0f));
-        qya qyaVar = new qya(context);
-        this.b = qyaVar;
-        qyaVar.e = gl.M(18.0f);
-        qyaVar.a.setStrokeWidth(gl.M(3.0f));
-        addView(qyaVar, uxe.d(48, 48.0f, 49, 0.0f, 0.66f, 0.0f, 0.0f));
-        hn hnVar = new hn(context, false, false, false);
-        this.c = hnVar;
-        hnVar.setTypeface(gl.o());
-        hnVar.setGravity(17);
-        hnVar.setTextSize(gl.M(12.0f));
-        hnVar.setTextColor(-1);
-        addView(hnVar, uxe.d(-1, 14.0f, 48, 0.0f, 39.0f, 0.0f, 0.0f));
-        c(false, 0.0f);
-        f4f.a(this);
+    public lya(wya wyaVar, byte b) {
+        this.a = b;
+        this.b = wyaVar;
     }
 
-    public final void a(TL_stars.starGiftAttributeBackdrop stargiftattributebackdrop) {
-        this.d = stargiftattributebackdrop;
-        this.e = null;
-        ne0 ne0Var = this.a;
-        ne0Var.setScaleX(1.0f);
-        ne0Var.setScaleY(1.0f);
-        if (stargiftattributebackdrop != null) {
-            ne0Var.setAlpha(1.0f);
-            OvalShape ovalShape = new OvalShape();
-            ovalShape.resize(gl.M(26.0f), gl.M(26.0f));
-            ShapeDrawable shapeDrawable = new ShapeDrawable(ovalShape);
-            shapeDrawable.setIntrinsicWidth(gl.M(26.0f));
-            shapeDrawable.setIntrinsicHeight(gl.M(26.0f));
-            shapeDrawable.getPaint().setShader(new RadialGradient(gl.M(13.0f), gl.M(13.0f), gl.M(13.0f), new int[]{stargiftattributebackdrop.center_color | (-16777216), stargiftattributebackdrop.edge_color | (-16777216)}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP));
-            ne0Var.setImageDrawable(shapeDrawable);
-            return;
+    @Override
+    public final void onClick(View view) {
+        TL_stars.StarGift starGift;
+        TL_stars.StarGift starGift2;
+        TL_stars.StarGift starGift3;
+        uya uyaVar;
+        byte b = this.a;
+        boolean z = true;
+        wya wyaVar = this.b;
+        switch (b) {
+            case 0:
+                if (wyaVar.Q.getAlpha() >= 1.0f) {
+                    wyaVar.h0.run();
+                    return;
+                }
+                return;
+            case 1:
+                if (wyaVar.Q.getAlpha() >= 1.0f) {
+                    wyaVar.h0.run();
+                    return;
+                }
+                return;
+            case 2:
+                wyaVar.b((mya) view);
+                return;
+            case 3:
+                wyaVar.b((mya) view);
+                return;
+            case 4:
+                wya wyaVar2 = this.b;
+                LinearLayout linearLayout = wyaVar2.H;
+                uya[] uyaVarArr = wyaVar2.n;
+                if (wyaVar2.getAlpha() >= 1.0f && !wyaVar2.i0) {
+                    if (wyaVar2.k0) {
+                        wyaVar2.a(wyaVar2.a0, wyaVar2.b0, wyaVar2.c0, wyaVar2.d0);
+                        return;
+                    }
+                    ArrayList arrayList = new ArrayList();
+                    for (uya uyaVar2 : uyaVarArr) {
+                        if (uyaVar2 != null) {
+                            TL_stars.StarGift starGift4 = uyaVar2.h;
+                            if (starGift4 != null) {
+                                starGift3 = starGift4;
+                            } else {
+                                starGift3 = null;
+                            }
+                            if (starGift3 != null) {
+                                if (starGift4 == null) {
+                                    starGift4 = null;
+                                }
+                                arrayList.add(starGift4);
+                            }
+                        }
+                    }
+                    if (!arrayList.isEmpty() && wyaVar2.f0 != null) {
+                        TextView textView = wyaVar2.L;
+                        wyaVar2.i0 = true;
+                        wyaVar2.k0 = false;
+                        kj5 kj5Var = wyaVar2.U;
+                        if (kj5Var != null) {
+                            kj5Var.f(true);
+                            wyaVar2.U = null;
+                        }
+                        textView.setText("");
+                        wyaVar2.M.setText(ue6.a0(null, null, 2131749714, bc.J0(wyaVar2.getGiftsSuccessChance())));
+                        for (int i = 0; i < uyaVarArr.length; i++) {
+                            uya uyaVar3 = uyaVarArr[i];
+                            if (uyaVar3 != null) {
+                                uyaVar3.setClickable(false);
+                                uya uyaVar4 = uyaVarArr[i];
+                                TL_stars.StarGift starGift5 = uyaVar4.h;
+                                if (starGift5 == null) {
+                                    starGift5 = null;
+                                }
+                                if (starGift5 == null) {
+                                    uyaVar4.animate().alpha(0.0f).start();
+                                }
+                            }
+                        }
+                        int i2 = 0;
+                        while (true) {
+                            if (i2 < uyaVarArr.length) {
+                                uya uyaVar5 = uyaVarArr[i2];
+                                if (uyaVar5 != null) {
+                                    TL_stars.StarGift starGift6 = uyaVar5.h;
+                                    if (starGift6 != null) {
+                                        starGift2 = starGift6;
+                                    } else {
+                                        starGift2 = null;
+                                    }
+                                    if (starGift2 != null) {
+                                        if (starGift6 == null) {
+                                            starGift6 = null;
+                                        }
+                                        textView.setText(starGift6.title + " #" + ue6.E(starGift6.num, ','));
+                                    }
+                                }
+                                i2++;
+                            }
+                        }
+                        wyaVar2.R.animate().alpha(0.0f).start();
+                        linearLayout.animate().alpha(0.0f).start();
+                        wyaVar2.S.animate().alpha(1.0f).start();
+                        wyaVar2.Q.animate().alpha(0.25f).start();
+                        wyaVar2.K.d();
+                        ArrayList arrayList2 = new ArrayList();
+                        for (uya uyaVar6 : uyaVarArr) {
+                            TL_stars.StarGift starGift7 = uyaVar6.h;
+                            if (starGift7 != null) {
+                                starGift = starGift7;
+                            } else {
+                                starGift = null;
+                            }
+                            if (starGift != null) {
+                                if (starGift7 == null) {
+                                    starGift7 = null;
+                                }
+                                arrayList2.add(starGift7);
+                            }
+                        }
+                        wyaVar2.f0.a(arrayList2, new td7(wyaVar2, arrayList2, (byte) 12), new ona(wyaVar2, (byte) 10));
+                        return;
+                    }
+                    gl.C3(linearLayout);
+                    return;
+                }
+                return;
+            default:
+                uya uyaVar7 = (uya) view;
+                TL_stars.StarGift starGift8 = uyaVar7.h;
+                if (starGift8 == null) {
+                    starGift8 = null;
+                }
+                if (starGift8 != null && !uyaVar7.n) {
+                    uyaVar7.a(null, true);
+                    wyaVar.d(true);
+                    return;
+                }
+                int i3 = 0;
+                while (true) {
+                    uya[] uyaVarArr2 = wyaVar.n;
+                    if (i3 < uyaVarArr2.length && (uyaVar = uyaVarArr2[i3]) != view) {
+                        if (uyaVar != null) {
+                            TL_stars.StarGift starGift9 = uyaVar.h;
+                            if (starGift9 == null) {
+                                starGift9 = null;
+                            }
+                            if (starGift9 != null) {
+                                z = false;
+                            }
+                        }
+                        i3++;
+                    }
+                }
+                wyaVar.g0.a(new zv9(wyaVar, uyaVar7, (byte) 11), Boolean.valueOf(z));
+                return;
         }
-        ne0Var.setAlpha(1.0f);
-        ne0Var.setImageDrawable(ctb.K(gl.M(26.0f), ctb.p1(0.25f, -1)));
-    }
-
-    public final void b(TL_stars.starGiftAttributePattern stargiftattributepattern) {
-        this.d = null;
-        this.e = stargiftattributepattern;
-        ne0 ne0Var = this.a;
-        if (stargiftattributepattern == null) {
-            ne0Var.setAlpha(0.25f);
-            ne0Var.setScaleX(0.75f);
-            ne0Var.setScaleY(0.75f);
-            ne0Var.setTranslationY(0.0f);
-            ne0Var.setAnimatedEmojiDrawable(null);
-            ne0Var.setImageResource(2131231979);
-            return;
-        }
-        ne0Var.setAlpha(1.0f);
-        ne0Var.setScaleX(0.95f);
-        ne0Var.setScaleY(0.95f);
-        ne0Var.setTranslationY(gl.M(2.0f));
-        vl l = vl.l(bgc.t0, 9, stargiftattributepattern.document);
-        l.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
-        ne0Var.setAnimatedEmojiDrawable(l);
-    }
-
-    public final void c(boolean z, float f) {
-        this.f = f;
-        qya qyaVar = this.b;
-        qyaVar.d = f;
-        if (!z) {
-            qyaVar.b.e(true, f);
-        }
-        qyaVar.invalidate();
-        this.c.c(Math.round(f * 100.0f) + "%", z, true);
     }
 }

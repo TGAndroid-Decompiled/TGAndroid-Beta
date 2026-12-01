@@ -1,10 +1,25 @@
 package defpackage;
-public abstract class sb9 extends bc9 {
-    public boolean D(yc9 yc9Var) {
-        int i = yc9Var.f;
-        if (i != 2 && i != 0) {
-            return true;
-        }
-        return false;
+public final class sb9 {
+    public static final sb9 a;
+    public static final sb9 b;
+    public static final sb9[] c;
+    sb9 EF0;
+
+    static {
+        Enum r0 = new Enum("FULL_BACKGROUND", 0);
+        Enum r1 = new Enum("SECTION_COLOR_BACKGROUND", 1);
+        ?? r3 = new Enum("OPTIMIZED_BACKGROUND", 2);
+        a = r3;
+        ?? r5 = new Enum("DRAW_VERTICES", 3);
+        b = r5;
+        c = new sb9[]{r0, r1, r3, r5};
+    }
+
+    public static sb9 valueOf(String str) {
+        return (sb9) Enum.valueOf(sb9.class, str);
+    }
+
+    public static sb9[] values() {
+        return (sb9[]) c.clone();
     }
 }

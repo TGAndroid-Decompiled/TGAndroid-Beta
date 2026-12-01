@@ -6,7 +6,7 @@ import android.text.TextUtils;
 import android.view.MotionEvent;
 import android.view.View;
 import org.telegram.ui.ActionBar.e;
-public final class vr1 extends xnc {
+public final class vr1 extends boc {
     public final byte W;
     public final Object a0;
 
@@ -69,7 +69,7 @@ public final class vr1 extends xnc {
                 }
                 return false;
             case 4:
-                return !((gq7) this.a0).C0(false);
+                return !((hq7) this.a0).I0(false);
             default:
                 return super.d(motionEvent);
         }
@@ -101,9 +101,9 @@ public final class vr1 extends xnc {
     public final void r(View view, View view2, int i, int i2) {
         switch (this.W) {
             case 8:
-                yeb yebVar = (yeb) this.a0;
-                if (yebVar.d) {
-                    yebVar.A0();
+                zeb zebVar = (zeb) this.a0;
+                if (zebVar.d) {
+                    zebVar.A0();
                     return;
                 }
                 return;
@@ -131,9 +131,9 @@ public final class vr1 extends xnc {
         gg9 gg9Var;
         switch (this.W) {
             case 4:
-                gq7 gq7Var = (gq7) this.a0;
-                if (gq7Var.M && TextUtils.isEmpty(gq7Var.Q)) {
-                    gq7Var.k0();
+                hq7 hq7Var = (hq7) this.a0;
+                if (hq7Var.M && TextUtils.isEmpty(hq7Var.Q)) {
+                    hq7Var.m0();
                     return;
                 }
                 return;
@@ -159,84 +159,92 @@ public final class vr1 extends xnc {
                 ov1 ov1Var = (ov1) obj;
                 ov1Var.m1.getClass();
                 ov1Var.m1.getClass();
-                ov1Var.w5();
+                ov1Var.x5();
                 return;
             case 1:
                 ((aq2) obj).b.invalidate();
                 return;
             case 2:
-                jy3 jy3Var = (jy3) obj;
-                vr1 vr1Var2 = jy3Var.l1;
-                iy3 iy3Var = jy3Var.m1;
-                if (iy3Var != null) {
-                    iy3Var.G = vr1Var2.getPositionAnimated();
-                    iy3Var.invalidate();
+                iy3 iy3Var = (iy3) obj;
+                vr1 vr1Var2 = iy3Var.l1;
+                hy3 hy3Var = iy3Var.m1;
+                if (hy3Var != null) {
+                    hy3Var.G = vr1Var2.getPositionAnimated();
+                    hy3Var.invalidate();
                 }
-                jy3Var.b.invalidate();
+                iy3Var.b.invalidate();
                 invalidate();
-                jy3.y1 = vr1Var2.getCurrentPosition();
+                iy3.y1 = vr1Var2.getCurrentPosition();
                 return;
             case 3:
                 ((fo7) obj).b.invalidate();
                 return;
             case 4:
-                gq7 gq7Var = (gq7) obj;
-                up7 up7Var = gq7Var.x;
-                if (up7Var != null && (vr1Var = gq7Var.w) != null && !up7Var.Q) {
+                hq7 hq7Var = (hq7) obj;
+                vp7 vp7Var = hq7Var.x;
+                if (vp7Var != null && (vr1Var = hq7Var.w) != null && !vp7Var.Q) {
                     int currentPosition = vr1Var.getCurrentPosition();
-                    float positionAnimated = gq7Var.w.getPositionAnimated();
+                    float positionAnimated = hq7Var.w.getPositionAnimated();
                     float f = currentPosition;
                     float abs = Math.abs(positionAnimated - f);
                     int i2 = (abs > 0.001f ? 1 : (abs == 0.001f ? 0 : -1));
-                    up7 up7Var2 = gq7Var.x;
+                    vp7 vp7Var2 = hq7Var.x;
                     if (i2 < 0) {
-                        up7Var2.j(1.0f, currentPosition);
+                        vp7Var2.j(1.0f, currentPosition);
                     } else {
                         if (positionAnimated > f) {
                             i = currentPosition + 1;
                         } else {
                             i = currentPosition - 1;
                         }
-                        up7Var2.j(abs, i);
+                        vp7Var2.j(abs, i);
                     }
                 }
-                gq7Var.g1();
-                gq7Var.Q0(getCurrentPosition());
+                hq7Var.v1();
+                int currentPosition2 = getCurrentPosition();
+                hq7Var.Z0(currentPosition2);
+                if (currentPosition2 != hq7Var.d0) {
+                    hq7Var.d0 = currentPosition2;
+                    hq7Var.S0(currentPosition2);
+                    hq7Var.n1(currentPosition2);
+                    hq7Var.s1(currentPosition2, true);
+                    return;
+                }
                 return;
             case 5:
-                q88 q88Var = (q88) obj;
-                float positionAnimated2 = q88Var.J.getPositionAnimated();
-                q88Var.N.setSelected(positionAnimated2);
-                q88Var.e.setProgressToGradient(1.0f - aze.a((positionAnimated2 - 0.333333f) / 0.333333f, 0.0f, 1.0f));
-                q88Var.J0();
-                j88 E0 = q88Var.E0();
-                o51 o51Var = q88Var.R;
-                if (o51Var != null && E0 != null && E0 != q88Var.S) {
-                    q88Var.S = E0;
-                    jl4 jl4Var = E0.e;
+                r88 r88Var = (r88) obj;
+                float positionAnimated2 = r88Var.J.getPositionAnimated();
+                r88Var.N.setSelected(positionAnimated2);
+                r88Var.e.setProgressToGradient(1.0f - bze.a((positionAnimated2 - 0.333333f) / 0.333333f, 0.0f, 1.0f));
+                r88Var.K0();
+                k88 F0 = r88Var.F0();
+                o51 o51Var = r88Var.R;
+                if (o51Var != null && F0 != null && F0 != r88Var.S) {
+                    r88Var.S = F0;
+                    jl4 jl4Var = F0.e;
                     o51Var.i((CharSequence) jl4Var.b, true, true);
-                    q88Var.R.g((SpannableStringBuilder) jl4Var.c, true);
+                    r88Var.R.g((SpannableStringBuilder) jl4Var.c, true);
                     return;
                 }
                 return;
             case 6:
-                ((zm8) obj).e();
+                ((an8) obj).e();
                 return;
             case 7:
                 ((ig9) obj).b.invalidate();
                 return;
             case 8:
-                ((yeb) obj).b.invalidate();
+                ((zeb) obj).b.invalidate();
                 return;
             case 9:
-                ((oyb) obj).e();
+                ((qyb) obj).e();
                 return;
             default:
-                cwc cwcVar = (cwc) obj;
-                cwcVar.i1();
-                hyc hycVar = cwcVar.p0;
-                if (hycVar != null && hycVar.i1) {
-                    hycVar.h0();
+                dwc dwcVar = (dwc) obj;
+                dwcVar.j1();
+                iyc iycVar = dwcVar.p0;
+                if (iycVar != null && iycVar.i1) {
+                    iycVar.h0();
                     return;
                 }
                 return;
@@ -245,16 +253,16 @@ public final class vr1 extends xnc {
 
     @Override
     public final void y(int i) {
-        wyc wycVar;
+        yyc yycVar;
         switch (this.W) {
             case 10:
-                cwc cwcVar = (cwc) this.a0;
-                cwcVar.k0 = i;
-                if (i != 1 && (wycVar = cwcVar.o0) != null) {
-                    wycVar.b(false);
+                dwc dwcVar = (dwc) this.a0;
+                dwcVar.k0 = i;
+                if (i != 1 && (yycVar = dwcVar.o0) != null) {
+                    yycVar.b(false);
                 }
                 if (i == 1) {
-                    cwcVar.x0.post(new juc(cwcVar, (byte) 9));
+                    dwcVar.x0.post(new luc(dwcVar, (byte) 9));
                     return;
                 }
                 return;
@@ -263,8 +271,8 @@ public final class vr1 extends xnc {
         }
     }
 
-    public vr1(e eVar, Context context, ysb ysbVar, byte b) {
-        super(context, ysbVar);
+    public vr1(e eVar, Context context, atb atbVar, byte b) {
+        super(context, atbVar);
         this.W = b;
         this.a0 = eVar;
     }

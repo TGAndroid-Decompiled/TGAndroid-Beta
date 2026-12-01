@@ -8,17 +8,17 @@ public final class fr1 implements o7, yt1 {
 
     @Override
     public final void h(String str) {
-        this.a.ra(str, false);
+        this.a.sa(str, false);
     }
 
     @Override
     public final void h2() {
-        fz9.d(new dm1(this.a, (byte) 0));
+        gz9.d(new dm1(this.a, (byte) 0));
     }
 
     @Override
     public final void m(int i) {
-        this.a.J(i, 0, 0, 0, true, true);
+        this.a.K(i, 0, 0, 0, true, true);
     }
 
     @Override

@@ -24,12 +24,12 @@ public final class ft1 implements d22 {
 
     @Override
     public final void p(p1 p1Var) {
-        this.a.y6(p1Var);
+        this.a.z6(p1Var);
     }
 
     @Override
     public final void q0(TLRPC.User user) {
-        String p = ogc.p(user);
+        String p = rgc.p(user);
         ov1 ov1Var = this.a;
         if (ov1Var.a0 != null && user != null && !TextUtils.isEmpty(p)) {
             as1 as1Var = ov1Var.a0;
@@ -40,7 +40,7 @@ public final class ft1 implements d22 {
 
     @Override
     public final boolean x() {
-        return this.a.da();
+        return this.a.ea();
     }
 
     @Override
@@ -63,9 +63,9 @@ public final class ft1 implements d22 {
         ov1 ov1Var = this.a;
         if (ov1Var.getParentActivity() != null && (r41Var = ov1Var.Y1) != null) {
             boolean z10 = r41Var.H0;
-            a87 a87Var = r41Var.L2;
-            ov1Var.H5 = a87Var;
-            if (a87Var != null && (message = a87Var.k) != null) {
+            z77 z77Var = r41Var.L2;
+            ov1Var.H5 = z77Var;
+            if (z77Var != null && (message = z77Var.k) != null) {
                 message.invert_media = z3;
             }
             if (i != 8 && i != 7 && (i != 4 || r41Var.p1.getSelectedPhotos().isEmpty())) {
@@ -73,7 +73,7 @@ public final class ft1 implements d22 {
                 if (r41Var2 != null) {
                     r41Var2.Y(i);
                 }
-                ov1Var.Ra(i);
+                ov1Var.Sa(i);
                 return;
             }
             r41 r41Var3 = ov1Var.Y1;
@@ -96,59 +96,59 @@ public final class ft1 implements d22 {
                             hashMap2 = selectedPhotos;
                             z8 = z10;
                         } else {
-                            sr6 sr6Var = (sr6) selectedPhotos.get(selectedPhotosOrder.get(i10));
+                            rr6 rr6Var = (rr6) selectedPhotos.get(selectedPhotosOrder.get(i10));
                             ?? obj = new Object();
-                            obj.b = sr6Var.h;
-                            boolean d = sr6Var.d();
+                            obj.b = rr6Var.h;
+                            boolean d = rr6Var.d();
                             obj.p = d;
-                            boolean z11 = sr6Var.b;
+                            boolean z11 = rr6Var.b;
                             if (z10 && d) {
                                 obj.p = false;
                                 z11 = false;
                             }
-                            if (!z11 && (str2 = sr6Var.h) != null) {
+                            if (!z11 && (str2 = rr6Var.h) != null) {
                                 obj.c = str2;
-                                if (!z10 && sr6Var.c()) {
-                                    obj.y = sr6Var.clone();
+                                if (!z10 && rr6Var.c()) {
+                                    obj.y = rr6Var.clone();
                                 }
                             } else {
-                                String str3 = sr6Var.I;
+                                String str3 = rr6Var.I;
                                 if (str3 != null) {
                                     obj.c = str3;
                                 }
                             }
-                            obj.e = sr6Var.c;
-                            obj.f = sr6Var.g;
-                            obj.g = sr6Var.e;
+                            obj.e = rr6Var.c;
+                            obj.f = rr6Var.g;
+                            obj.g = rr6Var.e;
                             obj.o = z11;
-                            obj.q = sr6Var.i();
+                            obj.q = rr6Var.i();
                             hashMap2 = selectedPhotos;
                             z8 = z10;
-                            obj.z = sr6Var.m;
-                            obj.A = sr6Var.P;
-                            CharSequence charSequence = sr6Var.a;
+                            obj.z = rr6Var.m;
+                            obj.A = rr6Var.P;
+                            CharSequence charSequence = rr6Var.a;
                             if (charSequence != null) {
                                 str = charSequence.toString();
                             } else {
                                 str = null;
                             }
                             obj.d = str;
-                            obj.i = sr6Var.n;
-                            obj.j = sr6Var.r;
-                            obj.h = sr6Var.x;
-                            obj.k = sr6Var.s;
-                            obj.r = sr6Var.L;
-                            obj.t = nca.h(sr6Var.a);
-                            obj.u = sr6Var.M;
-                            obj.w = sr6Var.N;
-                            if (!z8 && sr6Var.c()) {
+                            obj.i = rr6Var.n;
+                            obj.j = rr6Var.r;
+                            obj.h = rr6Var.x;
+                            obj.k = rr6Var.s;
+                            obj.r = rr6Var.L;
+                            obj.t = oca.h(rr6Var.a);
+                            obj.u = rr6Var.M;
+                            obj.w = rr6Var.N;
+                            if (!z8 && rr6Var.c()) {
                                 z9 = true;
                             } else {
                                 z9 = false;
                             }
                             obj.x = z9;
                             arrayList2.add(obj);
-                            sr6Var.e();
+                            rr6Var.e();
                         }
                         i9++;
                         z10 = z8;
@@ -157,13 +157,13 @@ public final class ft1 implements d22 {
                     HashMap<Object, Object> hashMap3 = selectedPhotos;
                     boolean z12 = z10;
                     if (i7 == 0) {
-                        ov1Var.E6(((mca) arrayList2.get(0)).d, ((mca) arrayList2.get(0)).i);
-                        z5 = ((mca) arrayList2.get(0)).t;
+                        ov1Var.F6(((nca) arrayList2.get(0)).d, ((nca) arrayList2.get(0)).i);
+                        z5 = ((nca) arrayList2.get(0)).t;
                     } else {
                         z5 = false;
                     }
-                    a87 a87Var2 = ov1Var.H5;
-                    if (a87Var2 != null && a87Var2.o5()) {
+                    z77 z77Var2 = ov1Var.H5;
+                    if (z77Var2 != null && z77Var2.o5()) {
                         la7 la7Var = ov1Var.y5;
                         if (la7Var == null) {
                             la7Var = la7.b(ov1Var.H5.k.suggested_post);
@@ -172,9 +172,9 @@ public final class ft1 implements d22 {
                         k5 accountInstance = ov1Var.getAccountInstance();
                         int i11 = ceil;
                         long j3 = ov1Var.l6;
-                        a87 a87Var3 = ov1Var.H5;
+                        z77 z77Var3 = ov1Var.H5;
                         int i12 = i7;
-                        a87 a87Var4 = ov1Var.m4;
+                        z77 z77Var4 = ov1Var.m4;
                         dv1 dv1Var = ov1Var.D5;
                         if (i != 4 && !z4) {
                             arrayList = arrayList2;
@@ -185,21 +185,21 @@ public final class ft1 implements d22 {
                         }
                         i5 = i11;
                         i6 = i12;
-                        nca.W(accountInstance, arrayList, j3, a87Var3, a87Var4, null, dv1Var, z7, z, null, null, z2, i2, i3, z5, null, ov1Var.W6(), j, z3, j2, ov1Var.i7(), la7Var2, null, false);
+                        oca.W(accountInstance, arrayList, j3, z77Var3, z77Var4, null, dv1Var, z7, z, null, null, z2, i2, i3, z5, null, ov1Var.X6(), j, z3, j2, ov1Var.j7(), la7Var2, null, false);
                     } else {
                         i5 = ceil;
                         i6 = i7;
                         k5 accountInstance2 = ov1Var.getAccountInstance();
                         long j4 = ov1Var.l6;
-                        a87 a87Var5 = ov1Var.F5;
-                        a87 a87Var6 = ov1Var.m4;
+                        z77 z77Var5 = ov1Var.F5;
+                        z77 z77Var6 = ov1Var.m4;
                         dv1 dv1Var2 = ov1Var.D5;
                         if (i != 4 && !z4) {
                             z6 = false;
                         } else {
                             z6 = true;
                         }
-                        nca.W(accountInstance2, arrayList2, j4, a87Var5, a87Var6, null, dv1Var2, z6, z, ov1Var.H5, null, z2, i2, i3, z5, null, ov1Var.W6(), j, z3, j2, ov1Var.i7(), ov1Var.y5, null, false);
+                        oca.W(accountInstance2, arrayList2, j4, z77Var5, z77Var6, null, dv1Var2, z6, z, ov1Var.H5, null, z2, i2, i3, z5, null, ov1Var.X6(), j, z3, j2, ov1Var.j7(), ov1Var.y5, null, false);
                     }
                     i7 = i6 + 1;
                     z10 = z12;
@@ -208,7 +208,7 @@ public final class ft1 implements d22 {
                 }
                 hashMap = selectedPhotos;
                 i4 = 0;
-                ov1Var.D4();
+                ov1Var.E4();
                 ov1Var.a0.setFieldText("");
             } else {
                 hashMap = selectedPhotos;
@@ -221,7 +221,7 @@ public final class ft1 implements d22 {
                     i13 = i4;
                 }
                 ov1Var.h4 = hashMap.size() + i13;
-                ov1Var.kd(true);
+                ov1Var.ld(true);
             }
         }
     }

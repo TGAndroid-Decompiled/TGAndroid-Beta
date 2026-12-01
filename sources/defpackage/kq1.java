@@ -4,8 +4,8 @@ import android.app.Activity;
 public final class kq1 extends rl1 {
     public final ov1 z2;
 
-    public kq1(ov1 ov1Var, ysb ysbVar, Activity activity) {
-        super(ysbVar, activity, false);
+    public kq1(ov1 ov1Var, atb atbVar, Activity activity) {
+        super(atbVar, activity, false);
         this.z2 = ov1Var;
     }
 

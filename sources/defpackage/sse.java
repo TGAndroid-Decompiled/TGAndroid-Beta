@@ -1,17 +1,10 @@
 package defpackage;
-public final class sse implements gv7 {
-    public static final sse a = new Object();
-
-    static {
-        nsb.z(nsb.r(uud.class, nsb.v(nsb.r(uud.class, nsb.v(nsb.r(uud.class, nsb.v(nsb.r(uud.class, nsb.v(nsb.r(uud.class, nsb.v(nsb.r(uud.class, nsb.v(nsb.r(uud.class, nsb.v(nsb.r(uud.class, nsb.v(nsb.r(uud.class, nsb.v(nsb.r(uud.class, nsb.v(nsb.r(uud.class, nsb.v(nsb.r(uud.class, new mtd(1)), 2)), 3)), 4)), 5)), 6)), 7)), 8)), 9)), 10)), 11)), 12)));
+public abstract class sse {
+    public static final java.lang.Object a(defpackage.lo4 r5, defpackage.ey2 r6) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.sse.a(lo4, ey2):java.lang.Object");
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            hv7 hv7Var = (hv7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public static final java.lang.Object b(defpackage.lo4 r4, defpackage.ey2 r5) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.sse.b(lo4, ey2):java.lang.Object");
     }
 }

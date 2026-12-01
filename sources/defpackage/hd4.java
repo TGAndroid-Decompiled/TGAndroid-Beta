@@ -1,56 +1,92 @@
 package defpackage;
 
-import java.util.concurrent.CountDownLatch;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.tl.TL_stories;
 public final class hd4 implements Runnable {
-    public final vd4 a;
-    public final fd4[] b;
-    public final TLRPC.Document c;
-    public final jq5 d;
+    public final byte a = 1;
+    public final long b;
+    public final boolean c;
+    public final long d;
     public final Object e;
-    public final int f;
-    public final gd4 h;
-    public final long n;
-    public final boolean r;
-    public final int s;
-    public final CountDownLatch w;
+    public final Object f;
+    public final Object h;
 
-    public hd4(vd4 vd4Var, fd4[] fd4VarArr, TLRPC.Document document, jq5 jq5Var, Object obj, int i, gd4 gd4Var, long j, boolean z, int i2, CountDownLatch countDownLatch) {
-        this.a = vd4Var;
-        this.b = fd4VarArr;
-        this.c = document;
-        this.d = jq5Var;
-        this.e = obj;
-        this.f = i;
-        this.h = gd4Var;
-        this.n = j;
-        this.r = z;
-        this.s = i2;
-        this.w = countDownLatch;
+    public hd4(ud4 ud4Var, boolean z, String str, long j, long j2, Float f) {
+        this.e = ud4Var;
+        this.c = z;
+        this.f = str;
+        this.b = j;
+        this.d = j2;
+        this.h = f;
     }
 
     @Override
     public final void run() {
-        TLRPC.TL_fileLocationToBeDeprecated tL_fileLocationToBeDeprecated;
-        long j;
-        TLRPC.Document document = this.c;
-        jq5 jq5Var = this.d;
-        String str = null;
-        if (document == null && jq5Var != null) {
-            tL_fileLocationToBeDeprecated = jq5Var.f;
-        } else {
-            tL_fileLocationToBeDeprecated = null;
+        kf4 kf4Var;
+        switch (this.a) {
+            case 0:
+                ud4 ud4Var = (ud4) this.e;
+                boolean z = this.c;
+                String str = (String) this.f;
+                long j = this.b;
+                long j2 = this.d;
+                Float f = (Float) this.h;
+                if (z) {
+                    kf4Var = (kf4) ud4Var.n.get(str);
+                } else {
+                    kf4Var = (kf4) ud4Var.h.get(str);
+                }
+                kf4 kf4Var2 = kf4Var;
+                if (kf4Var2 != null) {
+                    Utilities.d.c(new x30(kf4Var2, f, j2, j, (byte) 3));
+                    return;
+                } else if (j2 != 0) {
+                    ud4Var.y.put(str, Long.valueOf(j2));
+                    return;
+                } else {
+                    return;
+                }
+            default:
+                ebb ebbVar = (ebb) this.e;
+                long j3 = this.b;
+                boolean z2 = this.c;
+                TL_stories.PeerStories peerStories = (TL_stories.PeerStories) this.f;
+                long j4 = this.d;
+                TLObject tLObject = (TLObject) this.h;
+                ebbVar.D.remove(Long.valueOf(j3));
+                if (!z2) {
+                    peerStories = ebbVar.x(j4);
+                }
+                if (peerStories != null) {
+                    if (tLObject instanceof TL_stories.TL_stories_stories) {
+                        TL_stories.TL_stories_stories tL_stories_stories = (TL_stories.TL_stories_stories) tLObject;
+                        for (int i = 0; i < tL_stories_stories.stories.size(); i++) {
+                            for (int i2 = 0; i2 < peerStories.stories.size(); i2++) {
+                                if (peerStories.stories.get(i2).id == tL_stories_stories.stories.get(i).id) {
+                                    peerStories.stories.set(i2, tL_stories_stories.stories.get(i));
+                                    ebbVar.Y(j4, tL_stories_stories.stories.get(i));
+                                }
+                            }
+                        }
+                        if (!z2) {
+                            qbb qbbVar = ebbVar.k;
+                            qbbVar.b.a.c(new obb(qbbVar, peerStories, (byte) 0));
+                        }
+                    }
+                    or7.f(ebbVar.a).k(328, new Object[0]);
+                    return;
+                }
+                return;
         }
-        if (document == null && jq5Var != null) {
-            str = "mp4";
-        }
-        String str2 = str;
-        if (document == null && jq5Var != null) {
-            j = jq5Var.r;
-        } else {
-            j = 0;
-        }
-        this.b[0] = this.a.a0(document, null, null, tL_fileLocationToBeDeprecated, jq5Var, this.e, str2, j, this.f, this.h, this.n, this.r, this.s);
-        this.w.countDown();
+    }
+
+    public hd4(ebb ebbVar, long j, boolean z, TL_stories.PeerStories peerStories, long j2, TLObject tLObject) {
+        this.e = ebbVar;
+        this.b = j;
+        this.c = z;
+        this.f = peerStories;
+        this.d = j2;
+        this.h = tLObject;
     }
 }

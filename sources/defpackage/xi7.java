@@ -1,5 +1,5 @@
 package defpackage;
-public enum xi7 implements d19 {
+public enum xi7 implements e19 {
     UNKNOWN(0),
     DATA_MESSAGE(1),
     TOPIC(2),

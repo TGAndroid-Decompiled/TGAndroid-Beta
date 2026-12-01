@@ -36,7 +36,7 @@ public final class j38 extends FrameLayout {
             textView.setAlpha(0.0f);
             textView.setPivotX(gl.M(25.0f));
             textView.setPivotY(gl.M(25.0f));
-            addView(textView, uxe.e(50, 50, 51));
+            addView(textView, vxe.e(50, 50, 51));
             ((ArrayList) this.b).add(textView);
             TextView textView2 = new TextView(context);
             textView2.setTextColor(-1);
@@ -47,7 +47,7 @@ public final class j38 extends FrameLayout {
             textView2.setText("•");
             textView2.setPivotX(gl.M(25.0f));
             textView2.setPivotY(gl.M(25.0f));
-            addView(textView2, uxe.e(50, 50, 51));
+            addView(textView2, vxe.e(50, 50, 51));
             ((ArrayList) this.c).add(textView2);
         }
     }
@@ -62,7 +62,7 @@ public final class j38 extends FrameLayout {
         try {
             performHapticFeedback(3);
         } catch (Exception e) {
-            ae4.g(e, true);
+            zd4.g(e, true);
         }
         ArrayList arrayList3 = new ArrayList();
         int length = sb.length();
@@ -187,7 +187,7 @@ public final class j38 extends FrameLayout {
     }
 
     public final int c(int i) {
-        return mm9.y(30.0f, i, (getMeasuredWidth() - (gl.M(30.0f) * ((StringBuilder) this.d).length())) / 2) - gl.M(10.0f);
+        return nm9.y(30.0f, i, (getMeasuredWidth() - (gl.M(30.0f) * ((StringBuilder) this.d).length())) / 2) - gl.M(10.0f);
     }
 
     public final void d(boolean z) {
@@ -202,7 +202,7 @@ public final class j38 extends FrameLayout {
         }
         imageView.setVisibility(i);
         TextView textView = (TextView) this.d;
-        boolean z2 = ve6.a0;
+        boolean z2 = ue6.a0;
         if (!z2 && z) {
             f = 53.0f;
         } else {
@@ -213,7 +213,7 @@ public final class j38 extends FrameLayout {
         } else {
             f2 = 22.0f;
         }
-        textView.setLayoutParams(uxe.d(-1, -2.0f, 23, f, 0.0f, f2, 0.0f));
+        textView.setLayoutParams(vxe.d(-1, -2.0f, 23, f, 0.0f, f2, 0.0f));
     }
 
     @Override
@@ -222,7 +222,7 @@ public final class j38 extends FrameLayout {
             case 1:
                 super.dispatchDraw(canvas);
                 Paint paint = (Paint) this.f;
-                paint.setColor(ctb.v0(ctb.d7, (ysb) this.b));
+                paint.setColor(etb.v0(etb.d7, (atb) this.b));
                 canvas.drawRect(0.0f, getHeight() - gl.f1(), getWidth(), getHeight(), paint);
                 return;
             default:
@@ -291,17 +291,17 @@ public final class j38 extends FrameLayout {
         }
     }
 
-    public j38(Context context, ysb ysbVar) {
+    public j38(Context context, atb atbVar) {
         super(context);
         this.f = new Paint(1);
-        this.b = ysbVar;
+        this.b = atbVar;
         TextView textView = new TextView(context);
         this.d = textView;
-        yo8.v(textView, 1, 20.0f);
-        textView.setGravity(ve6.a0 ? 5 : 3);
-        aub.X(textView, ctb.j5, ysbVar);
-        boolean z = ve6.a0;
-        addView(textView, uxe.d(-1, -2.0f, 23, z ? 16.0f : 53.0f, 0.0f, z ? 53.0f : 16.0f, 0.0f));
+        zo8.v(textView, 1, 20.0f);
+        textView.setGravity(ue6.a0 ? 5 : 3);
+        cub.X(textView, etb.j5, atbVar);
+        boolean z = ue6.a0;
+        addView(textView, vxe.d(-1, -2.0f, 23, z ? 16.0f : 53.0f, 0.0f, z ? 53.0f : 16.0f, 0.0f));
         ImageView imageView = new ImageView(context);
         this.c = imageView;
         qd0 qd0Var = new qd0(false);
@@ -310,7 +310,7 @@ public final class j38 extends FrameLayout {
         qd0Var.a(-1);
         qd0Var.b(-1);
         qd0Var.k = 220.0f;
-        addView(imageView, uxe.d(24, 24.0f, (ve6.a0 ? 5 : 3) | 16, 16.0f, 0.0f, 16.0f, 0.0f));
-        imageView.setOnClickListener(new mxa(this, (byte) 13));
+        addView(imageView, vxe.d(24, 24.0f, (ue6.a0 ? 5 : 3) | 16, 16.0f, 0.0f, 16.0f, 0.0f));
+        imageView.setOnClickListener(new nxa(this, (byte) 13));
     }
 }

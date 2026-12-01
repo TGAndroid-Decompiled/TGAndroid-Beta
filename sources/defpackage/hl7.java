@@ -2,7 +2,7 @@ package defpackage;
 
 import java.util.ArrayList;
 import java.util.Arrays;
-public final class hl7 extends lx5 {
+public final class hl7 extends kx5 {
     public final long e;
     public final ArrayList f;
     public final ArrayList g;
@@ -16,7 +16,7 @@ public final class hl7 extends lx5 {
 
     @Override
     public final String toString() {
-        return lx5.e(this.b) + " leaves: " + Arrays.toString(this.f.toArray()) + " containers: " + Arrays.toString(this.g.toArray());
+        return kx5.e(this.b) + " leaves: " + Arrays.toString(this.f.toArray()) + " containers: " + Arrays.toString(this.g.toArray());
     }
 
     public final hl7 u(int i) {

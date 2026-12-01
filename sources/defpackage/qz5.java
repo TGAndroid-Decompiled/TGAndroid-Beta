@@ -1,293 +1,105 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.content.Context;
-import android.view.View;
-import android.widget.LinearLayout;
-import org.telegram.tgnet.TLRPC;
-public abstract class qz5 extends LinearLayout {
-    public final mi5 a;
-    public final zpb b;
-    public final zpb c;
-    public final lqb d;
-    public final lqb e;
-    public boolean f;
-    public boolean h;
-    public TLRPC.Chat n;
-    public ValueAnimator r;
-    public float s;
-    public final int w;
+import j$.util.Objects;
+import java.util.List;
+public final class qz5 implements k94 {
+    public m94 b;
+    public byte c;
+    public int d;
+    public int e;
+    public al7 g;
+    public ic3 h;
+    public bi2 i;
+    public ll7 j;
+    public final n28 a = new n28(2);
+    public long f = -1;
 
-    public qz5(Context context, TLRPC.Chat chat) {
-        super(context);
-        boolean z;
-        boolean z2;
-        TLRPC.TL_chatAdminRights tL_chatAdminRights;
-        TLRPC.TL_chatAdminRights tL_chatAdminRights2;
-        this.w = -2146483649;
-        this.n = chat;
-        this.f = chat.join_to_send;
-        this.h = chat.join_request;
-        setOrientation(1);
-        mi5 mi5Var = new mi5(context, 20);
-        this.a = mi5Var;
-        mi5Var.setText(ve6.M0(2131752258, null));
-        aub.h(ctb.d6, null, mi5Var);
-        addView(mi5Var);
-        zpb zpbVar = new zpb(context, 20);
-        this.b = zpbVar;
-        String M0 = ve6.M0(2131752257, null);
-        boolean z3 = this.f;
-        zpbVar.f(M0, z3, z3);
-        if (!chat.creator && ((tL_chatAdminRights2 = chat.admin_rights) == null || !tL_chatAdminRights2.ban_users)) {
-            z = false;
-        } else {
-            z = true;
-        }
-        zpbVar.setEnabled(z);
-        zpbVar.setOnClickListener(new View.OnClickListener(this) {
-            public final qz5 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override
-            public final void onClick(View view) {
-                byte b = r2;
-                qz5 qz5Var = this.b;
-                switch (b) {
-                    case 0:
-                        boolean z4 = qz5Var.f;
-                        boolean z5 = !z4;
-                        if (qz5Var.b(z5, new pz5(qz5Var, qz5Var.h, z4, (byte) 0))) {
-                            qz5Var.setJoinRequest(false);
-                            qz5Var.setJoinToSend(z5);
-                            return;
-                        }
-                        return;
-                    default:
-                        boolean z6 = qz5Var.h;
-                        boolean z7 = !z6;
-                        if (qz5Var.a(z7, new oz5(qz5Var, z6, (byte) 0))) {
-                            qz5Var.setJoinRequest(z7);
-                            return;
-                        }
-                        return;
-                }
-            }
-        });
-        addView(zpbVar);
-        zpb zpbVar2 = new zpb(context, 20);
-        this.c = zpbVar2;
-        zpbVar2.f(ve6.M0(2131752262, null), this.h, false);
-        zpbVar2.setPivotY(0.0f);
-        if (!chat.creator && ((tL_chatAdminRights = chat.admin_rights) == null || !tL_chatAdminRights.ban_users)) {
-            z2 = false;
-        } else {
-            z2 = true;
-        }
-        zpbVar2.setEnabled(z2);
-        zpbVar2.setOnClickListener(new View.OnClickListener(this) {
-            public final qz5 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override
-            public final void onClick(View view) {
-                byte b = r2;
-                qz5 qz5Var = this.b;
-                switch (b) {
-                    case 0:
-                        boolean z4 = qz5Var.f;
-                        boolean z5 = !z4;
-                        if (qz5Var.b(z5, new pz5(qz5Var, qz5Var.h, z4, (byte) 0))) {
-                            qz5Var.setJoinRequest(false);
-                            qz5Var.setJoinToSend(z5);
-                            return;
-                        }
-                        return;
-                    default:
-                        boolean z6 = qz5Var.h;
-                        boolean z7 = !z6;
-                        if (qz5Var.a(z7, new oz5(qz5Var, z6, (byte) 0))) {
-                            qz5Var.setJoinRequest(z7);
-                            return;
-                        }
-                        return;
-                }
-            }
-        });
-        addView(zpbVar2);
-        lqb lqbVar = new lqb(12, null, context);
-        this.d = lqbVar;
-        lqbVar.setText(ve6.M0(2131752256, null));
-        addView(lqbVar);
-        lqb lqbVar2 = new lqb(12, null, context);
-        this.e = lqbVar2;
-        lqbVar2.setText(ve6.M0(2131752261, null));
-        addView(lqbVar2);
-        boolean z4 = this.f;
-        this.s = z4 ? 1.0f : 0.0f;
-        zpbVar2.setVisibility(z4 ? 0 : 8);
-        d(this.s);
-    }
-
-    public abstract boolean a(boolean z, oz5 oz5Var);
-
-    public boolean b(boolean z, pz5 pz5Var) {
-        return true;
-    }
-
-    public final void c(boolean z) {
-        int i;
-        int i2 = 8;
-        if (z) {
-            i = 0;
-        } else {
-            i = 8;
-        }
-        this.a.setVisibility(i);
-        if (z) {
-            i2 = 0;
-        }
-        this.b.setVisibility(i2);
-        if (!z) {
-            this.f = true;
-            this.c.setVisibility(0);
-            d(1.0f);
-        }
-        requestLayout();
-    }
-
-    public final void d(float f) {
-        int measuredHeight;
-        this.s = f;
-        zpb zpbVar = this.c;
-        zpbVar.setAlpha(f);
-        float f2 = 1.0f - f;
-        zpbVar.setTranslationY((-gl.M(16.0f)) * f2);
-        zpbVar.setScaleY(1.0f - (0.1f * f2));
-        if (zpbVar.getMeasuredHeight() <= 0) {
-            measuredHeight = gl.M(50.0f);
-        } else {
-            measuredHeight = zpbVar.getMeasuredHeight();
-        }
-        lqb lqbVar = this.d;
-        lqbVar.setAlpha(f2);
-        float f3 = (-measuredHeight) * f2;
-        lqbVar.setTranslationY(((-gl.M(4.0f)) * f) + f3);
-        lqb lqbVar2 = this.e;
-        lqbVar2.setAlpha(f);
-        lqbVar2.setTranslationY((gl.M(4.0f) * f2) + f3);
-        requestLayout();
-    }
-
-    public float getBottomInfoMargin() {
-        lqb lqbVar = this.d;
-        float alpha = lqbVar.getAlpha() * lqbVar.getHeight();
-        lqb lqbVar2 = this.e;
-        return (lqbVar2.getAlpha() * lqbVar2.getHeight()) + alpha;
+    @Override
+    public final int b(defpackage.l94 r26, defpackage.h21 r27) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.qz5.b(l94, h21):int");
     }
 
     @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        int i5;
-        zpb zpbVar = this.b;
-        if (zpbVar.getVisibility() == 0) {
-            int i6 = i3 - i;
-            mi5 mi5Var = this.a;
-            int measuredHeight = mi5Var.getMeasuredHeight();
-            mi5Var.layout(0, 0, i6, measuredHeight);
-            i5 = zpbVar.getMeasuredHeight() + measuredHeight;
-            zpbVar.layout(0, measuredHeight, i6, i5);
-        } else {
-            i5 = 0;
+    public final boolean c(l94 l94Var) {
+        String v;
+        n28 n28Var = this.a;
+        n28Var.K(2);
+        ((ic3) l94Var).d(n28Var.a, 0, 2, false);
+        if (n28Var.H() == 65496) {
+            while (true) {
+                ic3 ic3Var = (ic3) l94Var;
+                n28Var.K(2);
+                ic3Var.d(n28Var.a, 0, 2, false);
+                int H = n28Var.H();
+                this.d = H;
+                if (H == 65498) {
+                    break;
+                }
+                n28Var.K(2);
+                ic3Var.d(n28Var.a, 0, 2, false);
+                int H2 = n28Var.H() - 2;
+                if (H2 < 0) {
+                    break;
+                } else if (this.d != 65505) {
+                    ic3Var.a(H2, false);
+                } else {
+                    n28Var.K(H2);
+                    ic3Var.d(n28Var.a, 0, H2, false);
+                    if (Objects.equals(n28Var.v(), "http://ns.adobe.com/xap/1.0/") && (v = n28Var.v()) != null) {
+                        for (int i = 0; i < 4; i++) {
+                            if (v.contains(god.a[i] + "=\"1\"")) {
+                                return true;
+                            }
+                        }
+                        continue;
+                    }
+                }
+            }
         }
-        int i7 = i3 - i;
-        zpb zpbVar2 = this.c;
-        int measuredHeight2 = zpbVar2.getMeasuredHeight() + i5;
-        zpbVar2.layout(0, i5, i7, measuredHeight2);
-        lqb lqbVar = this.d;
-        lqbVar.layout(0, measuredHeight2, i7, lqbVar.getMeasuredHeight() + measuredHeight2);
-        lqb lqbVar2 = this.e;
-        lqbVar2.layout(0, measuredHeight2, i7, lqbVar2.getMeasuredHeight() + measuredHeight2);
+        return false;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        lqb lqbVar;
-        lqb lqbVar2;
-        float measuredHeight;
-        mi5 mi5Var = this.a;
-        int i3 = this.w;
-        mi5Var.measure(i, i3);
-        zpb zpbVar = this.b;
-        zpbVar.measure(i, i3);
-        zpb zpbVar2 = this.c;
-        zpbVar2.measure(i, i3);
-        this.d.measure(i, i3);
-        this.e.measure(i, i3);
-        if (zpbVar.getVisibility() == 0) {
-            measuredHeight = (zpbVar2.getMeasuredHeight() * this.s) + zpbVar.getMeasuredHeight() + mi5Var.getMeasuredHeight();
-        } else {
-            measuredHeight = zpbVar2.getMeasuredHeight();
+    public final void d(long j, long j2) {
+        if (j == 0) {
+            this.c = (byte) 0;
+            this.j = null;
+        } else if (this.c == 5) {
+            ll7 ll7Var = this.j;
+            ll7Var.getClass();
+            ll7Var.d(j, j2);
         }
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec((int) (measuredHeight + gl.V1(this.s, lqbVar.getMeasuredHeight(), lqbVar2.getMeasuredHeight())), 1073741824));
     }
 
-    public void setChat(TLRPC.Chat chat) {
-        boolean z;
-        TLRPC.TL_chatAdminRights tL_chatAdminRights;
-        TLRPC.TL_chatAdminRights tL_chatAdminRights2;
-        this.n = chat;
-        boolean z2 = true;
-        if (!chat.creator && ((tL_chatAdminRights2 = chat.admin_rights) == null || !tL_chatAdminRights2.ban_users)) {
-            z = false;
-        } else {
-            z = true;
-        }
-        this.b.setEnabled(z);
-        TLRPC.Chat chat2 = this.n;
-        if (!chat2.creator && ((tL_chatAdminRights = chat2.admin_rights) == null || !tL_chatAdminRights.ban_users)) {
-            z2 = false;
-        }
-        this.c.setEnabled(z2);
+    @Override
+    public final List e() {
+        mr5 mr5Var = or5.b;
+        return de9.e;
     }
 
-    public void setJoinRequest(boolean z) {
-        this.h = z;
-        this.c.setChecked(z);
+    @Override
+    public final void f(m94 m94Var) {
+        this.b = m94Var;
     }
 
-    public void setJoinToSend(boolean z) {
-        float f;
-        this.f = z;
-        zpb zpbVar = this.b;
-        zpbVar.setChecked(z);
-        zpbVar.setDivider(this.f);
-        boolean z2 = this.h;
-        zpb zpbVar2 = this.c;
-        zpbVar2.setChecked(z2);
-        ValueAnimator valueAnimator = this.r;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
+    public final void g() {
+        m94 m94Var = this.b;
+        m94Var.getClass();
+        m94Var.B();
+        this.b.f0(new ad0(-9223372036854775807L));
+        this.c = (byte) 6;
+    }
+
+    @Override
+    public final void release() {
+        ll7 ll7Var = this.j;
+        if (ll7Var != null) {
+            ll7Var.getClass();
         }
-        float f2 = this.s;
-        if (this.f) {
-            f = 1.0f;
-        } else {
-            f = 0.0f;
-        }
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(f2, f);
-        this.r = ofFloat;
-        ofFloat.setDuration(200L);
-        this.r.setInterpolator(q53.f);
-        this.r.addUpdateListener(new dh4(this, (byte) 20));
-        this.r.addListener(new gd5(this, (byte) 9));
-        zpbVar2.setVisibility(0);
-        this.r.start();
+    }
+
+    @Override
+    public final k94 a() {
+        return this;
     }
 }

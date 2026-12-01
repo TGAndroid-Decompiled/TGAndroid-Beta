@@ -1,16 +1,16 @@
 package defpackage;
-public final class t93 extends alb implements hu4 {
-    public gd9 a;
+public final class t93 extends blb implements gu4 {
+    public hd9 a;
     public byte b;
     public Object c;
-    public final gd9 d;
+    public final hd9 d;
     public final u93 e;
     public final Object f;
     public final boolean h;
 
-    public t93(gd9 gd9Var, u93 u93Var, Object obj, boolean z, dy2 dy2Var) {
+    public t93(hd9 hd9Var, u93 u93Var, Object obj, boolean z, dy2 dy2Var) {
         super(2, dy2Var);
-        this.d = gd9Var;
+        this.d = hd9Var;
         this.e = u93Var;
         this.f = obj;
         this.h = z;
@@ -25,7 +25,7 @@ public final class t93 extends alb implements hu4 {
 
     @Override
     public final Object invoke(Object obj, Object obj2) {
-        return ((t93) create((nf4) obj, (dy2) obj2)).invokeSuspend(jec.a);
+        return ((t93) create((mf4) obj, (dy2) obj2)).invokeSuspend(lec.a);
     }
 
     @Override

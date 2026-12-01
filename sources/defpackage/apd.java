@@ -1,18 +1,76 @@
 package defpackage;
-public abstract class apd {
-    public static final ha4 a;
-    public static final ha4 b;
-    public static final ha4[] c;
 
-    static {
-        ha4 ha4Var = new ha4("GET_CREDENTIAL", 1L);
-        a = ha4Var;
-        ha4 ha4Var2 = new ha4("CREDENTIAL_REGISTRY", 1L);
-        ha4 ha4Var3 = new ha4("CLEAR_REGISTRY", 2L);
-        ha4 ha4Var4 = new ha4("CLEAR_CREATION_OPTIONS", 1L);
-        ha4 ha4Var5 = new ha4("CLEAR_CREDENTIAL_STATE", 1L);
-        ha4 ha4Var6 = new ha4("CREATE_CREDENTIAL", 3L);
-        b = ha4Var6;
-        c = new ha4[]{ha4Var, ha4Var2, ha4Var3, ha4Var4, ha4Var5, ha4Var6, new ha4("REGISTER_CREATION_OPTIONS", 1L), new ha4("REGISTER_EXPORT", 1L), new ha4("IMPORT_CREDENTIALS", 1L), new ha4("SIGNAL_CREDENTIAL_STATE", 1L), new ha4("CLEAR_EXPORT", 1L), new ha4("IMPORT_CREDENTIALS_FOR_DEVICE_SETUP", 3L), new ha4("EXPORT_CREDENTIALS_TO_DEVICE_SETUP", 3L), new ha4("GET_CREDENTIAL_TRANSFER_CAPABILITIES", 3L)};
+import java.util.List;
+import java.util.Map;
+public abstract class apd {
+    public static final void a(StringBuilder sb, int i, String str, Object obj) {
+        if (obj instanceof List) {
+            for (Object obj2 : (List) obj) {
+                a(sb, i, str, obj2);
+            }
+        } else if (obj instanceof Map) {
+            for (Map.Entry entry : ((Map) obj).entrySet()) {
+                a(sb, i, str, entry);
+            }
+        } else {
+            sb.append('\n');
+            int i2 = 0;
+            for (int i3 = 0; i3 < i; i3++) {
+                sb.append(' ');
+            }
+            sb.append(str);
+            if (obj instanceof String) {
+                sb.append(": \"");
+                pnd pndVar = pnd.c;
+                sb.append(bcf.a(new pnd(((String) obj).getBytes(ptd.a))));
+                sb.append('\"');
+            } else if (obj instanceof pnd) {
+                sb.append(": \"");
+                sb.append(bcf.a((pnd) obj));
+                sb.append('\"');
+            } else {
+                if (obj instanceof gtd) {
+                    sb.append(" {");
+                    b((gtd) obj, sb, i + 2);
+                    sb.append("\n");
+                    while (i2 < i) {
+                        sb.append(' ');
+                        i2++;
+                    }
+                } else if (obj instanceof Map.Entry) {
+                    sb.append(" {");
+                    Map.Entry entry2 = (Map.Entry) obj;
+                    int i4 = i + 2;
+                    a(sb, i4, "key", entry2.getKey());
+                    a(sb, i4, "value", entry2.getValue());
+                    sb.append("\n");
+                    while (i2 < i) {
+                        sb.append(' ');
+                        i2++;
+                    }
+                } else {
+                    sb.append(": ");
+                    sb.append(obj.toString());
+                    return;
+                }
+                sb.append("}");
+            }
+        }
+    }
+
+    public static void b(defpackage.gtd r17, java.lang.StringBuilder r18, int r19) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.apd.b(gtd, java.lang.StringBuilder, int):void");
+    }
+
+    public static final String c(String str) {
+        StringBuilder sb = new StringBuilder();
+        for (int i = 0; i < str.length(); i++) {
+            char charAt = str.charAt(i);
+            if (Character.isUpperCase(charAt)) {
+                sb.append("_");
+            }
+            sb.append(Character.toLowerCase(charAt));
+        }
+        return sb.toString();
     }
 }

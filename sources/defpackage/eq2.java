@@ -3,16 +3,16 @@ package defpackage;
 import android.content.Context;
 import android.view.View;
 import org.telegram.tgnet.TLRPC;
-public final class eq2 extends edc {
+public final class eq2 extends gdc {
     static {
-        edc.h(new edc());
+        gdc.h(new gdc());
     }
 
-    public static fdc i(kf7 kf7Var, pg3 pg3Var) {
+    public static hdc i(kf7 kf7Var, pg3 pg3Var) {
         long j;
         TLRPC.User user = kf7Var.c;
         if (user != null) {
-            fdc L = fdc.L(eq2.class);
+            hdc L = hdc.L(eq2.class);
             long j2 = user.id;
             L.C = j2;
             L.d = (int) (j2 ^ (j2 >>> 32));
@@ -21,7 +21,7 @@ public final class eq2 extends edc {
             return L;
         }
         TLRPC.Chat chat = kf7Var.b;
-        fdc L2 = fdc.L(eq2.class);
+        hdc L2 = hdc.L(eq2.class);
         if (chat != null) {
             j = -chat.id;
         } else {
@@ -35,15 +35,15 @@ public final class eq2 extends edc {
     }
 
     @Override
-    public final void b(View view, fdc fdcVar, boolean z, oec oecVar, tec tecVar) {
+    public final void b(View view, hdc hdcVar, boolean z, qec qecVar, vec vecVar) {
         tg3 tg3Var = (tg3) view;
-        tg3Var.setDialogCellDelegate((pg3) fdcVar.I);
-        Object obj = fdcVar.H;
+        tg3Var.setDialogCellDelegate((pg3) hdcVar.I);
+        Object obj = hdcVar.H;
         boolean z2 = true;
         if (obj instanceof TLRPC.Chat) {
             TLRPC.Chat chat = (TLRPC.Chat) obj;
-            tg3Var.R0 = ae2.e0(bgc.t0, chat);
-            TLRPC.Dialog S0 = fg7.s1(bgc.t0).S0(-chat.id);
+            tg3Var.R0 = ae2.e0(dgc.t0, chat);
+            TLRPC.Dialog S0 = fg7.s1(dgc.t0).S0(-chat.id);
             if (S0 != null) {
                 z2 = false;
             }
@@ -53,12 +53,12 @@ public final class eq2 extends edc {
                 tg3Var.f0(S0, 0, 0);
                 return;
             }
-            tg3Var.setCustomMessageWithoutRebuild(ve6.G(chat.participants_count, "Members", new Object[0]));
+            tg3Var.setCustomMessageWithoutRebuild(ue6.G(chat.participants_count, "Members", new Object[0]));
             tg3Var.e0(-chat.id, null, 0, false, false);
         } else if (obj instanceof TLRPC.User) {
             TLRPC.User user = (TLRPC.User) obj;
-            tg3Var.R0 = ae2.f0(bgc.t0, user);
-            TLRPC.Dialog S02 = fg7.s1(bgc.t0).S0(user.id);
+            tg3Var.R0 = ae2.f0(dgc.t0, user);
+            TLRPC.Dialog S02 = fg7.s1(dgc.t0).S0(user.id);
             if (S02 != null) {
                 z2 = false;
             }
@@ -68,29 +68,29 @@ public final class eq2 extends edc {
                 tg3Var.f0(S02, 0, 0);
                 return;
             }
-            tg3Var.setCustomMessageWithoutRebuild(ve6.M0(2131753141, null));
+            tg3Var.setCustomMessageWithoutRebuild(ue6.M0(2131753141, null));
             tg3Var.e0(user.id, null, 0, false, false);
         }
     }
 
     @Override
-    public final boolean c(fdc fdcVar, fdc fdcVar2) {
-        if (fdcVar.d == fdcVar2.d) {
+    public final boolean c(hdc hdcVar, hdc hdcVar2) {
+        if (hdcVar.d == hdcVar2.d) {
             return true;
         }
         return false;
     }
 
     @Override
-    public final View d(Context context, tb9 tb9Var, int i, ysb ysbVar) {
-        tg3 tg3Var = new tg3(null, context, false, i, ysbVar);
+    public final View d(Context context, ub9 ub9Var, int i, atb atbVar) {
+        tg3 tg3Var = new tg3(null, context, false, i, atbVar);
         tg3Var.P0 = true;
         return tg3Var;
     }
 
     @Override
-    public final boolean e(fdc fdcVar, fdc fdcVar2) {
-        if (fdcVar.d == fdcVar2.d) {
+    public final boolean e(hdc hdcVar, hdc hdcVar2) {
+        if (hdcVar.d == hdcVar2.d) {
             return true;
         }
         return false;

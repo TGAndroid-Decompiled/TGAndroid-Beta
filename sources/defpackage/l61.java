@@ -17,7 +17,7 @@ import android.graphics.Shader;
 import android.graphics.Typeface;
 import android.view.View;
 import java.util.HashSet;
-public abstract class l61 extends View implements vsb {
+public abstract class l61 extends View implements xsb {
     public static final int[] a0;
     public static final int[] b0;
     public static long c0;
@@ -36,7 +36,7 @@ public abstract class l61 extends View implements vsb {
     public final gn O;
     public final gn P;
     public final gn Q;
-    public c0b R;
+    public d0b R;
     public boolean S;
     public boolean T;
     public int U;
@@ -57,15 +57,15 @@ public abstract class l61 extends View implements vsb {
     public final RectF y;
 
     static {
-        int i = ctb.ck;
-        int i2 = ctb.Yj;
-        int i3 = ctb.Zj;
-        int i4 = ctb.gk;
-        int i5 = ctb.dk;
-        int i6 = ctb.ak;
-        int i7 = ctb.ek;
-        int i8 = ctb.hk;
-        int i9 = ctb.bk;
+        int i = etb.ck;
+        int i2 = etb.Yj;
+        int i3 = etb.Zj;
+        int i4 = etb.gk;
+        int i5 = etb.dk;
+        int i6 = etb.ak;
+        int i7 = etb.ek;
+        int i8 = etb.hk;
+        int i9 = etb.bk;
         a0 = new int[]{i, i2, i3, i4, i5, i6, i7, i8, i4, i9, i9};
         b0 = new int[]{2131623951, 2131623954, 2131623948, 2131623949, 2131623954, 2131623949, 2131623953, 2131623952, 2131623950, 2131623950, 2131623948};
         c0 = -1L;
@@ -107,7 +107,7 @@ public abstract class l61 extends View implements vsb {
         this.w = new j61[i];
         Paint.Style style = Paint.Style.STROKE;
         paint.setStyle(style);
-        paint.setColor(ctb.w0(null, ctb.i6, false));
+        paint.setColor(etb.w0(null, etb.i6, false));
         paint3.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.SRC_IN));
         Shader.TileMode tileMode = Shader.TileMode.CLAMP;
         LinearGradient linearGradient = new LinearGradient(0.0f, 0.0f, 0.0f, gl.M(200.0f), new int[]{7263574, -9513642, -12469647, 4307569}, new float[]{0.0f, 0.07f, 0.93f, 1.0f}, tileMode);
@@ -123,13 +123,13 @@ public abstract class l61 extends View implements vsb {
         paint2.setStrokeJoin(Paint.Join.ROUND);
         gnVar.n(0.2f, 450L, q53Var);
         gnVar.B = 0.6f;
-        gnVar.u(ctb.w0(null, ctb.G6, false));
+        gnVar.u(etb.w0(null, etb.G6, false));
         gnVar.x(gl.o());
         gnVar.w(gl.M(32.0f));
         gnVar.b = 17;
         gnVar2.n(0.6f, 450L, q53Var);
         gnVar2.B = 0.6f;
-        gnVar2.u(ctb.w0(null, ctb.y6, false));
+        gnVar2.u(etb.w0(null, etb.y6, false));
         gnVar2.w(gl.M(12.0f));
         gnVar2.b = 17;
         gnVar3.n(0.2f, 450L, q53Var);
@@ -150,8 +150,8 @@ public abstract class l61 extends View implements vsb {
             if (i3 < j61VarArr.length) {
                 j61 j61Var = new j61(this);
                 j61VarArr[i3] = j61Var;
-                int v = ctb.v(ctb.w0(null, iArr[i3], false), 50331648);
-                int v2 = ctb.v(ctb.w0(null, iArr[i3], false), 822083583);
+                int v = etb.v(etb.w0(null, iArr[i3], false), 50331648);
+                int v2 = etb.v(etb.w0(null, iArr[i3], false), 822083583);
                 Typeface typeface = gl.a;
                 RadialGradient radialGradient = new RadialGradient(0.0f, 0.0f, gl.M(86.0f), new int[]{v2, v}, new float[]{0.3f, 1.0f}, Shader.TileMode.CLAMP);
                 j61Var.v = radialGradient;
@@ -221,7 +221,7 @@ public abstract class l61 extends View implements vsb {
                     boolean z = this.e;
                     int[] iArr = this.f;
                     if (z) {
-                        j61Var.b = jlb.d(iArr[i], gl.M(16.0f), gl.M(16.0f), -1);
+                        j61Var.b = klb.d(iArr[i], gl.M(16.0f), gl.M(16.0f), -1);
                     } else {
                         j61Var.b = BitmapFactory.decodeResource(getContext().getResources(), iArr[i]);
                     }
@@ -274,9 +274,9 @@ public abstract class l61 extends View implements vsb {
         matrix2.reset();
         matrix2.setTranslate(rectF.left, -rectF.centerY());
         this.K.setLocalMatrix(matrix2);
-        c0b c0bVar = this.R;
-        if (c0bVar != null) {
-            c0bVar.a.set(0.0f, 0.0f, gl.M(140.0f), gl.M(140.0f));
+        d0b d0bVar = this.R;
+        if (d0bVar != null) {
+            d0bVar.a.set(0.0f, 0.0f, gl.M(140.0f), gl.M(140.0f));
             this.R.a.offset((getMeasuredWidth() - this.R.a.width()) / 2.0f, (getMeasuredHeight() - this.R.a.height()) / 2.0f);
             this.R.b.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
             this.R.f();
@@ -319,22 +319,22 @@ public abstract class l61 extends View implements vsb {
     @Override
     public final void updateColors() {
         try {
-            this.E.setColor(ctb.w0(null, ctb.i6, false));
+            this.E.setColor(etb.w0(null, etb.i6, false));
             try {
                 gn gnVar = this.N;
                 if (gnVar != null) {
-                    gnVar.u(ctb.w0(null, ctb.G6, false));
+                    gnVar.u(etb.w0(null, etb.G6, false));
                 }
                 gn gnVar2 = this.O;
                 if (gnVar2 != null) {
-                    gnVar2.u(ctb.w0(null, ctb.y6, false));
+                    gnVar2.u(etb.w0(null, etb.y6, false));
                 }
             } catch (Exception e) {
-                ae4.g(e, true);
+                zd4.g(e, true);
             }
             invalidate();
         } catch (Exception e2) {
-            ae4.g(e2, true);
+            zd4.g(e2, true);
         }
     }
 

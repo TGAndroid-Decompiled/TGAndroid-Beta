@@ -1,12 +1,4 @@
 package defpackage;
-public final class oi7 {
-    public int a;
-    public int b;
-    public final int c;
-
-    public oi7(int i, int i2, int i3) {
-        this.c = i;
-        this.a = i2;
-        this.b = i3;
-    }
+public interface oi7 {
+    void a(int i);
 }

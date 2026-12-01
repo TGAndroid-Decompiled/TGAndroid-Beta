@@ -71,7 +71,7 @@ public final class g0 implements ValueAnimator.AnimatorUpdateListener {
                     if (gbVar.r) {
                         floatValue3 = 1.0f - floatValue3;
                     }
-                    float A = (int) of4.A(1.0f, floatValue3, gbVar.q, gbVar.p * floatValue3);
+                    float A = (int) nf4.A(1.0f, floatValue3, gbVar.q, gbVar.p * floatValue3);
                     if (!(gbVar instanceof q92)) {
                         gbVar.a.setTranslationY(A);
                     }
@@ -119,7 +119,7 @@ public final class g0 implements ValueAnimator.AnimatorUpdateListener {
                 s20Var.B1.setCustomPaddingRight(((Integer) valueAnimator.getAnimatedValue()).intValue());
                 return;
             case 11:
-                ((yb0) obj).n0(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                ((yb0) obj).o0(((Float) valueAnimator.getAnimatedValue()).floatValue());
                 return;
             case 12:
                 cc0 cc0Var = (cc0) obj;
@@ -165,7 +165,7 @@ public final class g0 implements ValueAnimator.AnimatorUpdateListener {
                 vr0Var.n.setTranslationY(gl.V1(vr0Var.x, 0, gl.M(42.0f)));
                 return;
             case 19:
-                ((cs0) obj).m0(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                ((cs0) obj).n0(((Float) valueAnimator.getAnimatedValue()).floatValue());
                 return;
             case 20:
                 ml mlVar = (ml) obj;
@@ -207,7 +207,7 @@ public final class g0 implements ValueAnimator.AnimatorUpdateListener {
                 dc1 dc1Var = (dc1) obj;
                 dc1Var.o0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
                 xb1 xb1Var = dc1Var.f;
-                gv3 editText = xb1Var.getEditText();
+                fv3 editText = xb1Var.getEditText();
                 int M = gl.M(-26.0f);
                 int M2 = gl.M(2.0f);
                 editText.setTranslationX(gl.V1(dc1Var.o0, dc1Var.getEditTextLeft() + M, M2));

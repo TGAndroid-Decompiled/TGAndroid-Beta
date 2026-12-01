@@ -48,7 +48,7 @@ public final class qt0 implements RequestDelegate {
                                     fg7.s1(i2).c4(messages_chats.chats, false);
                                     wt0Var2.l.addAll(messages_chats.chats);
                                 }
-                                nr7.f(i2).k(240, new Object[0]);
+                                or7.f(i2).k(240, new Object[0]);
                                 return;
                         }
                     }
@@ -83,7 +83,7 @@ public final class qt0 implements RequestDelegate {
                                     fg7.s1(i2).c4(messages_chats.chats, false);
                                     wt0Var2.l.addAll(messages_chats.chats);
                                 }
-                                nr7.f(i2).k(240, new Object[0]);
+                                or7.f(i2).k(240, new Object[0]);
                                 return;
                         }
                     }

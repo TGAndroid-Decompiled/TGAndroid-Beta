@@ -1,44 +1,48 @@
 package defpackage;
-public final class l79 {
-    public final yw4 a;
-    public final String b;
-    public final Object[] c;
-    public final int d;
 
-    public l79(yw4 yw4Var, String str, Object[] objArr) {
-        this.a = yw4Var;
-        this.b = str;
-        this.c = objArr;
-        char charAt = str.charAt(0);
-        if (charAt < 55296) {
-            this.d = charAt;
-            return;
-        }
-        int i = charAt & 8191;
-        int i2 = 13;
-        int i3 = 1;
-        while (true) {
-            int i4 = i3 + 1;
-            char charAt2 = str.charAt(i3);
-            if (charAt2 >= 55296) {
-                i |= (charAt2 & 8191) << i2;
-                i2 += 13;
-                i3 = i4;
-            } else {
-                this.d = i | (charAt2 << i2);
-                return;
-            }
-        }
+import android.media.Rating;
+public abstract class l79 {
+    public static float a(Rating rating) {
+        return rating.getPercentRating();
     }
 
-    public final int a() {
-        int i = this.d;
-        if ((i & 1) != 0) {
-            return 1;
-        }
-        if ((i & 4) == 4) {
-            return 3;
-        }
-        return 2;
+    public static int b(Rating rating) {
+        return rating.getRatingStyle();
+    }
+
+    public static float c(Rating rating) {
+        return rating.getStarRating();
+    }
+
+    public static boolean d(Rating rating) {
+        return rating.hasHeart();
+    }
+
+    public static boolean e(Rating rating) {
+        return rating.isRated();
+    }
+
+    public static boolean f(Rating rating) {
+        return rating.isThumbUp();
+    }
+
+    public static Rating g(boolean z) {
+        return Rating.newHeartRating(z);
+    }
+
+    public static Rating h(float f) {
+        return Rating.newPercentageRating(f);
+    }
+
+    public static Rating i(int i, float f) {
+        return Rating.newStarRating(i, f);
+    }
+
+    public static Rating j(boolean z) {
+        return Rating.newThumbRating(z);
+    }
+
+    public static Rating k(int i) {
+        return Rating.newUnratedRating(i);
     }
 }

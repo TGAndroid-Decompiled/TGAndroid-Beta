@@ -1,14 +1,9 @@
 package defpackage;
+public final class uc5 extends zc9 {
+    public final vc5 v;
 
-import android.graphics.Path;
-import android.graphics.PointF;
-import android.graphics.RectF;
-public final class uc5 {
-    public int a;
-    public int b;
-    public final RectF c = new RectF();
-    public final Path d = new Path();
-    public final RectF e = new RectF();
-    public final RectF f = new RectF();
-    public final PointF g = new PointF();
+    public uc5(vc5 vc5Var) {
+        super(vc5Var);
+        this.v = vc5Var;
+    }
 }

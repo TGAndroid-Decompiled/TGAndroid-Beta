@@ -5,20 +5,20 @@ import android.view.View;
 import android.widget.FrameLayout;
 import androidx.recyclerview.widget.RecyclerView;
 import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
-public final class l62 extends oc9 {
+public final class l62 extends pc9 {
     public final byte a;
     public boolean b;
     public final Object c;
 
-    public l62(yvc yvcVar) {
+    public l62(zvc zvcVar) {
         this.a = (byte) 1;
-        this.c = yvcVar;
+        this.c = zvcVar;
         this.b = false;
     }
 
     @Override
     public final void a(RecyclerView recyclerView, int i) {
-        db9 db9Var;
+        eb9 eb9Var;
         int topScrollOffset;
         int topScrollOffset2;
         byte b = this.a;
@@ -32,8 +32,8 @@ public final class l62 extends oc9 {
                 if (i == 0) {
                     int q0 = j22Var.q0();
                     int i2 = j22Var.s;
-                    if (((j22Var.f3.b[0] - i2) - q0) + i2 < j22Var.N0() && (db9Var = (db9) f62Var.L(0)) != null) {
-                        View view = db9Var.a;
+                    if (((j22Var.f3.b[0] - i2) - q0) + i2 < j22Var.N0() && (eb9Var = (eb9) f62Var.L(0)) != null) {
+                        View view = eb9Var.a;
                         int top = view.getTop();
                         topScrollOffset = chatAttachAlertPhotoLayout.getTopScrollOffset();
                         if (top > topScrollOffset) {
@@ -50,27 +50,27 @@ public final class l62 extends oc9 {
             case 1:
                 if (i == 0 && this.b) {
                     this.b = false;
-                    ((yvc) obj).g();
+                    ((zvc) obj).g();
                     return;
                 }
                 return;
             default:
-                teb tebVar = (teb) obj;
-                tb9 tb9Var = tebVar.f;
+                ueb uebVar = (ueb) obj;
+                ub9 ub9Var = uebVar.f;
                 if (i == 1) {
-                    yeb yebVar = tebVar.a0;
-                    int i3 = yeb.T1;
-                    if (yebVar.d && tebVar.y != null) {
-                        yebVar.A0();
+                    zeb zebVar = uebVar.a0;
+                    int i3 = zeb.T1;
+                    if (zebVar.d && uebVar.y != null) {
+                        zebVar.A0();
                     }
                 }
                 if (i == 0) {
-                    tebVar.T = !tb9Var.canScrollVertically(-1);
-                    tb9Var.canScrollVertically(1);
+                    uebVar.T = !ub9Var.canScrollVertically(-1);
+                    ub9Var.canScrollVertically(1);
                 } else {
                     z = true;
                 }
-                tebVar.N = z;
+                uebVar.N = z;
                 return;
         }
     }
@@ -102,7 +102,7 @@ public final class l62 extends oc9 {
                             if (objectAnimator != null) {
                                 objectAnimator.cancel();
                             }
-                            ab9 fastScroll = f62Var.getFastScroll();
+                            bb9 fastScroll = f62Var.getFastScroll();
                             if (f > 0.0f) {
                                 fastScroll.setIsVisible(u62Var.E(f62Var));
                             }
@@ -132,19 +132,19 @@ public final class l62 extends oc9 {
                 }
                 return;
             default:
-                teb tebVar = (teb) obj;
-                yeb yebVar = tebVar.a0;
-                tb9 tb9Var = tebVar.f;
-                boolean canScrollVertically = tb9Var.canScrollVertically(1);
+                ueb uebVar = (ueb) obj;
+                zeb zebVar = uebVar.a0;
+                ub9 ub9Var = uebVar.f;
+                boolean canScrollVertically = ub9Var.canScrollVertically(1);
                 if (canScrollVertically != this.b) {
-                    tebVar.r.invalidate();
+                    uebVar.r.invalidate();
                     this.b = canScrollVertically;
                 }
-                tebVar.e.invalidate();
-                int i3 = yeb.T1;
-                yebVar.b.invalidate();
-                if (tebVar.a == 6 && tb9Var.getChildCount() > 0 && RecyclerView.S(tb9Var.getChildAt(0)) >= fg7.s1(yebVar.a).O1().L.size()) {
-                    fg7.s1(yebVar.a).O1().R();
+                uebVar.e.invalidate();
+                int i3 = zeb.T1;
+                zebVar.b.invalidate();
+                if (uebVar.a == 6 && ub9Var.getChildCount() > 0 && RecyclerView.S(ub9Var.getChildAt(0)) >= fg7.s1(zebVar.a).O1().L.size()) {
+                    fg7.s1(zebVar.a).O1().R();
                     return;
                 }
                 return;

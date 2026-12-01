@@ -1,31 +1,26 @@
 package defpackage;
 
-import org.webrtc.AudioTrack;
+import org.webrtc.MediaStreamTrack;
 import org.webrtc.NativeLifecycleLock;
 import org.webrtc.PeerConnectionFactory;
-import org.webrtc.VideoTrack;
 public final class a98 implements NativeLifecycleLock.NativePointerCallable {
     public final byte a;
-    public final long b;
-    public final String c;
+    public final MediaStreamTrack.MediaType b;
 
-    public a98(long j, String str, byte b) {
+    public a98(MediaStreamTrack.MediaType mediaType, byte b) {
         this.a = b;
-        this.b = j;
-        this.c = str;
+        this.b = mediaType;
     }
 
     @Override
     public final Object call(long j) {
-        AudioTrack lambda$createAudioTrack$6;
-        VideoTrack lambda$createVideoTrack$3;
-        switch (this.a) {
+        byte b = this.a;
+        MediaStreamTrack.MediaType mediaType = this.b;
+        switch (b) {
             case 0:
-                lambda$createAudioTrack$6 = PeerConnectionFactory.lambda$createAudioTrack$6(this.b, this.c, j);
-                return lambda$createAudioTrack$6;
+                return PeerConnectionFactory.f(mediaType, j);
             default:
-                lambda$createVideoTrack$3 = PeerConnectionFactory.lambda$createVideoTrack$3(this.b, this.c, j);
-                return lambda$createVideoTrack$3;
+                return PeerConnectionFactory.b(mediaType, j);
         }
     }
 }

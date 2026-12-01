@@ -33,9 +33,9 @@ public final class zb0 implements Runnable {
                 int i3 = iArr[1];
                 int i4 = iArr[2];
                 int i5 = iArr[3];
-                e45 e45Var = new e45();
-                t62Var.f = e45Var;
-                e45Var.d(i2, i3, i4, i5);
+                d45 d45Var = new d45();
+                t62Var.f = d45Var;
+                d45Var.d(i2, i3, i4, i5);
                 t62Var.x = 0.0f;
                 t62Var.b();
                 t62Var.invalidate();

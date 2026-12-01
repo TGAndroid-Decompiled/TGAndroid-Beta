@@ -1,17 +1,22 @@
 package defpackage;
-public final class hvd implements gv7 {
-    public static final hvd a = new Object();
 
-    static {
-        nsb.z(nsb.p(tid.class, nsb.t(nsb.p(tid.class, nsb.t(nsb.p(tid.class, nsb.t(nsb.p(tid.class, nsb.t(nsb.p(tid.class, new mhd(1)), 2)), 3)), 4)), 5)));
+import com.google.android.gms.tasks.TaskCompletionSource;
+public final class hvd extends kxe {
+    public final TaskCompletionSource b;
+    public final owd c;
+
+    public hvd(TaskCompletionSource taskCompletionSource, owd owdVar) {
+        this.b = taskCompletionSource;
+        this.c = owdVar;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            hv7 hv7Var = (hv7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final void t(gge ggeVar) {
+        r5f.a(ggeVar.a, null, this.b);
+    }
+
+    @Override
+    public final void zze() {
+        this.c.T();
     }
 }

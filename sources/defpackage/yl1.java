@@ -23,28 +23,28 @@ public final class yl1 implements DialogInterface.OnDismissListener {
                 }
                 return;
             case 1:
-                ov1Var.C9();
+                ov1Var.D9();
                 return;
             case 2:
-                ov1Var.x6(false, true, 0.0f);
+                ov1Var.y6(false, true, 0.0f);
                 return;
             case 3:
-                ov1Var.x6(false, true, 0.0f);
+                ov1Var.y6(false, true, 0.0f);
                 return;
             case 4:
-                ov1Var.x6(false, true, 0.0f);
+                ov1Var.y6(false, true, 0.0f);
                 return;
             case 5:
-                ov1Var.x6(false, true, 0.0f);
+                ov1Var.y6(false, true, 0.0f);
                 return;
             case 6:
-                ov1Var.x6(false, true, 0.0f);
+                ov1Var.y6(false, true, 0.0f);
                 return;
             case 7:
                 ov1Var.zc = null;
                 return;
             default:
-                ov1Var.x6(false, true, 0.0f);
+                ov1Var.y6(false, true, 0.0f);
                 return;
         }
     }

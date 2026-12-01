@@ -38,14 +38,14 @@ public final class gm7 implements Choreographer.FrameCallback {
     }
 
     public static void b(Canvas canvas, Layout layout, int i, float f, fm7 fm7Var) {
-        fm7 hp6Var;
+        fm7 gp6Var;
         if (layout != null) {
             int lineCount = layout.getLineCount();
             if (i >= 0 && i < lineCount) {
                 if (fm7Var != null) {
-                    hp6Var = fm7Var;
+                    gp6Var = fm7Var;
                 } else {
-                    hp6Var = new hp6(layout, (byte) 13);
+                    gp6Var = new gp6(layout, (byte) 13);
                 }
                 int width = layout.getWidth();
                 layout.getHeight();
@@ -54,7 +54,7 @@ public final class gm7 implements Choreographer.FrameCallback {
                 if (lineTop > 0) {
                     canvas.save();
                     canvas.clipRect(0.0f, 0.0f, width, lineTop);
-                    hp6Var.b(canvas);
+                    gp6Var.a(canvas);
                     canvas.restore();
                 }
                 float lineLeft = layout.getLineLeft(i);
@@ -64,13 +64,13 @@ public final class gm7 implements Choreographer.FrameCallback {
                 if (max > min) {
                     int paragraphDirection = layout.getParagraphDirection(i);
                     float f2 = max - min;
-                    float a = aze.a(f, 0.0f, f2);
+                    float a = bze.a(f, 0.0f, f2);
                     float f3 = a / f2;
                     if (a > 0.0f) {
                         if (a >= f2) {
                             canvas.save();
                             canvas.clipRect(0.0f, lineTop, width, lineBottom);
-                            hp6Var.b(canvas);
+                            gp6Var.a(canvas);
                             canvas.restore();
                             return;
                         }
@@ -80,7 +80,7 @@ public final class gm7 implements Choreographer.FrameCallback {
                         int saveLayer = canvas.saveLayer(min, f4, max, f5, null);
                         canvas.save();
                         canvas.clipRect(min, f4, max, f5);
-                        hp6Var.b(canvas);
+                        gp6Var.a(canvas);
                         canvas.restore();
                         Matrix matrix = F;
                         matrix.reset();

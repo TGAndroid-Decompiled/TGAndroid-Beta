@@ -1,80 +1,37 @@
 package defpackage;
 
-import android.view.View;
+import android.text.style.ClickableSpan;
 import java.util.ArrayList;
 import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.PremiumPreviewFragment;
-public final class vp8 implements hb9 {
+public final class vp8 implements s96 {
     public final byte a;
-    public final int b;
-    public final e c;
-    public final Object d;
+    public final zy0 b;
 
-    public vp8(Object obj, int i, e eVar, byte b) {
+    public vp8(zy0 zy0Var, byte b) {
         this.a = b;
-        this.d = obj;
-        this.b = i;
-        this.c = eVar;
+        this.b = zy0Var;
     }
 
     @Override
-    public final void c(int i, View view) {
-        m99 m99Var;
+    public final void a(ClickableSpan clickableSpan) {
         byte b = this.a;
-        e eVar = this.c;
-        int i2 = this.b;
-        Object obj = this.d;
+        zy0 zy0Var = this.b;
         switch (b) {
             case 0:
-                aq8 aq8Var = (aq8) obj;
-                if (view instanceof op8) {
-                    op8 op8Var = (op8) view;
-                    PremiumPreviewFragment.u0(i2, op8Var.f.a);
-                    aq8Var.t(new np8(eVar, (int) op8Var.f.a, false));
-                    return;
+                bq8 bq8Var = (bq8) zy0Var;
+                ArrayList arrayList = new ArrayList();
+                arrayList.add(bq8Var.t2);
+                cv0 cv0Var = new cv0(bq8Var, (byte) 10);
+                e eVar = bq8Var.k2;
+                if (eVar != null) {
+                    cv0Var.setParentFragment(eVar);
                 }
+                new yp8(bq8Var, cv0Var, bq8Var.getContext(), bq8Var.H0, arrayList).show();
                 return;
             default:
-                j1a j1aVar = (j1a) obj;
-                ArrayList arrayList = j1aVar.r;
-                b1a b1aVar = j1aVar.d;
-                if (i >= 0 && i < arrayList.size()) {
-                    if (!bgc.h(i2).p()) {
-                        new np8(eVar, 24, true).show();
-                        return;
-                    }
-                    long j = ((g1a) arrayList.get(i)).a.h;
-                    if (j1aVar.h == j) {
-                        m99Var = null;
-                    } else {
-                        m99Var = ((g1a) arrayList.get(i)).a;
-                    }
-                    if (j1aVar.f(m99Var)) {
-                        for (int i3 = 0; i3 < b1aVar.getChildCount(); i3++) {
-                            if (b1aVar.getChildAt(i3) == view) {
-                                float f = 50.0f;
-                                if (i3 <= 1) {
-                                    if (i3 == 0) {
-                                        f = 90.0f;
-                                    }
-                                    b1aVar.A0(-gl.M(f), 0, null);
-                                } else if (i3 >= b1aVar.getChildCount() - 2) {
-                                    if (i3 == b1aVar.getChildCount() - 1) {
-                                        f = 80.0f;
-                                    }
-                                    b1aVar.A0(gl.M(f), 0, null);
-                                }
-                            }
-                        }
-                        b1aVar.N(new q52((byte) 3));
-                        if (j1aVar.h == j) {
-                            j1aVar.h = 0L;
-                            return;
-                        }
-                        j1aVar.h = j;
-                        ((i1a) view).a(true, true);
-                        return;
-                    }
+                g9c g9cVar = (g9c) zy0Var;
+                if (clickableSpan != null) {
+                    clickableSpan.onClick(g9cVar.b);
                     return;
                 }
                 return;

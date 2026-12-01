@@ -1,13 +1,26 @@
 package defpackage;
+public final class dja implements Runnable {
+    public final byte a;
+    public final gja b;
+    public final int c;
+    public final String d;
 
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class dja extends l0a {
+    public dja(gja gjaVar, int i, String str) {
+        this.a = (byte) 1;
+        this.b = gjaVar;
+        this.c = i;
+        this.d = str;
+    }
+
     @Override
-    public final boolean d(TLObject tLObject) {
-        if ((tLObject instanceof TLRPC.Chat) && !ae2.B((TLRPC.Chat) tLObject)) {
-            return false;
-        }
-        return true;
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.dja.run():void");
+    }
+
+    public dja(gja gjaVar, String str, int i, byte b) {
+        this.a = b;
+        this.b = gjaVar;
+        this.d = str;
+        this.c = i;
     }
 }

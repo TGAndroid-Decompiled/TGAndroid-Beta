@@ -1,10 +1,5 @@
 package defpackage;
-public final class k9b extends kh8 {
-    @Override
-    public final boolean Q() {
-        return true;
-    }
-
+public final class k9b extends lh8 {
     @Override
     public final boolean y() {
         return false;

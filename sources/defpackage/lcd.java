@@ -1,8 +1,14 @@
 package defpackage;
-public abstract class lcd extends gdd {
-    public abstract ha4[] f(dcd dcdVar);
+public final class lcd {
+    public final nj7 a;
+    public final int b;
+    public final long c;
+    public final int d;
 
-    public abstract boolean g(dcd dcdVar);
-
-    public abstract int h(dcd dcdVar);
+    public lcd(nj7 nj7Var, int i, long j, int i2) {
+        this.a = nj7Var;
+        this.b = i;
+        this.c = j;
+        this.d = i2;
+    }
 }

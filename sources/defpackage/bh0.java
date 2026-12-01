@@ -1,5 +1,5 @@
 package defpackage;
-public abstract class bh0 implements mp6 {
+public abstract class bh0 implements lp6 {
     public final long a;
     public final long b;
     public long c;
@@ -15,7 +15,7 @@ public abstract class bh0 implements mp6 {
         if (j >= this.a && j <= this.b) {
             return;
         }
-        b95.m();
+        a95.m();
     }
 
     @Override

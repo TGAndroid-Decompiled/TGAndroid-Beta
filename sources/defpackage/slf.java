@@ -1,19 +1,20 @@
 package defpackage;
-public final class slf extends cpf {
+public final class slf extends dpf {
     private static final slf zzb;
     private int zzd;
-    private int zze;
-    private int zzf;
+    private String zze = "";
+    private long zzf;
     private long zzg;
+    private tlf zzh;
 
     static {
-        ?? cpfVar = new cpf();
-        zzb = cpfVar;
-        cpf.e(slf.class, cpfVar);
+        slf slfVar = new slf();
+        zzb = slfVar;
+        dpf.e(slf.class, slfVar);
     }
 
     @Override
-    public final Object h(int i, cpf cpfVar) {
+    public final Object h(int i, dpf dpfVar) {
         int i2 = i - 1;
         if (i2 != 0) {
             if (i2 != 2) {
@@ -24,11 +25,11 @@ public final class slf extends cpf {
                         }
                         return zzb;
                     }
-                    return new bpf(zzb);
+                    return new cpf(zzb);
                 }
-                return new cpf();
+                return new slf();
             }
-            return new zqf(zzb, "\u0001\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0000\u0000\u0001᠌\u0000\u0002င\u0001\u0003ဂ\u0002", new Object[]{"zzd", "zze", wff.E, "zzf", "zzg"});
+            return new arf(zzb, "\u0001\u0004\u0000\u0001\u0001\u0004\u0004\u0000\u0000\u0000\u0001ဈ\u0000\u0002ဂ\u0001\u0003ဂ\u0002\u0004ဉ\u0003", new Object[]{"zzd", "zze", "zzf", "zzg", "zzh"});
         }
         return (byte) 1;
     }

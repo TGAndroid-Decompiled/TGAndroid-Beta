@@ -1,19 +1,29 @@
 package defpackage;
-public final class hsf extends qhd {
-    public final transient Object[] e;
 
-    public hsf(Object[] objArr) {
-        super((byte) 5);
-        this.e = objArr;
+import java.util.AbstractMap;
+public final class hsf extends rpf {
+    public final ofd h;
+
+    public hsf(ofd ofdVar) {
+        super((byte) 3);
+        this.h = ofdVar;
     }
 
     @Override
-    public final java.lang.Object get(java.lang.Object r3) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.hsf.get(java.lang.Object):java.lang.Object");
+    public final Object get(int i) {
+        ofd ofdVar = this.h;
+        odf.a(i, ofdVar.r ? 1 : 0);
+        int i2 = i << 1;
+        Object[] objArr = ofdVar.n;
+        Object obj = objArr[i2];
+        obj.getClass();
+        Object obj2 = objArr[i2 + 1];
+        obj2.getClass();
+        return new AbstractMap.SimpleImmutableEntry(obj, obj2);
     }
 
     @Override
     public final int size() {
-        return 1;
+        return this.h.r ? 1 : 0;
     }
 }

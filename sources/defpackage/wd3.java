@@ -1,13 +1,13 @@
 package defpackage;
-public final class wd3 extends v64 {
+public final class wd3 extends u64 {
     public static final wd3 d;
     public xy2 c;
 
     static {
-        int i = cpb.c;
-        int i2 = cpb.d;
-        long j = cpb.e;
-        String str = cpb.a;
+        int i = dpb.c;
+        int i2 = dpb.d;
+        long j = dpb.e;
+        String str = dpb.a;
         ?? ty2Var = new ty2();
         ty2Var.c = new xy2(i, j, str, i2);
         d = ty2Var;

@@ -8,7 +8,7 @@ import java.util.Iterator;
 import java.util.concurrent.CopyOnWriteArraySet;
 public final class ib6 {
     public final Thread a;
-    public final zlb b;
+    public final amb b;
     public final gb6 c;
     public final CopyOnWriteArraySet d;
     public final ArrayDeque e;
@@ -17,15 +17,15 @@ public final class ib6 {
     public boolean h;
     public final boolean i;
 
-    public ib6(CopyOnWriteArraySet copyOnWriteArraySet, Looper looper, Thread thread, xlb xlbVar, gb6 gb6Var, boolean z) {
+    public ib6(CopyOnWriteArraySet copyOnWriteArraySet, Looper looper, Thread thread, ylb ylbVar, gb6 gb6Var, boolean z) {
         this.a = thread;
         this.d = copyOnWriteArraySet;
         this.c = gb6Var;
         this.g = new Object();
         this.e = new ArrayDeque();
         this.f = new ArrayDeque();
-        if (looper != null && xlbVar != null && gb6Var != null) {
-            this.b = xlbVar.a(looper, new xp3(this, (byte) 1));
+        if (looper != null && ylbVar != null && gb6Var != null) {
+            this.b = ylbVar.a(looper, new wp3(this, (byte) 1));
         } else {
             this.b = null;
         }
@@ -50,16 +50,16 @@ public final class ib6 {
             } else {
                 z = false;
             }
-            x1f.p(z);
+            y1f.p(z);
         }
         ArrayDeque arrayDeque = this.f;
         if (!arrayDeque.isEmpty()) {
             if (this.c != null) {
-                zlb zlbVar = this.b;
-                zlbVar.getClass();
-                Handler handler = zlbVar.a;
+                amb ambVar = this.b;
+                ambVar.getClass();
+                Handler handler = ambVar.a;
                 if (!handler.hasMessages(1)) {
-                    ylb a = zlbVar.a(1);
+                    zlb a = ambVar.a(1);
                     Message message = a.a;
                     message.getClass();
                     handler.sendMessageAtFrontOfQueue(message);
@@ -87,9 +87,9 @@ public final class ib6 {
             } else {
                 z = false;
             }
-            x1f.p(z);
+            y1f.p(z);
         }
-        this.f.add(new k95(new CopyOnWriteArraySet(this.d), i, fb6Var, (byte) 5));
+        this.f.add(new j95(new CopyOnWriteArraySet(this.d), i, fb6Var, (byte) 5));
     }
 
     public final void d() {
@@ -100,7 +100,7 @@ public final class ib6 {
             } else {
                 z = false;
             }
-            x1f.p(z);
+            y1f.p(z);
         }
         synchronized (this.g) {
             this.h = true;
@@ -112,7 +112,7 @@ public final class ib6 {
             hb6Var.d = true;
             if (gb6Var != null && hb6Var.c) {
                 hb6Var.c = false;
-                gb6Var.e(hb6Var.a, hb6Var.b.f());
+                gb6Var.b(hb6Var.a, hb6Var.b.f());
             }
         }
         this.d.clear();

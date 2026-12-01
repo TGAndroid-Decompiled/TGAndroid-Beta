@@ -1,44 +1,53 @@
 package defpackage;
-public abstract class jwe {
-    public static final void a(g7c g7cVar, String str) {
-        g7cVar.l(g7cVar.b - 1, "Trailing comma before the end of JSON ".concat(str), "Trailing commas are non-complaint JSON and not allowed by default. Use 'allowTrailingCommas = true' in 'Json {}' builder to support them.");
-        throw null;
+
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
+import java.util.Locale;
+public final class jwe extends c4 {
+    public static final Parcelable.Creator<jwe> CREATOR = new a9e((byte) 4);
+    public final String a;
+    public final int b;
+    public final int c;
+
+    public jwe(String str, int i, int i2) {
+        this.a = str;
+        this.b = i;
+        this.c = i2;
     }
 
-    public static final CharSequence b(int i, CharSequence charSequence) {
+    public final boolean equals(Object obj) {
         String str;
-        int length;
-        charSequence.getClass();
-        if (charSequence.length() >= 200) {
-            String str2 = ".....";
-            if (i == -1) {
-                if (charSequence.length() - 60 > 0) {
-                    return "....." + charSequence.subSequence(length, charSequence.length()).toString();
-                }
-            } else {
-                int i2 = i - 30;
-                int i3 = i + 30;
-                if (i2 > 0) {
-                    str = ".....";
-                } else {
-                    str = "";
-                }
-                if (i3 >= charSequence.length()) {
-                    str2 = "";
-                }
-                StringBuilder sb = new StringBuilder(str);
-                if (i2 < 0) {
-                    i2 = 0;
-                }
-                int length2 = charSequence.length();
-                if (i3 > length2) {
-                    i3 = length2;
-                }
-                sb.append(charSequence.subSequence(i2, i3).toString());
-                sb.append(str2);
-                return sb.toString();
+        String str2;
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && jwe.class == obj.getClass()) {
+            jwe jweVar = (jwe) obj;
+            if (this.b == jweVar.b && this.c == jweVar.c && ((str2 = this.a) == (str = jweVar.a) || (str2 != null && str2.equals(str)))) {
+                return true;
             }
         }
-        return charSequence;
+        return false;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, Integer.valueOf(this.b), Integer.valueOf(this.c)});
+    }
+
+    public final String toString() {
+        Locale locale = Locale.US;
+        return m00.k(et2.o("WebIconParcelable{", this.b, "x", this.c, " - "), this.a, "}");
+    }
+
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = y3f.r(parcel, 20293);
+        y3f.l(parcel, 1, this.a);
+        y3f.q(parcel, 2, 4);
+        parcel.writeInt(this.b);
+        y3f.q(parcel, 3, 4);
+        parcel.writeInt(this.c);
+        y3f.s(parcel, r);
     }
 }

@@ -1,31 +1,13 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-public final class uvc extends edc {
-    public static final int b = 0;
-
-    static {
-        edc.h(new edc());
-    }
+import android.text.TextPaint;
+import android.text.style.CharacterStyle;
+import android.text.style.UpdateAppearance;
+public final class uvc extends CharacterStyle implements UpdateAppearance {
+    public int a;
 
     @Override
-    public final void b(View view, fdc fdcVar, boolean z, oec oecVar, tec tecVar) {
-        ((vvc) view).a(fdcVar.k, fdcVar.m, fdcVar.n);
-    }
-
-    @Override
-    public final View d(Context context, tb9 tb9Var, int i, ysb ysbVar) {
-        return new vvc(context, ysbVar);
-    }
-
-    @Override
-    public final boolean f() {
-        return false;
-    }
-
-    @Override
-    public final boolean g() {
-        return true;
+    public final void updateDrawState(TextPaint textPaint) {
+        textPaint.setColor(this.a);
     }
 }

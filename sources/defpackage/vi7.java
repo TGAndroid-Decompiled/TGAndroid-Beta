@@ -47,7 +47,7 @@ public final class vi7 extends bg0 {
     public int H;
     public final ArrayList I;
     public final SparseArray J;
-    public final gl6 K;
+    public final fl6 K;
     public int L;
     public int M;
     public volatile int N;
@@ -60,10 +60,10 @@ public final class vi7 extends bg0 {
     public volatile String U;
     public final Object V;
     public SQLiteDatabase W;
-    public sg7 X;
+    public rg7 X;
     public int Y;
     public boolean Z;
-    public final aq3 a;
+    public final zp3 a;
     public boolean a0;
     public SQLiteDatabase b;
     public long b0;
@@ -82,10 +82,10 @@ public final class vi7 extends bg0 {
     public final int[][] j0;
     public final int[] k0;
     public final int[] l0;
-    public final gl6 m0;
+    public final fl6 m0;
     public int n;
-    public final gl6 n0;
-    public final fo3 o0;
+    public final fl6 n0;
+    public final eo3 o0;
     public int r;
     public int s;
     public int w;
@@ -117,7 +117,7 @@ public final class vi7 extends bg0 {
         this.H = 0;
         this.I = new ArrayList();
         this.J = new SparseArray();
-        this.K = new gl6();
+        this.K = new fl6();
         this.Q = new CountDownLatch(1);
         this.S = new LongSparseIntArray();
         this.T = "";
@@ -131,13 +131,13 @@ public final class vi7 extends bg0 {
         this.j0 = new int[][]{new int[2], new int[2]};
         this.k0 = new int[2];
         this.l0 = new int[2];
-        this.m0 = new gl6();
-        this.n0 = new gl6();
-        this.o0 = new fo3((byte) 1);
-        aq3 aq3Var = new aq3(mm9.j(i, "storageQueue_"));
-        this.a = aq3Var;
-        aq3Var.setPriority(8);
-        aq3Var.c(new hi7(this, (byte) 3));
+        this.m0 = new fl6();
+        this.n0 = new fl6();
+        this.o0 = new eo3((byte) 1);
+        zp3 zp3Var = new zp3(nm9.j(i, "storageQueue_"));
+        this.a = zp3Var;
+        zp3Var.setPriority(8);
+        zp3Var.c(new gi7(this, (byte) 3));
     }
 
     public static void B(SQLiteDatabase sQLiteDatabase) {
@@ -188,7 +188,8 @@ public final class vi7 extends bg0 {
         et2.A(sQLiteDatabase, "CREATE INDEX IF NOT EXISTS idx_to_reply_welcome_messages ON welcome_messages(reply_to_message_id, mid);", "CREATE TABLE business_links(data BLOB, order_value INTEGER);", "CREATE TABLE fact_checks(hash INTEGER PRIMARY KEY, data BLOB, expires INTEGER);", "CREATE TABLE popular_bots(uid INTEGER PRIMARY KEY, time INTEGER, offset TEXT, pos INTEGER);");
         et2.A(sQLiteDatabase, "CREATE TABLE star_gifts2(id INTEGER PRIMARY KEY, data BLOB, hash INTEGER, time INTEGER, pos INTEGER);", "CREATE TABLE gift_themes (slug TEXT PRIMARY KEY, data BLOB);", "CREATE TABLE poll_votes_mentions(message_id INTEGER, state INTEGER, dialog_id INTEGER, PRIMARY KEY(message_id, dialog_id))", "CREATE INDEX IF NOT EXISTS poll_votes_mentions_did ON poll_votes_mentions(dialog_id);");
         et2.A(sQLiteDatabase, "CREATE TABLE poll_votes_mentions_topics(message_id INTEGER, state INTEGER, dialog_id INTEGER, topic_id INTEGER, PRIMARY KEY(message_id, dialog_id, topic_id))", "CREATE INDEX IF NOT EXISTS poll_votes_mentions_topics_did ON poll_votes_mentions_topics(dialog_id, topic_id);", "CREATE TABLE ephemeral_messages (id INTEGER, dialog_id INTEGER, topic_id INTEGER, date INTEGER, data BLOB, PRIMARY KEY(dialog_id, id));", "CREATE INDEX IF NOT EXISTS ephemeral_messages_date_idx ON ephemeral_messages(date);");
-        et2.A(sQLiteDatabase, "CREATE TABLE widget_state(uid INTEGER, mid INTEGER, local TEXT, PRIMARY KEY(uid, mid));", "CREATE TABLE widget_heights(uid INTEGER, mid INTEGER, width INTEGER, height INTEGER, date INTEGER, anchor INTEGER default 0, PRIMARY KEY(uid, mid, width));", "CREATE TABLE onchain_offer_intents(slug TEXT, amount INTEGER, duration INTEGER, random_id INTEGER, used_at INTEGER, PRIMARY KEY(slug, amount, duration));", "PRAGMA user_version = 184");
+        et2.A(sQLiteDatabase, "CREATE TABLE widget_state(uid INTEGER, mid INTEGER, local TEXT, PRIMARY KEY(uid, mid));", "CREATE TABLE widget_heights(uid INTEGER, mid INTEGER, width INTEGER, height INTEGER, date INTEGER, anchor INTEGER default 0, PRIMARY KEY(uid, mid, width));", "CREATE TABLE onchain_offer_intents(slug TEXT, amount INTEGER, duration INTEGER, random_id INTEGER, used_at INTEGER, PRIMARY KEY(slug, amount, duration));", "CREATE TABLE news_feed_messages(feed_type INTEGER, pos INTEGER, uid INTEGER, mid INTEGER, date INTEGER, data BLOB, PRIMARY KEY(feed_type, pos));");
+        et2.y(sQLiteDatabase, "CREATE TABLE news_feed_state(feed_type INTEGER PRIMARY KEY, offset_pos BLOB, read_pos BLOB, updated_at INTEGER);", "PRAGMA user_version = 185");
     }
 
     public static void K(TLRPC.Message message) {
@@ -295,7 +296,7 @@ public final class vi7 extends bg0 {
         }
     }
 
-    public static void c(TLRPC.Message message, gl6 gl6Var, gl6 gl6Var2) {
+    public static void c(TLRPC.Message message, fl6 fl6Var, fl6 fl6Var2) {
         long B0;
         TLRPC.MessageReplyHeader messageReplyHeader = message.reply_to;
         int i = messageReplyHeader.reply_to_msg_id;
@@ -304,19 +305,19 @@ public final class vi7 extends bg0 {
         } else {
             TLRPC.Peer peer = messageReplyHeader.reply_to_peer_id;
             if (peer != null) {
-                B0 = a87.B1(peer);
+                B0 = z77.B1(peer);
             } else {
-                B0 = a87.B0(message);
+                B0 = z77.B0(message);
             }
         }
-        SparseArray sparseArray = (SparseArray) gl6Var.f(B0);
-        ArrayList arrayList = (ArrayList) gl6Var2.f(B0);
+        SparseArray sparseArray = (SparseArray) fl6Var.f(B0);
+        ArrayList arrayList = (ArrayList) fl6Var2.f(B0);
         if (sparseArray == null) {
             sparseArray = new SparseArray();
-            gl6Var.k(B0, sparseArray);
+            fl6Var.k(B0, sparseArray);
         }
         if (arrayList == null) {
-            arrayList = of4.t(gl6Var2, B0);
+            arrayList = nf4.t(fl6Var2, B0);
         }
         ArrayList arrayList2 = (ArrayList) sparseArray.get(message.reply_to.reply_to_msg_id);
         if (arrayList2 == null) {
@@ -342,7 +343,7 @@ public final class vi7 extends bg0 {
         TL_stories.StoryItem storyItem;
         TLRPC.Peer peer6;
         TLRPC.Peer peer7;
-        long B1 = a87.B1(message.from_id);
+        long B1 = z77.B1(message.from_id);
         if (bh3.D(B1)) {
             if (!arrayList.contains(Long.valueOf(B1))) {
                 arrayList.add(Long.valueOf(B1));
@@ -615,7 +616,7 @@ public final class vi7 extends bg0 {
 
     public static int d0(TLRPC.Message message) {
         if (message instanceof TLRPC.TL_message_secret) {
-            if ((message.media instanceof TLRPC.TL_messageMediaPhoto) || a87.t3(message) || a87.Q4(message) || a87.K4(message) || a87.i4(message)) {
+            if ((message.media instanceof TLRPC.TL_messageMediaPhoto) || z77.t3(message) || z77.Q4(message) || z77.K4(message) || z77.i4(message)) {
                 int i = message.ttl;
                 if (i > 0 && i <= 60) {
                     return 1;
@@ -630,14 +631,14 @@ public final class vi7 extends bg0 {
                 return 1;
             }
         }
-        if (!(message.media instanceof TLRPC.TL_messageMediaPhoto) && !a87.K4(message)) {
+        if (!(message.media instanceof TLRPC.TL_messageMediaPhoto) && !z77.K4(message)) {
             return -1;
         }
         return 0;
     }
 
-    public static boolean s0(gl6 gl6Var) {
-        if (gl6Var != null && gl6Var.m() != 0) {
+    public static boolean s0(fl6 fl6Var) {
+        if (fl6Var != null && fl6Var.m() != 0) {
             return false;
         }
         return true;
@@ -719,7 +720,7 @@ public final class vi7 extends bg0 {
             return 0L;
         }
         long andAdd = this.f.getAndAdd(1L);
-        this.a.c(new gt6(this, andAdd, nativeByteBuffer, (byte) 12));
+        this.a.c(new ft6(this, andAdd, nativeByteBuffer, (byte) 12));
         return andAdd;
     }
 
@@ -762,7 +763,7 @@ public final class vi7 extends bg0 {
     }
 
     public final void B1(int i, int i2, int i3, int i4) {
-        this.a.c(new uh7(this, i, i2, i3, i4, (byte) 0));
+        this.a.c(new th7(this, i, i2, i3, i4, (byte) 0));
     }
 
     public final void C(long j, SparseArray sparseArray) {
@@ -878,14 +879,14 @@ public final class vi7 extends bg0 {
     }
 
     public final void D1(int i, long j, List list, boolean z) {
-        this.a.c(new ro3(this, j, list, z, i));
+        this.a.c(new qo3(this, j, list, z, i));
     }
 
     public final void E(java.util.ArrayList r9, boolean r10) {
         throw new UnsupportedOperationException("Method not decompiled: defpackage.vi7.E(java.util.ArrayList, boolean):void");
     }
 
-    public final void E0(int r49, int r50, int r51, long r52, long r54, org.telegram.tgnet.TLRPC.messages_Messages r56, boolean r57) {
+    public final void E0(int r48, int r49, int r50, long r51, long r53, org.telegram.tgnet.TLRPC.messages_Messages r55, boolean r56) {
         throw new UnsupportedOperationException("Method not decompiled: defpackage.vi7.E0(int, int, int, long, long, org.telegram.tgnet.TLRPC$messages_Messages, boolean):void");
     }
 
@@ -937,14 +938,14 @@ public final class vi7 extends bg0 {
     }
 
     public final void F1(long j) {
-        sg7 sg7Var = this.X;
-        aq3 aq3Var = this.a;
-        if (sg7Var != null) {
-            aq3Var.a(sg7Var);
+        rg7 rg7Var = this.X;
+        zp3 zp3Var = this.a;
+        if (rg7Var != null) {
+            zp3Var.a(rg7Var);
         }
-        sg7 sg7Var2 = new sg7(this, (byte) 0);
-        this.X = sg7Var2;
-        aq3Var.d(sg7Var2, j);
+        rg7 rg7Var2 = new rg7(this, (byte) 0);
+        this.X = rg7Var2;
+        zp3Var.d(rg7Var2, j);
     }
 
     public final void G(int r19, int r20, long r21, long r23) {
@@ -956,7 +957,7 @@ public final class vi7 extends bg0 {
     }
 
     public final void G1(long j, long j2) {
-        this.a.c(new kh7(this, j, j2, (byte) 4));
+        this.a.c(new mh7(this, j, j2, (byte) 4));
     }
 
     public final void H(int i, long j, long j2, String str) {
@@ -966,14 +967,14 @@ public final class vi7 extends bg0 {
         int i3 = 2;
         if (i2 != 0) {
             if (i == 0) {
-                sQLiteDatabase.executeFast(String.format(Locale.US, sw6.o("DELETE FROM ", str, " WHERE uid = %d AND topic_id = %d"), Long.valueOf(j), Long.valueOf(j2))).stepThis().dispose();
+                sQLiteDatabase.executeFast(String.format(Locale.US, rw6.o("DELETE FROM ", str, " WHERE uid = %d AND topic_id = %d"), Long.valueOf(j), Long.valueOf(j2))).stepThis().dispose();
             } else {
-                sQLiteDatabase.executeFast(String.format(Locale.US, sw6.o("DELETE FROM ", str, " WHERE uid = %d AND topic_id = %d AND start = 0"), Long.valueOf(j), Long.valueOf(j2))).stepThis().dispose();
+                sQLiteDatabase.executeFast(String.format(Locale.US, rw6.o("DELETE FROM ", str, " WHERE uid = %d AND topic_id = %d AND start = 0"), Long.valueOf(j), Long.valueOf(j2))).stepThis().dispose();
             }
         } else if (i == 0) {
-            sQLiteDatabase.executeFast(String.format(Locale.US, sw6.o("DELETE FROM ", str, " WHERE uid = %d"), Long.valueOf(j))).stepThis().dispose();
+            sQLiteDatabase.executeFast(String.format(Locale.US, rw6.o("DELETE FROM ", str, " WHERE uid = %d"), Long.valueOf(j))).stepThis().dispose();
         } else {
-            sQLiteDatabase.executeFast(String.format(Locale.US, sw6.o("DELETE FROM ", str, " WHERE uid = %d AND start = 0"), Long.valueOf(j))).stepThis().dispose();
+            sQLiteDatabase.executeFast(String.format(Locale.US, rw6.o("DELETE FROM ", str, " WHERE uid = %d AND start = 0"), Long.valueOf(j))).stepThis().dispose();
         }
         SQLitePreparedStatement sQLitePreparedStatement = null;
         try {
@@ -1011,7 +1012,7 @@ public final class vi7 extends bg0 {
     }
 
     public final void H1(long j, boolean z) {
-        this.a.c(new sh7(this, j, z, (byte) 0));
+        this.a.c(new rh7(this, j, z, (byte) 0));
     }
 
     public final void I() {
@@ -1023,41 +1024,41 @@ public final class vi7 extends bg0 {
 
     public final void I0(ArrayList arrayList) {
         try {
-            gl6 gl6Var = new gl6();
+            fl6 fl6Var = new fl6();
             for (int i = 0; i < arrayList.size(); i++) {
-                if (!((s3c) arrayList.get(i)).i && !((s3c) arrayList.get(i)).j && ((s3c) arrayList.get(i)).g != null) {
-                    long j = ((s3c) arrayList.get(i)).g.grouped_id;
+                if (!((u3c) arrayList.get(i)).i && !((u3c) arrayList.get(i)).j && ((u3c) arrayList.get(i)).g != null) {
+                    long j = ((u3c) arrayList.get(i)).g.grouped_id;
                     if (j != 0) {
-                        ArrayList arrayList2 = (ArrayList) gl6Var.f(j);
+                        ArrayList arrayList2 = (ArrayList) fl6Var.f(j);
                         if (arrayList2 == null) {
                             arrayList2 = new ArrayList();
-                            gl6Var.k(j, arrayList2);
+                            fl6Var.k(j, arrayList2);
                         }
-                        arrayList2.add((s3c) arrayList.get(i));
+                        arrayList2.add((u3c) arrayList.get(i));
                     }
                 }
             }
-            for (int i2 = 0; i2 < gl6Var.m(); i2++) {
-                long j2 = gl6Var.j(i2);
-                ArrayList arrayList3 = (ArrayList) gl6Var.n(i2);
+            for (int i2 = 0; i2 < fl6Var.m(); i2++) {
+                long j2 = fl6Var.j(i2);
+                ArrayList arrayList3 = (ArrayList) fl6Var.n(i2);
                 SQLiteDatabase sQLiteDatabase = this.b;
                 Locale locale = Locale.US;
-                SQLiteCursor queryFinalized = sQLiteDatabase.queryFinalized("SELECT data FROM messages_v2 WHERE uid = " + ((s3c) arrayList3.get(0)).b + " AND group_id = " + j2 + " ORDER BY +date DESC, +mid DESC", new Object[0]);
+                SQLiteCursor queryFinalized = sQLiteDatabase.queryFinalized("SELECT data FROM messages_v2 WHERE uid = " + ((u3c) arrayList3.get(0)).b + " AND group_id = " + j2 + " ORDER BY +date DESC, +mid DESC", new Object[0]);
                 ArrayList arrayList4 = null;
                 while (queryFinalized.next()) {
                     NativeByteBuffer byteBufferValue = queryFinalized.byteBufferValue(0);
                     TLRPC.Message TLdeserialize = TLRPC.Message.TLdeserialize(byteBufferValue, byteBufferValue.readInt32(false), false);
                     if (TLdeserialize != null) {
-                        TLdeserialize.readAttachPath(byteBufferValue, bgc.h(this.currentAccount).n);
+                        TLdeserialize.readAttachPath(byteBufferValue, dgc.h(this.currentAccount).n);
                     }
                     if (arrayList4 == null) {
                         arrayList4 = new ArrayList();
                     }
-                    arrayList4.add(new a87(this.currentAccount, TLdeserialize, false, false));
+                    arrayList4.add(new z77(this.currentAccount, TLdeserialize, false, false));
                 }
                 queryFinalized.dispose();
                 for (int i3 = 0; i3 < arrayList3.size(); i3++) {
-                    ((s3c) arrayList3.get(i3)).h = arrayList4;
+                    ((u3c) arrayList3.get(i3)).h = arrayList4;
                 }
             }
         } catch (Throwable th) {
@@ -1074,9 +1075,9 @@ public final class vi7 extends bg0 {
 
     public final void J(Runnable runnable) {
         Thread currentThread = Thread.currentThread();
-        aq3 aq3Var = this.a;
-        if (currentThread != aq3Var) {
-            aq3Var.c(runnable);
+        zp3 zp3Var = this.a;
+        if (currentThread != zp3Var) {
+            zp3Var.c(runnable);
         } else {
             runnable.run();
         }
@@ -1085,37 +1086,37 @@ public final class vi7 extends bg0 {
     public final void J0(ArrayList arrayList, long j) {
         if (arrayList != null) {
             try {
-                gl6 gl6Var = new gl6();
+                fl6 fl6Var = new fl6();
                 for (int i = 0; i < arrayList.size(); i++) {
                     if (((TLRPC.TL_forumTopic) arrayList.get(i)).topMessage != null) {
                         long j2 = ((TLRPC.TL_forumTopic) arrayList.get(i)).topMessage.grouped_id;
                         if (j2 != 0) {
-                            ArrayList arrayList2 = (ArrayList) gl6Var.f(j2);
+                            ArrayList arrayList2 = (ArrayList) fl6Var.f(j2);
                             if (arrayList2 == null) {
                                 arrayList2 = new ArrayList();
-                                gl6Var.k(j2, arrayList2);
+                                fl6Var.k(j2, arrayList2);
                             }
                             arrayList2.add((TLRPC.TL_forumTopic) arrayList.get(i));
                         }
                     }
                 }
-                for (int i2 = 0; i2 < gl6Var.m(); i2++) {
-                    long j3 = gl6Var.j(i2);
-                    ArrayList arrayList3 = (ArrayList) gl6Var.n(i2);
+                for (int i2 = 0; i2 < fl6Var.m(); i2++) {
+                    long j3 = fl6Var.j(i2);
+                    ArrayList arrayList3 = (ArrayList) fl6Var.n(i2);
                     SQLiteDatabase sQLiteDatabase = this.b;
                     Locale locale = Locale.US;
                     SQLiteCursor queryFinalized = sQLiteDatabase.queryFinalized("SELECT data FROM messages_v2 WHERE uid = " + j + " AND group_id = " + j3 + " ORDER BY +date DESC, +mid DESC", new Object[0]);
-                    ArrayList<a87> arrayList4 = null;
+                    ArrayList<z77> arrayList4 = null;
                     while (queryFinalized.next()) {
                         NativeByteBuffer byteBufferValue = queryFinalized.byteBufferValue(0);
                         TLRPC.Message TLdeserialize = TLRPC.Message.TLdeserialize(byteBufferValue, byteBufferValue.readInt32(false), false);
                         if (TLdeserialize != null) {
-                            TLdeserialize.readAttachPath(byteBufferValue, bgc.h(this.currentAccount).n);
+                            TLdeserialize.readAttachPath(byteBufferValue, dgc.h(this.currentAccount).n);
                         }
                         if (arrayList4 == null) {
                             arrayList4 = new ArrayList<>();
                         }
-                        arrayList4.add(new a87(this.currentAccount, TLdeserialize, false, false));
+                        arrayList4.add(new z77(this.currentAccount, TLdeserialize, false, false));
                     }
                     queryFinalized.dispose();
                     for (int i3 = 0; i3 < arrayList3.size(); i3++) {
@@ -1133,8 +1134,8 @@ public final class vi7 extends bg0 {
         this.n = i;
     }
 
-    public final void K0(defpackage.gl6 r22, defpackage.gl6 r23, java.util.ArrayList r24, java.util.ArrayList r25, int r26) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.vi7.K0(gl6, gl6, java.util.ArrayList, java.util.ArrayList, int):void");
+    public final void K0(defpackage.fl6 r22, defpackage.fl6 r23, java.util.ArrayList r24, java.util.ArrayList r25, int r26) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.vi7.K0(fl6, fl6, java.util.ArrayList, java.util.ArrayList, int):void");
     }
 
     public final void K1(int i) {
@@ -1216,11 +1217,11 @@ public final class vi7 extends bg0 {
     }
 
     public final void N(String str, RequestDelegate requestDelegate) {
-        this.a.c(new b76(this, getConnectionsManager().getCurrentTime(), str, requestDelegate, (byte) 12));
+        this.a.c(new a76(this, getConnectionsManager().getCurrentTime(), str, requestDelegate, (byte) 12));
     }
 
     public final void N0(int i, TLRPC.Message message) {
-        this.a.c(new mi7(this, i, message, (byte) 0));
+        this.a.c(new li7(this, i, message, (byte) 0));
     }
 
     public final int O(long j) {
@@ -1271,7 +1272,7 @@ public final class vi7 extends bg0 {
     }
 
     public final void P1(TLRPC.ChatFull chatFull, boolean z) {
-        this.a.c(new zu6(this, chatFull, z, (byte) 3));
+        this.a.c(new yu6(this, chatFull, z, (byte) 3));
     }
 
     public final TLRPC.Chat Q(long j) {
@@ -1294,14 +1295,14 @@ public final class vi7 extends bg0 {
         if (chatParticipants == null) {
             return;
         }
-        this.a.c(new dc7(this, chatParticipants, (byte) 16));
+        this.a.c(new dc7(this, chatParticipants, (byte) 17));
     }
 
     public final void R(String str, ArrayList arrayList) {
         if (str != null && str.length() != 0 && arrayList != null) {
             SQLiteDatabase sQLiteDatabase = this.b;
             Locale locale = Locale.US;
-            SQLiteCursor queryFinalized = sQLiteDatabase.queryFinalized(sw6.o("SELECT data FROM chats WHERE uid IN(", str, ")"), new Object[0]);
+            SQLiteCursor queryFinalized = sQLiteDatabase.queryFinalized(rw6.o("SELECT data FROM chats WHERE uid IN(", str, ")"), new Object[0]);
             ArrayList arrayList2 = null;
             while (queryFinalized.next()) {
                 try {
@@ -1333,7 +1334,7 @@ public final class vi7 extends bg0 {
             if (arrayList2 != null) {
                 SQLiteDatabase sQLiteDatabase2 = this.b;
                 Locale locale2 = Locale.US;
-                SQLiteCursor queryFinalized2 = sQLiteDatabase2.queryFinalized(sw6.o("SELECT data FROM chats WHERE uid IN(", TextUtils.join(", ", arrayList2), ")"), new Object[0]);
+                SQLiteCursor queryFinalized2 = sQLiteDatabase2.queryFinalized(rw6.o("SELECT data FROM chats WHERE uid IN(", TextUtils.join(", ", arrayList2), ")"), new Object[0]);
                 while (queryFinalized2.next()) {
                     try {
                         NativeByteBuffer byteBufferValue2 = queryFinalized2.byteBufferValue(0);
@@ -1354,22 +1355,22 @@ public final class vi7 extends bg0 {
     }
 
     public final void R0(LongSparseIntArray longSparseIntArray, LongSparseIntArray longSparseIntArray2, SparseIntArray sparseIntArray) {
-        this.a.c(new s17(this, longSparseIntArray, longSparseIntArray2, sparseIntArray, (byte) 9));
+        this.a.c(new r17(this, longSparseIntArray, longSparseIntArray2, sparseIntArray, (byte) 9));
     }
 
     public final void R1(int i) {
         long j;
         long j2;
-        gl.d3(new sg7(this, (byte) 7));
+        gl.d3(new rg7(this, (byte) 7));
         long currentTimeMillis = System.currentTimeMillis();
-        StringBuilder l = mm9.l(i, "MessagesStorage start db migration from ", " to 184, db size ");
+        StringBuilder l = nm9.l(i, "MessagesStorage start db migration from ", " to 185, db size ");
         File file = this.c;
         if (file != null) {
             j = file.length();
         } else {
             j = -1;
         }
-        yo8.q(j, l);
+        zo8.q(j, l);
         int d = ha3.d(this, this.b, i);
         String[][] strArr = s0;
         try {
@@ -1393,18 +1394,18 @@ public final class vi7 extends bg0 {
                             this.b.executeFast(strArr2[i3]).stepThis().dispose();
                             i3++;
                         }
-                        ae4.b("deferred index " + str + " built during migration in " + (SystemClock.elapsedRealtime() - elapsedRealtime) + "ms, db size " + j2);
+                        zd4.b("deferred index " + str + " built during migration in " + (SystemClock.elapsedRealtime() - elapsedRealtime) + "ms, db size " + j2);
                     }
                 }
             }
         } catch (Throwable th) {
-            ae4.g(th, true);
+            zd4.g(th, true);
         }
-        StringBuilder l2 = mm9.l(d, "MessagesStorage db migration finished to varsion ", " in ");
+        StringBuilder l2 = nm9.l(d, "MessagesStorage db migration finished to varsion ", " in ");
         l2.append(System.currentTimeMillis() - currentTimeMillis);
         l2.append("ms");
-        ae4.b(l2.toString());
-        gl.d3(new sg7(this, (byte) 8));
+        zd4.b(l2.toString());
+        gl.d3(new rg7(this, (byte) 8));
     }
 
     public final long S() {
@@ -1436,7 +1437,7 @@ public final class vi7 extends bg0 {
             str = "unread_poll_votes";
         }
         String str2 = str;
-        this.a.c(new ro3(this, z, str2, j, i, str2));
+        this.a.c(new qo3(this, z, str2, j, i, str2));
     }
 
     public final int T(long j) {
@@ -1475,7 +1476,7 @@ public final class vi7 extends bg0 {
     }
 
     public final void T1(long j, long j2, ArrayList arrayList, ArrayList arrayList2) {
-        J(new wx4(this, j, j2, arrayList, arrayList2, (byte) 8));
+        J(new vx4(this, j, j2, arrayList, arrayList2, (byte) 8));
     }
 
     public final int U(long j, boolean z) {
@@ -1506,7 +1507,7 @@ public final class vi7 extends bg0 {
         if (str != null && str.length() != 0) {
             SQLiteDatabase sQLiteDatabase = this.b;
             Locale locale = Locale.US;
-            SQLiteCursor queryFinalized = sQLiteDatabase.queryFinalized(sw6.o("SELECT data, user, g, authkey, ttl, layer, seq_in, seq_out, use_count, exchange_id, key_date, fprint, fauthkey, khash, in_seq_no, admin_id, mtproto_seq FROM enc_chats WHERE uid IN(", str, ")"), new Object[0]);
+            SQLiteCursor queryFinalized = sQLiteDatabase.queryFinalized(rw6.o("SELECT data, user, g, authkey, ttl, layer, seq_in, seq_out, use_count, exchange_id, key_date, fprint, fauthkey, khash, in_seq_no, admin_id, mtproto_seq FROM enc_chats WHERE uid IN(", str, ")"), new Object[0]);
             while (queryFinalized.next()) {
                 try {
                     NativeByteBuffer byteBufferValue = queryFinalized.byteBufferValue(0);
@@ -1552,15 +1553,15 @@ public final class vi7 extends bg0 {
 
     public final void V0(ArrayList arrayList) {
         if (arrayList != null && !arrayList.isEmpty()) {
-            gl.d3(new c51(this, arrayList, (byte) 6));
+            gl.d3(new c51(this, arrayList, (byte) 5));
         }
     }
 
-    public final void V1(LongSparseIntArray longSparseIntArray, LongSparseIntArray longSparseIntArray2, gl6 gl6Var, LongSparseIntArray longSparseIntArray3) {
-        if (t0(longSparseIntArray) && t0(longSparseIntArray2) && s0(gl6Var) && t0(longSparseIntArray3)) {
+    public final void V1(LongSparseIntArray longSparseIntArray, LongSparseIntArray longSparseIntArray2, fl6 fl6Var, LongSparseIntArray longSparseIntArray3) {
+        if (t0(longSparseIntArray) && t0(longSparseIntArray2) && s0(fl6Var) && t0(longSparseIntArray3)) {
             return;
         }
-        this.a.c(new iz4(this, longSparseIntArray, longSparseIntArray2, gl6Var, longSparseIntArray3, (byte) 28));
+        this.a.c(new hz4(this, longSparseIntArray, longSparseIntArray2, fl6Var, longSparseIntArray3, (byte) 28));
     }
 
     public final org.telegram.tgnet.tl.TL_ephemeral.EphemeralMessage W(int r5, long r6) {
@@ -1584,7 +1585,7 @@ public final class vi7 extends bg0 {
         }
         File h = a.h();
         if (this.currentAccount != 0) {
-            File file = new File(h, mm9.k(new StringBuilder("account"), this.currentAccount, "/"));
+            File file = new File(h, nm9.k(new StringBuilder("account"), this.currentAccount, "/"));
             file.mkdirs();
             h = file;
         }
@@ -1603,13 +1604,13 @@ public final class vi7 extends bg0 {
             this.b.executeFast("PRAGMA journal_size_limit = 10485760").stepThis().dispose();
             if (!exists) {
                 if (r11.a) {
-                    ae4.b("create new database");
+                    zd4.b("create new database");
                 }
                 B(this.b);
             } else {
                 int intValue = this.b.executeInt("PRAGMA user_version", new Object[0]).intValue();
                 if (r11.a) {
-                    ae4.b("current db version = " + intValue);
+                    zd4.b("current db version = " + intValue);
                 }
                 if (intValue != 0) {
                     try {
@@ -1633,7 +1634,7 @@ public final class vi7 extends bg0 {
                         }
                         queryFinalized.dispose();
                     } catch (Exception e2) {
-                        ae4.g(e2, true);
+                        zd4.g(e2, true);
                         if (e2.getMessage() != null && e2.getMessage().contains("malformed")) {
                             throw new RuntimeException("malformed");
                         }
@@ -1641,15 +1642,15 @@ public final class vi7 extends bg0 {
                             this.b.executeFast("CREATE TABLE IF NOT EXISTS params(id INTEGER PRIMARY KEY, seq INTEGER, pts INTEGER, date INTEGER, qts INTEGER, lsv INTEGER, sg INTEGER, pbytes BLOB)").stepThis().dispose();
                             this.b.executeFast("INSERT INTO params VALUES(1, 0, 0, 0, 0, 0, 0, NULL)").stepThis().dispose();
                         } catch (Exception e3) {
-                            ae4.g(e3, true);
+                            zd4.g(e3, true);
                         }
                     }
-                    if (intValue < 184) {
+                    if (intValue < 185) {
                         try {
                             R1(intValue);
                         } catch (Exception e4) {
                             boolean z = r11.a;
-                            ae4.g(e4, true);
+                            zd4.g(e4, true);
                             throw new RuntimeException("malformed");
                         }
                     }
@@ -1659,7 +1660,7 @@ public final class vi7 extends bg0 {
             }
             this.P = true;
         } catch (Exception e5) {
-            ae4.g(e5, true);
+            zd4.g(e5, true);
             if (i < 3 && e5.getMessage() != null && e5.getMessage().contains("malformed")) {
                 if (i == 2) {
                     q(true);
@@ -1674,20 +1675,20 @@ public final class vi7 extends bg0 {
                 return;
             }
         }
-        gl.d3(new sg7(this, (byte) 5));
+        gl.d3(new rg7(this, (byte) 5));
         l();
-        this.a.c(new sg7(this, (byte) 29));
-        this.a.c(new sg7(this, (byte) 24));
-        this.a.c(new hi7(this, (byte) 0));
+        this.a.c(new rg7(this, (byte) 29));
+        this.a.c(new rg7(this, (byte) 24));
+        this.a.c(new gi7(this, (byte) 0));
         try {
             this.Q.countDown();
         } catch (Throwable unused) {
         }
-        gl.d3(new sg7(this, (byte) 6));
+        gl.d3(new rg7(this, (byte) 6));
     }
 
-    public final void W1(java.util.ArrayList r24, org.telegram.messenger.support.LongSparseIntArray r25, org.telegram.messenger.support.LongSparseIntArray r26, defpackage.gl6 r27, org.telegram.messenger.support.LongSparseIntArray r28) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.vi7.W1(java.util.ArrayList, org.telegram.messenger.support.LongSparseIntArray, org.telegram.messenger.support.LongSparseIntArray, gl6, org.telegram.messenger.support.LongSparseIntArray):void");
+    public final void W1(java.util.ArrayList r24, org.telegram.messenger.support.LongSparseIntArray r25, org.telegram.messenger.support.LongSparseIntArray r26, defpackage.fl6 r27, org.telegram.messenger.support.LongSparseIntArray r28) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.vi7.W1(java.util.ArrayList, org.telegram.messenger.support.LongSparseIntArray, org.telegram.messenger.support.LongSparseIntArray, fl6, org.telegram.messenger.support.LongSparseIntArray):void");
     }
 
     public final ArrayList X(long j, long j2) {
@@ -1697,7 +1698,7 @@ public final class vi7 extends bg0 {
             try {
                 sQLiteCursor = this.b.queryFinalized("SELECT data FROM ephemeral_messages WHERE dialog_id = ? AND topic_id = ? AND date >= ? ORDER BY date DESC LIMIT 30", Long.valueOf(j), Long.valueOf(j2), Integer.valueOf(getConnectionsManager().getCurrentTime() - 172800));
                 while (sQLiteCursor.next()) {
-                    TL_ephemeral.EphemeralMessage ephemeralMessage = (TL_ephemeral.EphemeralMessage) sQLiteCursor.tlObjectValue(0, new i27((byte) 24), false);
+                    TL_ephemeral.EphemeralMessage ephemeralMessage = (TL_ephemeral.EphemeralMessage) sQLiteCursor.tlObjectValue(0, new h27((byte) 24), false);
                     if (ephemeralMessage != null && ephemeralMessage.anchor_msg_id == 0) {
                         arrayList.add(ephemeralMessage);
                     }
@@ -1723,14 +1724,14 @@ public final class vi7 extends bg0 {
         if (arrayList.isEmpty()) {
             return;
         }
-        J(new pk6(this, arrayList, wa7Var, (byte) 29));
+        J(new ok6(this, arrayList, wa7Var, (byte) 29));
     }
 
     public final void X1(TLRPC.EncryptedChat encryptedChat) {
         if (encryptedChat == null) {
             return;
         }
-        this.a.c(new vg7(this, encryptedChat, (byte) 1));
+        this.a.c(new ug7(this, encryptedChat, (byte) 1));
     }
 
     public final ArrayList Y(ArrayList arrayList, long j) {
@@ -1775,7 +1776,7 @@ public final class vi7 extends bg0 {
         if (arrayList.isEmpty()) {
             return;
         }
-        J(new zg7(this, arrayList, va7Var, (byte) 6));
+        J(new ah7(this, arrayList, va7Var, (byte) 7));
     }
 
     public final void Y1(org.telegram.messenger.support.LongSparseIntArray r31, org.telegram.messenger.support.LongSparseIntArray r32, boolean r33) {
@@ -1853,7 +1854,7 @@ public final class vi7 extends bg0 {
             }
         }
         if (z2) {
-            Collections.sort(this.I, new jc6((byte) 26));
+            Collections.sort(this.I, new ic6((byte) 26));
             A1();
         }
         if (z) {
@@ -1869,7 +1870,7 @@ public final class vi7 extends bg0 {
     }
 
     public final void Z1(long j, TLRPC.Message message) {
-        this.a.c(new gt6(this, message, j, (byte) 13));
+        this.a.c(new ft6(this, message, j, (byte) 13));
     }
 
     public final boolean a(org.telegram.tgnet.TLRPC.Message r11, java.util.ArrayList r12, java.util.ArrayList r13, java.util.ArrayList r14, boolean r15) {
@@ -1890,7 +1891,7 @@ public final class vi7 extends bg0 {
     public final TLRPC.Message b0(long j, long j2) {
         CountDownLatch countDownLatch = new CountDownLatch(1);
         AtomicReference atomicReference = new AtomicReference();
-        this.a.c(new wx4(this, j, j2, atomicReference, countDownLatch, (byte) 7));
+        this.a.c(new vx4(this, j, j2, atomicReference, countDownLatch, (byte) 7));
         try {
             countDownLatch.await();
         } catch (Exception e) {
@@ -1899,11 +1900,11 @@ public final class vi7 extends bg0 {
         return (TLRPC.Message) atomicReference.get();
     }
 
-    public final void b1(gl6 gl6Var, gl6 gl6Var2, gl6 gl6Var3, boolean z) {
-        if (s0(gl6Var) && s0(gl6Var2) && s0(gl6Var3)) {
+    public final void b1(fl6 fl6Var, fl6 fl6Var2, fl6 fl6Var3, boolean z) {
+        if (s0(fl6Var) && s0(fl6Var2) && s0(fl6Var3)) {
             return;
         }
-        this.a.c(new ge7(this, gl6Var, gl6Var2, gl6Var3, z, (byte) 14));
+        this.a.c(new ge7(this, fl6Var, fl6Var2, fl6Var3, z, (byte) 14));
     }
 
     public final void b2(long j, int i, TLRPC.TL_messageReactions tL_messageReactions) {
@@ -1967,7 +1968,7 @@ public final class vi7 extends bg0 {
                 if (chat.min) {
                     SQLiteDatabase sQLiteDatabase = this.b;
                     Locale locale = Locale.US;
-                    SQLiteCursor queryFinalized = sQLiteDatabase.queryFinalized(sw6.n(chat.id, "SELECT data FROM chats WHERE uid = "), new Object[0]);
+                    SQLiteCursor queryFinalized = sQLiteDatabase.queryFinalized(rw6.n(chat.id, "SELECT data FROM chats WHERE uid = "), new Object[0]);
                     if (queryFinalized.next()) {
                         try {
                             NativeByteBuffer byteBufferValue = queryFinalized.byteBufferValue(0);
@@ -1988,7 +1989,7 @@ public final class vi7 extends bg0 {
                                         TLdeserialize.linked_monoforum_id = chat.linked_monoforum_id;
                                         TLdeserialize.flags2 |= 262144;
                                     }
-                                    if (azd.a(chat.flags2, 1048576)) {
+                                    if (bzd.a(chat.flags2, 1048576)) {
                                         TLdeserialize.linked_community_id = chat.linked_community_id;
                                         TLdeserialize.flags2 |= 1048576;
                                     }
@@ -2023,7 +2024,7 @@ public final class vi7 extends bg0 {
                                 }
                             }
                         } catch (Exception e) {
-                            ae4.g(e, true);
+                            zd4.g(e, true);
                         }
                     }
                     queryFinalized.dispose();
@@ -2056,7 +2057,7 @@ public final class vi7 extends bg0 {
         if (arrayList.isEmpty() && !z) {
             return;
         }
-        this.a.c(new qg7(this, z, new ArrayList(arrayList)));
+        this.a.c(new pg7(this, z, new ArrayList(arrayList)));
     }
 
     public final void d2(final int i, final long j, final long j2, final String str, final boolean z) {
@@ -2090,7 +2091,7 @@ public final class vi7 extends bg0 {
                             SQLitePreparedStatement executeFast = vi7Var.b.executeFast("UPDATE messages_v2 SET custom_params = ? WHERE mid = ? AND uid = ?");
                             try {
                                 executeFast.requery();
-                                NativeByteBuffer c = x67.c(e0);
+                                NativeByteBuffer c = w67.c(e0);
                                 if (c != null) {
                                     executeFast.bindByteBuffer(1, c);
                                 } else {
@@ -2149,7 +2150,7 @@ public final class vi7 extends bg0 {
         if (TextUtils.isEmpty(str)) {
             return;
         }
-        this.a.c(new zg7(this, str, str2, (byte) 1));
+        this.a.c(new ah7(this, str, str2, (byte) 1));
     }
 
     public final TLRPC.TL_message e0(int i, long j) {
@@ -2168,7 +2169,7 @@ public final class vi7 extends bg0 {
         }
         try {
             if (queryFinalized.next()) {
-                x67.b(tL_message, queryFinalized.byteBufferValue(0));
+                w67.b(tL_message, queryFinalized.byteBufferValue(0));
                 z = true;
             } else {
                 z = false;
@@ -2177,7 +2178,7 @@ public final class vi7 extends bg0 {
             if (!z) {
                 sQLiteCursor = this.b.queryFinalized("SELECT custom_params FROM messages_topics WHERE mid = ? AND uid = ?", Integer.valueOf(i), Long.valueOf(j));
                 if (sQLiteCursor.next()) {
-                    x67.b(tL_message, sQLiteCursor.byteBufferValue(0));
+                    w67.b(tL_message, sQLiteCursor.byteBufferValue(0));
                 }
                 sQLiteCursor.dispose();
                 return tL_message;
@@ -2205,14 +2206,14 @@ public final class vi7 extends bg0 {
         if (messages_dialogs.dialogs.isEmpty()) {
             return;
         }
-        this.a.c(new qd4(this, messages_dialogs, i, (byte) 11));
+        this.a.c(new pd4(this, messages_dialogs, i, (byte) 12));
     }
 
     public final void e2(final long j, final ArrayList arrayList, final boolean z, final int i, final int i2, final boolean z2, final HashMap hashMap) {
         this.a.c(new Runnable() {
             @Override
             public final void run() {
-                throw new UnsupportedOperationException("Method not decompiled: defpackage.li7.run():void");
+                throw new UnsupportedOperationException("Method not decompiled: defpackage.ki7.run():void");
             }
         });
     }
@@ -2224,7 +2225,7 @@ public final class vi7 extends bg0 {
         long e = getUserConfig().e();
         TLRPC.TL_messageReactions tL_messageReactions = message.reactions;
         if (tL_messageReactions != null && tL_messageReactions.reactions_as_tags && (arrayList = tL_messageReactions.results) != null && !arrayList.isEmpty()) {
-            ve6 D0 = ve6.D0();
+            ue6 D0 = ue6.D0();
             String str2 = message.message;
             if (str2 == null) {
                 str2 = "";
@@ -2241,7 +2242,7 @@ public final class vi7 extends bg0 {
                 if ((reaction instanceof TLRPC.TL_reactionEmoji) || (reaction instanceof TLRPC.TL_reactionCustomEmoji)) {
                     sQLitePreparedStatement.requery();
                     sQLitePreparedStatement.bindLong(1, message.id);
-                    sQLitePreparedStatement.bindLong(2, a87.Q1(e, message));
+                    sQLitePreparedStatement.bindLong(2, z77.Q1(e, message));
                     TLRPC.Reaction reaction2 = reactionCount2.reaction;
                     if (reaction2 instanceof TLRPC.TL_reactionEmoji) {
                         j = ((TLRPC.TL_reactionEmoji) reaction2).emoticon.hashCode();
@@ -2263,8 +2264,8 @@ public final class vi7 extends bg0 {
         }
     }
 
-    public final defpackage.yh7 f0(long r83, long r85, int r87, int r88, int r89, int r90, int r91, int r92, int r93, long r94, int r96, boolean r97, boolean r98, defpackage.txb r99) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.vi7.f0(long, long, int, int, int, int, int, int, int, long, int, boolean, boolean, txb):yh7");
+    public final defpackage.yh7 f0(long r83, long r85, int r87, int r88, int r89, int r90, int r91, int r92, int r93, long r94, int r96, boolean r97, boolean r98, defpackage.vxb r99) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.vi7.f0(long, long, int, int, int, int, int, int, int, long, int, boolean, boolean, vxb):yh7");
     }
 
     public final void f1(org.telegram.tgnet.TLRPC.messages_Dialogs r31, int r32) {
@@ -2272,11 +2273,11 @@ public final class vi7 extends bg0 {
     }
 
     public final void f2(int i, int i2, long j, long j2) {
-        this.a.c(new n45(this, j, j2, i, i2, (byte) 2));
+        this.a.c(new m45(this, j, j2, i, i2, (byte) 2));
     }
 
     public final void g() {
-        gl.d3(new sg7(this, (byte) 14));
+        gl.d3(new rg7(this, (byte) 14));
     }
 
     public final Object[] g0(int i, String str) {
@@ -2285,7 +2286,7 @@ public final class vi7 extends bg0 {
         }
         CountDownLatch countDownLatch = new CountDownLatch(1);
         Object[] objArr = new Object[2];
-        this.a.c(new mg6(this, str, i, objArr, countDownLatch));
+        this.a.c(new lg6(this, str, i, objArr, countDownLatch));
         try {
             countDownLatch.await();
         } catch (Exception e) {
@@ -2301,7 +2302,7 @@ public final class vi7 extends bg0 {
         if (arrayList.isEmpty()) {
             return;
         }
-        J(new qg7(this, arrayList, z, (byte) 1));
+        J(new pg7(this, arrayList, z, (byte) 1));
     }
 
     public final void g2(final int r27, int r28, final long r29, final long r31) {
@@ -2329,7 +2330,7 @@ public final class vi7 extends bg0 {
                 i = queryFinalized.intValue(0);
             }
             queryFinalized.dispose();
-            gl.d3(new k95(this, l, i, (byte) 14));
+            gl.d3(new j95(this, l, i, (byte) 14));
         } catch (Exception e2) {
             e = e2;
             sQLiteCursor = queryFinalized;
@@ -2457,7 +2458,7 @@ public final class vi7 extends bg0 {
     }
 
     public final void i1(int i, int i2, int i3, long j, long j2, TLRPC.messages_Messages messages_messages, boolean z) {
-        this.a.c(new au6(this, i3, messages_messages, j, j2, i, i2, z));
+        this.a.c(new zt6(this, i3, messages_messages, j, j2, i, i2, z));
     }
 
     public final void i2(long j, long j2, long j3) {
@@ -2573,9 +2574,9 @@ public final class vi7 extends bg0 {
     public final void l() {
         this.T = "";
         this.U = "";
-        sg7 sg7Var = this.X;
-        if (sg7Var != null) {
-            this.a.a(sg7Var);
+        rg7 rg7Var = this.X;
+        if (rg7Var != null) {
+            this.a.a(rg7Var);
             this.X = null;
         }
         if (this.b != null) {
@@ -2594,7 +2595,7 @@ public final class vi7 extends bg0 {
                     }
                     i++;
                 } catch (Exception e) {
-                    ae4.g(e, true);
+                    zd4.g(e, true);
                     return;
                 }
             }
@@ -2616,7 +2617,7 @@ public final class vi7 extends bg0 {
     }
 
     public final void l2(TLRPC.UserFull userFull, boolean z) {
-        this.a.c(new zu6(this, userFull, z, (byte) 2));
+        this.a.c(new yu6(this, userFull, z, (byte) 2));
     }
 
     public final void m(int i) {
@@ -2643,7 +2644,7 @@ public final class vi7 extends bg0 {
                 }
                 sQLiteCursor.dispose();
                 if (z) {
-                    gl.d3(new ng7(this, i, (byte) 3));
+                    gl.d3(new kg7(this, i, (byte) 4));
                     this.b.executeFast("DELETE FROM dialogs WHERE did = " + (i | 2305843009213693952L)).stepThis().dispose();
                 }
                 sQLiteCursor.dispose();
@@ -2680,7 +2681,7 @@ public final class vi7 extends bg0 {
             if (!arrayList.isEmpty()) {
                 SQLiteDatabase sQLiteDatabase = this.b;
                 Locale locale = Locale.US;
-                SQLiteCursor queryFinalized = sQLiteDatabase.queryFinalized(sw6.o("SELECT data, status FROM users WHERE uid IN(", TextUtils.join(",", arrayList), ")"), new Object[0]);
+                SQLiteCursor queryFinalized = sQLiteDatabase.queryFinalized(rw6.o("SELECT data, status FROM users WHERE uid IN(", TextUtils.join(",", arrayList), ")"), new Object[0]);
                 while (queryFinalized.next()) {
                     try {
                         NativeByteBuffer byteBufferValue = queryFinalized.byteBufferValue(0);
@@ -2709,7 +2710,7 @@ public final class vi7 extends bg0 {
 
     public final void m1(String str, TLObject tLObject, int i, String str2) {
         if (str != null && tLObject != null) {
-            this.a.c(new mg6(this, str, tLObject, i, str2, (byte) 3));
+            this.a.c(new lg6(this, str, tLObject, i, str2, (byte) 3));
         }
     }
 
@@ -2717,13 +2718,13 @@ public final class vi7 extends bg0 {
         if (arrayList.isEmpty()) {
             return;
         }
-        this.a.c(new qg7(this, arrayList, z, (byte) 0));
+        this.a.c(new pg7(this, arrayList, z, (byte) 0));
     }
 
     public final boolean n(long j) {
         boolean[] zArr = new boolean[1];
         CountDownLatch countDownLatch = new CountDownLatch(1);
-        this.a.c(new wg7(this, j, zArr, countDownLatch, (byte) 2));
+        this.a.c(new vg7(this, j, zArr, countDownLatch, (byte) 2));
         try {
             countDownLatch.await();
         } catch (Exception e) {
@@ -2747,7 +2748,7 @@ public final class vi7 extends bg0 {
             if (!hashSet.isEmpty()) {
                 SQLiteDatabase sQLiteDatabase = this.b;
                 Locale locale = Locale.US;
-                SQLiteCursor queryFinalized = sQLiteDatabase.queryFinalized(sw6.o("SELECT data, status FROM users WHERE uid IN(", TextUtils.join(",", hashSet), ")"), new Object[0]);
+                SQLiteCursor queryFinalized = sQLiteDatabase.queryFinalized(rw6.o("SELECT data, status FROM users WHERE uid IN(", TextUtils.join(",", hashSet), ")"), new Object[0]);
                 while (queryFinalized.next()) {
                     try {
                         NativeByteBuffer byteBufferValue = queryFinalized.byteBufferValue(0);
@@ -2811,7 +2812,7 @@ public final class vi7 extends bg0 {
     }
 
     public final void o0() {
-        this.a.c(new sg7(this, (byte) 27));
+        this.a.c(new rg7(this, (byte) 27));
     }
 
     public final void o1(List list, List list2, boolean z) {
@@ -2985,7 +2986,7 @@ public final class vi7 extends bg0 {
                     if (user.min) {
                         SQLiteDatabase sQLiteDatabase = this.b;
                         Locale locale = Locale.US;
-                        SQLiteCursor queryFinalized = sQLiteDatabase.queryFinalized(sw6.n(user.id, "SELECT data FROM users WHERE uid = "), new Object[0]);
+                        SQLiteCursor queryFinalized = sQLiteDatabase.queryFinalized(rw6.n(user.id, "SELECT data FROM users WHERE uid = "), new Object[0]);
                         if (queryFinalized.next()) {
                             try {
                                 NativeByteBuffer byteBufferValue = queryFinalized.byteBufferValue(0);
@@ -3105,7 +3106,7 @@ public final class vi7 extends bg0 {
     }
 
     public final void q1(int i, ArrayList arrayList) {
-        this.a.c(new oh7(this, i, arrayList, (byte) 0));
+        this.a.c(new ph7(this, i, arrayList, (byte) 0));
     }
 
     public final void r() {
@@ -3128,13 +3129,13 @@ public final class vi7 extends bg0 {
         this.E = 0;
     }
 
-    public final boolean r0(gl6 gl6Var, TLRPC.Chat chat) {
+    public final boolean r0(fl6 fl6Var, TLRPC.Chat chat) {
         long j = chat.linked_community_id;
         if (j != 0) {
-            TLRPC.Chat chat2 = (TLRPC.Chat) gl6Var.f(j);
+            TLRPC.Chat chat2 = (TLRPC.Chat) fl6Var.f(j);
             if (chat2 == null) {
                 chat2 = P(chat.linked_community_id);
-                gl6Var.k(chat.linked_community_id, chat2);
+                fl6Var.k(chat.linked_community_id, chat2);
             }
             if (chat2 != null && chat2.collapsed_in_dialogs) {
                 return true;
@@ -3145,11 +3146,11 @@ public final class vi7 extends bg0 {
     }
 
     public final void r1(long j) {
-        this.a.c(new xh7(this, j, (byte) 5));
+        this.a.c(new wh7(this, j, (byte) 5));
     }
 
     public final void s(int i) {
-        this.a.c(new fi7(this, i, (byte) 0));
+        this.a.c(new ei7(this, i, (byte) 0));
     }
 
     public final void s1(TLRPC.Message message, ArrayList arrayList, ArrayList arrayList2, boolean z) {
@@ -3168,7 +3169,7 @@ public final class vi7 extends bg0 {
 
     public final void t1() {
         r();
-        gl.d3(new sg7(this, (byte) 11));
+        gl.d3(new rg7(this, (byte) 11));
     }
 
     public final void u(long r24, int r26, int r27, int r28, long r29) {
@@ -3197,7 +3198,7 @@ public final class vi7 extends bg0 {
             }
         }
         i(false);
-        gl.d3(new sg7(this, (byte) 28));
+        gl.d3(new rg7(this, (byte) 28));
     }
 
     public final void v(int r35, int r36, long r37, long r39, java.lang.String r41) {
@@ -3258,17 +3259,17 @@ public final class vi7 extends bg0 {
 
     public final void w1(String str, TLObject tLObject) {
         if (tLObject != null && !TextUtils.isEmpty(str)) {
-            this.a.c(new zg7(this, tLObject, str, (byte) 2));
+            this.a.c(new ah7(this, tLObject, str, (byte) 2));
         }
     }
 
-    public final boolean x0(gl6 gl6Var, TLRPC.User user) {
+    public final boolean x0(fl6 fl6Var, TLRPC.User user) {
         long j = user.linked_community_id;
         if (j != 0) {
-            TLRPC.Chat chat = (TLRPC.Chat) gl6Var.f(j);
+            TLRPC.Chat chat = (TLRPC.Chat) fl6Var.f(j);
             if (chat == null) {
                 chat = P(user.linked_community_id);
-                gl6Var.k(user.linked_community_id, chat);
+                fl6Var.k(user.linked_community_id, chat);
             }
             if (chat != null && chat.collapsed_in_dialogs) {
                 return true;
@@ -3279,13 +3280,13 @@ public final class vi7 extends bg0 {
     }
 
     public final void x1(int i, long j) {
-        this.a.c(new tg7(this, i, j, (byte) 2));
+        this.a.c(new sg7(this, i, j, (byte) 2));
     }
 
     public final SQLiteCursor y(int i, int i2, long j) {
         SQLiteDatabase sQLiteDatabase = this.b;
         Locale locale = Locale.US;
-        StringBuilder o = yo8.o(j, "SELECT data, seen, pin FROM profile_stories JOIN profile_stories_albums_links ON profile_stories.story_id = profile_stories_albums_links.story_id WHERE profile_stories.dialog_id = ", " AND profile_stories_albums_links.dialog_id = ");
+        StringBuilder o = zo8.o(j, "SELECT data, seen, pin FROM profile_stories JOIN profile_stories_albums_links ON profile_stories.story_id = profile_stories_albums_links.story_id WHERE profile_stories.dialog_id = ", " AND profile_stories_albums_links.dialog_id = ");
         o.append(j);
         o.append("  AND profile_stories_albums_links.album_id = ");
         o.append(i);
@@ -3338,7 +3339,7 @@ public final class vi7 extends bg0 {
             }
             executeFast.bindString(5, str);
             executeFast.bindInteger(6, lf7Var.m);
-            Vector vector = new Vector(new i27((byte) 23));
+            Vector vector = new Vector(new h27((byte) 23));
             vector.objects.addAll(lf7Var.c);
             NativeByteBuffer nativeByteBuffer = new NativeByteBuffer(vector.getObjectSize());
             vector.serializeToStream(nativeByteBuffer);
@@ -3434,10 +3435,10 @@ public final class vi7 extends bg0 {
             ArrayList arrayList = new ArrayList();
             arrayList.add(tL_forumTopic);
             E1(j, arrayList, false, false, message.date);
-            gl.d3(new gt6(this, j, tL_forumTopic, (byte) 9));
+            gl.d3(new ft6(this, j, tL_forumTopic, (byte) 9));
         } else if (messageAction instanceof TLRPC.TL_messageActionTopicEdit) {
             TLRPC.TL_messageActionTopicEdit tL_messageActionTopicEdit = (TLRPC.TL_messageActionTopicEdit) messageAction;
-            tL_forumTopic.id = (int) a87.b2(this.currentAccount, message, true, false);
+            tL_forumTopic.id = (int) z77.b2(this.currentAccount, message, true, false);
             tL_forumTopic.icon_emoji_id = tL_messageActionTopicEdit.icon_emoji_id;
             tL_forumTopic.title = tL_messageActionTopicEdit.title;
             tL_forumTopic.closed = tL_messageActionTopicEdit.closed;
@@ -3464,6 +3465,6 @@ public final class vi7 extends bg0 {
     }
 
     public final void z1() {
-        this.a.c(new c51(this, new ArrayList(getMessagesController().G0), (byte) 7));
+        this.a.c(new c51(this, new ArrayList(getMessagesController().G0), (byte) 6));
     }
 }

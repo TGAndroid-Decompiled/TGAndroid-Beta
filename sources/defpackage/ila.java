@@ -1,10 +1,10 @@
 package defpackage;
 public final class ila extends xo {
     public final gla c;
-    public final eoa d;
+    public final foa d;
 
-    public ila(eoa eoaVar, gla glaVar) {
-        this.d = eoaVar;
+    public ila(foa foaVar, gla glaVar) {
+        this.d = foaVar;
         this.c = glaVar;
     }
 

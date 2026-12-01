@@ -1,25 +1,11 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class fo4 extends AnimatorListenerAdapter {
-    public final byte a;
-    public final jo4 b;
-
-    public fo4(jo4 jo4Var, byte b) {
-        this.a = b;
-        this.b = jo4Var;
-    }
+import android.view.animation.Interpolator;
+public final class fo4 implements Interpolator {
+    public final float a = 1.0f / ((float) (1.0d - Math.pow(100.0d, -1.0d)));
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        switch (this.a) {
-            case 0:
-                nr7.f(bgc.t0).d(new ql4(this, (byte) 5));
-                return;
-            default:
-                nr7.f(bgc.t0).d(new ql4(this, (byte) 6));
-                return;
-        }
+    public final float getInterpolation(float f) {
+        return 1.0f - (((float) (1.0d - Math.pow(100.0d, -(1.0f - f)))) * this.a);
     }
 }

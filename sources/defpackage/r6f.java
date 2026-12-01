@@ -1,3 +1,5 @@
 package defpackage;
-public final class r6f extends rbf {
+
+import android.os.IInterface;
+public interface r6f extends IInterface {
 }

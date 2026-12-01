@@ -9,12 +9,12 @@ import java.util.List;
 public abstract class cc2 extends fd3 {
     public static final q53 V = new q53(0.19919472913616398d, 0.010644531250000006d, 0.27920937042459737d, 0.91025390625d);
     public final ov1 F;
-    public final tb9 G;
+    public final ub9 G;
     public boolean N;
-    public yc9 O;
+    public zc9 O;
     public ab2 P;
     public boolean Q;
-    public final ysb R;
+    public final atb R;
     public kp1 T;
     public tl1 U;
     public final HashMap H = new HashMap();
@@ -25,10 +25,10 @@ public abstract class cc2 extends fd3 {
     public final HashMap M = new HashMap();
     public final ArrayList S = new ArrayList();
 
-    public cc2(ov1 ov1Var, tb9 tb9Var, ysb ysbVar) {
-        this.R = ysbVar;
+    public cc2(ov1 ov1Var, ub9 ub9Var, atb atbVar) {
+        this.R = atbVar;
         this.F = ov1Var;
-        this.G = tb9Var;
+        this.G = ub9Var;
         this.o = V;
         this.n = true;
         this.m = false;
@@ -39,16 +39,16 @@ public abstract class cc2 extends fd3 {
         View view;
         cc2 cc2Var;
         dd3 dd3Var2;
-        yc9 yc9Var = dd3Var.a;
+        zc9 zc9Var = dd3Var.a;
         View view2 = null;
-        if (yc9Var == null) {
+        if (zc9Var == null) {
             view = null;
         } else {
-            view = yc9Var.a;
+            view = zc9Var.a;
         }
-        yc9 yc9Var2 = dd3Var.b;
-        if (yc9Var2 != null) {
-            view2 = yc9Var2.a;
+        zc9 zc9Var2 = dd3Var.b;
+        if (zc9Var2 != null) {
+            view2 = zc9Var2.a;
         }
         View view3 = view2;
         ArrayList arrayList = this.B;
@@ -72,33 +72,33 @@ public abstract class cc2 extends fd3 {
     }
 
     @Override
-    public final void C(yc9 yc9Var, ed3 ed3Var) {
-        S(yc9Var, ed3Var, false);
+    public final void C(zc9 zc9Var, ed3 ed3Var) {
+        S(zc9Var, ed3Var, false);
     }
 
     @Override
-    public final boolean J(dd3 dd3Var, yc9 yc9Var) {
-        ksb ksbVar;
+    public final boolean J(dd3 dd3Var, zc9 zc9Var) {
+        msb msbVar;
         if (r11.a) {
-            ae4.b("end change if necessary");
+            zd4.b("end change if necessary");
         }
-        Animator animator = (Animator) this.J.remove(yc9Var);
+        Animator animator = (Animator) this.J.remove(zc9Var);
         if (animator != null) {
             animator.cancel();
         }
-        View view = yc9Var.a;
-        if (this.K.contains(view) && (ksbVar = (ksb) this.U.run()) != null) {
-            ksbVar.a(view);
+        View view = zc9Var.a;
+        if (this.K.contains(view) && (msbVar = (msb) this.U.run()) != null) {
+            msbVar.a(view);
         }
-        if (dd3Var.b == yc9Var) {
+        if (dd3Var.b == zc9Var) {
             dd3Var.b = null;
-        } else if (dd3Var.a == yc9Var) {
+        } else if (dd3Var.a == zc9Var) {
             dd3Var.a = null;
         } else {
             return false;
         }
         W(view);
-        d(yc9Var);
+        d(zc9Var);
         return true;
     }
 
@@ -121,12 +121,12 @@ public abstract class cc2 extends fd3 {
         }
     }
 
-    public final void S(final defpackage.yc9 r21, defpackage.ed3 r22, boolean r23) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.cc2.S(yc9, ed3, boolean):void");
+    public final void S(final defpackage.zc9 r21, defpackage.ed3 r22, boolean r23) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.cc2.S(zc9, ed3, boolean):void");
     }
 
     public final void T() {
-        ksb ksbVar;
+        msb msbVar;
         HashMap hashMap = this.J;
         ArrayList arrayList = new ArrayList(hashMap.values());
         hashMap.clear();
@@ -141,73 +141,73 @@ public abstract class cc2 extends fd3 {
                 animator.cancel();
             }
         }
-        if (!this.K.isEmpty() && (ksbVar = (ksb) this.U.run()) != null) {
-            ArrayList arrayList2 = ksbVar.c;
-            if (!ksbVar.e) {
-                ksbVar.e = true;
+        if (!this.K.isEmpty() && (msbVar = (msb) this.U.run()) != null) {
+            ArrayList arrayList2 = msbVar.c;
+            if (!msbVar.e) {
+                msbVar.e = true;
                 int size2 = arrayList2.size();
                 while (i < size2) {
                     Object obj2 = arrayList2.get(i);
                     i++;
-                    jsb jsbVar = (jsb) obj2;
-                    Runnable runnable = jsbVar.d;
+                    lsb lsbVar = (lsb) obj2;
+                    Runnable runnable = lsbVar.d;
                     if (runnable != null) {
-                        ksb.b(runnable);
-                        jsbVar.d = null;
+                        msb.b(runnable);
+                        lsbVar.d = null;
                     }
                 }
                 arrayList2.clear();
-                isb isbVar = ksbVar.a;
-                if (isbVar != null) {
-                    isbVar.g();
+                ksb ksbVar = msbVar.a;
+                if (ksbVar != null) {
+                    ksbVar.g();
                 }
-                Runnable runnable2 = ksbVar.d;
+                Runnable runnable2 = msbVar.d;
                 if (runnable2 != null) {
-                    ksbVar.d = null;
-                    ksb.b(runnable2);
+                    msbVar.d = null;
+                    msb.b(runnable2);
                 }
             }
         }
     }
 
-    public final void U(v77 v77Var) {
-        if (v77Var == null) {
+    public final void U(u77 u77Var) {
+        if (u77Var == null) {
             return;
         }
-        ArrayList arrayList = v77Var.d;
-        u77 u77Var = v77Var.m;
+        ArrayList arrayList = u77Var.d;
+        t77 t77Var = u77Var.m;
         if (arrayList.size() == 0) {
-            u77Var.i = true;
+            t77Var.i = true;
             return;
         }
-        if (u77Var.b == 0 && u77Var.d == 0 && u77Var.a == 0 && u77Var.c == 0) {
-            tb9 tb9Var = this.G;
-            int childCount = tb9Var.getChildCount();
+        if (t77Var.b == 0 && t77Var.d == 0 && t77Var.a == 0 && t77Var.c == 0) {
+            ub9 ub9Var = this.G;
+            int childCount = ub9Var.getChildCount();
             int i = 0;
             while (true) {
                 if (i >= childCount) {
                     break;
                 }
-                View childAt = tb9Var.getChildAt(i);
+                View childAt = ub9Var.getChildAt(i);
                 if (childAt instanceof yc2) {
                     yc2 yc2Var = (yc2) childAt;
-                    a87 messageObject = yc2Var.getMessageObject();
+                    z77 messageObject = yc2Var.getMessageObject();
                     if (yc2Var.getTransitionParams().w0 && arrayList.contains(messageObject)) {
-                        u77Var.b = yc2Var.getBackgroundDrawableTop() + yc2Var.getPaddingTop() + yc2Var.getTop();
-                        u77Var.d = yc2Var.getBackgroundDrawableBottom() + yc2Var.getPaddingTop() + yc2Var.getTop();
-                        u77Var.a = yc2Var.getBackgroundDrawableLeft() + yc2Var.getLeft();
-                        u77Var.c = yc2Var.getBackgroundDrawableRight() + yc2Var.getLeft();
-                        u77Var.o = yc2Var.f2();
-                        u77Var.k = yc2Var.L2();
-                        u77Var.l = yc2Var.K2();
-                        u77Var.p = true;
+                        t77Var.b = yc2Var.getBackgroundDrawableTop() + yc2Var.getPaddingTop() + yc2Var.getTop();
+                        t77Var.d = yc2Var.getBackgroundDrawableBottom() + yc2Var.getPaddingTop() + yc2Var.getTop();
+                        t77Var.a = yc2Var.getBackgroundDrawableLeft() + yc2Var.getLeft();
+                        t77Var.c = yc2Var.getBackgroundDrawableRight() + yc2Var.getLeft();
+                        t77Var.o = yc2Var.f2();
+                        t77Var.k = yc2Var.L2();
+                        t77Var.l = yc2Var.K2();
+                        t77Var.p = true;
                         break;
                     }
                 }
                 i++;
             }
         }
-        this.I.add(v77Var);
+        this.I.add(u77Var);
     }
 
     public abstract void V();
@@ -218,18 +218,18 @@ public abstract class cc2 extends fd3 {
         view.setScaleY(1.0f);
         view.setTranslationY(0.0f);
         boolean z = view instanceof pq0;
-        tb9 tb9Var = this.G;
+        ub9 ub9Var = this.G;
         if (z) {
-            int measuredHeight = (tb9Var.getMeasuredHeight() / 2) - (view.getMeasuredHeight() / 2);
+            int measuredHeight = (ub9Var.getMeasuredHeight() / 2) - (view.getMeasuredHeight() / 2);
             ((pq0) view).setAnimating(false);
             if (view.getTop() > measuredHeight) {
                 view.setTranslationY(measuredHeight - view.getTop());
             } else {
                 view.setTranslationY(0.0f);
             }
-        } else if (view instanceof jgc) {
-            int measuredHeight2 = (tb9Var.getMeasuredHeight() / 2) - (view.getMeasuredHeight() / 2);
-            ((jgc) view).setAnimating(false);
+        } else if (view instanceof lgc) {
+            int measuredHeight2 = (ub9Var.getMeasuredHeight() / 2) - (view.getMeasuredHeight() / 2);
+            ((lgc) view).setAnimating(false);
             if (view.getTop() > measuredHeight2) {
                 view.setTranslationY(measuredHeight2 - view.getTop());
             } else {
@@ -254,7 +254,7 @@ public abstract class cc2 extends fd3 {
     }
 
     public final boolean Y(View view) {
-        yc9 U;
+        zc9 U;
         if (!this.N && (U = this.G.U(view)) != null) {
             if (this.q.contains(U) || this.y.contains(U)) {
                 return true;
@@ -265,7 +265,7 @@ public abstract class cc2 extends fd3 {
     }
 
     public final boolean Z(View view) {
-        yc9 U = this.G.U(view);
+        zc9 U = this.G.U(view);
         if (U != null) {
             if (this.p.contains(U) || this.A.contains(U)) {
                 return true;
@@ -276,10 +276,10 @@ public abstract class cc2 extends fd3 {
     }
 
     @Override
-    public final boolean a(yc9 yc9Var, c59 c59Var, c59 c59Var2) {
+    public final boolean a(zc9 zc9Var, e59 e59Var, e59 e59Var2) {
         ArrayList arrayList;
         int i;
-        boolean a = super.a(yc9Var, c59Var, c59Var2);
+        boolean a = super.a(zc9Var, e59Var, e59Var2);
         if (a && this.N) {
             int i2 = 0;
             boolean z = false;
@@ -288,7 +288,7 @@ public abstract class cc2 extends fd3 {
                 if (i2 >= arrayList.size()) {
                     break;
                 }
-                if (((yc9) arrayList.get(i2)).c() == 0) {
+                if (((zc9) arrayList.get(i2)).c() == 0) {
                     z = true;
                 }
                 i2++;
@@ -296,37 +296,37 @@ public abstract class cc2 extends fd3 {
             if (z) {
                 i = 0;
                 for (int i3 = 0; i3 < arrayList.size(); i3++) {
-                    i += ((yc9) arrayList.get(i3)).a.getHeight();
+                    i += ((zc9) arrayList.get(i3)).a.getHeight();
                 }
             } else {
                 i = 0;
             }
             for (int i4 = 0; i4 < arrayList.size(); i4++) {
-                ((yc9) arrayList.get(i4)).a.setTranslationY(i);
+                ((zc9) arrayList.get(i4)).a.setTranslationY(i);
             }
         }
         return a;
     }
 
     @Override
-    public final void f(yc9 yc9Var) {
-        ksb ksbVar;
-        Animator animator = (Animator) this.J.remove(yc9Var);
+    public final void f(zc9 zc9Var) {
+        msb msbVar;
+        Animator animator = (Animator) this.J.remove(zc9Var);
         if (animator != null) {
             animator.cancel();
         }
-        View view = yc9Var.a;
-        if (this.K.contains(view) && (ksbVar = (ksb) this.U.run()) != null) {
-            ksbVar.a(view);
+        View view = zc9Var.a;
+        if (this.K.contains(view) && (msbVar = (msb) this.U.run()) != null) {
+            msbVar.a(view);
         }
-        super.f(yc9Var);
+        super.f(zc9Var);
         W(view);
     }
 
     @Override
     public void g() {
         if (r11.a) {
-            ae4.b("end animations");
+            zd4.b("end animations");
         }
         ArrayList arrayList = this.I;
         int size = arrayList.size();
@@ -334,7 +334,7 @@ public abstract class cc2 extends fd3 {
         while (i < size) {
             Object obj = arrayList.get(i);
             i++;
-            ((v77) obj).m.p = false;
+            ((u77) obj).m.p = false;
         }
         arrayList.clear();
         T();
@@ -353,16 +353,16 @@ public abstract class cc2 extends fd3 {
         }
         ArrayList arrayList3 = this.p;
         for (int size3 = arrayList3.size() - 1; size3 >= 0; size3--) {
-            yc9 yc9Var = (yc9) arrayList3.get(size3);
-            W(yc9Var.a);
-            d(yc9Var);
+            zc9 zc9Var = (zc9) arrayList3.get(size3);
+            W(zc9Var.a);
+            d(zc9Var);
             arrayList3.remove(size3);
         }
         ArrayList arrayList4 = this.q;
         for (int size4 = arrayList4.size() - 1; size4 >= 0; size4--) {
-            yc9 yc9Var2 = (yc9) arrayList4.get(size4);
-            W(yc9Var2.a);
-            u(yc9Var2);
+            zc9 zc9Var2 = (zc9) arrayList4.get(size4);
+            W(zc9Var2.a);
+            u(zc9Var2);
             arrayList4.remove(size4);
         }
         ArrayList arrayList5 = this.s;
@@ -390,9 +390,9 @@ public abstract class cc2 extends fd3 {
         for (int size8 = arrayList8.size() - 1; size8 >= 0; size8--) {
             ArrayList arrayList9 = (ArrayList) arrayList8.get(size8);
             for (int size9 = arrayList9.size() - 1; size9 >= 0; size9--) {
-                yc9 yc9Var3 = (yc9) arrayList9.get(size9);
-                W(yc9Var3.a);
-                u(yc9Var3);
+                zc9 zc9Var3 = (zc9) arrayList9.get(size9);
+                W(zc9Var3.a);
+                u(zc9Var3);
                 arrayList9.remove(size9);
                 if (arrayList9.isEmpty()) {
                     arrayList8.remove(arrayList9);
@@ -427,19 +427,19 @@ public abstract class cc2 extends fd3 {
     }
 
     @Override
-    public final c59 l(vc9 vc9Var, yc9 yc9Var, int i, List list) {
-        c59 l = super.l(vc9Var, yc9Var, i, list);
-        View view = yc9Var.a;
+    public final e59 l(wc9 wc9Var, zc9 zc9Var, int i, List list) {
+        e59 l = super.l(wc9Var, zc9Var, i, list);
+        View view = zc9Var.a;
         if (view instanceof yc2) {
-            ?? c59Var = new c59((byte) 4);
-            c59Var.b = l.b;
-            c59Var.c = l.c;
+            ?? e59Var = new e59((byte) 4);
+            e59Var.b = l.b;
+            e59Var.c = l.c;
             fd2 transitionParams = ((yc2) view).getTransitionParams();
-            c59Var.e = transitionParams.b;
-            c59Var.f = transitionParams.c;
-            c59Var.g = transitionParams.d;
-            c59Var.h = transitionParams.e;
-            return c59Var;
+            e59Var.e = transitionParams.b;
+            e59Var.f = transitionParams.c;
+            e59Var.g = transitionParams.d;
+            e59Var.h = transitionParams.e;
+            return e59Var;
         }
         return l;
     }
@@ -450,9 +450,9 @@ public abstract class cc2 extends fd3 {
     }
 
     @Override
-    public final void p(yc9 yc9Var) {
-        R(yc9Var);
-        View view = yc9Var.a;
+    public final void p(zc9 zc9Var) {
+        R(zc9Var);
+        View view = zc9Var.a;
         view.setAlpha(0.0f);
         if (!this.N) {
             view.setScaleX(0.9f);
@@ -460,16 +460,16 @@ public abstract class cc2 extends fd3 {
         } else if (view instanceof yc2) {
             ((yc2) view).getTransitionParams().i = true;
         }
-        this.q.add(yc9Var);
+        this.q.add(zc9Var);
     }
 
     @Override
-    public final boolean q(yc9 yc9Var, yc9 yc9Var2, c59 c59Var, int i, int i2, int i3, int i4) {
+    public final boolean q(zc9 zc9Var, zc9 zc9Var2, e59 e59Var, int i, int i2, int i3, int i4) {
         float translationX;
-        if (yc9Var == yc9Var2) {
-            return r(yc9Var, c59Var, i, i2, i3, i4);
+        if (zc9Var == zc9Var2) {
+            return r(zc9Var, e59Var, i, i2, i3, i4);
         }
-        View view = yc9Var.a;
+        View view = zc9Var.a;
         if (view instanceof yc2) {
             translationX = ((yc2) view).getAnimationOffsetX();
         } else {
@@ -477,7 +477,7 @@ public abstract class cc2 extends fd3 {
         }
         float translationY = view.getTranslationY();
         float alpha = view.getAlpha();
-        R(yc9Var);
+        R(zc9Var);
         int i5 = (int) ((i3 - i) - translationX);
         int i6 = (int) ((i4 - i2) - translationY);
         if (view instanceof yc2) {
@@ -487,8 +487,8 @@ public abstract class cc2 extends fd3 {
         }
         view.setTranslationY(translationY);
         view.setAlpha(alpha);
-        View view2 = yc9Var2.a;
-        R(yc9Var2);
+        View view2 = zc9Var2.a;
+        R(zc9Var2);
         if (view2 instanceof yc2) {
             ((yc2) view2).setAnimationOffsetX(-i5);
         } else {
@@ -496,27 +496,27 @@ public abstract class cc2 extends fd3 {
         }
         view2.setTranslationY(-i6);
         view2.setAlpha(0.0f);
-        this.s.add(new dd3(yc9Var, yc9Var2, i, i2, i3, i4));
+        this.s.add(new dd3(zc9Var, zc9Var2, i, i2, i3, i4));
         F();
         return true;
     }
 
     @Override
-    public final boolean r(defpackage.yc9 r23, defpackage.c59 r24, int r25, int r26, int r27, int r28) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.cc2.r(yc9, c59, int, int, int, int):boolean");
+    public final boolean r(defpackage.zc9 r23, defpackage.e59 r24, int r25, int r26, int r27, int r28) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.cc2.r(zc9, e59, int, int, int, int):boolean");
     }
 
     @Override
-    public final void s(yc9 yc9Var, c59 c59Var) {
+    public final void s(zc9 zc9Var, e59 e59Var) {
         if (r11.a) {
-            ae4.b("animate remove");
+            zd4.b("animate remove");
         }
-        super.s(yc9Var, c59Var);
-        View view = yc9Var.a;
-        if (c59Var != null) {
-            int i = c59Var.c;
+        super.s(zc9Var, e59Var);
+        View view = zc9Var.a;
+        if (e59Var != null) {
+            int i = e59Var.c;
             int top = view.getTop();
-            int left = view.getLeft() - c59Var.b;
+            int left = view.getLeft() - e59Var.b;
             int i2 = top - i;
             if (i2 != 0) {
                 view.setTranslationY(-i2);
@@ -526,8 +526,8 @@ public abstract class cc2 extends fd3 {
                 if (left != 0) {
                     yc2Var.setAnimationOffsetX(-left);
                 }
-                if (c59Var instanceof ac2) {
-                    ac2 ac2Var = (ac2) c59Var;
+                if (e59Var instanceof ac2) {
+                    ac2 ac2Var = (ac2) e59Var;
                     yc2Var.x3(ac2Var.e, ac2Var.f, ac2Var.g, ac2Var.h);
                 }
             } else if (left != 0) {

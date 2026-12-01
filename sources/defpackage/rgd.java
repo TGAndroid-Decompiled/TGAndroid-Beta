@@ -1,98 +1,53 @@
 package defpackage;
 
 import android.content.Context;
-import android.net.Uri;
-import android.os.Binder;
-import android.os.Build;
-import android.os.Process;
-public abstract class rgd {
-    public static final Object f = new Object();
-    public static Context g;
-    public static volatile Boolean h;
-    public final gs9 a;
-    public final String b;
-    public final String c;
-    public final Object d;
-    public volatile agd e = null;
+import android.os.Bundle;
+import android.util.Log;
+import com.google.android.gms.tasks.Continuation;
+import com.google.android.gms.tasks.Task;
+import java.io.IOException;
+public final class rgd implements Continuation, db6, wr2, xre {
+    public static final rgd b = new rgd((byte) 0);
+    public final byte a;
 
-    public rgd(gs9 gs9Var, String str, Object obj) {
-        String str2;
-        String str3;
-        if (((Uri) gs9Var.b) != null) {
-            this.a = gs9Var;
-            String valueOf = String.valueOf((String) gs9Var.c);
-            if (str.length() != 0) {
-                str2 = valueOf.concat(str);
-            } else {
-                str2 = new String(valueOf);
-            }
-            this.c = str2;
-            String valueOf2 = String.valueOf((String) gs9Var.d);
-            if (str.length() != 0) {
-                str3 = valueOf2.concat(str);
-            } else {
-                str3 = new String(valueOf2);
-            }
-            this.b = str3;
-            this.d = obj;
-            return;
-        }
-        ue6.j("Must pass a valid SharedPreferences file name or ContentProvider URI");
-        throw null;
+    public rgd(byte b2) {
+        this.a = b2;
     }
 
-    public static void b(Context context) {
-        Context applicationContext;
-        if (g == null) {
-            synchronized (f) {
-                if ((Build.VERSION.SDK_INT < 24 || !context.isDeviceProtectedStorage()) && (applicationContext = context.getApplicationContext()) != null) {
-                    context = applicationContext;
+    @Override
+    public final Object X(dn2 dn2Var) {
+        switch (this.a) {
+            case 2:
+                vj7 vj7Var = (vj7) dn2Var.a(vj7.class);
+                synchronized (hof.class) {
+                    hof.a(new Object());
                 }
-                if (g != context) {
-                    h = null;
-                }
-                g = context;
-            }
+                return new Object();
+            default:
+                return new loa((Context) dn2Var.a(Context.class));
         }
     }
 
-    public static Object c(rid ridVar) {
-        try {
-            return ridVar.zzp();
-        } catch (SecurityException unused) {
-            long clearCallingIdentity = Binder.clearCallingIdentity();
-            try {
-                return ridVar.zzp();
-            } finally {
-                Binder.restoreCallingIdentity(clearCallingIdentity);
-            }
+    @Override
+    public final void a(Object obj) {
+        ((g35) obj).getClass();
+    }
+
+    @Override
+    public final byte[] b(int i, int i2, byte[] bArr) {
+        byte[] bArr2 = new byte[i2];
+        System.arraycopy(bArr, i, bArr2, 0, i2);
+        return bArr2;
+    }
+
+    @Override
+    public final Object then(Task task) {
+        if (task.isSuccessful()) {
+            return (Bundle) task.getResult();
         }
-    }
-
-    public static boolean e() {
-        String str;
-        if (h == null) {
-            Context context = g;
-            boolean z = false;
-            if (context == null) {
-                return false;
-            }
-            if (Binder.getCallingPid() == Process.myPid()) {
-                str = context.getPackageName();
-            } else {
-                str = null;
-            }
-            if (g1f.a(context, "com.google.android.providers.gsf.permission.READ_GSERVICES", Binder.getCallingPid(), Binder.getCallingUid(), str) == 0) {
-                z = true;
-            }
-            h = Boolean.valueOf(z);
+        if (Log.isLoggable("Rpc", 3)) {
+            Log.d("Rpc", "Error making request: ".concat(String.valueOf(task.getException())));
         }
-        return h.booleanValue();
+        throw new IOException("SERVICE_NOT_AVAILABLE", task.getException());
     }
-
-    public final java.lang.Object a() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.rgd.a():java.lang.Object");
-    }
-
-    public abstract Object d(String str);
 }

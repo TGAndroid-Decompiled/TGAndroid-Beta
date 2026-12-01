@@ -1,32 +1,105 @@
 package defpackage;
 
+import android.content.Context;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
-public final class rz3 implements Runnable {
-    public final byte a;
-    public final sz3 b;
+public abstract class rz3 implements kr7 {
+    public final ArrayList a;
+    public ArrayList b;
+    public ArrayList[] c;
+    public final int d;
+    public boolean e = false;
+    public final tz3 f;
 
-    public rz3(sz3 sz3Var, byte b) {
-        this.a = b;
-        this.b = sz3Var;
+    public rz3(tz3 tz3Var, int i, ArrayList arrayList) {
+        this.f = tz3Var;
+        this.d = i;
+        this.a = arrayList == null ? new ArrayList() : arrayList;
+    }
+
+    public final void a(int i, TLRPC.TL_messages_stickerSet tL_messages_stickerSet) {
+        int i2;
+        ArrayList<Long> arrayList;
+        if (i >= 0) {
+            ArrayList[] arrayListArr = this.c;
+            if (i < arrayListArr.length) {
+                if (tL_messages_stickerSet != null && tL_messages_stickerSet.documents != null) {
+                    arrayListArr[i] = new ArrayList();
+                    for (int i3 = 0; i3 < tL_messages_stickerSet.documents.size(); i3++) {
+                        TLRPC.Document document = tL_messages_stickerSet.documents.get(i3);
+                        if (document == null) {
+                            this.c[i].add(null);
+                        } else {
+                            ?? obj = new Object();
+                            long j = document.id;
+                            for (int i4 = 0; i4 < tL_messages_stickerSet.packs.size() && ((arrayList = tL_messages_stickerSet.packs.get(i4).documents) == null || !arrayList.contains(Long.valueOf(j))); i4++) {
+                            }
+                            obj.a = tL_messages_stickerSet;
+                            obj.b = document.id;
+                            this.c[i].add(obj);
+                            if (this.f.x1) {
+                                TLRPC.StickerSet stickerSet = tL_messages_stickerSet.set;
+                                if (stickerSet != null && !stickerSet.emojis) {
+                                    i2 = 10;
+                                } else {
+                                    i2 = 16;
+                                }
+                                if (this.c[i].size() >= i2) {
+                                    return;
+                                }
+                            } else {
+                                continue;
+                            }
+                        }
+                    }
+                    return;
+                }
+                arrayListArr[i] = new ArrayList(12);
+                for (int i5 = 0; i5 < 12; i5++) {
+                    this.c[i].add(null);
+                }
+            }
+        }
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        sz3 sz3Var = this.b;
-        switch (b) {
-            case 0:
-                sz3Var.f.dismiss();
-                return;
-            default:
-                uz3 uz3Var = sz3Var.f;
-                uz3Var.dismiss();
-                e eVar = uz3Var.i1;
-                if (eVar != null && eVar.getParentActivity() != null) {
-                    nsb.y(null, 2131754428, p31.b0(eVar), null);
-                    return;
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        TLRPC.StickerSet stickerSet;
+        as1 as1Var;
+        if (i == or7.B0) {
+            for (int i3 = 0; i3 < this.b.size(); i3++) {
+                if (this.b.get(i3) == null) {
+                    nv6 d0 = nv6.d0(this.d);
+                    ArrayList arrayList = this.a;
+                    TLRPC.TL_messages_stickerSet n0 = d0.n0((TLRPC.InputStickerSet) arrayList.get(i3), true);
+                    if (this.b.size() == 1 && n0 != null && (stickerSet = n0.set) != null && !stickerSet.emojis) {
+                        tz3 tz3Var = this.f;
+                        tz3Var.dismiss();
+                        Context context = tz3Var.getContext();
+                        e eVar = tz3Var.i1;
+                        TLRPC.InputStickerSet inputStickerSet = (TLRPC.InputStickerSet) arrayList.get(i3);
+                        e eVar2 = tz3Var.i1;
+                        if (eVar2 instanceof ov1) {
+                            as1Var = ((ov1) eVar2).a0;
+                        } else {
+                            as1Var = null;
+                        }
+                        new u9b(context, eVar, inputStickerSet, null, as1Var, tz3Var.H0).show();
+                        return;
+                    }
+                    this.b.set(i3, n0);
+                    if (n0 != null) {
+                        a(i3, n0);
+                    }
                 }
-                return;
+            }
+            tz3 tz3Var2 = ((fz3) this).h;
+            tz3Var2.D0();
+            gw gwVar = tz3Var2.m1;
+            if (gwVar != null && gwVar.getAdapter() != null) {
+                gwVar.getAdapter().f();
+            }
         }
     }
 }

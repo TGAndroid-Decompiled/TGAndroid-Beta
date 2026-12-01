@@ -1,54 +1,32 @@
 package defpackage;
 
-import android.text.TextUtils;
-import org.json.JSONObject;
-public final class hec {
-    public final String a;
-    public final String b;
-    public final String c;
-    public final int d;
+import android.view.View;
+import org.telegram.ui.Components.UndoView;
+public final class hec implements View.OnClickListener {
+    public final byte a;
+    public final UndoView b;
 
-    public hec(String str) {
-        int i;
-        this.a = str;
-        JSONObject jSONObject = new JSONObject(str);
-        this.b = jSONObject.optString("productId");
-        String optString = jSONObject.optString("type");
-        this.c = optString;
-        if (jSONObject.has("statusCode")) {
-            i = jSONObject.optInt("statusCode");
-        } else {
-            i = 0;
-        }
-        this.d = i;
-        if (!TextUtils.isEmpty(optString)) {
-            jSONObject.optString("serializedDocid");
-        } else {
-            ue6.j("Product type cannot be empty.");
-            throw null;
-        }
+    public hec(UndoView undoView, byte b) {
+        this.a = b;
+        this.b = undoView;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override
+    public final void onClick(View view) {
+        byte b = this.a;
+        UndoView undoView = this.b;
+        switch (b) {
+            case 0:
+                int i = UndoView.j0;
+                if (undoView.a()) {
+                    undoView.d(1, false);
+                    return;
+                }
+                return;
+            default:
+                int i2 = UndoView.j0;
+                undoView.d(1, false);
+                return;
         }
-        if (!(obj instanceof hec)) {
-            return false;
-        }
-        return TextUtils.equals(this.a, ((hec) obj).a);
-    }
-
-    public final int hashCode() {
-        return this.a.hashCode();
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("UnfetchedProduct{productId='");
-        sb.append(this.b);
-        sb.append("', productType='");
-        sb.append(this.c);
-        sb.append("', statusCode=");
-        return mm9.k(sb, this.d, "}");
     }
 }

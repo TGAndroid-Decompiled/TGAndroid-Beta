@@ -1,12 +1,24 @@
 package defpackage;
-public final class k37 {
-    public final ch0 a;
-    public final f37 b;
-    public final j37 c;
 
-    public k37(ch0 ch0Var, f37 f37Var, j37 j37Var) {
-        this.a = ch0Var;
-        this.b = f37Var;
-        this.c = j37Var;
+import java.util.ArrayList;
+public final class k37 implements d37 {
+    public final ro6 a;
+    public int d;
+    public boolean e;
+    public final ArrayList c = new ArrayList();
+    public final Object b = new Object();
+
+    public k37(ch0 ch0Var, boolean z) {
+        this.a = new ro6(ch0Var, z);
+    }
+
+    @Override
+    public final Object a() {
+        return this.b;
+    }
+
+    @Override
+    public final exb b() {
+        return this.a.o;
     }
 }

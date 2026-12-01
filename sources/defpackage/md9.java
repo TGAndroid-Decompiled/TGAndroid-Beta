@@ -1,10 +1,21 @@
 package defpackage;
-public final class md9 {
-    public static String a(ru4 ru4Var) {
-        String obj = ru4Var.getClass().getGenericInterfaces()[0].toString();
-        if (obj.startsWith("kotlin.jvm.functions.")) {
-            return obj.substring(21);
+public abstract class md9 {
+    public static final nd9 a;
+
+    static {
+        ?? r0 = 0;
+        try {
+            r0 = (nd9) Class.forName("kotlin.reflect.jvm.internal.ReflectionFactoryImpl").newInstance();
+        } catch (ClassCastException | ClassNotFoundException | IllegalAccessException | InstantiationException unused) {
         }
-        return obj;
+        if (r0 == 0) {
+            r0 = new Object();
+        }
+        a = r0;
+    }
+
+    public static mj2 a(Class cls) {
+        a.getClass();
+        return new mj2(cls);
     }
 }

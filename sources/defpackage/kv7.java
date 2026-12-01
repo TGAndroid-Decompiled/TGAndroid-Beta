@@ -1,3 +1,4 @@
 package defpackage;
-public final class kv7 extends Exception {
+public interface kv7 {
+    void C0(Object obj);
 }

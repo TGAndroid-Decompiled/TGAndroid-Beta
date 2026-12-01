@@ -23,11 +23,11 @@ public final class o31 {
 
     static {
         n31 n31Var = n31.SAVED_TO_GALLERY;
-        o31 o31Var = new o31("PHOTO", 0, "PhotoSavedHint", 2131746983, n31Var);
+        o31 o31Var = new o31("PHOTO", 0, "PhotoSavedHint", 2131746981, n31Var);
         e = o31Var;
         o31 o31Var2 = new o31("PHOTOS", 1, "PhotosSavedHint", n31Var);
         f = o31Var2;
-        o31 o31Var3 = new o31("VIDEO", 2, "VideoSavedHint", 2131743229, n31Var);
+        o31 o31Var3 = new o31("VIDEO", 2, "VideoSavedHint", 2131743227, n31Var);
         h = o31Var3;
         o31 o31Var4 = new o31("VIDEOS", 3, "VideosSavedHint", n31Var);
         n = o31Var4;
@@ -38,9 +38,9 @@ public final class o31 {
         o31 o31Var7 = new o31("MEDIA", 6, "MediaSavedHint", n31Var);
         w = o31Var7;
         n31 n31Var2 = n31.SAVED_TO_DOWNLOADS;
-        o31 o31Var8 = new o31("PHOTO_TO_DOWNLOADS", 7, "PhotoSavedToDownloadsHintLinked", 2131746982, n31Var2);
+        o31 o31Var8 = new o31("PHOTO_TO_DOWNLOADS", 7, "PhotoSavedToDownloadsHintLinked", 2131746980, n31Var2);
         x = o31Var8;
-        o31 o31Var9 = new o31("VIDEO_TO_DOWNLOADS", 8, "VideoSavedToDownloadsHintLinked", 2131743228, n31Var2);
+        o31 o31Var9 = new o31("VIDEO_TO_DOWNLOADS", 8, "VideoSavedToDownloadsHintLinked", 2131743226, n31Var2);
         y = o31Var9;
         o31 o31Var10 = new o31("GIF", 9, "GifSavedHint", 2131750423, n31.SAVED_TO_GIFS);
         E = o31Var10;

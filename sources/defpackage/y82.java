@@ -17,18 +17,18 @@ public final class y82 implements Runnable {
         switch (b) {
             case 0:
                 AtomicReference atomicReference = g92Var.n;
-                dra draVar = (dra) atomicReference.get();
-                if (draVar != null) {
-                    g92Var.removeView(draVar);
+                era eraVar = (era) atomicReference.get();
+                if (eraVar != null) {
+                    g92Var.removeView(eraVar);
                     atomicReference.set(null);
                     return;
                 }
                 return;
             case 1:
                 AtomicReference atomicReference2 = g92Var.w;
-                dra draVar2 = (dra) atomicReference2.get();
-                if (draVar2 != null) {
-                    g92Var.removeView(draVar2);
+                era eraVar2 = (era) atomicReference2.get();
+                if (eraVar2 != null) {
+                    g92Var.removeView(eraVar2);
                     atomicReference2.set(null);
                     if (!g92Var.b) {
                         g92Var.setClipChildren(true);

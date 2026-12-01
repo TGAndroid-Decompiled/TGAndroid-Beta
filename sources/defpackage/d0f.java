@@ -1,17 +1,18 @@
 package defpackage;
-public final class d0f implements gv7 {
-    public static final d0f a = new Object();
+public final class d0f {
+    public final Long a;
+    public final Long b;
+    public final Long c;
+    public final Long d;
+    public final Long e;
+    public final Long f;
 
-    static {
-        nsb.z(nsb.q(qsd.class, nsb.u(nsb.q(qsd.class, nsb.u(nsb.q(qsd.class, nsb.u(nsb.q(qsd.class, nsb.u(nsb.q(qsd.class, new kqd(1)), 2)), 4)), 5)), 6)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            hv7 hv7Var = (hv7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public d0f(rze rzeVar) {
+        this.a = rzeVar.a;
+        this.b = rzeVar.b;
+        this.c = rzeVar.c;
+        this.d = rzeVar.d;
+        this.e = rzeVar.e;
+        this.f = rzeVar.f;
     }
 }

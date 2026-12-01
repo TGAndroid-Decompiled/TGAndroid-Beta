@@ -21,7 +21,7 @@ import org.telegram.tgnet.tl.TL_bots;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.ProfileActivity;
 import org.telegram.utils.twidget.z;
-public final class cs0 extends e implements jr7 {
+public final class cs0 extends e implements kr7 {
     public static final q53 F = new q53(0.2d, 0.1d, 0.35d, 0.9d);
     public final RectF E;
     public final long a;
@@ -29,7 +29,7 @@ public final class cs0 extends e implements jr7 {
     public rt c;
     public ds0 d;
     public bs0 e;
-    public rqa f;
+    public sqa f;
     public boolean h;
     public final wr0 n;
     public float r;
@@ -48,20 +48,20 @@ public final class cs0 extends e implements jr7 {
         this.hasOwnBackground = true;
     }
 
-    public static cs0 e0(int i, long j) {
+    public static cs0 f0(int i, long j) {
         TLRPC.User X1 = fg7.s1(i).X1(Long.valueOf(j));
         if (X1 != null && X1.bot && !z.a()) {
             TLRPC.UserFull Y1 = fg7.s1(i).Y1(j);
             boolean z = r11.a;
             if (Y1 != null && Y1.bot_profile_widget != null) {
-                return new cs0(sw6.k(j, "user_id"));
+                return new cs0(rw6.k(j, "user_id"));
             }
             return null;
         }
         return null;
     }
 
-    public static void j0(View view, int[] iArr, RectF rectF) {
+    public static void k0(View view, int[] iArr, RectF rectF) {
         if (view == null) {
             return;
         }
@@ -75,27 +75,27 @@ public final class cs0 extends e implements jr7 {
     public final View createView(Context context) {
         this.simpleActionBar.setBackButtonImage(2131231246);
         this.simpleActionBar.setActionBarMenuOnItemClick(new r8(this, (byte) 9));
-        rqa a = this.simpleActionBar.F().a(0, 2131231250);
+        sqa a = this.simpleActionBar.F().a(0, 2131231250);
         this.f = a;
-        a.setContentDescription(ve6.M0(2131754834, null));
-        this.f.e(1, 2131232193, ve6.M0(2131752979, null));
-        this.f.e(2, 2131232121, ve6.M0(2131752985, null));
-        this.f.e(3, 2131232362, ve6.M0(2131745556, null));
-        this.f.e(4, 2131232264, ve6.M0(2131748060, null));
-        this.f.e(5, 2131232420, ve6.M0(2131743496, null));
-        this.f.e(6, 2131232371, ve6.M0(2131752955, null));
-        this.f.e(7, 2131232076, ve6.M0(2131752980, null));
-        this.f.e(8, 2131232350, ve6.M0(2131752968, null));
-        this.f.e(9, 2131231868, ve6.M0(2131752986, null));
-        this.f.e(10, 2131232341, ve6.M0(2131745950, null));
-        o0();
+        a.setContentDescription(ue6.M0(2131754834, null));
+        this.f.e(1, 2131232193, ue6.M0(2131752979, null));
+        this.f.e(2, 2131232121, ue6.M0(2131752985, null));
+        this.f.e(3, 2131232362, ue6.M0(2131745554, null));
+        this.f.e(4, 2131232264, ue6.M0(2131748060, null));
+        this.f.e(5, 2131232420, ue6.M0(2131743494, null));
+        this.f.e(6, 2131232371, ue6.M0(2131752955, null));
+        this.f.e(7, 2131232076, ue6.M0(2131752980, null));
+        this.f.e(8, 2131232350, ue6.M0(2131752968, null));
+        this.f.e(9, 2131231868, ue6.M0(2131752986, null));
+        this.f.e(10, 2131232341, ue6.M0(2131745948, null));
+        p0();
         this.c = new rt(this, context);
         this.d = new ds0(context, this.currentAccount, this.a, getResourceProvider(), new zr0(this));
         rt rtVar = this.c;
         ng0 ng0Var = new ng0(this, (byte) 12);
-        WeakHashMap weakHashMap = lmc.a;
-        dmc.i(rtVar, ng0Var);
-        this.c.addView(this.d, uxe.c(-1.0f, -1));
+        WeakHashMap weakHashMap = pmc.a;
+        hmc.i(rtVar, ng0Var);
+        this.c.addView(this.d, vxe.c(-1.0f, -1));
         this.fragmentView = this.c;
         pg0 baseSimpleGlass = getBaseSimpleGlass();
         baseSimpleGlass.k(this.c, this.simpleActionBar, getResourceProvider());
@@ -103,16 +103,41 @@ public final class cs0 extends e implements jr7 {
         this.simpleActionBar.setBackground(null);
         bs0 bs0Var = new bs0(this, context, baseSimpleGlass);
         this.e = bs0Var;
-        this.c.addView(bs0Var, uxe.c(-1.0f, -1));
+        this.c.addView(bs0Var, vxe.c(-1.0f, -1));
         ul0 ul0Var = this.e.a;
-        ul0Var.q(hzd.l(getResourceProvider()));
+        ul0Var.q(izd.l(getResourceProvider()));
         ul0Var.r(gl.M(6.0f));
         this.e.c();
-        p0();
+        q0();
         return this.fragmentView;
     }
 
-    public final boolean d0() {
+    @Override
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        ds0 ds0Var;
+        if (i == or7.E0) {
+            if (((Long) objArr[0]).longValue() == this.a) {
+                this.b = (TLRPC.UserFull) objArr[1];
+                q0();
+                p0();
+            }
+        } else if (i == 2) {
+            bs0 bs0Var = this.e;
+            if (bs0Var != null) {
+                bs0Var.c();
+            }
+            p0();
+        } else if (i == or7.r && (ds0Var = this.d) != null) {
+            ds0Var.j();
+        }
+    }
+
+    @Override
+    public final boolean drawEdgeNavigationBar() {
+        return false;
+    }
+
+    public final boolean e0() {
         if (getMessagesController().x0.indexOfKey(this.a) < 0) {
             TLRPC.UserFull userFull = this.b;
             if (userFull == null || !userFull.blocked) {
@@ -123,32 +148,7 @@ public final class cs0 extends e implements jr7 {
         return true;
     }
 
-    @Override
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        ds0 ds0Var;
-        if (i == nr7.E0) {
-            if (((Long) objArr[0]).longValue() == this.a) {
-                this.b = (TLRPC.UserFull) objArr[1];
-                p0();
-                o0();
-            }
-        } else if (i == 2) {
-            bs0 bs0Var = this.e;
-            if (bs0Var != null) {
-                bs0Var.c();
-            }
-            o0();
-        } else if (i == nr7.r && (ds0Var = this.d) != null) {
-            ds0Var.j();
-        }
-    }
-
-    @Override
-    public final boolean drawEdgeNavigationBar() {
-        return false;
-    }
-
-    public final void f0(int i) {
+    public final void g0(int i) {
         boolean z;
         String p;
         fg7 messagesController = getMessagesController();
@@ -160,7 +160,7 @@ public final class cs0 extends e implements jr7 {
         }
         boolean z2 = true;
         if (i == 1) {
-            presentFragment(new ProfileActivity(sw6.k(j, "user_id"), null));
+            presentFragment(new ProfileActivity(rw6.k(j, "user_id"), null));
         } else if (i != 2 && i != 3) {
             if (i != 4) {
                 if (i == 5) {
@@ -169,17 +169,17 @@ public final class cs0 extends e implements jr7 {
                     if (X1 == null) {
                         p = null;
                     } else {
-                        p = ogc.p(X1);
+                        p = rgc.p(X1);
                     }
                     if (!TextUtils.isEmpty(p)) {
                         try {
                             Intent intent = new Intent("android.intent.action.SEND");
                             intent.setType("text/plain");
                             intent.putExtra("android.intent.extra.TEXT", "https://" + getMessagesController().N2 + "/" + p);
-                            startActivityForResult(Intent.createChooser(intent, ve6.M0(2131752955, null)), 500);
+                            startActivityForResult(Intent.createChooser(intent, ue6.M0(2131752955, null)), 500);
                             return;
                         } catch (Exception e) {
-                            ae4.g(e, true);
+                            zd4.g(e, true);
                             return;
                         }
                     }
@@ -189,7 +189,7 @@ public final class cs0 extends e implements jr7 {
                     return;
                 } else if (i == 8) {
                     wr0 wr0Var = new wr0(this, (byte) 1);
-                    if (d0()) {
+                    if (e0()) {
                         getMessagesController().t5(wr0Var, j);
                         return;
                     } else {
@@ -210,17 +210,17 @@ public final class cs0 extends e implements jr7 {
             }
             getNotificationsController().G(this.a, 0L, z);
             p31.A(this, z, getResourceProvider()).j();
-            o0();
+            p0();
         } else {
             if (i != 3) {
                 z2 = false;
             }
-            g0(z2);
+            h0(z2);
         }
     }
 
-    public final void g0(boolean z) {
-        if (i0() != null && !z) {
+    public final void h0(boolean z) {
+        if (j0() != null && !z) {
             finishFragment();
             return;
         }
@@ -233,7 +233,7 @@ public final class cs0 extends e implements jr7 {
         }
     }
 
-    public final void h0(RectF rectF) {
+    public final void i0(RectF rectF) {
         dp dpVar = this.s;
         if (dpVar != null) {
             RectF rectF2 = (RectF) dpVar.a;
@@ -246,7 +246,24 @@ public final class cs0 extends e implements jr7 {
         rectF.set(0.0f, 0.0f, this.c.getWidth(), this.c.getHeight());
     }
 
-    public final ov1 i0() {
+    @Override
+    public final boolean isLightStatusBar() {
+        float f = this.r;
+        if (f < 0.0f) {
+            f = gl.B(getThemedColor(etb.d6));
+        }
+        if (f > 0.721f) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final boolean isSupportEdgeToEdge() {
+        return true;
+    }
+
+    public final ov1 j0() {
         int indexOf;
         e eVar;
         if (getParentLayout() != null) {
@@ -271,24 +288,7 @@ public final class cs0 extends e implements jr7 {
         return null;
     }
 
-    @Override
-    public final boolean isLightStatusBar() {
-        float f = this.r;
-        if (f < 0.0f) {
-            f = gl.B(getThemedColor(ctb.d6));
-        }
-        if (f > 0.721f) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final boolean isSupportEdgeToEdge() {
-        return true;
-    }
-
-    public final void k0() {
+    public final void l0() {
         if (Build.VERSION.SDK_INT >= 26 && this.c != null && getParentActivity() != null && this.c.isAttachedToWindow()) {
             int[] iArr = new int[2];
             this.c.getLocationInWindow(iArr);
@@ -300,13 +300,13 @@ public final class cs0 extends e implements jr7 {
                 try {
                     PixelCopy.request(getParentActivity().getWindow(), rect, createBitmap, new ok(this, createBitmap, (byte) 1), new Handler(Looper.getMainLooper()));
                 } catch (Exception e) {
-                    ae4.g(e, true);
+                    zd4.g(e, true);
                 }
             }
         }
     }
 
-    public final float l0() {
+    public final float m0() {
         rt rtVar;
         RoundedCorner roundedCorner;
         if (Build.VERSION.SDK_INT >= 31 && (rtVar = this.c) != null && rtVar.getRootWindowInsets() != null && (roundedCorner = this.c.getRootWindowInsets().getRoundedCorner(0)) != null) {
@@ -315,7 +315,7 @@ public final class cs0 extends e implements jr7 {
         return 0.0f;
     }
 
-    public final void m0(float f) {
+    public final void n0(float f) {
         float min;
         this.x = f;
         rt rtVar = this.c;
@@ -333,11 +333,11 @@ public final class cs0 extends e implements jr7 {
                 min = Math.min(1.0f, this.x / 0.22f);
             }
             ds0Var.setAlpha(min);
-            kqa kqaVar = this.simpleActionBar;
+            lqa lqaVar = this.simpleActionBar;
             if (this.s != null && !this.w) {
                 f2 = 0.0f;
             }
-            kqaVar.setAlpha(f2);
+            lqaVar.setAlpha(f2);
         }
         bs0 bs0Var = this.e;
         if (bs0Var != null) {
@@ -346,30 +346,18 @@ public final class cs0 extends e implements jr7 {
         this.glassEngine.g();
     }
 
-    public final void n0(int i, boolean z) {
-        rqa rqaVar = this.f;
-        if (z) {
-            rqaVar.S(i);
-        } else {
-            rqaVar.u(i);
-        }
-    }
-
     @Override
     public final boolean needDelayOpenAnimation() {
         return false;
     }
 
-    public final void o0() {
-        if (this.f == null) {
-            return;
+    public final void o0(int i, boolean z) {
+        sqa sqaVar = this.f;
+        if (z) {
+            sqaVar.S(i);
+        } else {
+            sqaVar.u(i);
         }
-        boolean p2 = getMessagesController().p2(this.a, 0L, null);
-        boolean d0 = d0();
-        n0(4, !p2);
-        n0(5, p2);
-        n0(7, !d0);
-        n0(8, d0);
     }
 
     @Override
@@ -390,17 +378,17 @@ public final class cs0 extends e implements jr7 {
         if (Y1 == null) {
             getMessagesController().f3(X1, this.classGuid, true, null);
         }
-        getNotificationCenter().a(this, nr7.E0);
+        getNotificationCenter().a(this, or7.E0);
         getNotificationCenter().a(this, 2);
-        getNotificationCenter().a(this, nr7.r);
+        getNotificationCenter().a(this, or7.r);
         return super.onFragmentCreate();
     }
 
     @Override
     public final void onFragmentDestroy() {
-        getNotificationCenter().n(this, nr7.E0);
+        getNotificationCenter().n(this, or7.E0);
         getNotificationCenter().n(this, 2);
-        getNotificationCenter().n(this, nr7.r);
+        getNotificationCenter().n(this, or7.r);
         ds0 ds0Var = this.d;
         if (ds0Var != null) {
             ds0Var.c();
@@ -425,7 +413,7 @@ public final class cs0 extends e implements jr7 {
             ds0Var.setActive(true);
             this.d.j();
         }
-        o0();
+        p0();
     }
 
     @Override
@@ -437,6 +425,18 @@ public final class cs0 extends e implements jr7 {
     }
 
     public final void p0() {
+        if (this.f == null) {
+            return;
+        }
+        boolean p2 = getMessagesController().p2(this.a, 0L, null);
+        boolean e0 = e0();
+        o0(4, !p2);
+        o0(5, p2);
+        o0(7, !e0);
+        o0(8, e0);
+    }
+
+    public final void q0() {
         TL_bots.TL_botProfileWidget tL_botProfileWidget;
         boolean z = r11.a;
         TLRPC.UserFull userFull = this.b;

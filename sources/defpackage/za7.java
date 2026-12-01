@@ -36,9 +36,9 @@ public final class za7 implements Runnable {
                 if (j3 == 0) {
                     int size = arrayList.size();
                     for (int i2 = 0; i2 < size; i2++) {
-                        a87 a87Var = (a87) fg7Var.V.get(((Integer) arrayList.get(i2)).intValue());
-                        if (a87Var != null) {
-                            a87Var.Z = true;
+                        z77 z77Var = (z77) fg7Var.V.get(((Integer) arrayList.get(i2)).intValue());
+                        if (z77Var != null) {
+                            z77Var.Z = true;
                         }
                     }
                     return;
@@ -46,14 +46,14 @@ public final class za7 implements Runnable {
                 ArrayList arrayList3 = (ArrayList) fg7Var.S.f(-j3);
                 if (arrayList3 != null) {
                     for (int i3 = 0; i3 < arrayList3.size(); i3++) {
-                        a87 a87Var2 = (a87) arrayList3.get(i3);
+                        z77 z77Var2 = (z77) arrayList3.get(i3);
                         int size2 = arrayList.size();
                         int i4 = 0;
                         while (true) {
                             if (i4 >= size2) {
                                 break;
-                            } else if (a87Var2.e1() == ((Integer) arrayList.get(i4)).intValue()) {
-                                a87Var2.Z = true;
+                            } else if (z77Var2.e1() == ((Integer) arrayList.get(i4)).intValue()) {
+                                z77Var2.Z = true;
                             } else {
                                 i4++;
                             }

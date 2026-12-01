@@ -46,7 +46,7 @@ public final class nb1 {
         Paint paint3 = new Paint(1);
         paint3.setFilterBitmap(true);
         paint3.setColor(-1);
-        ?? rippleDrawable = new RippleDrawable(new ColorStateList(new int[][]{StateSet.WILD_CARD}, new int[]{ctb.w0(null, ctb.i6, false) & 436207615}), null, new mb1(this, paint3));
+        ?? rippleDrawable = new RippleDrawable(new ColorStateList(new int[][]{StateSet.WILD_CARD}, new int[]{etb.w0(null, etb.i6, false) & 436207615}), null, new mb1(this, paint3));
         this.e = rippleDrawable;
         rippleDrawable.setCallback(view);
     }

@@ -1,6 +1,10 @@
 package defpackage;
-public final class tx8 {
-    public boolean a;
-    public ux8 b;
-    public rx8 c;
+public interface tx8 {
+    void a();
+
+    void b(boolean z);
+
+    void c();
+
+    void d();
 }
